@@ -1,0 +1,773 @@
+\subsection{}\etiquette[2.4]{III.subsec2.4}
+We shall not develop here the considerations relating to
+$\gamma$-objects of categories of sheaves. It will suffice for us to
+remark that the functors $u^{\ast}$ and $u_{\ast}$ introduced in
+this number always commute with finite projective limits
+(contrary to what happened in the preceding number for the
+functor $u^s$). Consequently they extend naturally to
+functors defined on $\gamma$-objects, which are adjoint to each
+other and which commute with the ``underlying sheaf of sets''
+functors. We shall make the abuses of notation pointed out in
+\hyperref[III.not1.8]{1.8}, consisting in denoting by $u^{\ast}$ and $u_{\ast}$
+the extensions to $\gamma$-objects.
+
+\begin{enonce*}{Proposition 2.5}\etiquette[2.5]{III.prop2.5}
+Let $C$ and $C'$ be two $𝒰$-sites and $\xymatrix{ C
+\ar@<2pt>[r]^{v}& C'\ar@<2pt>[l]^{u} }$ a pair of functors, where
+$v$ is left adjoint to $u$. The following properties
+are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u$ is continuous.
+
+\item The functor $v$ is cocontinuous.
+\end{enumerate}
+Moreover, under these equivalent conditions, one has canonical
+isomorphisms $v_{\ast}\simeq u_{s}$, $v^{\ast}\simeq
+u^s$. In particular, the functor $u^s$ commutes with finite
+projective limits.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The property for a functor of being continuous or cocontinuous does
+not depend on the universe $𝒰$ for which $C$ and $C'$ are
+$𝒰$-sites (this is immediate in the case of a
+cocontinuous functor, and it follows from \hyperref[III.prop1.5]{1.5} in the case of a
+continuous functor). One can therefore, at the cost of enlarging the universe,
+assume that $C$ and $C'$ are small. The proposition then follows
+from \hyperref[III.prop2.2]{2.2} and \hyperrefext[I][I.prop5.6]{5.6}.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.6}\etiquette[2.6]{III.prop2.6}
+Let\pageoriginale $u:C\rightarrow C'$ be a continuous and
+cocontinuous functor between two $𝒰$-sites. Then the functor
+$u^{\ast}:{C'}^{\sim}\rightarrow C^{\sim}$ $(\hyperref[III.prop2.3]{2.3})$
+commutes with $𝒰$-inductive and projective limits. Let us denote by
+$u_{!}:C^{\sim}\rightarrow {C'}^{\sim}$ and
+$u_{\ast}:C^{\sim}\rightarrow {C'}^{\sim}$ the functors left and right
+adjoint to $u^{\ast}$ respectively. The functor $u_{!}$
+is fully faithful if and only if the functor $u_{\ast}$ is
+fully faithful. When $u$ is fully faithful, $u_{!}$ is
+fully faithful, and the converse is true when the topologies
+of $C$ and $C'$ are coarser than the canonical topology.
+\end{enonce*}
+
+The functor $u^{\ast}$ admits a right adjoint $u_{\ast}$
+(\hyperref[III.prop2.3]{2.3}) and a left adjoint $u_{!}$
+(\hyperref[III.prop1.2]{1.2}). The functor $u^{\ast}$ therefore commutes with
+inductive and projective limits (\hyperrefext[I][I.prop2.11]{2.11}). The fact that the
+functor $u_{!}$ is fully faithful if and only if the
+functor $u_{\ast}$ is fully faithful is a
+general property of adjoint functors
+(\hyperrefext[I][I.rem5.7]{5.7} 1). When $u$ is fully faithful, the functor
+$\widehat{u}_{\ast}:C^{\widehat{\phantom{,}}}_{𝒱}\rightarrow
+{C'}^{\widehat{\phantom{,}}}_{𝒱}$ relative to
+$𝒱$-presheaves, for a sufficiently large universe $𝒱$,
+is fully faithful (\hyperrefext[I][I.rem5.7]{5.7}). Consequently the
+functor $u_{\ast}:C^{\sim}\rightarrow \widetilde{C}'$ is
+fully faithful by virtue of the commutativity of
+\eqhyperref[III.eq2.3.1]{2.3.1} and \eqhyperref[III.eq2.3.2]{2.3.2}, hence $u_{!}$ is fully
+faithful by what precedes. The converse is
+deduced from the existence of the commutative diagram \hyperref[III.prop1.2]{1.2}
+iv), taking into account the fact that the functors $\epsilon_C$ and
+$\epsilon_{C'}$ are fully faithful when the topologies
+are coarser than the canonical topology, \cqfd
+
+\begin{enonce*}[remark]{Example 2.7}\etiquette[2.7]{III.exem2.7}
+With the notation of \hyperref[III.exem1.9.2]{1.9.2}, the functor
+$$
+\Phi:\Ouv(Y)\longrightarrow \Ouv(X)
+$$
+is continuous (\hyperref[III.exem1.9.2]{1.9.2}) and cocontinuous (\hyperref[III.prop2.2]{2.2}).
+Moreover, let $i:Y\rightarrow X$ be the canonical\pageoriginale
+injection and $i^{-1}:\Ouv(X)\rightarrow \Ouv(Y)$ the functor which it
+allows one to define (\hyperref[III.exem1.9.1]{1.9.1}). The functor $i$ is % source misprint: $i$ for $i^{-1}$ (the right adjoint of $\Phi$ is $i^{-1}:\Ouv(X)\rightarrow \Ouv(Y)$)
+right adjoint to the functor $\Phi$. One therefore has a sequence of three
+adjoint functors:
+\begin{align*}
+\Phi^s\quad ,\quad & \Phi_s\\
+        & ‖\\
+        &\Phi^{\ast}\quad,\quad \Phi_{\ast},
+\end{align*}
+and canonical isomorphisms $\Phi^{\ast}\simeq (i^{-1})^s$,
+$\Phi_{\ast}\simeq i^{-1}_s$.
+\end{enonce*}
+
+\section{Induced topology}\etiquette[3]{III.sec3}
+
+\subsection{}\etiquette[3.1]{III.subsec3.1}
+Let $C'$ be a site, $C$ a category and $u:C\rightarrow C'$ a
+functor. For every universe $𝒰$ such that $C'$ is a
+$𝒰$-site and $C$ a $𝒰$-small category, let us denote
+by $𝒯_{𝒰}$ the finest among the topologies $T$ on $C$
+which make $u$ continuous (\hyperref[III.def1.1]{1.1}). (Such a topology
+exists thanks to \hyperrefext[II][II.prop2.2]{2.2}). The topology $𝒯_{𝒰}$ does not
+depend on the universe $𝒰$. Indeed, if $𝒱\supset
+𝒰$ is a universe one has $𝒯_{𝒰}=𝒯_{𝒰}$ % source misprint: left-hand side should be $𝒯_{𝒱}$
+(\hyperref[III.def1.1]{1.1} and \hyperref[III.prop1.5]{1.5}). The topology
+$𝒯_{𝒰}$ is called \emph{the topology
+  induced on $C$ by the topology of $C'$ by means of the functor $u$}
+  \footnote[1]{When no confusion results, this topology
+    is called the \emph{topology induced on $C$ by the topology
+      of $C'$.}}.
+
+\begin{enonce*}{Proposition 3.2}\etiquette[3.2]{III.prop3.2}
+Let $C$ be a small category, $C'$ a $𝒰$-site,
+$u:C\rightarrow C'$ a functor, $𝒯$ the topology on $C$ induced
+by $u$. Let $X$ be an object of $C$ and $R\rightarrow X$ a sieve of
+$X$. The following properties are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The sieve $R\hookrightarrow X$ is covering for $𝒯$.
+
+\item For every base change $Y\rightarrow X$, where $Y$ is an
+  object of $C$, the morphism $u_{!}(R\times_X Y)\rightarrow u(Y)$ is
+  bicovering in ${C'}^{\widehat{\phantom{,}}}$ {\rm (\hyperrefext[II][II.def5.2]{5.2}).}
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{itemize}
+\item[i) $\Rightarrow$ ii):] follows from axiom (T 1) of topologies
+  and from \hyperref[III.prop1.2]{1.2}.
+
+\item[ii) $\Rightarrow$ i):] For every sheaf $F$ on $C'$,
+  the map
+$$
+\Hom(Y,u^{\ast}F)\longrightarrow \Hom(R\times_X Y, u^{\ast}F)
+$$
+is\pageoriginale isomorphic, by adjunction (\hyperrefext[I][I.prop5.1]{5.1}), to
+the map
+$$
+\Hom(u(Y),F)\longrightarrow \Hom(u_{!}(R\times_X Y),F)
+$$
+which is bijective (\hyperrefext[II][II.prop5.3]{5.3}). Consequently (\hyperrefext[II][II.prop2.2]{2.2})
+the sieve $R\hookrightarrow X$ is covering for $𝒯$.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.3}\etiquette[3.3]{III.cor3.3}
+Let $C'$ be a site, $C$ a category, $u:C\rightarrow C'$ a
+sheaf, $𝒯$ the topology on $C$ induced by the topology of % source misprint: "a sheaf" (un faisceau) for "a functor"
+$C'$. Let $(X_i\rightarrow X)$ $i\in I$, be a family of quarrable
+morphisms of $C$ and assume that $u$ commutes with fibered products
+\footnote[2]{In fact, it suffices that $u$ commute with the fibered products
+  of the form $\fprod{X_i}{X'}{X}$.}. The following properties
+are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The family $X_i\rightarrow X$, $i\in I$, is covering for
+  $𝒯$.
+
+\item The family $(u(X_i)\rightarrow u(X))$, $i\in I$, is covering.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{itemize}
+\item[i) $\Rightarrow$ ii):] follows from \hyperref[III.prop1.6]{1.6}.
+
+\item[ii) $\Rightarrow$ i):] Let $𝒰$ be a universe such that $C$
+  is $𝒰$-small and $C'$ a $𝒰$-site. Let
+  $R\hookrightarrow X$ be the sieve generated by the $X_i\rightarrow
+  X$. The presheaf $R$ is the cokernel of the pair of arrows
+(\hyperrefext[I][I.prop2.12]{2.12} and \hyperrefext[I][I.cor3.5]{3.5})
+$$
+\coprod_{i,j} \fprod{X_i}{X_j}{X}\rightrightarrows \coprod_i X_i
+$$
+(the direct sum is taken here in $C^{\wedge}$).
+Since the functor $u_{!}$ commutes with inductive limits
+(\hyperrefext[I][I.prop5.4]{5.4}), the presheaf $u_{!}R$ is the cokernel of the pair
+of arrows
+$$
+\coprod_{i,j}u(\fprod{X_i}{X_j}{X})\rightrightarrows \coprod_i
+u(X_i){\quoi}.
+$$
+Since the functor $u$ commutes with fibered products, the
+presheaf $u_{!}R$ is the cokernel of the pair of arrows
+$$
+\coprod_{i,j}\fprod{u(X_i)}{u(X_j)}{u(X)}\rightrightarrows \coprod_i
+u(X_i){\quoi},
+$$
+and\pageoriginale consequently $u_{!}R\rightarrow u(X)$ is a sieve of
+$u(X)$ generated by the $u(X_i)\rightarrow u(X)$, $i\in I$.
+Using once again the fact that $u$ commutes with fibered
+products, one shows that for every base change $Y\rightarrow
+X$, where $Y$ is an object of $C$, $u_{!}(\fprod{R}{Y}{X})\rightarrow
+u(Y)$ is a sieve of $u(Y)$ generated by the
+$\fprod{u(X_i)}{u(Y)}{u(X)}\rightarrow u(Y)$, $i\in I$. Since the
+family $u(X_i)\rightarrow u(X)$, $i\in I$, is covering, the
+family $\fprod{u(X_i)}{u(Y)}{u(X)}\rightarrow u(Y)$, $i\in I$, is
+covering. Hence $u_{!}(\fprod{R}{Y}{X})\rightarrow u(Y)$ is a
+covering sieve and consequently (\hyperref[III.prop3.2]{3.2}) $R\rightarrow X$
+is covering for $𝒯$, \cqfd
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.4}\etiquette[3.4]{III.cor3.4}
+Let $C'$ be a $𝒰$-site, $C$ a full subcategory
+of $C'$, $u:C\rightarrow C'$ the inclusion functor. Assume that
+fibered products are representable in $C$ and that $u$
+commutes with fibered products. The following conditions are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item
+\begin{enumerate}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\item For every object $X$ of $C$, every covering family
+  $(Y_j\rightarrow X)$, $j\in J$, of $C'$ is bounded above by a
+  covering family $X_i\rightarrow X$, $i\in I$, where the $X_i$ are
+  objects of $C$.
+
+\item There exists a small set $G$ of objects of $C$ such that every
+  object of $C$ is the target of a covering family in $C'$ of
+  morphisms whose sources are in $G$.
+\end{enumerate}
+
+\item The topology induced by the topology of $C'$ is a
+  $U$-topology {\rm (I 3.0.2)} and the functor $u$ is continuous and % source misprint: $U$ for $𝒰$, and "I 3.0.2" for "II 3.0.2"
+  cocontinuous for this topology.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Follows immediately from \hyperref[III.cor3.3]{3.3} and \hyperref[III.def2.1]{2.1}.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.5}\etiquette[3.5]{III.prop3.5}
+Let\pageoriginale $C$ be a $𝒰$-site and
+$\epsilon_C:C\rightarrow C^{\sim}$ the canonical functor {\rm
+(\hyperrefext[II][II.subsubsec4.4.0]{4.4.0})}. Let us endow $C^{\sim}$ with the canonical
+topology. Then the topology of the site $C$ is the topology induced
+by the topology of $C^{\sim}$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The covering families of $C^{\sim}$ for the canonical topology
+are the universal effective epimorphic families
+(\hyperrefext[II][II.def2.5]{2.5}), \ie (\hyperrefext[II][II.prop4.3]{4.3}) the
+epimorphic families. Let $T$ be the topology of the site $C$ and
+$𝒯_{𝒰}$ the finest of the topologies $T'$ on
+$C$ such that for every sheaf $F$ on $C^{\sim}$, $F\circ
+\epsilon_C$ is a sheaf for $T'$. It suffices to show that
+$T=𝒯_U$, for then $𝒯_{𝒰}$ is a $𝒰$-topology % source misprint: $𝒯_U$ for $𝒯_{𝒰}$
+and consequently $𝒯_{𝒰}$ is the induced topology.
+\begin{itemize}
+\item[A)] \emph{The topology $T$ is finer than $𝒯_{𝒰}$}:
+Let $(X_i\rightarrow X)$, $i\in I$, be a covering family of
+$𝒯_{𝒰}$. Then for every sheaf $F$ on $C^{\sim}$,
+$F(\epsilon_C(X)\rightarrow\prod_i F(\epsilon_C(X_i))$ is injective % source misprint: parentheses unbalanced, $F(\epsilon_C(X))$ meant
+and consequently (\hyperrefext[II][II.def5.2]{5.2}) $(\epsilon_C X_i\rightarrow
+\epsilon_CX)$, $i\in I$, is covering for the canonical topology
+of $C^{\sim}$, hence (\hyperrefext[II][II.def5.2]{5.2}) $(X_i\rightarrow X)$, $i\in
+I$, is covering for $T$.
+
+\item[B)] \emph{The topology $T$ is coarser than
+$𝒯_{𝒰}$}: It suffices to show that
+$\epsilon_C:C\rightarrow C^{\sim}$ is continuous (\hyperref[III.def1.1]{1.1}).
+Now it will be proved in IV no.~1 that every sheaf on
+$C^{\sim}$ is representable and consequently, for every sheaf
+$F$ on $C^{\sim}$, $F\circ \epsilon_C$ is a sheaf on $C$. (One
+will not use \hyperref[III.prop3.5]{3.5} until \hyperrefext[IV][IV.sec1]{1}).
+\end{itemize}
+Let us note two results which will be used in VI 7.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.6}\etiquette[3.6]{III.prop3.6}
+Let $(C_i)_{i\in I}$ be a family of sites, $C$ a category
+and for every $i\in I$, $u_i:C_i\rightarrow C$ a functor,
+$\sheaf{\Uu}$ a universe such that the categories $C_i$ and $C$
+are $𝒰$-small. There exists a topology
+$𝒯_{𝒰}$ on $C$ which is the coarsest of the topologies for
+which the $u_i$ are continuous. The topology $𝒯_{𝒰}$
+does not depend on the universe $𝒰$ for which the
+categories considered are small.
+\end{enonce*}
+
+The last assertion of \hyperref[III.prop3.6]{3.6} follows from
+\hyperref[III.prop1.5]{1.5}.
+
+Let $T$ be a topology on $C$. Then the functors $u_i$ are
+continuous if and only if for every $i\in I$ and for every
+covering sieve $R\hookrightarrow X$ of an object $X$ of $C_i$,\pageoriginale
+the morphism
+$$
+u_{i!}(R)\longrightarrow u_i(X)
+$$
+of $\widehat{C}$ is bicovering (\hyperref[III.prop1.2]{1.2} (ii)). Hence
+\hyperref[III.prop3.6]{3.6} is a consequence of the
+
+\begin{enonce*}{Lemma 3.6.1}\etiquette[3.6.1]{III.lem3.6.1}
+Let $C$ be a small category, $(u_i:F_i\rightarrow G_i)_{i\in
+I}$ a family of arrows of $\widehat{C}$. Then there exists on
+$C$ a topology which is the coarsest among those which make the
+morphisms $u_i$ covering (\resp bicovering)
+{\rm(\hyperrefext[II][II.def5.2]{5.2})}.
+\end{enonce*}
+
+To say that $u:F\rightarrow G$ is covering for a given
+topology $T$ means that for every arrow $X\rightarrow G$,
+with $X\in \Ob C$, the corresponding arrow $F\times_G X\rightarrow X$
+is covering, or again that the family of the arrows
+$X'\rightarrow X$ of $C$ which factor through the preceding
+arrow is covering. The fact that there exists a topology
+which is the coarsest among those for which the $u_i:F_i\rightarrow
+G_i$ are covering therefore follows from I 1.1.6, whence the
+non-``resp.'' assertion of \hyperref[III.lem3.6.1]{3.6.1}. The ``resp.'' assertion is
+deduced from it, recalling that a morphism $u:F\rightarrow G$ is
+bicovering if and only if the morphisms $u:F\rightarrow F$ and % source misprint: $u:F\rightarrow F$ for $u:F\rightarrow G$
+$\diag_u:F\rightarrow F\times_G G$ are covering. % source misprint: $F\times_G G$ for $F\times_G F$
+
+\begin{enonce*}{Proposition 3.7}\etiquette[3.7]{III.prop3.7}
+Let $(C_i)_{i\in I}$ be a family of sites, $C$ a category,
+for every $i\in I$, $u_i:C_i\rightarrow C$ a functor, and
+$\sheaf{\Uu}$ a universe such that the categories $C_i$ and $C$
+are $𝒰$-small. There exists a topology
+$\mathfrak{T}_{𝒰}$ which is the finest for which the
+$u_i$ are cocontinuous. The topology $\mathfrak{T}_{𝒰}$ does not
+depend on the universe $𝒰$ for which the
+categories considered are small.
+\end{enonce*}
+
+Let $𝒰$ be a universe for which the categories
+considered are small. The functors $u_i$ are
+cocontinuous for a topology $\mathfrak{T}$ of $C$ if and only
+if for every $i\in 1$ and every sheaf $F$ on $C_i$ the % source misprint: $i\in 1$ for $i\in I$
+presheaf $\widehat{u}_{i^{\ast}}F$ is a sheaf for
+$\mathfrak{T}$ (\hyperref[III.prop2.2]{2.2}). It follows that the
+topology $\mathfrak{T}_{𝒰}$ is the finest topology
+for which the presheaves $\widehat{u}_{i^\ast}F$, $i\in
+I$, $F\in \ob C_i$, are sheaves (\hyperrefext[II][II.prop2.2]{2.2}). The
+last assertion follows from \hyperref[III.prop2.2]{2.2}.
+
+\section{Comparison lemma}\etiquette[4]{III.sec4}\pageoriginale
+
+\begin{enonce*}{Theorem 4.1}\etiquette[4.1]{III.theo4.1}
+{\rm(comparison lemma)}. Let $C$ be a small category,
+$C'$ a site whose underlying category is a
+$𝒰$-category and $u:C\rightarrow C'$ a
+fully faithful functor. Let us endow $C$ with the topology induced by $u$
+{\rm(\hyperref[III.subsec3.1]{3.1}).} Consider the properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Every object of $C'$ can be covered by objects
+coming from $C$.
+
+\item The functor $F\mapsto F\circ u$ induces an equivalence of
+categories from the category of sheaves on $C'$ to the
+category of sheaves on $C$.
+\end{enumerate}
+
+One always has {\rm i) $\Rightarrow$ ii).} When $C'$ is a
+$𝒰$-site and when the topology of $C'$ is coarser than
+the canonical topology, one has {\rm ii) $\Rightarrow$ i).}
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[4.1.1]{III.subsubsec4.1.1}
+Let us first prove i) $\Rightarrow$ ii). The proof
+is done in two steps.
+
+First step. For every presheaf $H$ of
+${C'}^{\widehat{\phantom{,}}}$ the adjunction morphism
+$\varphi:u_{!}u^{\ast}H\rightarrow H$ {\rm(\hyperrefext[I][I.prop5.1]{5.1})} is
+bicovering {\rm(\hyperrefext[II][II.prop5.3]{5.3})} and the functor
+$u_s:\widetilde{C'}\rightarrow \widetilde{C}$ $(1.1.1)$ is
+fully faithful.
+
+Let $C/H$ be the small category whose objects are the objects
+$Y$ of $C$ endowed with a morphism $u(Y)\rightarrow H$, and whose
+morphisms are the commutative diagrams:
+\[
+\xymatrix@=1.25cm{
+u(Y) \ar[rr]^{u(m)} \ar[rd]&     &u(Y')\ar[ld]\\
+     &  H  & .
+}
+\]
+One has $u^{\ast}H=\varinjlim_{Y\in \ob C/H} Y$ (\hyperrefext[I][I.prop3.4]{3.4}) and
+consequently (\hyperrefext[I][I.prop5.4]{5.4}) $u_{!}u^{\ast}H=\varinjlim_{Y\in \ob
+C/H} u(Y)$. The adjunction morphism is the obvious morphism which
+results from the description of $u_{!}u^{\ast}H$ as an inductive
+limit. The morphism $\varphi$ has the following\pageoriginale
+property: $(\ast)$ For every object $Y$ of $C$, every morphism
+$m:u(Y)\rightarrow H$ factors in a unique way into the canonical
+morphism $\alpha(m):u(Y)\rightarrow u_{!}u^{\ast}H$ and the morphism
+$\varphi$. It follows immediately from i) that the morphism $\varphi$
+is covering (\hyperrefext[II][II.prop5.1]{5.1}); let us show that it is bicovering.
+Let $p$, $q:Z\rightrightarrows u_{!}u^{\ast}H$ be two morphisms
+from an object $Z$ of $C'$ to $H'$ such that $\varphi p=\varphi q$. % source misprint: $H'$ for $u_{!}u^{\ast}H$
+For every object $Y$ of $C$ and every morphism $n:u(Y)\rightarrow Z$,
+one has $\varphi pn=\varphi qn$. Property $(\ast)$ then implies
+that $pn=qn$, and since the $u(Y)$ cover $Z$, the kernel of $(p,q)$
+is a sieve covering $Z$. The morphism $\varphi$ is therefore
+bicovering (\hyperrefext[II][II.prop5.3]{5.3}). For every sheaf $H$ on $C'$,
+$u^{\ast}H$ is a sheaf on $C$ denoted $u_sH$ (1.1.1). One has
+moreover $u^su_sH=\underline{a}'u_{!}u_sH$ (\hyperref[III.prop1.3]{1.3}), and the
+adjunction morphism $u^su_sH\rightarrow H$ is obtained by
+applying the ``associated sheaf'' functor to the morphism
+$\varphi:u_{!}u^{\ast}H\rightarrow H$. Consequently (\hyperrefext[II][II.prop5.3]{5.3})
+the adjunction morphism $u^su_sH\rightarrow H$. is an % source misprint: stray period after the formula
+isomorphism. Hence $u_s:\widetilde{C}'\rightarrow \widetilde{C}$ is
+fully faithful.
+
+\noindent \emph{Second step. The functor $u$ is cocontinuous and the
+functor $u^s:C^{\sim}\rightarrow {C'}^{\sim}$ $(\hyperref[III.prop1.2]{1.2})$
+is fully faithful. Consequently $u_s:{C'}^{\sim}\rightarrow
+C^{\sim}$ is an equivalence.} Let $Y$ be an object of $C$ and
+$i:R\hookrightarrow u(Y)$ a covering sieve. Since the functor
+$u^{\ast}$ commutes with projective limits (\hyperrefext[I][I.prop5.5]{5.5}), the
+morphism $u^{\ast}(i):u^{\ast}(R)\hookrightarrow u^{\ast}u(Y)$ is
+a monomorphism. Since $u$ is fully faithful, one has
+$u^{\ast}u(Y)\simeq Y$, whence a sieve of $Y$,
+$u^{\ast}(i):u^{\ast}(R)\rightarrow Y$. To show that $u$ is
+cocontinuous, it suffices to show that
+$u^{\ast}(i):u^{\ast}(R)\hookrightarrow Y$ is a covering sieve
+for the induced topology on $C$ (\hyperref[III.def2.1]{2.1}). For this, it
+suffices to show (\hyperref[III.prop3.2]{3.2}) that for every base
+change $m:X\rightarrow Y$, the morphism $u_{!}(u^{\ast}(R)\times_Y
+X)\rightarrow u(X)$ is bicovering. But since $u^{\ast}$ commutes
+with\pageoriginale projective limits, one has
+$\fprod{u^{\ast}(R)}{X}{Y}=u^{\ast}(\fprod{R}{u(X)}{u(Y)})$ and
+$\fprod{R}{u(X)}{u(Y)}$ is a sieve covering $X$. It therefore suffices
+to show that for every object $Y$ of $C$ and every covering sieve
+$i:R\hookrightarrow u(Y)$, the morphism of
+${C'}^{\widehat{\phantom{,}}}$,
+$u_{!}u^{\ast}(R)\xrightarrow{u_{!}u^{\ast}(i)} u(Y)$, is
+bicovering. Now this morphism factors into the
+adjunction morphism $u_{!}u^{\ast}(R)\rightarrow R$, which is bicovering
+(first step), and the monomorphism $R\hookrightarrow u(Y)$, which is
+covering. It is therefore bicovering (\hyperrefext[II][II.prop5.3]{5.3}). This shows that
+$u$ is cocontinuous. Since $u$ is continuous and fully faithful, it
+follows from \hyperref[III.prop2.6]{2.6} (used in the case where $C$ is
+small) that $u^s$ (denoted $u_{!}$ in \hyperref[III.prop2.6]{2.6}) is
+fully faithful. Since $u^s$ and $u_s$ are adjoint to each
+other and they are fully faithful, they are
+quasi-inverse functors and consequently $u_s$ is an equivalence.
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[4.1.2]{III.subsubsec4.1.2}
+Let us now prove that ii) $\Rightarrow$ i). The objects $Y$
+of $C$ form a generating family of $C^{\sim}$
+(\hyperrefext[II][II.prop4.10]{4.10}) and consequently, for every object $X$ of $C'$, there
+exists an epimorphic family (in $C^{\sim}$)
+$v_i:Y_i\rightarrow u_s X$, $i\in I$. One has $u_su(Y_i)=Y_i$ and, the
+functor $u_s$ being an equivalence of categories, one has
+$v_i=u_s(x_i)$, where the $w_i:u(Y_i)\rightarrow X$ form an % source misprint: $u_s(x_i)$ for $u_s(w_i)$
+epimorphic family of ${C'}^{\sim}$. It then follows from
+\hyperrefext[II][II.prop5.1]{5.1} that the family $w_i:u(Y_i)\rightarrow X$, $i\in I$,
+is covering.
+
+\subsection{End of the proof of \hyperref[III.prop1.2]{1.2}}\etiquette[4.2]{III.subsec4.2}
+
+Let $G$ be a full subcategory of $C$ whose objects
+form a small topologically generating family of
+$C$ (II 3.0.1). Let us endow $G$ with the topology induced by the
+inclusion functor $i:G\rightarrow C$ (\hyperref[III.subsec3.1]{3.1}). The
+functor $(u\circ i)_s=i_s\circ u_s$ (1.1.1) admits a left
+adjoint by the first part of the proof of
+\hyperref[III.prop1.2]{1.2}. Since $i_s$ is an equivalence
+of\pageoriginale categories (\hyperref[III.theo4.1]{4.1}), the functor
+$u_s$ admits a left adjoint $u^s$ and one has a functorial
+isomorphism $u^s\simeq (u\circ i)^s\circ i_s$. Let us show that the
+diagram
+\[\vcenter{
+\xymatrix@C=3cm@R=1.5cm{
+C \ar[r]^{u} \ar[d]_{\epsilon_C}& C'\ar[d]^{\epsilon_{C'}}\\
+C\widetilde{\phantom{a}} \ar[r]^{u^{s}}& \widetilde{C}'
+}}\leqno{(4.2.1)}
+\]
+is commutative up to isomorphism. For every sheaf $H$ on
+$C'$, one has\break $\Hom_{\widetilde{C}'}(\epsilon_{C'}uX, H)\simeq
+u_s H(X)$, for every $X\in \ob C$. One has moreover
+$\Hom_{\widetilde{C}'}(u^s\epsilon_CX, H)\simeq
+\Hom_{\widetilde{C}}(\epsilon_CX, u_s H)$ by adjunction, then
+$\Hom_{\widetilde{C}}(\epsilon_C X, u_s H)\simeq u_s H(X)$ by
+definition of $\epsilon_C$. Whence an isomorphism
+$\epsilon_{C'}uX\simeq u^s\epsilon_C X$ for every $X\in \ob C$. This
+proves i) $\Rightarrow$ iv). Let us show that iv) $\Rightarrow$
+i). One has a commutative diagram
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.5cm{ G \ar[r]^{i} \ar[d]_{\epsilon_G} & C
+\ar[r]^{u} \ar[d]_{\epsilon_C}&
+C' \ar[d]_{\epsilon_{C'}}\\
+\widetilde{G} \ar[r]^{i^{S}}& \widetilde{C} \ar[r]^{u^S}& % source misprint: $i^{S}$, $u^S$ for $i^s$, $u^s$
+\widetilde{C'}, }}\leqno{(4.2.2)}
+\]
+and consequently, by the first part of the
+proof, the functor $i\circ u:G\rightarrow C'$ is % source misprint: $i\circ u$ for $u\circ i$
+continuous. One deduces at once by \hyperref[III.theo4.1]{4.1} and
+\hyperref[III.def1.1]{1.1} that $u$ is continuous, whence iv) $\Rightarrow$ i).
+One obtains moreover the uniqueness of $u^s$, knowing, by the
+first part of the proof, the uniqueness when $C$
+is small.
+
+\subsection{End of the proof of \hyperref[III.prop1.5]{1.5} and of \hyperref[III.prop1.7]{1.7}}\etiquette[4.3]{III.subsec4.3}
+\pageoriginale
+
+Let $u:C\rightarrow C'$ be a functor between two $𝒰$-sites
+and $G$ a full subcategory of $C$ whose set of
+objects is a small topologically generating family of
+$C$ (II 3.0.1). Let us endow $G$ with the topology induced by the
+inclusion functor $i:G\rightarrow C$. It follows
+immediately from \hyperref[III.theo4.1]{4.1} and from \hyperref[III.def1.1]{1.1} that
+$u$ is continuous if and only if $u\circ i$ is continuous. From this
+remark and from the first part of the proof of
+\hyperref[III.prop1.5]{1.5} the general case follows. This remark
+also allows one to reduce the proof of \hyperref[III.prop1.7]{1.7} to the
+case where the category $C$ is small.
+
+\subsection{End of the proof of \hyperref[III.prop2.3]{2.3}}\etiquette[4.4]{III.subsec4.4}
+
+Let $u:C\rightarrow C'$ be a functor between two $𝒰$-sites,
+$G$ a full subcategory of $C$ whose set of objects
+is a small topologically generating family of $C$
+(\hyperrefext[II][II.def3.0.1]{3.0.1}), endowed with the topology induced by the inclusion
+functor $i:G\rightarrow C$. It follows from the
+proof of \hyperref[III.theo4.1]{4.1} (4.1.1 second step) that
+$i$ is cocontinuous. Consequently, when $u$ is cocontinuous, the functor
+$u\circ i:G\rightarrow C'$ is cocontinuous. Moreover,
+$i^{\ast}:\widetilde{C}'\rightarrow \widetilde{G}$ is an
+equivalence of categories (\hyperref[III.theo4.1]{4.1}). Hence the
+functor $u^{\ast}:\widetilde{C}'\rightarrow \widetilde{C}$ admits a
+right adjoint. This proves 3). To prove 4), it
+suffices to remark that $(u\circ i)_{\ast}\simeq u_{\ast}\circ
+i_{\ast}$ and that $i_{\ast}$ is an equivalence
+(\hyperref[III.theo4.1]{4.1}). The commutativity of \eqhyperref[III.eq2.3.2]{2.3.2}
+then follows from the commutativity of these diagrams when
+$C$ is small.
+
+
+\section{Localization}\etiquette[5]{III.sec5}\pageoriginale
+
+\subsection{}\etiquette[5.1]{III.subsec5.1}
+Let now $C$ be a $𝒰$-site and $X$ an object of
+$C^{\widehat{\phantom{,}}}$. Unless expressly stated otherwise the
+category $C/X$ will be endowed with the topology $𝒯$ induced by the
+functor $j_X:C/X\rightarrow C$ (\hyperref[III.subsec3.1]{3.1}). The notation
+$C/X$ will denote the category $C/X$ endowed with the topology $𝒯$.
+Proposition \hyperrefext[I][I.prop5.11]{5.11} shows us that the functor $j_{X!}$
+commutes with fibered products and consequently transforms every
+monomorphism into a monomorphism. In particular, for every object
+$(Y\rightarrow X)$ of $C/X$, the functor $j_{X!}$ establishes a
+one-to-one correspondence between the sieves, in the category
+$C/X$, of the object $(Y\rightarrow X)$ and the sieves, in $C$, of
+the object $Y$.
+
+\begin{enonce*}{Proposition 5.2}\etiquette[5.2]{III.prop5.2}
+Let $C$ be a $𝒰$-site, $X$ an object of
+$C^{\widehat{\phantom{,}}}$ and $j_X:C/X\rightarrow C$ the corresponding
+continuous functor.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A sieve $R$ of an object $(Z\rightarrow X)$ is covering in
+$C/X$ if and only if the sieve $j_{X!}(R)\hookrightarrow Z$ is
+covering in $C$.
+
+\item The functor $j_X:C/X\rightarrow C$ is cocontinuous and continuous.
+
+\item Let $m:Y\rightarrow X$ be a morphism of
+$C^{\widehat{\phantom{,}}}$. One then has the commutative diagram:
+\[
+\xymatrix@C=1cm@R=1.25cm{
+C/Y \ar[rr]^{j_m} \ar[rd]_{j_Y}&       &C/X \ar[ld]^{j_X}\\
+    &  C    &.
+}
+\]
+The topology induced by the functor $j_Y$ on $C/Y$ is equal
+to the topology induced by $j_m$ on $C/Y$.
+
+\item The topology induced by $j_X:C/X\rightarrow C$ is a
+$𝒰$-topology (\hyperrefext[II][II.def3.0.2]{3.0.2}).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If\pageoriginale the sieve $R$ of $(Z\rightarrow X)$ is
+covering, the sieve $j_{X!}(R)\hookrightarrow Z$ is covering
+(\hyperref[III.prop1.6]{1.6}).
+
+Conversely, if the sieve $j_{X!}(R)\rightarrow Z$ is
+covering in $C$, one sees that the same holds for every sieve
+obtained by making a base change in $C/X$. The sieve $R$
+is therefore covering (\hyperref[III.prop3.2]{3.2}).
+
+\item Is deduced immediately from 1) by applying \hyperref[III.def2.1]{2.1}.
+
+\item Is deduced immediately from the description of the covering
+sieves given by 1).
+
+\item Let $(G)_i$, $i\in I$, be a small topologically % source misprint: $(G)_i$ for $(G_i)$
+generating family of $C$. One verifies immediately that the
+small family $(u:G_i\rightarrow X)$, $u\in \amalg_{i\in
+I}\Hom_{C^{\widehat{\phantom{,}}}}(G_i, X)$, is topologically
+generating in $C/X$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Terminology and notations} 5.3. By the
+preceding proposition the functor $j_X$ is both a
+continuous and a cocontinuous functor. It therefore defines a sequence of
+three adjoint functors (4.3.2) between the categories of
+sheaves of sets (\hyperref[III.prop1.3]{1.3} and \hyperref[III.prop2.3]{2.3}):
+\begin{gather*}
+j^s_X:(C/X)^{\sim}\longrightarrow
+C^{\sim}\\
+j^{\ast}_X=j_{X,s}:C^{\sim}\longrightarrow
+(C/X)^{\sim}\\
+j_{X\ast}:(C/X)^{\sim}\longrightarrow C^{\sim}{\quoi}.
+\end{gather*}
+
+In the particular situation of Proposition \hyperref[III.prop5.2]{5.2}
+we shall use the following terminology and notation:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $j_{X\ast}$ will be called the \emph{direct image
+functor.}
+
+\item The functor $j_{X,s}=j^{\ast}_X$ will be denoted $j^{\ast}_X$ and
+will be called the \emph{restriction functor to $C/X$.}
+
+\item The\pageoriginale functor $j^s_X$ on sheaves of sets
+will be called the ``functor of extension by the empty set to the
+category $C$'' and will be denoted $j_{X!}$ (\cf 2.9.2).
+\end{enumerate}
+
+One therefore has a sequence of three adjoint functors between $(C/X)^{\sim}$
+and $C^{\sim}$:
+$$
+j_{X!},\; j^{\ast}_X,\; j_{X\ast}{\quoi}.
+$$
+
+\begin{enonce*}{Proposition 5.4}\etiquette[5.4]{III.prop5.4}
+The functor $j_{X!}:(C/X)^{\sim}\rightarrow C^{\sim}$ factors
+through the category $C^{\sim}/\underline{a}X$ ($\underline{a}$ is the
+associated sheaf functor):
+
+$(C/X)^{\sim}\xrightarrow{e^{\sim}_X} C^{\sim}/\underline{a}X\rightarrow
+C^{\sim}$. The functor:
+$$
+e^{\sim}_X:(C/X)^{\sim}\longrightarrow \widetilde{C}/\underline{a}X
+$$
+is an equivalence of categories. The restriction functor
+to $C/X$, composed with the equivalence $e^{\sim}_X$, is
+isomorphic to the ``base change by
+$\underline{a}X\rightarrow \epsilon$'' functor ($\epsilon$ the final object of
+$C^{\sim}$): $F\mapsto (F\times
+\underline{a}X\xrightarrow{\pr_2}\underline{a}X)$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The image under $j_{X!}$ of the final object of $(C/X)^{\sim}$ is the object
+$\underline{a}X$; whence the factorization. To show that the functor
+$e^{\sim}_X$ is an equivalence, we shall confine ourselves to a few
+indications. By \hyperrefext[I][I.prop5.11]{5.11}, a presheaf on $C/X$ is
+defined by a presheaf $F$ on $C$ endowed with a morphism
+$F\rightarrow X$. One then proves that the following two properties
+are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The presheaf on $C/X$ defined by $F\rightarrow X$ is a
+sheaf.
+
+\item The following diagram is cartesian (one denotes by $i$ and
+$\underline{a}$ the functors of injection into presheaves, and
+associated sheaf):
+\[
+\xymatrix@C=2.75cm@R=1cm{
+F \ar[r]\ar[d]& i\mathsf{\underline{a}}F \ar[d]\\
+X \ar[r]& i\mathsf{\underline{a}}X\quad . }
+\]
+\end{enumerate}
+
+One\pageoriginale then deduces immediately that
+$e^{\sim}_X$ is an equivalence. The last assertion is
+trivial.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 5.5}\etiquette[5.5]{III.prop5.5}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $C$ be a $𝒰$-site, $X$ an object of
+$C^{\widehat{\phantom{,}}}$. The diagram below of
+categories and functors is commutative up to canonical
+isomorphisms:
+\[
+\xymatrix@C=1.5cm@R=1.5cm{ C/X \ar[r]^{h_X} \ar[d]&
+(C/X)\widehat{\phantom{a}} \ar[d]^{e\widehat{\phantom{a}}_X}
+\ar[r]^{\underline{a}_X}& (C/X)\widetilde{\phantom{a}} \ar[rr]^{i_X}
+\ar[d]^{e\widetilde{\phantom{a}}_X}& &
+(C/X)\widehat{\phantom{a}} \ar[d]^{e\widehat{\phantom{a}}/X}\\
+C/X \ar[r]^{h/X}& C\widehat{\phantom{a}}/X \ar[r]^{\underline{a}/X}&
+C\widetilde{\phantom{a}}/\underline{a}X \ar[r]^{i/\underline{a}X}&
+C\widehat{\phantom{a}}/i\underline{a}X \ar[r]^{\pi}&
+C\widehat{\phantom{a}}/X. }
+\]
+
+The notations $\underline{a}_X$ and $i_X$ denote the functors ``associated sheaf'' and injection into presheaves
+for the site $C/X$. The notation $\underline{a}/X$ denotes the
+natural extension of the functor $\underline{a}$ (associated sheaf
+for the site $C$) to the category of arrows with target $X$, and
+likewise for the notation $i/\underline{a}X$. Finally the notation $\pi$
+denotes the base change functor by the canonical arrow
+$X\rightarrow i\underline{a}X$.
+
+\item Let moreover $m:Y\rightarrow X$ be a morphism of
+$C^{\widehat{\phantom{,}}}$. The diagram below is commutative
+up to canonical isomorphism:
+\[
+\xymatrix@C=1.75cm@H=.5cm{ C\widetilde{\phantom{a}}
+/\underline{a}X/\underline{a}Y \ar@{=}[dd]&
+(C/X)\widetilde{\phantom{a}}/\underline{a}_X Y \ar[l]_{f}& \\
+& & (C/X/Y)\widetilde{\phantom{a}} \ar[lu]_{g} \ar[ld]_{e\widetilde{\phantom{a}}_m}\\
+C\widetilde{\phantom{a}}/\underline{a}Y & (C/Y)\widetilde{\phantom{a}}
+\ar[l]_{e\widetilde{\phantom{a}}_Y}&. }
+\]
+
+The\pageoriginale arrow $f$ is the natural extension of
+the equivalence $e^{\sim}/X$ to the category of arrows with
+target $\underline{a}_XY$, and is consequently an equivalence of
+categories. The arrow $g$ is none other than the equivalence of
+$\hyperref[III.prop5.4]{5.4}$ applied to the situation $(C/X)/[m]$.
+
+\item Let us denote by
+$j_{\underline{a}X!}:C^{\sim}/\underline{a}X\rightarrow C^{\sim}$ the
+``let us forget $\underline{a}X$'' functor, and by
+$j^{\ast}_{\underline{a}X}:C^{\sim}\rightarrow C^{\sim}/\underline{a}X$ the
+``product with $\underline{a}X$'' functor. The diagrams below
+are commutative up to canonical isomorphism:
+\begin{displaymath}
+\xymatrix@C=2.25cm@R=1.25cm{ (C/X)^{\widetilde{\phantom{a}}}
+\ar[r]^{j_{X!}} \ar[d]   &
+  C\widetilde{\phantom{a}} \ar@{=}[d]\\
+C\widetilde{\phantom{a}}/\underline{a}X \ar[r]^{j_{\underline{a}X!}} &
+C\widetilde{\phantom{a}} } \qquad {\raisebox{-1.75cm}{,}}\qquad
+\xymatrix@C=2.5cm@R=1.25cm{
+C{\widetilde{\phantom{a}}} \ar[r]^{j_X^{\ast}} \ar@{=}[d]&  (C/X)\widetilde{\phantom{a}}\ar[d]^{e\widetilde{\phantom{a}}/X}\\
+C{\widetilde{\phantom{a}}} \ar[r]^{j_{\underline{a}X}^{\ast}} &
+C{\widetilde{\phantom{a}}}/\underline{a}X. }
+\end{displaymath}
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The proof of these assertions is immediate from the definition
+of the equivalences $e^{\sim}_X$ (\hyperref[III.prop5.4]{5.4}) and
+$e^{\widehat{\phantom{\,}}}_X$ (\hyperrefext[I][I.prop5.11]{5.11}).
+\end{enonce*}
+
+\begin{thebibliography}{99}%
+\bibitem{}[TF] R. Godement, théorie des faisceaux, Hermann,
+1958. Act. Scient.
+
+Ind no.~1252, (Paris).
+\end{thebibliography}

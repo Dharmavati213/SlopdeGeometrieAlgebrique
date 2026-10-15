@@ -1,0 +1,558 @@
+\subsection{The base change theorem}\etiquette[4.3]{XVII.subsec4.3}\pageoriginale
+
+We propose to reformulate in terms of derived categories the
+base change theorem for proper morphisms \hyperrefext[XII][XII.thm5.1]{5.1}
+(iii).
+
+\begin{enonce*}{Theorem 4.3.1}\etiquette[4.3.1]{XVII.thm4.3.1}
+Let there be a cartesian diagram of schemes
+\[
+\xymatrix{
+X' \ar[rr]^{g'} \ar[d]^{f'}&& X\ar[d]^{f}\\
+S' \ar[rr]^{g}& & S
+}
+\]
+with $f$ proper. Let $\Aa$ and $\Aa'$ be torsion sheaves
+of rings on $S$ and $S'$ and $L$ a bounded above
+complex of $(\Aa',g^{\ast}\Aa)$-bimodules. One
+assumes that the dimension of the fibers of $f$ is bounded. Hypothesis
+\hyperref[XVII.subsubsec4.2.12]{4.2.12} {\rm(a)} is then satisfied, and the base change
+arrow \eqhyperref[XVII.eq4.2.12.3]{4.2.12.3}, between functors from $D^{-}(X,f^{\ast}\Aa)$
+to $D^{-}(S',\Aa')$:
+\[
+\varphi_K:L\overset{\LL}{\otimes}\LL g^{\ast}Rf_*K\longrightarrow
+Rf'_{\ast}({f'}^{\ast}L\overset{\LL}{\otimes}\LL{g'}^{\ast}K){\quoi},
+\]
+is an isomorphism.
+\end{enonce*}
+
+The functors considered are triangulated and ``way-out'' \cite[I 7]{RD},
+so that, to verify that $\varphi_{K}$ is an isomorphism, it
+suffices to verify that the $\varphi_{ℋ^{i}(K)}$ are
+isomorphisms. One may therefore assume that $K$ is reduced to a sheaf
+of (torsion) $f^{\ast}\Aa$-modules placed in degree $0$.
+
+To\pageoriginale verify that $\varphi_{K}$ is an isomorphism,
+it suffices to verify it after applying the forgetful functor from the category of
+$\Aa'$-Modules to that of
+$\ZZ/n\ZZ$-Modules, where $n\Aa=n\Aa'=0$.
+
+This allows one to reduce to the case where
+$\Aa'=\ZZ/n\ZZ$, with $n\Aa=0$. One may
+then replace $L$ by a complex isomorphic to it in the derived
+category, with components flat over $g^{\ast}\Aa$, and bounded
+above. The functors considered being triangulated and ``way
+out'' in $L$, it suffices to verify that $\varphi_{K}$ is an
+isomorphism after having replaced $L$ by one of its components. One
+may therefore assume that $L$ is reduced to a sheaf of flat
+$g^{\ast}\Aa$-modules placed in degree $0$. One must
+prove that the arrows
+\[
+\varphi^{q}:L\otimes g^{\ast}R^{q}f_{\ast}K\longrightarrow
+R^{q}f'_{\ast}({f'}^{\ast}L\otimes g^{\ast}K)
+\]
+are isomorphisms. Let $s$ be a geometric point of $S'$, $X_s$
+the fiber of $X'$ at $s$ and $K_s$ the inverse images of $K$ on
+$X_s$. By virtue of \hyperrefext[XII][XII.thm5.1]{5.1} (iii), the fiber at $s$ of $\varphi^{q}$ is
+the arrow
+\[
+\varphi^{q}_s:L_{s}\otimes H^{q}(X_s,K)\longrightarrow H^{q}(X_s,
+L_s\otimes K){\quoi}.
+\]
+By virtue of the theorem of $D$. Lazard \cite{La}, the flat % source misprint: the initial D of D. Lazard is set in math mode
+$\Aa_s$-module $L_s$ is a filtered inductive limit of free
+$\Aa_s$-modules $L_{s,i}$; the functor $H^{q}(X_s,\ast)$ commutes with filtered
+inductive limits (\hyperrefext[VII][VII.prop3.3]{3.3}). The arrow $\varphi^{q}$ is therefore the inductive
+limit of the arrows
+\[
+\varphi^{q}_i:L_{s,i}\otimes H^{q}(X_s,K)\longrightarrow H^{q}(X_s,
+L_{s,i}\otimes K){\quoi}.
+\]
+The latter are obviously isomorphisms, hence so is
+$\varphi^{q}_s$, and $\varphi^q$ is an isomorphism.
+
+\begin{enonce*}[remark]{Variants 4.3.2}\etiquette[4.3.2]{XVII.var4.3.2}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item When\pageoriginale $L$ is a bounded complex with components
+of finite \tTor-dimension over $g^{\ast}\Aa$, the hypotheses (c) of
+\hyperref[XVII.subsubsec4.2.12]{4.2.12} are satisfied, and one can work in
+the whole derived category.\nde{one can work in
+the whole derived category without these hypotheses. \Cf \nderef{XVII.ndeKS}.}
+
+\item If $L$ is bounded below, with components of uniformly bounded \tTor-dimension
+over $g^{\ast}\Aa$, the hypotheses (b) of \hyperref[XVII.subsubsec4.2.12]{4.2.12} are satisfied,
+even if $\Aa$ and $\Aa'$ are not torsion; the
+base change arrow $\varphi_{K}$ $(K\in
+D^{+}(X,f^{\ast}\Aa)$) will be an isomorphism if the sheaves
+$ℋ^{i}(K)$ are torsion.
+\end{enumerate}
+\end{enonce*}
+
+\section{The direct image functors with proper support}\etiquette[5]{XVII.sec5}
+
+\subsection{The fundamental construction}\etiquette[5.1]{XVII.subsec5.1}
+
+We propose to follow the program indicated in \hyperref[XVII.subsec3.1]{3.1}
+and to define the
+functor $Rf_{!}$ for $f$ a compactifiable morphism
+(\hyperref[XVII.subsec3.2]{3.2}). We
+shall show in the appendix how to treat the case of an arbitrary separated
+morphism of finite type.\nde{\Cf \nderef{XVII.ndeConrad}.}
+
+\subsubsection{}\etiquette[5.1.1]{XVII.subsubsec5.1.1}
+
+Let $X$ be a topos, $U$ an open of $X$ (\hyperrefext[IV][IV.def8.3]{8.3}) and $j$ the inclusion
+morphism of $U$ into $X$. In \hyperrefext[IV][IV.subsec5.2]{5.2} one defined an ``\emph{extension by the empty set}'' functor from the category of sheaves
+of sets on $U$ to that of sheaves of sets on $X$. This
+functor $j_{!}$ is left adjoint to the restriction functor
+$j^{\ast}$.
+
+One again denotes by $j_{!}$ the functor from the category of
+sheaves of pointed sets on $U$ (\resp of sheaves of groups,
+\resp of sheaves of $j^{\ast}\Aa$-modules for
+$\Aa$ a sheaf of rings on $X$) to\pageoriginale the
+analogous category on $X$, left adjoint to the
+restriction functor $j^{\ast}$ (\hyperrefext[IV][IV.prop11.3.1]{11.3.1}). These three functors $j_{!}$ are
+compatible with the forgetful functors, from the category of Modules to
+that of Groups, and from the category of Groups to that of
+pointed Sets\footnote[1]{But not to that of
+Sets!}. If $i:F\rightarrow X$ is the inclusion of the closed complement of
+$U$, then $j^{\ast}j_{!}$ is (canonically isomorphic to) the identity
+and $i^{\ast}j_{!}$ is the constant functor with value the initial object
+(or final, here it amounts to the same thing). This moreover characterizes
+$j_{!}$. One deduces from it that the three functors $j_{!}$ under consideration are
+exact and inject into the corresponding functors $j_{\ast}$. One
+calls them \emph{extension by zero} functors. The formula
+$(j_1j_2)^{\ast}=j^{\ast}_2 j^{\ast}_1$ transposes into a
+transitivity isomorphism
+\[
+(j_1 j_2)_{!}=j_{1!}j_{2!}{\quoi}.
+\]
+The functors $j_{!}$ are compatible with base changes:
+
+\begin{enonce*}{Lemma 5.1.2}\etiquette[5.1.2]{XVII.lem5.1.2}
+Let $f:X\rightarrow Y$ be a morphism of topoi, $V$ an open of $Y$
+and $U$ its inverse image in $X$:
+\[
+\xymatrix{
+U \ar[rr]^{f'}  \ar[d]^{j'}& & V\ar[d]^{j}\\
+X \ar[rr]^{f}   && Y
+}
+\]
+There then exists one and only one base change isomorphism
+$f^{\ast}j_{!}\isomto j'_{!}{f'}^{\ast}$ making
+the diagram
+$$\etiquette[5.1.2.1]{XVII.eq5.1.2.1}
+\vcenter{
+\xymatrix{
+f^{\ast}j_{!}    \ar[r]^{\sim} \ar@{^{(}->}[d] & j'_{!}f'^{\ast} \ar@{^{(}->}[d]     \\
+f^{\ast}j_{\ast}  \ar[r]^{\alpha}&j'_{\ast}f'^{\ast},
+}}\leqno{(5.1.2.1)}
+$$
+commutative, where $\alpha$ is the base change arrow.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The\pageoriginale base change arrow
+$\varphi:j^{\ast}f_{\ast}\rightarrow f'_{\ast}{j'}^{\ast}$ is
+trivially an isomorphism. It transposes into a base change
+isomorphism $\varphi':j'_{!}{f'}^{\ast}\isomto
+f^{\ast}j_{!}$. To verify that the diagram \eqhyperref[XVII.eq5.1.2.1]{5.1.2.1} is
+commutative, it suffices to see that its restriction to $U$ is, which
+is trivial.
+\end{enonce*}
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[5.1.3]{XVII.subsubsec5.1.3}
+Under the hypotheses of \hyperref[XVII.subsubsec5.1.1]{5.1.1}, with $X$ ringed by a sheaf
+of rings $\Aa$, the functor $j_{!}$ on Modules is
+exact, hence passes trivially to the derived categories and defines a
+functor, again denoted $j_{!}$, from $D(U,j^{\ast}\Aa)$ to
+$D(X,\Aa)$. One again has transitivity isomorphisms
+$$\etiquette[5.1.3.1]{XVII.eq5.1.3.1}
+(j_1 j_2)!=j_{1!}j_{2!}{\quoi}.\leqno(5.1.3.1) % source misprint: (j_1 j_2)! for (j_1 j_2)_! (the ! is not a subscript)
+$$
+
+One again has, at the level of derived categories, an adjunction
+formula
+$$\etiquette[5.1.3.2]{XVII.eq5.1.3.2}
+\Hom_{D(X)}(j_{!}K,L)\isomto \Hom_{D(U)}
+(K,j^{\ast}L){\quoi}.\leqno(5.1.3.2)
+$$
+
+\subsubsection{}\etiquette[5.1.4]{XVII.subsubsec5.1.4}
+Let $f:X\rightarrow Y$ be a proper morphism, $\Aa$ a \emph{torsion} sheaf
+of rings on $Y$, and let us ring $X$ by the inverse image sheaf
+of rings of $\Aa$. Suppose that the
+dimension of the fibers of $f$ is bounded above by an integer $n$ (which is
+the case if $Y$ is quasi-compact). One knows then that for every
+sheaf of $f^{\ast}\Aa$-modules $F$ on $X$, the sheaves
+$R^{q}f_{\ast}F$ are zero for $q>2n$ (\hyperrefext[XII][XII.corbis5.3]{5.3 bis}). The functor
+$f_{\ast}$ therefore admits a derived functor (\hyperref[XVII.prop1.2.10]{1.2.10})
+\[
+Rf_{\ast}:D(X,f^{\ast}\Aa)\longrightarrow
+D(Y,\Aa){\quoi}.
+\]
+
+If\pageoriginale $f$ is the composite $gh$ of two proper
+morphisms, one has a transitivity formula
+$Rf_{\ast}=Rg_{\ast}Rh_{\ast}$, which one can as usual express
+in terms of cofibered categories (Scholium \hyperref[XVII.sch4.1.3]{4.1.3}).
+
+\subsubsection{}\etiquette[5.1.5]{XVII.subsubsec5.1.5}
+Let there be a commutative diagram of schemes
+$$\etiquette[5.1.5.1]{XVII.eq5.1.5.1}
+\vcenter{
+\xymatrix{
+U        \ar@{^{(}->}[r]_{j_1} \ar[d]^{g}      & X  \ar[d]^{f}\\
+V        \ar@{^{(}->}[r]_{j_2}       & Y,
+}}\leqno{(5.1.5.1)}
+$$
+in which $j_1$ and $j_2$ are open immersions and $f$, $g$
+proper morphisms whose fiber dimension is bounded above by an
+integer $n$. Let $\Aa$ be a torsion sheaf of rings on
+$Y$, and let us ring $U$, $V$ and $X$ by the inverse images of
+$\Aa$. By virtue of \eqhyperref[XVII.eq5.1.3.2]{5.1.3.2}, if $K\in D(U)$, defining an arrow
+$$\etiquette[5.1.5.2]{XVII.eq5.1.5.2}
+d:j_{2!}Rg_{\ast}K\longrightarrow Rf_{\ast}j_{1!}K\leqno{(5.1.5.2)}
+$$
+amounts to defining an arrow
+\[
+d':Rg_{\ast}K\longrightarrow j^{\ast}_2 Rf_{\ast}j_{1!}K{\quoi}.
+\]
+
+The fibered product $X'=V\times {}_YX$ fits into a commutative
+diagram
+$$\etiquette[5.1.5.3]{XVII.eq5.1.5.3}
+\vcenter{
+\xymatrix{
+U \ar@{^{(}->}[r]^{k} \ar[d]^{g} & X'  \ar@{^{(}->}[r]_{j'_2} \ar[d]^{f'}& X \ar[d]^{f}          &\\
+V         \ar@{=}[r] & V         \ar@{^{(}->}[r]_{j_2}  & Y   \rlap{,}
+}}\leqno{(5.1.5.3)}
+$$
+and,\pageoriginale trivially, one has $j^{\ast}_2Rf_{\ast}j_{1!}K\simeq
+Rf'_{\ast}(j'_2{}^\ast j_{1!}K)\simeq Rf'_{\ast}k_{!}K$.
+
+The arrow $k$ is a proper open immersion; one therefore has
+$k_{!}=k_{\ast}$, whence an isomorphism $Rf'_{\ast}k_{!}K\simeq
+Rf'_{\ast}k_{\ast}K\simeq Rg_{\ast}K$, which provides us with the sought
+isomorphism $d'$ and the morphism $d$. One sees moreover that the restriction
+of $d$ to $V$ is an isomorphism.
+
+\begin{enonce*}{Lemma 5.1.6}\etiquette[5.1.6]{XVII.lem5.1.6}
+The morphism \eqhyperref[XVII.eq5.1.5.2]{5.1.5.2} is an isomorphism.
+\end{enonce*}
+
+It remains to verify that the restriction of $d$ to $Y-V=F$ is an
+isomorphism. Let $X''=\fprod{X}{F}{Y}$ and let us apply the base
+change theorem for a proper morphism (\hyperref[XVII.thm4.3.1]{4.3.1}) to the cartesian square
+\[
+\xymatrix{
+X'' \ar[r]_{i'} \ar[d]^{f''}& X\ar[d]^{f}\\
+F   \ar[r]_{i}& Y\rlap{,}
+}
+\]
+for $\Aa'=i^{\ast}\Aa$ and $L=\Aa'[0]$. One
+finds:
+$i^{\ast}Rf_{\ast}j_{1!}K\simeq Rf''_{\ast}{i'}^{\ast}j_{1!}K\simeq
+Rf''_{\ast}0\simeq 0$, so that both sides of \eqhyperref[XVII.eq5.1.5.2]{5.1.5.2} are
+zero outside $U$ and $d$ is an isomorphism. % source misprint: "outside U" where the two sides live on Y (V is meant)
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[5.1.7]{XVII.subsubsec5.1.7}
+Let $S$ be a scheme ringed by a torsion sheaf of rings
+$\Aa$. For every $S$-scheme $\varphi:X\rightarrow S$, one sets
+$\Aa_X=\varphi^{\ast}\Aa$. Let us place ourselves in the category $(S)$ of
+quasi-compact quasi-separated $S$-schemes and of
+$S$-compactifiable morphisms (\hyperref[XVII.subsec3.2]{3.2}). By virtue of
+\hyperref[XVII.prop3.2.3]{3.2.3}, this category, the subcategory $(S,i)$ of
+open immersions, and the subcategory $(S,p)$ of proper
+morphisms satisfy the hypotheses \hyperref[XVII.subsubsec3.2.4]{3.2.4}.
+
+We\pageoriginale propose to apply the theory \hyperref[XVII.prop3.3.2]{3.3.2} to the following
+data (notation of \hyperref[XVII.subsubsec3.3.1]{3.3.1})
+
+\begin{itemize}
+\item[$\alpha$)] $F(X)=D(X,\Aa_X)$ for $\varphi:X\rightarrow
+S$ in $S$:
+\begin{itemize}
+\item[(i)] For $p:X\rightarrow Y$ proper, one takes for the functor
+$p_{\ast}$ the functor $Rp_{\ast}$.
+
+\item[(ii)] One uses the usual transitivity isomorphisms
+$R(pq)_{\ast}=Rp_{\ast}Rq_{\ast}$.
+
+\item[${\rm(i')}$] For an open immersion $i:X\rightarrow Y$, one
+takes for the functor $i_{\ast}$ the functor $i_{!}$.
+
+\item[${\rm(ii')}$] One uses the transitivity isomorphisms
+\eqhyperref[XVII.eq5.1.3.1]{5.1.3.1}.
+
+\item[${\rm(iii)}$] For every commutative diagram \eqhyperref[XVII.eq5.1.5.1]{5.1.5.1} one takes
+for the isomorphism $d$ the isomorphism \eqhyperref[XVII.eq5.1.5.2]{5.1.5.2}.
+\end{itemize}
+\end{itemize}
+
+One verifies the conditions (a) (b) (c) ${\rm(a')}$ ${\rm(b')}$
+${\rm(c')}$ of \hyperref[XVII.prop3.3.2]{3.3.2}, which proves point (a) of:
+
+\begin{enonce*}{Theorem 5.1.8}\etiquette[5.1.8]{XVII.thm5.1.8}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item In the category $(S)$ defined in \hyperref[XVII.subsubsec5.1.7]{5.1.7}, one can in one, and
+essentially only one, way define for every arrow
+$f:X\rightarrow Y$ a functor
+\[
+Rf_{!}:D(X,\Aa_X)\longrightarrow D(Y,\Aa_Y){\quoi},
+\]
+and for every composite morphism
+$f=gh:X\xrightarrow{h}Y\xrightarrow{g}Z$ transitivity
+isomorphisms $c_{g,h}$ between $Rf_{!}$ and $Rg_{!}$ $Rh_{!}$ in such a way
+that
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item The $c_{f,g}$ satisfy the ``cocycle condition''
+\[
+(c_{f,g}\ast Rh_{!})\circ c_{fg,h}=(Rf_{!}\ast c_{g,h})\circ
+c_{f,gh}{\quoi}.
+\]
+
+\item When one restricts to proper morphisms (\resp to
+open immersions) one recovers the variance theory
+\hyperref[XVII.subsubsec5.1.4]{5.1.4} (\resp~\hyperref[XVII.subsubsec5.1.3]{5.1.3}).
+
+\item For\pageoriginale every diagram \eqhyperref[XVII.eq5.1.5.1]{5.1.5.1}, the isomorphism
+$d$ \eqhyperref[XVII.eq5.1.5.2]{5.1.5.2} is the composite isomorphism $c_{f,j_1} \circ c^{-1}_{j_2,g}$.
+\end{enumerate}
+
+\item The functors $Rf_{!}$ are ``way out'' \emph{\cite[I 7]{RD}} and
+triangulated.
+\end{enumerate}
+\end{enonce*}
+
+Every functor $Rf_{!}$ is the composite of a functor $Rg_{\ast}$, for $g$
+proper with quasi-compact target, hence with fibers of bounded dimension, and
+of a functor $j_{!}$ for $j$ an open immersion. These functors are
+way out and triangulated, hence so is $Rf_{!}$.
+
+\setcounter{subsubsection}{8}
+\paragraph{}\etiquette[5.1.8.1]{XVII.par5.1.8.1}
+
+The transitivity isomorphisms \hyperref[XVII.thm5.1.8]{5.1.8} (a) are often used via
+the spectral sequence ``of composite functors'' deduced from them,
+valid for $K\in \Ob D(X,\Aa_X)$:
+$$\etiquette[5.1.8.2]{XVII.eq5.1.8.2}
+E^{pq}_2=R^{p}g_! R^{q}h_{!}(K)\Longrightarrow
+R^{p+q}f_{!}(K){\quoi}.\leqno{(5.1.8.2)}
+$$
+
+To obtain it, one notes that by \hyperref[XVII.thm5.1.8]{5.1.8} b) and \textsc{Verdier}
+\cite{V2}, for every
+$L\in \Ob D(Y,\Aa_Y)$, one has a spectral sequence
+$$\etiquette[5.1.8.3]{XVII.eq5.1.8.3}
+E^{pq}_2=R^{p} g_!(ℋ^{q}(L))\Longrightarrow
+R^{p+q}g_!(L){\quoi},\leqno{(5.1.8.3)}
+$$
+and \eqhyperref[XVII.eq5.1.8.2]{5.1.8.2} is the special case of \eqhyperref[XVII.eq5.1.8.3]{5.1.8.3} for $L=Rh_{!}K$.
+
+\begin{enonce*}{Definition 5.1.9}\etiquette[5.1.9]{XVII.def5.1.9}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item One calls ``\emph{total direct image functors with proper
+support}'' the functors constructed in \hyperref[XVII.thm5.1.8]{5.1.8}. One will omit
+the adjective ``total'' when there is no risk of
+confusion.
+
+\item One calls the composite functor $\Hh^{q}\circ Rf_{!}$ the
+$q$-th \emph{direct image functor with
+proper support,} and one denotes it by $R^{q}f_{!}$.
+
+\item If $X$ is a scheme over a separably closed field $k$,
+embeddable in a proper scheme over $k$, one identifies sheaves of
+modules on\pageoriginale $\Spec (k)$ with ordinary modules, and one denotes
+the functor $R^{q}f_{!}$ by one of the notations $H^{q}_c(X,\quad)$,
+$H^{q}_{!}(X,\quad)$, or simply $H^{q}_c(\quad)$ if there is no danger
+of confusion. One then calls it ``$q$-th \emph{hypercohomology
+group with proper support}'', or ``$q$-th \emph{cohomology group with proper support}'' if one
+applies it to a complex reduced to degree $0$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{9}
+\setcounter{paragraph}{0}
+\paragraph{}\etiquette[5.1.9.1]{XVII.par5.1.9.1}
+The notation $Rf_{!}$ is abusive in that \emph{the functor $Rf_{!}$
+is not the right derived functor of the functor $f_{!}$} which will be defined in
+\hyperref[XVII.def6.1.2]{6.1.2}. Some prefer the notation $R_{!}f$.
+
+\subsubsection{}\etiquette[5.1.10]{XVII.subsubsec5.1.10}
+The ingredients in the proof of \hyperref[XVII.thm5.1.8]{5.1.8} are the
+proper base change theorem
+and the identity between $j_{\ast}$ and $j_{!}$
+when $j$ is a proper open immersion. This allows one to state
+various variants of \hyperref[XVII.thm5.1.8]{5.1.8}; we leave to the reader the task of
+giving them a precise meaning and of verifying them.
+
+\begin{enonce*}{Variant 5.1.11}\etiquette[5.1.11]{XVII.var5.1.11}
+In the category $(S)$, one can in one, and essentially only one,
+way define for every arrow $f:X\rightarrow Y$ a functor
+$f_{!}$ from the category of sheaves of pointed sets on $X$ to
+the category of sheaves of pointed sets on $Y$ and for every
+composite morphism $f=gh$ transitivity isomorphisms satisfying
+conditions {\rm (i) (ii) (iii)} analogous to those of \hyperref[XVII.thm5.1.8]{5.1.8}.
+\end{enonce*}
+
+See \hyperref[XVII.def6.1.2]{6.1.2} for a direct description of this functor.
+
+\begin{enonce*}{Variant 5.1.12}\etiquette[5.1.12]{XVII.var5.1.12}
+One\pageoriginale can, for every compactifiable morphism
+$f:X\rightarrow Y$, define a functor $R^{1}f_{!}$ from the category
+of sheaves of \iInd-finite groups on $X$ to the category of
+sheaves of pointed sets on $Y$, with, for every
+compactification $f=\bar{f}j$ of $f$, an isomorphism
+$R^{1}f_{!}\simeq R^{1}\bar{f}_{\ast}\circ f_{!}$. % source misprint: f_! for j_! in R^1\bar f_* \circ f_!
+\end{enonce*}
+
+No transitivity formula is postulated here; the only problem is
+to show that the functor $R^{1}f_{!}$ does not depend on the
+chosen compactification of $f$. Let $p:(\bar{f}_1, i_{1})\rightarrow
+(\bar{f}_{2}, i_{2})$ be a morphism of compactifications, \ie a
+diagram
+$$\etiquette[5.1.12.1]{XVII.eq5.1.12.1}
+\vcenter{
+\xymatrix{
+X   \ar[rr]^{i_1} \ar[rrd]^{i_2} \ar[dd]_{f}& & \bar{X}_1 \ar[d]^{p}\\
+    & &  \bar{X}_2 \ar[lld]^{\bar{f}_2}\\
+Y   & & .
+}}\leqno{(5.1.12.1)}
+$$
+where $\bar{f}_{1}=\bar{f}_2\circ p$, $p$ being proper. If $G$ is a
+sheaf of groups on $X$, one has an exact sequence of pointed
+sets (with $\alpha$ injective)
+\[
+0\rightarrow
+R^{1}\bar{f}_{2\ast}(p_{\ast}i_{1!}G)\xrightarrow{\alpha}R^{1}\bar{f}_{1\ast}(i_{1!}G)\rightarrow
+\bar{f}_{2\ast}R^{1}p_{\ast}(i_{1!}G){\quoi},
+\]
+and an arrow from $i_{2!}G$ to $p_{\ast}i_{1!}G$, whence by
+composition an arrow $\beta$ from $R^{1}\bar{f}_{2\ast}i_{2!}G$ to
+$R^{1}\bar{f}_{1\ast}i_{1!}G$. Reasoning as in \hyperref[XVII.par3.3.2.1]{3.3.2.1}, one sees that the
+problem is to prove that this arrow is always an isomorphism
+when $G$ is \iInd-finite.
+
+If\pageoriginale one applies the proper base change theorem
+to $p$ and to the sheaf of sets $i_{1!}G$, one verifies that
+$p_{\ast}i_{1!}G=i_{2!}G$, whence the exact sequence
+\[
+0\rightarrow R^{1}
+\bar{f}_{2\ast}(i_{2!}G)\xrightarrow{\beta}R^{1}\bar{f}_{1\ast}(i_{1!}G)\rightarrow
+\bar{f}_{2\ast}R^{1}p_{\ast}i_{1!}G{\quoi}.
+\]
+The arrow $\beta$ is injective (since $\alpha$ is). If one applies
+the proper base change theorem to $p$ and to the sheaf of
+groups $G$, assumed \iInd-finite, one finds that
+$R^{1}p_{\ast}i_{1!}G=0$. Hence $\beta$ is an epimorphism, which
+completes the proof of \hyperref[XVII.var5.1.12]{5.1.12}.
+
+\begin{enonce*}{Definition 5.1.13}\etiquette[5.1.13]{XVII.def5.1.13}
+For every site $X$, one denotes by $D_{\tors}(X)$ the full
+subcategory of the derived category of the category of abelian sheaves
+on $X$, formed by the complexes whose cohomology sheaves are
+torsion.
+\end{enonce*}
+
+\begin{enonce*}{Variant 5.1.14}\etiquette[5.1.14]{XVII.var5.1.14}
+In the category $(S)$, one can in one, and essentially only one,
+way define for every arrow $f:X\rightarrow Y$ a triangulated
+and ``way out'' functor \emph{\cite[I 7]{RD}}
+\[
+Rf_{!}:D^{+}_{\tors}(X)\longrightarrow D^{+}_{\tors}(Y)
+\]
+and for every composite morphism $f=gh$ transitivity
+isomorphisms satisfying conditions \mbox{\rm (i) (ii) (iii)}
+analogous to those of \hyperref[XVII.subsubsec5.1.4]{5.1.4}. % source misprint: 5.1.4 where 5.1.8 is meant (corrected in 5.1.11 but not here)
+\end{enonce*}
+
+\begin{enonce*}{Variant 5.1.15}\etiquette[5.1.15]{XVII.var5.1.15}
+Let us place ourselves in the category of $S$-schemes ringed by
+torsion sheaves, the arrows being the morphisms of ringed
+schemes inducing (\hyperref[XVII.subsec0.8]{0.8}) an $S$-compactifiable morphism of
+schemes. For every arrow
+\[
+f:(X,\Aa)\longrightarrow (Y,\Bb),
+\]
+let\pageoriginale $Rf_{!}$ be the composite of the forgetful functor from the category of
+$\Aa$-modules to that of $f^{-1}\Bb$-modules, and
+of $Rf_{!}$. These functors enjoy the variance properties of the
+usual functors $Rf_{!}$.
+\end{enonce*}
+
+One will note however that the notation $Rf_{!}$ is reasonable here only
+if $\Aa$ is finite over $f^{-1}\Bb$, as one
+realizes by taking $X=Y=\Spec(k)$, $k$ algebraically closed.
+
+\setcounter{subsubsection}{15}
+\subsubsection{}\etiquette[5.1.16]{XVII.subsubsec5.1.16}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $j:U\rightarrow
+X$ an open of $X$, $i:F\rightarrow X$ the closed complement,
+$\Aa_S$ a torsion sheaf of rings on $S$,
+$\Aa_X$ its inverse image on $X$ and $K\in \Ob
+D(X,\Aa_X)$.
+
+The exact sequence of complexes
+\[
+0\longrightarrow j_{!}j^{\ast}K\longrightarrow K\longrightarrow
+i_{!}i^{\ast}K\longrightarrow 0
+\]
+gives rise to a distinguished triangle in $D(X,\Aa_X)$
+\textsc{Verdier} \cite[II 1.1.5]{CD}. Its image under $Rf_{!}$ is a distinguished triangle
+(\hyperref[XVII.thm5.1.8]{5.1.8} (b))
+$$\etiquette[5.1.16.1]{XVII.eq5.1.16.1}
+R(fj)_{!}j^{\ast}K\longrightarrow Rf_{!}K\longrightarrow
+R(fi)_{!}i^{\ast}K\longrightarrow R(fj)_{!}j^{\ast}K[1]\ldots\leqno{(5.1.16.1)}
+$$
+which defines a long exact cohomology sequence
+$$\etiquette[5.1.16.2]{XVII.eq5.1.16.2}
+\ldots \to R^{q}(fj)_{!}j^{\ast}K\rightarrow
+R^{q}f_{!}K\rightarrow R^{q}(fi)_{!}i^{\ast}K \xrightarrow{j} R^{q+1}(fj)_{!}j^{\ast}K\rightarrow\ldots.\leqno{(5.1.16.2)}
+$$
+
+In the special case where $S$ is the spectrum of a separably
+closed field and where $K$ is reduced to a sheaf $𝒢$ placed in degree $0$, the
+sequence \eqhyperref[XVII.eq5.1.16.2]{5.1.16.2} reads
+$$\etiquette[5.1.16.3]{XVII.eq5.1.16.3}
+\ldots H^{q}_c(U,𝒢)\rightarrow H^{q}_c (X,𝒢)\rightarrow
+H^{q}_c(F,𝒢)\xrightarrow{j} H^{q+1}_c(U,𝒢)\ldots\leqno{(5.1.16.3)}
+$$
+
+\subsubsection{}\etiquette[5.1.17]{XVII.subsubsec5.1.17}
+
+Let\pageoriginale there be a diagram of $S$-compactifiable schemes
+\[
+\xymatrix{
+X \ar[rr]^{u} \ar[rd]_{f}& & Y\ar[ld]^{g}\\
+  & S &,
+}
+\]
+with $u$ \emph{proper}. One rings $X$ and $Y$ by the inverse image
+of a torsion sheaf of rings $\Aa_S$ on $S$. For $K\in
+D(Y,\Aa_Y)$, the obvious (adjunction) arrow $K\rightarrow
+Ru_{\ast}u^{\ast}K$ defines, by application of the functor $Rg_{!}$, an
+arrow
+$$\etiquette[5.1.17.1]{XVII.eq5.1.17.1}
+u^{\ast}:Rg_{!}K\longrightarrow
+Rg_{!}Ru_{\ast}u^{\ast}K=Rg_{!}Ru_{!}u^{\ast}K\simeq Rf_{!}u^{\ast}K\leqno(5.1.17.1)
+$$
+(\emph{contravariance of cohomology with proper support with respect to} proper
+\emph{morphisms}).
+
+For $S$ the spectrum of an algebraically closed field and $K$ reduced to a
+sheaf $𝒢$ placed in degree $0$, this arrow reads
+$$\etiquette[5.1.17.2]{XVII.eq5.1.17.2}
+u^{\ast}:H^{q}_c(Y,𝒢)\longrightarrow H^{q}_c(X,𝒢)\leqno(5.1.17.2)
+$$

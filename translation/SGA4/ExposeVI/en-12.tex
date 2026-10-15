@@ -1,0 +1,470 @@
+\subsection{Structure of the sheaves of a filtered projective limit
+  of topoi}\etiquette[8.5]{VI.subsec8.5}
+
+\subsubsection{}\etiquette[8.5.1]{VI.subsubsec8.5.1}
+
+In this number, $F = (F_i)_{i \in I}$ is a fibered $𝒰$-topos over a
+small cofiltered category $I$. One chooses a bisplitting (\hyperref[VI.subsubsec7.1.4]{7.1.4}) of
+$F$, \ie for every $f \in \text{Fl}(I) : i \to j$ one chooses morphisms
+of topoi $f. : F_i \to F_j$ such that $f^{\ast} : F_j \to F_i$ is the
+inverse image functor for the fibered structure. One then has canonical
+isomorphisms $c_{f, g}$ having a cocycle
+property (\hyperref[VI.subsubsec7.1.3]{7.1.3}). One denotes by $\underleftarrow{F}$ the projective limit of the
+fibered topos $F$ (\hyperref[VI.thm8.2.3]{8.2.3}) and for every $i \in \ob I$, one denotes by
+\begin{equation*}
+\mu_i : \underleftarrow{F} \to F_i{\quoi},\tag{8.5.1.1}
+\end{equation*}\etiquette[8.5.1.1]{VI.eq8.5.1.1}
+the canonical morphism (\hyperref[VI.subsubsec8.1.3]{8.1.3}). One denotes by $\Top(F)$ the total topos of
+$F$ (7.4.3,3). By \hyperref[VI.thm8.2.9]{8.2.9}, the canonical functor $F \to
+\underrightarrow{F}$ defines a morphism of topoi
+\begin{equation*}
+Q : \underleftarrow{F} \to \Top(F){\quoi}.\tag{8.5.1.2}
+\end{equation*}\etiquette[8.5.1.2]{VI.eq8.5.1.2}
+The topos $F$ is identified with $\Hhom_{\Cart /I^{\circ}} (I^{\circ}, F')$ % source misprint: $F$ for $\underleftarrow{F}$
+(\hyperref[VI.thm8.2.9]{8.2.9}) and the
+topos $\Top(F)$ is identified with $\Hhom_{I^{\circ}}(I^{\circ}, F')$ (\hyperref[VI.prop7.4.7]{7.4.7}). These
+identifications being made, the morphism $Q$ is none other than the
+embedding morphism of $\Hhom_{\cart/I^{\circ}}(I^{\circ}, F')$ into
+$\Hhom_{I^{\circ}}(I^{\circ}, F')$
+(\hyperref[VI.thm8.2.9]{8.2.9}) and for every object $M$ of $F$, one has % source misprint: $M$ of $F$ for $M$ of $\underleftarrow{F}$
+\begin{equation*}
+Q_{\ast} (M) = (i \to \mu_{i\ast}(M)){\quoi}.\tag{8.5.1.3}
+\end{equation*}\etiquette[8.5.1.3]{VI.eq8.5.1.3}
+By 7.4.3.4, one has for every $i \in \ob I$ a morphism of topoi
+\begin{equation*}
+\alpha_i : F_i \to \Top(F){\quoi}.\tag{8.5.1.4}
+\end{equation*}\etiquette[8.5.1.4]{VI.eq8.5.1.4}
+The diagram\pageoriginale
+\[\vcenter{
+\xymatrix@R=1.25cm{
+{\underleftarrow{F}}  \ar[rr]^{\mu_i}\ar[rd]_{Q}&                 &F_i\ar[ld]^{\alpha_i}\\
+                                   &  \Top(F)      &
+}}\leqno{(8.5.1.5)}
+\]\etiquette[8.5.1.5]{VI.eq8.5.1.5}
+is not commutative in general (even up to isomorphism). But one has,
+by definition of the morphisms involved, a canonical isomorphism
+\begin{equation*}
+\alpha^{\ast}_i Q_{\ast} \simeq \mu_{i\ast}\tag{8.5.1.6}{\quoi}.
+\end{equation*}\etiquette[8.5.1.6]{VI.eq8.5.1.6}
+When $i$ is a \emph{final object} of $I$, $\alpha_i$ is an
+embedding admitting a retraction $\beta_i : \Top(F) \to F_i$
+(\hyperref[VI.lem7.4.12]{7.4.12}) and the diagram
+\[\vcenter{
+\xymatrix@R=1.25cm{
+F  \ar[rr]^{\mu_i}\ar[rd]_{Q}&                 &F_i\ar[ld]^{\beta_i}\\
+                                   &  \Top(X)      &       ,
+}}\leqno{(8.5.1.7)}
+\]\etiquette[8.5.1.7]{VI.eq8.5.1.7}% source misprint: $F$ for $\underleftarrow{F}$ and $\Top(X)$ for $\Top(F)$ in (8.5.1.7); the arrow $\beta_i$ is drawn from $F_i$ to the total topos
+is commutative up to canonical isomorphism.
+
+\begin{enonce*}{Proposition 8.5.2}\etiquette[8.5.2]{VI.prop8.5.2}
+Let $j \mapsto M_j$ be an object of $\Top(F)$. There exists a
+functorial isomorphism
+\begin{equation*}
+Q^{\ast} (j \mapsto M_j)\simeq \mathop{\varinjlim}_{I^{\circ}}
+\mu_{\ast}^j M_{j}{\quoi}.\tag{8.5.2.1}
+\end{equation*}\etiquette[8.5.2.1]{VI.eq8.5.2.1}% source misprint: $\mu_{\ast}^j$ for $\mu_j^{\ast}$
+\end{enonce*}
+\noindent
+An object of $\Top(F)$ (\hyperref[VI.subsubsec7.1.3]{7.1.3}) consists of the data of a map
+$j \mapsto M_j$, $M_j \in \ob F_j$, and of the data, for every
+morphism $f : i \to j$, of a morphism
+\begin{equation*}
+\beta_f : M_j \to f_{\ast} M_i\tag{8.5.2.2}
+\end{equation*}\etiquette[8.5.2.2]{VI.eq8.5.2.2}
+or, equivalently by adjunction, of a morphism
+\begin{equation*}
+\beta'_f:  f^{\ast} M_j \to M_i{\quoi},\tag{8.5.2.3}
+\end{equation*}\etiquette[8.5.2.3]{VI.eq8.5.2.3}
+the morphisms $\beta'_f$ being subject to the condition that for every
+pair of composable morphisms $i \xrightarrow{f} j \xrightarrow{g}
+k$, the following diagram is commutative:
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.5cm{
+f^{\ast}g^{\ast}M_k    \ar[r]^{f^{\ast}\beta'_g} \ar@{-}[d]_{c^{\ast} g,f}&
+f^{\ast}M_j \ar@{->}[d]^{\beta'_f}\\
+(gf)^{\ast}M_k         \ar[r]^{\beta'_{gf}}      & M_i
+}}\leqno{(8.5.2.4)}
+\]\etiquette[8.5.2.4]{VI.eq8.5.2.4}
+Recall\pageoriginale moreover \eqhyperref[VI.eq8.1.3.1]{8.1.3.1.} that for every morphism $f :
+i \to j$, one has an isomorphism $b_f : f. \mu_i \xrightarrow{\sim} \mu_j$, and that
+for every pair of composable morphisms $i \xrightarrow{f} j
+\xrightarrow{g} k$, one has a commutative diagram:
+\[
+\xymatrix@C=2cm@R=1.25cm{
+g\bigdot f\bigdot \mu_i  \ar[r]^{c_{g,f}} \ar[d]^{g\bigdot (b_f)}&
+(gf) \bigdot \mu_i \ar[d]^{b_{gf}}\\
+g \bigdot \mu_j  \ar[r]^{b_g} & \mu_k
+}\leqno{(8.5.2.5)}
+\]\etiquette[8.5.2.5]{VI.eq8.5.2.5}
+Now let $f : i \to j$ be a morphism of $I$. Let us denote by
+\begin{equation*}
+t_f : \mu^{\ast}_j (M_j) \to \mu_i^{\ast} (M_i)\tag{8.5.2.6}
+\end{equation*}\etiquette[8.5.2.6]{VI.eq8.5.2.6}
+the composite morphism $\mu^{\ast}_j (M_j)\xrightarrow{b^{\ast}_f}
+\mu^{\ast}_j(f^{\ast}(M_j)) \xrightarrow{\mu^{\ast}_i(\beta'_f)}
+\mu^{\ast}_i(M_i)$. % source misprint: $\mu^{\ast}_j(f^{\ast}(M_j))$ for $\mu^{\ast}_i(f^{\ast}(M_j))$
+We leave to the reader the task of verifying that the commutativity of the
+diagrams \eqhyperref[VI.eq8.5.2.4]{8.5.2.4}) and (\eqhyperref[VI.eq8.5.2.5]{8.5.2.5}
+implies that for every pair of
+composable morphisms $i \to j \to k$, one has
+\begin{equation*}
+t_f t_g = t_{gf}{\quoi}.\tag{8.5.2.7}
+\end{equation*}\etiquette[8.5.2.7]{VI.eq8.5.2.7}
+Consequently one has defined a functor $I^{\circ} \to \underleftarrow{F}$
+of which one can
+consider the inductive limit $\varinjlim_{I^{\circ}}
+\mu^{\ast}_i (M_i)$. Now let $N$ be an object of $\underleftarrow{F}$. One has
+\begin{equation*}
+\Hom(\varinjlim_{I^{\circ}} \mu^{\ast}_i (M_i), N) \simeq
+\varprojlim_{I^{\circ}} \Hom (\mu^{\ast}_i (M_i), N){\quoi},\tag{8.5.2.8}
+\end{equation*}\etiquette[8.5.2.8]{VI.eq8.5.2.8}
+whence, by adjunction, an isomorphism
+\begin{equation*}
+\Hom(\varinjlim_{I^{\circ}} \mu^{\ast}_i (M_i), N) \simeq
+\varprojlim_{I^{\circ}} \Hom_{F_i} (M_i, \mu_{i \ast} (N)){\quoi}.\tag{8.5.2.9}
+\end{equation*}\etiquette[8.5.2.9]{VI.eq8.5.2.9}
+One\pageoriginale proposes to interpret the right-hand side of
+\eqhyperref[VI.eq8.5.2.9]{8.5.2.9}. For this, let us denote, for every morphism $f : i \to
+j$, by
+$$
+d_f : \Hom_{F_i}(M_i), \mu_{i\ast}(N)) \to \Hom_{F_j} (M_j, % source misprint: stray parenthesis after $M_i$
+\mu_{j\ast} (N)){\quoi}.
+$$
+the transition morphism of the projective system which appears in
+\eqhyperref[VI.eq8.5.2.9]{8.5.2.9}). It follows from the definition of the morphisms $t_f$ (\eqhyperref[VI.eq8.5.2.6]{8.5.2.6}
+that the map $d_f$ associates to a morphism
+$$
+u_i : M_i \to \mu_{i\ast}(N)
+$$
+the morphism
+$$
+d_F(u_i) : M_{j} \to \mu_{j\ast}(N){\quoi},
+$$% source misprint: $d_F$ for $d_f$
+obtained by composing the morphisms
+$$
+M_j \xrightarrow{\beta_f} f_{\ast}(M_i) \xrightarrow{f_{\ast} (u_i)}
+f_{\ast} \mu_{i\ast} (N) \xrightarrow{b_f} \mu_{j\ast} (N){\quoi}.
+$$
+Consequently an element of the right-hand side of \eqhyperref[VI.eq8.5.2.9]{8.5.2.9} is interpreted
+as a family of morphisms $u_i : M_{i} \to \mu_{i\ast} (N)$, $i
+\in \ob I$, such that for every $f : i \to j$, the diagram
+\[
+\xymatrix@C=2cm@R=1.25cm{
+M_j  \ar[r] \ar[d]_{u_j}& f_{\ast}(M_i) \ar[d]^{f_{\ast}(u_i)}\\
+\mu_{j\ast}(N)  \ar[r]^{\sim} & f_{\ast}\mu_{i\ast}(N)
+}
+\]
+is commutative, that is to say as a morphism from the section $(i
+\mapsto M_i) \in \Hhom_{I^{\circ}} (I^{\circ}, F')$ to the
+section $Q_{\ast}(N)$. One therefore has a functorial isomorphism
+$$
+\Hom(\varinjlim_{I^{\circ}} \mu_{i\ast} (M_i), N))
+\simeq \Hom((i \mapsto M_i), Q_{\ast}(N)){\quoi};
+$$% source misprint: $\mu_{i\ast}$ for $\mu^{\ast}_i$, and an extra closing parenthesis
+whence the proposition by adjunction.
+
+\begin{enonce*}{Proposition 8.5.3}\etiquette[8.5.3]{VI.prop8.5.3}
+If for every $f : i \to j \in \text{\rm Fl}(I)$ the functors
+$f_{\ast} : F_i \to F_j$ commute with small filtered inductive limits, one has, for every
+section $(i \mapsto M_i) \in \Hom_I^{\circ}(I^{\circ}, F')$: % source misprint: $\Hom_I^{\circ}$ for $\Hom_{I^{\circ}}$
+\begin{equation*}
+Q_{\ast} Q^{\ast} (i \mapsto M_i) \simeq i \mapsto
+\varinjlim_{f : j \to i} f_{\ast} M_j{\quoi}.\tag{8.5.3.1}
+\end{equation*}\etiquette[8.5.3.1]{VI.eq8.5.3.1}
+\end{enonce*}
+
+\noindent We\pageoriginale leave to the reader the task
+of making explicit, in terms of the $\beta_f$ \eqhyperref[VI.eq8.5.2.2]{8.5.2.2} and of the $c_{f,
+g}$ (\hyperref[VI.subsubsec8.5.1]{8.5.1}), the transition morphisms of the
+inductive systems $(f : j \to i) \mapsto f_{\ast}(M_j)$ and the
+transition morphisms of the section $i \mapsto \varinjlim_{f : j
+\to i} f_{\ast} M_{i}$. Since the functors $f_{\ast}$ commute with % source misprint: $f_{\ast} M_{i}$ for $f_{\ast} M_{j}$
+filtered inductive limits, the section $i\mapsto
+\varinjlim_{f:j\to i} f_{\ast}M_{j}$ is cartesian. Moreover one has
+a natural morphism $u$ from $(i \mapsto M_i)$ to the section $(i
+\mapsto \varinjlim_{f
+  : j \to i}f_{\ast} M_j)$, and it is clear that every morphism from $(i
+\mapsto M_i)$ to a cartesian section factors in a
+unique way through $u$, whence the isomorphism \eqhyperref[VI.eq8.5.3.1]{8.5.3.1}.
+
+\begin{enonce*}{Corollary 8.5.4}\etiquette[8.5.4]{VI.cor8.5.4}
+Under the hypotheses of \hyperref[VI.prop8.5.3]{8.5.3} the functor $Q_{\ast}$ commutes with
+small filtered inductive limits.
+\end{enonce*}
+
+Let $\alpha \mapsto N^{\alpha}$ be a small filtered inductive system of
+$\underleftarrow{F}$. Set $M^{\alpha} = Q_{\ast} (N^{\alpha})$, so
+that $M^{\alpha}$ is a section $i \mapsto M^{\alpha}_i$. One has
+$N^{\alpha} \simeq Q^{\ast} Q_{\ast} (N^{\alpha})$ and since $Q^{\ast}$
+commutes with inductive limits, one has
+$\varinjlim_{\alpha}{N^{\alpha}}\simeq Q^{\ast}
+(\varinjlim_{\alpha}{M^{\alpha}})$. The inductive
+limits in $\Top(F) = \Hom_{I^{\circ}}(I^{\circ}, F')$ are
+computed fiber by
+fiber. One therefore has $\varinjlim_{\alpha} {M} \simeq % source misprint: $\varinjlim_{\alpha} {M}$ for $\varinjlim_{\alpha} {M}^{\alpha}$
+(i \mapsto \varinjlim_{\alpha}
+{M^{\alpha}_{i}})$. By virtue of \eqhyperref[VI.eq8.5.3.1]{8.5.3.1}, one has
+$$
+Q_{\ast} (\varinjlim_{\alpha} {N}^{\alpha}) \simeq Q_{\ast}
+Q^{\ast} (\varinjlim_{\alpha} {M}^{\alpha}) \simeq i \mapsto
+\varinjlim_{f : j \to i} f_{\ast}
+(\varinjlim_{\alpha} {M}^{\alpha}_j){\quoi}.
+$$
+Since the functors $f_{\ast}$ commute with filtered inductive
+limits, it follows that:
+$$
+Q_{\ast} (\varinjlim_{\alpha} {N}^{\alpha}) \simeq i \mapsto
+\varinjlim_{f: j\to i} \varinjlim_{\alpha} f_{\ast}
+(M^{\alpha}_j) \simeq i \mapsto \varinjlim_{\alpha} \varinjlim_{f:
+  j\to i} f_{\ast}
+(M^{\alpha}_j) \simeq \varinjlim_{\alpha} Q_{\ast} (N^{\alpha}){\quoi}.
+$$
+
+\begin{enonce*}{Corollary 8.5.5}\etiquette[8.5.5]{VI.cor8.5.5}
+If the functors $f_{\ast} : F_{i} \to F_{j}$ commute with small
+filtered inductive limits, one has, for every object $i$ of $I$ and
+for every $M_i \in \ob F_i$
+\begin{equation*}
+\mu_{i\ast} \mu_{i}^{\ast} (M_i) \simeq \varinjlim_{f : j \to
+      i} f_{\ast} f^{\ast}(M_i){\quoi}.\tag{8.5.5.1}
+\end{equation*}\etiquette[8.5.5.1]{VI.eq8.5.5.1}
+\end{enonce*}
+\noindent
+After making the base change $I/i \to I$, one may assume that
+$i$ is a final object of $I$ (\hyperref[VI.lem8.2.1]{8.2.1}). The morphism $\mu_{i} :
+\underleftarrow{F} \to F_i$ is then the composite
+of\pageoriginale the morphisms (\hyperref[VI.thm8.2.9]{8.2.9}) and (\hyperref[VI.lem7.4.12]{7.4.12}):
+\begin{align*}
+Q &: \underleftarrow{F} \to F^{\sim}{\quoi},\\
+\beta_i &: (\alpha_{i!}, \alpha^{\ast}_i) : F^{\sim} \to F_i{\quoi}.
+\end{align*}
+One therefore has $\mu_i^{\ast} (M_i) \simeq Q^{\ast} \beta_i^{\ast} (M_i)$,
+where $\beta_i^{\ast} (M_i)$ is the section $(f : i \to j) \mapsto
+f^{\ast}(M_i)$ whose transition morphisms are deduced from the
+$c_{f,g}$. The assertion then follows from \hyperref[VI.prop8.5.3]{8.5.3}.
+
+\begin{enonce*}{Corollary 8.5.6}\etiquette[8.5.6]{VI.cor8.5.6}
+Under the hypotheses of \hyperref[VI.cor8.5.5]{8.5.5}, the functors
+$$
+\mu_{i\ast} : \underleftarrow{F} \to F_i
+$$
+commute with filtered inductive limits.
+\end{enonce*}
+
+The functor $\mu_{i\ast}$ is the composite of the functor $Q_{\ast}$, which
+commutes with filtered inductive limits, and of the functor ``restriction to the fiber at $i$'', which commutes with inductive limits.
+
+\begin{enonce*}{Corollary 8.5.7}\etiquette[8.5.7]{VI.cor8.5.7}
+Under the hypotheses of \hyperref[VI.prop8.5.3]{8.5.3}, let $i$ be an object of $I$ and $X$ an
+object of $F_i$ such that the functor $\Hom(X, -)$ on $F_i$ commutes with
+filtered inductive limits. Then the functor $\Hom(\mu^{\ast}_i
+(X), -)$ commutes with filtered inductive limits and for every object
+$M_i$ of $F_i$ one has
+\begin{equation*}
+\Hom(\mu^{\ast}_i(X), \mu^{\ast}_i(M_i)) \simeq \varinjlim_{f
+: j \to i} \Hom(f^{\ast}(X), f^{\ast}(M_i))\tag{8.5.7.1}{\quoi}.
+\end{equation*}\etiquette[8.5.7.1]{VI.eq8.5.7.1}
+\end{enonce*}
+\noindent
+For every object $(j \mapsto M_j)$ of $\Top(F)$ one has
+\begin{equation*}
+\Hom(\mu^{\ast}_i(X), Q^{\ast}(j \mapsto M_j)) \simeq \varinjlim_{f
+: j \to i} \Hom(f^{\ast}(X), M_{j}){\quoi}.\tag{8.5.7.2}
+\end{equation*}\etiquette[8.5.7.2]{VI.eq8.5.7.2}
+
+The functor $\Hom(\mu^{\ast}_i (X), -)$ is isomorphic to the functor
+$\Hom(X, \mu_{i \ast} (-))$ and the latter commutes with filtered inductive
+limits (\hyperref[VI.cor8.5.4]{8.5.4}). By \eqhyperref[VI.eq8.5.5.1]{8.5.5.1}, one has
+$$
+\Hom(\mu^{\ast}_i(X), \mu^{\ast}_i (M_i)) \simeq \Hom (X, \mu_{i\ast}, % source misprint: stray comma after $\mu_{i\ast}$
+  \mu^{\ast}_i (M_i)) \simeq  \Hom(X, \varinjlim_{f : j \to
+  i} f_{\ast} f^{\ast} (M_i)){\quoi},
+$$
+whence the formula \eqhyperref[VI.eq8.5.7.1]{8.5.7.1}). Likewise, by (\eqhyperref[VI.eq8.5.3.1]{8.5.3.1}, one has
+$$
+\Hom(\mu^{\ast}_i (X), Q^{\ast}(j \mapsto M_j)) \simeq \Hom(X,
+\mu_{i\ast} Q^{\ast} (j \mapsto M_j)) \simeq \Hom(X,
+\varinjlim_{f : j \to i} f_{\ast} (M_j)){\quoi},
+$$
+whence\pageoriginale the formula \eqhyperref[VI.eq8.5.7.2]{8.5.7.2}.
+
+\begin{enonce*}{Proposition 8.5.8}\etiquette[8.5.8]{VI.prop8.5.8}
+Let $G \to I$ be a fibered $𝒰$-topos and $m : F \to G$ a
+cartesian morphism of fibered topoi (7.1.15). One
+uses for $G$ the notation
+introduced in \hyperref[VI.def8.1.1]{8.1.1}. Let $\underleftarrow{m} : \underleftarrow{F} \to
+\underleftarrow{G}$ be the morphism deduced from $m$ by passage to the projective
+limit (\hyperref[VI.subsubsec8.1.4]{8.1.4}). The diagram of topoi and of morphisms of topoi:
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.25cm{
+\underset{\leftarrow}{F}  \ar[r]^{Q} \ar[d]^{\underset{\leftarrow}{m}}& \Top(F)\ar[d]^{m^{\sim}}\\
+\underset{\leftarrow}{G}  \ar[r]^{Q} & \Top(G)
+}}\leqno{(8.5.8.1)}
+\]\etiquette[8.5.8.1]{VI.eq8.5.8.1}
+is commutative up to isomorphism. For every object $N$ of
+$\underleftarrow{F}$, one has
+\begin{equation*}
+\underleftarrow{m}_{\ast} (N) \simeq \varinjlim_{I^{\circ}} \mu_j^{\ast}
+m_{j\ast} \mu_{j\ast} (N){\quoi}.\tag{8.5.8.2}
+\end{equation*}\etiquette[8.5.8.2]{VI.eq8.5.8.2}
+\end{enonce*}
+
+The commutativity of the diagram \eqhyperref[VI.eq8.5.8.1]{8.5.8.1} follows
+immediately from the definitions (\hyperref[VI.subsubsec8.2.8]{8.2.8} and
+\hyperref[VI.subsubsec8.5.1]{8.5.1}). One has $\underleftarrow{m}_{\ast} (N) \simeq
+Q^{\ast} Q_{\ast} \underleftarrow{m}_{\ast} (N)$ and, by virtue of the
+commutativity of \eqhyperref[VI.eq8.5.8.1]{8.5.8.1}), $\underleftarrow{m}_{\ast} (N % source misprint: closing parenthesis missing after $N$
+\simeq Q^{\ast}m^{\sim}_{\ast} Q_{\ast} (N)$. Consequently, one has an
+isomorphism $\underleftarrow{m}_{\ast} (N) \simeq Q^{\ast}
+m^{\sim}_{\ast} (j \mapsto \mu_{j\ast} (N))$. The functor
+$m_{\ast}^{\sim}$ is none other than the functor $\Hom_{I^{\circ}}
+(I^{\circ}, m_{\ast})$ (\hyperref[VI.prop7.4.10]{7.4.10}), and consequently one has a
+canonical isomorphism $\underleftarrow{m}_{\ast} (N) \simeq
+Q^{\ast} (j \mapsto m_{j\ast} \mu_{j\ast} (N))$. The formula
+\eqhyperref[VI.eq8.5.8.2]{8.5.8.2} then follows from \hyperref[VI.prop8.5.2]{8.5.2}.
+
+\begin{enonce*}{Proposition 8.5.9}\etiquette[8.5.9]{VI.prop8.5.9}
+With the hypotheses and notation of \hyperref[VI.prop8.5.8]{8.5.8}, one assumes moreover that for
+every object $i$ of $I$, the functor $m_{i\ast} : F_{i} \to G_i$ commutes with
+filtered inductive limits and that for every morphism $f : i \to j$
+of $I$ the functor $f_{\ast} : F_i \to F_j$ commutes with filtered
+inductive limits. Then the functor $\underleftarrow{m}_{\ast} :
+\underleftarrow{F} \to \underleftarrow{G}$ commutes with filtered
+inductive limits, and for every object $(i \mapsto M_i)$ of $\Top(F)$ one has a
+canonical isomorphism:
+\begin{equation*}
+\underleftarrow{m}_{\ast} Q^{\ast} (i \mapsto M_i) \simeq
+\varinjlim_{I^{\circ}} \mu^{\ast}_j m_{j\ast} (M_j){\quoi}.\tag{8.5.9.1}
+\end{equation*}\etiquette[8.5.9.1]{VI.eq8.5.9.1}
+\end{enonce*}
+
+The first\pageoriginale assertion follows from \eqhyperref[VI.eq8.5.8.2]{8.5.8.2}) and from (\hyperref[VI.cor8.5.6]{8.5.6}. By
+\eqhyperref[VI.eq8.5.8.2]{8.5.8.2}) and (\eqhyperref[VI.eq8.5.3.1]{8.5.3.1}, one has a functorial isomorphism:
+$$
+\underleftarrow{m}_{\ast} Q^{\ast} (i \mapsto M_i) \simeq
+\varinjlim_i \mu^{\ast}_{i} m_{i\ast} (\varinjlim_{f
+  : j \to i} f_{\ast} (M_{j})){\quoi}.
+$$
+Using the commutation of the $m_{i\ast}$ with filtered inductive
+limits and the isomorphisms $m_{i\ast} f_{\ast} \simeq f_{\ast}
+m_{j\ast}$ (\hyperref[VI.subsubsec7.1.6]{7.1.6}), one obtains:
+$$
+\underleftarrow{m}_{\ast} Q^{\ast} (i \mapsto M_i) \simeq
+\varinjlim_i \mu^{\ast}_{i} (\varinjlim_{f : j \to
+  i} f_{\ast} m_{j\ast} (M_j)){\quoi}.
+$$
+Since the functors $\mu^{\ast}_{i}$ commute with inductive limits,
+it follows that:
+$$
+\underleftarrow{m}_{\ast}Q^{\ast}(i\mapsto M_{i})\simeq \varinjlim_{i}
+\varinjlim_{f:j\to i} \mu^{\ast}_{i}f_{\ast}m_{j\ast}(M_{j}){\quoi}.
+$$
+This last object can be interpreted as an inductive limit over
+the category $\text{Fl}(I)^{\circ}$ where $\text{Fl}(I)$ is the category of
+morphisms of $I$. Now let $\phi : I \to \text{Fl}(I)$ be the functor which associates to
+every object $i$ of $I$ the identity morphism of $I$. The functor % source misprint: "de $I$" for "de $i$"
+$\phi^{\circ}
+: I^{\circ} \to \text{Fl}(I^{\circ})$ is cofinal and consequently
+(I 8.1) one has a canonical isomorphism
+$$
+\underleftarrow{m}_{\ast} Q^{\ast} (i \mapsto M_i) \simeq
+\varinjlim_{I^{\circ}} \mu^{\ast}_{j} m_{j\ast}(M_j){\quoi}.
+$$
+
+\begin{enonce*}{Corollary 8.5.10}\etiquette[8.5.10]{VI.cor8.5.10}
+Under the conditions of \hyperref[VI.prop8.5.9]{8.5.9}, for every object $i$ of $I$ and every object
+$M_i$ of $F_i$, one has a canonical isomorphism
+\begin{equation*}
+\underleftarrow{m}_{\ast} \mu^{\ast}_i (M_i) \simeq
+\varinjlim_{f:j\to i} \mu^{\ast}_{j} m_{j\ast}f^{\ast}
+(M_{i}){\quoi}.\tag{8.5.10.1}
+\end{equation*}\etiquette[8.5.10.1]{VI.eq8.5.10.1}
+\end{enonce*}
+
+The proof is analogous to that of corollary \hyperref[VI.cor8.5.5]{8.5.5}.
+
+\begin{enonce*}[remark]{Remark 8.5.11}\etiquette[8.5.11]{VI.rem8.5.11}
+Recall that the direct image functor by a coherent morphism
+between coherent topoi commutes with filtered inductive limits
+(\hyperref[VI.thm5.1]{5.1}). Consequently propositions \hyperref[VI.prop8.5.3]{8.5.3} to \hyperref[VI.cor8.5.7]{8.5.7} and
+\hyperref[VI.prop8.5.9]{8.5.9}, \hyperref[VI.cor8.5.10]{8.5.10}
+apply when the fibered topoi under consideration are coherent and the
+morphisms of fibered topoi under consideration are coherent.
+\end{enonce*}
+
+\subsection{Ringed fibered $𝒰$-topoi}\etiquette[8.6]{VI.subsec8.6}
+
+\subsubsection{}\etiquette[8.6.1]{VI.subsubsec8.6.1}
+
+A fibered $𝒰$-topos is said to be \emph{ringed} if it is endowed
+with a sheaf of rings on the total site (\hyperref[VI.def7.4.1]{7.4.1}). Let
+$p : F \to I$ be a fibered $𝒰$-topos. Let us choose a
+bisplitting\pageoriginale (\hyperref[VI.subsubsec7.1.4]{7.1.4}). It follows from
+\hyperref[VI.prop7.4.7]{7.4.7} that giving a sheaf of rings on $F$
+amounts to giving, for every object $i$ of $I$, a ring $A_i$ of
+$F_i$, and for every morphism $f : i \to j$, a morphism $\phi_f :
+A_j \to f_{\ast} A_i$, the family of the $\phi_f$ being subject to
+compatibility conditions made explicit in \loccit. The morphisms
+of topoi $f. : F_i \to F_j$ are therefore morphisms of ringed
+topoi (by $A_i$ and $A_j$ respectively) (IV 11), and the ringed
+structure on $F$ and the choice of the morphisms $f$. furnish a
+pseudo-functor from $I$ to the 2-category of ringed topoi.
+Conversely, when one is given such a pseudo-functor, one can
+reconstruct a ringed fibered $𝒰$-topos which gives
+rise to it.
+
+\subsubsection{}\etiquette[8.6.2]{VI.subsubsec8.6.2}
+
+One can, as in \hyperref[VI.subsec8.1]{8.1}, define the notion of projective
+limit of a ringed $𝒰$-topos $(F_i, A_i, i \in I)$. We % source misprint: "ringed $𝒰$-topos" (topos annelé), presumably "ringed fibered $𝒰$-topos"
+shall assume that this immediate generalization has been made and we
+shall freely apply to this situation the language introduced in
+\hyperref[VI.subsec8.1]{8.1}. When it exists, this projective limit is
+a ringed $𝒰$-topos $(H, B)$, and one has for every object $i$ of
+$I$ morphisms of ringed topoi $\mu_i : (H, B) \to (F_i, A_i)$.
+If the fibered topos $F$ (not ringed) admits a projective limit
+$\limtop{I} F_i$, and if the inductive system of rings $i \mapsto
+\mu_i^{\ast}(A_i)$ admits an inductive limit
+$\varinjlim_{I^{\circ}}\mu_i^{\ast} A_i$ in the category of
+rings of $\limtop{I} F_i$ (which is always the case if $I$ is
+small) then the ringed topos $\limtop{I} F_i$,
+$\varinjlim_{I^{\circ}} \mu^{\ast}_i A_i$) is in an obvious way
+a projective limit of the ringed fibered topos under consideration.
+
+\subsubsection{}\etiquette[8.6.3]{VI.subsubsec8.6.3}
+
+The formulas of number \hyperref[VI.subsec8.5]{8.5}. established for
+sheaves of sets are valid for abelian sheaves.
+They are also valid for sheaves of modules, provided that
+the inverse image functors which appear in them are interpreted as
+inverse image functors in the sense of sheaves of modules (IV 1.1).
+We leave the verification of this to the reader.
+
+\subsubsection{}\etiquette[8.6.4]{VI.subsubsec8.6.4}
+
+Let $(p : F \to I, A)$ be a ringed fibered $𝒰$-topos over a
+cofiltered category. One says that $(p : F \to I, A)$ is a ringed fibered $𝒰$-topos
+flat on the right (\resp on the left) if for every morphism $f : i \to j$,
+the morphism $f. : (F_i, A_i) \to (F_j, A_j)$ is a morphism of ringed topoi flat
+on the right (\resp on the left) (\hyperrefext[V][V.def1.8]{1.8}). Let us assume $I$
+essentially small. Then the morphism of ringed topoi
+ $Q :(\limtop{I} F_i,
+(\varinjlim_{I^{\circ}} \mu^{\ast}_i (A_i)) \to (\Hom_{I^{\circ}}
+(I^{\circ}, F'), A)$\pageoriginale (\hyperref[VI.subsubsec8.5.1]{8.5.1}) is
+flat on the right (\resp on the left), as follows from the definition and
+from \hyperref[VI.prop8.5.2]{8.5.2}, and this holds without hypotheses of
+flatness on the transition morphisms $f.$. If one assumes
+moreover that $(p : F \to I, A)$ is a ringed fibered $𝒰$-topos
+flat on the right (\resp on the left), the morphisms $\mu_i : (\limtop{I}
+F_i, (\varinjlim_{I^{\circ}} \mu^{\ast}_i A_i) \to (F_i, A_i)$ are
+flat on the right (\resp on the left). This follows from the fact that the inverse
+image of a flat module is flat (\hyperrefext[V][V.cor1.7.1]{1.7.1}), and from the fact
+that a filtered inductive limit of flat Modules is a flat
+Module. One proves by the same arguments the following fact: If $m :
+(F_i, A_i, i \in I) \to (G_i, A_i, i \in I)$ is a cartesian % source misprint: $(G_i, A_i, i \in I)$, presumably $(G_i, B_i, i \in I)$
+morphism of ringed fibered $𝒰$-topoi over an essentially small cofiltered
+category and if for every object $i \in \ob
+(I)$, the morphism $m_i$ is flat on the right (\resp on the left), then
+the morphism $\underleftarrow{m}$ deduced from $m$ by passage to the
+projective limit is flat on the right (\resp on the left).

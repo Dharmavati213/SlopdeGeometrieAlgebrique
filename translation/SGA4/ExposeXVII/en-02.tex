@@ -1,0 +1,540 @@
+\subsection{Derived functors}\etiquette[1.2]{XVII.subsec1.2}\pageoriginale
+
+Let $\Aa$ be a triangulated category and $S$ a saturated multiplicative
+system (\cite{CD} I 2.1.2). If $A\in \Ob \Aa$, one
+will denote by $A^{+}$ and $A^{-}$ the \iind\ and \ppro-objects ((\hyperref[XVII.subsec0.5]{0.5})
+and (\hyperref[XVII.subsec0.6]{0.6}))
+\begin{equation*}
+A^{+}=\quotinjlim_{A\xrightarrow{s}A'} A' \qquad A^{-}=\quotprojlim_{A'\xrightarrow{s}A}A'{\quoi},
+\end{equation*}
+where $s$ runs through the filtered category of arrows of $S$ with source or
+target $A$.
+
+The functors $A\mapsto A^{+}$ and $A\rightarrow A^{-}$ make % source misprint: \rightarrow for \mapsto in "A\rightarrow A^{-}" (1.2)
+the elements of $S$ invertible and define fully
+faithful functors from $\Aa(S^{-1})$ into the categories of Ind
+and \ppro-objects of $\Aa$ respectively.
+
+\begin{enonce*}{Definition 1.2.1}\etiquette[1.2.1]{XVII.def1.2.1}
+Let $F$ be an exact covariant multifunctor from the triangulated categories
+$(\Aa_i)_{0<i\leq n}$ to the triangulated category
+$\Aa$ and let $S_i$ and $S$ be saturated multiplicative
+systems of the categories $\Aa_i$ and $\Aa$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The right derived functor $RF$ of $F$ (relative to the $S_i$ and
+to $S$) is the functor from the categories $\Aa_i(S^{-1}_i)$ to
+the category of \iInd-objects of $\Aa(S^{-1})$ which makes
+the following diagram commutative.
+\[
+\xymatrix@C=5em{%
+  (\Aa_i)  \ar[d]\ar[r]^{(A_i)\mapsto  F(A^{+}_i)} & \Ind
+  \Aa\ar[d] \\
+\Aa_i(S^{-1}_i)\ar[r]^{RF} & \Ind\Aa(S^{-1}).
+}
+\]
+
+\item One\pageoriginale says that $RF$ is defined at $(A_i)$ if the
+\iInd-object $RF(A_i)$ of $\Aa(S^{-1})$ is ``essentially
+constant'', \ie comes from an object of $\Aa(S^{-1})$; this
+object is called \emph{the value of} $RF$ at $(A_i)$.
+
+\item One says that $F$ is \emph{right derivable if} $RF$ is everywhere
+defined; one will then again denote by $RF$ the functor from the
+$\Aa_i(S^{-1}_i)$ to $\Aa(S^{-1})$ that it defines.
+
+\item A family $(A_i)$ of objects of the $\Aa_i$ is said to be
+\emph{deployed for} $RF$ if the canonical morphism from $F(A_i)$ to
+$RF(A_i)$ is an isomorphism.
+\end{enumerate}
+\end{enonce*}
+
+It is left to the reader to define by duality the left derived functor
+$LF$ of $F$ (with values in $\Pro \Aa(S^{-1})$) and to extend
+the preceding definitions to the cases where $F$ is covariant in some
+arguments and contravariant in others.
+
+When $RF$ is everywhere defined, the definition of it given here
+coincides with that of Verdier (\cite{CD} p.~39), as one easily
+checks.
+
+\begin{enonce*}{Proposition 1.2.2}\etiquette[1.2.2]{XVII.prop1.2.2}
+Let $(A'_1, A_1,A''_1)$ be a distinguished triangle in $\Aa_1$,
+and $A_i\in \Ob \Aa_i$ $(i\neq 1)$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $(A'_{1},(A_{i}))$ and $(A''_{1},(A_{i}))$ are deployed for
+  $RF$, then so is the family $(A_{1},(A_{i}))$.
+
+\item If $RF$ is defined at $(A'_1, (A_i))$ and at $(A''_1, (A_1))$, it % source misprint: (A''_1, (A_1)) for (A''_1, (A_i)) in 1.2.2 (ii)
+is also defined at $(A_1, (A_i))$ and the triangle $(RF(A'_1,(A_i)),
+RF(A_1,(A_i)),RF(A''_1,(A_i)))$ is distinguished in
+$\Aa(S^{-1})$.
+\end{enumerate}
+\end{enonce*}
+
+Let us prove\pageoriginale (ii) $\Rightarrow$ (i). Since $F$ is exact,
+the arrow $$(F(A'_1,(A_i)), F(A_1,(A_i)), F(A''_1,(A_i)))\rightarrow
+(RF(A'_1,(A_i)), RF(A_1,(A_i)), RF(A''_1,(A_i)))$$ is a morphism of
+distinguished triangles. By hypothesis, this arrow is an isomorphism
+at two vertices; it is therefore one at the third, as desired.
+
+\begin{enonce*}{Lemma 1.2.2.1}\etiquette[1.2.2.1]{XVII.lem1.2.2.1}
+If $\Delta=(X,Y,Z)$ is a distinguished triangle of a triangulated category
+$\Aa$ and $S$ a saturated multiplicative system of $\Aa$,
+then the triangle $\Delta^{+}=(X^{+},Y^{+},Z^{+})$ of
+$\Ind\Aa$ is a limit of distinguished triangles of $\Aa$.
+\end{enonce*}
+
+Let us denote by $\mathcal{L}$ the category of morphisms of distinguished
+triangles with source $\Delta$ whose arrows belong to $S$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $\Delta=(X,Y,Z)$ and $\Delta'=(X',Y',Z')$ are two distinguished
+triangles of $\Aa$ and if $f:\Delta\rightarrow \Delta'$ is an
+$\Aa(S^{-1})$-morphism of triangles, there exist in
+$\Aa$ morphisms of triangles
+$s:\Delta'\rightarrow\Delta''$ and $f_1:\Delta\rightarrow \Delta''$
+such that the components of $s$ are in $S$ and the diagram
+\[
+\vcenter{
+\xymatrix{
+\Delta                \ar[rd]^{f_1}  \ar[d]_{f}  &\\
+\Delta'          \ar[r]^{s}    & \Delta''
+}}\tag{1}
+\]
+is commutative in $\Aa(S^{-1})$.
+
+There exists a commutative diagram
+\[
+\vcenter{
+\xymatrix{
+X \ar[rd]^{f_1} \ar[d]_{f}&  &\\
+X' \ar[r]^{s_X} & X''_0&
+}}(s_X \in S, f_1 \in \Fl \Aa)\tag{2}
+\]
+and\pageoriginale a morphism $\Delta'\xrightarrow{s}\Delta''_0$
+in $S$, admitting $s_X$ as a component. Let us argue in the same way at the
+other vertices: one obtains a diagram of type (1), in which
+however $f_1$ is not yet a morphism of triangles \emph{in}
+$\Aa$, the diagrams
+\[
+\vcenter{
+\xymatrix{
+Z  \ar[r]^{f_1} \ar[d]_{w}& Z''_{0} \ar[d]_{w''}\\
+X         \ar[r]^{f_1} & X''_{0}
+}}\tag{3}
+\]
+for example possibly not being commutative \emph{in} $\Aa$,
+only in $\Aa(S^{-1})$. There exists
+$t_X:X''_0\rightarrow X''_1$ in $S$ such that $t_Xw''f_1=t_Xf_1w$
+and $t:\Delta''_0\rightarrow \Delta''_1$ admitting $t_X$
+as a component. Let us replace $\Delta''_0$ by $\Delta''_1$,
+$s$ by $ts$ and $f_1$ by $tf_1$; in the diagram of type (1)
+obtained, (3) is this time commutative; proceeding in the same way at the other
+vertices, one obtains (1). It is left to the reader to check in the
+same way:
+
+\item If $f$, $g:\Delta\rightrightarrows \Delta'$ are two morphisms
+of distinguished triangles in $\Aa$, equal in
+$\Aa(S^{-1})$, then there exists a morphism of distinguished
+triangles with arrows in $S$, $s:\Delta'\rightarrow \Delta''$, such
+that $sf=sg$.
+
+\item The category $\Ll$ is right filtered.
+
+\item One completes the proof of the lemma by noting that
+\[
+\Delta^{+}=\quotinjlim_{s\in \Ll}{\mbox{\rm (target
+of $s$).}}
+\]
+\end{enumerate}
+
+Let us prove\pageoriginale \hyperref[XVII.prop1.2.2]{1.2.2} (ii). Let $X'$ and $X''$ be objects of
+$\Aa(S^{-1})$ representing $RF(A'_1,(A_i))$ and $RF(A''_1,
+(A_i))$, and let us complete the morphism of degree 1 from $X''$ to $X'$ into
+a distinguished triangle $(X',X,X'')$. Replacing the $A_i$, $A'_1$,
+$A_1$ and $A''_1$ by the target of an arrow of $S_i$ or $S_1$ with source $A_i$,
+$A'_1$, $A_1$ or $A''_1$, one reduces to the case where there exists a
+commutative diagram
+\[
+\xymatrix{
+F(A''_1, (A_i)) \ar[d] & X''  \ar[l]_-{a''} \ar[d]\\
+F(A'_1, (A_i))    & X'  \ar[l]_-{a'}\rlap{,}
+}
+\]
+where $a''$ and $a'$ are sections of arrows from $F(A''_1,(A_i))$ to
+$X''$ and from $F(A'_1,(A_i))$ to $X'$. By virtue of axiom $TR$ 3 of
+\cite{CD} one can complete this diagram into a morphism of triangles
+\begin{align*}
+(X'XX'')& \longrightarrow
+(F(A'_1,(A_i)),F(A_1,(A_i)),F(A''_1,(A_i)))\\
+& \longrightarrow
+(RF(A'_1,(A_i)),RF(A_1,(A_i)),RF(A''_1,(A_i))){\quoi}.
+\end{align*}
+
+The composite arrow is a morphism of triangles, with source a
+distinguished triangle and with target a limit (in
+$\Ind\Aa(S^{-1})$) of distinguished triangles (\hyperref[XVII.lem1.2.2.1]{1.2.2.1}). Whatever
+$Y$ in $\Aa(S^{-1})$ may be, the following diagram will be
+commutative and its rows exact
+\[
+\text{\tiny
+$\xymatrix@C=1em{
+\Hom(Y, X''[-1]) \ar[r]\ar[d]& \Hom(Y,X') \ar[r] \ar[d]& \Hom(Y,X)
+\ar[r]\ar[d]& \Hom(Y,X'') \ar[r] \ar[d]&
+\Hom(Y,X'[1]) \ar[d]\\
+\Hom(Y,RF(A''_1,A_i)[-1])\ar[r] & \Hom(Y,RF(A'_1,A_i))\ar[r] &  \Hom(Y,RF(A_1,A_i))\ar[r] &
+\Hom(Y,RF(A''_1,A_i))\ar[r] & \Hom(Y,RF(A'_1,A_i)[1])
+}$}
+\]
+By\pageoriginale hypothesis, the arrows other than the central arrow
+are isomorphisms. The \hyperref[XVII.sec5]{5} lemma shows that the central arrow % source misprint: the "5" of "lemme des 5" (five lemma) is hyperlinked to section 5
+is also an isomorphism, whatever $Y$ may be, hence that the distinguished
+triangle $(X',X,X'')$ is isomorphic to the triangle ($RF(A'_1,(A_i))$,
+$RF(A_1,(A_i))$, $RF(A''_1,(A_i))$). This completes the proof.
+
+If $\Aa$ and $\Bb$ are two abelian categories and
+$F$ an additive covariant functor from $\Aa$ to $\Bb$,
+$F$ defines exact functors from $K(\Aa)$ to
+$K(\Bb)$, from $K^{+}(\Aa)$ to $K^{+}(\Bb)$ and
+from $K^{-}(\Aa)$ to $K^{-}(\Bb)$ (\hyperref[XVII.prop1.1.7]{1.1.7}).
+
+\begin{enonce*}{Definition 1.2.3}\etiquette[1.2.3]{XVII.def1.2.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item One calls \emph{right derived functors of $F$} the functors
+from $D^{+}(\Aa)$ to $\Ind D^{+}(\Bb)$ and from
+$D(\Aa)$ to $\Ind D(\Bb)$ that are the right derived functors of the
+extensions of $F$ to complexes $K^{+}(\Aa)\rightarrow
+K^{+}(\Bb)$ and $K(\Aa)\rightarrow K(\Bb)$.
+
+\item An object $A$ of $\Aa$ is said to be \emph{right acyclic}
+for $F$, or, by abuse of language, \emph{acyclic for} $RF$, if the
+complex reduced to $A$ in degree $0$ is deployed for $RF$.
+\end{enumerate}
+\end{enonce*}
+
+One will be interested mainly in the case where $RF$ is everywhere defined; one can
+then regard it as a functor from $D^{+}(\Aa)$ to
+$D^{+}(\Bb)$, or from $D(\Aa)$ to $D(\Bb)$, as the case may be.
+
+\begin{enonce*}{Proposition 1.2.4}\etiquette[1.2.4]{XVII.prop1.2.4}
+The following diagram is commutative.
+\[
+\xymatrix{
+D^{+}(\mathcal{A})  \ar[r] \ar[d]^{RF}& D(\mathcal{A})\ar[d]^{RF}        \\
+ \Ind \;D^{+}(\mathcal{B}) \ar[r] & \Ind \; D(\mathcal{B}).
+}
+\]
+\end{enonce*}
+
+If\pageoriginale $K$ is a complex zero in degree $<n$ and if
+$s:K\rightarrow L$ is a quasi-isomorphism, the composite morphism
+$K\xrightarrow{s}L\rightarrow \sigma_{\geq n}(L)$
+(\hyperref[XVII.subsubsec1.1.6]{1.1.6}) is again a quasi-isomorphism. The
+quasi-isomorphisms from $K$ to a complex bounded below
+therefore form a (full) cofinal subcategory of the category of
+all quasi-isomorphisms with source $K$. The proposition follows
+formally.
+
+In particular, if the functor $RF$ is everywhere defined on
+$D(\Aa)$, it is everywhere defined on $D^{+}(\Aa)$, and
+the derived functor $RF:D^{+}(\Aa)\rightarrow
+D^{+}(\Bb)$ is the restriction of the derived functor
+$RF:D(\Aa)\rightarrow D(\Bb)$.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[1.2.5]{XVII.subsubsec1.2.5}
+It is left to the reader to:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Generalize definition \hyperref[XVII.def1.2.3]{1.2.3} to the case of a complex of
+multifunctors, covariant in some variables and contravariant in
+others;
+
+\item Dualize definition \hyperref[XVII.subsubsec1.2.5]{1.2.5} (i) in order to define the left
+derived functors;
+
+\item Extend proposition \hyperref[XVII.prop1.2.4]{1.2.4} to the case of a bounded complex of
+multifunctors;
+
+\item Dualize proposition \hyperref[XVII.subsubsec1.2.5]{1.2.5} (iii) by
+considering left derived functors and the inclusion of
+$D^{-}(\Bb)$ into $D(\Bb)$.
+\end{enumerate}
+
+\begin{enonce*}{Proposition 1.2.6}\etiquette[1.2.6]{XVII.prop1.2.6}
+Let $\Aa$ and $\Bb$ be two abelian categories,
+$𝒫$ a subset of $\Ob(\Aa)$ and $F$ an additive functor from
+$\Aa$ to $\Bb$. Suppose that
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item every object of $\Aa$ is a quotient of an element of $𝒫$
+
+\item for every short exact sequence
+\[
+0\longrightarrow P\longrightarrow Q\longrightarrow R\longrightarrow
+0{\quoi},
+\]
+where $Q$ and $R$ are in $𝒫$, $P$ also belongs to $𝒫$ and the % source misprint: stray "$0$-" in "la $0$-suite" (1.2.6 (b))
+$0$-sequence $0\rightarrow FP\rightarrow FQ\rightarrow FR\rightarrow
+0$\pageoriginale is exact. Then every object of $𝒫$ is
+acyclic for $LF$.
+\end{enumerate}
+\end{enonce*}
+
+If $A\in \Ob \Aa$, the left resolutions of $A$ by
+objects of $𝒫$ will form a cofinal system in the filtered
+category of left resolutions of $A$. It therefore suffices to
+prove that if a complex
+\[
+\ldots\longrightarrow A_2\longrightarrow A_1\longrightarrow A_0
+\longrightarrow A\longrightarrow 0
+\]
+is acyclic and has its objects in $𝒫$, its image is acyclic. Cutting
+it into short exact sequences
+$$\etiquette[1.2.6.i]{XVII.eq1.2.6.i}
+0\longrightarrow \Iim(d_{i-1})\longrightarrow A_i\longrightarrow
+\Iim(d_i)\longrightarrow 0\qquad(i\geq 0)\leqno(1.2.6.i)
+$$
+one sees by induction on $i$ that $\Iim(d_i)\in \PP$ and that the image % source misprint: \PP for 𝒫 in proof of 1.2.6
+of \eqhyperref[XVII.eq1.2.6.i]{1.2.6.i} under $F$ is a short exact sequence. The image of the complex
+is therefore acyclic.
+
+\begin{enonce*}{Proposition 1.2.7}\etiquette[1.2.7]{XVII.prop1.2.7}
+Let $F$ be an additive functor from an abelian category to an
+abelian category $\Bb$. If every object of $\Aa$ is a
+quotient (\resp a subobject) of an object acyclic for $LF$ (\resp
+$RF$) (\hyperref[XVII.def1.2.3]{1.2.3}), the derived functor $LF:D^{-}(\Aa)\rightarrow
+D^{-}(\Bb)$ (\resp $RF:D^{+}(\Aa)\rightarrow
+D^{+}(\Bb)$) is everywhere defined and every complex bounded
+above (\resp below) of objects acyclic for $LF$
+(\resp $RF$) is deployed.
+\end{enonce*}
+
+It suffices to consider the left derived functor $LF$. If $K$ is a complex
+bounded above, the quasi-isomorphisms $s:L\rightarrow K$ with
+$L$ bounded above and with acyclic objects form a cofinal
+system in the category of quasi-isomorphisms with target $K$. It
+suffices to show that for $K$ with acyclic objects,
+$F(s):F(L)\rightarrow F(K)$ is a quasi-isomorphism;\pageoriginale
+one will then have in the general case $F(L)=LF(K)$. Let $M$ be the cone of
+$s$. The complex has acyclic objects and $H^{\ast}(M)=0$; one must
+prove that $H^{\ast}(F(M))=0$.
+
+Let $i$ be an integer. The deployed complexes form a triangulated
+subcategory, so that every bounded complex of acyclic objects,
+in particular $\tau_{\geq i}(M)$, is deployed. Since $H^{j}(\tau_{\geq
+i}(M))=0$ for $j>i$, one has, for $j>i$,
+$H^{j}(F(M))=H^{j}(F(\tau_{\geq i}(M)))=H^{j}LF(\tau_{\geq i}(M))=0$.
+
+\begin{enonce*}{Proposition 1.2.8}\etiquette[1.2.8]{XVII.prop1.2.8}
+Let $F^{\bigdot}$ be a complex bounded below of functors from
+$\Aa$ to $\Bb$. If for every $K\in
+K^{+}(\Aa)$ there exists a quasi-isomorphism $L\xrightarrow{s}K$,
+where $L\in K^{+}(\Aa)$ is deployed for all the $RF^{i}$, then
+the derived functor $RF^{\bigdot}:D^{+}(\Aa)\rightarrow
+D^{+}(\Bb)$ exists and every \emph{bounded
+below} complex deployed for all the $RF^{i}$ is deployed for $RF^{\bigdot}$.
+\end{enonce*}
+
+The proof is left to the reader, as is that of the dual statement,
+or of the variants obtained by taking $F$ contravariant, or by taking
+a bounded complex of functors and working in $D(\Aa)$
+and $D(\Bb)$.
+
+\begin{enonce*}{Definition 1.2.9}\etiquette[1.2.9]{XVII.def1.2.9}
+Let $F$ be a functor from $D^{b}(\Aa)$ to $D(\Bb)$ and
+$d$ an interval of $\ZZ$. One says that $F$ is
+\emph{of cohomological amplitude $\subset d$} if for every $A\in \Ob
+\Aa$, $H^{i}F(A)=0$ for $i\not\in d$.
+\end{enonce*}
+
+Very often, $d$ will be an interval of the form $[0,x]$ or $[-x,0]$
+and one will then say that $F$ is of cohomological \resp
+homological dimension $\leq x$. One will say that $F$ is of finite dimension if there
+exists a finite interval $d$ of $\ZZ$ such that $F$ is
+of amplitude $\subset d$.
+
+\begin{enonce*}{Proposition 1.2.10}\etiquette[1.2.10]{XVII.prop1.2.10}
+Suppose\pageoriginale that the hypotheses of \hyperref[XVII.prop1.2.7]{1.2.7} are fulfilled, and that the
+functor $RF:D^{+}(\Aa)\rightarrow D^{+}(\Bb)$ (\resp
+$LF:D^{-}(\Aa)\rightarrow D^{-}(\Bb)$) is of
+finite dimension. Then every complex of objects acyclic for $RF$
+(\resp $LF$) is deployed, and the functor $RF:D(\Aa)\rightarrow
+D(\Bb)$ (\resp $LF:D(\Aa)\rightarrow D(\Bb)$) is everywhere defined.
+\end{enonce*}
+
+For the proof, we refer to Verdier \cite{CD}. There exists an analogous
+statement for bounded complexes of functors. One can also
+replace the superscript $+$ (\resp $-$) by $b$.
+
+\section{Categories fibered in derived categories}\etiquette[2]{XVII.sec2}
+
+\subsection{Introduction}\etiquette[2.1]{XVII.sec2.1}
+
+The writer insists that the reader refrain from reading this \S. In it
+one gives the formalism of the trivial duality theorem and one
+resolves the perplexity raised by Artin in \hyperrefext[XII][XII.sec4]{4}.
+
+For the notions of categories over another one, of fibered category, of
+cofibered category and of cleavage, we refer to \SGA 1 VI. Among other
+things, one establishes in that exposé an equivalence between the notions of
+normalized cloven fibered categories over a category $\Cc$, and of
+pseudo-functor from $\Cc^{\circ}$ to $(\Cat)$.
+
+\begin{enonce*}{Definition 2.1.1}\etiquette[2.1.1]{XVII.def2.1.1}
+If $X$ is a ringed site, one denotes by $D(X)$ the derived category
+of the abelian category of sheaves of left modules on $X$.
+\end{enonce*}
+
+When there is reason to avoid a confusion, one writes rather
+$D(X,\Aa)$, $\Aa$ denoting the sheaf of rings.
+
+If\pageoriginale $f:X\rightarrow Y$ is a morphism of ringed sites,
+$f$ defines derived functors
+\begin{itemize}
+\item[(1)] $Rf_{\ast}:D^{+}(X)\rightarrow D^{+}(Y)$ and
+
+\item[(2)] $Lf^{\ast}:D^{-}(Y)\rightarrow D^{-}(X)$,
+\end{itemize}
+and, by passage to the opposite categories, functors
+\begin{itemize}
+\item[$\rm(1^{\circ})$] $Rf_{\ast}:D^{+}(X)^{\circ}\rightarrow
+D^{+}(Y)^{\circ}$
+
+\item[$\rm(2^{\circ})$] $Lf^{\ast}:D^{-}(Y)^{\circ}\rightarrow
+D^{-}(X)^{\circ}$,
+\end{itemize}
+``functorial'' in $f$. More precisely, $(1^{\circ})$ and
+$(2^{\circ})$ define two pseudo-functors from the category of
+sites to that of triangulated categories, one covariant and the other
+contravariant. One thus finds two categories over that of sites,
+one cofibered, with fibers the $D^{+}(X)^{\circ}$, and with direct
+image functors the $Rf_{\ast}$, the other fibered, with fibers the
+$D^{-}(X)^{\circ}$, and with inverse image functors the
+$L f^{\ast}$. If the functor $f^{\ast}$ is of finite homological
+dimension (\ie of ``finite \tTor-dimension'') one can in
+(2) replace the superscript by a superscript $+$. One therefore obtains two
+categories over the category $\Ss_{\tdf}$ of ringed sites and
+of morphisms of ringed sites of finite \tTor-dimension, categories whose
+fibers are the categories $D^{+}(X)^{\circ}$. The ``trivial
+duality theorem'' of \textsc{Verdier} (\cite{CD} p.~48) expresses that these two
+categories are canonically isomorphic; they are therefore fibered and
+cofibered; the ``direct image'' functors are the functors
+$Rf_{\ast}$ (sic), and the ``inverse image'' functors are the
+functors $Lf^{\ast}$ (sic).
+
+\setcounter{subsection}{1}
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[2.1.2]{XVII.subsubsec2.1.2}
+
+The language of fibered categories makes it possible to resolve easily the
+perplexity raised by \textsc{Artin} in \hyperrefext[XII][XII.sec4]{4}: it suffices to apply the
+following proposition to the fibered and cofibered category over that of
+sites\pageoriginale whose fibers are the opposites of the categories of sheaves
+on the corresponding sites (\cf 0.2).
+
+Let $\Ee$ be a category over $\Bb$, $f:y\rightarrow x$
+an arrow of $\Bb$, and $F\in \Ob(\Ee_x)$. Recall
+that a pair $(G,\varphi)$ $(G\in \Ob \Ee_y, \varphi\in
+\Hom_f(G,F))$ is an \emph{inverse image in the strict sense} of $F$
+under $f$ if, for all $g:z\rightarrow y$ and $H\in \Ob
+\Ee_z$, one has
+\[
+\Hom_g(H,G)\xrightarrow[\sim]{\varphi}\Hom_{fg}(H,F){\quoi}.
+\]
+Likewise for direct images. If $\Ee$ is fibered or cofibered
+over $\Bb$, this notion reduces to that of inverse image.
+
+\begin{enonce*}{Proposition 2.1.3}\etiquette[2.1.3]{XVII.prop2.1.3}
+Let $\epsilon$ be a category over $\Bb$, % source misprint: $\epsilon$ for $\Ee$ in 2.1.3
+$y\in \Ob
+\Bb$, $F\in \Ob \Ee_y$ and a commutative diagram in
+$\Bb$:
+$$\etiquette[2.1.3.1]{XVII.eq2.1.3.1}
+\vcenter{
+\xymatrix{
+y'  \ar[r]^{g'} \ar[d]_{f'}& y\ar[d]^{f}         \\
+x'          \ar[r]    & x.
+}}\leqno{(2.1.3.1)}
+$$
+Suppose that the direct and inverse images $f_{\ast}F$,
+$g^{\ast}f_{\ast}F$, ${g'}^{\ast}F$ and $f'_{\ast}{g'}^{\ast}F$
+exist in the strict sense. There then exists one and only one arrow
+$\varphi \in \Fl \Ee_{x'}$, called the \emph{base change
+arrow}, making commutative the diagram
+$$\etiquette[2.1.3.2]{XVII.eq2.1.3.2}
+\vcenter{
+\xymatrix{
+                             &  g'^{\ast}F \ar[ld]  \ar[r]    & F \ar[d]\\
+f'_{\ast}g'^{\ast}F \ar[rd]_{\varphi}  &                                & f_{\ast}F\\
+  & g^{\ast}f_{\ast}F \ar[ru]&.
+}}\leqno{(2.1.3.2)}
+$$
+If\pageoriginale moreover the direct images $g'_{\ast}{g'}^{\ast
+}F$ and $g'_{\ast}f'_{\ast}{g'}^{\ast}F$ exist in the strict sense, then the arrow $\varphi$ coincides with
+the one defined in \emph{\hyperrefext[XII][XII.sec4]{4}}. If ${f'}^{\ast}f'_{\ast}{g'}^{\ast}F$
+and ${f'}^{\ast}f'_{\ast}F$ exist in the strict sense, it again coincides
+with the $2$nd arrow defined in \emph{\hyperrefext[XII][XII.sec4]{4}}.
+
+In particular the two base change arrows of
+\emph{\hyperrefext[XII][XII.sec4]{4}} coincide.
+\end{enonce*}
+
+By hypothesis, the arrows of the diagram \eqhyperref[XVII.eq2.1.3.2]{2.1.3.2} induce
+bijections
+\[\Hom_{x'}(f'_{\ast}{g'}^{\ast}F,g^{\ast}f_{\ast}F)=\Hom_{f'}({g'}^{\ast}F,
+g^{\ast}f_{\ast}F)=\Hom_{gf'}({g'}^{\ast}F, f_{\ast}F).\]
+Since $fg'=gf'$, $\Hom_{fg'}({g'}^{\ast}F,f_{\ast}F)$ is identical
+to $\Hom_{gf'}({g'}^{\ast}F,f_{\ast}F)$ and the arrows of the diagram
+\eqhyperref[XVII.eq2.1.3.2]{2.1.3.2} induce maps
+\[
+\Hom_y(F,F)\to\Hom_{fg'}({g'}^{\ast}F,f_{\ast}F)=\Hom_{x'}(f'_{\ast}{g'}^{\ast}F,g^{\ast}f_{\ast}F){\quoi},
+\]
+and the image of $1_F$ is the only arrow of $\Ee_{x'}$ making
+\eqhyperref[XVII.eq2.1.3.2]{2.1.3.2} commutative.
+
+By definition, in \hyperrefext[XII][XII.sec4]{4}, the base change arrow $\psi$
+was the one making the following diagram commutative
+$$\etiquette[2.1.3.3]{XVII.eq2.1.3.3}
+\vcenter{
+\xymatrix{
+f'_{\ast}g'{}^{\ast}F \ar[d]^{\psi}  & g'{}^{\ast}F \ar[d]^{u_4} \ar[l] \ar@{=}[r] &
+g'{}^{\ast}F \ar[r] \ar[d]^{u_3}   & F \ar@{=}[r] \ar[d]^{u_2}&  F \ar[d]^{u_1}\\
+g'_{\ast}f_{\ast}F   & {f'}^{\ast}g^{\ast}f_{\ast}F  \ar[l] \ar@{=}[r] & % source misprint: g'_{\ast}f_{\ast}F for g^{\ast}f_{\ast}F in (2.1.3.3)
+g'f^{\ast}f_{\ast}F   \ar[r] & f^{\ast}f_{\ast}F \ar[r] &  f_{\ast}F. % source misprint: g'f^{\ast}f_{\ast}F for g'{}^{\ast}f^{\ast}f_{\ast}F in (2.1.3.3)
+}}\leqno{(2.1.3.3)}
+$$
+The horizontal arrows and $u_1$ are the canonical arrows; $u_2$
+is therefore the adjunction arrow, $u_3={g'}^{\ast}(u_2)$, $u_4$ is
+deduced from the isomorphism between ${f'}^{\ast}g^{\ast}$ and
+${g'}^{\ast}f^{\ast}$, and the arrow $\psi$ is deduced from $u_4$ by
+adjunction.
+
+The composite map\pageoriginale with source ${g'}^{\ast}F$ and with
+target $f_{\ast}F$ is the one that appears in \eqhyperref[XVII.eq2.1.3.2]{2.1.3.2} and the same
+therefore holds in the following commutative diagram, whose left
+square is extracted from \eqhyperref[XVII.eq2.1.3.3]{2.1.3.3}
+\[
+\xymatrix{
+g'{}^{\ast}F \ar[r]^{u_4} \ar[d]& f'{}^{\ast}g{}^{\ast}f_{\ast}F
+\ar[r] \ar[d]&
+f_{\ast}F \ar@{=}[d]\\
+f'_{\ast}g'{}^{\ast}F  \ar[r]^{\psi} & g^{\ast}f_{\ast}F \ar[r] &
+f_{\ast}F\rlap{.}
+}
+\]
+This means that $\psi$ satisfies the characteristic property of
+$\varphi$.
+
+The definition of $\varphi$ is self-dual, which makes it unnecessary to prove
+the second part of \hyperref[XVII.prop2.1.3]{2.1.3}.
+

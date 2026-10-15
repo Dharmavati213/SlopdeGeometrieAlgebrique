@@ -1,0 +1,808 @@
+\subsection{Ringed D-topos}\etiquette[1.3]{Vbis.subsec1.3}
+
+\begin{enonce*}{Definition 1.3.1}\etiquette[1.3.1]{Vbis.def1.3.1}
+A ringed $D$-topos is a pair $(E, A)$ where $E$ is a $D$-topos and $A$ a
+ring of $\Ysheaf{\Gamma}(E)$.
+\end{enonce*}
+
+One then verifies that for every object $i$ of $D$, $A_i$ is a ring of the topos
+$E_i$ and that for every morphism $m : i \to j$ the canonical arrow $A_i \to
+m^{\ast} (A_j)$ is a homomorphism of rings.
+
+\begin{enonce*}{Definition 1.3.2}\etiquette[1.3.2]{Vbis.def1.3.2}
+Let $(E, A)$ and $(E', A')$ be two ringed $D$-topoi: a morphism from $(E,
+A)$ to $(E', A')$ is a pair $(\Phi, \theta)$ where $\Phi : E \to E'$ is
+a morphism of $D$-topoi and $\theta:A' \to \Gamma (\Phi_{\ast})(A)$ is a
+homomorphism of rings.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 1.3.3}\etiquette[1.3.3]{Vbis.rem1.3.3}
+A morphism $\Phi : (E, A) \to (E', A')$ of ringed $D$-topoi induces a
+morphism $(\Gamma(\Phi), \theta) : (\Ysheaf{\Gamma}(E), A) \to
+(\Ysheaf{\Gamma}(E), A')$ of ringed $\Uu$-topoi when $D$ is a % source misprint: target $(\Ysheaf{\Gamma}(E), A')$ for $(\Ysheaf{\Gamma}(E'), A')$
+$\Uu$-small category (\cf 1.2.15).
+\end{enonce*}
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[1.3.4]{Vbis.subsubsec1.3.4}
+Let $\mathcal{E} \to B$ be a category bifibered in duals of topoi over
+$B$ and $\mathcal{O}$ a ring of $\Ysheaf{\Gamma}(\mathcal{E}^{\circ}) =
+\Hom_{B^{\circ}}(B^{\circ}, \mathcal{E}^{\circ})$. If $X : D^{\circ} \to B$
+is a $D$-object of $B$, the $D$-topos $\bar{X}$ (\cf (1.2.5)) is
+naturally ringed by $(\mathcal{O}. X^{\circ}) : D \to \mathcal{E}$ and one
+will denote by $(\bar{X}, \mathcal{O})$ the ringed $D$-topos thus constructed.
+If $\alpha : X \to X'$ is a functorial morphism, the morphism
+$(\alpha_{\ast}, \alpha^{\ast}) : \bar{X} \to \bar{X}'$ (\cf
+\hyperref[Vbis.sch1.2.17]{1.2.17}) canonically induces a morphism $(\bar{X},
+\mathcal{O}) \to (\bar{X}', \mathcal{O})$ of ringed $D$-topoi, again denoted
+$\alpha$.
+
+\subsubsection{}\etiquette[1.3.5]{Vbis.subsubsec1.3.5}
+A ringed $D$-topos $(E, A)$ canonically defines a category
+$\Ysheaf{\Mod}(E, A)$ bifibered in abelian categories over $D$ whose
+fiber at an object $i$ of \pageoriginale $D$ is the category $\Mod(E_i,
+A_i)$ of modules over the ringed topos $(E_i, A_i)$. With this notation, the
+category of modules of $\Ysheaf{\Gamma}(E)$ over $A$, denoted
+$\Mod(\Ysheaf{\Gamma}(E), A)$, is identified with the category $\Hom_D
+(D,\Ysheaf{\Mod}(E,A))$.
+
+\subsubsection{}\etiquette[1.3.6]{Vbis.subsubsec1.3.6}
+Let $\varphi = (\Phi, \theta) : (E, A) \to (E', A')$ be a morphism of
+ringed $D$-topoi. It defines two functors $\varphi_{\ast} :
+\underline{\Mod}(E, A) \to \underline{\Mod}(E', A')$ and
+$\varphi^{\ast} : \underline{\Mod}(E', A') \to \Mod(E, A)$ between the % source misprint: target $\Mod(E, A)$ without underline, for $\underline{\Mod}(E, A)$
+corresponding categories of modules:
+
+\begin{itemize}
+\item Let $M$ be an object of $\Ysheaf{\Mod}(E,A)$ over an object $i$
+    of $D$: $\Phi_{\ast}(M)$ is a module over $\Phi_{\ast}(A_{i})$ and,
+    thanks to the morphism $\theta_{i}:A'_{i}\to \Phi_{\ast}(A_{i})$, one
+    deduces from it a module over $A'_{i}$ denoted $\varphi_{\ast}(M)$. This functor
+    $\varphi_{\ast}$ will be called the \emph{direct image functor by the
+    morphism} $\varphi$.
+
+\item  Let $M'$ be an object of $\Ysheaf{\Mod}(E', A')$ over an object
+    $i$ of $D : \Phi^{\ast}(M')$ is a module over $\Phi^{\ast}(A'_{i})$
+    and $\varphi^{\ast}(M') = \Phi^{\ast}(M') \otimes_{\Phi^{\ast}(A'_i)}
+    A_i$ is canonically endowed with a structure of module over $A_i$. By
+    means of (\hyperref[Vbis.lem1.2.16]{1.2.16}), one thus defines a functor
+    $\varphi^{\ast}$, left adjoint to $\varphi_{\ast}$, and called the
+    \emph{inverse image functor by the morphism} $\varphi$.
+\end{itemize}
+
+\paragraph{}\etiquette[1.3.6.1]{Vbis.par1.3.6.1}
+We shall say that $\varphi$ is \emph{flat} if the functor
+$\Gamma(\varphi^{\ast})$ is exact.
+
+\begin{enonce*}{Proposition 1.3.7}\etiquette[1.3.7]{Vbis.prop1.3.7}
+Let $f : D'\to D$ be a functor and $(E, A)$ a ringed $D$-topos. Then the
+canonical functor
+$$
+f^{\ast} : \Mod(\Ysheaf{\Gamma}(E), A) \longrightarrow
+\Mod(\Ysheaf{\Gamma}(\fprod{E}{D'}{D}), A \circ f)
+$$
+has a right and a left adjoint if $D'$ is a
+$\Uu$-small category. In particular, it is exact.
+\end{enonce*}
+
+This follows immediately from (\hyperref[Vbis.lem1.2.10]{1.2.10}) and from the identification
+$\Hom_D(D, \Ysheaf{\Mod}(E, A)) \simeq \Mod(\Ysheaf{\Gamma}(E), A)$.
+
+In accordance \pageoriginale with the general notation, we shall denote by
+$f_!$ (\resp $f_{\ast}$) the left (\resp right) adjoint of
+$f^{\ast}$.
+
+\setcounter{subsubsection}{7}
+\subsubsection{}\etiquette[1.3.8]{Vbis.subsubsec1.3.8}
+The considerations which follow provide us with a convenient procedure of
+computation for the derived functors of the type $$R \Gamma(\varphi_{\ast})
+: D^{+} (\Ysheaf{\Gamma}(E), A) \to D^{+}(\Ysheaf{\Gamma}(E'), A'),$$ where
+$\varphi:(E,A)\to (E',A')$ is a morphism of ringed $D$-topoi (\cf
+(\hyperref[Vbis.subsubsec1.3.6]{1.3.6})). [If $(S,
+  \mathcal{O}_S)$ is a ringed topos, we denote by $D^{+}(S,
+  \mathcal{O}_S)$ the bounded below derived category\nde{
+  If $f: (S,\mathcal{O}_S)\rightarrow (T,\mathcal{O}_T)$ is a flat morphism of ringed topoi,
+  one simply denotes by $f^*$ (and not $L^+(f^*)$) the derived functor $$f^*:\ D^+(S,\mathcal{O}_S)
+  \rightarrow D^+(T,\mathcal{O}_T)$$ as in the initial version.} % source misprint: in this N.D.E., $f^*$ goes $D^+(S,\mathcal{O}_S) \rightarrow D^+(T,\mathcal{O}_T)$ for $D^+(T,\mathcal{O}_T) \rightarrow D^+(S,\mathcal{O}_S)$
+  of the category of $\mathcal{O}_S$-modules of $S$].
+
+\subsubsection{}\etiquette[1.3.9]{Vbis.subsubsec1.3.9}
+This formal calculus can moreover be applied to other contexts,
+such as ``descent in $\ell$-adic cohomology'' (\cf \SGA
+5).
+
+\begin{enonce*}{Proposition 1.3.10}\etiquette[1.3.10]{Vbis.prop1.3.10}
+Let $D$ be a $\Uu$-small category. If $(E, A)$ is a ringed $D$-topos, one
+denotes by $I_{(E, A)}$ the set of objects of $\Mod(\Ysheaf{\Gamma}(E),
+A)$ isomorphic to an object of the form $\prod_{i \in \ob (D)} e_{i\ast}
+(Q_i)$, where, for every object $i$ of $D$, $Q_i$ is totally acyclic
+\emph{(\cf V 4.1)}\footnote{``Flasque'' in the terminology of $V$.};
+$I_{(E, A)}$ satisfies the following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every object $F$ of $\Mod(\Ysheaf{\Gamma}(E), A)$ and every object % source misprint: "object $F$ of $\Mod(\Ysheaf{\Gamma}(E), A)$", presumably for "of $I_{(E, A)}$" (cf. 1.3.13)
+    $i$ of $D$, $e^{\ast}_i(F)$ is totally acyclic.
+
+\item Every object of $\Mod(\Ysheaf{\Gamma}(E), A)$ injects into an object
+    of $I_{(E, A)}$.
+
+\item $I_{(E, A)}$ is stable under finite direct sums.
+
+\item For every morphism $\varphi : (E, A) \to (E', A')$ of ringed
+    $D$-topoi, the functor $\Gamma(\varphi_{\ast})$ transforms every
+    acyclic complex of $C^{+}(\Ysheaf{\Gamma}(E), A)$, formed of objects
+    of $I_{(E, A)}$, into an acyclic complex formed of objects of $I_{(E',
+    A')}$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent{\underline{\emph{Proof}}}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Taking into account the explicit expression of $e_{i^{\ast}}$ (\cf % source misprint: $e_{i^{\ast}}$ for $e_{i\ast}$
+  (1.2.1.1)), it suffices to prove the following lemma:
+
+\begin{enonce*}{Lemma 1.3.10.1}\etiquette[1.3.10.1]{Vbis.lem1.3.10.1}
+Let\pageoriginale $(S, \mathcal{O}_S)$ be a ringed topos and $(F_t)_{t
+  \in T}$ a
+family of totally acyclic $\mathcal{O}_S$-modules indexed by
+a $\Uu$-small set $T$. Then
+$\prod_{t\in T} F_t$ is totally acyclic.
+\end{enonce*}
+
+Let $X$ be an object of $S$: there exists a spectral sequence
+\begin{equation*}
+H^{p} (X, {\mathop{\prod}_{t\in T}}^{(q)} F_t) \longrightarrow
+\mathop{\prod}_{t\in T} H^{p+q} (X, F_t)\tag{1.3.10.2}
+\end{equation*}\etiquette[1.3.10.2]{Vbis.eq1.3.10.2}
+where $\prod_{t\in T}^{(q)}$ denotes the $q$-th derived functor of the functor ``product indexed by $T$''. Since $\prod_{t\in T}^{(q)} F_t$ is the
+sheaf associated to the presheaf $U \rightarrow \prod_{t\in T} H^q (U,
+F_t)$, \eqhyperref[Vbis.eq1.3.10.2]{1.3.10.2}
+  degenerates and one obtains isomorphisms
+\begin{equation*}
+H^n(X, \prod_{t\in T} F_t) \xrightarrow{\sim}
+\prod_{t\in T} H^n(X, F_t)\tag{1.3.10.3}
+\end{equation*}\etiquette[1.3.10.3]{Vbis.eq1.3.10.3}
+whence finally $H^n(X, \prod_{t\in T}F_t) = 0$ for every $n>0$.
+
+\item Let $F$ be an object of $\Mod(\Ysheaf{\Gamma}(E), A)$; one chooses for
+    every $i$ a monomorphism $F_i \to Q_i$, where $Q_i$ is totally
+    acyclic in $\Mod(E_i, A_i) : e_{i\ast}(F_{i})\to e_{i\ast}(Q_i)$
+is then a
+  monomorphism (since $e_{i\ast}$ has a left adjoint), and
+  the canonical arrow:
+\begin{equation*}
+F \to \prod_{i \in \Ob (D)} e_{i\ast}(F_i) \to \prod_{i \in \Ob (D)}e_{i\ast}(Q_i)\tag{1.3.10.4}
+\end{equation*}\etiquette[1.3.10.4]{Vbis.eq1.3.10.4}
+is again a monomorphism, as one verifies trivially.
+
+\item Proof left to the reader.
+
+\item We also leave to the reader the task of verifying that
+  $\Gamma(\varphi_{\ast})$ transforms an object of $I_{(E, A)}$ into an
+  object of $I_{(E', A')}$. This point established, it suffices, taking
+  (i) into account, to verify the following lemma:
+\end{enumerate}
+
+\begin{enonce*}{Lemma 1.3.10.5}\etiquette[1.3.10.5]{Vbis.lem1.3.10.5}
+If\pageoriginale $0 \to F \to G \to H \to 0$ is a short exact sequence in
+$\Mod(\Ysheaf{\Gamma}(E), A)$, with $F \in I_{(E, A)}$ and $G \in I_{(E, A)}$,
+the sequence $$0 \to \Gamma(\varphi_{\ast})(F)) \to \Gamma((\varphi_{\ast})(G)) % source misprint: unbalanced parentheses in the three terms, as printed
+\to \Gamma(\varphi_{\ast})(H)) \to 0$$ is exact in
+$\Mod(\Ysheaf{\Gamma}(E'), A')$.
+\end{enonce*}
+
+It suffices to remark that $e^{\ast}_i(H)$ is acyclic for every
+object $i$ of $D$ and that the computation of $\Gamma(\varphi_{\ast})$ is done
+fiber by fiber, which completes the proof of (\hyperref[Vbis.prop1.3.10]{1.3.10}).
+
+\begin{enonce*}{Corollary 1.3.11}\etiquette[1.3.11]{Vbis.cor1.3.11}
+Let $\varphi : (E, A) \to (E', A')$ be a morphism of ringed $D$-topoi. One
+can compute the functor $R\Gamma(\varphi_{\ast})$ by means of
+resolutions formed of objects of $I_{(E, A)}$.
+\end{enonce*}
+
+Let $L \subset K^{+} (\Ysheaf{\Gamma}(E), A)$ be the full subcategory of
+closed complexes of objects of $I_{(E, A)}$: $L$ is a triangulated % source misprint: "complexes fermés" (closed), presumably for "complexes formés" (formed)
+subcategory by virtue of ((\hyperref[Vbis.prop1.3.10]{1.3.10}), (ii)) and one can
+apply to it theorem (\hyperref[Vbis.subsec5.1]{5.1}) of [\cite{7} - Chap.1].
+
+\begin{enonce*}{Corollary 1.3.12}\etiquette[1.3.12]{Vbis.cor1.3.12}
+Let $\varphi : (E, A) \to (E', A')$ be a morphism of ringed
+$D$-topoi; for every object $i$ of $D$ one denotes by $\varphi_i :
+(E_i, A_i) \to (E'_i, A'_i)$ the morphism of ringed $D$-topoi induced
+by $\varphi$ over $i$. Then the diagram
+\[
+\xymatrix@C=2.75cm@R=1.75cm{
+D^{+}(\Gamma(E),A) \ar[r]^{e_i^{\ast}} \ar[d]_{R\Gamma(\varphi_{\ast})} & D^{+}(E_i,A_i) \ar[d]^{R\varphi_{i\ast}}\\
+D^{+}(\Gamma(E'),A')  \ar[r]_{e_i^{\ast}} &  D^{+}(E'_i,A'_i)\\
+}
+\]
+is essentially commutative.
+\end{enonce*}
+
+One has a morphism
+$$
+e^{\ast}_i  \circ R \Gamma(\varphi_{\ast}) \to
+R\varphi_{i\ast} \circ e^{\ast}_i
+$$
+of which one verifies that $i$ is an isomorphism, thanks to (\hyperref[Vbis.prop1.3.10]{1.3.10}). % source misprint: "que $i$ est" for "que c'est"
+
+\begin{enonce*}[remark]{Remark 1.3.13}\etiquette[1.3.13]{Vbis.rem1.3.13}
+Let us denote\pageoriginale by $\mathcal{A}_{(E, A)}$ the set of objects $F$
+of $\Mod(\Ysheaf{\Gamma}(E), A)$ such that $e^{\ast}_i(F)$ is totally
+acyclic for every object $i$ of $D$. It follows from the proof of
+(\hyperref[Vbis.prop1.3.10]{1.3.10}) that one can compute
+$R\Gamma(\varphi_{\ast})$ by means of resolutions formed
+of objects of $\mathcal{A}_{(E, A)}$; $i$ is what one does in particular % source misprint: "$i$ est" for "c'est"
+in the introduction by using the ``canonical flasque
+resolution''\footnote{\cf Exposé XVII for the generalization of this
+  notion.}. By [(\hyperref[Vbis.prop1.3.10]{1.3.10})(i)], one has $I_{(E, A)} \subset
+  \mathcal{A}_{(E, A)}$, but we shall explicitly use $I_{(E,
+    A)}$ in paragraph 2.
+\end{enonce*}
+
+\section{The method of cohomological descent}\etiquette[2]{Vbis.sec2}
+
+In this number, $D$ is a $\Uu$-small category.
+
+\subsection{Generalities. Notations}\etiquette[2.1]{Vbis.subsec2.1}
+
+\subsubsection{}\etiquette[2.1.1]{Vbis.subsubsec2.1.1}
+Let $(S, \mathcal{O}_S)$ be a ringed topos. The category $S \times D$, endowed with
+the canonical projection $S \times D \to D$, is a $D$-topos; moreover the
+section of constant value $\mathcal{O}_S$ defines a ringed $D$-topos $(S
+\times D, \mathcal{O}_S)$ called the \emph{constant ringed} $D$-topos \emph{with value}
+$(S, \mathcal{O}_S)$. With this notation, the category
+$\Mod(\Ysheaf{\Gamma}(S \times D), \mathcal{O}_S)$ is identified with the
+category of covariant functors from $D$ to $\Mod(S, \mathcal{O}_S)$.
+
+One defines an exact functor:
+$$
+\epsilon^{\ast} : \Mod(S, \mathcal{O}_S) \to \Mod(\Ysheaf{\Gamma}(S \times
+D), \mathcal{O}_{S})
+$$
+by associating to every module $F$ over $S$ the constant functor with value $F$.
+The functor $\epsilon^{\ast}$ has a right adjoint
+$\epsilon_{\ast}$ which associates to every functor $H : D \to
+\Mod(\mathcal{O}_S)$ its projective limit, the adjunction morphism $F \to
+\epsilon_{\ast} \epsilon^{\ast}(F)$ being the one which sends $F$ into the
+projective limit of the constant functor with value $F$; thus $\epsilon^{\ast}$ is
+fully faithful if and only if $D$ is connected.
+
+\begin{enonce*}{Definition 2.1.2}\etiquette[2.1.2]{Vbis.def2.1.2}
+Let\pageoriginale $(E, A)$ be a ringed $D$-topos; an augmentation of
+$(E, A)$ is a
+morphism (of ringed $D$-topoi) from $(E, A)$ to a constant ringed
+$D$-topos. A ringed $D$-topos endowed with an augmentation will be called an
+augmented ringed $D$-topos.
+\end{enonce*}
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[2.1.3]{Vbis.subsubsec2.1.3}
+Let $\mathcal{E} \to B$ be a category bifibered in duals of topoi and
+$\mathcal{O}$ a ring of $\Ysheaf{\Gamma}(\mathcal{E}^{\circ}) =
+\Hom_{B^{\circ}}(B^{\circ}, \mathcal{E}^{\circ})$. Let $S$ be an object of $B$;
+a functor $D^{\circ} \to B/S$, that is, a functorial morphism $X
+\xrightarrow{\theta} C^D_S$, where $X$ is a functor $D^{\circ} \to B$ (\cf
+(\hyperref[Vbis.subsubsec1.2.6]{1.2.6})), induces an augmentation:
+$$
+\displaylines{\hfill\theta : (\bar{X}, \mathcal{O}) \longrightarrow (\mathcal{E}^{\circ}_S
+\times D, \mathcal{O}_S)\hfill\llap{(\cf (1.3.4)){\quoi}.}}
+$$
+shall denote by the same letter as the functorial morphism which % source misprint: sentence truncated at its start ("désignerons ...", presumably "que nous désignerons ...")
+gives rise to it.
+
+
+\subsection{Cohomological descent}\etiquette[2.2]{Vbis.subsec2.2}
+
+\subsubsection{}\etiquette[2.2.1]{Vbis.subsubsec2.2.1}
+Let $\theta : (E, A) \to (S \times D, \mathcal{O}_S)$ be an augmented ringed
+$D$-topos; one sets, with the notation of (\hyperref[Vbis.subsubsec1.3.6]{1.3.6}) and (\hyperref[Vbis.subsubsec2.1.1]{2.1.1}),
+$$
+\bar{\theta}^{\ast} = \Gamma(\theta^{\ast}) \circ \epsilon^{\ast} :
+\Mod(S, \mathcal{O}_S) \to \Mod(\Ysheaf{\Gamma}(E), A)
+$$
+and $\bar{\theta}_{\ast} = \epsilon_\ast \circ \Gamma(\theta_{\ast}) :
+\Mod(\Ysheaf{\Gamma}(E), A) \to \Mod(S, \mathcal{O}_S)$.
+
+The image of $\bar{\theta}^{\ast}$ lies in the full subcategory of
+$\Mod(\Ysheaf{\Gamma}(E), A)$ formed by the cocartesian sections of
+$\Ysheaf{\Gamma}(D, \Ysheaf{\Mod}(E, A))$: we shall denote by
+$\Ysheaf{\Gamma}^{\text{cocart}}(D, \Ysheaf{\Mod}(E, A))$ this last
+category\nde{Let us translate: an augmented ringed $D$-topos is the datum of a
+compatible system of morphisms of $S$-topoi
+$$(m^*,m_*):E_j\rightarrow E_i$$ where $m\in\Hom_D(i,j)$. The category of
+cocartesian sections is the category of descent data whose
+objects are the families $F_i\in\text{Ob}(E_i)$ endowed with cocycles
+of isomorphisms $$F_j \isomto m^*F_i.$$ The functor which associates to every
+object $F$ over $S$ the constant functor with value $F$ is the inverse image of a
+morphism of topoi $$\epsilon:\ \Gamma(S\times D)\rightarrow S$$ inducing the
+morphism of ringed topoi of \hyperref[Vbis.subsubsec2.1.3]{2.1.3}. The pair
+$(\bar\theta_*,\bar\theta^*)$ is then simply induced by the composition
+of morphisms of topoi $\bar\theta=\epsilon\circ\Gamma(\theta):\
+\Gamma(E)\rightarrow S$ (cf. \hyperref[Vbis.prop1.2.15]{1.2.15}).}
+
+\begin{enonce*}{Definition 2.2.2}\etiquette[2.2.2]{Vbis.def2.2.2}
+One says that $\theta$ is an \emph{augmentation} of effective descent if
+$$\bar\theta^{\ast}=\Gamma(\theta^{\ast}) \circ \epsilon^{\ast} : \Mod(S, \mathcal{O}_S) \to
+\Ysheaf{\Gamma}^{\text{\rm cocart}} (D, \Ysheaf{\Mod}(E, A))$$ is an
+equivalence of categories.
+\end{enonce*}
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[2.2.3]{Vbis.subsubsec2.2.3}
+With\pageoriginale the notation of (\hyperref[Vbis.subsubsec2.2.1]{2.2.1}), suppose
+that $\theta$ is flat, so that $\bar{\theta}^{\ast}$ is exact and passes
+trivially to the derived categories: one again denotes by $\bar{\theta}^{\ast}$ the
+functor thus obtained. With this notation:
+
+\begin{enonce*}{Lemma 2.2.3.1}\etiquette[2.2.3.1]{Vbis.lem2.2.3.1}
+There exist two functorial morphisms
+$$
+\alpha :\id_{D^{+}(S,
+\mathcal{O}_S)} \to R\bar{\theta}_{\ast} \circ
+\bar{\theta}^{\ast} \mbox{ and } \beta :
+\bar{\theta}^{\ast} \circ
+R\bar{\theta}_{\ast} \to \id_{D^{+}(\Ysheaf{\Gamma} (E), A)}
+$$
+putting these two functors in adjunction.
+\end{enonce*}
+
+(\cf \cite{9} (3.3)).
+
+\begin{enonce*}{Definition 2.2.4}\etiquette[2.2.4]{Vbis.def2.2.4}
+One says that $\theta$ is an \emph{augmentation of cohomological 1-descent}
+if
+\begin{enumerate}
+\renewcommand{\theenumi}{\arabic {enumi}}
+\renewcommand{\labelenumi}{\theenumi$^{\circ}$)}
+\item $\theta$ is flat \item
+    $\bar{\theta}^{\ast}:\
+    D^{+}(S,\mathcal{O}_S)\rightarrow D^{+}(\Ysheaf{\Gamma} (E), A)$ is
+    fully faithful.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 2.2.5}\etiquette[2.2.5]{Vbis.rem2.2.5}
+Condition $2^{\circ}$) of the preceding definition can also be expressed by
+saying that the morphism $\alpha:\ \id_{D^{+}(S, \mathcal{O}_S)} \to
+{R}\bar{\theta}_{\ast} \circ \bar{\theta}^{\ast}$ in
+(\hyperref[Vbis.lem2.2.3.1]{2.2.3.1}) is an isomorphism. This is in practice what
+one proves and what is useful.
+\end{enonce*}
+
+\begin{enonce*}{Definition 2.2.6}\etiquette[2.2.6]{Vbis.def2.2.6}
+One says that $\theta$ is an \emph{augmentation of cohomological 2-descent}
+(or of \emph{effective cohomological descent}) if $\theta$ is at
+the same time an augmentation of effective descent and an augmentation of
+cohomological $1$-descent.
+\end{enonce*}
+
+The preceding terminology is justified by the following result:
+
+\begin{enonce*}{Proposition 2.2.7}\etiquette[2.2.7]{Vbis.prop2.2.7}
+Let $\theta$ be an augmentation of effective cohomological descent. Then
+the essential image of
+$\bar{\theta}^{\ast}$ is the
+full subcategory of $D^{+}(\Ysheaf{\Gamma}(E), A)$ formed by the complexes
+$F^{\bigdot}$ such that for every $i$, $H^{i}(F^{\bigdot})$ is a
+cocartesian section of $\Ysheaf{\Mod}(E, A)$.
+\end{enonce*}
+
+We shall say, for short, that a complex $F^{\bigdot}$ satisfying the
+preceding conditions is a \emph{cohomological descent
+  datum}.
+
+\begin{proof}It is clear that if $K^{\bigdot} \in D^{+}(S,\mathcal{O}_S)$, then
+$\bar{\theta}^{\ast}(K^{\bigdot})$ is a cohomological descent datum:
+it therefore suffices to show that for every cohomological descent datum
+$F^{\bigdot}$, the canonical morphism
+$$
+\beta(F^{\bigdot}) : \bar{\theta}^{\ast} \circ
+R\bar{\theta}_{\ast}(F^{\bigdot}) \to F^{\bigdot}
+$$
+is\pageoriginale an isomorphism in $D^{+} (\Ysheaf{\Gamma}(E), A)$.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item \emph{Case where $F^{\bigdot}$ is bounded}: one argues by induction
+  on the length $\ell$ of the interval of integers $i$ where
+  $H^{i} (F^{\bigdot}) \neq 0$:
+\begin{itemize}
+\item for $\ell \leq 1$ the assertion is true because $\theta$
+ is of effective descent.
+
+\item suppose $\ell > 1$ and let $n$ be the largest integer such that
+ $H^n (F^{\bigdot}) \neq 0$: one has a distinguished
+ triangle\footnote{for every complex $K^{\bigdot}$, $K^{\bigdot}[-n]$
+ denotes the complex $T^{-n}(K^{\bigdot})$, where $T$ is the
+ translation functor.}
+\[
+\xymatrix@R=1.5cm{
+          &  H^{n}(F^{\bigdot})[-n]         \ar[ld]&\\
+F'^{\bigdot} \ar[rr] &                    &  F^{\bigdot} \ar[lu]
+}
+\]
+such that the induction hypothesis applies to $F'^{\bigdot}$;
+$\beta(H^{n}(F^{\bigdot})[-n])$ and $\beta(F'^{\bigdot})$ being
+isomorphisms, so is $\beta(F^{\bigdot})$.
+\end{itemize}
+
+\item \emph{General case}: let us denote by
+    $\tau_{\leq}(F^{\bigdot})$ the complex % source misprint: $\tau_{\leq}$ without the index $n$
+$$
+\ldots F^{n-1} \to F^{n-1} \to \Ker d^n \to 0 \to 0 \ldots{\quoi}, % source misprint: $F^{n-1} \to F^{n-1}$ for $F^{n-2} \to F^{n-1}$
+$$
+(\cf \cite{7} (7.1)), so that one has for every $n$ a
+commutative diagram:
+\[
+\xymatrix@R=1.5cm@C=2cm{
+\bar{\theta}^{\ast} \circ R\bar{\theta}_{\ast}
+       (\tau_{\leq n} (F^{\bigdot})) \ar[r]^{\sim}\ar[d]& \tau_{\leq
+       n}(F^{\bigdot}) \ar[d]\\
+\bar{\theta}^{\ast} \circ
+R\bar{\theta}_{\ast}
+(F^{\bigdot})\ar[r] & F^{\bigdot}
+}
+\]
+and it suffices to see that the morphism
+$$
+R\bar{\theta}_{\ast} (\tau_{\leq n} (F^{\bigdot})) \to
+R\bar{\theta}_{\ast} (F^{\bigdot})
+$$
+induces\pageoriginale an isomorphism on the $H^{i}$ for $i \leq
+n$. Now, one has
+a triangle:
+\[
+\xymatrix{
+& F''^{\bigdot} \ar[ld]&\\
+\tau_{\leq n}(F^{\bigdot})  \ar[rr]&&   F^{\bigdot}\ar[lu]
+}
+\]
+with $H^i({F''}^{\bigdot}) = 0$ for $i \leq n$. One then deduces that
+$H^{i} (R\bar{\theta}_{\ast}
+(F''^{\bigdot})) = 0$ for $i \leq n$, then that $H^{i}
+(R\bar{\theta}_{\ast}
+(\tau_{\leq n}(F^{\bigdot}))) \to H^{i}
+(R\bar{\theta}_{\ast}
+(F^{\bigdot}))$ is an isomorphism for $i \leq n$, which completes the
+proof.
+\end{enumerate}
+
+\end{proof}
+
+ We shall now present a method for the explicit
+computation of
+$$R\bar{\theta}_{\ast}=R\epsilon_*\circ
+R\Gamma(\theta)_*$$ which is very useful in the proof of certain criteria of
+cohomological descent, as well as in the exploitation of the said notion.
+
+\subsection{A procedure of computation for $R\epsilon_{\ast}$}\etiquette[2.3]{Vbis.subsec2.3}
+
+We shall begin with two sorites.
+
+\subsubsection{}\etiquette[2.3.1]{Vbis.subsubsec2.3.1}
+Let $D$ be a $\Uu$-small category and $\Ab$ the category of abelian
+groups belonging to $\Uu$. One denotes by $r_D$ the functor $D \to (\Hom
+(D, \Ab))^{\circ}$ defined by the relation
+$$
+r_D (i)(j) = \ZZ^{\Hom(i, j)}
+$$
+for every pair $(i, j)$ of objects of $D$. One then constructs, for every
+pair $(i, X)$ formed by an object of $D$ and an object of $\Hom(D, \Ab)$, a
+canonical and functorial isomorphism:
+$$
+\Hom(r_D(i), X) \xrightarrow{\sim} X(i)
+$$
+
+\paragraph{}\etiquette[2.3.1.1]{Vbis.par2.3.1.1}
+Let $A$ be an additive category (\cf Tôhoku) and $F$ a functor $D \to A$;
+one defines a functor $\bar{F} : (\Hom (D, \Ab))^{\circ} \to \Hom(A^{\circ},
+\Ens)$ by the relation
+$$
+\bar{F}(X)(a) = \Hom_{\Hom (D, \Ab)} (X, \Hom_A (a, F(.)))
+$$
+so\pageoriginale that the following diagram, where $h_A$ denotes the
+canonical functor:
+\[
+\xymatrix@C=3cm@R=1.5cm{
+D  \ar[r]^{r_D} \ar[d]_{F}& (\Hom(D,\Ab))^{\circ} \ar[d]^{\bar{F}}\\
+A  \ar[r]_{h_A}       & \Hom(A^{\circ},\Ens)
+}
+\]
+is essentially commutative.
+
+We leave to the reader the task of verifying that $\bar{F}$ transforms the finite
+direct sums of $\Hom(D, \Ab)$ into products and that, if one denotes by
+$\ZZ$ the constant functor $D \to \Ab$ with value $\ZZ$, one has $\bar{F}(\ZZ) =
+\varprojlim F$.
+
+Finally the correspondence $F\rightsquigarrow  \bar{F}$ defines a
+covariant functor
+$$
+\Hom(D, A) \to \Hom((\Hom(D, \Ab))^{\circ},
+\Hom(A^{\circ}, \Ens)){\quoi}.
+$$
+
+\paragraph{}\etiquette[2.3.1.2]{Vbis.par2.3.1.2}
+One denotes by $\Add(D)$ the full subcategory of
+$(\Hom(D, \Ab))^{\circ}$ defined by the objects of the form $r_D(i)$, where
+$i$ is an object of $D$, and their finite direct sums. The category
+$\Add(D)$ is additive and the functor $r_D : D \to \Add(D)$ satisfies the
+following universal property:
+
+\paragraph{}\etiquette[2.3.1.3]{Vbis.par2.3.1.3}
+\emph{For every additive category $A$, the functor $G \to G \circ r_D$
+induces an equivalence from the full subcategory of $\Hom(\Add(D),
+A)$ formed by the additive functors} onto \emph{the category $\Hom(D, A)$.}
+
+The category $\Add(D)$, defined up to equivalence by
+(\hyperref[Vbis.par2.3.1.3]{2.3.1.3}), will be called the \emph{additive category
+generated by $D$}.
+
+\subsubsection{}\etiquette[2.3.2]{Vbis.subsubsec2.3.2}
+Let $A$ be an abelian category and $k^{\bigdot\bigdot}$ a double complex % source misprint: $k^{\bigdot\bigdot}$ for $K^{\bigdot\bigdot}$
+which we consider as an object of $C^{+}(C^+(A))$, the
+first index corresponding to the first\pageoriginale symbol $C^+$: one
+denotes by $(K^{\bigdot \bigdot})_s$ the \emph{associated simple complex} (\cf Tôhoku (\hyperref[Vbis.subsec2.4]{2.4}),
+whose notation we shall keep). One thus defines a functor
+\begin{equation*}
+(\quad)_s : C^+ (C^+(A))\to C^+(A)\tag{2.3.2.1}
+\end{equation*}\etiquette[2.3.2.1]{Vbis.eq2.3.2.1}
+and we leave to the reader the task of verifying the following lemma:
+
+\begin{enonce*}{Lemma 2.3.2.2}\etiquette[2.3.2.2]{Vbis.lem2.3.2.2}
+The functor $(\quad)_s$ defines a triangulated functor:
+$$
+K^+ (C^+(A)) \to K^+ (A)
+$$
+which preserves quasi-isomorphisms; it therefore defines a triangulated
+functor:
+$$
+D^+ (C^+(A)) \to D^+(A){\quoi},
+$$
+again denoted $(\quad)_s$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+One has the same result for the functor $(\quad)_s : C(C^b(A)) \to
+C(A)$, since the spectral sequence under consideration is biregular by
+(\EGA III (11.3.3)).
+\end{enonce*}
+
+\subsubsection{}\etiquette[2.3.3]{Vbis.subsubsec2.3.3}
+This being so, let $(S, \mathcal{O}_S)$ be a ringed topos and $D$ a
+$\Uu$-small category. Let $Z^{\bigdot} \in C^{+}(\Add(D))$ be a
+cochain complex such that $Z^n = 0$ for $n < 0$.
+
+ Every object $F$ of $\Mod(\Ysheaf{\Gamma}(S \times D),
+\mathcal{O}_S)$ (which is identified with a functor $D \to \Mod(S, \mathcal{O}_S)$
+by (\hyperref[Vbis.subsubsec2.1.1]{2.1.1})) defines, by the universal property of
+$\Add(D)$  (\hyperref[Vbis.par2.3.1.3]{2.3.1.3}), an additive functor $$\tilde F:\
+\Add(D)\rightarrow \Mod(S, \mathcal{O}_S).$$ The image complex
+$$\varepsilon_{Z^{\bigdot} \ast}(F):=\tilde F(Z^{\bigdot})$$ is an object of $C^{+}(S,
+\mathcal{O}_S)$ which varies functorially with $F$. One has thus defined an
+additive functor $$\varepsilon_{Z^{\bigdot} \ast}:\ \Mod(\Ysheaf{\Gamma}(S
+\times D), \mathcal{O}_S)\rightarrow C^{+}(S, \mathcal{O}_S),$$ which is
+visibly exact.
+
+One thus defines a triangulated functor\nde{$K^+$ denotes the category of
+complexes bounded below, up to homotopy.}:
+\begin{equation*}
+K^{+}(\varepsilon_{Z^{\bigdot}\ast}) : K^+(\Ysheaf{\Gamma}(S \times D),
+\mathcal{O}_S) \to K^+ (C^+(S, \mathcal{O}_S)){\quoi}.\tag{2.3.3.1}
+\end{equation*}\etiquette[2.3.3.1]{Vbis.eq2.3.3.1}
+which preserves quasi-isomorphisms. Moreover, it follows from
+(\hyperref[Vbis.lem2.3.2.2]{2.3.2.2}) that the composite functor:
+$$
+(\quad)_s \circ K^{+}(\varepsilon_{Z^{\bigdot} \ast}) : K^+(\Ysheaf{\Gamma}(S
+\times D), \mathcal{O}_S) \to K^{+}(S, \mathcal{O}_S)
+$$
+transforms acyclic objects into acyclic objects. It therefore
+defines a triangulated functor\pageoriginale:
+\begin{equation*}
+R \varepsilon_{Z^{\bigdot} \ast} : D^+(\Ysheaf{\Gamma}(S \times D),
+\mathcal{O}_S) \to D^{+}(S, \mathcal{O}_S)\tag{2.3.3.2}
+\end{equation*}\etiquette[2.3.3.2]{Vbis.eq2.3.3.2}
+satisfying the relation\nde{In other words, $\varepsilon_{Z^{\bigdot} \ast}$
+derives trivially into $F^\bigdot\rightsquigarrow \varepsilon_{Z^{\bigdot}
+\ast}(F^\bigdot)$.} $Q\circ (\quad)_s \circ K^+ (\varepsilon_{Z^{\bigdot}
+\ast}) = R \varepsilon_{Z^{\bigdot}\ast} \circ Q$
+\footnote{For every abelian
+  category $A$, the letter $Q$ denotes the canonical functor $K^{+}(A)
+  \to D^{+} (A)$.}
+
+\subsubsection{}\etiquette[2.3.4]{Vbis.subsubsec2.3.4}
+The preceding data are kept, and let us set
+$A=C^+(S,\mathcal{O}_S)$.
+First of all, $\tilde F$ and $\bar F$ are compatible in the sense of the
+commutativity of the
+Yoneda-type diagram: $$\xymatrix{&A\ar[r]^h&\Hom(A^\circ,\Ens)\\
+D\ar[rd]_{{r_D}}\ar[r]\ar[ru]^{F}&\Add(D)\ar[d]_{\tilde{r_D}}\ar[u]_{\tilde F}\\
+&\Hom(D,\Ab)\ar[ruu]_{\bar F}} $$ where $h,\ {r_D}$ are respectively the
+Yoneda-type arrows defined by $$h(a)=(\alpha\mapsto\Hom_A(\alpha,a)\text{
+and
+}{r_D}(d)\stackrel{\hyperref[Vbis.subsubsec2.3.1]{2.3.1}}{=}(\delta\mapsto\Hom_D(d,\delta)),$$
+that is, $h\circ\tilde F=\bar F\circ\tilde{r_D}$. One deduces from this the formula
+$$h(\varepsilon_{Z^{\bigdot} \ast}(F)=\bar F(\tilde{r_D}(Z)).$$ % source misprint: unbalanced parentheses in $h(\varepsilon_{Z^{\bigdot} \ast}(F)$ and in $h(a)=(\alpha\mapsto\Hom_A(\alpha,a)$ above, as printed
+
+By definition of a projective limit, one has $h(\epsilon_*F)=\varprojlim F$
+and, as was already remarked, one has tautologically $\bar
+F(\ZZ)=\varprojlim F$, so that one has
+$$\bar F(\ZZ)=h(\epsilon_*(F)).$$
+
+
+One considers $Z^{\bigdot}$ as a chain complex in $\Hom(D,
+\Ab)$, that is, a complex of the abelian category $\Hom(D,
+\Ab)^{\circ}$ thanks to the functor $\tilde r_D$. One can therefore speak of the notion
+of exact sequence, of resolution. Explicitly, a sequence of $\Add(D)$
+$$Z\rightarrow Z'\rightarrow Z"$$ is exact if for every object $j$ of $D$, the sequence
+$$\Hom_{\Add(D)}(Z",[j])\rightarrow \Hom_{\Add(D)}(Z',[j])\rightarrow
+\Hom_{\Add(D)}(Z,[j])$$ is exact in $\Ab$. Let $t : Z^{\circ} \to \ZZ$ be a % source misprint: $Z^{\circ}$ for $Z^0$ (here and below, also $(\ldots)^{\circ}$ for $(\ldots)^0$)
+morphism from $Z^{\circ}$ to the constant functor with value $\ZZ$ such that the
+composite morphism
+\begin{equation*}
+Z^{1} \to Z^{0} \xrightarrow{t} \ZZ\tag{2.3.4.1}
+\end{equation*}\etiquette[2.3.4.1]{Vbis.eq2.3.4.1}
+is zero.
+
+By functoriality (\cf (\hyperref[Vbis.par2.3.1.1]{2.3.1.1})), one deduces from this a morphism
+$\varepsilon_{\ast} (F) \to \varepsilon_{Z^{\bigdot}\ast} (F)^{\circ}$
+such that the composite morphism
+\begin{equation*}
+\varepsilon_{\ast}(F) \to \varepsilon_{Z^{\bigdot}\ast}(F)^{\circ} \to
+\varepsilon_{Z^{\bigdot}\ast}(F)^1\tag{2.3.4.2}
+\end{equation*}\etiquette[2.3.4.2]{Vbis.eq2.3.4.2}
+is zero.
+
+There then exists a canonical morphism of triangulated functors:
+\begin{equation*}
+Q\circ K^+(\varepsilon_{\ast}) \xrightarrow{j} Q \circ (\quad)_s \circ
+K^+(\varepsilon_{Z^{\bigdot}\ast}) =
+R\varepsilon_{Z^{\bigdot}\ast} \circ Q\tag{2.3.4.3}
+\end{equation*}\etiquette[2.3.4.3]{Vbis.eq2.3.4.3}
+
+\begin{enonce*}{Proposition 2.3.5}\etiquette[2.3.5]{Vbis.prop2.3.5}
+The conditions and notation of (\hyperref[Vbis.subsubsec2.3.3]{2.3.3}) and {(\hyperref[Vbis.subsubsec2.3.4]{2.3.4})} are
+kept; one assumes moreover that the augmented complex
+$$
+\ldots Z^n \to Z^{n - 1}\to \ldots Z^{1} \to Z^0 \xrightarrow{t} \ZZ
+$$
+defines a resolution of $\ZZ$.
+
+Then, for every complex $F^{\bigdot}$ formed of objects of
+$I_{(S \times D, \mathcal{O}_{S})}$ (\cf \hyperref[Vbis.prop1.3.10]{1.3.10}),
+$$
+j(F^{\bigdot}) : G \circ K^+(\varepsilon_\ast)(F^{\bigdot}) \to (R % source misprint: $G$ for $Q$
+\varepsilon_{Z^{\bigdot}\ast} \circ Q)(F^{\bigdot})
+$$
+is\pageoriginale an isomorphism.
+\end{enonce*}
+
+ Let $i$ be an object of $D$ and $Q_i$ a module over $(S,
+\mathcal{O}_S)$: let us show that $j (e_{i\ast} (Q_i))$ is an isomorphism. It
+is a matter of seeing that the sequence:
+\begin{equation*}
+0 \to Q_i \to \varepsilon_{Z^{\bigdot}\ast}(e_{i\ast}(Q_i))^{\circ} \to
+\varepsilon_{Z^{\bigdot}\ast}(e_{i\ast}(Q_i))^1 \to \ldots\tag{2.3.5.1}
+\end{equation*}\etiquette[2.3.5.1]{Vbis.eq2.3.5.1}
+is exact.
+
+For this it suffices to show that, for every object $X$ of $\Mod(S,
+\mathcal{O}_S)$, the sequence:
+\begin{equation*}
+0 \to \Hom(X, Q_i) \to \Hom(X,
+\varepsilon_{Z^{\bigdot}\ast}(e_{i\ast}(Q_i))^{\circ}) \to \Hom(X,
+\varepsilon_{Z^{\bigdot}\ast}(e_{i\ast}(Q_i))^1)\to \ldots\tag{2.3.5.2}
+\end{equation*}\etiquette[2.3.5.2]{Vbis.eq2.3.5.2}
+is exact. Now an immediate computation shows that \eqhyperref[Vbis.eq2.3.5.2]{2.3.5.2} reduces to:
+\begin{gather*}
+0 \to \Hom(\ZZ, \Hom(X,Q_i)) \to \Hom(\Hom_{\Add(D)}(Z^{\circ}, [i]),
+\Hom(X, Q_i)) \to \tag{2.3.5.3}\\
+\Hom(\Hom_{\Add(D)}(Z^1, [i]), \Hom(X, Q_{i})) \to \ldots{\quoi}.
+\end{gather*}
+By hypothesis, the sequence $$0
+\leftarrow\ZZ\leftarrow\Hom_{\Add(D)}(Z^{\circ},
+[i])\leftarrow\Hom_{\Add(D)}(Z^1, [i])\leftarrow\ldots$$ is an exact sequence
+of free modules, hence is homotopic to zero. One deduces that (2.3.5.3) is
+exact.
+
+ If for every object $i$ of $D$, $Q_i$ is a totally
+acyclic module, one sees, by applying the functor $\prod_{i \in \Ob (D)}$ to the
+complexes \eqhyperref[Vbis.eq2.3.5.1]{2.3.5.1}, that one again obtains an
+acyclic complex by (\hyperref[Vbis.lem1.3.10.1]{1.3.10.1}). Thus $j (\prod_{i \in \Ob (D)}
+(e_{i\ast}(Q_i)))$ is an isomorphism.
+
+ We leave to the reader the task of deducing from this that
+$j(F^{\bigdot})$ is an isomorphism when $F^{n} \in I_{(S \times D,
+\mathcal{O}_S)}$ for every $n$ (by spectral sequences, for example).
+
+\begin{enonce*}{Corollary 2.3.6}\etiquette[2.3.6]{Vbis.cor2.3.6}
+Under\pageoriginale the conditions of (\hyperref[Vbis.prop2.3.5]{2.3.5}), the morphism $j$
+defines $R \varepsilon_{Z^{\bigdot}\ast}$ as the derived
+functor of $\varepsilon_{\ast}$.
+\end{enonce*}
+
+The subcategory of $K^{+} (\Ysheaf{\Gamma}(S \times D), \mathcal{O}_S)$
+defined by the complexes formed of objects of $I_{(S \times D,
+  \mathcal{O}_S)}$ satisfies the conditions of theorem (\hyperref[Vbis.subsec5.1]{5.1}) of [\cite{7},
+  I], for the functor $K^{+}(\varepsilon_{\ast})$, by virtue of
+(\hyperref[Vbis.prop1.3.10]{1.3.10}) and (\hyperref[Vbis.prop2.3.5]{2.3.5}): the corollary follows immediately from this
+remark.
+
+\begin{enonce*}{Corollary 2.3.7}\etiquette[2.3.7]{Vbis.cor2.3.7}
+Under the conditions of (\hyperref[Vbis.prop2.3.5]{2.3.5}), let $(E, A)$ be a ringed $D$-topos and
+$\theta : (E, A) \to (S \times D, \mathcal{O}_S)$ an augmentation;
+there exists a canonical isomorphism
+$$
+R \bar{\theta}_{\ast} \xrightarrow{\sim} R
+\Gamma(\theta_{\ast}){\circ} R \varepsilon_{Z^{\bigdot}\ast}{\quoi}.
+$$
+\end{enonce*}
+
+This follows from [\cite{7} - I - 5.4].
+
+\begin{enonce*}[remark]{Remark 2.3.8}\etiquette[2.3.8]{Vbis.rem2.3.8}
+One knew a priori that $R \varepsilon_{\ast}$ exists and that
+one has an isomorphism $R \bar{\theta}_{\ast}
+\xrightarrow{\sim} R \Gamma(\theta_{\ast}) \circ
+R \varepsilon_{\ast}$, given that $\Gamma(\theta_{\ast})$ and
+$\varepsilon_{\ast}$ are induced by morphisms of ringed topoi (\cf
+(\hyperref[Vbis.subsubsec1.3.6]{1.3.6}) and (\hyperref[Vbis.subsubsec2.1.1]{2.1.1})). However, the
+preceding computation will prove very useful and applicable to other contexts,
+since, in practice, the conditions of (\hyperref[Vbis.prop2.3.5]{2.3.5}) will
+always be satisfied.
+\end{enonce*}
+
+We shall now give the fundamental examples where one will be able to
+apply (\hyperref[Vbis.prop2.3.5]{2.3.5}).
+
+\setcounter{subsubsection}{8}
+\subsubsection{}\etiquette[2.3.9]{Vbis.subsubsec2.3.9}
+In $\Add(\Delta)$, one sets $Z^n = [n]$ and one defines $d^n : Z^n
+\to Z^{n + 1}$ by the formula
+\begin{equation*}
+d^n = \sum_{i = 0}^{n + 1} (-1)^i \partial^i \tag{2.3.9.1}
+\end{equation*}\etiquette[2.3.9.1]{Vbis.eq2.3.9.1}
+where $\partial^i :[n] \to [n + 1]$ is the $i$-th face [\cf \cite{3} II 2]. One
+takes for $t : Z^{\circ} \to \ZZ$ the obvious natural augmentation\nde{Explicitly,
+if $F$ is a simplicial complex with differential
+$\text{d}_F$, $\varepsilon_{Z^{\bigdot}*}(F)$ is the simple complex associated
+to the double complex $F^j(i)$ with horizontal simplicial differential
+$\text{d}^i$ and vertical differential $\text{d}^j_F$.}.
+
+The condition of (\hyperref[Vbis.subsubsec2.3.4]{2.3.4}) is trivially satisfied. The condition of
+(\hyperref[Vbis.prop2.3.5]{2.3.5}) follows from (\cite{5} I (3.7.4)).
+
+\subsubsection{}\etiquette[2.3.10]{Vbis.subsubsec2.3.10}
+In\pageoriginale $\Add(\Delta \times \Delta)$, one considers the simple complex
+associated to the double complex:
+\[\vcenter{
+\xymatrix@C=2cm@R=1.75cm{
+\big([n],[m+1]\big)  \ar[r]^{s_1^{n,m+1}} & \big([n+1],[m+1]\big)\\
+\big([n],[m]\big)   \ar[r]^{s_1^{n,m}}  \ar[u]^{s_2^{n,m}}  & \big([n+1],[m]\big)\ar[u]_{s_2^{n+1,m}}
+}}\leqno{(2.3.10.1)}
+\]
+with
+\begin{equation*}
+\tag{2.3.10.2}
+\begin{cases}
+S^{n, m}_1 = \displaystyle\mathop{\sum}^{n+1}_{i=0} (-1)^i % source misprint: $S$ for $s$ (cf. 2.3.10.1)
+(\partial^i, \id_{[m]})\\[15pt]
+S^{n, m}_2 = \displaystyle\mathop{\sum}^{m+1}_{i=0} (-1)^j (\id_{[n]}, \partial^j){\quoi}. % source misprint: summation index $i$ for $j$
+\end{cases}
+\end{equation*}\etiquette[2.3.10.2]{Vbis.eq2.3.10.2}
+
+We leave to the reader the task of verifying (using (2.3.9)) that
+the complex thus defined, endowed with the obvious natural augmentation,
+satisfies the conditions of (\hyperref[Vbis.prop2.3.5]{2.3.5}).
+
+\subsubsection{}\etiquette[2.3.11]{Vbis.subsubsec2.3.11}
+One treats in an analogous manner the multi-simplicial case (with
+$\underbrace{\Delta \times \Delta \times \ldots \times \Delta}_{p\text{ times}}$).
+

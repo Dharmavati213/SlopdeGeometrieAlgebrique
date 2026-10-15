@@ -1,0 +1,558 @@
+\subsection{}\etiquette[1.10]{V.subsec1.10}
+Let $E$ be a topos, $\Uu = (U_i \to X)_{i \in I}$ a small
+family of morphisms with the same target. For every finite set
+$\Delta_n = \{0,\ldots,n\}$, let us set
+$$
+S_n(\Uu) = \coprod_{f : \Delta_n \to I} U_{f(1)} \times_{X} \ldots
+\times_{X} U_{f(n)}{\quoi}, % source misprint: the factors start at U_{f(1)} although \Delta_n = \{0,...,n\} (here and below in 1.10)
+$$
+the sum being taken over the set of maps from
+$\Delta_n$ to $I$. Let $m$ and\pageoriginale $n$ be two integers, $g :
+\Delta_{m} \to \Delta_{n}$ a map. One defines a
+morphism
+\begin{equation*}
+s(g) : S_n (\Uu) \to S_m(\Uu){\quoi}\tag{1.10.1}
+\end{equation*}\etiquette[1.10.1]{V.1.10.1}
+in the following way: for every $f : \Delta_n \to I$, the
+restriction of $s(g)$ to \mbox{$U_{f(1)} \times_{X}\ldots \times_X
+U_{f(n)}$} is the morphism composed of the canonical inclusion
+$$
+U_{f(g(1))} \times_X \ldots \times_X U_{f(g(m))} \hookrightarrow S_m(\Uu){\quoi},
+$$
+and of the unique morphism
+$$
+s_f(g) : U_{f(1)} \times_X \ldots \times_X U_{f(n)} \to U_{f(g(1))}
+\times_{X} \ldots
+\times_X U_{f(g(m))}
+$$
+such that for every $i \in \Delta_{m}$
+$$
+\pr_{f(g(i))} s_f (g) = \pr_{f(g(i))}
+$$
+($\pr_a$ denotes the $a$-th projection). One thus obtains a contravariant
+functor $\Delta_n \mapsto S_n$ from the category of
+finite sets to $E$; in other words a semi-simplicial complex
+$S_∙ (\Uu)$ of objects of $E$. Let us note that this complex is
+canonically augmented towards $X$. Every functor from $E$ to a
+category $C$ transforms $S_∙ (\Uu)$ into a simplicial object
+of $C$. In particular if $A$ is a Ring of $E$, the functor ``free
+$A$-Module generated'' transforms $S_∙ (\Uu)$ into a
+simplicial complex of $A$-biModules augmented towards $A_X$ and denoted
+$A_∙ (\Uu)$. One has
+\begin{equation*}
+A_n (\Uu) = \bigoplus_{f:\Delta_n\to I} A_{U_{f(1)}
+\times_X \ldots \times_X U_{f(n)}{\quoi}}.\tag{1.10.2}
+\end{equation*}\etiquette[1.10.2]{V.1.10.2}
+This complex will often be denoted
+\[
+\xymatrix@C=1cm@M=.5cm{
+  \cdots  \ar@<12pt>[r]^(.4){s_0} \ar[r]^(.4){s_1} \ar@<-12pt>[r]^(.4){s_2}&
+\displaystyle{\mathop{\bigoplus}_{i,j}} \quad A_{U_i ×_X U_j}
+ \ar@<6pt>[r]^(.55){s_0}\ar@<-6pt>[r]^(.55){s_1} &
+\displaystyle{\mathop{\bigoplus}_{i}}\quad  A_{U_i} \ar@<2pt>[r]& A_X \\
+}\tag{1.10.3}
+\]\etiquette[1.10.3]{V.1.10.3}
+where the arrows of \eqhyperref[V.1.10.3]{1.10.3} (except the last one, which is
+the augmentation) represent the face operators of the simplicial
+complex $A_∙(\Uu)$, that is to say the morphisms corresponding to
+the increasing injective maps from $\Delta_n$ to $\Delta_{n +
+1}$ ($s_i$ avoids the integer $i$). With the complex $A_∙(\Uu)$ one associates a
+differential complex augmented towards $A_X$:
+\begin{equation}
+\cdots \xrightarrow{d} \bigoplus_{i, j} A_{U_i \times_X U_j}
+\xrightarrow{d} \bigoplus_{i} A_{U_i} \to A_X{\quoi},\tag{1.10.4}
+\end{equation}\etiquette[1.10.4]{V.1.10.4}
+by \pageoriginale setting
+\begin{equation}
+d = \sum (-1)^i s_i.\tag{1.10.5}
+\end{equation}\etiquette[1.10.5]{V.1.10.5}
+
+\begin{enonce*}{Proposition 1.11}\etiquette[1.11]{V.prop1.11}
+When the family $\Uu = (U_i \to X)_{i \in I}$ is
+epimorphic, the differential complex \eqhyperref[V.1.10.4]{1.10.4} is acyclic and
+provides a resolution of $A_X$.
+\end{enonce*}
+
+Let us denote by $\ZZ$ the constant sheaf with value $\ZZ$. By
+definition of the functor ``free $A$-Module generated'', one has, for
+every object $H$ of $E$,
+$$
+A_H \simeq {\ZZ}_H \otimes_{\ZZ} A {\quoi},
+$$
+whence
+$$
+A_∙(\Uu)\simeq \ZZ_∙(\Uu) \otimes_{\ZZ} A{\quoi}.
+$$
+Since the components of $\ZZ_∙(\Uu)$ are flat
+$\ZZ$-Modules (\hyperref[V.prop1.3.1]{1.3.1}), it suffices to prove the proposition
+when $A = \ZZ$.
+
+Let us suppose first that $E$ is the topos of sets. Then the
+augmented complex $S_∙(\Uu)$ is a direct sum of augmented complexes
+of the type
+\[
+\xymatrix@C=.6cm@M=.18cm@R=.3cm{
+\cdots \ar@<9pt>[r] \ar@<3pt>[r]  \ar@<-3pt>[r] \ar@<-9pt>[r]&
+S\times S \times S  \ar@<5pt>[r]\ar[r]\ar@<-5pt>[r] & S\times S
+\ar@<2pt>[r]\ar@<-2pt>[r]&S\ar[r]& \{e\} & \txt{(\{e\} a one-element set).}
+}
+\]
+Each of these augmented complexes is homotopically trivial. Hence
+$S_∙(\Uu)$ is a homotopically trivial augmented complex
+and consequently its homology is trivial, whence the proposition in this
+case.
+
+Now let $p : \text{Ens} \to E$ be a point of $E$. Since the
+formation of the complex $\ZZ_∙(\Uu)$ commutes with the
+inverse image functors under morphisms of topoi,
+$p^\ast(\ZZ_∙(\Uu)) \simeq \ZZ_∙ (p^\ast
+(\Uu))$ is a resolution of ${\ZZ}_{p^{\ast}X} \simeq
+p^{\ast}({\ZZ}_X)$; whence the proposition when $E$ has
+enough fiber functors (IV 4.6). This is the case in
+particular when $E$ is a topos of presheaves
+$C^{\wedge}$, since
+for every object $X$ of $C$, $\Gamma (X, -)$ is a fiber
+functor. In the general case, $E$ is equivalent to a topos of
+sheaves on a small site $C$ (IV 1) and the epimorphic family
+$\Uu = (U_i \to X)_{i \in I}$ is the image, under the functor
+``associated sheaf'', of an epimorphic family $\Uu′ = (U'_i
+\to X')_{i \in I}$. Consequently \pageoriginale
+${\ZZ}_∙ (\Uu)\simeq \underline{a}
+    {\ZZ}_∙ (\Uu')$ is a resolution of $\underline{a}
+    {\ZZ}_{X'} \simeq {\ZZ}_X$.
+
+
+\section{Čech cohomology. Cohomological notation}\etiquette[2]{V.sec2}
+
+\subsection{General notation}\etiquette[2.1]{V.subsec2.1}
+
+\subsubsection{}\etiquette[2.1.1]{V.subsubsec2.1.1}
+Let $(E, A)$ be a ringed topos, $M$, $N$ two $A$-Modules (left
+Modules, to fix ideas). One denotes by $\Ext^q_A (E; M, N)$ the value at $N$
+of the $q$-th right derived functor of the functor $\Hom_A(M,⋅)$
+\cite{11}. The functors $\Ext_A^q(E; M, N)$, $q \in \NN$, form a
+$\delta$-functor in the variable $N$. It is also a
+contravariant $\delta$-functor in the variable $M$. One has, by
+definition, $\Ext_A^0(E; M, N) = \Hom_A(M, N)$.
+
+\subsubsection{}\etiquette[2.1.2]{V.subsubsec2.1.2}
+
+Let $X$ be an object of $E$. When $M = A_X$, the free $A$-Module
+generated by $X$ (IV 12), one sets $\Ext_A^q(E; A_X, N) = H^q(X,
+N)$. One will notice that in this new notation the ring $A$ no longer
+appears. This cannot lead to confusion, since we
+shall show (\hyperref[V.cor3.5]{3.5}) that the formation of the $H^q(X,⋅)$ commutes with
+restriction of scalars. The functor $H^q(X,⋅)$ is the $q$-th
+right derived functor of the functor $\Hom_A(A_X,⋅) = \Hom_E(X,⋅)$,
+also denoted $\Gamma(X,⋅)$. When $M = A$, one sets $\Ext^q_A(E; A,
+N) = H^q(E, N)$.
+
+\subsection{Localization}\etiquette[2.2]{V.subsec2.2}
+
+Let $X$ be an object of $E$, $j : E_{/X} \to E$ the localization
+morphism (IV 8). The functor $j^\ast_X$ for Modules is exact
+(\hyperref[V.prop4.11]{4.11}) and admits an exact left adjoint functor $j_{X!}$
+(\hyperref[V.prop4.11]{4.11}). Consequently it transforms injective Modules into injective
+Modules. Hence, for a variable $A$-Module $N$ of $E$ and a variable $A
+| X$-Module $M$ of $E_{/X}$, one has functorial isomorphisms
+\begin{equation*}
+\Ext^q_{A | X}(E_{/X} ; M, j^\ast_X N) \simeq \Ext^q_A(E; j_{X!}M,
+N){\quoi}.\tag{2.2.1}
+\end{equation*}\etiquette[2.2.1]{V.2.2.1}
+In particular, one has canonical isomorphisms
+$$
+H^q(E_{/X}, j^\ast_X N) \simeq H^q (X, N){\quoi}.
+$$
+
+For every object $X$ of $E$ and every pair $M$ and $N$ of $A$-Modules,
+one sets:
+\begin{equation*}
+\Ext^q_A(X; M, N) \simeq \Ext^q_{A|X}(E_{/X}; M | X, N|X){\quoi}.\tag{2.2.2}
+\end{equation*}\etiquette[2.2.2]{V.2.2.2}
+By\pageoriginale the above, the functors $\Ext^q_A(X; M,
+⋅)$ are the derived functors of the functors $N \mapsto
+\Hom_{A|X}(M|X, N|X)$. The functors $(M, N) \mapsto \Ext^q_A(X; M,
+N)$, $q > 0$, form a $\delta$-functor with respect to each of the
+variables.
+
+\subsection{The case of topoi of presheaves. Cohomology of a
+  covering}\etiquette[2.3]{V.subsec2.3}
+
+\subsubsection{}\etiquette[2.3.1]{V.subsubsec2.3.1}
+Let $C$ be a small category endowed with a
+presheaf of rings $A$, $C^{\wedge}$ the topos
+of presheaves on $C$, $X$ a representable object of
+$C^{\wedge}$. The functor which associates with an
+$A$-Module $M$ the group $\Gamma(X, M) = M(X)$ is exact (I 3). Consequently
+$H^q(X, M)=0$ for every $q > 0$ and every $A$-Module $M$, or in other words
+$A_X$ is a projective $A$-Module.
+
+\subsubsection{}\etiquette[2.3.2]{V.subsubsec2.3.2}
+Let $S$ be a presheaf on $C$. One has a
+canonical isomorphism for every $A$-Module $M$ (I 2):
+$$
+\Gamma(S, M) \simeq \varprojlim_{C/S} M|S
+$$
+Moreover, for every injective $A$-Module $M$, the $A | S$-Module $M | S$
+is injective (2.2). Consequently, the groups $H^{q}(S, M)$ are the
+values at $M | S$ of the right derived functors of the functor
+$\varprojlim_{C/S}$. Denoting these derived functors by $\varprojlim_{C/S}^{q}$,
+one has canonical isomorphisms:
+$$
+H^q (S, M) \simeq {\varprojlim_{C/S}}^{q} M | S{\quoi}.
+$$
+In particular, one has canonical isomorphisms
+$$
+H^q (C^{\wedge}, M) \simeq {\varprojlim_{C/S}}^{q} M{\quoi}. % source misprint: spurious S in the index C/S of the right-hand side (should be C)
+$$
+
+\subsubsection{}\etiquette[2.3.3]{V.subsubsec2.3.3}
+Let $X$ be an object of $C$ and $\Uu = (U_i \to X)$, $i \in I$,
+a family of morphisms of $C$ such that for every $i \in I$, $U_i
+\to X$ is quarrable (I 10). Let us denote by $A_∙$ the simplicial complex
+studied in \hyperref[V.subsec1.10]{1.10}:
+\[
+\xymatrix@M=.25cm@C=1cm{
+A_∙ = \cdots \ar@<7pt>[r] \ar@<1pt>[r]  \ar@<-5pt>[r] &
+\displaystyle{\mathop{\coprod}_{(i,j)\in I \times I}}\quad
+A_{U_i x_X U_j} \ar@<3pt>[r]\ar@<-3pt>[r]& % source misprint: x_X for \times_X
+\displaystyle{\mathop{\coprod}_{i\in I}} \quad A_{U_i}.
+}
+\]
+For every $A$-Module $M$, one sets $C^{∙}(\Uu, M) = \Hom_A (A_∙,
+M)$:
+\[\vcenter{
+\xymatrix@C=.75cm@M=.25cm{
+C^{∙}(\mathcal{U},M): \displaystyle{\mathop{\prod}_{i\in I}}
+M(U_i) \ar@<6pt>[r]\ar@<-2pt>[r]& \displaystyle{\mathop{\prod}_{(i,j)\in
+    I\times I}} M(U_i ×_X U_j) \ar@<10pt>[r] \ar@<3pt>[r]
+\ar@<-5pt>[r]& \cdots .
+}}\leqno{(2.3.3.1)}
+\]\etiquette[2.3.3.1]{V.2.3.3.1}
+One sets $H^q(\Uu, M) = H^q(C^{∙} (\Uu, M))$.
+
+
+\begin{enonce*}{Proposition 2.3.4}\etiquette[2.3.4]{V.prop2.3.4}
+\mbox{ }
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item With\pageoriginale the notations of \hyperref[V.subsubsec2.3.3]{2.3.3}, let $R
+  \hookrightarrow X$ be the
+  sieve generated by the family $(U_i \to X)$, $i \in I$. One has a
+  canonical isomorphism
+$$
+H^{q}(\Uu, M) \simeq H^q(R, M){\quoi}.
+$$
+
+\item The functors $H^q(\Uu,⋅)$ commute with restrictions
+  of scalars.
+\end{enumerate}
+\end{enonce*}
+
+Since $R$ is a subobject of $X$ in $C^{\wedge}$,
+the fibered products $U_{i_1} \times_R U_{i_2} \times_R \cdots
+\times_{R} U_{i_n}$ and $U_{i_1} \times_X U_{i_2} \times_X \cdots
+\times_{X} U_{i_n}$ are canonically isomorphic. It follows from
+\hyperref[V.prop1.11]{1.11} that the complex $A_{𝒰 ∙}$ is a resolution of $A_R$, and
+from \hyperref[V.subsubsec2.3.1]{2.3.1} that the components of $A_{𝒰 ∙}$ are projective
+Modules. The cohomology groups of $C^{∙}(\mathcal{U}, M)$ are
+therefore canonically isomorphic to
+$\Ext^{q}_A(C^{\wedge}; A_R, M)$, whence
+the isomorphism. Assertion 2) follows immediately from the
+description of $C^{∙}(\mathcal{U}, M)$ \eqhyperref[V.2.3.3.1]{2.3.3.1}.
+
+\begin{enonce*}{Corollary 2.3.5}\etiquette[2.3.5]{V.cor2.3.5}
+Let $\mathcal{U} = (U_i \to X, i \in I)$ and
+$\mathcal{U}' = (U'_j \to X, j \in J)$ be two families of
+morphisms with target $X$; let $\phi = (\phi : I \to J, m_i : U_i \to
+U'_{\phi(i)})$ and $\phi' = (\phi' : I \to J, m'_i : U_i \to
+H'_{\phi(i)})$ be two morphisms (over $X$) from $\mathcal{U}$ to % source misprint: H'_{\phi(i)} for U'_{\phi'(i)}
+  $\mathcal{U}'$. The morphisms $\phi$ and $\phi'$ induce the
+  morphisms $\phi^{q}$ and ${\phi'}^{q} : H^q(\mathcal{U},
+  M) \to H^q(\mathcal{U}', M)$. The % source misprint: arrow H^q(U, M) -> H^q(U', M) reversed (a morphism U -> U' induces H^q(U', M) -> H^q(U, M))
+  morphisms $\phi^q$ and ${\phi'}^{q}$ are equal. In particular if
+  the families $\mathcal{U}$ and $\mathcal{U}'$ are equivalent
+  (\ie if there exists a morphism from $\mathcal{U}$ to $\mathcal{U}'$
+  and a morphism from $\mathcal{U}'$ to $\mathcal{U}$), the
+  $A$-Modules $H^{q} (\mathcal{U}, M)$ and $H^q(\mathcal{U}', M)$ are
+  canonically isomorphic.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Indeed, let $R$ and $R'$ be the sieves of $X$ generated by the
+families $\mathcal{U}$ and $\mathcal{U}'$. The morphisms $\phi$ and
+$\phi'$ define the same morphism from $R$ to $R'$ and hence induce
+two homotopic morphisms between the projective resolutions
+$A_{\mathcal{U}∙}$ and $A_{\mathcal{U}'∙}$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 2.3.6}\etiquette[2.3.6]{V.exer2.3.6}
+(Standard resolution)
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $C$ be a small category. For every integer $n > 0$, one
+  denotes by $\mathrm{Fl}^{n}(C)$ the set of sequences of morphisms of $C : (u_1,
+  \ldots, u_n)$ such that for every $i$, $0 < 1 < n$, the target of $u_i$ % source misprint: 0 < 1 < n for 0 < i < n
+  is equal to the source of $u_{i + 1}$, so that the
+  morphisms $u_i$ and $u_{i +1}$ are\pageoriginale composable. Define a
+  semi-simplicial set
+\[
+\xymatrix@M=.25cm@C=.75cm{
+ES(C) = \ob \;C  & \mathrm{Fl}^{1}(C) \ar@<3pt>[l]\ar@<-3pt>[l]
+ & \mathrm{Fl}^{2}(C) \ar@<6pt>[l] \ar[l] \ar@<-6pt>[l] & \mathrm{Fl}^{3}(C)\ar@<9pt>[l]
+\ar@<3pt>[l] \ar@<-3pt>[l] \ar@<-9pt>[l] \quad \cdots ,
+}
+\]
+whose face operators $s_i : \mathrm{Fl}^n(C) \to \mathrm{Fl}^{n-1}(C)$ are the
+following:
+\begin{align*}
+s_{0}(u_1, \ldots, u_n) &= (u_2, \ldots, u_n),\\
+s_{i}(u_1, \ldots, u_n) &= (u_1, \ldots, u_{i+1} u_i, \ldots, u_n), \hskip1em 0
+< i < n ,\\
+s_{n}(u_1, \ldots, u_n) &= (u_1, \ldots, u_{n-1}).
+\end{align*}
+
+\item Show that when $C$ has an initial object or a
+  final object, the complex $ES(C)$ is homotopically trivial.
+
+\item For every object $X$ of $C$, one denotes by ${}_{X\backslash}C$ the category
+  of arrows with source $X$. Define a semi-simplicial
+  presheaf $ES(C)$ whose value at every object $X$ of $C$ is
+  $ES({}_{X\backslash}C)$. One denotes by $\ZZ_{ES(C)}$ the free abelian
+  semi-simplicial presheaf
+  generated by $ES(C)$. It is endowed with a
+  canonical augmentation $\ZZ_{ES(C)}\to \ZZ$ into the constant
+  presheaf with value $\ZZ$. Show that, passing to the associated
+  differential complex, the complex $\ZZ_{ES(C)}$ is a
+  resolution of $\ZZ$ and that the components of this complex are
+  projective abelian presheaves.
+
+\item For every abelian presheaf $M$, one sets $ST^{∙}(M) =
+  \Hom(\ZZ_{ES(C)}, M)$. Make explicit the components of
+  $ST^{∙}(M)$. Show that for every integer $q \geq 0$,
+  $H^q(ST^{∙}(M)) = H^q(C^{\wedge}, M)$.
+
+\item Show that for every sheaf $S$ on $C$ the functors $H^q(S,⋅)$
+ commute with restrictions of scalars.
+
+\item Note that when $C$ is a group, $\ZZ_{ES(C)}$ is the
+  standard resolution of the trivial module $\ZZ$, \cite{3}.
+
+\item Show that for every abelian presheaf $M$ on $C$,
+  $\ZZ_{ES(C)} \otimes M$ is a (left) resolution of
+  $M$. Define the functor $\varprojlim_{C}$ on % source misprint: \varprojlim_C for \varinjlim_C (four times in g))
+  presheaves. Show that it is right exact. Denote by $H_q(C,
+  M)$ its left derived functors. Show that the components
+  of the complex $\ZZ_{ES(C)} \otimes M$ are acyclic for
+  $\varprojlim_{C}$. Deduce from this, denoting by $ST_{∙}(M)$ the complex
+  $\varprojlim_{C}(\ZZ_{ES(C)} \otimes M)$, isomorphisms
+  $H_q(ST_{∙}(M) \sim H_q(C, M))$. % source misprint: misplaced parenthesis
+
+\item Let\pageoriginale $u : C^{\wedge} \to \Ens$ be
+  the unique morphism from the topos $C^{\wedge}$ to the punctual
+  topos. One denotes by $U_{!} : C^{\wedge}_{\ZZ} \to \Ab$ % source misprint: U_{!} for u_{!}
+  the left adjoint of the functor $u^\ast : \Ab \to
+  C^{\wedge}_{\ZZ}$. Show that for every abelian
+  presheaf $M$, $u_{!}M =\varinjlim_{C} M$.
+
+\item From now on one denotes by $ST^{∙}(C, M)$ and $ST_{∙}(C, M)$ the
+  complexes denoted $ST^{∙}(M)$ and $ST_{∙}(M)$. A
+  presheaf $M$ on $C$ is said to be locally constant if it
+  transforms all the morphisms of $C$ into isomorphisms. Associate
+  with every locally constant presheaf $M$ a locally
+  constant presheaf $M$ on the category $C^{\circ}$ (the category % source misprint: M for \check{M}
+  opposite to $C$) such that for every morphism $u$ of $C$,
+  $\check{M}(u) = M(u)^{-1}$. Find a canonical isomorphism between
+  the complexes $ST^{∙}(C, M)$ and $ST^{∙}(C^{\circ},
+  \check{M})$ (\resp $ST_{∙}(C, M)$ and $ST.(C^{\circ}, \check{M})$) % source misprint: ST. for ST_{∙}
+
+\item Let $C$ be a small category having an initial object
+  (\resp a small filtered category). Show that for every
+  constant presheaf $M$, $H^{q} (C^{\wedge}, M) =
+  0$ for $q > 0$ (\resp $H_q(C, M) = 0$ for $q > 0$).
+\end{enumerate}
+\end{enonce*}
+
+\subsection{The case of small sites, Čech cohomology.}\etiquette[2.4]{V.subsec2.4}
+
+\subsubsection{}\etiquette[2.4.1]{V.subsubsec2.4.1}
+Let $(C, A)$ be a ringed $𝒰$-site, $C^{\wedge}$ the % source misprint: C^{\wedge} (twice in 2.4.1) for the topos of sheaves C^{\sim}
+topos of sheaves on $C$, $\epsilon: C \to
+C^{\wedge}$ the canonical functor which associates with an
+object of $C$ the sheaf associated with the presheaf represented by
+this object. By abuse of notation, for every object $X$ of $C$ and every
+sheaf of $A$-modules $M$ we shall set $H^q(X, M) = H^q(X, M)$ % source misprint: an \epsilon is probably missing (H^q(\epsilon X, M))
+(\cf 2.3.1). Let us recall that when the topology of $C$ is coarser
+than the canonical topology, which is always the case in
+practice, the functor $\epsilon$ is fully faithful and allows one
+to identify $C$ with its image under $\epsilon$.
+
+\subsubsection{}\etiquette[2.4.2]{V.subsubsec2.4.2}
+One denotes by $\Hh^0 : C^{\sim{\phantom{a}}}_A \to
+C^{\wedge}_A$ the inclusion functor of the sheaves of
+$A$-modules into the category of presheaves of
+$A$-modules. For every sheaf of $A$-modules $M$ one therefore has, by
+definition:
+\begin{equation*}
+\Hh^{0}(M)(X) = H^{0}(X, M) = M(X){\quoi},\tag{2.4.2.1}
+\end{equation*}\etiquette[2.4.2.1]{V.2.4.2.1}
+for every object $X$ of $C$. The functor $\Hh^{0}$ is
+left exact. Its right derived functors are denoted by
+$\Hh^{q}$. Since, for every object $X$ of $C$, the functor
+``sections over $X$'' is exact on the category of presheaves,
+one has
+\begin{equation*}
+\mathcal{H}^q(M)(X) = H^q(X, M){\quoi}, \tag{2.4.2.2}
+\end{equation*}\etiquette[2.4.2.2]{V.2.4.2.2}
+for \pageoriginale every object $X$ of $C$ and every sheaf of
+$A$-modules $M$, so that the presheaf $\mathcal{H}^q(M)$
+is none other than the presheaf $X \mapsto H^q(X, M)$.
+
+\subsubsection{}\etiquette[2.4.3]{V.subsubsec2.4.3}
+One assumes that $(C, A)$ is a ringed \emph{small site}, so that
+$C^{\wedge}$ is a \emph{topos} to which one can
+apply the results of \hyperref[V.subsec2.3]{2.3}. Let $X$ be an object of $C$ and $R
+\hookrightarrow X$ a covering sieve. For every \emph{presheaf}
+of $A$-modules $G$, the groups $H^{q}(R, G)$ (which are thus
+computed in the topos $C^{\wedge}$) are called
+\emph{the Čech cohomology groups of the presheaf
+  $G$ relative to the covering sieve $R$.}
+When $R \hookrightarrow X$ is the sieve generated by a covering
+family $\mathcal{U} = (U_i \to X)_{i \in I}$ of
+quarrable morphisms, these groups can be computed by means of the
+complex $C^{∙}(\mathcal{U}, G)$ (\hyperref[V.subsubsec2.3.3]{2.3.3}), called the \emph{Čech
+  complex of $G$ relative to the covering family $\mathcal{U}$.} (or
+of the covering $\Uu$). The groups
+$H^{q}(\Uu,G)=H^{q}(R,G)$ (\hyperref[V.prop2.3.4]{2.3.4}) are then called
+\emph{Čech cohomology groups of $G$ relative to the covering
+  family $\Uu$}.
+
+\subsubsection{}\etiquette[2.4.4]{V.subsubsec2.4.4}
+Let $M$ be a sheaf of $A$-modules on $C$. The groups
+$H^q(\mathcal{U}$, $\Hh^{0}(M))$ are most often
+denoted, abusively, $H^q(\mathcal{U}, M)$ and called Čech cohomology
+groups of the sheaf $M$ relative to the covering family
+$\mathcal{U}$.
+
+\subsubsection{}\etiquette[2.4.5]{V.subsubsec2.4.5}
+One denotes by $\check{\Hh}^0 : C^{\wedge}_A \to
+C^{\wedge}_A$ the natural extension to presheaves
+of $A$-modules of the functor $L$ described in II. Hence one has, by
+definition, for a presheaf $G$ and an object $X$ of $C$:
+\begin{equation}
+\check{\Hh}^0 (G) (X) = \varinjlim_{R \hookrightarrow X}
+G(R){\quoi},\tag{2.4.5.1}
+\end{equation}\etiquette[2.4.5.1]{V.2.4.5.1}
+the inductive limit being taken over the sieves covering $X$. It
+follows from \eqhyperref[V.2.4.5.1]{2.4.5.1} that the functor $\check{\Hh}^{0}$
+is left exact. The right derived functors of
+$\check{\Hh}^{0}$ are denoted by
+$\check{\Hh}^{q}$. Since the functors ``sections over $X$''
+and ``filtered inductive limit'' are exact, it follows from
+\eqhyperref[V.2.4.5.1]{2.4.5.1} that one has
+\begin{equation}
+\check{\Hh}^{q} (G) (X) = \varinjlim_{R \hookrightarrow
+  X} H^q(R, G){\quoi},\tag{2.4.5.2}
+\end{equation}\etiquette[2.4.5.2]{V.2.4.5.2}
+the limit being taken over the sieves covering $X$.
+
+The \pageoriginale presheaves $\check{\Hh}^{q}$ are called the
+\emph{Čech cohomology presheaves}. For every object
+  $X$ of $C$, one sets
+\begin{equation*}
+{\check{H}}^q (X, G) = \check{\Hh}^{q} (G) (X){\quoi}.\tag{2.4.5.3}
+\end{equation*}\etiquette[2.4.5.3]{V.2.4.5.3}
+The groups ${\check{H}}^q(X, G)$ are called the \emph{Čech
+  cohomology groups}. When the topology of $C$ is
+  defined by a pretopology, which is most often the case
+  in practice, one has, taking \hyperref[V.prop2.3.4]{2.3.4} into account,
+\begin{equation*}
+{\check{H}}^q (X, G) \simeq \varinjlim_{\mathcal{U}} {H}^{q}
+(\mathcal{U}, G){\quoi},\tag{2.4.5.4}
+\end{equation*}\etiquette[2.4.5.4]{V.2.4.5.4}
+the inductive limit being taken over the quarrable covering families,
+preordered by the natural order relation on the
+sieves which correspond to them (\hyperref[V.cor2.3.5]{2.3.5}).
+
+\subsubsection{}\etiquette[2.4.6]{V.subsubsec2.4.6}
+Let $M$ be a sheaf of $A$-modules. One sets, abusively,
+\begin{equation}
+{\check{H}}^q (X, M) = {\check{H}}^q (X, \check{\Hh}^{0}(M)),
+\check{\Hh}^{q} (M)) = \check{\Hh}^{q}(\check{\Hh}^{0} (M)){\quoi},\tag{2.4.6.1} % source misprint: unbalanced parenthesis after \check{\Hh}^{q} (M)
+\end{equation}\etiquette[2.4.6.1]{V.2.4.6.1}
+and the groups ${\check{H}}^q(X, M)$ are called Čech cohomology
+groups of the sheaf $M$. Let us point out that, although the
+functors ${\check{H}}^q$ are derived functors on the
+category of presheaves, they do not form, in general, a
+$\delta$-functor on the category of sheaves.
+
+\subsection{Change of universe. Čech cohomology in the case of $𝒰$-sites}\etiquette[2.5]{V.subsec2.5}
+
+\subsubsection{}\etiquette[2.5.1]{V.subsubsec2.5.1}
+Let $(C, A)$ be a ringed $𝒰$-site and $𝒱$ a universe
+containing $𝒰$. The site $(C, A)$ is then a
+$𝒱$-site and one has a $𝒰$-topos
+$C^{\sim}_{𝒰}$, a $V$-topos % source misprint: V for 𝒱
+$C^{\sim}_{𝒱}$ and a canonical inclusion
+functor $\epsilon : C^{\sim}_{𝒰}
+\hookrightarrow C^{\sim}_{𝒱}$. The
+functor $\epsilon$ is exact and fully faithful on the
+categories of Modules and transforms injective Modules into injective
+Modules (\hyperref[V.prop1.9]{1.9}). For every pair of $U$-sheaves of % source misprint: U for 𝒰
+$A$-modules one therefore has canonical isomorphisms
+\begin{equation*}
+\Ext^q_A(C^{\sim}_{𝒰}; M, N) \simeq
+\Ext^q_{\epsilon A}(C^{\sim}_{𝒱}; \epsilon M,
+\epsilon N),\quad q \geq 0{\quoi}.\tag{2.5.1.1}
+\end{equation*}\etiquette[2.5.1.1]{V.2.5.1.1}
+In particular, for every $𝒰$-sheaf of sets $R$ on $C$, one has
+canonical isomorphisms (\hyperref[V.subsubsec2.1.1]{2.1.1})
+\begin{equation*}
+H^q(R, M) \simeq H^q(\epsilon R, \epsilon M),\quad q \geq
+0{\quoi},\tag{2.5.1.2}
+\end{equation*}\etiquette[2.5.1.2]{V.2.5.1.2}
+and \pageoriginale more particularly still, for every object $X$
+of $C$, one has canonical isomorphisms (\hyperref[V.subsubsec2.4.1]{2.4.1})
+\begin{equation*}
+H^q(X, M) \simeq H^q(X, \epsilon M){\quoi}.\tag{2.5.1.3}
+\end{equation*}\etiquette[2.5.1.3]{V.2.5.1.3}
+In vague terms, one can therefore say that the cohomology of sheaves
+does not depend on the choice of the universes, and one can always, for the
+needs of a proof or of a construction, enlarge
+the universe in order to compute the cohomology of a sheaf.
+
+\subsubsection{}\etiquette[2.5.2]{V.subsubsec2.5.2}
+Let $(C, A)$ be a ringed $𝒰$-site and $𝒱$ a universe
+containing $𝒰$. Let us denote by $C^{\sim}_{A}$
+the category of $𝒰$-sheaves, by $\widehat{\epsilon} :
+C^{\wedge}_{A, 𝒰} \to
+C^{\wedge}_{A, 𝒱}$ the inclusion functor
+of the $𝒰$-presheaves into the $𝒱$-presheaves of
+$A$-modules. The functor $\widehat{\epsilon}$ is exact and consequently
+the derived functors of the functor $\widehat{\epsilon} \Hh^{0} :
+C^{\sim}_A \to C^{\wedge}_{A,
+𝒱} (\phantom{ABCD})$
+are the functors $\widehat{\epsilon}
+\Hh^q$, $q \geq 0$. By abuse of notation, we shall still denote by
+$\Hh^q :C^{\sim}_A \to
+C^{\wedge}_{A, 𝒱}$, $q \geq 0$, the functors
+$\widehat{\epsilon} \Hh^q$. This enlargement of the universe presents,
+when $C$ is $𝒱$-small, the following advantage: The category
+$C^{\wedge}_{𝒰}$ is not in general a
+$𝒰$-topos and the $𝒰$-presheaves of $A$-modules are
+not necessarily submodules of injective $𝒰$-presheaves,
+whereas the category of $𝒱$-presheaves is
+a topos (a $𝒱$-topos) and consequently every
+$𝒱$-presheaf of $A$-modules is a subobject of an injective
+$𝒱$-presheaf (\hyperref[V.subsubsec0.1.1]{0.1.1}). Thus
+for every $𝒱$-presheaf of sets $R$ (and in particular
+when $R$ is a $𝒰$-presheaf) and for every
+$𝒰$-sheaf of $A$-modules $M$, the groups $H^q(R, \Hh^q
+(M))$ are defined by \hyperref[V.subsubsec2.1.1]{2.1.1}, and it follows from % source misprint: H^q(R, \Hh^q(M)) probably for H^p(R, \Hh^q(M)) (cf. 3.2.1)
+\eqhyperref[V.2.5.1.2]{2.5.1.2} that these groups do not depend on the universe
+$𝒱$ under consideration. Likewise, for every pair of integers $\geq 0$
+$p$ and $q$, the presheaves $\check{\Hh}^p (\Hh^q (M))$ are
+defined by \hyperref[V.subsubsec2.4.5]{2.4.5}, and it follows from
+\eqhyperref[V.2.5.1.2]{2.5.1.2}) and from (\eqhyperref[V.2.4.5.4]{2.4.5.4} that these presheaves do % source misprint: stray parentheses, printed (2.5.1.2)) and from ((2.4.5.4)
+not depend on the universe $𝒱$ used to define them.

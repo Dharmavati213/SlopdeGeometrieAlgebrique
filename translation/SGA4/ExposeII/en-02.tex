@@ -1,0 +1,688 @@
+\section{Exactness properties of the category of sheaves}\etiquette[4]{II.sec4}
+
+The exactness properties of the category of sheaves are
+deduced from the exactness properties of the category of
+presheaves via theorem \hyperref[II.theo3.4]{3.4}. The present
+number makes this philosophy explicit on typical statements, among
+the most useful ones.
+
+\begin{enonce*}{Theorem 4.1}\etiquette[4.1]{II.theo4.1}
+Let $C$ be a $𝒰$-site, $\widetilde{C}$ the category of
+sheaves, $\underline{a}:C^{\widehat{\phantom{,}}}\rightarrow
+\widetilde{C}$ the associated sheaf functor,
+$i:\widetilde{C}\rightarrow C^{\widehat{\phantom{,}}}$ the inclusion
+functor.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $\underline{a}$ commutes with inductive limits and is exact.
+
+\item The\pageoriginale $𝒰$-inductive limits in
+$\widetilde{C}$ are
+  representable. For every small category $I$ and every
+  functor $E:I\rightarrow \widetilde{C}$, the canonical morphism
+$$
+\varinjlim_I E\longrightarrow \underline{a}(\varinjlim_I i\circ E)
+$$
+is an isomorphism.
+
+\item The $𝒰$-projective limits in $\widetilde{C}$ are
+  representable. For every object $X$ of $C$, the functor on
+  $\widetilde{C}:F\mapsto F(X)$ commutes with projective limits, \ie
+  the inclusion functor $i:\widetilde{C}\rightarrow \widehat{C}$
+  commutes with projective limits.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+These properties follow essentially from theorem
+\hyperref[II.theo3.4]{3.4} and from (\hyperrefext[I][I.prop2.11]{2.11}).
+\end{enonce*}
+
+Thus, in the category of sheaves, products indexed by
+an element of $𝒰$, fibered products, sums indexed
+by an element of $𝒰$, amalgamated sums, kernels,
+cokernels, images, coimages are representable.
+
+\begin{enonce*}{Corollary 4.1.1}\etiquette[4.1.1]{II.cor4.1.1}
+Let $C$ be a $𝒰$-site and $F$ a sheaf of sets on
+$C$. The canonical homomorphism
+$$
+\varinjlim_{C/F} \underline{a}X\longrightarrow F
+$$
+is an isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Follows from (\hyperrefext[I][I.prop3.4]{3.4}) and from the fact that $\underline{a}$ commutes
+with inductive limits.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.2}\etiquette[4.2]{II.prop4.2}
+Every morphism of $\widetilde{C}$ which is both an
+epimorphism and a monomorphism is an isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Let $u:G\rightarrow H$ be a morphism of $\widetilde{C}$ which is an
+epimorphism and a monomorphism. Let us first remark that the
+morphism $u$ is a monomorphism of\pageoriginale presheaves
+(\hyperref[II.theo4.1]{4.1} 1)). Let us construct the amalgamated sum $H\amalg_G % source misprint: "4.1 1)", presumably for 4.1 3)
+H=K$ and the two canonical morphisms $i_1$,
+$i_2:H\rightrightarrows K$ in the category of presheaves.
+Since $u$ is a monomorphism of presheaves, one checks
+immediately that the diagram below is cartesian and
+cocartesian (\hyperrefext[I][I.sec10.1]{10.1}):
+\[
+\xymatrix@C=3cm@R=1.5cm{
+G \ar[r]^{u} \ar[d]_{u}& H \ar[d]^{i_2}\\
+H \ar[r]^{i_1}& K . }
+\]
+Applying the ``associated sheaf'' functor, one therefore obtains
+a cartesian and cocartesian diagram of the category of
+sheaves (\hyperref[II.theo4.1]{4.1} 1)):
+\[\vcenter{
+\xymatrix@C=3cm@R=1.5cm{
+G \ar[r]^{u} \ar[d]_{u}& H \ar[d]^{\underline{a}i_2}\\
+H \ar[r]^{\underline{a}i_1}& \underline{a}K . }}\leqno{(*)}
+\]
+Since $u$ is an epimorphism of sheaves, the morphism
+$\underline{a}i_1$ is an isomorphism, and since the diagram (*) is
+cartesian, the morphism $u$ is an isomorphism.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.3}\etiquette[4.3]{II.prop4.3}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The inductive limits in $C^{\widetilde{\phantom{,}}}$ which
+  are representable are universal {\rm (\hyperrefext[I][I.def2.5]{2.5}).}
+
+\item Every epimorphic family {\rm(\hyperrefext[I][I.sec10.2]{10.2})} of morphisms is
+  universal effective epimorphic (\hyperref[II.prop2.6]{2.6}).
+
+\item Every equivalence relation is universal effective {\rm(I
+  10.6).}
+
+\item Filtered $𝒰$-inductive limits commute with
+  finite projective limits {\rm (\hyperrefext[I][I.prop2.6]{2.6})}.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Assertions\pageoriginale 1) to 4) are true in the category
+of sets, hence in the category of presheaves
+(\hyperrefext[I][I.prop3.1]{3.1}). Assertions 1) and 4) then follow
+immediately from the corresponding assertions for presheaves
+and from \hyperref[II.theo4.1]{4.1}. Let us prove 3). Let $p_1$, $p_2:$
+$\xymatrix{R\ar@<2pt>[r] \ar@<-2pt>[r]& X}$ be an equivalence
+relation of $C^{\widetilde{\phantom{,}}}$. The diagram
+$\xymatrix{R \ar@<2pt>[r]^{p_1} \ar@<-2pt>[r]_{p_2}&X}$ is then
+an equivalence relation of presheaves (\hyperref[II.cor4.1.1]{4.1.1})). There % source misprint: "(4.1.1))", stray parenthesis, presumably for (4.1 3))
+therefore exists a morphism of presheaves
+       $u:X\rightarrow Y$ such that the diagram
+\[
+\xymatrix@C=3cm@R=1.25cm{
+R \ar[r]^{p_2} \ar[d]_{p_1}& X\ar[d]^{u}\\
+X \ar[r]^{u}& Y }
+\]
+is cartesian and cocartesian in the category of
+presheaves. Applying the ``associated sheaf'' functor, one obtains a cartesian and cocartesian diagram in the
+category of sheaves (\hyperref[II.theo4.1]{4.1} 1)). Consequently
+$\xymatrix{R \ar@<2pt>[r]^{p_1} \ar@<-2pt>[r]_{p_2}&X}$ is an
+effective equivalence relation. Since every equivalence
+relation is effective by what precedes, every
+equivalence relation is universal effective. Let us prove 2).
+Let $(u_i:X_i\rightarrow X)$, $i\in I$, be an epimorphic family
+of $C^{\widetilde{\phantom{,}}}$. By (II\ \hyperref[II.prop2.6]{2.6}) and
+(\hyperrefext[I][I.prop2.12]{2.12}), it suffices to prove the following
+assertions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every morphism of sheaves $v:Y\rightarrow X$, the family
+  of morphisms $\pr_{2,i}:X_i\times_X Y\rightarrow Y$, $i\in I$, is
+  an epimorphic family of $C^{\widetilde{\phantom{,}}}$.
+
+\item For every sheaf $Z$ the diagram of sets:
+$$
+\Hom(X,Z)\rightarrow \prod_{i\in I} \Hom(X_i,Z)\rightrightarrows
+\prod_{(i,k)\in I\times I}\Hom(X_i\times_X X_k,Z)
+$$
+is exact.
+\end{enumerate}
+\end{enonce*}
+
+Let\pageoriginale $X'$ be the union of the images of the morphisms
+$u_i$ in the sense of presheaves and $j:X'\hookrightarrow X$
+the canonical injection. For every $i\in I$, the morphism
+$u_i:X_i\rightarrow X$ factors into a morphism
+$u'_i:X_i\rightarrow X'$ and the morphism $j$, and the family
+$u'_i:X_i\rightarrow X'$, $i\in I$, is an epimorphic family
+of $C^{\widehat{\phantom{,}}}$. Since $j$ is a monomorphism, the
+morphism $\underline{a}i:\underline{a}X'\rightarrow X$ is a monomorphism % source misprint: \underline{a}i for \underline{a}j
+of sheaves (\hyperref[II.theo4.1]{4.1}). Since for every $i\in I$ one has
+$u_i=\underline{a}j\underline{a}u'_i$, $\underline{a}j$ is an epimorphism of
+sheaves. Consequently $\underline{a}j$ is an isomorphism
+(\hyperref[II.prop4.2]{4.2}). Let $v:Y\rightarrow X$ be a morphism of
+sheaves. One deduces from it by base change a morphism
+$j_v:X'\times_X Y\rightarrow Y$ and morphisms
+$u'_{i,v}:X_i\times_X Y\rightarrow X'\times_X Y$. Since $\underline{a}$
+commutes with fibered products, $\underline{a}j_v$ is an isomorphism.
+Since the epimorphic families of $C^{\widehat{\phantom{,}}}$
+keep this property under base change, the family
+$u'_{i,v}$, $i\in I$, is epimorphic in
+$C^{\widehat{\phantom{,}}}$. Since $\underline{a}$ commutes with inductive
+limits, the family $\underline{a}u'_{i,v}:X_i\times_X Y\rightarrow
+\underline{a}(X'\times_X Y)$, $i\in I$, is epimorphic in
+$C^{\widetilde{\phantom{,}}}$, whence a). Let us prove b). Let $Z$
+be a sheaf. Since $\underline{a}j$ is an isomorphism, the map
+$$
+\Hom(X,Z)\longrightarrow \Hom(X',Z)
+$$
+is a bijection. Since the $u'_i$, $i\in I$, form an epimorphic
+family of $C^{\widehat{\phantom{,}}}$, the diagram
+of sets:
+$$
+\Hom(X',Z)\rightarrow \prod_{i\in I} \Hom(X_i,Z)\rightrightarrows
+\prod_{(i,k)\in I\times I}\Hom(X_i\times_{X'}X_k, Z)
+$$
+is exact. Finally, since $X'$ is a subpresheaf of $X$, the
+presheaf $X_i\times_{X'}X_k$, $(i,k)\in I\times I$, is
+canonically isomorphic to $X_i\times_X X_k$, whence b).
+
+\begin{enonce*}[remark]{Remarks 4.3.1}\etiquette[4.3.1]{II.rem4.3.1}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Proposition\pageoriginale \hyperref[II.prop4.3]{4.3} 2) formally provides
+  us with
+  a second proof of \hyperref[II.prop4.2]{4.2}: It is clear that,
+  in any
+  category, a morphism which is both a universal effective
+  epimorphism and a monomorphism is in fact an isomorphism.
+
+\item One deduces from the preceding propositions that every morphism
+  in the category of sheaves factors uniquely
+  into an effective epimorphism and an effective monomorphism. This
+  property generalizes in a natural way, for
+  non-additive categories, the axiom (AB2) of abelian
+  categories (coim $\simeq$ im) [Tohoku].
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[4.4.0]{II.subsubsec4.4.0}
+Let $C$ be a $𝒰$-site. The functor $h:C\rightarrow
+C^{\widehat{\phantom{,}}}$ (\hyperrefext[I][I.sec1.3.1]{1.3.1}), composed with
+the associated sheaf functor, provides a functor$$
+\epsilon_C:C\longrightarrow C^{\widetilde{\phantom{,}}}{\quoi},
+$$
+called the \emph{canonical functor} from $C$ to
+$C^{\widetilde{\phantom{,}}}$, which will be used constantly in the
+sequel. The functor $\epsilon_C$ commutes with finite projective
+limits. When the topology of $C$ is coarser than the canonical
+topology, $\epsilon_C$ is fully faithful, and commutes with
+projective limits; moreover, it is then defined when $C$
+does not necessarily possess a small
+topologically generating family. We shall not study in detail
+the behavior of $\epsilon_C$ with respect to inductive limits
+(\cf [SGA 3 IV]). We shall however need the propositions
+below.
+
+\begin{enonce*}{Theorem 4.4}\etiquette[4.4]{II.theo4.4}
+Let $C$ be a $𝒰$-site and $(u_i:X_i\rightarrow X)$, $i\in
+I$, a family of morphisms of $C$ with target $X$. The following
+conditions are equivalent\footnote[1]{When the site $C$ does not
+necessarily possess a small topologically
+generating family and when the topology of $C$ is coarser than the
+canonical topology, one has ii) $\Rightarrow$ i) (\cf proof
+of \hyperref[II.theo4.4]{4.4}).}:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The family $(\epsilon_C u_i:\epsilon_C X_i\rightarrow \epsilon_C
+  X)$, $i\in I$, is an epimorphic family of
+  $C^{\widetilde{\phantom{,}}}$ {\rm(\hyperrefext[I][I.sec10.2]{10.2}).}\pageoriginale
+
+\item The family $(u_i:X_i\rightarrow X)$, $i\in I$, is a covering
+  family of $C$ (\hyperref[II.def1.2]{1.2}).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+ii) $\Rightarrow$ i). Let $R\hookrightarrow X$ be the sieve
+generated by the $u_i$, $i\in I$ (\hyperrefext[I][I.sec4.3.3]{4.3.3}), and
+$u'_i:X_i\rightarrow R$ the morphisms induced by the $u_i$. The
+family of the $u'_i$, $i\in I$, is an epimorphic family of
+$C^{\widehat{\phantom{,}}}$, and $R$ is a sieve covering $X$.
+Consequently, for every sheaf $F$, the map
+$$
+\Hom(X,F)\longrightarrow \Hom(R,F)
+$$
+is bijective and the map
+$$
+\Hom(R,F)\longrightarrow \prod_i \Hom(X_i,F)
+$$
+is injective. Hence the map
+$$
+\Hom(X,F)\longrightarrow \prod_i\Hom(X_i,F)
+$$
+is injective and consequently the map
+$$
+\Hom(\underline{a}X,F)\longrightarrow \prod_i \Hom(\underline{a}X_i,F)
+$$
+is injective, whence i).
+
+\noindent i) $\Rightarrow$ ii). With the notation introduced
+previously, let $J_R:R\hookrightarrow X$ be the canonical
+injection into $X$ of the sieve generated by the $u_i$, $i\in I$. It
+follows from i) that the morphism of sheaves
+$\underline{a}J_R:\underline{a}R\rightarrow \underline{a}X$ is both an
+epimorphism of sheaves and a monomorphism of sheaves. It is
+therefore an isomorphism of sheaves (\hyperref[II.prop4.2]{4.2}). One has, with the
+notation of no.~3, a commutative diagram: % source misprint: \ell(x) for \ell(X) in the diagram below
+\[
+\xymatrix@C=2.5cm@R=1.5cm@M=.25cm{
+X \ar[r]^{\ell(x)} & LX \ar[r]^{\ell(LX)} & \mathsf{\underline{a}}X\\
+R \ar[r]^{\ell(R)} \ar@{^{(}->}[u]^{J_R}& LR \ar[r]^{\ell(LR)}
+\ar@{^{(}->}[u]^{LJ_R}& \mathsf{\underline{a}}R
+\ar[u]^{\wr}_{\mathsf{\underline{a}}J_R}. }
+\]
+First\pageoriginale of all, by \hyperref[II.lem3.1]{3.1} 2), there exist a
+covering sieve $J_{S_1}:S_1\rightarrow X$ and a morphism
+$u_1:S_1\rightarrow LR$ such that
+\begin{equation}
+\ell(LX)\circ \ell (X)\circ J_{S_1}=\underline{a}J_R\circ \ell (LR)\circ
+u_1=\ell(LX)\circ LJ_R\circ u_1{\quoi}.\tag{4.6.1}
+\end{equation}\etiquette[4.6.1]{II.eq4.6.1}
+Let us put $m=\ell(X)\circ J_{S_1}$ and $n=LJ_R\circ u_1$. The morphisms
+$m$ and $n$ are morphisms from $S_1$ to $LX$. Let
+$S_2\hookrightarrow S_1$ be the kernel of the pair of arrows $(m,n)$. For
+every object $Y$ of $C$ and every morphism $\alpha:Y\rightarrow S_1$,
+one has, by virtue of \hyperref[II.eq4.6.1]{4.6.1}, $\ell(LX)\circ m\circ \alpha % source misprint: "on $a$" (the verb "a" set in math mode), translated "one has"
+=\ell(LX)\circ n\circ\alpha$. It then follows from (\hyperref[II.lem3.1]{3.1}
+3)) that the kernel $S_2\times_{S_1}Y$ of the pair of arrows $(m\circ
+\alpha, n\circ \alpha)$ is a sieve covering $Y$. Consequently,
+by axiom (T 2) of topologies, $J_{S_2}:S_2\hookrightarrow
+X$ is a sieve covering $X$. One therefore has a morphism
+$u_2:S_2\rightarrow LR$ and a commutative diagram:
+\[\vcenter{
+\xymatrix@C=2.5cm@R=.8cm@M=.2cm{
+S_2 \ar@{^{(}->}[rr]^{J_{S_{2}}} \ar[dd]_{u_2}&  &X \ar[dd]^{\ell(X)}\\
+                  &R\ar@{^{(}->}[ru]_{J_R} \ar[ld]^{\ell(R)}&\\
+LR \ar[rr]^{LJ_R}  &  &LX&. }}\leqno{(4.6.2)}
+\]
+
+Let $Y$ be an object of $C$ and $\beta:Y\rightarrow S_2$ a morphism.
+By \hyperref[II.lem3.1]{3.1} 1), there exist a covering sieve
+$J_{Q_i}:Q_1\hookrightarrow Y$ and a morphism $v_1:Q_1\rightarrow % source misprint: J_{Q_i} for J_{Q_1}
+R$ such that $u_2\circ\beta\circ J_{Q_1}=\ell(R)\circ v_1$. Let us put
+$f=J_{S_{2}}\circ \beta\circ J_{Q_1}$, $g=J_R\circ v_1$. Let
+$Q_2$ be the kernel of the pair $(f,g):Q_1\rightrightarrows X$ and
+$J_{Q_2}:Q_2\hookrightarrow Y$ the canonical injection. For every
+object $Z$ of $C$ and every morphism $\gamma:Z\rightarrow Q_1$, one has,
+by virtue of the commutativity of (\hyperref[II.cor4.6.2]{4.6.2}):
+\begin{gather*}
+\ell(X)\circ f\circ \gamma =\ell(X)\circ J_{S_2}\circ \beta\circ
+J_{Q_1}\circ \gamma =LJ_R\circ u_2\circ \beta\circ J_{Q_1}\circ \gamma=\\
+=LJ_R\circ \ell(R)\circ v_1\circ \gamma =\ell (X)\circ J_R\circ
+v_1\circ \gamma = \ell(X)\circ g\circ \gamma{\quoi}.
+\end{gather*}
+It\pageoriginale then follows from \hyperref[II.lem3.1]{3.1} 2) that the kernel
+$Q_2\times_{Q_1}Z$ of the pair $(f\circ\gamma, g\circ\gamma)$ is a
+sieve covering $Z$. By axiom (T 2) of topologies,
+$J_{Q_2}:Q_2\hookrightarrow Y$ is a sieve covering $Y$. For every
+morphism $\beta:Y\rightarrow S$, there therefore exist a covering sieve % source misprint: S for S_2
+$J_{Q_2}:Q_2\hookrightarrow Y$ and a morphism $v_2:Q_2\rightarrow
+R$ such that the diagram below is commutative:
+\[
+\xymatrix@C=2.5cm@R=1.5cm@M=.2cm{
+Y\ar[r]^{\beta}   & S_2\ar[r]^{J_{S_2}} & X\\
+Q_2 \ar[r]^{V_2} \ar@{^{(}->}[u]^{J_{Q_2}}& R % source misprint: V_2 for v_2
+\ar@{^{(}->}[ru]_{J_{R}}  &}
+\]
+
+Let us then denote by $S_2\cap R$ the fibered product of $S_2$ and $R$
+over $X$. The sieve (of $Y$): $(S_2\cap R)\times_{S_2}Y$
+contains the sieve $Q_2$, and consequently $(S_2\cap R)\times_{S_2}Y$ is
+a sieve covering $Y$. It then follows from axiom (T 2) of
+topologies that $S_2\cap R$ is a sieve covering $X$, and consequently
+the sieve $R$, which contains $S_2\cap R$, is a sieve covering $X$,
+\cqfd
+\end{enonce*}
+
+\setcounter{subsubsection}{3}
+\begin{enonce*}{Corollary 4.4.4}\etiquette[4.4.4]{II.cor4.4.4}
+Let $T$ be the topology of the $\Uu$-site $e$, $T'$ (\resp $T''$) the % source misprint: $e$ for $C$ (twice)
+finest topology on $e$ among those for which the
+objects of $\widetilde{C}$ are sheaves \emph{(\resp
+presheaves)} (\hyperref[II.prop2.2]{2.2}). Then $T=T'=T''$. % source misprint: "presheaves", presumably for "separated presheaves"
+\end{enonce*}
+
+Indeed, one trivially has $T\leq T'\leq T''$, and \hyperref[II.theo4.4]{4.4}
+and \hyperref[II.prop2.2]{2.2} imply that $T''\leq T$, \cqfd
+
+\begin{enonce*}{Definition 4.5}\etiquette[4.5]{II.def4.5}
+An initial object of a category $A$ is an object $\phi_A$ which
+represents the empty inductive limit \ie such that for every $X\in
+\ob A$, there exists one and only one arrow $\phi_A\rightarrow X$. One
+says that an object $\phi_A$ is \emph{strict initial} if it is initial
+and if every morphism with target $\phi_{A}$ is an isomorphism. Let
+$(S_i)$, $i\in I$, be a family of objects of a category $A$.
+Suppose that the sum $s=\amalg_{i\in I} S_i$ is representable. % source misprint: s for S
+One says that the sum $S$ is disjoint if the structure morphisms
+$S_i\rightarrow S$ are quarrable, if they are monomorphisms and
+if for every pair $i$, $j$, $i\neq j$, the product $S_i\times_S
+S_j$ is an initial object of $A$. One says that the sum $S$ is
+universal disjoint\pageoriginale if it is disjoint and if it
+remains a disjoint sum after every base change $T\rightarrow
+S$; it follows that for every pair $i$, $j$, $i\neq j$, the
+objects $S_i\times_S S_j$ are strict initial objects of $A$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 4.5.1}\etiquette[4.5.1]{II.exem4.5.1}
+In the category of sets, direct sums are
+disjoint and universal. The same therefore holds in every
+category of presheaves of sets (\hyperrefext[I][I.prop3.1]{3.1}) and
+consequently in every category of sheaves of sets on a
+$𝒰$-site (\hyperref[II.theo4.1]{4.1}); in particular, the initial object
+of $C^{\widetilde{\phantom{,}}}$ is strict.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.6}\etiquette[4.6]{II.prop4.6}
+Let $C$ be a $𝒰$-category and $(s_i:X_i\rightarrow X)$,
+$i\in I$, a family of morphisms of $C$. For every
+$𝒰$-topology $\Tt$ on $C$ (\hyperref[II.def3.0.2]{3.0.2}), one denotes
+by $C^{\widetilde{\phantom{,}}}_{\Tt}$ the corresponding category of sheaves
+and by $\epsilon_{\Tt}:C\rightarrow
+C^{\widetilde{\phantom{,}}}_{\Tt}$ the corresponding functor.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $\Tt$ be a $𝒰$-topology such that
+$$
+\coprod_{i\in I}
+\epsilon_{\Tt}(X_i)\xrightarrow{(\epsilon_{\Tt}(s_i))}\epsilon_{\Tt}(X)
+$$
+is an isomorphism. Then for every topology $\Tt'$ finer
+than $\Tt$, the morphism:
+$$
+\coprod_{i\in
+  I}\epsilon_{\Tt'}(X_i)\xrightarrow{(\epsilon_{\Tt'}(s_i))}\epsilon_{\Tt'}(X)
+$$
+is an isomorphism.
+
+\item Let $\Tt$ be a $𝒰$-topology on $C$. The
+  following properties {\rm(i)} and {\rm(ii)} are equivalent:
+\begin{itemize}
+\item[i)]
+\begin{itemize}
+\item[a)] The family $(s_i:X_i\rightarrow X)$, $i\in I$, is covering
+  for $\Tt$.
+
+\item[b)] For every $i\in I$, the diagonal morphism of presheaves
+  $\Delta_i:X_i\hookrightarrow X_i\times_X X_i$\pageoriginale
+  is transformed by
+  the ``associated sheaf'' functor (for $\Tt$) into an
+  isomorphism (which is the case if the $s_i$ are
+  monomorphisms).
+
+\item[c)] For every pair $(i,j)$, $i\neq j$, of elements of $I$, the
+  presheaf. $X_i\times_X X_j$ is transformed by the % source misprint: stray period after "presheaf"
+  ``associated sheaf'' functor (for $\Tt$) into the initial object
+  of $C^{\widetilde{\phantom{,}}}_{\Tt}$.
+\end{itemize}
+\item[ii)] $\epsilon_{\Tt}(X)$ is the sum of $\epsilon_{\Tt}(X_i)$.
+\end{itemize}
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A sheaf $F$ for $\Tt'$ is a sheaf for
+  $\Tt$. Consequently, for every sheaf $F$ for
+  $\Tt'$, the morphism
+$$
+\Hom_{C^{\widehat{\phantom{,}}}}(X,F)\longrightarrow \prod_{i\in I}
+\Hom_{C^{\widehat{\phantom{,}}}}(X_i,F)
+$$
+is an isomorphism, which implies the assertion.
+
+\item By definition, one has property ii) if and only if
+  the morphism of presheaves
+$$
+\Phi=(h(s_i),i\in I):\coprod_i h(X_i)\longrightarrow h(X)
+$$
+is transformed by the ``associated sheaf'' functor into an
+isomorphism, \ie (\hyperref[II.prop4.2]{4.2}) if and only if
+$\underline{a}(\Phi)$ is an epimorphism and monomorphism of sheaves.
+By (\hyperref[II.theo4.4]{4.4}), the morphism $\underline{a}(\Phi)$ is an
+epimorphism if and only if one has property a). The diagonal
+morphism
+$$
+\Delta:\coprod_i h(X_i)\longrightarrow (\coprod_i
+h(X_i))\times_{h(X)}(\coprod_i h(X_i))
+$$
+is the direct sum of a family $\Delta_{i,j}$, $(i,j)\in i\times
+I$, of morphisms defined as follows: % source misprint: $(i,j)\in i\times I$ for $I\times I$
+\begin{itemize}
+\item[$\beta)$] When $i=j$, $\Delta_{i,i}$ is the diagonal
+  morphism $h(X_i)\rightarrow h(X_i)\times_{h(X)}h(X_i)$
+
+\item[$\gamma)$] When $i\neq j$, $\Delta_{i,j}$ is the morphism
+  $\phi_{C^{\widehat{\phantom{,}}}}\rightarrow
+  h(X_i)\times_{h(X)}h(X_j)$ ($\phi_{C^{\widehat{\phantom{,}}}}$
+  denotes the initial object of $C^{\widehat{\phantom{,}}}$).
+\end{itemize}
+\end{enumerate}
+\end{enonce*}
+
+The\pageoriginale morphism $\underline{a}(\Phi)$ is a monomorphism if
+and only if $\underline{a}(\Delta)$ is an isomorphism, and by
+(\hyperref[II.theo4.1]{4.1}) $\underline{a}(\Delta)$ is an isomorphism if and
+only if the $\underline{a}(\Delta_{i,j})$ are isomorphisms,
+i.e. if and only if one has properties b) and c).
+
+\begin{enonce*}{Corollary 4.6.1}\etiquette[4.6.1]{II.cor4.6.1}
+Let $C$ be a $𝒰$-category and $X$ an object of $C$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $\Tt$ be a $𝒰$-topology on $C$. The object
+  $X$ of $C$ is transformed by the ``associated sheaf''
+  functor (for the topology $\Tt$) into the initial object of
+  $C^{\widetilde{\phantom{,}}}_{\Tt}$ if and only if the
+  empty sieve covers $X$.
+
+\item When $X$ is a strict initial object of $C$, the sheaf
+  associated to $X$, for every $𝒰$-topology finer than the
+  canonical topology, is an initial object.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One takes for the set $I$ in \hyperref[II.prop4.6]{4.6} 2) the empty set.
+
+\item By 1) and \hyperref[II.prop4.6]{4.6} 1), it suffices to show that the empty sieve
+  covers $X$ for the canonical topology, \ie (\hyperref[II.prop2.6]{2.6}) it suffices to
+  show that for every object $Y\rightarrow X$ over $X$, $Y$
+  is an initial object of $X$, which follows from the definition (\hyperref[II.def4.5]{4.5}).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.6.2}\etiquette[4.6.2]{II.cor4.6.2}
+Let $C$ be a $𝒰$-site and $(s_i:X_i\rightarrow X)$, $i\in
+I$, a family of quarrable morphisms of $C$ with the same target
+having the following properties:
+\begin{itemize}
+\item[$\alpha)$] The family of the $s_i$, $i\in I$, is covering.
+
+\item[$\beta)$] For every $i\in I$, $s_i:X_i\rightarrow X$ is a
+  monomorphism.
+
+\item[$\gamma)$] For every pair $(i,j)$, $i\neq j$, of elements
+  of $I$, $X_i\times_X X_J$ is covered by the empty sieve, \ie for % source misprint: X_J for X_j (twice)
+  every sheaf $F$ on $C$, $F(X_i\times_X X_J)$ is a set
+  reduced to one element.
+\end{itemize}
+Then $\epsilon_C(X)$ is the sum of the $\epsilon_C(X_i)$, $i\in I$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Follows\pageoriginale immediately from \hyperref[II.prop4.6]{4.6} 2) and from
+\hyperref[II.cor4.6.1]{4.6.1} 1).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.6.3}\etiquette[4.6.3]{II.cor4.6.3}
+Let $C$ be a $𝒰$-category and $(s_i:X_i\rightarrow X)$,
+$i\in I$, a family of quarrable morphisms with the same target.
+Suppose that the canonical topology of $C$ is a
+$𝒰$-topology. The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item There exists a $𝒰$-topology $\Tt$ on $C$, coarser
+  than the canonical topology, such that
+  $\epsilon_{\Tt}(X)$ is the sum of the
+  $\epsilon_{\Tt}(X_i)$, $i\in I$.
+
+\item The object $X$ is the disjoint and universal sum (\hyperref[II.def4.5]{4.5}) (in
+  $C$) of the $X_i$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+ii) $\Rightarrow$ i). Since $X$ is the universal sum of the $X_i$,
+$i\in I$, the family of the $s_i$, $i\in I$, is covering for the
+canonical topology of $C$ (\hyperref[II.prop2.6]{2.6}). Condition
+$\alpha$) of \hyperref[II.cor4.6.2]{4.6.2} is therefore satisfied when one endows
+$C$ with the canonical topology. Condition $\beta$) is
+evidently satisfied and property $\gamma$) follows from
+\hyperref[II.prop4.6]{4.6} 1) 2), whence i).
+
+\noindent i) $\Rightarrow$ ii). Let $\Tt$ be a topology on $C$
+coarser than the canonical topology such that $\epsilon_{\Tt}(X)$
+is the sum of the $\epsilon_{\Tt}(X_i)$. For every sheaf $F$ for
+$\Tt$, the canonical map $\Hom(X,F)\rightarrow
+\prod_i\Hom(X_i,F)$ is a bijection. Moreover, every representable
+presheaf is a sheaf. It follows at once that $X$ is the
+sum in $C$ of the $X_i$, $i\in I$. Applying this to the case where
+the set $I$ is empty, one sees that if an object of $C$ is
+transformed into the initial object of $C^{\widetilde{\phantom{,}}}$, this
+object is an initial object of $C$. The functor
+$\epsilon_{\Tt}:C\rightarrow C^{\widetilde{\phantom{,}}}$ is
+fully faithful and commutes with finite projective limits.
+Consequently condition b) of \hyperref[II.cor4.6.2]{4.6.2}) implies that the $s_i$, % source misprint: "b) of 4.6.2)", presumably for b) of 4.6 2)
+$i\in I$, are monomorphisms of $C$, and condition c)
+implies, by what precedes, that the $X_i\times_X X_j$, $i\neq
+j$, are initial objects of $C$. Consequently $X$ is the disjoint
+sum of\pageoriginale the $X_i$. Since $\epsilon_{\Tt}$ commutes
+with fibered products, this last property is stable under every
+base change $Y\rightarrow X$, and consequently $X$ is the disjoint
+and universal sum of the $X_i$, $i\in I$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.6.4}\etiquette[4.6.4]{II.cor4.6.4}
+Let $C$ be a $𝒰$-category and $X$ an object of $C$.
+Suppose that the canonical topology on $C$ is a
+$𝒰$-topology. The following properties are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item There exists on $C$ a topology coarser than the canonical
+  topology such that $\epsilon_{\Tt}(X)$ is an
+  initial object of $C^{\widetilde{\phantom{,}}}_{\Tt}$.
+
+\item $X$ is a strict initial object of $C$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+One takes for the set $I$ the empty set in 4.6.3.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.7}\etiquette[4.7]{II.prop4.7}
+Let $C$ be a $𝒰$-category,
+$C^{\widetilde{\phantom{,}}}$ the category of sheaves on $C$
+for the canonical topology, $\epsilon_C:C\rightarrow
+C^{\widetilde{\phantom{,}}}$ the canonical functor
+(\hyperref[II.subsubsec4.4.0]{4.4.0}), $R\rightrightarrows X$ an equivalence
+relation in $C$ admitting a cokernel $Y$ in $C$. Let
+$\Pi:X\rightarrow Y$ be the canonical morphism and suppose it % source misprint: \Pi here, \pi in the proof
+quarrable. Consider then the following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $\epsilon_C(Y)$ is the quotient of the equivalence relation
+  $\epsilon_C(R)\rightrightarrows \epsilon_C(X)$.
+
+\item The equivalence relation $R\rightrightarrows X$ is universal
+  effective {\rm(\cf no.~7).}
+\end{enumerate}
+One has {\rm{ii) $\Rightarrow$ i).}}. When $C$ possesses a
+$𝒰$-topology coarser than the canonical topology, one has
+{\rm{i) $\Rightarrow$ ii).}}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+ii) $\Rightarrow$ i). The canonical morphism $R\rightarrow X\times_X % source misprint: X\times_X X for X\times_Y X
+X$ is an isomorphism. Let $S\rightarrow Y$ be the sieve generated
+by $\pi:X\rightarrow Y$. For every presheaf $F$, one has an
+exact diagram (\hyperrefext[I][I.prop2.12]{2.12}):
+$$
+\Hom(S,F)\rightarrow \Hom(X,F)\rightrightarrows \Hom(R,F){\quoi}.
+$$
+It\pageoriginale therefore suffices to show that for every sheaf $F$
+for the canonical topology, the map
+$$
+\Hom(X,F)\longrightarrow \Hom(S,F) % source misprint: \Hom(X,F), presumably for \Hom(Y,F)
+$$
+is a bijection, \ie it suffices to show that $S$ is covering for
+the canonical topology, or again that the sieve generated by
+$\pi:X\rightarrow Y$ is covering, which follows from
+definition 2.5.
+
+\noindent i) $\Rightarrow$ ii). The functor $\epsilon_C:C\rightarrow
+C^{\widetilde{\phantom{,}}}$ commutes with finite projective limits
+and is fully faithful. Now the canonical morphism
+$\epsilon_C(R)\rightarrow J_C(X)\times_{J_C(Y)}J_C(X)$ is an % source misprint: J_C for \epsilon_C
+isomorphism (\hyperref[II.prop4.3]{4.3}). Consequently the canonical morphism
+$R\rightarrow X\times_Y X$ is an isomorphism. The morphism
+$\epsilon_C(X)\rightarrow \epsilon_C(Y)$ is an epimorphism, which
+implies (\hyperref[II.theo4.4]{4.4}) that $\pi:X\rightarrow Y$ is a
+covering morphism of $C$ for the canonical topology, \cqfd
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.8}\etiquette[4.8]{II.prop4.8}
+Let $C$ be a $𝒰$-site. The category of sheaves on $C$
+has the following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Finite projective limits are representable.
+
+\item Direct sums indexed by an element of $𝒰$
+  are representable. They are disjoint and
+  universal. (\hyperref[II.def4.5]{4.5}).
+
+\item Equivalence relations are universal effective.
+\end{enumerate}
+\end{enonce*}
+
+This was seen in \hyperref[II.theo4.1]{4.1}, 2) and 3), \hyperref[II.prop4.3]{4.3},
+3), and \hyperref[II.exem4.5.1]{4.5.1}.
+
+These properties have been brought out because they
+will later make it possible to characterize the $𝒰$-categories
+equivalent to categories of sheaves on categories
+belonging to $𝒰$ (\hyperrefext[IV][IV.theo1.2]{1.2}).
+
+\begin{enonce*}[remark]{Remark}
+Recall that property a) is equivalent to the
+property:
+
+There exists a final object, and fibered products are
+representable (\hyperrefext[I][I.sec2.3.1]{2.3.1}).
+\end{enonce*}
+
+\setcounter{subsection}{8}

@@ -1,0 +1,533 @@
+\chapter{Techniques of cohomological descent}
+\begin{center}
+B. Saint-Donat
+\end{center}
+
+
+\setcounter{pageoriginal}{83}
+
+\let\cosk=\cosq
+\let\Ysheaf=\sheaf
+
+\section*{Introduction}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi.}
+\item Let\pageoriginale $X$ be a topological space and $\Uu = (U_i)_{i
+  \in I}$ a covering of $X$, which we assume to be either open, or
+  closed and locally finite. If $\mathfrak{F}$ is an abelian sheaf
+  on $X$, the Leray spectral sequence:
+\begin{equation*}
+\Hv{p} (\Uu, \mathcal{H}^q (\mathfrak{F})) \Rightarrow H^{\ast}
+(X, \mathfrak{F})\tag{1.1}
+\end{equation*}\etiquette[1.1]{Vbis.eq1.1}
+defined by $\Uu$ [\cite{5} II (5.2.4) and (5.4.1)] can be described
+in the following way:
+
+The covering $\Uu$ defines a ``\v{C}ech'' resolution
+$\mathcal{C}^{\ast} (\Uu, \mathfrak{F})$, functorial in $\mathfrak{F}$
+(ibid.\ (\hyperref[Vbis.subsubsec5.2.1]{5.2.1})). On the other hand, one has, for every
+$\mathfrak{F}$, a ``canonical flasque'' resolution,
+$C^{\ast}(\mathfrak{F})$, functorial in $\mathfrak{F}$ (ibid.\
+(\hyperref[Vbis.subsec4.3]{4.3})). With this notation, the spectral sequence
+(\hyperref[Vbis.subsec1.1]{1.1}) is obtained, in the case where $\Uu$ is open,
+from the double complex
+\begin{equation*}
+\Gamma(X, \mathcal{C}^{\ast} (\Uu, C^{\ast}(\mathfrak{F}))){\quoi}.\tag{1.2}
+\end{equation*}\etiquette[1.2]{Vbis.eq1.2}
+In the case where $\Uu$ is closed and locally finite, one considers
+the double complex
+\begin{equation*}
+\Gamma(X, C^{\ast} (\mathcal{C}^{\ast}(\Uu, \mathfrak{F}))){\quoi}.\tag{1.3}
+\end{equation*}\etiquette[1.3]{Vbis.eq1.3}
+
+\item Let us look for a unified description of these double complexes. Let us denote
+by $X_{0}$ the topological space that is the disjoint sum of the $U_i$ and by
+$X_n$ $(n \geq 0)$ the $(n + 1)$-fold iterated fibered product of
+$X_{0}$ with itself over $X$
+\begin{equation*}
+X_n = \mathop{\prod}_{i_0 \ldots i_n \in I} U_{i_{0}} \cap \ldots
+  \cap U_{i_n} = \mathop{\prod}_{\sigma \in \Hom ([n], I)}
+  \mathop{\bigcap}^{n}_{0} U_{\sigma(i)}{\quoi}.\tag{2.1} % source misprint: \prod for the disjoint sum \coprod (twice)
+\end{equation*}\etiquette[2.1]{Vbis.eq2.1}
+The $X_n$ form a simplicial system of topological spaces, and if
+$j_n$ denotes the projection of $X_n$ onto $X$, one has
+\begin{equation*}
+\mathcal{C}^n(\Uu, \mathfrak{F}) = j_{n\ast}
+j^{\ast}_n(\mathfrak{F}){\quoi}.\tag{2.2}
+\end{equation*}\etiquette[2.2]{Vbis.eq2.2}
+
+Note that the formation of canonical flasque resolutions commutes with
+\pageoriginale restriction to an open set and with direct image by a closed
+immersion. Consequently:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item if $\Uu$ is open
+\begin{equation*}
+\mathcal{C}^q(\Uu, C^n(\mathfrak{F})) = j_{q\ast} j_{q}^{\ast}
+C^p(\mathfrak{F}) = j_{q\ast} C^p(j^{\ast}_q \mathfrak{F})\tag{2.3} % source misprint: C^n on the left for C^p
+\end{equation*}\etiquette[2.3]{Vbis.eq2.3}
+\item if $\Uu$ is closed and locally finite
+\begin{equation*}
+C^p(\mathcal{C}^q(\Uu, \mathfrak{F})) = C^p(j_{q\ast} j^{\ast}_q
+\mathfrak{F}) = j_{q\ast} C^p(j^{\ast}_q \mathfrak{F}){\quoi}.\tag{2.4}
+\end{equation*}\etiquette[2.4]{Vbis.eq2.4}
+\end{enumerate}
+Thus, to obtain a unified description of (\hyperref[Vbis.subsec1.2]{1.2}) and (\hyperref[Vbis.subsec1.3]{1.3}), one sees
+that it suffices to take the ``canonical flasque'' resolution of
+$j^{\ast}_q(\mathfrak{F})$ on $X_q$ for every $q$, and then to apply the
+functor $j_{q\ast}$ to this resolution.
+
+\item The preceding description still makes sense for every simplicial system
+of topological spaces over $X$:
+\begin{gather*} % source misprint: \Delta^{0} for \Delta^{\circ} in (3.1)
+\Delta^{0} \longrightarrow \Top/X\tag{3.1}\\
+[n] \longrightarrow X_n\notag
+\end{gather*}
+not necessarily of the form (\hyperref[Vbis.subsec2.1]{2.1}). However, the double complex,
+coaugmented by~$\mathfrak{F}$
+\begin{equation*}
+\mathfrak{F} \longrightarrow (j_{q\ast} C^p
+(j^{\ast}_q(\mathfrak{F})))_{p, q}\tag{3.2}
+\end{equation*}\etiquette[3.2]{Vbis.eq3.2}
+will not in general define a resolution of $\mathfrak{F}$.
+
+This work is devoted to the search for sufficient conditions for
+(\hyperref[Vbis.subsec3.2]{3.2}) to define a resolution of $\mathfrak{F}$. In this case, the
+spectral sequence (\hyperref[Vbis.subsec1.1]{1.1}) generalizes to a spectral sequence
+\begin{equation*}
+\Hv{p} (H^q (X_p, j^{\ast}_p (\mathfrak{F}))) \to H^{p + q} (X,
+\mathfrak{F}) \tag{3.3}
+\end{equation*}\etiquette[3.3]{Vbis.eq3.3}
+called the ``descent spectral sequence''.
+
+In\pageoriginale the case of ``constant coefficients'', analogous spectral
+sequences have been obtained by Segal (\cf \cite{8}), by
+other methods and for other ``cohomology theories'',
+such as $K$-theory. Segal works in the category of
+CW-complexes: he uses a ``geometric realization'' functor
+which, to a semi-simplicial complex of topological spaces, associates a
+new topological space; this new space is to be compared with the topos
+associated with a simplicial topos [\cf (1.2.12)].
+
+\item In paragraph 5, we illustrate the criteria obtained by constructing,
+for every analytic space $X$ over $\CC$, via resolution of
+singularities, a simplicial system of nonsingular analytic spaces
+over $X$,
+$$
+[n] \longrightarrow X_n
+$$
+such that (\hyperref[Vbis.subsec3.2]{3.2}) defines a resolution of
+$\mathfrak{F}$. If one takes for $\mathfrak{F}$ the constant sheaf
+$\CC$, one obtains in particular a spectral sequence
+\begin{equation*}
+H^q(X_p, \CC) \longrightarrow H^{p+q}(X, \CC)\tag{4.1}
+\end{equation*}\etiquette[4.1]{Vbis.eq4.1}
+which expresses the complex cohomology of $X$ in terms of the
+complex cohomology of nonsingular analytic spaces. Moreover,
+if $X$ is projective, one may assume that all the $X_p$ are
+projective: this is the essential ingredient that makes it possible to obtain a
+kind of ``Hodge theory'' for $X$ (\cf \cite{2}).
+
+\item The preceding constructions extend as they stand when one
+replaces the sheaf $\mathfrak{F}$ by a complex of sheaves bounded
+below. They lead to techniques of ``localization'' in derived categories:
+
+We know that for $X_{0}$ given by (\hyperref[Vbis.subsec2.1]{2.1}), the arrow
+$$
+j^{\ast}_{0} : D^b(X) \longrightarrow D^b(X_{0})
+$$
+is not faithful in general; we shall show that a more precise datum
+than that of $j^{\ast}_{0}(K^{\bigdot})$\pageoriginale (for
+$K^{\bigdot} \in D^{+}(X)$), involving the $X_n$, sometimes
+makes it possible to reconstruct the complex $K^{\bigdot}$.
+
+The statements obtained will be used in the appendix of Exposé
+XVII to extend the definition of the functor $R f_{!}$ ($f$ a
+separated morphism of finite type between schemes) to the case where $f$ is
+not assumed compactifiable.
+
+In this application, it is not possible to consider only
+topological spaces, which are replaced here by étale sites of
+schemes. On the other hand, to carry out the proofs, it will be
+necessary to consider multi-simplicial systems as well as simplicial
+systems of spaces. This explains, justifies or excuses
+the degree of hypergenerality from which we shall start.
+\end{enumerate}
+
+\section{Preliminaries}\etiquette[1]{Vbis.sec1}
+
+\subsection{Notation}\etiquette[1.1]{Vbis.subsec1.1}
+
+\subsubsection{}\etiquette[1.1.1]{Vbis.subsubsec1.1.1}
+In all that follows, $\Uu$ is a universe such that $\ZZ \in
+\Uu$: \emph{all the topoi considered will be
+$\Uu\text{-}topos$.}
+
+Let $T$ and $T'$ be two topoi: a morphism $\varphi : T \to T'$
+consists of the data of a pair of functors $\varphi_{\ast} : T \to
+T'$ and $\varphi^{\ast} : T'\to T$, equipped with an adjunction
+$$\Hom_{T'}(.,\varphi_{\ast}.) \isomto{\Hom}_{T}(\varphi^{\ast} . ,
+.),$$ such that $\varphi^{\ast}$ is left exact (\ie preserves finite
+projective limits).
+
+Let $(T, \mathcal{O}_{T})$ and $(T', \mathcal{O}_{T'})$ be two ringed topoi:
+a morphism from $(T, \mathcal{O}_{T})$ to $(T', \mathcal{O}_{T'})$ is a
+pair $(\varphi, \theta)$ where $\varphi : T \to T'$ is a morphism of
+topoi and $\theta : \mathcal{O}_{T'} \to \varphi_{\ast}
+(\mathcal{O}_T)$ is a morphism of rings.
+
+\subsubsection{}\etiquette[1.1.2]{Vbis.subsubsec1.1.2}
+We shall make constant use of the language of fibered categories as it is
+set out in [\SGA 1 VI]; the reader may also refer to \cite{4}.
+Let us simply fix some notation: if $E \to B$ is a fibrant
+(\resp cofibrant) functor, for a morphism $m : i \to j$ in $B$, we shall denote by
+$m^{\ast} : E_{j} \to E_i$ (\resp $m_{\ast} : E_i \to E_j$) the ``inverse image'' functor (\resp \pageoriginale ``direct image'' functor) which
+is associated with it; each of these functors is defined up to unique functorial
+isomorphism. If $\varphi : E \to E'$ is a $B$-functor, for every
+object $i$ of $B$, we shall denote by $\varphi_i : E_i \to E'_i$ the
+restriction functor of $\varphi$ to $E_i$.
+
+\subsubsection{}\etiquette[1.1.3]{Vbis.subsubsec1.1.3}
+
+Finally, we shall denote by $\Delta$ the following category: the
+objects of $\Delta$ are the ordered sets $[n] = \{ 0, 1,
+\ldots, n \}$ and the morphisms of $\Delta$ are all the
+increasing maps (in the wide sense). $\Delta^{+}$ (\resp
+$\Delta^{-}$) will denote the category whose objects are those of
+$\Delta$ and whose arrows are the monomorphisms (\resp the
+epimorphisms) of $\Delta$. We shall use freely, and as the
+need arises, the classical notation introduced in connection with
+$\Delta$ [\cf \cite{3} II 2].
+
+\subsection{D-topoi}\etiquette[1.2]{Vbis.subsec1.2}
+
+\begin{enonce*}{Definition 1.2.1}\etiquette[1.2.1]{Vbis.def1.2.1}
+Let $D$ be a category and $E \to D$ a fibrant and cofibrant functor. We
+shall say that $E$ is bifibered in topoi over $D$, or that $E$ is a
+$D$-topos, if the following conditions are satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every object $i$ of $D$ the fiber category $E_i$ is a
+  topos.
+
+\item For every morphism $m : i \to j$ in $D$, there exists a morphism
+    of topoi $f : E_j \to E_i$ such that $f_{\ast} = m^{\ast}$ and $f^{\ast}
+    = m_{\ast}$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+Taking (a) into account, condition (b) can also be expressed by saying
+that the functor $m_{\ast}$ is left exact\nde{One must be careful that in a fibered category, $m_\star$ is left adjoint to $m^\star$ and is therefore tautologically right exact, cf. [\SGA 1 VI.10], which explains the formulas $f_{\ast} = m^{\ast}$ and $f^{\ast}=m_{\ast}$.}.
+\end{enonce*}
+
+When $D = \Delta$ (\resp $\Delta \times \Delta$) we shall speak
+of a \emph{simplicial topos} (\resp \emph{double simplicial topos}) to designate a
+$\Delta$-topos (\resp a $\Delta \times \Delta$-topos).
+
+In practice, we shall encounter $D$-topoi by way of the
+following considerations:
+
+\begin{enonce*}{Definition 1.2.2}\etiquette[1.2.2]{Vbis.def1.2.2}
+Let\pageoriginale $\mathcal{E}$ be a fibered and cofibered category
+over $D$. We shall say that $\mathcal{E}$ is \emph{bifibered in duals
+of topoi over $D$} if $\mathcal{E}^{\circ}$ is a
+$D^{\circ}$-topos.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 1.2.3}
+Explicitly, $\mathcal{E}$ is bifibered in duals of topoi over
+$D$ if and only if the following conditions are satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every object $i$ of $D$, the dual category
+    ${\mathcal{E}_i}^\circ$ of the fiber category
+    $\mathcal{E}_i$ is a topos.
+
+\item For every morphism $m : i \to j$ in $D$, the functor $m^{\ast}$ is left
+    exact\nde{Cf. the previous note. In other words, the family of functors $((m_{\ast})^\circ,(m^{\ast})^\circ)$ defines a compatible system of morphisms of topoi $\mathcal{E}_i^\circ\rightarrow
+    \mathcal{E}_j^\circ$.}
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{2}
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[1.2.4]{Vbis.subsubsec1.2.4}
+The reader will find in paragraph 4 examples of categories
+bifibered in duals of topoi.
+
+\subsubsection{}\etiquette[1.2.5]{Vbis.subsubsec1.2.5}
+Let $\mathcal{E} \to B$ be a category bifibered in duals of topoi
+over $B$ and $X : D^{\circ} \to B$ a functor. Then we leave it
+to the reader to verify that
+$(\fprod{D^{\circ}}{\mathcal{E}}{B})^{\circ}$ is a $D$-topos, which
+we shall denote by $\bar{X}$.
+
+\subsubsection{}\etiquette[1.2.6]{Vbis.subsubsec1.2.6}
+We shall often say that a functor $X : D^{\circ} \to B$ is a
+$D$-\emph{object of} $B$ and we shall denote by $X_i$ the image under this
+functor of an object $i$ of $D$; the $D$-objects of $B$ form a
+category denoted $D^{\circ}B$. If $S$ is an object of $B$, a
+$D$-object of $B/S$ will be called a \emph{$D$-object of $B$ augmented
+  toward} $S$. The data of a $D$-object of $B$ augmented toward $S$ is
+trivially equivalent to the data of a functorial
+morphism $X \to C^{D}_S$, where $X$ is a $D$-object of $B$ and $C^D_S$
+the constant $D$-object of $B$ with value $S$.
+
+When $D = \Delta$, we shall speak of a \emph{simplicial object} (\resp \emph{augmented
+simplicial object}).
+
+We shall also use \emph{double simplicial objects} (by
+taking $D = \Delta \times \Delta$).
+
+\subsubsection{}\etiquette[1.2.7]{Vbis.subsubsec1.2.7}
+Suppose\pageoriginale now that the category $B$ has finite
+fibered products.
+
+Let $f : R \to S$ be an arrow in $B$: the bifunctor
+$$
+([n], X) \rightsquigarrow \Hom_{\Ens} ([n], \Hom_S (X, R))
+$$
+from $\Delta^{\circ} \times (B / S)^{\circ}$ to $\Ens$ defines a
+functor:
+$$
+[n] \rightsquigarrow X_{[n]} = X_n
+$$
+by taking for $X_n$ a representative of the functor
+$$
+Z \rightsquigarrow \Hom_{\Ens} ([n], \Hom_S (Z, R))
+$$
+$(X_n \simeq \displaystyle\mathop{\overbrace{R \times_S \times R
+    \times \ldots \times_S R}}^{n+1 \text{ times }})$ % source misprint: stray \times in R \times_S \times R
+
+We shall denote by $[R |_{f} S]$ or $[R | S]$ the semi-simplicial object
+augmented toward $S$ thus constructed.
+
+Finally, if $X$ and $X'$ are two semi-simplicial objects of $B$ (or of $B/S$)
+and $$u : X \to X'$$ a functorial morphism, we shall introduce for technical
+reasons the object $$[X |_{u} X']$$ computed in the category
+$\Delta^{\circ}B$. The latter can be interpreted as a double simplicial
+object\nde{Explicitly, with the usual order on the indices, one has
+$$[[X |_u X']]_{(n,m)}=\displaystyle\mathop{\overbrace{X_m \times_{X'_m} X_m
+    \times \ldots \times_{X'_m} X_m}}^{n+1 \text{ times }}$$ with the
+    functorialities deduced from those on the factors.}
+ of $B$, which we shall then denote by $[[X |_u X']]$:
+indeed, one has a canonical isomorphism of categories:
+$$
+\Delta^{\circ} (\Delta^{\circ} B) \xrightarrow{\sim} (\Delta
+\times \Delta)^{\circ} B{\quoi}.
+$$
+
+We shall now return to the general notion of $D$-topos.
+
+\subsubsection{}\etiquette[1.2.8]{Vbis.subsubsec1.2.8}
+Let $E$ be a $D$-topos: we shall denote by $\Ysheaf{\Gamma}(E)$ the
+category $\Hom_D (D, E)$. Let $f : D'\to D$ be a functor: the category
+$\fprod{D'}{E}{D}$ is a $D'$-topos and, by composition with $f$, one obtains
+a functor
+$$
+f^{\ast} : \Ysheaf{\Gamma} (E) \longrightarrow \Ysheaf{\Gamma} (\fprod{D'}{E}{D}){\quoi}.
+$$
+
+In\pageoriginale the case where $D'$ is reduced to an object $i$ of $D$ (with
+the identity of $i$ as its only morphism) and with $f$ the canonical inclusion,
+denoted $e_i$, one can take for $\fprod{D'}{E}{D}$ the fiber category $E_i$,
+and $e^{\ast}_i$ is then identified with the functor
+``\emph{evaluation at $i$}''.
+
+\begin{enonce*}{Proposition 1.2.9}\etiquette[1.2.9]{Vbis.prop1.2.9}
+If $D'$ is a $\Uu$-small category, the functor $f^{\ast}$
+has a right and a left adjoint (denoted respectively
+$f_{\ast}$ and $f_{!}$).
+\end{enonce*}
+
+This follows from a slight generalization of Kan's lemma [III 1.1],
+of which we shall make constant use.
+
+\begin{enonce*}{Lemma 1.2.10}\etiquette[1.2.10]{Vbis.lem1.2.10}
+Let $I$, $J$ and $A$ be three categories over the same category $B$:
+one assumes that $I$ is $\Uu$-small and that $A$ is fibered and cofibered
+over $B$. One is given a $B$-functor $f : I \to J$ and one denotes
+by $f^{\ast}$ the functor
+$$
+\Hom_B (J, A) \longrightarrow \Hom_B (I, A)
+$$
+defined by composition with $f$. Then if, in each fiber of $A$
+over $B$, the $\Uu$-inductive (\resp
+projective) limits exist, $f^{\ast}$ has a left (\resp
+right) adjoint.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+We shall indicate only the proof of the existence of the left adjoint
+functor, the \resp part of the lemma following from it by
+duality. We shall use the following fact, whose verification is
+left to the reader:
+\end{enonce*}
+
+\begin{enonce*}{Lemma 1.2.10.1}\etiquette[1.2.10.1]{Vbis.lem1.2.10.1}
+Let $A$ be a category bifibered over a category $B$, $b$
+an object of $B$ and $(F_{\lambda})_{\lambda \in \Lambda}$ a functor from a
+category $\Lambda$ to the fiber $A_b$; for any $G$ in $A_{b'}$
+and $u : b'\to b$ (\resp $u : b \to b'$) in $B$, one has a bijection:
+$$
+\Hom_u(G, \varprojlim F_{\lambda}) \xrightarrow{\sim}
+\varprojlim \Hom_u (G, F_{\lambda})
+$$
+(\resp $\Hom_u (\varinjlim F_{\lambda}, G)
+\xrightarrow{\sim}\varprojlim \Hom_u (F_{\lambda}, G)$)
+
+whenever the left-hand side is defined.
+\end{enonce*}
+
+This\pageoriginale being so, let $I \amalg_f J$ be the category over
+$B$ defined by:
+$$
+\ob (I \textstyle{\amalg}_f J) = \ob (I) \amalg \ob (J)
+$$
+\begin{equation*}
+\Hom(x, y)= % source misprint: stray comma in "x, y, \in" (first two cases)
+\begin{cases}
+\Hom_I(x, y) & \text{ if } x, y, \in \ob (I)\\
+\Hom_J(x, y) & \text{ if } x, y, \in \ob (J)\\
+\Hom_J(f(x), y) & \text{ if } x \in \ob(I) \text{ and } y \in \ob(J)\\
+∅ & \text{ if } x \in \ob(J) \text{ and } y \in
+\ob(I){\quoi}.\\
+\end{cases}
+\end{equation*}
+
+The category $\Hom_B(I \amalg_f J, A)$ is equivalent to the
+category of triples consisting of a B-functor $F$ from $I$ to $A$, a % source misprint: "B" outside math
+$B$-functor $G$ from $J$ to $A$ and a morphism $\varphi$ of $B$-functors
+from $F$ to $G \circ f = f(G)$. % source misprint: f(G) for f^{\ast}(G)
+
+For every object $j$ of $J$, one denotes by $I /j$ the category
+of objects of $I$ ``placed by $f$ over $j$'': the objects of $I
+/j$ are the pairs $(i, \alpha)$ where $i$ is an object of $I$ and $\alpha : i
+\to j$ an arrow in $I \amalg_f J/j$, the morphisms of $I/j$ being those
+of $I\amalg_{f}J/j$. If $p_I$ and $p_J$ are the projections of $I$ and $J$ onto
+$B$, and if $(i, \alpha)$ is an object of $I/j$, one will denote by
+$\alpha_{\ast} : A_{p_{I}(i)} \to A_{p_{J}(j)}$ the functor
+$p_{J}(\alpha)_{\ast}$.
+
+To give a $B$-functor from $I \amalg_f J$ to $A$ again amounts
+  to giving $F \in \Hom_B (I, A)$, $G \in \Hom_B (J, A)$ and
+  a morphism, functorial in $j$,
+$$
+\psi_j : \varinjlim_{(i, \alpha)\in I/j} \alpha_{\ast}(F(i))
+\longrightarrow G(j){\quoi}.
+$$
+(The functoriality in $j$ of the left-hand side follows from
+(\hyperref[Vbis.lem1.2.10.1]{1.2.10.1})). The left adjoint of $f^{\ast}$ is therefore given by the
+formula:
+$$
+f_{!}(F) (j) = \varinjlim_{(i, \alpha)\in I/j}
+\alpha_{\ast}(F(i)){\quoi}.
+$$
+
+\begin{enonce*}{Corollary 1.2.11}\etiquette[1.2.11]{Vbis.cor1.2.11}
+Let\pageoriginale $E$ be a $D$-topos and $i$ an object of $D$; the
+functor $e^{\ast}_i$ admits a left adjoint (\resp right adjoint defined
+by):
+$$
+e_{i!}(a)(j) = \coprod_{\alpha \in \Hom(i, j)} \alpha_{\ast}(a)
+\left( \emph{\resp} e_{i\ast} (a) (j) = \prod_{\alpha \in \Hom(j,
+  i)} \alpha^{\ast}(a)\right)
+$$
+where a is an object of $E$ over $i$. % source misprint: "a" printed as text, not $a$
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.2.12}\etiquette[1.2.12]{Vbis.prop1.2.12}
+Let $D$ be a $\Uu$-small category and $E$ a $D$-topos: then the
+category $\Ysheaf{\Gamma}(E)$ is a $\Uu$-topos.
+\end{enonce*}
+
+One verifies ``fiber by fiber'', using
+(\hyperref[Vbis.lem1.2.10.1]{1.2.10.1}), that the category $\Ysheaf{\Gamma}(E)$ has the
+following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Finite projective limits are representable.
+\item Direct sums indexed by an element of $\Uu$ are
+  representable. They are disjoint and universal.
+\item Equivalence relations are universal effective.
+\end{enumerate}
+
+It remains to show that $\Ysheaf{\Gamma}(E)$ has a
+system of generators indexed by an element of $\Uu$: now, if for every
+object $i$ of $D$, $(G_{i\lambda})_{\lambda \in \wedge_{i}}$ is a system
+of generators of $E_i$ (where $\wedge_i$ is a $\Uu$-small set), the % source misprint: \wedge_i for \Lambda_i (twice)
+family $(e_{i!}(G_{i\lambda}))_{i, \lambda}$ is a system of generators
+of $\Ysheaf{\Gamma}(E)$.
+
+\setcounter{subsection}{2}
+\setcounter{subsubsection}{12}
+\subsubsection{}\etiquette[1.2.13]{Vbis.subsubsec1.2.13}
+We shall now introduce the notion of morphism between
+$D$-topoi. Let us first make precise that if $F$ and $F'$ are two
+categories over the same category $B$ and if $T : F \to F'$ is
+a $B$-functor, a \emph{left $B$-adjoint} to $T$ will be a
+functor $S : F'\to F$ left adjoint to $T$ such that the
+canonical morphisms $1 \to T^{\circ}S$ and $S \circ T \to 1$ are % source misprint: T^{\circ}S for T \circ S
+$B$-morphisms of functors. Under these conditions, one verifies
+trivially that $T$ is cartesian and that $S$ is cocartesian.
+
+\begin{enonce*}{Definition 1.2.14}\etiquette[1.2.14]{Vbis.def1.2.14}
+Let\pageoriginale $E$ and $E'$ be two $D$-topoi: a morphism from $E$
+to $E'$ is
+a pair of $D$-functors $\Phi_{\ast} : E \to E'$ and $\Phi^{\ast} :
+E'\to E$, equipped with a $D$-adjunction $\Hom(\Phi^{\ast}. , .)
+\xrightarrow{\displaystyle\mathop{\sim}^{\xi}} (. , \Phi_{\ast}
+{}^{\bigdot})$, such that for every object $i$ of $D$, the pair % source misprint: \Hom missing on the right-hand side
+$(\Phi_{\ast_{i}}, \Phi^\ast_{i})$, equipped with the adjunction induced by
+$\xi$, is a morphism of topoi from $E_i$ to $E'_i$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.2.15}\etiquette[1.2.15]{Vbis.prop1.2.15}
+Let $E$ and $E'$ be two $D$-topoi and $(\Phi_{\ast}, \Phi^{\ast}) : E \to E'$
+a morphism. Assume that $D$ is a $\Uu$-small category; then the
+pair $(\Gamma(\Phi_{\ast}), \Gamma(\Phi^{\ast})): \Ysheaf{\Gamma}(E) \to
+\Ysheaf{\Gamma}(E')$ is a morphism of topoi.
+\end{enonce*}
+
+Follows trivially from the preceding definition.
+
+The following lemma, whose proof is left to the reader, makes it possible
+to construct morphisms of $D$-topoi.
+
+\begin{enonce*}{Lemma 1.2.16}\etiquette[1.2.16]{Vbis.lem1.2.16}
+Let $E$ and $E'$ be two bifibered categories over the same
+category $D$, and $\Phi$ a \emph{cartesian} $D$-functor from $E$ to $E'$
+such that, for every object $i$ of $D$, $\Phi_i : E_i \to E'_{i}$ has
+a left adjoint. Then the choice, for every $i$, of a left adjoint
+to $\phi_i$ determines canonically a $D$-functor $\Psi : % source misprint: \phi_i for \Phi_i
+E'\to E$, left $D$-adjoint to $\Phi$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Scholium 1.2.17}\etiquette[1.2.17]{Vbis.sch1.2.17}
+Under the conditions of (\hyperref[Vbis.lem1.2.16]{1.2.16}), suppose that $E$ and $E'$ are two
+$D$-topoi and that for every object $i$ of $D$, every left adjoint of the
+functor $\Phi_i$ is left exact: then, if $\psi : E'\to E$ is
+a left $D$-adjoint to $\Phi$, the pair $(\Phi, \psi) : E \to E'$
+is a morphism of $D$-topoi.
+\end{enonce*}
+
+Now let $\mathcal{E} \to B$ be a category bifibered in duals
+of topoi over $B$, $X$ and $X'$ two $D$-objects of $B$ and
+$\alpha : X \to X'$ a functorial morphism. Then the choice of
+normalized cleavages for $\mathcal{E}$ and $\mathcal{E}^{\circ}$
+determines canonically a morphism $(\alpha_{\ast}, \alpha^{\ast}) :
+\bar{X} \to \bar{X}'$ of $D$-topoi such that, for every
+object\pageoriginale $i$ of $D
+(\alpha_{\ast_{i}}, \alpha^{\ast}_i) : \bar{X}_i \to \bar{X}'_i$ is % source misprint: comma and "$" missing after "of $D", which runs into the formula
+equal to $(\alpha_{i\ast}^{\circ}, \alpha_i^{\ast^{\circ}})$, where
+$\alpha_i : X_i \to X'_i$ is the arrow of $B$ given by
+$\alpha$. For two different choices of cleavages for $\mathcal{E}$ and
+$\mathcal{E}^{\circ}$, there exists a unique $D$-isomorphism between the
+morphisms thus obtained. (For the verification of these facts, the
+reader may refer to (\cite{4} - (1.17)). % source misprint: the first parenthesis is never closed

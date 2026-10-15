@@ -1,0 +1,728 @@
+\subsection{}\etiquette[3.3]{XIX.subsec3.3}
+It now remains to determine the locally constant sheaves of
+(\hyperref[XIX.thm3.2]{3.2}) up to \emph{canonical} isomorphism. We introduce for
+each prescheme $S$ the locally constant sheaves
+$(𝛍_{n}^{\otimes r})_{S}=$ the $r$-th tensor product
+of the sheaf $(𝛍_{n})_{S}$ over the
+constant sheaf of rings $\ZZ_{S}$. Let us also set
+$(𝛍_{n}^{\otimes 0})_{S}=(\ZZ/n)_{S}$. One
+verifies immediately that if $n$ is invertible on $S$, then
+$(𝛍_{n}^{\otimes r})_{S}$ is a
+locally constant sheaf of cyclic groups of order $n$. One has
+formulas of the type $(𝛍_{n}^{\otimes r})\otimes
+(𝛍_{n}^{\otimes
+s})=(𝛍_{n}^{\otimes r+s})$, and if $S'\rightarrow
+S$, then $(𝛍_{n}^{\otimes r})_{S'}$ is
+canonically isomorphic to the inverse image on $S'$ of
+$(𝛍_{n}^{\otimes r})_{S}$. We shall often omit
+the symbol $S$ if there is no risk of confusion.
+
+Let $(Y,X)$ be a regular pair of codimension 1, and suppose that $Y$
+is defined by an equation $x=0$. One has the exact sequence of sheaves
+$$
+0\longrightarrow (\GG_{m})_{X}\longrightarrow
+j_{\ast}(\GG_{m})_{U}\longrightarrow \ZZ_{Y}\longrightarrow
+0{\quoi},
+$$
+whence, applying (\hyperref[XIX.lem1.3]{1.3}), canonical isomorphisms
+\begin{equation*}
+(R^{1}j_{\ast})𝛍_{n})\simeq % source misprint: unbalanced parenthesis in (R^{1}j_{\ast})𝛍_{n})
+j_{\ast}(𝛍\GG_{m})_{U}/(j_{\ast}(\GG_{m})_{U})^{n}\simeq % source misprint: stray 𝛍 in j_{\ast}(𝛍\GG_{m})_{U}
+(\ZZ/n)_{Y}{\quoi},\tag{3.3.1}
+\end{equation*}\etiquette[3.3.1]{XIX.eq3.3.1}
+which obviously do not depend on the choice of $x$. Consequently, one has
+a canonical isomorphism
+\begin{equation*}
+\varphi:\ZZ/n\xrightarrow{\sim}
+(R^{\ast}_{i}{}^{!})𝛍_{n}\simeq i^{\ast}(R^{1}j_{\ast})𝛍_{n}{\quoi}.\tag{3.3.2} % source misprint: (R^{\ast}_{i}{}^{!}), probably (R^{2}i^{!})
+\end{equation*}\etiquette[3.3.2]{XIX.eq3.3.2}
+
+\begin{enonce*}{Theorem 3.4}\etiquette[3.4]{XIX.thm3.4}
+\footnote[1]{Depends on resolution of singularities (\cf
+Introduction). This theorem can also be regarded as the
+conjunction of \hyperref[XIX.thm3.2]{3.2} and of the variance theory of \Exp XVIII via the
+``local fundamental classes'', where one studies homomorphisms
+$\varphi(Y,X)$ (not necessarily bijective) for $Y$ locally a
+complete intersection in $X$.}.\pageoriginale Let $C$ be the family
+of regular pairs of excellent schemes, of equal
+characteristics. There exists one and only one function $\varphi$
+giving, for each regular pair $(Y,X)$ of codimension $c$, an
+isomorphism (called canonical) of sheaves
+$$
+\varphi(Y,X)=\varphi:\ZZ/n\xrightarrow{\sim}
+ℋ^{2c}_{Y}(X,𝛍_{n}^{\otimes
+c})=(R^{2c}i^{!})𝛍_{n}^{\otimes c}
+$$
+such that $\varphi$ satisfies the following conditions:
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $c=1$, and if $Y$ is defined in $X$ by an equation $x=0$,
+then $\varphi$ is the morphism $(3.3')$. % source misprint: (3.3') for (3.3.2)
+
+\item $\varphi$ is compatible with morphisms of smooth pairs, % source misprint: probably "regular pairs" (couples lisses)
+that is, if $(Y',X')\rightarrow (Y,X)$ is a morphism, let
+$g:Y'\rightarrow Y$ be the induced morphism. The diagram of
+$Y'$-sheaves
+$$
+\xymatrix{
+\ZZ/n  \ar[rr]^{\varphi(Y',X')} & &
+(R^{2c}i^{!})𝛍_n^{{\boxtimes}c}\\
+g^{\ast}(\ZZ/n) \ar[u]\ar[rr]^{g^{\ast}\varphi(Y,X)}& &
+g^{\ast}(R^{2c}i^{!})𝛍_n^{{\boxtimes}c} \ar[u]
+}
+$$
+% source misprint: \boxtimes for \otimes in 𝛍_n^{{\boxtimes}c} (twice)
+is commutative (which implies in particular that the right-hand vertical
+arrow is an isomorphism).
+
+\item \emph{Transitivity:} let $(Z,Y,X)$ be a regular triple,
+that is, a commutative diagram of closed immersions of regular
+preschemes \etcn,
+$$
+\xymatrix{
+Z \ar[rr]^{v}\ar[rd]_{w}&    &Y\ar[ld]^{u}\\
+            & X  & .
+}
+$$
+Let\pageoriginale $a$, $b$, $c$ be the codimensions of $u$, $v$, $w$
+respectively \emph{(so $c=a+b$)}. One has an isomorphism
+\begin{align*}
+\varphi(Y,X)\otimes 𝛍_{n} {}^{\otimes
+b}:𝛍_{n} {}^{\otimes b} \longrightarrow &
+(R^{2a}u^{!})_{𝛍_{n}}{}^{\otimes a} \otimes % source misprint: 𝛍_{n} set as a subscript in (R^{2a}u^{!})_{𝛍_{n}}
+𝛍_{n} {}^{\otimes b}\simeq\\
+& \simeq (R^{2a}u^{!})𝛍_{n}{}^{\otimes c}{\quoi}.
+\end{align*}
+The spectral sequence $(R^{p}v^{!})(R^{q}u^{!})F\Rightarrow
+(R^{p+q}w^{!})F$ gives an isomorphism
+$$
+\xi : (R^{2b}v^{!})(R^{2a}u^{!})𝛍_{n}{}^{\otimes
+c}\xrightarrow{\sim} (R^{2c}w^{!})𝛍_{n}{}^{\otimes
+c}{\quoi}.
+$$
+One thus obtains a diagram of isomorphisms
+$$\vcenter{\etiquette[3.4.1]{XIX.eq3.4.1}
+\xymatrix{
+\ZZ/n \ar[r]^{\varphi(Z,Y)} \ar[d]^{\varphi(Z,X)}&
+(R^{2b}v^{!})𝛍_{n} \boxtimes b \ar[d]^{\eta =
+  (R^{2b}v^{!})((Y,X) \boxtimes 𝛍_{n}^{\boxtimes b})}\\
+(R^{2c}w^{!})𝛍_{n} &
+(R^{2b}v^{!}(R^{2a}u^{!})𝛍_{n}^{\boxtimes c})\ar[l]
+}}\leqno{(3.4.1)}
+$$
+% source misprint: in (3.4.1), \boxtimes for \otimes, (Y,X) for \varphi(Y,X), exponent missing on (R^{2c}w^{!})𝛍_{n}
+and the transitivity assertion is that this diagram is commutative.
+\end{enumerate}
+\end{enonce*}
+
+\medskip
+\noindent
+\emph{Proof.} The proof of existence and uniqueness is
+by induction on the codimension $c$. For $c=1$, one defines the
+morphism $\varphi$ locally by \eqhyperref[XIX.eq3.3.1]{3.3.1}. Since this morphism does
+not depend on the choice of the parameter $x$, one obtains an isomorphism
+$\varphi$ for each $(Y,X)$ of codimension 1 by gluing, and it
+is clear, from the definition of the morphism and from \hyperref[XIX.lem1.3]{1.3}, that the
+$\varphi$ so constructed satisfies (ii). Transitivity
+does not come into play for $c=1$.
+
+Suppose\pageoriginale now that existence and uniqueness have
+already been proved when the codimension is $<c$, and that $c>1$.
+Applying the induction hypothesis, one verifies immediately that
+in the situation of \hyperref[XIX.thm3.4]{3.4} (iii) the three arrows of \eqhyperref[XIX.eq3.4.1]{3.4.1} which are
+already defined, \ie $\varphi (Z,Y)$, $\xi$, $\eta$, are compatible
+with morphisms of regular triples. In this situation let us set
+$$
+\Psi (Z,Y,X)=\xi \eta \varphi (Z,Y){\quoi},
+$$
+so $\Psi$ is also compatible with morphisms of
+triples. Now if $(Z,X)$ is a regular pair of codimension $c>1$, one
+can, locally on $X$, find a triple $(Z,Y,X)$ with
+$0<\codim(Y,X)<c$. Everything therefore comes down to proving that the arrow
+$\Psi(Z,Y,X)$ is independent of $Y$. Indeed, this will prove
+the uniqueness of $\varphi$ for codimension $c$, and existence
+will follow by gluing.
+
+If $(Z,Y,X)$ is arbitrary with $\codim(Y,X)>1$, one can,
+locally on $X$, find a regular triple $(Y,W,X)$ where the
+codimension of $(W,X)$ is equal to 1. By a transitivity diagram
+chase, which we leave to the reader, one is therefore reduced to
+verifying the independence of $Y$ when $(Y,X)$ is of codimension 1.
+
+Let $(Z,Y_{0},X)$ and $(Z,Y_{1},X)$ be two such triples. It suffices to
+carry out the verification fiber by fiber, and one is therefore reduced to the case
+$X$ strictly local, and $Y_{i}$ defined by an equation, say
+$f_{i}=0$ $(i=0,1)$. Let $\bar{X}=\sheaf{\Spec}O_{X}[t]$,
+$\bar{Z}=\fprod{Z}{\bar{X}}{X}$, and let $\bar{Y}$ be the closed subscheme of
+$\bar{X}$ defined by the equation
+$$
+(f_{1}-f_{0})t+f_{0}=0{\quoi}.
+$$
+Then\pageoriginale $\bar{Y}$ is obviously regular at the points
+above the sections $\epsilon_{0}:\{t=0\}$ and
+$\epsilon_{1}:\{t=1\}$ of $\bar{X}/X$. Let $C$ be the closed subset
+(\EGA IV 7.8.3 (iv)) of $\bar{Y}$ of points where $\bar{Y}$ is not
+regular, and let us replace $\bar{X}$, $\bar{Y}$, $\bar{Z}$ by
+$\bar{X}-C$, $\bar{Y}-C$, $Z-C\cap \bar{Z}$ respectively. Then % source misprint: Z-C\cap \bar{Z} for \bar{Z}-C\cap \bar{Z}
+$(\bar{Z},\bar{Y},\bar{X})$ is a regular triple, and the sections
+$\epsilon_{i}$ give morphisms of triples
+$$
+(Z,Y_{i},X)\longrightarrow (\bar{Z},\bar{Y},\bar{X})\quad
+(i=0,1){\quoi}.
+$$
+
+Let $F=(R^{2c}w^{!})𝛍_{n}{}^{\otimes c}$ be the
+sheaf on $Z$. It is a locally constant sheaf, isomorphic to
+$\ZZ/n$ (by either of the isomorphisms $\Psi
+(Z,Y_{i},X)$, and one verifies immediately that the sheaf % source misprint: closing parenthesis missing after \Psi(Z,Y_{i},X)
+$\bar{F}=(R^{2c}\bar{w}^{!})𝛍_{n}{}^{\otimes c}$
+on $\bar{Z}$ is the inverse image on $\bar{Z}$ of $F$. Since the
+fibers of $\bar{Z}\rightarrow Z$ are connected and non-empty and
+$\bar{Z}\rightarrow Z$ is smooth, hence open, it follows that the
+deduced morphism
+$$
+H^{0}(Z,F)\longrightarrow H^{0}(\bar{Z},\bar{F})
+$$
+is \emph{bijective}, hence that each of the morphisms
+$$\vcenter{
+\xymatrix@R=.5cm{
+                 &                                & H^{0}(Z,F)\\
+H^{0}(Z,F) \ar[r]& H^{0}(\bar{Z},\bar{F})\ar[ru]^{\epsilon^{\ast}_0} \ar[rd]_{\epsilon^{\ast}_1} &           \\
+                 &                                & H^{0}(Z,F)
+}}\leqno{(*)}
+$$
+is bijective, hence that $\epsilon^{\ast}_{0}=\epsilon^{\ast}_{1}$.
+
+Now giving an isomorphism of a sheaf $F$ with $\ZZ/n$
+is equivalent to giving a global section (the image of 1) which is a
+generator. Let $\bar{\alpha}$, $\alpha_{i}$ be the global sections
+of $\bar{F}$, $F$ given by the isomorphisms\pageoriginale
+$\Psi(\bar{Z},\bar{Y},\bar{X})$, $\Psi(Z,Y_{i},X)$
+respectively. Since $\Psi(.,.,.)$ is compatible with
+morphisms, the diagram $(\ast)$ implies that
+$$
+\alpha_{0}=\epsilon^{\ast}_{0}(\bar{\alpha})=\epsilon^{\ast}_{1}(\bar{\alpha})=\alpha_{1}{\quoi},
+$$
+whence $\Psi(Z,Y_{0},X)=\Psi(Z,Y_{1},X)$, \cqfd
+
+\section{Local acyclicity of a regular morphism}\etiquette[4]{XIX.sec4}
+
+\begin{enonce*}{Theorem 4.1}\etiquette[4.1]{XIX.thm4.1}
+\footnote[1]{Depends on resolution of
+singularities (\cf Introduction).} \emph{(local acyclicity).} Let
+$g:X'\rightarrow X$ be a regular morphism \emph{(\EGA IV 6.8.1)} of
+excellent schemes of equal characteristics. Then $g$ is
+universally locally acyclic for $n$ prime to the characteristic.
+\end{enonce*}
+
+\medskip
+\noindent
+\emph{Proof}. The hypothesis being stable under base change
+of finite type, it follows at once from \hyperrefext[XV][XV.prop1.13]{1.13} ii) that it suffices to
+prove that $g$ is locally acyclic for $n$. Let us apply the
+criterion of \hyperrefext[XV][XV.cor1.17]{1.17}: Let $\bar{x}'$ be a geometric point of $X'$ and
+$\bar{x}$ the corresponding geometric point of $X$. It follows
+immediately from the definition of a regular morphism that the morphism
+of strict localizations at these points induced by $g$ is again
+regular. One is therefore reduced to the case where $X=\Spec A$ and $X'=\Spec A'$
+are strictly local, and $g$ a local morphism, and by \hyperrefext[XV][XV.cor1.17]{1.17} % source misprint: French "g et un morphisme local" (et for est)
+it suffices to prove that the\pageoriginale geometric fibers of
+$g$ are acyclic for $n$. Replacing $X$ by an integral closed
+subscheme and $X'$ by the corresponding closed subscheme, one reduces to the case
+of the generic geometric fiber $X'_{\bar{x}}$. Let us take
+$\bar{x}=\Spec \bar{K}$ where $\bar{K}$ is the separable closure of the field
+of rational functions on $X$. Then one has
+$$
+\bar{x}=\varprojlim_{\alpha}U_{\alpha}
+$$
+where $U_{\alpha}$ runs through a filtered category of connected étale
+$X$-schemes, which one may assume \emph{regular} (\EGA IV 7.8.3
+(v)). Let $B_{\alpha}$ be the normalization of $A$ in the field of
+rational functions $R(U_{\alpha})$. Let us set
+$U'_{\alpha}=\fprod{X'}{U_{\alpha}}{X}$ and
+$B'_{\alpha}=A'\otimes_{A}B_{\alpha}$. Then $U_{\alpha}$ is a
+regular open subset of $\Spec B_{\alpha}$ and $B_{\alpha}\rightarrow
+B'_{\alpha}$ is regular, hence by \eqhyperref[XIX.eq2.3]{2.3}
+$$
+H^{q}(U_{\alpha},𝛍_{n})\xrightarrow{\sim}
+H^{q}(U'_{\alpha},𝛍_{n})
+$$
+for each $q$. Now the fiber $X'_{\bar{x}}$ is the limit of the
+$U'_{\alpha}$, hence
+\begin{align*}
+H^{q}(X'_{\bar{x}},𝛍_{n}) &= \varinjlim_{\alpha}
+H^{q}(U'_{\alpha},𝛍_{n})\\
+&= \varinjlim_{\alpha} H^{q}(U_{\alpha}, 𝛍_{n})\\
+&= H^{q}(\bar{x},𝛍_{n})=0\quad\mbox{\rm if}\quad a>0,\cqfd. % source misprint: a>0 for q>0
+\end{align*}
+
+\begin{enonce*}{Corollary 4.2}\etiquette[4.2]{XIX.cor4.2}
+(base change by a regular morphism). Let
+$$
+\xymatrix@C=2.25cm@R=1cm{
+X \ar[d]^{f}& X'\ar[l]_{g} \ar[d]^{f'}\\
+Y & Y'\ar[l]_{g}
+}
+$$
+% source misprint: the top arrow X'\to X is labelled g instead of g'
+be a cartesian diagram, $g:Y'\rightarrow Y$ being a regular
+morphism of excellent preschemes of equal characteristics, $f$
+quasi-compact and quasi-separated.\pageoriginale Then for every
+abelian torsion sheaf $F$ prime to the characteristic, the
+base change morphisms \emph{(XII 4.2)}
+$$
+g^{\ast}(R^{q}f_{\ast})F\longrightarrow (R^{q}f'_{\ast}){g'}^{\ast}F
+$$
+are bijective for each $q\geq 0$.
+\end{enonce*}
+
+This follows from \hyperref[XIX.thm4.1]{4.1} and from \hyperrefext[XVI][XVI.thm1.1]{1.1}.
+
+From \hyperref[XIX.thm4.1]{4.1} and \hyperrefext[XV][XV.cor1.17]{1.17} one immediately deduces
+
+\begin{enonce*}{Corollary 4.3}\etiquette[4.3]{XIX.cor4.3}
+Let $A$ be an excellent strictly local ring of equal
+characteristics, and $f:X\rightarrow \Spec A$ a morphism. Let
+$A\rightarrow A'$ be a regular morphism, where $A'$ is also
+strictly local, excellent, of equal characteristics. Let us denote by a
+$'$ the base change induced by $A\rightarrow A'$. For every
+torsion sheaf $F$ on $X$, prime to the characteristic of $A$,
+one has
+$$
+H^{q}(X,F)\xrightarrow{\sim} H^{q}(X',F')
+$$
+for each $q\geq 0$.
+\end{enonce*}
+
+This corollary applies in particular in the case where $A'$ is the completion
+$\hat{A}$ of $A$. (In this case, one can moreover replace
+the hypothesis ``$A$ strictly local'' by ``$A$ local
+henselian'', as one verifies immediately.)
+
+\section{Finiteness theorem}\etiquette[5]{XIX.sec5}\pageoriginale
+
+\begin{enonce*}{Theorem 5.1}\etiquette[5.1]{XIX.thm5.1}
+\footnote[1]{Depends on resolution of singularities (\cf
+Introduction).} \emph{(finiteness).} Let $f:X\rightarrow S$ be a
+morphism of finite type of excellent schemes of equal
+characteristics, and let $F$ be an abelian torsion sheaf prime to
+the characteristic on $X$, which is a constructible sheaf. Then
+the $(R^{q}f_{\ast})F$ are also constructible for each $q$.
+\end{enonce*}
+
+This result generalizes the theorem of \hyperrefext[XVI][XVI.thm5.1]{5.1}. The proof is
+essentially the same: one applies the purity result
+\hyperref[XIX.thm3.2]{3.2}. instead of % source misprint: stray period after 3.2
+\hyperrefext[XVI][XVI.thm3.7]{3.7}.
+
+\begin{enonce*}{Corollary 5.2}\etiquette[5.2]{XIX.cor5.2}
+Let $A$ be an excellent strictly local ring of equal
+characteristics and $f:X\rightarrow \Spec A$ a morphism of finite
+type. Let $F$ be an abelian sheaf on $X$, torsion prime to the
+characteristic of $A$, and constructible. Then the $H^{q}(X,F)$ are
+finite groups for each $q$.
+\end{enonce*}
+
+\section{Cohomological dimension of affine morphisms}\etiquette[6]{XIX.sec6}
+
+Let $f:X\rightarrow Y$ be a morphism of finite type of excellent
+preschemes, and $F$ a sheaf on $X$. Recall that we defined 
+(\hyperrefext[XIV][XIV.def2.2]{2.2}) an integer $\delta(F)$ in the case where $Y$ is local. One can therefore
+regard\pageoriginale $\delta$ as a function $\delta(F,f)$ on an arbitrary
+$Y$, by setting
+\begin{equation*}
+\delta(F,f,y)=\delta(F'){\quoi},\tag{6.0}
+\end{equation*}\etiquette[6.0]{XIX.eq6.0}
+where $Y'=\Spec O_{Y,y}$, $X'\rightarrow Y'$ is the morphism deduced from
+$f$ by the base change $Y'\rightarrow Y$, and $F'$ is the
+inverse image sheaf of $F$ on $X'$.
+
+One has the following result, which generalizes \hyperrefext[XVI][XVI.def3.1]{3.1}:
+
+\begin{enonce*}{Theorem 6.1}\etiquette[6.1]{XIX.thm6.1}
+\footnotemark. Let $f:X\rightarrow Y$ be an affine morphism of finite
+type, where $Y$ is an excellent scheme of equal characteristics, and
+let $F$ be an abelian torsion sheaf on $X$. Then
+$R^{q}f_{\ast}F$ is zero at each point $y\in Y$ such that $\delta(F,f,y)<q$.
+\end{enonce*}
+
+The local variant, obviously equivalent to \hyperref[XIX.thm6.1]{6.1}, is the following:
+
+\begin{enonce*}{Theorem 6.1 bis}\etiquette[6.1 bis]{XIX.thmbis6.1}
+\footnotemark[1]. Let $A$ be an excellent strictly local ring
+of equal characteristics, and $f:X\rightarrow Y=\Spec A$ an affine
+morphism of finite type. Let $F$ be a torsion sheaf on $X$. Then
+$$
+H^{q}(X,F)=0\quad\text{\rm if}\quad q>\delta(F){\quoi}.
+$$
+\end{enonce*}
+
+Recall (\hyperrefext[X][X.thm5.1]{5.1}) that there is no interest in such assertions
+for $F$ of $p$-torsion, where $p$ is equal to the
+characteristic.\pageoriginale One may therefore assume $F$ prime to the
+characteristic.
+
+One has the following corollary:
+
+\begin{enonce*}{Corollary 6.2}\etiquette[6.2]{XIX.cor6.2}
+Let $A$ be a henselian, excellent ring of equal characteristics, with
+residue field $k$, and let $U\subset \Spec A$ be an affine open subset. Let
+$\ell \in \PP$. One has
+$$
+\cd_{\ell}U\leq \cd_{\ell}k+\dim A{\quoi}.
+$$
+\end{enonce*}
+
+Indeed, let $\widetilde{A}$ be the strict localization of $A$, which is an
+infinite Galois étale covering, with group $G=G(\bar{k}/k)$, and let
+$\widetilde{U}$ be the affine open subset of $\Spec \widetilde{A}$ induced from
+$U$. Applying the Hochschild-Serre spectral sequence (VIII 8.4)
+$$
+H^{p}(G,H^{q}(U,.))\Longrightarrow H^{p+q}(U,.) % source misprint: probably H^{q}(\widetilde{U},.) in the E_2 term
+$$ 
+one is reduced to treating the case $A=\widetilde{A}$, and then it is a
+special case of \hyperref[XIX.thm6.1]{6.1} bis.
+
+With the above notation, let $R(A)$ be the ring of rational
+functions on $A$. One has $\Spec R(A)=\varprojlim_{\alpha}U_{\alpha}$
+where $U_{\alpha}$ is an affine open subset of $\Spec A$. It therefore follows from
+the theory of passage to the limit that one has
+
+\begin{enonce*}{Corollary 6.3}\etiquette[6.3]{XIX.cor6.3}
+Let $A$ be henselian excellent of equal characteristics, with
+residue field $k$. Let $R(A)$ be the field of rational functions on
+$\Spec A$. Then for $\ell \in \PP$, one has
+$$
+\cd_{\ell}R(A)\leq \cd_{\ell}k+\dim A
+$$
+with\pageoriginale equality if $\ell$ is invertible in $k$, and if
+moreover $\ell\neq 2$ or $k$ is not orderable.
+\end{enonce*}
+
+Equality in the latter case follows from \hyperrefext[X][X.cor2.4]{2.4}.
+
+Finally, applying \hyperrefext[X][X.cor4.2]{4.2}, \hyperrefext[X][X.cor4.4]{4.4}, one finds
+
+\begin{enonce*}{Corollary 6.4}\etiquette[6.4]{XIX.cor6.4}
+Let $X$ be an excellent noetherian scheme of equal characteristics,
+and $R(X)$ the ring of rational functions on $X$. Let $\ell\in
+\PP$ be invertible on $X$, and suppose that $\ell\neq 2$ or
+that no residue field of $X$ is orderable. Then
+$$
+\cd_{\ell}(X)\leq \cd_{\ell}R(X)+\dim X\leq 2\cd_{\ell}R(X){\quoi}.
+$$
+\end{enonce*}
+
+\medskip
+\noindent
+\emph{Proof of} \hyperref[XIX.thm6.1]{6.1}. One begins with a
+reduction analogous to that of \hyperrefext[XIV][XIV.sec3]{3}. Induction on $\delta$:
+It is clear that \hyperref[XIX.thm6.1]{6.1} for $\delta\leq d$ is equivalent to
+(\hyperref[XIX.thm6.1]{6.1} 
+bis) for $\delta\leq d$. For $\delta=0$, it is trivial. Let us treat the
+case $\delta\leq 1$, in the form \hyperref[XIX.thm6.1]{6.1} bis. Since $F$
+is the limit of 
+its constructible subsheaves (\hyperrefext[IX][IX.prop2.9]{2.9} (iii)), one may
+assume $F$ 
+constructible, and then the support of $F$ is contained in a closed subset
+$Z\subset X$ with $\delta(z)\leq 1$ for each $z\in Z$ 
+(\hyperrefext[XIV][XIV.def2.2]{2.2}). Each reduced irreducible component $Z_{i}$ of
+$Z$ is then 
+either an affine scheme of finite type of dimension $\leq 1$ over
+the closed point $y$ of $Y$, or a scheme quasi-finite over a
+reduced closed subscheme $C$ of $Y$ of dimension 1. In the latter
+case, one has $C=\Spec B$ where $B$ is an integral strictly local ring
+of dimension 1. Such a scheme $Z_{i}$ is the spectrum of an integral
+strictly local ring, of dimension $\leq 1$, or of a field finite
+over the field of fractions of $B$. Hence the cohomological
+dimension of $Z_{i}$ is at most\pageoriginale equal to 1 in any
+case, by \hyperrefext[X][X.thm2.3]{2.3} and \hyperrefext[IX][IX.cor5.7]{5.7}. One has an exact sequence
+$$
+0\longrightarrow F\longrightarrow \prod_{i} F_{i}\longrightarrow
+\epsilon \longrightarrow 0
+$$
+where $F_{i}$ is the restriction of $F$ to $Z_{i}$, from which one obtains the
+result for $Z$.
+
+Suppose now that the theorem has been proved for the values of
+$\delta<d$, and let us prove it for $\delta(F)\leq d$, assuming $d\geq 2$.
+
+\begin{enonce*}{Lemma 6.5}\etiquette[6.5]{XIX.lem6.5}
+It suffices to treat the case where
+$X=\EE^{1}_{Y}=\sheaf{\Spec}O_{Y}[t]$ is the affine space of
+dimension $1$, and where $Y$ is strictly local.
+\end{enonce*}
+
+The proof is that of \hyperrefext[XIV][XIV.lem4.2]{4.2}: It is clear that one may
+assume $Y$ strictly local, and that $\delta(F)\leq d$. One must
+prove that $H^{q}(X,F)=0$ if $q>d$. One can embed $X$ in
+$\EE^{N}_{Y}$, so it suffices to treat the case
+$X=\EE^{N}_{Y}$. Induction on $N$: Consider the diagram
+$$
+\xymatrix@C=1.2cm@R=1cm{
+\EE^{N}_Y \ar[rr]^{g} \ar[rd]_{f}&   & \EE^{N-1}_Y \ar[ld]^{h}\\
+                     & Y   &  
+}
+$$
+so that $\EE^{N}_{Y}$ is the affine space of dimension 1
+over $\EE^{N-1}_{Y}$. Applying the induction hypothesis and
+the Leray spectral sequence
+$$
+H^{p}(\EE^{N-1},R^{q}g_{\ast}F)\Longrightarrow
+H^{p+q}(\EE^{N},F)
+$$
+one sees that it suffices to prove that
+$$
+\delta(R^{q}g_{\ast}F)\leq d-q{\quoi}.
+$$
+This\pageoriginale means that if $z\in \EE^{N-1}$ is a
+point such that $\delta(z)\geq d-q$, then $R^{q}g_{\ast}F=0$ at the point % source misprint: \delta(z)\geq d-q, probably \delta(z)>d-q
+$z$. But the induction hypothesis on $N$ applies to the morphism
+$g$, and one therefore has $R^{q}g_{\ast}F=0$ at the point $z$ if $\delta(F,g,z)<
+q$. It thus suffices to prove the inequality
+$$
+\delta(F,g,z)+\delta(z)\leq \delta(F){\quoi}.
+$$
+We leave this pleasure to the reader.
+
+\begin{enonce*}{Lemma 6.6}\etiquette[6.6]{XIX.lem6.6}
+To prove $6.1$ for the values of $\delta\leq d$, it suffices to
+prove this: Let $B$ be a complete normal local ring of equal
+characteristics and of dimension $d$. Let $U\subset \Spec B$ be an
+affine open subset. Suppose there exists an element $x\in \rad B$ which is
+invertible on $U$. Then
+$$
+H^{q}(U,\ZZ/\ell)=0\quad\text{\rm if}\quad q>d{\quoi}.
+$$
+\end{enonce*}
+
+This lemma is moreover a special case of corollary \hyperref[XIX.cor6.2]{6.2}.
+
+\medskip
+\noindent
+\emph{Proof} (\cf \hyperrefext[XIV][XIV.lem4.4]{4.4}). By \hyperref[XIX.lem6.5]{6.5},
+it suffices to treat the case $Y$ strictly local and
+$X=\EE^{1}_{Y}$. Consider the diagram
+$$
+\xymatrix@C=1cm@R=.8cm{
+\EE^{1}_Y \ar[rr]^{i} \ar[rd]_{f}&   & \PP^{1}_Y \ar[ld]^{g}\\
+          & Y &,
+}
+$$
+where $\PP^{1}_{Y}$ is the projective space and $\EE^{1}_{Y}$
+is deduced from $\PP^{1}$ by removing the section $Y_{\infty}$ at
+infinity. Let $F$ be a torsion sheaf on $\EE^{1}$, with
+$\delta(F)\leq d$. One has the spectral sequence 
+$$
+H^{p}(\PP^{1},R^{q}i_{\ast}F)\Longrightarrow
+H^{p+q}(\EE^{1},F){\quoi}.
+$$
+Now\pageoriginale the $R^{q}i_{\ast}F$ for $q>0$ are concentrated on
+the section $Y_{\infty}$, which is isomorphic to $Y$. Since $Y$ is
+strictly local, it follows that $H^{p}(\PP^{1},
+R^{q}i_{\ast}F)=0$ if $p>0$ and $q>0$. Moreover, by \hyperrefext[XII][XII.cor5.3]{5.3}, one has
+$H^{p}(\PP^{1}, i_{\ast}F)=0$ if $p>2$. Since one wants to prove
+that $H^{n}(\EE^{1},F)=0$ if $n>d$, and $d\geq 2$, it suffices
+to prove that
+$$
+H^{0}(\PP^{1},
+R^{q}i_{\ast}F)=H^{0}(Y_{\infty},R^{q}i_{\ast}F)=0\quad\text{\rm
+if}\quad q>d{\quoi}.
+$$
+This group is isomorphic to the fiber of $R^{q}i_{\ast}F$ at the point
+$y_{\infty}$ at infinity of $\PP^{1}$ in the closed fiber.
+
+Now it suffices (VII 3.3 and \hyperrefext[IX][IX.prop2.9]{2.9} (iii)) to treat the case $F$
+constructible. Then, since $\delta(F)\leq d$, there exists a
+closed subscheme $X$ of $\PP^{1}$ with $\dim X\leq d$ such that
+$X$ contains the support of $F$. Let $\Spec A=\widetilde{X}$ be the
+strict localization of $X$ at the point $y_{\infty}$,
+$\widetilde{U}=\widetilde{X}-\fprod{\widetilde{X}}{Y_{\infty}}{\PP^{1}}$,
+and $F$ the sheaf induced by $F$ on $\widetilde{U}$. Note that $U$ % source misprint: F for \widetilde{F}, and U for \widetilde{U}
+is deduced from $\widetilde{X}$ by localizing with respect to an element
+$x\in \Gamma(X,0_{X})$. One has % source misprint: 0_{X} for O_{X}
+$$
+(R^{q}i_{\ast}F)_{y_{\infty}}\simeq
+H^{q}(\widetilde{U},\widetilde{F}){\quoi}.
+$$
+It thus suffices to prove that $H^{q}(\widetilde{U},F)=0$, if $q>d$, % source misprint: F for \widetilde{F}
+for every torsion sheaf $\widetilde{F}$ on $\widetilde{U}$.
+
+One can now apply \hyperrefext[IX][IX.prop5.6]{5.6}, with $\varphi=\delta$, and one
+finds that it suffices to prove that
+$$
+H^{q}(V,\ZZ/\ell)=0\quad\text{\rm if}\quad q>\delta(V)
+$$
+for\pageoriginale every $V$ finite and integral over
+$\widetilde{U}$ and for $\ell$ invertible. Let $x:\bar{V}\rightarrow
+V$ be the normalization of $V$. One has the exact sequence
+$$
+0\longrightarrow (\ZZ/\ell)_{V}\longrightarrow
+x_{\ast}(\ZZ/\ell)_{\bar{V}}\longrightarrow C\longrightarrow 0
+$$
+with $\delta(C)<\delta(V)$, and one deduces from this (by induction on
+$\delta$) that it suffices to take $V$ \emph{normal}.
+
+Let $B$ be the normalization of $A$ in the field of rational functions
+on $V$. Then $B$ is an excellent strictly local ring of equal
+characteristics, and $V$ is an affine open subset of $\Spec B$, obtained by
+localizing with respect to $x$. Let $\hat{B}$ be the completion of $B$, and
+$\hat{V}$ the induced open subset (which is obtained from $\Spec \hat{B}$ by
+localizing with respect to the image of $x$ in $\hat{B}$). By \hyperref[XIX.cor4.3]{4.3},
+one has
+$$
+H^{q}(V,\ZZ/\ell)\simeq H^{q}(\hat{V},\ZZ/\ell){\quoi}.
+$$
+One is therefore reduced to proving that
+$$
+H^{q}(\hat{V},\ZZ/\ell)=0\quad\text{\rm if}\quad q>\delta
+(V)=\dim B=\dim \hat{B}{\quoi}.
+$$
+By the induction hypothesis, the theorem is true if $\delta(V)<d$,
+so theorem \hyperref[XIX.thm6.1]{6.1} bis applies in this situation.
+Consequently, it suffices to treat the case $\dim \hat{B}=d$, and since
+$\hat{B}$ is normal, we are in the situation of the lemma, whence the
+result.
+
+\setcounter{subsection}{7}
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[6.7.0]{XIX.subsubsec6.7.0}
+We shall first prove \hyperref[XIX.lem6.6]{6.6} under additional
+hypotheses, if 
+$B$ is of characteristic $p>0$. Let $A$ be an
+equidimensional complete ring of equal characteristics and $k\subset A$ a
+field such that $A/\rad A$ is a finite extension of $k$. One says that
+the\pageoriginale $k$-algebra $A$ is \emph{formally separable}
+if there exists a sub-$k$-algebra of $A$ of the form
+$k[[x_{1},\ldots,x_{n}]]$ such that the morphism $\Spec A\rightarrow
+\Spec k[[x]]$ is finite and étale at the generic point of $\Spec k[[x]]$
+$(x=(x_{1},\ldots,x_{n}))$.
+
+\begin{enonce*}{Lemma 6.7}\etiquette[6.7]{XIX.lem6.7}
+Let $k\subset B$ be a field over which $B/\rad B$ is
+finite. Under the induction hypothesis on $d$ above, the conclusion
+of \hyperref[XIX.lem6.6]{6.6} holds if the hypotheses of $6.6$ are satisfied and if
+moreover one or the other of the following conditions is satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $k$ is of characteristic $0$.
+
+\item There exists an element $x\in \rad B$ which is invertible on $U$ and
+such that $\bar{B}=B/(x)$ is a formally separable $k$-algebra.
+\end{enumerate}
+\end{enonce*}
+
+\medskip
+\noindent
+\emph{Proof}. Let us choose elements $x_{1}=x$,
+$x_{2},\ldots, x_{d}$ of $\rad B$ such that $\{x_{1},\ldots,x_{d}\}$
+generates an ideal primary for $\rad B$. Then $B$ is a finite
+$A$-algebra, where $A=k[[x_{1},\ldots,x_{d}]]$, and $\bar{B}$ is the
+$[[x_{2},\ldots, x_{d}]]=\bar{A}$-algebra $B/x_{1}B$. Since in % source misprint: [[x_{2},\ldots, x_{d}]] for k[[x_{2},\ldots, x_{d}]]
+case (ii) $\bar{B}$ is analytically separable, one can in this case
+choose the elements $x_{2},\ldots,x_{d}$ in such a way that
+$\bar{B}$ becomes a generically étale $k[[x_{2},\ldots,x_{d}]]$-algebra.
+It then follows immediately that $B$ is
+also a generically étale $A$-algebra, which is also true,
+of course, in case (i).
+
+Let $b\in B$ be an element which generates the field extension $R(A)$ over % source misprint: probably R(B) over R(A)=k((x))
+$k((x))$. Let $\epsilon \in k[[x]]$ be the discriminant of the irreducible
+monic equation of $b$ over $k[[x]]$. In case (ii),
+one can choose $b$ so that $x_{1}$ does not divide
+$\epsilon$. Let us moreover write\pageoriginale $\Spec B-U=V(x_{1})\cup Y$,
+where $Y$ contains no irreducible component of $V(x_{1})$. Let
+$C$ be the ring $\Gamma(Y,O_{Y})$, where one takes $Y$ with its
+induced reduced structure. Changing the $x_{2},\ldots,x_{d}$ if necessary, one
+may assume that $V(x_{d})$ is not contained in the image of $Y$
+in $\Spec A$, and moreover that in case (ii) $V(x_{d})$ is not
+contained in $V(\epsilon)$.
+
+\begin{enonce*}{Lemma 6.8}\etiquette[6.8]{XIX.lem6.8}
+Let $A_{0}=k[[x_{1},\ldots,x_{d-1}]]$ $\{x_{d}\}$ be the strict localization % source misprint: A_{0} here, A^{0} elsewhere
+of $k[[x_{1},\ldots,x_{d-1}]]$ $[x_{d}]$ at the point
+$x_{1}=x_{2}=\ldots=x_{d}=0$. Under the above conditions, there exist
+an $A^{0}$-algebra $B^{0}$, an affine open subset $U^{0}\subset \Spec
+B^{0}$, and an isomorphism $A\otimes_{A^{0}}B^{0}\simeq B$ such that
+the open subset of $\Spec B$ induced from $U^{0}$ is $U$.
+\end{enonce*}
+
+The proof of this lemma is analogous to that of \hyperref[XIX.lem1.5]{1.5}:
+it suffices to find $A^{0}$-algebras $B^{0}$, $C^{0}$ and
+isomorphisms $A\otimes_{A^{0}}B^{0}\simeq B$,
+$A\otimes_{A^{0}}C^{0}\simeq C$, because there will then exist
+(\cite{3}~\hyperref[XIX.subsec1.4]{1.4}) one and only one (surjective) morphism
+$B^{0}\rightarrow C^{0}$ which induces the morphism $B\rightarrow C$. One
+therefore takes $U^{0}=\Spec B^{0}-\{(\Spec C^{0})\cup V(x_{1})\}$, and one
+verifies immediately that $U$ is induced from $U^{0}$. The existence of
+$C^{0}$, and of $B^{0}$ in case (ii), is proved as in
+\hyperref[XIX.lem1.5]{1.5}. The existence of $B^{0}$ in case (i) is a
+consequence of (\cite{3} 
+\hyperref[XIX.thm5.1]{5.1}). (One can also prove it directly by
+applying Abhyankar's lemma
+to the ramification along $\{x_{1}=0\}$, and descent).
+
+We can now complete the proof of
+\hyperref[XIX.lem6.7]{6.7}. Applying 
+\hyperref[XIX.cor4.3]{4.3} once more, one finds that
+$$
+H^{q}(U,\ZZ/\ell)\simeq H^{q}(U^{0},\ZZ/\ell){\quoi},
+$$
+whence\pageoriginale it follows that it suffices to prove that the latter
+group is zero for $q>d$. Now $\Spec A^{0}$ is a limit of affine
+schemes étale over $k[[x_{1},\ldots,x_{d-1}]]$ $[x_{d}]$,
+hence $\Spec B^{0}$ is a limit of schemes of finite type over
+$\Spec k[[x_{1},\ldots,x_{d-1}]]$ each fiber of which is of dimension
+$\leq 1$. Since $U^{0}\subset \Spec B^{0}[1/x_{1}]$, one has
+$$
+U^{0}=\varprojlim U^{0}_{\alpha}
+$$
+where $U^{0}_{\alpha}$ is affine of finite type over the scheme
+$V^{0}=\Spec k[[x_{1},\ldots, x_{d-1}]]$ $[1/x_{1}]$ and where each
+fiber of $U^{0}_{\alpha}/V^{0}$ is of dimension $\leq 1$.
+
+Let $f^{0}:U^{0}\rightarrow V^{0}$ be the structure morphism. Since
+the fibers of $f^{0}_{\alpha}$ are all of dimension $\leq 1$, one has,
+for $v\in V^{0}$,
+$$
+\delta(\ZZ/\ell, f^{0}_{\alpha},v)\leq \dim O_{V^{0},v}+1\leq
+d-1
+$$
+(because $\dim O_{V^{0},v}\leq d-2$). The induction hypothesis on
+$d$ is therefore applicable to the morphism $f^{0}$, and one finds, by
+applying \hyperref[XIX.thm6.1]{6.1},
+$$
+R^{q}f^{0}_{\alpha\ast}(\ZZ/\ell)=0\quad\text{\rm at the
+point}\quad v\quad\text{\rm if}\quad q>\dim O_{V^{0},v}+1{\quoi},
+$$
+\ie if $q>d-\dim\bar{v}$. Hence $R^{q}f^{0}_{\alpha
+\ast}(\ZZ/\ell)\neq 0$ at the point $v$ implies that $\dim
+\bar{v}\geq d-q$. Hence for the inclusion $i:V^{0}\rightarrow \Spec
+k[[x_{1},\ldots, x_{d-1}]]$ (\cf \eqhyperref[XIX.eq6.0]{6.0}) one has
+$$
+\delta (R^{q}f^{0}_{\alpha\ast}(\ZZ/\ell))\leq d-q{\quoi},
+$$
+and the induction hypothesis, in the form \hyperref[XIX.thm6.1]{6.1} bis, applied to the
+morphism\pageoriginale $i$, implies that
+$$
+H^{p}(V^{0},R^{q}f^{0}_{\alpha\ast}(\ZZ/\ell))=0\quad\text{\rm
+if}\quad p+q>d{\quoi}.
+$$
+The Leray spectral sequence
+$$
+E^{pq}_{2}=H^{p}(V^{0},R^{q}f^{0}_{\ast}(\ZZ/\ell))\Longrightarrow
+H^{p+q}(U^{0},\ZZ/\ell)
+$$
+therefore implies that $H^{n}(U^{0}_{\alpha},\ZZ/\ell)=0$ if $n>d$,
+and since $U^{0}$ is the limit of the $U^{0}_{\alpha}$, one finds that
+likewise
+$$
+H^{n}(U^{0},\ZZ/\ell)=0\quad\text{\rm if}\quad n>d{\quoi}.
+$$
+
+This completes the proof of \hyperref[XIX.lem6.7]{6.7}, hence of theorem \hyperref[XIX.thm6.1]{6.1} in
+characteristic 0.
+

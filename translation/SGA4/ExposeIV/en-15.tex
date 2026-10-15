@@ -1,0 +1,625 @@
+\section{Sheaves of morphisms}\etiquette[10]{IV.sec10}\pageoriginale
+
+\begin{enonce*}{Proposition 10.1}\etiquette[10.1]{IV.prop10.1}
+Let $E$ be a topos, $X$ and $Y$ two objects of $E$; the functor
+$Z\mapsto \Hom_E(Z\times X,Y)\simeq \Hom_{E_{/Z}}(X_Z, Y_Z)$ is
+representable.
+\end{enonce*}
+
+Indeed, inductive limits are universal in $E$ (II
+4.3). The functor $Z\mapsto Z\times X$ therefore commutes with inductive
+limits. Consequently, the functor $Z\mapsto \Hom_E(Z\times X,Y)$
+transforms inductive limits in the argument $Z$ into projective
+limits. It is therefore representable (\hyperref[IV.cor1.2.1]{1.2.1}).
+
+\setcounter{subsection}{1}
+\subsection{}\etiquette[10.2]{IV.subsec10.2}
+The object representing the functor $Z\mapsto \Hom_{E}(Z\times X, Y)$
+is denoted $\scrHom_{E}(X,Y)$ (or more simply $\scrHom(X,Y)$) and
+is called the \emph{sheaf of morphisms from $X$ to $Y$}. It is
+a bifunctor in $X$ and $Y$. One therefore has a trifunctorial
+isomorphism.
+\begin{equation*}
+\Hom_E(Z,\scrHom_E(X,Y))\simeq \scrHom_E(Z\times X,
+Y){\quoi}.\tag{10.2.1} % source misprint: \scrHom_E on the right-hand side, for \Hom_E
+\end{equation*}\etiquette[10.2.1]{IV.eq10.2.1}
+
+It then follows from formula \eqhyperref[IV.eq10.2.1]{10.2.1} that the bifunctor
+$(X,Y)\mapsto \scrHom(X,Y)$ transforms inductive limits in
+the argument $X$ (\resp projective limits in the argument $Y$) into
+projective limits in $E$.
+
+\begin{enonce*}{Proposition 10.3}\etiquette[10.3]{IV.prop10.3}
+Let $v:E\rightarrow E'$ be a morphism of topoi. For a variable
+object $X$ of $E$ and a variable object $Y$ of $E'$, one has a
+bifunctorial isomorphism.
+\begin{equation*}
+v_{\ast}\scrHom_E(v^{\ast}Y,X)\simeq
+\scrHom_{E'}(Y,v_{\ast}X){\quoi}.\tag{10.3.1}
+\end{equation*}\etiquette[10.3.1]{IV.eq10.3.1}
+\end{enonce*}
+
+\noindent \emph{Proof}. For every object $Z$ of $E'$, one has
+a sequence of isomorphisms, functorial in all the arguments:
+\begin{alignat*}{4}
+&\Hom_{E'}(Z,v_{\ast}\scrHom_E(v^{\ast}Y,X)) &&\simeq
+&& \Hom_E(v^{\ast}Z,\scrHom_E(v^{\ast}Y,X)) &&\quad \text{(adjunction)}\\
+& \Hom_E(v^{\ast}Z,\scrHom_E(v^{\ast}Y,X)) && \simeq
+&& \Hom_E(v^{\ast}Z\times v^{\ast}Y,X) &&\quad \eqhyperref[IV.eq10.2.1]{10.2.1}\\
+&\Hom_E(v^{\ast}Z\times v^{\ast}Y,X) &&\simeq &&
+\Hom_E(v^{\ast}(Z\times Y),X) &&\quad \text{($v^{\ast}$ left
+exact)}\\
+&\Hom_E(v^{\ast}(Z\times Y),X) &&\simeq && \Hom_{E'}(Z\times Y,
+v_{\ast}X) &&\quad \text{(adjunction)}\\
+& \Hom_{E'}(Z\times Y, v_{\ast}X) &&\simeq &&
+\Hom_{E'}(Z,\scrHom_{E'}(Y,v_{\ast}X)) &&\quad \eqhyperref[IV.eq10.2.1]{10.2.1}
+\end{alignat*}
+The two sides of \eqhyperref[IV.eq10.3.1]{10.3.1} therefore represent
+isomorphic functors, \cqfd
+
+\begin{enonce*}{Corollary 10.4}\etiquette[10.4]{IV.cor10.4}
+Let\pageoriginale $C$ be a $𝒰$-site, $X$ a
+$𝒰$-presheaf on $C$, $Y$ a $𝒰$-sheaf on
+$C$, $𝒱$ a universe containing $𝒰$ such that $C$ is
+$𝒱$-small, $C^{\widehat{\phantom{,}}}_{𝒱}$ the topos
+of $𝒱$-presheaves on $C$, $C^{\sim}_{𝒰}$ the
+topos of $𝒰$-sheaves on $C$. The presheaf
+$\scrHom_{C^{\widehat{\phantom{,}}}_{𝒱}}(X,Y)$ is a
+$𝒰$-sheaf. Let $X\rightarrow \underline{a}X$ be the
+canonical morphism from $X$ to its associated sheaf. The
+corresponding morphism
+$\scrHom_{C^{\widehat{\phantom{,}}}_{𝒱}}(\underline{a}X,Y)\rightarrow
+\scrHom_{C^{\widehat{\phantom{,}}}_{𝒱}}(X,Y)$ is an
+isomorphism. One has a canonical isomorphism
+$\scrHom_{C^{\widehat{\phantom{,}}}_{𝒱}}(\underline{a}X,Y)\simeq
+\scrHom_{C^{\sim}_{𝒰}}(\underline{a}X,Y)$.
+\end{enonce*}
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[10.4.1]{IV.subsubsec10.4.1}
+Let us first suppose that $C$ is a small site and that
+$𝒱=𝒰$. One then has a morphism of topoi:
+$C^{\sim}_{𝒰}\rightarrow
+C^{\widehat{\phantom{,}}}_{𝒰}$ (\hyperref[IV.subsec4.8]{4.8}), whence
+\eqhyperref[IV.eq10.3.1]{10.3.1} the assertions in this case. To pass from there to the
+general case, one first remarks that the ``associated sheaf''
+functor does not depend on the universe (\hyperrefext[II][II.prop3.6]{3.6}) and that the
+topos of $𝒱$-sheaves on $C$ is equivalent to the topos of
+$𝒱$-sheaves on $C^{\sim}_{𝒰}$ (\hyperrefext[III][III.sec4]{4} and
+\hyperref[IV.sec1]{1}). It therefore suffices to prove the following lemma:
+
+\begin{enonce*}{Lemma 10.4.2}\etiquette[10.4.2]{IV.lem10.4.2}
+Let $E$ be a $𝒰$-topos, $𝒱$ a universe containing
+$𝒰$, $E^{\sim}_{𝒱}$ the topos of
+$𝒱$-sheaves on $E$, $X$ and $Y$ two objects of $E$. There
+exists a canonical isomorphism $\scrHom_E(X,Y)\simeq
+\scrHom_{E^{\sim}_{V}}(X,Y)$. % source misprint: subscript V for 𝒱 in E^{\sim}_{V}
+\end{enonce*}
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[10.4.3]{IV.subsubsec10.4.3}
+The functor $\epsilon_{E}:E\rightarrow E_{\widetilde{𝒱}}$
+is fully faithful and left exact. Consequently one has, for every
+object $Z$ of $E$, an isomorphism
+$$
+\Hom_{E_{\widetilde{𝒱}}}(\epsilon_E Z, \epsilon_E
+\scrHom_E(X,Y))\simeq \Hom_{E_{\widetilde{𝒱}}}(\epsilon_E
+Z\times \epsilon_E X, \epsilon_E Y)
+$$
+But every object of $E_{\widetilde{𝒱}}$ is an inductive limit
+of objects coming from $E$, whence \eqhyperref[IV.eq10.2.1]{10.2.1} the assertion.
+
+\subsection{}\etiquette[10.5]{IV.subsec10.5}
+Let $v:E\rightarrow E'$ be a morphism of topoi. One proposes to
+define four bifunctorial morphisms.
+\begin{alignat*}{4}
+\Phi_v & : v^{\ast}\scrHom(X,Y) &&\longrightarrow
+\scrHom(v^{\ast}X,v^{\ast}Y) &\quav
+& X \text{ and } Y \text{ objects of } E'{\quoi},\\
+\Psi_v & : v_{\ast}\scrHom(X,Y) &&\longrightarrow \scrHom(v_{\ast}X,
+v_{\ast}Y) &\quav & X \text{ and } Y \text{ objects of } E{\quoi},\\
+\Xi_v & : \scrHom(v_{!}X,Y) &&\longrightarrow
+v_{\ast}\scrHom(X,v^{\ast}Y) &\quav & X\in \ob E, Y\in \ob
+E'{\quoi},\\
+\Lambda_v & : v_{!}(X\times v^{\ast}Y) &&\longrightarrow
+v_{!}(X)\times Y & & X\in \ob E, Y\in \ob E'{\quoi},
+\end{alignat*}
+where,\pageoriginale in order to define the morphisms $\Xi_v$ and $\Lambda_v$,
+one assumes that the functor $v^{\ast}$, inverse image by $v$, admits
+a left adjoint $v_{!}$.
+
+\subsubsection{}\etiquette[10.5.1]{IV.subsubsec10.5.1}
+\emph{Definition of} $\Psi_v$. Let $X$ be an object of $E$. One has an
+adjunction morphism $v^{\ast}v_{\ast}X\rightarrow X$, whence, for
+every object $Z$ of $E'$, a bifunctorial morphism $v^{\ast}(Z\times
+v_{\ast}X)\rightarrow (v^{\ast}Z)\times X$. One therefore has, for every
+object $Y$ of $E$, a trifunctorial morphism
+$$
+\Hom_E((v^{\ast}Z)\times X, Y)\longrightarrow
+\Hom_E(v^{\ast}(Z\times v_{\ast}X),Y){\quoi}.
+$$
+One deduces from it, by adjunction, a trifunctorial morphism
+$$
+\Hom_{E'}(Z,v_{\ast}\scrHom(X,Y))\longrightarrow \Hom_{E'}(Z,
+\scrHom(v_{\ast}X, v_{\ast}Y)){\quoi};
+$$
+whence the morphism $\Psi_v$.
+
+\subsubsection{}\etiquette[10.5.2]{IV.subsubsec10.5.2}
+\emph{Definition of} $\Lambda_v$. For every object $X$ of $E$, one has
+an adjunction morphism $X\rightarrow v^{\ast}v_{!}X$, whence, for
+every object $Y$ of $E$, a bifunctorial morphism $X\times % source misprint: "object $Y$ of $E$" for $E'$
+v^{\ast}Y\rightarrow v^{\ast}v_{!}(X)\times v^{\ast}Y\simeq
+v^{\ast}(v_{!}(X)\times Y)$; whence, by adjunction, the morphism
+$\Lambda_v$.
+
+\subsubsection{}\etiquette[10.5.3]{IV.subsubsec10.5.3}
+\emph{Definition of} $\Xi_v$. Let $X$ be an object of $E$, $Z$ and $Y$
+two objects of $E'$. The morphism $\Lambda_v:v_{!}(X\times
+v^{\ast}Z)\rightarrow v_{!}(X)\times Z$ furnishes a trifunctorial
+morphism $\Hom_{E'}(v_{!}(X)\times Z,Y)\rightarrow
+\Hom_{E'}(v_{!}(X\times v^{\ast}Z),Y))$; whence, by adjunction, a % source misprint: extra closing parenthesis in \Hom_{E'}(v_{!}(X\times v^{\ast}Z),Y))
+trifunctorial morphism
+$$
+\Hom_{E'}(Z,\scrHom(v_{!}X,Y))\longrightarrow
+\Hom_{E'}(Z,v_{\ast}\scrHom(X,v^{\ast}Y)){\quoi};
+$$
+whence the morphism $\Xi_v$.
+
+\subsubsection{}\etiquette[10.5.4]{IV.subsubsec10.5.4}
+\emph{Definition of} $\Phi_v$. The trifunctorial morphism of
+(\hyperref[IV.subsubsec10.5.3]{10.5.3})
+$$
+\Hom_{E'}(v_{!}(Z)\times X,Y)\longrightarrow \Hom_{E'}(v_{!}(Z\times
+v^{\ast}X),Y){\quoi};
+$$
+where $Z$ is an object of $E$ and $X$, $Y$ are objects of $E'$,
+makes it possible to obtain, by adjunction, a trifunctorial morphism,
+$$
+\Hom_E(Z,v^{\ast}\scrHom(X,Y))\longrightarrow
+\Hom_E(Z,\scrHom(v^{\ast}X, v^{\ast}Y)){\quoi};
+$$
+whence a definition of the morphism $\Phi_v$. There exists a second
+way of defining $\Phi_v$. Let $X$, $Y$, $Z$ be three objects of
+$E'$. The functor $v^{\ast}:E'\rightarrow E$ furnishes a trifunctorial
+morphism
+$$
+\Hom_{E'}(Z\times X,Y)\longrightarrow \Hom_E (v^{\ast}(Z)\times
+v^{\ast}(X), v^{\ast}Y){\quoi};
+$$
+whence, by adjunction, a trifunctorial morphism
+$$
+\Hom_{E'}(Z,\scrHom(X,Y))\longrightarrow
+\Hom_{E'}(Z,v_{\ast}\scrHom(v^{\ast}X, v^{\ast}Y)){\quoi}.
+$$
+One\pageoriginale therefore has a bifunctorial morphism
+$$
+\scrHom(X,Y)\longrightarrow v_{\ast}\scrHom(v^{\ast}X,
+v^{\ast}Y){\quoi};
+$$
+whence, by adjunction, a morphism about which one leaves to the reader
+the task of verifying that it is indeed the morphism $\Phi_v$ defined above.
+
+\begin{enonce*}{Proposition 10.6}\etiquette[10.6]{IV.prop10.6}
+Let $v:E\rightarrow E'$ be a morphism of topoi.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The morphism $\Psi_v$ $(\hyperref[IV.subsubsec10.5.1]{10.5.1})$ is an
+  isomorphism for every
+object $Y$ of $E$ if and only if the adjunction morphism
+$v^{\ast}v_{\ast}X\rightarrow X$ is an isomorphism. In
+particular, the morphism $\Psi_v$ is an isomorphism for every
+pair of objects $(X,Y)$ if and only if the functor
+$v_{\ast}:E\rightarrow E'$ is fully faithful, \ie if $v$ is an
+embedding of topoi.
+
+\item The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item For every pair $(X,Y)$ of objects of $E'$, the morphism $\Phi_v$
+$(\hyperref[IV.subsubsec10.5.4]{10.5.4})$ is an isomorphism.
+
+\item The functor $v^{\ast}$ admits a left adjoint $v_{!}$ and for
+every object $X$ of $E$ and every object $Y$ of $E'$, the morphism
+$\Xi_v$ $(\hyperref[IV.subsubsec10.5.3]{10.5.3})$ is an isomorphism.
+
+\item The functor $v^{\ast}$ admits a left adjoint $v_{!}$ and for
+every object $X$ of $E$ and for every object $Y$ of $E'$, the morphism
+$\Lambda_v$ $(\hyperref[IV.subsubsec10.5.2]{10.5.2})$ is an isomorphism.
+\end{enumerate}
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{6} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[10.6.1]{IV.subsubsec10.6.1}
+The first assertion follows immediately from
+(\hyperref[IV.subsubsec10.5.1]{10.5.1}). It also follows immediately from
+(\hyperref[IV.subsubsec10.5.2]{10.5.2}), (\hyperref[IV.subsubsec10.5.3]{10.5.3}),
+(\hyperref[IV.subsubsec10.5.4]{10.5.4}) that (iii) $\Leftrightarrow$ (ii)
+$\Leftrightarrow$ ((i) and the functor $v^{\ast}$ admits a left
+adjoint $v_{!}$). It therefore remains to show that (i) implies that
+$v^{\ast}$ admits a left adjoint, \ie (\hyperref[IV.rem1.8]{1.8}) that (i)
+implies that $v^{\ast}$ commutes with small products. Let $e'$ be
+the final object of $E'$ and $I$ a small set. Since $v^{\ast}$ is
+left exact, $v^{\ast}(e')$ is a final object of $E$ and since
+$v^{\ast}$ commutes with inductive limits $v^{\ast}(\amalg_I
+e')\simeq \amalg_I v^{\ast}(e')$. For every object $Y$ of $E'$, one has
+$\scrHom(\amalg_I e', Y)\simeq \Pi_I\scrHom(e',Y)\simeq \Pi_I Y$ and
+$\scrHom(\amalg_I v^{\ast}(e')$, $v^{\ast}Y)\simeq
+\Pi_i\scrHom(v^{\ast}(e'), v^{\ast}Y)\simeq \Pi_I % source misprint: \Pi_i for \Pi_I
+v^{\ast}Y$.\pageoriginale The functorial morphism $\Phi_v$ therefore
+induces an isomorphism $v^{\ast}\Pi_I Y\simeq \Pi_I v^{\ast}Y$ which one
+verifies is the canonical isomorphism. \cqfd
+
+\begin{enonce*}{Corollary 10.7}\etiquette[10.7]{IV.cor10.7}
+Let $E$ be a topos, $Z$ an object of $E$, $j_Z:E_{/Z}\rightarrow E$
+the localization morphism (\hyperref[IV.subsec5.2]{5.2}), $X$, $Y$
+two objects of $E$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item There exists a bifunctorial isomorphism
+$$
+j^{\ast}_Z\scrHom(X,Y)\simeq \scrHom(j^{\ast}_ZX,
+j^{\ast}_ZY){\quoi}.
+$$
+
+\item Let $X'$ be an object of $E_{/Z}$. There exists a bifunctorial
+isomorphism
+$$
+\scrHom_E(j_{Z!}X',Y)\simeq j_{Z\ast}\scrHom_{E/Z}(X',j^{\ast}_Z
+Y){\quoi}.
+$$
+
+\item Let $Y'$ be an object of $E/Z$. When $Z$ is an open of $E$,
+there exists a bifunctorial isomorphism
+$$
+j_{Z\ast}\scrHom(X',Y')\simeq \scrHom(j_{Z\ast}X',
+j_{Z\ast}Y'){\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+Assertions 1) and 2) are proved by remarking that the morphism
+$\Lambda_{j_Z}$ is an isomorphism. For assertion 3), it suffices
+to remark that $j_{Z\ast}$ is fully faithful, since $j_{Z!}$ is
+fully faithful (\hyperrefext[I][I.rem5.7]{5.7}. a)).
+
+\begin{enonce*}{Corollary 10.8}\etiquette[10.8]{IV.cor10.8}
+Let $E$ be a topos, $X$, $Y$ and $Z$ three objects of $E$,
+$j_Z:E_{/Z}\rightarrow E$ the localization morphism.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One has a canonical isomorphism
+$$
+j_{Z\ast}j^{\ast}_ZY\simeq \scrHom(Z,Y){\quoi}.
+$$
+
+\item One has a canonical isomorphism
+$$
+\Hom_E(Z,\scrHom(X,Y))\simeq \Hom_{E_{/Z}}(j^{\ast}_ZX,
+j^{\ast}_ZY){\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+Let $e_Z$ be the final object of $E_{/Z}$ (\ie the object
+$\id_Z:Z\rightarrow Z$)). It follows from \eqhyperref[IV.eq10.2.1]{10.2.1} that one has a % source misprint: extra closing parenthesis after $\id_Z:Z\rightarrow Z$
+canonical isomorphism
+$$
+\scrHom_{E/Z}(e_Z, j^{\ast}_ZY)\simeq j^{\ast}_ZY{\quoi};
+$$
+whence, by (\hyperref[IV.cor10.7]{10.7} 2), an isomorphism
+$$
+j_{Z\ast}j^{\ast}_Z Y\simeq \scrHom(j_{Z!}e_Z, Y){\quoi.}
+$$
+Since $j_{Z!}e_Z=Z$, one has proved 1). Let us prove 2). From
+(\hyperref[IV.cor10.7]{10.7}), one draws a\pageoriginale canonical isomorphism
+$$
+\Hom_{E_{/Z}}(e_Z, j^{\ast}_Z\scrHom(X,Y))\simeq
+\Hom_{E_{/Z}}(j^{\ast}_Z X, j^{\ast}_ZY){\quoi};
+$$
+whence, by adjunction on the left-hand side,
+$$
+\Hom_E(Z,\scrHom(X,Y))\simeq \Hom_{E_{/Z}}(j^{\ast}_ZX,
+j^{\ast}_ZY){\quoi}.
+$$
+
+\section{Ringed topoi, localization in ringed topoi}\etiquette[11]{IV.sec11}
+
+\setcounter{subsection}{1} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[11.1.1]{IV.subsubsec11.1.1}
+Let $𝒰$ be a universe. One calls $𝒰$-\emph{ringed
+topos} a pair $(E,A)$ where $E$ is a $𝒰$-topos and $A$ an
+object endowed with a ring structure. One calls $𝒰$-ringed
+site a pair $(C,A)$ where $C$ is a $𝒰$-site and $A$ a
+$𝒰$-sheaf of rings on $C$. One does not mention the
+universe when the context gives no occasion for confusion. To a ringed
+site $(C,A)$ is associated the ringed topos $(C^{\sim},A)$. To a
+ringed topos $(E,A)$ is associated the ringed site
+consisting of the
+site $E$ and the sheaf of rings represented by $A$.
+
+\subsubsection{}\etiquette[11.1.2]{IV.subsubsec11.1.2}
+Let $(E,A)$ be a ringed topos. One denotes by ${}_AE$ (\resp $E_A$) the
+category of sheaves of unitary left (\resp right) $A$-modules (we
+shall also write $A$-Modules). The category
+${}_AE$ (\resp $E_A$) is an abelian category
+(\hyperrefext[II][II.prop6.7]{6.7}). Let $M$ and $N$ be two sheaves of left
+(\resp right) $A$-modules. The commutative group of morphisms of
+$A$-Modules from $M$ to $N$ is denoted $\Hom_A(M,N)$.
+
+\subsubsection{}\etiquette[11.1.3]{IV.subsubsec11.1.3}
+Let $A$, $B$ and $C$ be three rings of a topos $E$, $M$ a sheaf
+of $A-B$ bimodules, $N$ a sheaf of left $A-C$ bimodules.
+Let $e$ be a final object of $E$ and let us set $\Hom(e,B)=\Gamma(B)$,
+$\Hom(e,C)=\Gamma(C)$. The $A-B$ bimodule structure of $M$ furnishes
+a ring homomorphism from $\Gamma(B)^{\circ}$ into the ring of
+endomorphisms of the $A$-module $M$ and likewise, the $A-C$
+bimodule structure of $N$ furnishes a ring homomorphism from
+$\Gamma(C)^{\circ}$ into the ring of endomorphisms of the $A$-module
+$N$. One deduces from this, by functoriality, a
+$\Gamma(B)-\Gamma(C)$ bimodule structure on the commutative group
+$\Hom_A(M,N)$. In particular, when $A$ is a sheaf of commutative
+rings, the group $\Hom_A(M,N)$ is canonically endowed with a
+structure of $\Gamma(A)$-module.
+
+\subsubsection{}\etiquette[11.1.4]{IV.subsubsec11.1.4}
+Let\pageoriginale $E$ be a topos, $A$ and $B$ two rings of $E$,
+$u:A\rightarrow B$ a morphism of sheaves of rings, $M$ a
+$B$-module (a left one, to fix ideas). The sheaf $M$
+can be regarded as a sheaf of $A$-modules by
+means of $u$: for every object $X$ of $E$, $M(X)$ is endowed
+with the $A(X)$-module structure deduced from its
+$B(X)$-module structure and from the homomorphism $u(X):A(X)\rightarrow B(X)$ by
+restriction of scalars. One thus obtains a functor ``\emph{restriction of scalars by} $u$''
+$$
+\Res(u):{}_BE\longrightarrow {}_AE{\quoi}.
+$$
+
+\subsubsection{}\etiquette[11.1.5]{IV.subsubsec11.1.5}
+In particular when $A=\ZZ$ (constant sheaf $\underline{\ZZ}$ \ie sheaf
+associated with the constant presheaf $\ZZ$) and when $u:\underline{\ZZ}\rightarrow B$
+is the unique canonical morphism, one obtains a functor from ${}_BF$ % source misprint: {}_BF for {}_BE
+to the category ${}_{\underline{\ZZ}}E$, which is none other than the category of
+abelian sheaves denoted $E_{Ab}$. This functor is called the
+\emph{underlying abelian sheaf functor}.
+
+\begin{enonce*}{Proposition 11.1.6}\etiquette[11.1.6]{IV.prop11.1.6}
+The functor restriction of scalars by $u$ commutes with inductive
+and projective limits. It is conservative.
+\end{enonce*}
+
+The proposition is true for the restriction of scalars functor
+for ordinary modules, \ie when $E$ is the punctual topos.
+It is therefore true when $E$ is the topos of presheaves on a
+small site. It then follows from the determination of inductive
+and projective limits by means of the associated sheaf functor
+(\hyperrefext[II][II.prop6.4]{6.4}) that the proposition is true in the general case.
+
+\setcounter{subsection}{2} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[11.2.1]{IV.subsubsec11.2.1}
+Let $(E,A)$ be a ringed topos, $X$ an object of $E$,
+$j_X:E_{/X}\rightarrow E$ the localization morphism
+\hyperref[IV.subsec5.2]{5.2}. By \hyperrefext[III][III.prop1.7]{1.7} or
+\hyperref[IV.subsubsec3.1.2]{3.1.2}, the sheaf $j^{\ast}_XA$ is canonically
+endowed with a ring structure. The sheaf of rings
+$j^{\ast}_XA$ is most often denoted $A| X$ or else,
+by abuse, $A$. Unless otherwise stated, the topos $E_{/X}$ will be
+ringed by $A| X$. The sheaf $j_{X\ast}j^{\ast}_XA$ is canonically
+endowed with a ring structure. The adjunction morphism
+$A\rightarrow j_{X\ast}j^{\ast}_XA$ is a morphism of sheaves
+of rings.
+
+\subsubsection{}\etiquette[11.2.2]{IV.subsubsec11.2.2}
+Let\pageoriginale moreover $M$ be an $A$-module (a left one, to fix
+ideas). The sheaf $j^{\ast}_XM$ is endowed with a structure of
+$A| X$-module (\hyperrefext[III][III.prop1.7]{1.7}; or \hyperref[IV.subsubsec3.1.2]{3.1.2}); whence
+a functor:
+$$
+j^{\ast}_X:{}_AE\longrightarrow {}_{A| X}E_{/X}
+$$
+called the functor of restriction to $E_{/X}$, or also the functor of
+restriction to $X$. The functor $j^{\ast}_X$ commutes with inductive
+and projective limits (\loccit). In particular it is exact.
+Let now $N$ be an $A| X$-Module. The sheaf $j_{X\ast}N$ is
+a sheaf of $j_{X\ast}A| X$-Modules (\hyperrefext[III][III.prop1.7]{1.7} or
+\hyperref[IV.subsubsec3.1.2]{3.1.2}); whence, by restriction of scalars by the
+adjunction morphism $A\rightarrow j_{X\ast}(A| X)$
+(\hyperref[IV.subsubsec11.1.4]{11.1.4}), an $A$-Module still denoted
+$j_{X\ast}N$. One has therefore defined a functor
+$$
+j_{X\ast}:{}_{A| X}E_{/X}\longrightarrow {}_AE
+$$
+which commutes with projective limits (\hyperref[IV.prop11.1.6]{11.1.6} and
+\hyperrefext[III][III.prop1.7]{1.7}). For every $A$-Module $M$, the adjunction
+morphism $M\rightarrow j_{X\ast}j^{\ast}_XM$ is a morphism of
+$A$-Modules. For every $A| X$-Module $N$ and every $A$-Module $M$, the
+adjunction morphism $M\rightarrow j_{X\ast}j^{\ast}_XM$ defines
+a morphism bifunctorial in $M$ and $N$
+\begin{equation*}
+\Hom_{A| X}(j^{\ast}_XM,N)\longrightarrow
+\Hom_A(M,j_{X\ast}N){\quoi}.\tag{11.2.2.1}
+\end{equation*}\etiquette[11.2.2.1]{IV.eq11.2.2.1}
+This last morphism is an isomorphism \ie the functors
+$j^{\ast}_X$ and $j_{X\ast}$ for $A$-Modules are adjoint (III
+1.7).
+
+\subsubsection{}\etiquette[11.2.3]{IV.subsubsec11.2.3}
+The functors $j^{\ast}_X$ and $j_{X\ast}$ for Modules
+commute with the ``underlying set'' functor
+(\hyperrefext[III][III.prop1.7]{1.7} 4)). They therefore commute with the restriction
+of scalars functors and in particular with the underlying abelian
+sheaf functor.
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\begin{enonce*}{Proposition 11.3.1}\etiquette[11.3.1]{IV.prop11.3.1}
+Let $(E,A)$ be a ringed topos, $X$ an object of $E$. The functor
+$$
+j^{\ast}_X:{}_{A}E\longrightarrow {}_{A| X}E_{/X}
+$$
+admits a left adjoint denoted $j_{X!}:{}_{A| X}E_{/X}\rightarrow
+{}_{A}E$ and called the extension by zero. The extension by zero
+functor is exact and faithful and commutes with inductive
+limits. The functors $j_{X!}$ for Modules\pageoriginale
+commute with the restriction of scalars functors and, in
+particular, they commute with the underlying abelian sheaf functor.
+\end{enonce*}
+
+The existence of the functor $j_{X!}$ follows from \hyperrefext[III][III.prop1.7]{1.7}. Since
+$j_{X!}$ is a left adjoint, it commutes with inductive limits
+(\hyperrefext[I][I.sec2]{2}). To prove the other assertions, let us first
+suppose that $E$ is the topos of presheaves of sets on a
+small category $C$ containing the object $X$. One then knows that
+$E_{/X}$ is equivalent to the category of presheaves on $C_{/X}$
+and that, modulo this equivalence, the functor
+$j^{\ast}_X:E\rightarrow E_{/X}$ is none other than composition with
+the forgetful functor $C_{/X}\rightarrow C$ (\hyperrefext[I][I.prop5.11]{5.11}). It
+then follows immediately from the explicit construction of $j_{X!}$
+(\hyperrefext[I][I.prop5.1]{5.1}) that for every $A| X$-Module $N$ and for every object
+$Y$ of $C$, one has
+$$
+j_{X!}N(Y)=\bigoplus_{u\in \Hom_C(Y,X)}N(u){\quoi};
+$$
+whence the exactness of $j_{X!}$ and the fact that extension by
+zero commutes with the restriction of scalars functors in this case.
+In the general case, one can suppose that $E$ is the topos of
+sheaves on a small site $C$ and that $X$ comes from an object of
+$C$ (\hyperref[IV.cor1.2.1]{1.2.1}). The topos $E_{/X}$ is then equivalent to the
+topos of sheaves on $C_{/X}$ (endowed with the induced topology)
+(\hyperrefext[III][III.prop5.4]{5.4}) and the morphism of topoi $j_X:E_{/X}\rightarrow
+E$ comes from the forgetful functor $C_{/X}\rightarrow C$ which is
+continuous and cocontinuous (\hyperrefext[III][III.prop5.2]{5.2}). It then follows from
+\hyperrefext[III][III.prop1.7]{1.7}) that extension by zero for % source misprint: extra closing parenthesis after III 1.7
+sheaves is obtained by composing extension by zero for
+presheaves with the associated sheaf functor; whence the exactness
+assertion and the commutation with restrictions of scalars.
+
+To prove faithfulness, it amounts to the same to
+show that for an
+$A| X$-Module $N$, the adjunction morphism
+$$
+\ad_N:N\longrightarrow j^{\ast}_X j_{X!}N
+$$
+is a monomorphism. Now, denoting by $j_{\widehat{X}!}$ the extension
+by zero functor for presheaves and by $\underline{a}$ the
+``associated sheaf'' functor, one has a commutative diagram
+\[
+\xymatrix@C=2.75cm@R=1.5cm{ N \ar[r]^{\ad_{N}}
+\ar[rd]_{\ad_{\hat{N}}} & j^{\ast}_{X} \underline{a}
+j_{\widehat{X}!} N \\
+                   & \underline{a} j^{\ast}_X j_{\hat{X!}} N,\ar[u]
+}
+\]
+where\pageoriginale $\ad_{\widehat{N}}$ is the adjunction morphism
+for presheaves. The morphism $\ad_{\widehat{N}}$ is a
+monomorphism by what precedes, hence
+$\underline{a}(\ad_{\widehat{N}})$ is a monomorphism. Moreover, since
+the forgetful functor $C_{/X}\rightarrow C$ is continuous and cocontinuous,
+the canonical morphism $\underline{a}j^{\ast}_X\rightarrow
+j^{\ast}_X\underline{a}$ is an isomorphism (\hyperrefext[III][III.prop2.3]{2.3}).
+Consequently $\ad_N$ is a monomorphism.
+
+\begin{enonce*}[remark]{Remark 11.3.2}\etiquette[11.3.2]{IV.rem11.3.2}
+Let $N$ be an $A| X$-Module. The sheaf of sets underlying
+$j_{X!}N$ is not, in general, isomorphic to the sheaf obtained by
+extending by the empty set (\ref{III.subsec5.3} and \hyperref[IV.subsec5.2]{5.2}) the sheaf
+of sets underlying $N$. One must therefore take care not to
+confuse the \emph{extension by zero} functor denoted
+$j_{X!}:{}_{A|X}E_{/X}\rightarrow {}_{A}E$ in \hyperref[IV.prop11.3.1]{11.3.1},
+and the extension by the empty set functor also denoted
+$j_{X!}:E_{/X}\rightarrow E$ in III 5.3 and IV 5.2. In most
+cases encountered in practice, the abuse of notation pointed out
+above does not lead to confusion. When a confusion is
+nevertheless possible, we shall use the notations $j^{\ab}_{X!}$ and
+$j^{\ens}_{X!}$ to designate respectively the extension by zero and
+extension by the empty set functors.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 11.3.3}\etiquette[11.3.3]{IV.prop11.3.3}
+Let $(E,A)$ be a ringed topos and $X$ an object of $E$. The $A$-Module
+$j_{X!}(A| X)$, most often denoted $A_X$ or $A_{X,E}$, is the
+free $A$-Module generated by $X$ {\rm (\hyperrefext[II][II.prop6.5]{6.5})} \ie for
+every $A$-Module $M$, one has a canonical isomorphism, functorial in
+$M$:
+$$
+\Hom_E(X,M)\xleftarrow{\sim} \Hom_A (A_X, M){\quoi}.
+$$
+Let $(X_i)_{i\in I}$ be a topologically generating family of $E$
+{\rm (\hyperrefext[II][II.def3.0.1]{3.0.1}).} The family $(A_{X_i})_{i\in I}$ is a
+generating family of the category of $A$-Modules.
+\end{enonce*}
+
+Let $e_x$ be the final object of the topos $E_{/X}$ % source misprint: e_x for e_X
+$(e_X=X\xrightarrow{\id}X)$. One has an isomorphism
+$$
+\Hom_{A| X}(A| X, j^{\ast}_X M)\xrightarrow{\sim} \Hom_{E_{/X}}(e_X,
+j^{\ast}_X M){\quoi};
+$$
+deduced\pageoriginale from the unit section $e_X\rightarrow A/X$; whence, % source misprint: A/X for A| X
+by adjunction, an isomorphism
+$$
+\Hom_A(j^{\ab}_{X!}(A| X),
+M)\xrightarrow{\sim}\Hom_E(j^{\ens}_{X!}(e_X),M){\quoi}.
+$$
+Since $j^{\ens}_{X!}(e_X)=X$, one obtains the announced isomorphism. The
+last assertion follows from \hyperrefext[II][II.cor6.6]{6.6}.
+
+\begin{enonce*}[remark]{Remark 11.3.4}\etiquette[11.3.4]{IV.rem11.3.4}
+Let $A$ and $B$ be two sheaves of rings on a topos $E$, $X$ an
+object of $E$ and $N$ an $A|X$-$B| X$-bi Module. The abelian sheaf
+obtained by extending $N$ by zero is canonically endowed with a
+structure of $A$-$B$-biModule, as follows immediately from
+its explicit description (\hyperref[IV.prop11.3.1]{11.3.1}). In particular the
+generated free $A$-module $A_X$ is an $A$-biModule.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 11.3.5}\etiquette[11.3.5]{IV.exer11.3.5}
+Let $E$ be a topos, $X$ an object of $E$, $x:P\rightarrow E$ a
+point of $E$ (\hyperref[IV.def6.1]{6.1}), $(x_i)_{i\in I}$ the family of
+points of $E_{/X}$ above $x$ (in one-to-one correspondence
+with the fiber $X_x$ (\hyperref[IV.eq6.7.2]{6.7.2}). Show that for every % source misprint: closing parenthesis missing after (6.7.2)
+abelian sheaf $M$ on $E_{/X}$, the fiber $(j_{X!}M)_x$ is
+canonically isomorphic to $\oplus_i M_{x_i}$.
+\end{enonce*}
+
+\section{Operation on modules}\etiquette[12]{IV.sec12} % source misprint: "Opération" (singular) in the title
+
+\begin{enonce*}{Proposition 12.1}\etiquette[12.1]{IV.prop12.1}
+Let $(E,A)$ be a ringed topos, $M$ and $N$ two left (\resp right)
+$A$-Modules. The functor on $E$ which associates to every object $X$ of $E$
+the commutative group $\Hom_A(M,\scrHom_E(X,N))$ is
+representable by an abelian sheaf denoted $\scrHom_A(M,N)$ (or
+sometimes $\scrHom(M,N)$ when no confusion results from it). For
+every object $X$ of $E$ one has a canonical isomorphism
+\begin{equation*}
+\scrHom_A(M,N)(X)\simeq \Hom_{A| X}(j^{\ast}_XM,
+j^{\ast}_XN){\quoi}.\tag{12.1.1}
+\end{equation*}\etiquette[12.1.1]{IV.eq12.1.1}
+\end{enonce*}
+
+One has a canonical isomorphism $\scrHom_E(X,N)=j_{X\ast}j^{\ast}_XN$
+(\hyperref[IV.cor10.8]{10.8}) and consequently $\scrHom_E(X,N)$ is endowed,
+functorially in $X$, with a structure of left (\resp right)
+$A$-Module. The functor $X\rightarrow \scrHom_E(X,N)$
+transforms inductive limits in the argument $X$ into projective
+limits of $A$-Modules (\hyperref[IV.subsec10.2]{10.2} and
+\hyperref[IV.subsubsec11.2.3]{11.2.3}) and consequently the functor
+$$
+X\longrightarrow \Hom_Z(M,\scrHom_E(X,N)) % source misprint: \Hom_Z, probably for \Hom_A
+$$
+transforms inductive limits\pageoriginale in the argument $X$ into
+projective limits of commutative groups, hence into projective
+limits of the underlying sets. It is therefore representable
+(\hyperref[IV.prop1.4]{1.4} and \hyperref[IV.theo1.2]{1.2}) and the object which represents it
+is endowed with a structure of abelian sheaf. One has, by definition,
+for every object $X$ of $E$, a canonical isomorphism
+\begin{equation*}
+\scrHom_A(M,N)(X)=\Hom(X,\scrHom_A(M,N))\simeq
+\Hom_A(M,\scrHom(X,N))\tag{12.1.2}
+\end{equation*}\etiquette[12.1.2]{IV.eq12.1.2}
+and the isomorphism (\hyperref[IV.eq12.1.1]{12.1.1}) follows from \eqhyperref[IV.eq12.1.2]{12.1.2}, from
+the isomorphism $\scrHom(X,N)\approx j_{X\ast}j^{\ast}_XN$
+(\hyperref[IV.cor10.8]{10.8}) and from the adjunction formulas of 10.
+
+\setcounter{subsection}{1}

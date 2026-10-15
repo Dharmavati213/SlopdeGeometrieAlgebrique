@@ -1,0 +1,858 @@
+\subsection{Constant, essentially constant ind-objects}\etiquette[8.4]{I.sec8.4}
+
+Let us choose a final category $\sheaf{e}$, \ie such that $\Ob
+\sheaf{e}$ and $F\ell$ $\sheaf{e}$ are reduced to one element (for
+example, one can take for $\sheaf{e}$ the full subcategory
+of $(\Ens)$ formed by the empty set, if one wants a canonical
+choice). It is evidently a filtered and small category. If
+$X$ is an object of $C$, one associates with it the constant ind-object indexed
+by $\sheaf{e}$, with value $X$, say $c(X)$. It is clear that for
+variable $X$, one thus finds a fully faithful functor
+$$
+\displaylines{\rlap{$(8.4.1)$}\hfill c:C\longrightarrow
+\Ind(C){\quoi},\hfill}
+$$
+moreover injective on objects, and by which we shall identify
+$C$ with a full subcategory of $\Ind(C)$. Note that the
+composite functor
+$$
+\displaylines{\rlap{$(8.4.2)$}\hfill
+C\xrightarrow{c}\Ind(C)\xrightarrow{L}\widehat{C}\hfill}
+$$
+is the canonical functor $h$ (8.2.1.1).
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[8.4.3]{I.sec8.4.3}
+More\pageoriginale generally, let $I$ be a filtered category.
+The constant functor on $I$ with value an object $X$ of $C$ is
+also called \emph{the constant ind-object with value $X$ indexed by
+$I$.} It is clear, if $I$ is essentially small, that this
+ind-object ind-represents the functor $h(X)$ represented by $X$, hence
+this ind-object is isomorphic to $c(X)$.
+
+\subsubsection{}\etiquette[8.4.4]{I.sec8.4.4}
+An ind-object $𝒳$ of $C$ is said to be \emph{essentially
+constant} if it is isomorphic (in a category
+$\Ind_{𝒱}(C,𝒱')$, for suitable $𝒱$, $𝒱'$) to an ind-object of the form $c(X)$, $X\in \ob C$.
+The object $X$, which is then determined up to canonical isomorphism,
+is called the \emph{value} of the essentially constant ind-object
+under consideration. Thus by definition, the functor $c$ of (8.4.1) induces an
+equivalence of $C$ with the full subcategory of $\Ind(C)$ formed
+by the ind-objects that are essentially constant, this
+subcategory being the essential image of the functor $c$.
+
+Evidently a constant ind-object is essentially constant,
+the converse being true only in the sole, trivial, case where $C$ is
+empty or a punctual category.
+
+\subsection{Filtered inductive limits in $\Ind(C)$}\etiquette[8.5]{I.sec8.5}
+
+\begin{enonce*}{Proposition 8.5.1}\etiquette[8.5.1]{I.prop8.5.1}
+Let $C$ be a $𝒰$-category. In $\Ind(C)$, small filtered
+inductive limits are representable, and the canonical
+functor $(8.2.4.8)$
+$$
+L:\Ind(C)\longrightarrow \widehat{C}
+$$
+commutes with them.
+\end{enonce*}
+
+Taking\pageoriginale into account the fact that $L$ is fully faithful, the
+assertions of the proposition are equivalent to the following:
+
+\begin{enonce*}{Corollary 8.5.2}\etiquette[8.5.2]{I.cor8.5.2}
+Every small filtered inductive limit (in $\widehat{C}$) of
+ind-representable presheaves is ind-representable.
+\end{enonce*}
+
+This follows easily from criterion \hyperref[I.them8.3.3]{8.3.3} (ii). The
+details of the verification are left to the reader.
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[8.5.3]{I.sec8.5.3}
+The ``tautological'' case of filtered inductive limits in
+$\Ind(C)$ is the one where one starts from an essentially small ind-object
+$𝒳=(X_i)_{i\in I}$ of $C$. One then has, in $\widehat{C}$,
+hence also in $\Ind(C)$ (or in $\widehat{C}$):
+$$
+\displaylines{\rlap{$(8.5.3.1)$}\hfill 𝒳=\varinjlim_I
+X_i{\quoi}.\hfill}
+$$
+One should be careful, in writing this formula, that it is not
+an inductive limit in $C$, and that even when the latter
+exists, it is not isomorphic in $\Ind(C)$ to $𝒳$: indeed,
+the canonical functor (8.4.1) $c:C\rightarrow \Ind(C)$
+\emph{does not in general commute with filtered inductive limits.}
+(\Cf \hyperref[I.exer8.5.5]{8.5.5} below.)
+
+To obviate this possibility of confusion in the writing of
+(8.5.3.1), ``certain authors'' (= {P. Deligne}) prefer to
+write it
+$$
+\displaylines{\rlap{$(8.5.3.2)$}\hfill
+𝒳=\textrm{``}{\varinjlim_I}\textrm{''\,}X_i{\quoi},\hfill}
+$$
+the role of the quotation marks being to indicate that the inductive limit is
+taken in a category of Ind-objects $\Ind(C)$. By extension, it
+would then be appropriate to denote by $\textrm{``}{\lim}\textrm{''}$ every
+operation of inductive limit in $\Ind(C)$ (without the
+components of the inductive system considered in $\Ind(C)$ necessarily
+being in the image, or the essential image, of
+$c:C\rightarrow \Ind(C)$).
+
+\subsubsection{}\etiquette[8.5.4]{I.sec8.5.4}
+To\pageoriginale compute the inductive or projective limit of a
+functor
+$$
+\displaylines{\rlap{$(8.5.4.1)$}\hfill \varphi:J\longrightarrow
+\Ind(C){\quoi},\hfill}
+$$
+where $J$ is now an arbitrary category, it is often
+convenient to make $\varphi$ explicit by means of a functor
+$$
+\displaylines{\rlap{$(8.5.4.2)$}\hfill \Phi:J\times I\longrightarrow
+C{\quoi},\hfill}
+$$
+where $I$ is an essentially small filtered category, or
+preferably a small one. Such a $\Phi$ indeed defines a functor
+$$
+J\longmapsto (i\longmapsto \Phi (j,i)):J\longmapsto
+\Hhom(I,C){\quoi},
+$$
+whence, by composing with the canonical arrow (8.2.6.1)
+$\Hhom(I,C)\rightarrow \Ind(C)$, a functor
+$$
+\displaylines{\rlap{$(8.5.4.3)$}\hfill J\longmapsto (i\longmapsto
+\Phi(j,i)):J\longrightarrow \Ind(C){\quoi}.\hfill}
+$$
+One may say that $\Phi$ is an \emph{indexed expression of
+$\varphi$, indexed by the (filtered) category $I$}, if the
+corresponding functor (8.5.4.3) is isomorphic to $\varphi$. We shall study
+below (\hyperref[I.sec8.8]{8.8}) general conditions for the existence
+of an indexed
+expression for a given functor $\varphi$, and here we shall confine ourselves to
+starting from a functor $\varphi$ given in indexed form
+(8.5.4.3), in the case where $J$ is a small filtered
+category,
+in order to indicate in this case the computation of
+$\textrm{``}{\varinjlim}\textrm{''\,}\varphi=\textrm{``}{\varinjlim_j}\textrm{''\,}\varphi(j)$.
+Formula (8.5.3.2), and the associativity formula for inductive
+limits (\hyperref[I.sec2.5.0]{2.5.0}) then give immediately the ``\emph{tautological
+computation}'' of
+$\textrm{``}{\varinjlim}\textrm{''\,}\varphi$:
+$$
+\displaylines{\rlap{$(8.5.4.4)$}\hfill
+\textrm{``}{\varinjlim_J}\textrm{''\,}\varphi=\textrm{``}{\varinjlim_{J\times
+I}}\textrm{''\,}\Phi{\quoi},\hfill}
+$$
+\ie\pageoriginale
+$$
+\displaylines{\rlap{$(8.5.4.5)$}\hfill
+\textrm{``}{\varinjlim_j}\textrm{''\,}(i\longmapsto \Phi
+(j,i))=\textrm{``}{\varinjlim_{j,i}}\textrm{''\,}\Phi(j,i){\quoi},\hfill}
+$$
+Thus, the inductive system sought is none other than $\Phi$ itself
+(the index category being $J\times I$, which is indeed filtered
+since $J$ and $I$ are).
+
+\begin{enonce*}[remark]{Exercise 8.5.5}\etiquette[8.5.5]{I.exer8.5.5}
+Let $C$ be a $𝒰$-category
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Prove that the following conditions are equivalent:
+
+\begin{itemize}
+\item[(i)] In $C$ small inductive limits are representable,
+and the functor $c:C\rightarrow \Ind(C)$ commutes with them.
+
+\item[(iii)] The functor $c$ is an equivalence of categories.
+
+\item[(ii)] In $C$ small inductive limits are
+representable, and for every $X\in \Ob C$, the functor $Y\mapsto
+\Hom(X,Y)$ commutes with the said limits.
+
+\item[(iv)] Small filtered inductive limits are
+representable in $C$, and the functor $\lim c:\Ind C\rightarrow C$ % source misprint: \lim c for {\varinjlim}_C (cf. 8.7.1.5)
+(\cf 8.7.1.5) is fully faithful (or again, an
+equivalence).
+\end{itemize}
+
+\item If $C$ is a finite category, prove that the
+preceding conditions are equivalent to the following: for every
+projector in $C$
+(\hyperref[I.sec10.6]{10.6}), the image is representable in $C$.
+\end{enumerate}
+\end{enonce*}
+
+\subsection{Extension of a functor to
+  ind-objects}\etiquette[8.6]{I.sec8.6}
+
+\subsubsection{}\etiquette[8.6.1]{I.sec8.6.1}
+Let
+$$
+\displaylines{\rlap{$(8.6.1.1)$}\hfill f:C\longrightarrow C'\hfill}
+$$
+be a functor between $𝒰$-categories. For every ind-object
+$$
+\varphi:I\longrightarrow C
+$$
+of\pageoriginale $C$ ($I$ a filtered category), the composite
+functor $f\circ \varphi$ is an ind-object of $C'$, also denoted
+$\Ind(f)(\varphi)$. In indexed notation, if $\varphi$ is written
+in the form $𝒳=(X_i)_{i\in I}$, one obtains
+$$
+\displaylines{\rlap{$(8.6.1.2)$}\hfill \Ind(f)(X_i)_{i\in
+I}=(f(X_i))_{i\in I}{\quoi}.\hfill}
+$$
+Let $𝒴=(Y_j)_{j\in J}$ be a second inductive system of $C$.
+One then finds an evident map, likewise denoted
+$u\rightarrow \Ind(f)(u)$:
+$$
+\displaylines{\rlap{$(8.6.1.3)$}\hfill
+\Hom(𝒳,𝒴)=\varprojlim_i \varinjlim_j \Hom
+(X_i,Y_j)\rightarrow\hfill\cr \hfill
+\Hom(\Ind(f)(𝒳),\Ind(f)(𝒴))\simeq \varprojlim_i
+\varinjlim_j \Hom(f(X_i),f(Y_j)){\quoi}.\hfill}
+$$
+One verifies immediately that these maps are compatible with
+the composition of morphisms of ind-objects, by referring to the
+unwritten formula for the composition of morphisms of ind-objects
+(\hyperref[I.sec8.2.5]{8.2.5}). One has thus obtained, for every universe $𝒱$, a
+functor
+$$
+\displaylines{\rlap{$(8.6.1.4)$}\hfill
+\Ind(f):\Ind_{𝒱}(C,𝒰)\longrightarrow
+\Ind_{𝒱}(C',𝒰)\hfill}
+$$
+(notation of (8.2.4.5)), and in particular a functor
+$$
+\displaylines{\rlap{$(8.6.1.5)$}\hfill
+\Ind(f):\Ind(C)\longrightarrow \Ind(C'){\quoi}.\hfill}
+$$
+If one has a second functor
+$$
+g:C'\longrightarrow C''{\quoi},
+$$
+one evidently has an identity of functors between categories $\Ind$
+(or $\Ind_{𝒱}$, as one chooses):
+$$
+\displaylines{\rlap{$(8.6.1.6)$}\hfill \Ind(gf)=\Ind(g)\circ
+\Ind(f){\quoi},\hfill}
+$$
+and\pageoriginale for $C'=C$, one has the sempiternal formula
+$$
+\displaylines{\rlap{$(8.6.1.7)$}\hfill
+\Ind(\id_C)=\id_{\Ind(C)}{\quoi}.\hfill}
+$$
+Figuratively, one can therefore say that the category $\Ind(C)$
+\emph{depends functorially on $C$} (covariantly)
+\footnote[1]{For a contravariant dependence, under certain
+conditions, \cf 8.11.}. We leave to the reader the task
+of making explicit even a 2-\emph{functorial} dependence, by
+defining, for every pair of $𝒰$-categories $C$, $C'$,
+a canonical functor
+$$
+\displaylines{\rlap{$(8.6.1.8)$}\hfill
+\Iind(f):\Hhom(C,C')\longrightarrow \Hhom(\Ind(C),
+\Ind(C')){\quoi},\hfill}
+$$
+and by specifying the functorial nature of the identity isomorphisms
+(8.6.1.6) and (8.6.1.7).
+
+\subsubsection{}\etiquette[8.6.2]{I.sec8.6.2}
+Let us take up again the functor (8.6.1.1), and consider the
+corresponding functor (5.1)
+$$
+\displaylines{\rlap{$(8.6.2.1)$}\hfill
+f_{!}:\widehat{C}\longrightarrow \widehat{C'}{\quoi},\hfill}
+$$
+and the diagram of functors
+\[\vcenter{
+\xymatrix@C=3.25cm@R=1.25cm{
+\Ind(C) \ar[r]^{\ind(f)} \ar[d]_{L_C}& \Ind(C')\ar[d]^{L_{C'}}\\
+\hat{C} \ar[r]^{f_!}& \hat{C}' }}\leqno{(8.6.2.2)} % source misprint: \ind(f) for \Ind(f) on the top arrow
+\]
+where the vertical arrows denote the canonical functors $L$ of
+(8.2.4.8). Since the functor $f_{!}$ ``extends $f$''
+and commutes with inductive limits (5.4.3), and since the
+functors $L_C$ and $L_{C'}$ commute with small filtered inductive
+limits (\hyperref[I.prop8.5.1]{8.5.1}), it follows from (8.5.3.2) that
+for every ind-object $(X_i)_{i\in I}$ of $C$, one has in
+$\widehat{C'}$ a canonical isomorphism
+$$
+f_{!}(L_C((X_i)_{i\in I}))\simeq \varinjlim_i f_{!}L_C(X_i)\simeq
+\varinjlim_i L_{C'}f(X_i)=L_{C'}(f(X_i)_{i\in I})
+$$
+\ie\pageoriginale a canonical isomorphism
+$$
+f_{!}L_C(𝒳)\simeq L_{C'}(\Ind(f)(𝒳)){\quoi}.
+$$
+We leave to the reader the task of verifying that the latter is
+functorial, \ie that it corresponds to a canonical isomorphism
+$$
+\displaylines{\rlap{$(8.6.2.3)$}\hfill f_{!}L_C\simeq L_{C'}\circ
+\Ind(f){\quoi}.\hfill}
+$$
+In other words, the \emph{square (8.6.2.2) is commutative up to
+canonical isomorphism.} Taking into account the fact that $f_{!}$
+commutes with small inductive limits, and 8.5.1, one concludes from
+this:
+
+\begin{enonce*}{Proposition 8.6.3}\etiquette[8.6.3]{I.prop8.6.3}
+Let $f:C\rightarrow C'$ be a functor between $𝒰$-categories.
+Then the functor
+$$
+\Ind(f):\Ind(C)\longrightarrow \Ind(C')
+$$
+commutes with filtered inductive limits. Moreover, it makes
+the following diagram commutative
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+C       \ar[r]^{f}       \ar[d]_{c_{C}}& C' \ar[d]^{c_{C'}}\\
+\Ind(C) \ar[r]^{\Ind(f)} & \Ind(C')\quad , }
+\]
+where the vertical arrows $c_C$, $c_{C'}$ are the canonical
+functors $(8.4.1)$.
+\end{enonce*}
+The last assertion is trivial from the definitions, and has
+been included
+for convenience of reference. Note moreover that the
+properties stated in 8.6.3 \emph{characterize the functor}
+$\Ind(f)$ up to unique isomorphism,\pageoriginale as being
+induced by the functor $f_{!}$ (8.6.2.1), as follows from the
+proof of (8.6.2.3) just given.
+
+\begin{enonce*}{Proposition 8.6.4}\etiquette[8.6.4]{I.prop8.6.4}
+The notation is that of $8.6.3$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For $\Ind(f)$ to be faithful (\resp fully faithful), it
+is necessary and sufficient that $f$ be so.
+
+\item For $\Ind(f)$ to be an equivalence of categories, it
+is necessary and sufficient that $f$ be fully faithful, and that every object
+of $C'$ be isomorphic to a direct factor $(10.6)$ of an object in
+the image of $f$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The necessity follows evidently from the fact that $f$ is
+induced by $\Ind(f)$. For the sufficiency, it suffices to use the
+form (8.6.1.3) of $\Ind(f)$ on the sets
+$\Hom(𝒳,𝒴)$, recalling that filtered inductive
+limits of sets, and arbitrary projective limits,
+transform monomorphisms into monomorphisms,
+isomorphisms into isomorphisms.
+
+\item One may already assume $g$, hence $\Ind(f)$, fully % source misprint: $g$ for $f$
+faithful. Since every object of $\Ind(C')$ is a small filtered inductive
+limit of objects of $C'$, the full faithfulness of
+$\Ind(f)$ implies that for this functor to be essentially
+surjective, it amounts to the same that every object $X'$ of $C'$ be in
+the essential image. Now if one has an isomorphism
+$$
+X'\xrightarrow{\sim} \textrm{``}{\varinjlim}\textrm{''\,}f(X_i){\quoi},
+$$
+this isomorphism factors through one of the $f(X_i)$, which shows that
+$X'$ is a direct factor of $f(X_i)$, which proves the necessity
+in b). For the sufficiency, using the full faithfulness of
+$\Ind(f)$, it follows at once from the
+\end{enumerate}
+
+\begin{enonce*}{Corollary 8.6.5}\etiquette[8.6.5]{I.cor8.6.5}
+In\pageoriginale $\Ind(E)$ images of projectors (\hyperref[I.sec10.6]{10.6}) are % source misprint: \Ind(E) for \Ind(C)
+representable, and the functor $\Ind(f):\Ind(C)\rightarrow \Ind(C')$
+commutes with the formation of the said images.
+\end{enonce*}
+
+This indeed follows from the fact that in $\Ind(C)$ small filtered
+inductive limits are representable (\hyperref[I.prop8.5.1]{8.5.1}) and that
+$\Ind(f)$ commutes with them (\hyperref[I.prop8.6.3]{8.6.3}), taking into account that the image
+of a projector $p:X\rightarrow X$ can be interpreted as the inductive
+limit of a filtered inductive system indexed by $\NN$
+$$
+X\xrightarrow{P}X\xrightarrow{P}X\longrightarrow\ldots
+$$
+or, as one chooses, as the inductive limit of the functor one can guess on the
+filtered category $P$ having a single object, and one non-identity
+arrow $\Pi$ such that $\Pi^2=\Pi$.
+
+\subsection{}\etiquette[8.7]{I.sec8.7}
+\emph{The functor $\varinjlim_C:\Ind(C)\rightarrow C$.
+Universal characterizations of the category $\Ind(C)$.}
+
+\subsubsection{}\etiquette[8.7.1]{I.sec8.7.1}
+Let us take up again a $𝒰$-category $C$, and the canonical functor
+$$
+\displaylines{\rlap{$(8.7.1.1)$}\hfill c:C\longrightarrow
+\Ind(C){\quoi}.\hfill}
+$$
+Let $𝒳=(X_i)_{i\in I}$ be an object of $\Ind(C)$. It follows
+immediately from the definition of representable inductive
+limits
+(\hyperref[I.def2.1]{2.1}, \hyperref[I.sec2.1.1]{2.1.1}) that $\varinjlim_i X_i$ \emph{is
+  representable in $C$
+if and only if the left adjoint of $c$ is defined at
+$𝒳$}, and that in that case $\varinjlim_i X_i$ (computed in
+$C$) is none other than the value at $𝒳$ of the said left
+adjoint:
+$$
+\displaylines{\rlap{$(8.7.1.2)$}\hfill \Hom_C(\varinjlim_i X_i,
+Y)\simeq \Hom_{\Ind(C)}((X_i)_{i\in I}, c(Y)){\quoi}.\hfill}
+$$
+If\pageoriginale one denotes by
+$$
+\displaylines{\rlap{$(8.7.1.3)$}\hfill \Ind(C)'\subset
+\Ind(C)\hfill}
+$$
+the full subcategory of $\Ind(C)$ formed by the ind-objects of $C$
+that admit an inductive limit \emph{in} $C$, it follows from
+the preceding observation that this subcategory is
+\emph{strictly full}, and that one has a canonical functor
+$$
+\displaylines{\rlap{$(8.7.1.4)$}\hfill
+\textstyle{\varinjlim}_C:\Ind(C)'\longrightarrow C{\quoi},\hfill}
+$$
+whose value at each object $(X_i)_{i\in I}$ of $\Ind(C)'$ is its
+inductive limit in $C$. In the particular case where in $C$
+small filtered inductive limits are representable, one
+therefore obtains a natural functor
+$$
+\displaylines{\rlap{$(8.7.1.5)$}\hfill
+{\varinjlim}_C:\Ind(C)\longrightarrow C{\quoi}.\hfill}
+$$
+
+\setcounter{paragraph}{5}
+\paragraph{}\etiquette[8.7.1.6]{I.sec8.7.1.6}
+Of course, one can define the preceding functors
+also on
+categories of the type $\Ind_{𝒱}(C,𝒰)'$,
+$\Ind_{𝒱}(C,𝒰)$, but, taking $(8.2.4.6)$ into account,
+they are already determined (up to unique
+isomorphism) by the
+knowledge of the preceding functors, corresponding to the case
+$𝒱=𝒰$.
+
+\paragraph{}\etiquette[8.7.1.7]{I.sec8.7.1.7}
+From the preceding construction of $\varinjlim_C$ as a left adjoint
+functor, it follows immediately that this functor
+\emph{commutes with arbitrary inductive limits}, and in particular
+with small filtered inductive limits (the latter being
+representable in $\Ind(C)$ (\hyperref[I.prop8.5.1]{8.5.1})). Let us also note that
+$\Ind(C)'$ always contains the essential image of $c$ (formed by the
+essentially constant ind-objects), and that one has a canonical
+isomorphism functorial in $X\in \ob \Ind(C)'$: % source misprint: X\in\ob\Ind(C)' (presumably X\in\ob C, since c(X) is formed)
+$$
+\displaylines{\rlap{$(8.7.1.8)$}\hfill {\varinjlim}_C c(X)\simeq
+X{\quoi},\hfill}
+$$
+\ie,\pageoriginale in the favorable case where $C$ is stable under
+small inductive limits, one has a canonical isomorphism
+$$
+\displaylines{\rlap{$(8.7.1.9)$}\hfill {\varinjlim}_C \circ c\simeq
+\id_C{\quoi}.\hfill}
+$$
+
+\subsubsection{}\etiquette[8.7.2]{I.sec8.7.2}
+
+Let us now consider a functor
+$$
+\displaylines{\rlap{$(8.7.2.1)$}\hfill f:C\longrightarrow
+E{\quoi},\hfill}
+$$
+where $E$ is a $𝒰$-category in which small inductive
+limits are representable, so that one has a functor
+$$
+{\varinjlim}_E:\Ind(E)\longrightarrow E{\quoi}.
+$$
+Since one has also defined (8.6)
+$$
+\Ind(f):\Ind(C)\longrightarrow \Ind(E){\quoi},
+$$
+one can consider the composite
+$$
+\displaylines{\rlap{$(8.7.2.2)$}\hfill \bar{f}={\varinjlim}_E\circ
+\Ind(f):\Ind(C)\longrightarrow E{\quoi},\hfill}
+$$
+which is sometimes called the \emph{canonical extension of $f$ to
+ind-objects} (but which one should take care not to confuse with $\Ind(f) !$).
+As the composite of two functors commuting with small filtered inductive
+limits (\hyperref[I.prop8.6.3]{8.6.3}, \hyperref[I.sec8.7.1.7]{8.7.1.7}), this
+functor itself commutes with small filtered inductive limits.
+Moreover, it follows from the isomorphism (8.7.1.9) applied to
+$E$, and from (8.6.2.3), that $\bar{f}$ \emph{extends} $f$ up to
+isomorphism, \ie that one has a canonical isomorphism
+$$
+\displaylines{\rlap{$(8.7.2.3)$}\hfill \bar{f}\circ c_C\simeq
+f{\quoi}.\hfill}
+$$
+It\pageoriginale is fairly clear moreover, taking into account the fact that
+every object of $\Ind(C)$ is a small filtered inductive limit
+of objects of $C$, that the two preceding properties
+again \emph{characterize} $\bar{f}$, up to unique isomorphism.
+One can make this point precise so as to obtain at the same time a
+universal characterization, up to equivalence, of $\Ind(C)$ among
+the $𝒰$-categories $E$ in which small filtered inductive
+limits are representable. If $E$ and $F$ are two such
+$𝒰$-categories, let us denote by
+$$
+\displaylines{\rlap{$(8.7.2.4)$}\hfill \Hhom(E,F)'\subset
+\Hhom(E,F)\hfill}
+$$
+the full subcategory of $\Hhom(E,F)$ formed by the functors that
+commute with small filtered inductive limits. One then has:
+
+\begin{enonce*}{Proposition 8.7.3}\etiquette[8.7.3]{I.prop8.7.3}
+Let $C$ be a $𝒰$-category, and let us use the notation
+above (8.7.2.4). Then the canonical functor
+$$
+c_C:C\longrightarrow \Ind(C)
+$$
+is $2$-universal among the functors with source $C$ and with target a
+$𝒰$-category with representable small filtered inductive
+limits. In other words, $\Ind(C)$ is such a
+category (\hyperref[I.sec8.2.5]{8.2.5}, \hyperref[I.prop8.5.1]{8.5.1}), and if $E$ is such a
+category, the functor
+$$
+\displaylines{\rlap{$(8.7.3.1)$}\hfill g\longmapsto g\circ
+c_C:\Hhom(\Ind(C),E)'\longrightarrow \Hhom(C,E)\hfill}
+$$
+is an equivalence of categories.
+\end{enonce*}
+
+To prove this last point, it suffices to verify that
+the map $f\mapsto \bar{f}$ defined by (8.7.2.2) can be
+made precise as a \emph{functor}
+$$
+\displaylines{\rlap{$(8.7.3.2)$}\hfill f\longmapsto
+\bar{f}={\varinjlim}_E\cdot \Ind(f):\Hhom(C,E)\longrightarrow
+\Hhom(\Ind(C),E)'{\quoi},\hfill}
+$$
+and\pageoriginale that the latter is also-inverse to (8.7.3.1). The % source misprint: "aussi-inverse" (presumably quasi-inverse)
+details of the verification, essentially trivial, are left to the
+reader. One can also invoke 7.8 to conclude first that
+(8.7.3.1) is fully faithful, and (8.7.2.3) to
+conclude that it
+is essentially surjective.
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[8.7.4]{I.sec8.7.4}
+Let us take up again a functor between $𝒰$-categories
+$$
+\displaylines{\rlap{$(8.7.4.1)$}\hfill f:C\longrightarrow
+E{\quoi},\hfill}
+$$
+where $E$ is a $𝒰$-category in which small filtered inductive
+limits are representable, whence a functor
+$$
+\displaylines{\rlap{$(8.7.4.2)$}\hfill \bar{f}:(X_i)_{i\in I}
+\longmapsto \mathop{\lim}_i f(X_i):\Ind(C)\longrightarrow
+E{\quoi}.\hfill}
+$$
+We propose to study conditions on $f$ which ensure
+that $\bar{f}$ is fully faithful, \resp an equivalence of
+categories. Since $f$ is isomorphic to the composite $\bar{f}\circ c_C$,
+and $c_C:C\rightarrow \Ind(C)$ is fully faithful, one sees that
+for $\bar{f}$ to be fully faithful, it is \emph{necessary} that $f$
+be so. At the cost of replacing $C$ by its essential image in $E$, one
+therefore sees that one loses no generality, essentially, by
+assuming that $f$ is the inclusion functor of a subcategory
+$C$ of $E$, which we shall assume in what follows, to simplify
+the notation.
+
+\begin{enonce*}{Proposition 8.7.5}\etiquette[8.7.5]{I.prop8.7.5}
+The notation is that of \hyperref[I.sec8.7.4]{8.7.4}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For the functor $\bar{f}$ to be fully faithful, it is necessary
+and sufficient that one have:
+\begin{itemize}
+\item[(i)] Every object $X$ of $C$ satisfies the following condition:
+
+{\rm(PF)} For every small filtered inductive system $(Y_i)_{i\in I}$
+in $C$, with\pageoriginale inductive limit $\varinjlim_i Y_i$ in
+$E$, the canonical map
+$$
+\displaylines{\rlap{$(8.7.5.1)$}\hfill \varinjlim_i \Hom
+(X,Y_i)\longrightarrow \Hom(X,\varinjlim_i Y_i)\hfill}
+$$
+is bijective.
+\end{itemize}
+
+\item For the functor $\bar{f}$ to be an equivalence of
+categories, it is necessary and sufficient that $C$ satisfy condition
+{\rm(i)}, and the following two conditions:
+\begin{itemize}
+\item[(ii)] $C$ is a subcategory of $E$ generating by
+strict epimorphisms (\hyperref[I.def7.1]{7.1}).
+
+\item[\rm(iii)] For every object $X$ of $E$, the full subcategory $C_{/X}$
+of $E_{/X}$, formed by the objects $X'$ over $X$ with source in
+$\Ob C$, is filtered and essentially small.
+\end{itemize}
+\end{enumerate}
+
+Condition {\rm(iii)} is satisfied in particular if $C$ is
+equivalent to a small category, and if finite inductive limits
+in $C$ are representable and the inclusion functor
+$f:C\rightarrow E$ commutes with them (\ie for every finite category $J$ % source misprint: French adverb "y" typeset as math $y$ ("$y$ commute")
+and every functor $\varphi:J\rightarrow C$ the inductive limit of
+$f\varphi$ is representable and is isomorphic in $E$ to an object
+of $C$).
+\end{enonce*}
+
+
+\noindent \emph{Proof}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item With the notation of condition (i), if $𝒴$ denotes the
+ind-object $(Y_i)$, $𝒳$ the constant ind-object defined by $X$,
+then (8.7.5.1) is none other than the canonical map
+$$
+\Hom(𝒳, 𝒴)\longrightarrow \Hom
+(\bar{f}(𝒳),\bar{f}(𝒴)){\quoi},
+$$
+hence if $\bar{f}$ is fully faithful this map is indeed
+bijective. Conversely, if $𝒳=(X_j)_{j\in J}$ and
+$𝒴=(Y_i)_{i\in I}$ are two arbitrary ind-objects of $E$,
+then the map $u:\Hom (𝒳, 𝒴)\rightarrow \Hom
+(\bar{f}(𝒳), \bar{f}(𝒴))$ is\pageoriginale the
+projective limit over $j$ of the maps $u_j:\Hom(𝒳_j,
+𝒴)\rightarrow \Hom(\bar{f}(𝒳_j),𝒴)$, where % source misprint: \Hom(\bar{f}(𝒳_j),𝒴) for \Hom(\bar{f}(𝒳_j),\bar{f}(𝒴))
+$𝒳_j$ is the constant ind-object with value $X_j$; hence $u$
+is bijective if the $u_j$ are, and (i) therefore implies that
+$\bar{f}$ is fully faithful.
+
+\item Suppose (i), (ii), (iii) satisfied, and let us prove that
+$\bar{f}$ is an equivalence. It remains to prove that it is
+essentially surjective, hence that every $X\in \ob E$ is in
+the essential image. Now hypothesis (ii) means that
+$\varinjlim_{C_{/X}} Z\rightarrow X$ is an isomorphism, and (iii)
+that the category $C_{/X}$ is filtered and essentially small,
+hence $X$ is the image of the ind-object of $E$ defined by the
+natural functor $C_{/X}\rightarrow E$. Conversely, suppose that $\bar{f}$
+is an equivalence; then by virtue of a), it remains to verify (ii)
+and (iii). One may assume that $E=\Ind(C)$, $C$ being identified with
+the subcategory $c(C)$ of $E$. But one knows (8.3.3 (ii)) that for
+every $X\in \Ind(C)$, identified if one wishes with the functor $F$ on
+$C^\circ$ which it ind-represents, $C_{/X}=C_{/F}$ is an essentially small
+filtered category (which proves (iii)) and that the
+inductive limit in $\widehat{C}$ of the functor $C_{/F}\rightarrow
+\widehat{C}$ is $F$. A fortiori, this is so in the
+full subcategory $E$ of $\widehat{C}$, since $F=X$ is in
+$E$, which proves (ii). It remains to prove the last assertion of
+b). Now the hypothesis made on $C$ evidently implies that in the
+category $C_{/X}$, finite inductive limits are
+representable; \textit{a fortiori} the category $C_{/X}$ is
+filtered.
+\end{enumerate}
+
+\begin{enonce*}[remark]{Remark 8.7.5.2}\etiquette[8.7.5.2]{I.rem8.7.5.2}
+The\pageoriginale reasoning just carried out shows more
+generally that when condition (i) is satisfied, then
+the essential image of the fully faithful functor $\bar{f}$
+(8.7.4.2) is formed by the $X\in \ob E$ such that the
+category $C_{/X}$
+is filtered and essentially small (a condition automatically
+satisfied if $C$ satisfies the conditions stated at the end of b)),
+\emph{and} such that the inductive limit of the canonical functor
+$C_{/X}\rightarrow E$ is $X$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 8.7.6}\etiquette[8.7.6]{I.cor8.7.6}
+Let $E_{PF}$ be the full subcategory of $E$ formed by the objects
+satisfying condition $(PF)$ of \hyperref[I.prop8.7.5]{8.7.5} {\rm a)}.
+Then for every functor $J\rightarrow E_{PF}$, $J$ a finite
+category, which admits an inductive limit $X$ in $E$, one has $X\in \ob
+E_{PF}$. The canonical functor $(X_i)_{i\in I}\rightarrow
+\displaystyle{\mathop{\varinjlim}_i} {}_EX_i$ deduced from the inclusion
+$g:E_{PF}\hookrightarrow E$
+$$
+\displaylines{\rlap{$(8.7.6.1)$}\hfill
+\bar{g}:\Ind(E_{PF})\longrightarrow E\hfill}
+$$
+is fully faithful, and if in $E$ finite inductive limits
+are representable and if $E_{PF}$ is equivalent to a small
+category, then the essential image of the functor $\bar{f}$ is % source misprint: \bar{f} for \bar{g}
+formed by the objects $X$ of $E$ such that the canonical morphism
+$\varinjlim_{(E_{PF})_{/X}}Y\rightarrow X$ is an isomorphism. If
+one assumes moreover that the subcategory $E_{PF}$ of $E$ is
+generating by strict epimorphisms (\hyperref[I.def7.1]{7.1}),
+then the functor
+(8.7.6.1) is an equivalence of categories.
+\end{enonce*}
+
+All the facts are evident, in the order in which they are given,
+taking \hyperref[I.prop8.7.5]{8.7.5} into account, using \hyperref[I.prop2.8]{2.8} for the
+first assertion.
+
+\begin{enonce*}{Corollary 8.7.7}\etiquette[8.7.7]{I.cor8.7.7}
+Suppose\pageoriginale that in $E$ finite inductive limits
+are representable. Let $C$ be a full subcategory of $E$,
+equivalent to a small category, and consider the functor
+$(X_i)_{i\in I}\rightarrow
+{\displaystyle{\mathop{\varinjlim}_i}{}_E} X_i$:
+$$
+\displaylines{\rlap{$(8.7.7.1)$}\hfill \bar{f}:\Ind(C)\rightarrow
+E{\quoi}.\hfill}
+$$
+Let $E_{PF}$ be as in $8.7.6$. The following conditions are
+equivalent:
+\begin{itemize}
+\item[(i)] The functor $\bar{f}:\Ind(C)\rightarrow E$ is an
+equivalence.
+
+\item[(ii)] The category $C$ in $E$ is generating by
+strict epimorphisms, contained in $E_{PF}$, and every object of
+$E_{PF}$ is isomorphic in $E$ (or in $E_{PF}$, it amounts to the
+same (\hyperref[I.cor8.7.6]{8.7.6})) to a direct factor of an object of $C$.
+
+When the subcategory $C$ of $E$ is stable under direct factors
+(\hyperref[I.sec10.6]{10.6}), the preceding conditions are further equivalent to the
+following:
+
+\item[(ii bis)] $C=E_{PF}$, and $C$ is generating in $E$ by
+strict epimorphisms.
+
+\item[(iii)] The subcategory $C$ of $E$ is generating by
+strict epimorphisms, contained in $E_{PF}$, and finite inductive
+limits are representable in it. % source misprint: French adverb "y" typeset as math $y$ ("$y$ sont représentables")
+
+When moreover in $E$ finite inductive limits are
+representable, these conditions are also equivalent to
+
+\item[(iii bis)] The subcategory $C$ of $E$ is generating
+by strict epimorphisms, contained in $E_{PF}$, and stable in
+$E$ under finite inductive limits (or, what amounts to the same, under
+finite sums, and under cokernels of double arrows).
+\end{itemize}
+\end{enonce*}
+
+One\pageoriginale already knows (\hyperref[I.prop8.7.5]{8.7.5}) that condition (i)
+implies that $C\subset E_{PF}$, and that $C$ is generating by
+strict epimorphisms; let us also prove that then every object $X$ of
+$E_{PF}$ is isomorphic to a direct factor of an object of $C$. Indeed,
+one knows that $X$ is a filtered inductive limit
+$\varinjlim_i X_i$ in $E$ of objects of $C$, and by definition of
+$E_{PF}$, one sees that for suitable $i$ the canonical homomorphism
+$X_i\rightarrow X$ admits a left inverse, so that $X$ is
+indeed a direct factor of the object $X_i$ of $C$. This proves that (i)
+$\Rightarrow$ (ii) (without any hypothesis on $C$ or $E$, moreover).
+Let us prove (ii) $\Rightarrow$ (i). Since $C$ is equivalent to a
+small category and every object of $E_{PF}$ is a direct factor of an
+object of $C$, one sees that $E_{PF}$ is also equivalent to a
+small category, hence by virtue of \hyperref[I.cor8.7.6]{8.7.6} the functor
+(8.7.6.1) is an equivalence of categories, and one concludes
+thanks to \hyperref[I.prop8.6.4]{8.6.4} b) applied to the inclusion
+$E\hookrightarrow E_{PF}$. % source misprint: inclusion E \hookrightarrow E_{PF} (presumably C \hookrightarrow E_{PF})
+
+When every direct factor in $E$ of an object of $C$ is in $C$,
+it is clear that (ii) $\Leftrightarrow$ (ii bis). On the other hand (ii
+bis) implies (iii) \resp (iii bis) by virtue of 8.7.6. Finally, (iii)
+(and \textit{a fortiori} (iii bis)) implies (i) by virtue of
+\hyperref[I.prop8.7.5]{8.7.5}. This completes the proof.
+
+\begin{enonce*}[remark]{Exercise 8.7.8}\etiquette[8.7.8]{I.exer8.7.8}
+(\emph{Karoubi envelopes}). Let $C$ be a
+$𝒰$-category, $E=\Ind(C)$, and $E_{PF}\supset C$
+the full subcategory of $E$ defined in 8.7.6.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Prove that in $E_{PF}$ images of projectors are
+representable, and that every object of $E_{PF}$ is a direct factor
+of an object of $C$.
+
+\item Let us call \emph{Karoubian} a category $F$ in which
+images of projectors are representable. Let then
+$$
+\varphi:C\longrightarrow K
+$$
+be\pageoriginale a fully faithful functor, such that $K$ is
+Karoubian and every object of $K$ is a direct factor of an object
+of the image of $C$. Prove that $\varphi$ is 2-\emph{universal}
+among the functors from $C$ with values in Karoubian
+categories, precisely: for every Karoubian category
+$F$, the functor
+$$
+g\longmapsto g\circ \varphi :\Hhom(K,F)\longrightarrow \Hhom(K,F) % source misprint: target \Hhom(K,F) for \Hhom(C,F)
+$$
+is an equivalence of categories. (One will use the fact that every
+functor commutes with images of projectors.) The category $K$ endowed
+with $\varphi$, determined up to equivalence (itself determined up to
+unique isomorphism) by the preceding properties, is called
+the \emph{Karoubi envelope} $\widetilde{C}$ of $C$. (Compare
+also IV \hyperref[I.cor7.5]{7.5}.)
+
+\item Deduce from a) and b) that $\Ind(C)_{PF}$, endowed with the functor
+$C\rightarrow \Ind(C)_{PF}$ induced by $c:C\rightarrow \Ind(C)$,
+makes $\Ind(C)_{PF}$ a Karoubi envelope of $C$.
+
+\item Show that every functor $f:C\rightarrow C'$ extends in an
+essentially unique way to a functor
+$\widetilde{f}:\widetilde{C}\rightarrow\widetilde{C'}$ of the
+Karoubi envelopes, and that if one takes these Karoubi envelopes
+as in c), $\widetilde{f}$ is the functor induced by
+$\Ind(f):\Ind(C)\rightarrow \Ind(C')$. Show that the conditions of
+\hyperref[I.sec8.5.4]{8.5.4}
+b) % source misprint: 8.5.4 b) (presumably 8.6.4 b))
+are further equivalent to the following: $\widetilde{f}$ is an equivalence
+of categories.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.7.9}\etiquette[8.7.9]{I.exer8.7.9}
+Let $E$ be a $𝒰$-category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that the conditions are equivalent:
+
+\begin{itemize}
+\item[(i)] $E$ is equivalent to a category of the form
+$\Ind(C)$, with $C$ a $𝒰$-category.
+
+\item[(i bis)] As\pageoriginale (i), with moreover $C$ Karoubian
+(\hyperref[I.exer8.7.8]{8.7.8} b)).
+
+\item[(ii)] The subcategory $E_{PF}$ of $E$ (\hyperref[I.cor8.7.6]{8.7.6}) is
+generating by strict epimorphisms, and for every object $X$ of
+$E$, $(E_{PF})_{/X}$ is an essentially small filtered
+category.
+\end{itemize}
+
+Show that if $C$ is a \emph{Karoubian} $𝒰$-category
+such that $E$ is equivalent to $\Ind(C)$, then $C$ is
+equivalent to $E_{PF}$ (by an equivalence determined up to
+unique isomorphism). Establish a 2-equivalence between the
+2-category formed by the categories $E$ satisfying the preceding
+conditions and the functors between them \emph{commuting with
+small filtered inductive limits,} and the 2-category formed by the
+\emph{Karoubian} $𝒰$-categories and arbitrary functors
+between them.
+
+\item Show that the following conditions are equivalent:
+
+\begin{itemize}
+\item[(i)] $E$ is equivalent to a category of the form
+$\Ind(C)$, where $C$ is a $𝒰$-category in which finite inductive
+limits are representable.
+
+\item[(i bis)] As (i), but with moreover $C$ Karoubian.
+
+\item[(ii)] Finite inductive limits in $E$ are
+representable, the subcategory $E_{PF}$ of $E$ is generating
+by strict epimorphisms, and for every object $X$ of $E$, there exists
+a small subset $I$ of $\Ob E_{PF/X}$ such that every object of
+$E_{PF/X}$ is bounded above by an object of $I$. (Use 8.9.5 b).)
+\end{itemize}
+\end{enumerate}
+\end{enonce*}

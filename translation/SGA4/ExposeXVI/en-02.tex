@@ -1,0 +1,512 @@
+\section{The relative cohomological purity theorem}\etiquette[3]{XVI.sec3}
+
+\begin{enonce*}{Definition 3.1}\etiquette[3.1]{XVI.def3.1}
+Let $S$ be a scheme. One calls \emph{smooth $S$-pair} $(Y,X)$ a
+closed $S$-immersion $i:Y\rightarrow X$ of smooth $S$-preschemes,
+that is, a commutative diagram of preschemes
+$$
+\xymatrix@=1.25cm{
+Y \ar[rr]^{i} \ar[rd]_{h}&     &X\ar[ld]^{f}\\
+  & S   &
+}
+$$
+such that $f$ and $h$ are smooth and $i$ is a closed
+immersion. One will write $U=X-Y$, $j:U\rightarrow X$ for the open immersion, and
+$g:U\rightarrow S$ for the structure morphism. One calls
+\emph{codimension} of $(Y,X)$ at a point $y\in Y$ the codimension at
+$y$ of the fiber $Y_s$ in $X_s$, where $s=h(y)$.
+\end{enonce*}
+
+The codimension is therefore a locally constant function on
+$Y$. We shall indicate by the phrase ``$(Y,X)$ is of
+codimension~$c$'' that this function is even constant, with value~$c$.
+
+Let $(Y,X)$ be a smooth $S$-pair and $y\in Y$. Recall (\SGA II % source misprint: "SGA II 4.10" for SGA 1 II 4.10 (volume number missing)
+4.10) that there exist integers $m$ and $n$, a neighborhood $X'$ of $y$
+in $X$, and an étale morphism
+$$
+\phi:X'\longrightarrow \EE^n_S=\Spec \Oo_S[t_1,\ldots,t_n]
+$$
+such\pageoriginale that $Y'=Y\cap X'$ is the inverse image of the
+closed subscheme $\EE^m_S$ defined by the equations
+$$
+t_{m+1}=\ldots=t_n=0{\quoi}.
+$$
+One can express this result by saying that \emph{locally for the
+  étale topology, every smooth $S$-pair $(Y,X)$ is isomorphic to the
+  standard pair $(\EE^m_S, \EE^n_S)$ for suitable $m$ and $n$,} where
+$$
+\EE^r_S=\Spec \Oo_S[t_1,\ldots,t_r]{\quoi}.
+$$
+
+In the present number, one proposes to compute the local cohomology
+sheaves $\HH^q_Y(X,F)=(R^{q}i^{!})F$ (\hyperrefext[V][V.sec6]{6} and \hyperrefext[VIII][VIII.subsec6.6]{6.6})
+for a smooth $S$-pair $(Y,X)$, with values in a locally constant
+abelian torsion sheaf $F$ prime to the residue
+characteristics. We begin with some preliminary considerations:
+
+\begin{enonce*}{Proposition 3.2}\etiquette[3.2]{XVI.prop3.2}
+Let
+$$
+\xymatrix@=1.25cm{
+U \ar[rr]^{j} \ar[rd]_{g}&     &X\ar[ld]^{f}\\
+  & S   &
+}
+$$
+be a commutative diagram, where $f$ is smooth, and $j$ is an open
+immersion such that the fiber $U_s$ is dense in $X_s$ for every
+$s\in S$. Let $F$ be a sheaf of sets on $S$. Then the canonical
+morphism
+$$
+f^{\ast}F\longrightarrow j_{\ast}g^{\ast}F=j_{\ast}j^{\ast}f^{\ast}F
+$$
+is bijective.
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale One easily reduces to the case where $U$ is
+retrocompact in $X$. Let $\bar{s}$ be a geometric point of $S$,
+$\bar{x}$ a geometric point of $X$ over $S$, % source misprint: "over S", presumably over \bar{s}
+$\widetilde{f}:\widetilde{X}\rightarrow \widetilde{S}$ the morphism
+of the strict localizations of $S$, $X$ at corresponding
+geometric points, and $\widetilde{U}=\fprod{U}{\widetilde{U}}{X}$. One has, % source misprint: \widetilde{U} on the right for \widetilde{X}
+with the obvious notation,
+$$
+(f^{\ast}F)_{\bar{x}}=H^{0}(\widetilde{X},\widetilde{f}^{\ast}\widetilde{F})\simeq
+H^{0}(\widetilde{S},\widetilde{F}){\quoi}.
+$$
+Consequently it suffices to prove that
+$\widetilde{g}:\widetilde{U}\rightarrow \widetilde{S}$ is
+$0$-acyclic, which will imply
+$$
+(j_{\ast}g^{\ast}F)_{\bar{x}}\simeq
+H^{0}(\widetilde{U},\widetilde{g}^{\ast}\widetilde{F})\simeq
+H^{0}(\widetilde{S},\widetilde{F}){\quoi}.
+$$
+Since $\widetilde{g}$ is a limit of smooth morphisms, it is
+locally $0$-acyclic (\hyperrefext[XV][XV.thm2.1]{2.1}, \hyperrefext[XV][XV.def1.11]{1.11}),
+and by \hyperrefext[XV][XV.cor1.12]{1.12} it suffices to
+prove that the geometric fibers of $\widetilde{U}/\widetilde{S}$
+are $0$-acyclic, that is, connected and non-empty. Let
+$\bar{s}'$ be a geometric point of $\widetilde{S}$. Then the fiber
+$\widetilde{X}_{\bar{s}'}$ is regular, connected and non-empty, and it
+follows from the hypothesis that $\widetilde{U}_{\bar{s}'}$ is a dense
+open subset of $\widetilde{X}_{\bar{s}'}$, hence connected and non-empty, whence the
+result.
+
+\begin{enonce*}{Corollary 3.2.1}\etiquette[3.2.1]{XVI.cor3.2.1}
+Under the conditions of \hyperref[XVI.prop3.2]{3.2}, the functor $X'\mapsto X'|U$ from the
+category of étale coverings of $X$ to the category of
+étale coverings of $U$ is fully faithful. In particular, for
+every finite group $G$, the restriction map
+$$
+H^{1}(X,G)\longrightarrow H^{1}(U,G)
+$$
+is injective.
+\end{enonce*}
+
+This\pageoriginale follows from \hyperref[XVI.prop3.2]{3.2}, via a standard argument which,
+for convenience of reference, we shall make explicit in a
+
+\begin{enonce*}{Lemma 3.2.2}\etiquette[3.2.2]{XVI.lem3.2.2}
+Let $f:X\rightarrow Y$ be a morphism of schemes, and let
+$f^{\ast}:\Et(Y)\rightarrow \Et(X)$ be the inverse image functor
+$Y'\mapsto \fprod{Y'}{X}{Y}$ from the category $\Et(Y)$ of étale
+coverings of $Y$ to $\Et(X)$. Equivalent conditions:
+\begin{itemize}
+\item[(i)] $f^{\ast}$ is faithful (\resp fully faithful).
+
+\item[(ii)] For every étale covering $Y'$ of $Y$, denoting by
+  $f':X'\rightarrow Y'$ the morphism deduced from $f$ by the base
+  change $Y'\rightarrow Y$, the map $U\mapsto {f'}^{-1}(U)$ from
+  the set of subsets of $Y'$ that are both open and closed to
+  the set of subsets of $X'$ that are both open and closed is
+  injective (\resp bijective).
+
+\item[(ii bis)] With the notation of {\rm(ii)}, for every constant
+  sheaf of sets $C$ on $Y'$, the canonical map
+$$
+H^{0}(Y',C)\longrightarrow H^{0}(X',f^{\ast}C)
+$$
+is injective (\resp bijective).
+
+\item[(iii)] With the notation of {\rm(ii)}, the canonical map
+$$
+\Gamma(Y'/Y)\longrightarrow \Gamma(X'/X)
+$$
+is injective (\resp bijective).
+\end{itemize}
+\end{enonce*}
+
+The proof is left to the reader (\cf \SGA 2, IX 3.1 and 3.2).
+
+\begin{enonce*}[remark]{Remarks 3.2.3}\etiquette[3.2.3]{XVI.rems3.2.3}
+One\pageoriginale can considerably generalize \hyperref[XVI.prop3.2]{3.2}, both in terms
+of sheaves of sets, by weakening the hypotheses on $f$,
+and in terms of sheaves of groups with conclusions on the
+$R^{q}g_{\ast}(f^{\ast}F)$ (\cf \SGA 2 XIV 1 and \SGA 1 XIII). Analogous
+remark for \hyperref[XVI.cor3.4]{3.4} to \hyperref[XVI.cor3.6]{3.6}.
+\end{enonce*}
+
+Let us also ``recall'' the purity theorem of Zariski-Nagata
+in its relative form:
+
+\begin{enonce*}{Theorem 3.3}\etiquette[3.3]{XVI.thm3.3}
+(Relative purity theorem). Let
+$$
+\xymatrix@=1.25cm{
+U \ar[rr]^{j} \ar[rd]_{g}&     &X\ar[ld]^{f}\\
+  & S   &
+}
+$$
+be a commutative diagram where $f$ is smooth, and where $j$ is an open
+immersion such that for every $s\in S$, $X_s-U_s$ is everywhere of
+codimension $\geq 2$ in $X_s$. Then the functor $X'\mapsto X'|U$ from
+the category of étale coverings of $X$ to the category of
+étale coverings of $U$ is an \emph{equivalence of categories.}
+\end{enonce*}
+
+\noindent
+\emph{Proof}. That the functor is fully faithful has been seen
+(\hyperref[XVI.cor3.2.1]{3.2.1}). The fact that it is essentially surjective will be deduced from the
+classical theorem. One is given an étale covering $U'$ of $U$; one must
+show that it extends to an étale covering $X'$ of
+$X$. Immediate easy reduction to the case where $U$ is retrocompact in
+$X$, then to the case where $S$ is affine and of finite type over $\Spec
+\ZZ$, $X$ a connected scheme, and $f$ of finite type.
+
+One\pageoriginale proceeds by induction on $n=\dim S$, the assertion
+being a consequence of the classical theorem (\SGA 2 X 3.4) in the case
+$n=0$. Having uniqueness, one can apply the descent technique of
+\SGA 1 IX 4.7 to the normalization $S\leftarrow \bar{S}$ to reduce to the case
+$S$ (and hence $X$) normal ($\bar{S}\rightarrow S$ being finite (\EGA IV % source misprint: the parenthesis opened before $\bar{S}$ is never closed
+7.8.3 (iii) (vi)). Moreover, at the cost of enlarging $U$, one can assume
+$U$ maximal among the open sets over which $U'$ can be
+extended, and one must then prove $U=X$. Otherwise, let $x$ be a
+maximal point of $X-U$, and $s=f(x)$. Everything comes down to proving that one can
+extend $U'$ over a neighborhood of $x$. We can assume
+that $\dim \Oo_{S,s}=n\geq 1$ and that the theorem is already proved for
+dimension $<n$. Let us set $B=\Oo_{X,x}$ and let $B'$ be the normalization of $B$
+in the ring of rational functions on the covering $U'$ of
+$U$; thus $B'$ is a finite $B$-algebra (\loccit). It obviously
+suffices to prove that $B'$ is an étale $B$-algebra.
+
+Let $A=\Oo_{S,s}$, $0\neq t\in \max A$, $A_{0}=A/tA$,
+$B_{0}=B/tB$. By the induction hypothesis, the restriction of the
+covering to $U_{0}=U\otimes_A A_{0}$ extends to an
+étale covering of $\Spec B_{0}$; let us call it $\Spec
+B^{\ast}_{0}$. At the cost of replacing $X$ by a suitable étale covering
+of a neighborhood of $x$ (which is permissible) one can
+assume $\Spec B^{\ast}_{0}$ completely decomposed over $\Spec
+B_{0}$. One is thus reduced to the case where the $B_{0}$-algebra
+$B'_{0}$ is completely decomposed outside the closed point of
+$\Spec B_{0}$. Then the hypotheses of \hyperrefext[XV][XV.lem3.3]{3.3} are satisfied,
+whence the result.
+
+\begin{enonce*}{Corollary 3.4}\etiquette[3.4]{XVI.cor3.4}
+Same hypotheses as in \hyperref[XVI.thm3.3]{3.3}. Then one has
+$(R^{1}j_{\ast})g^{\ast}F=0$ for every sheaf $F$ of ind-finite
+groups on $S$.
+\end{enonce*}
+
+Reduction\pageoriginale as usual to the case $S$ noetherian, $f$ of
+finite type, and $F$ constructible. Let $0\rightarrow F\rightarrow G$
+be an injection of sheaves of ind-finite groups on $S$, and $C=G/F$. It
+follows from \hyperref[XVI.prop3.2]{3.2} that the functor $j_{\ast}g^{\ast}$ is
+exact, hence that
+$j_{\ast}g^{\ast}G\rightarrow j_{\ast}g^{\ast}C$ is surjective, hence
+(\hyperrefext[XII][XII.prop3.1]{3.1}) that $(R^{1}j_{\ast})g^{\ast}F\rightarrow
+(R^{1}j_{\ast})g^{\ast}G$ is injective. One can therefore replace $F$ by
+$G$, and one is thus reduced by \hyperrefext[IX][IX.prop2.14]{2.14} and \hyperrefext[VIII][VIII.prop5.5]{5.5}
+to the case where $F=G$ is constant, with value an ordinary finite group $G$.
+Let $\bar{x}$ be a
+geometric point of $X$, $\widetilde{X}$ the strict localization of $X$ at
+$\bar{x}$, and $\widetilde{U}=\fprod{\widetilde{X}}{U}{X}$. Then it
+follows from \hyperref[XVI.thm3.3]{3.3} that one has
+$$
+(R^{q}j_{\ast}g^{\ast}F)_{\bar{x}}=H^{q}(\widetilde{U},G_{\widetilde{U}})\simeq
+H^{q}(\widetilde{X},G_{\widetilde{X}}){\quoi},
+$$
+and the latter is zero, whence the result.
+
+\begin{enonce*}{Lemma 3.5}\etiquette[3.5]{XVI.lem3.5}
+(Relative Abhyankar lemma). Let $(Y,X)$ be a smooth $S$-pair of
+  codimension $1$, such that $Y$ is defined by an equation $t=0$ in
+  $X$. Let $U=X-Y$ and $V/U$ a principal Galois covering
+  of order $n$ prime to the residue characteristics of $Y$. Let us set
+  $X'=\Spec \Oo_X[z]/(z^n-t)$, $U'=\fprod{U}{X'}{X}$,
+  $V'=\fprod{V}{X'}{X}$. Then the covering $V'$ extends uniquely to
+  an étale covering of $X'$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Immediate reduction to the case $S$, $X$, $Y$ affine
+and of finite type over $\Spec \ZZ$. Uniqueness is a special
+case of \hyperref[XVI.cor3.2.1]{3.2.1}. We shall deduce existence from \hyperrefext[XV][XV.cor1.12]{1.12}:
+let $\bar{s}$ be a geometric point of $S$ and $\bar{x}$ a geometric
+point of $Y$ over $\bar{s}$. Let
+$\widetilde{f}:\widetilde{X}\rightarrow \widetilde{S}$ be the morphism
+of the corresponding strict localizations\pageoriginale induced by $f$,
+$\widetilde{U}=\fprod{U}{\widetilde{X}}{X}$, etc\ldots By descent,
+taking uniqueness into account, it obviously suffices to prove that
+$\widetilde{V}'$ extends to an étale covering of $\widetilde{X}'$,
+that is (since $\widetilde{X}'$ admits no
+non-trivial covering) that $\widetilde{V}'$ is a trivial covering of
+$\widetilde{U}'$.
+
+Let
+$\bar{U}=\varprojlim_m\widetilde{U}_{m}=\Spec \Oo_{\widetilde{U}}[t^{1/m}]$,
+where $m$ runs through the set of integers $m$ prime to the
+residue characteristic of $\widetilde{X}$. Then
+$\bar{U}/\widetilde{U}$ is an ``infinite Galois covering'' with
+abelian group $G=\varprojlim_m \ZZ/m\ZZ$, and one sees
+immediately that it suffices to prove that $\bar{U}$ is
+$1$-aspherical for the set $\LL\subset \PP$
+complementary to the residue characteristic of $\widetilde{X}$.
+
+Consider the morphism $\bar{f}:\bar{U}\rightarrow
+\widetilde{S}$. It is a limit of smooth morphisms, hence locally
+$1$-aspherical for $\LL$ (\hyperrefext[XV][XV.thm2.1]{2.1}, \hyperrefext[XV][XV.def1.11]{1.11}
+(ii)). By \hyperrefext[XV][XV.cor1.12]{1.12}, it suffices to prove that the geometric
+fibers of $\bar{U}/\widetilde{S}$ are $1$-aspherical for
+$\LL$. Let $\bar{s}$ be a geometric point of $\widetilde{S}$. The
+geometric fiber $\bar{U}_{\bar{s}}$ is the limit of the fibers
+$(\widetilde{U}_m)_{\bar{s}}$. Consequently it suffices to prove that
+every principal Galois covering of some
+$(\widetilde{U}_m)_{\bar{s}}$, of order prime to the residue characteristics,
+induces a trivial covering of $\bar{U}_{\bar{s}}$. Replacing
+$\widetilde{X}$ by
+$\widetilde{X}_m=\Spec \Oo_{\widetilde{X}}[t^{1/m}]$ (which is
+still smooth over $\widetilde{S}$), one reduces to the case $m=1$,
+that is, $\bar{U}_m=\widetilde{U}$. Let $V$ be such a covering of % source misprint: \bar{U}_m, presumably \widetilde{U}_m
+$\widetilde{U}_{\bar{s}}$. Now $\widetilde{X}_{\bar{s}}=Z$ is a
+regular strictly local scheme, and $W=\widetilde{U}_{\bar{s}}$ is
+the open set complementary to a regular subset of codimension
+$1$. One can therefore apply Abhyankar's lemma in its usual form
+(\SGA 1 X 3.6) to conclude that $V$ induces a
+covering\pageoriginale $V_m$ on $W_m$ which extends to an
+étale covering of $Z_m$, for suitable $m$. But $Z$, hence $Z_m$, being
+strictly local, it follows that this covering is trivial, hence
+$V_m$ is a trivial covering of $W_m$, \cqfd
+
+\begin{enonce*}[remark]{Remark 3.5.1}\etiquette[3.5.1]{XVI.rem3.5.1}
+When one does not assume the order $n$ of $G$ prime to the
+residue characteristics of $X$, one can still prove the following: let
+$m$ be the largest integer prime to the residue characteristics of
+$Y$ which divides the order of $G$, and assume that for every point
+$s\in S$, the covering $V_s$ of $U_s=X_s-Y_s$ has, at the
+maximal points of $Y_s$, inertia groups of orders prime to the
+residue characteristics of $Y$. Then the conclusion of \hyperref[XVI.lem3.5]{3.5} remains
+valid on taking $X'=\Spec \Oo_X[z]/(z^m-t)$. One can also
+take for $m$, more generally, any common multiple of the
+orders of the inertia groups just considered, assumed
+prime to the corresponding residue characteristics.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.6}\etiquette[3.6]{XVI.cor3.6}
+(Cohomological purity in dimension $1$). Let $(Y,X)$ be a smooth $S$-pair
+  of codimension $1$, and let $F$ be a constructible and locally
+  constant sheaf of groups on $X$, of orders prime to the
+  residue characteristics of $X$. Then with the notation of
+  $3.1$, $(R^{1}j_{\ast})j^{\ast}F$ is locally isomorphic as a
+  sheaf of pointed sets to $i_{\ast}(F_Y/\cint(F_Y))$, where
+  $F_Y=F|Y$ and where $F_Y/\cint(F_Y)$ denotes the quotient of $F_Y$ by
+  the operations of $F_Y$ on itself by inner automorphisms.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+The isomorphism of Corollary \hyperref[XVI.cor3.6]{3.6} is not canonical.
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale One reduces immediately to the case
+$X$ noetherian and connected. Since the assertion is local on $X$ for
+the étale topology, we can assume that $F$ is a
+constant sheaf, with value an ordinary finite group $G$ of order $m$ prime
+to the residue characteristics of $X$, and moreover that
+$𝛍_{mX}\simeq (\ZZ/m\ZZ)_X$. Let
+$U=X-Y$ and $U'=\Spec \Oo_U[t^{1/m}]$, which is an ``essential''
+principal Galois covering of $U$ with group $\ZZ/m\ZZ$
+since $𝛍_{mX}\simeq (\ZZ/m\ZZ)_X$. The principal coverings with group $G$
+of $U$ which are trivialized over $U'$ are classified locally on
+$Y$ by $H=\Hom(\ZZ/m \ZZ,G)$ mod $\cint(G)$, which is
+a pointed set isomorphic to the underlying set of
+$G/\cint(G)$. One thus obtains a morphism from the constant sheaf $H_Y$
+on $Y$ to $(R^{1}j_{\ast})G_{U}$, and it suffices to prove that it
+is bijective, which follows immediately from \hyperref[XVI.lem3.5]{3.5}.
+
+\begin{enonce*}{Theorem 3.7}\etiquette[3.7]{XVI.thm3.7}
+\emph{(Cohomological purity)}. Let $(Y,X)$ be a smooth $S$-pair of
+codimension $c>0$. Let $F$ be an abelian sheaf on $X$ locally
+isomorphic (for the étale topology) to a sheaf of the form
+$f^{\ast}(G)$, where $G$ is a torsion sheaf on $S$, prime to the
+residue characteristics (for example $F$ a locally
+constant sheaf of finite groups of orders prime to the
+residue characteristics of $X$). Then, with the notation of $3.1$, one has
+\begin{align*}
+&\HH^{q}_Y(X,F)=(R^{q}i^{!})F=0\qquad\mbox{if}\quad q\neq 2c,\\
+&\begin{cases}
+ F\xrightarrow{\sim} j_{\ast}j^{\ast}F\quad\text{and} &\tag{\ie}\\
+(R^{q}j_{\ast})j^{\ast}F=0 &\hspace{1.3cm} \mbox{if}\quad q\neq 0,\quad 2c-1,
+\end{cases}
+\end{align*}
+and\pageoriginale
+$$
+\HH^{2c}_Y(X,F)=i^{\ast}[(R^{2c-1}j_{\ast})j^{\ast}F]
+$$
+is a sheaf locally isomorphic to $i^{\ast}(F)$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. The assertion is local on $X$ for the
+étale topology; one can therefore \footnote[1]{At least if $F$ were assumed
+  locally constant. The reader will convince himself that the proof
+  which follows also applies, essentially, to the general case.}
+assume $F$ constant, hence, if one wishes, $F\simeq f^{\ast}(\ZZ/n\ZZ)_S$
+for the constant sheaf $(\ZZ/n\ZZ)_S$ on $S$.
+
+Let us first treat the case $c=1$. (The assertion for
+$(R^{1}j_{\ast})j^{\ast}F$, in the case $F$ locally constant at
+least, would follow immediately from \hyperref[XVI.cor3.6]{3.6}, but we shall
+deduce it anew.) Recall that $(Y,X)$ is locally isomorphic to the
+pair $(\EE^{n-1}_S, \EE^n_S)$, and if one replaces $S$
+by $\EE^{n-1}_S$, one is reduced to the case where
+$X=\EE^{1}_S=\Spec \Oo_S[t]$ and where $Y$ is the section $t=0$ of
+$X/S$. The situation is locally isomorphic to the inclusion of the
+section at infinity in the projective space $\PP^{1}_S$. One can
+therefore take $X=\PP^{1}_S$, $Y$ the section at infinity, and
+$U=\EE^{1}_S=X-Y$.
+
+Let us examine the Leray spectral sequence
+$$
+(R^{p}f_{\ast})(R^{q}j_{\ast})(\ZZ/n)\Longrightarrow
+(R^{p+q}g_{\ast})(\ZZ/n){\quoi}.
+$$
+Now the abutment is zero for $p+q>0$, by \hyperrefext[XV][XV.cor2.2]{2.2}. Moreover, the
+$R^{q}j_{\ast}$ are concentrated on $Y$ if $q>0$, which is mapped
+isomorphically onto $S$ by $f$, and on the other hand
+$j_{\ast}(F|U)\xleftarrow{\sim}F$ by virtue of \hyperref[XVI.prop3.2]{3.2}. It follows that
+$(R^{p}f_{\ast})(R^{q}j_{\ast})=0$ if $p$ and $q>0$, and that
+$f_{\ast}(R^{q}j_{\ast})$ determines the sheaf $(R^{q}j_{\ast})$ if
+$q>0$, and finally $R^{p}f_{\ast}j_{\ast}(F|U)=R^{p}f_{\ast}(F)$.
+The spectral sequence therefore reduces to isomorphisms\pageoriginale
+$$
+f_{\ast}(R^{q}j_{\ast})(F|U)\xrightarrow{\sim}
+(R^{q+1}f_{\ast})(F)\quad\mbox{\rm if}\quad q>0{\quoi}.
+$$
+But $(R^{q}f_{\ast})(F)$ is computed fiber by fiber (\hyperrefext[XII][XII.cor5.2]{5.2}), hence
+is zero if $q\neq 0$, $2$, and is a sheaf locally isomorphic to
+$G$ if $q=2$, as follows easily from \hyperrefext[XII][XII.cor5.2]{5.2} and \hyperrefext[IX][IX.cor4.7]{4.7}. Hence
+$(R^{q}j_{\ast})(F|U)=0$ if $q\neq 1$, and is a sheaf locally
+isomorphic to $i^{\ast}(F)$ if $q=1$.
+
+The case $c>1$ is now easily treated by induction: let
+$(Y,X)$ be a smooth $S$-pair of codimension $c>1$. It is clear that,
+locally on $X$, one can find a subscheme $Z$ of $X$ of
+codimension 1 which contains $Y$ and which is smooth over $S$, so
+that one has a commutative diagram
+$$
+\xymatrix@=1.25cm{
+Y       \ar[rr]^{u} \ar[rd]_{i}&    & Z\ar[ld]^v            \\
+                  & X &,
+}
+$$
+where each pair is a smooth $S$-pair (one ought to call $(Y,Z,X)$ a % source misprint: the French reads "où couple est" (a word, presumably "chaque", is missing)
+smooth $S$-triple), where the codimension of $(Z,X)$ is $1$, and that of
+$(Y,Z)$ is $c-1$.
+
+Now one has the spectral sequence of composite functors
+$$
+(R^{p}u^{!})(R^{q}v^{!})F\Longrightarrow (R^{p+q}i^{!})F{\quoi}.
+$$
+By the induction hypothesis, $(R^{q}v^{!})F=0$ if $q\neq 2$ and is
+locally isomorphic to $v^{\ast}(F)$ if $q=2$, whence, again by the
+induction hypothesis applied to $(R^{q}v^{!})F$, that
+$(R^{p}u^{!})(R^{q}v^{!})F$ is zero if $(p,q)\neq
+(2c-2,2)$\pageoriginale and is locally isomorphic to
+$u^{\ast}w^{\ast}(F)$ if $(p,q)=(2c-2,2)$, whence immediately the % source misprint: w^{\ast} for v^{\ast} (no w is defined)
+result for $(R^{p+q}i^{!})F$, \cqfd
+
+\begin{enonce*}{Corollary 3.8}\etiquette[3.8]{XVI.cor3.8}
+Let $(Y,X)$ be a smooth $S$-pair of codimension $c$, $n$ a natural
+number prime to the residue characteristics of $X$, and let us set
+$$
+T_{Y/X}=\HH^{2c}_Y(\ZZ/n\ZZ){\quoi},
+$$
+which is a sheaf on $Y$ locally isomorphic (for the
+étale topology) to the sheaf $(\ZZ/n\ZZ)_Y$ by virtue of
+$(3.7)$. Let $F$ be an abelian sheaf on $X$, annihilated by $n$,
+satisfying the condition stated in $3.7$. Then one has (for the
+record) $\HH^{i}_Y(F)=0$ for $i\neq 2c$, and moreover one has a canonical
+isomorphism:
+$$
+\HH^{2c}_Y(F)\simeq i^{\ast}(F)\otimes T_{Y/X}{\quoi}.
+$$
+\end{enonce*}
+
+\noindent
+\emph{Proof}. One easily defines a canonical homomorphism
+$$
+\varphi:i^{\ast}(F)\otimes T_{Y/X}\longrightarrow \HH^{2c}_Y(F)
+$$
+\ie a homomorphism
+$$
+i^{\ast}(F)\longrightarrow
+\sheaf{\Hom}(\HH^{2c}_Y(\ZZ/n\ZZ),H^{2c}_Y(F)){\quoi},
+$$
+using the canonical homomorphism $F\rightarrow
+\sheaf{\Hom}(\ZZ/n\ZZ,F)$. It remains to prove that $\phi$ is % source misprint: \phi for \varphi
+an isomorphism, which one checks easily by following the proof
+given of \hyperref[XVI.thm3.7]{3.7}.
+
+\begin{enonce*}{Corollary 3.8.1}\etiquette[3.8.1]{XVI.cor3.8.1}
+Under the conditions of \hyperref[XVI.cor3.8]{3.8}, the formation of the
+$\HH^{i}_Y(F)$\pageoriginale commutes with every base change
+$S'\rightarrow S$.
+\end{enonce*}
+
+This is clear.
+
+\begin{enonce*}{Corollary 3.9}\etiquette[3.9]{XVI.cor3.9}
+(Absolute cohomological purity theorem). Let $X$ be a
+regular scheme, $Y$ a regular closed subprescheme of codimension $c$ at
+every point. Assume moreover that $X$ is locally of finite type
+over a perfect field $k$. Then, if $n$ is prime to the
+residue characteristics of $X$, one has
+$$
+\HH^{i}_Y(\ZZ/n\ZZ)=0\mbox{ if } i\neq 2c{\quoi},
+$$
+and $H^{2c}_Y(\ZZ/n\ZZ)$ is a sheaf on $Y$
+locally isomorphic (for the étale topology) to the constant sheaf
+$\ZZ/n\ZZ$). % source misprint: unmatched closing parenthesis
+\end{enonce*}
+
+This is a special case of \hyperref[XVI.thm3.7]{3.7}, taking into account that the hypothesis implies
+that $X$ and $Y$ are smooth over $k$.
+
+\begin{enonce*}[remark]{Remarks 3.10}\etiquette[3.10]{XVI.rems3.10}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One can in \hyperref[XVI.cor3.8]{3.8} make explicit the structure of the sheaf $T_{Y/X}$;
+one finds that it is canonically isomorphic to the sheaf
+$(𝛍_n)_Y^{\otimes -c}$, where $𝛍_n$
+denotes the sheaf of $n$-th roots of unity (locally
+isomorphic to the constant sheaf
+$\ZZ/n\ZZ$). The isomorphism in question is studied under
+the name of local \emph{fundamental class} of $Y$ in $X$, in the
+slightly more general situation of relative complete intersections,
+in Exp. XVIII devoted to duality.
+
+\item It\pageoriginale is very plausible that the conclusions of
+\hyperref[XVI.cor3.9]{3.9} and of \hyperref[XVI.rems3.10]{3.10} a) remain valid without
+postulating the existence of a base field $k$, at least when $X$
+is an ``excellent'' prescheme\nde{Work of Gabber XXX}. This is what will be established in any
+case in Exp. XIX when $X$ is of characteristic zero, using
+Hironaka's resolution of singularities. As we shall
+see in \SGA 5, one needs the ``absolute purity theorem''
+(as well as resolution of singularities) in particular in order to be able to
+establish the ``local duality formula'', (which itself is one
+of the major ingredients of the \textsc{Lefschetz-Verdier} formula).
+\end{enumerate}
+\end{enonce*}

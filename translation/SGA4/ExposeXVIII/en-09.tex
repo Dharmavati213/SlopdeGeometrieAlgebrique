@@ -1,0 +1,906 @@
+\subsection{The functor $Rf^{!}$}\etiquette[3.1]{XVIII.sec3.1}
+
+We shall need a variant of the canonical flasque resolutions.
+
+\begin{enonce*}{Lemma 3.1.1}\etiquette[3.1.1]{XVIII.lem3.1.1}
+Let $X$ be a coherent scheme (\ie quasi-compact quasi-separated). The
+functor $\varinjlim$ induces an equivalence between the category of
+Ind-objects of the category of constructible sheaves of sets (\resp of
+groups, \resp of abelian groups) and the category of
+sheaves of sets (\resp of Ind-finite groups, \resp abelian torsion sheaves).
+\end{enonce*}
+
+Follows from \hyperrefext[IX][IX.cor2.7.2]{2.7.2} and \hyperrefext[IX][IX.cor2.7.3]{2.7.3}.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[3.1.2]{XVIII.subsubsec3.1.2}
+Let $\Ff$ be an abelian torsion sheaf on a scheme $X$,
+a filtered inductive limit of constructible sheaves
+$(\Ff_{i})_{i\in I}$, and $X_{0}$ a conservative set of
+points of $X$. One defines the \emph{modified canonical flasque
+resolution} of $\mathcal{F}$ by the formula
+$$
+C^{\ast}_{\ell}(\Ff)=\varinjlim_{i}C^{\ast}(\Ff_{i}){\quoi},
+$$ where the $C^{\ast}(\Ff_{i})$ are the canonical flasque resolutions
+of \hyperrefext[XVII][XVII.def4.2.2]{4.2.2}. By \hyperref[XVIII.lem3.1.1]{3.1.1}, for $X$
+coherent, this definition does not depend on the choice of the $\Ff_{i}$. It
+moreover commutes with localization; this fact makes it possible to define
+$C^{\ast}_{\ell}(\Ff)$ by globalization for $\Ff$ a
+torsion sheaf on an arbitrary scheme $X$, not necessarily coherent.
+
+\emph{The complex $C^{\ast}_{\ell}(\Ff)$ is a resolution of
+$\Ff$, functorial in $\Ff$, whose formation
+commutes with localization and with filtered inductive limits; the
+functors $C^{n}_{\ell}$ are exact.}
+
+It follows that for a sheaf of rings $\mathcal{A}$ on $X$,
+the functors $C^{n}_{\ell}$ transform $\mathcal{A}$-Modules into
+$\mathcal{A}$-Modules; they likewise transform torsion sheaves
+into torsion sheaves. It is well known that
+
+\begin{enonce*}{Lemma 3.1.3}\etiquette[3.1.3]{XVIII.lem3.1.3}
+Let\pageoriginale $\mathcal{A}$ be an abelian $\sheaf{\mathcal{U}}$-category
+having a small generating set and such that the inductive limits
+indexed by a small filtered ordered set are
+representable in $\mathcal{A}$, and are exact. For a
+functor $F$ from $\mathcal{A}^{\circ}$ to $(\Ens)$ to be representable, it
+is necessary and sufficient that it transform small inductive limits
+(arbitrary ones) into projective limits.
+\end{enonce*}
+
+\Cf e.g. \SGA 4 I 8.12.5, where one assumes neither that $\mathcal{A}$
+is abelian nor that the filtered $\varinjlim$ are exact.
+
+One will apply this lemma to the category $\Mod(X,\mathcal{A})$ of
+sheaves of modules on a ringed site $(X,\mathcal{A})$. In this special
+case, if the functor $F$ is represented by the sheaf
+$ℱ$, one has
+\begin{equation*}
+ℱ(U)=F(\mathcal{A}_{U}){\quoi}.\tag{3.1.3.1}
+\end{equation*}\etiquette[3.1.3.1]{XVIII.eq3.1.3.1}
+
+This description of $ℱ$ allows a direct verification of
+\hyperref[XVIII.lem3.1.3]{3.1.3} in the case considered.
+
+Recall that if $f:X\rightarrow S$ is a compactifiable morphism
+(\hyperrefext[XVII][XVII.subsec3.2]{3.2}.), then $S$ is quasi-compact quasi-separated (sic), and the
+dimension of the fibers of $f$ is bounded.
+
+\begin{enonce*}{Theorem 3.1.4}\etiquette[3.1.4]{XVIII.thm3.1.4}
+Let $f:X\rightarrow S$ be a compactifiable morphism and $\mathcal{A}$
+a sheaf of torsion rings on $S$. Then the functor
+\begin{equation*}
+Rf_{!}:D(X,f^{\ast}\mathcal{A})\longrightarrow D(S,\mathcal{A})\tag{3.1.4.1}
+\end{equation*}\etiquette[3.1.4.1]{XVIII.eq3.1.4.1}%
+admits a partial right adjoint
+\begin{equation*}
+Rf^{!}:D^{+}(S,\mathcal{A})\longrightarrow D^{+}(X,f^{\ast}\mathcal{A}):\tag{3.1.4.2}
+\end{equation*}\etiquette[3.1.4.2]{XVIII.eq3.1.4.2}%
+for $K\in \Ob D(X,f^{\ast}\mathcal{A})$ and $L\in \Ob
+D^{+}(S,\mathcal{A})$, one has a functorial isomorphism
+\begin{equation*}
+\Hom(Rf_{!}K,L)\simeq \Hom(K,Rf^{!}L){\quoi}.\tag{3.1.4.3}
+\end{equation*}\etiquette[3.1.4.3]{XVIII.eq3.1.4.3}%
+Endowed with the translation morphism making the diagram
+\begin{equation*}
+\vcenter{
+\xymatrix{
+  \Hom(Rf_!(K[1]),L)
+  \ar@{<->}[d]_{\text{\rotatebox{90}{$\backsim$}}}\ar@{<->}[r]^-{\sim}&
+  \Hom(K[1],Rf^{!}L)\ar@{-}[r]^-\sim&
+\Hom(K,(Rf^{!}L)[-1])\ar@{<->}[d]^{\text{\rotatebox{90}{$\backsim$}}}\\
+\Hom((Rf_!K)[1],L)\ar@{-}[r]^-\sim & \Hom(Rf_!K,L[-1] % source misprint: closing parenthesis missing in \Hom(Rf_!K,L[-1] (3.1.4.4)
+\ar@{<->}[r]^-{\sim}_-{\txt{\rm adj.}} & \Hom(K,Rf^{!}(L[-1])),
+}}\tag{3.1.4.4}
+\end{equation*}\etiquette[3.1.4.4]{XVIII.eq3.1.4.4}%
+commutative, this\pageoriginale functor $Rf^{!}$ is a triangulated functor.
+\end{enonce*}
+
+N.B. The notation $Rf^{!}$ is abusive in that $Rf^{!}$ is in
+general not the derived functor of a functor $f^{!}$.
+
+\noindent
+\emph{Proof} Let $d$ be an integer such that every fiber of $f$
+is of dimension $<d$, and let us choose a compactification
+$$
+\xymatrix@R=1.25cm@C=1.5cm{
+X \ar@{^{(}->}[r]^{j} \ar[d]_{f}& \bar{X}\ar[ld]^{\bar{f}}\\
+S.
+}
+$$
+
+If $K$ is a complex of $f^{\ast}\mathcal{A}$-Modules on $X$, one has
+$$
+Rf_{!}K\simeq R\bar{f}_{\ast}(j_{!}K){\quoi}.
+$$
+
+For every sheaf $F$ on $X$, the components $F^{i}$ of the complex
+$\tau_{\leq 2d}C^\ast_{\ell}j_{!}F$ satisfy
+\begin{equation*}
+R^{k}\bar{f}_{\ast}F^{i}=0\quad \text{\rm for}\quad k>0{\quoi}.\tag{3.1.4.5}
+\end{equation*}\etiquette[3.1.4.5]{XVIII.eq3.1.4.5}%
+Indeed, for $i\neq 2d$, $F^{i}$ is an inductive limit of flasque
+sheaves, and for $i=2d$ and $k>0$, one has (\hyperrefext[XVII][XVII.cor5.2.8.1]{5.2.8.1})
+$$
+R^{k}\bar{f}_{\ast}F^{2d}=R^{k+2d}f_{!}F=0{\quoi}.
+$$
+
+The simple complex associated to the double complex given by the truncated
+modified canonical flasque resolution of $K$ is a resolution of $K$. By virtue
+of \eqhyperref[XVIII.eq3.1.4.5]{3.1.4.5}, one therefore has (notation of \hyperrefext[XVII][XVII.subsubsec1.1.15]{1.1.15})
+\begin{equation*}
+R\bar{f}_{\ast}(j_{!}K)\xleftarrow{\sim} \bar{f}_{\ast}\tau''_{\leq
+2d} C^{\ast}_{\ell}j_{!}K{\quoi}.\tag{3.1.4.6}
+\end{equation*}\etiquette[3.1.4.6]{XVIII.eq3.1.4.6}
+
+Let us denote by $f^{\bigdot}_{!}$ the functor from sheaves of modules
+on $X$ to\pageoriginale complexes of sheaves on $S$ defined
+by
+\begin{equation*}
+f^{\bigdot}_{!}(F)=\bar{f}_{\ast}\tau_{\leq
+2d}C^{\ast}_{\ell}j_{!}F{\quoi}.\tag{3.1.4.7}
+\end{equation*}\etiquette[3.1.4.7]{XVIII.eq3.1.4.7}
+
+\begin{enonce*}{Lemma 3.1.4.8}\etiquette[3.1.4.8]{XVIII.lem3.1.4.8}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The functors $f^{i}_{!}$ are exact and commute with filtered inductive
+limits; one has $f^{i}_{!}=0$ for $i\not\in[0,2d]$.
+
+\item The functor $f^{\bigdot}_{!}$, being bounded with exact
+components, is derived \emph{(\hyperrefext[XVII][XVII.prop1.2.10]{1.2.10})} trivially into
+$Rf^{\bigdot}_{!}$ or simply
+$f^{\bigdot}_{!}:D(X,f^{\ast}\mathcal{A})\rightarrow
+D(S,\mathcal{A})$. The arrow \eqhyperref[XVIII.eq3.1.4.6]{3.1.4.6} is an isomorphism of
+functors
+$$
+Rf^{\bigdot}_{!}\xrightarrow{\sim} Rf_{!}{\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+The functors $C^{i}_{\ell}$ are exact and commute with filtered inductive
+limits (\hyperref[XVIII.subsubsec3.1.2]{3.1.2}). They transform
+every sheaf into an acyclic sheaf. The functors $\bar{f}_{\ast}$
+and $j_{!}$ commute with filtered inductive limits. One deduces that
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the functors $\bar{f}_{\ast}C^{i}_{\ell}j_{!}$, hence also the
+functors $f^{i}_{!}$, commute with filtered inductive limits;
+
+\item for $i<2d$, the functors
+$f^{i}_{!}=\bar{f}_{\ast}C^{i}_{\ell}j_{!}$ are exact. For $i=2d$,
+one verifies that $f^{i}_{!}$ is exact by \eqhyperref[XVIII.eq3.1.4.5]{3.1.4.5}.
+\end{enumerate}
+
+The remaining assertions of \hyperref[XVIII.lem3.1.4.8]{3.1.4.8} are trivial.
+
+\begin{enonce*}[remark]{Remark 3.1.4.9}\etiquette[3.1.4.9]{XVIII.rem3.1.4.9}
+The definition of $f^{\bigdot}_{!}$ is independent of the sheaf
+of rings $\mathcal{A}$, and keeps a meaning for every abelian
+sheaf. Assertion \hyperref[XVIII.lem3.1.4.8]{3.1.4.8} (i) remains valid in the
+categories of abelian torsion sheaves on $X$ and $S$.
+\end{enonce*}
+
+By \hyperref[XVIII.lem3.1.4.8]{3.1.4.8} and \hyperref[XVIII.lem3.1.3]{3.1.3}, the functor
+$$
+f^{i}_{!}:\Mod(X,f^{\ast}\mathcal{A})\longrightarrow
+\Mod(S,\mathcal{A})
+$$
+has a right adjoint $f^{!}_{i}$; since $f^{i}_{!}$ is exact,
+$f^{!}_{i}$ transforms injectives into injectives.
+
+With the sign convention (\hyperrefext[XVII][XVII.subsubsec1.1.12]{1.1.12}), the functors $f^{!}_{i}$
+form a complex of left exact functors, zero in cohomological
+degree $n\not\in [-2d,0]$:
+\begin{equation*}
+f^{!}_{\bigdot}:\Mod(S,\mathcal{A})\longrightarrow
+C^{b}(X,f^{\ast}\mathcal{A}){\quoi}.\tag{3.1.4.10}
+\end{equation*}\etiquette[3.1.4.10]{XVIII.eq3.1.4.10}
+
+The\pageoriginale functor $f^{!}_{\bigdot}$ is derived
+(\hyperrefext[XVII][XVII.prop1.2.10]{1.2.10}) into a triangulated functor
+\begin{equation*}
+Rf^{!}:D^{+}(S,\mathcal{A})\longrightarrow
+D^{+}(X,f^{\ast}\mathcal{A}){\quoi},\tag{3.1.4.11}
+\end{equation*}\etiquette[3.1.4.11]{XVIII.eq3.1.4.11}%
+right adjoint to the functor $Rf_{!}$
+$(=Rf^{\bigdot}_{!}=Lf^{\bigdot}_{!})$ (``trivial duality
+formula''). More precisely, if $I\in \Ob C^{+}(S,\mathcal{A})$
+is a complex of injective sheaves of $\mathcal{A}$-modules, the
+$\mathcal{A}$-modules $f^{!}_{i} I^{n}$ are injective, and one has
+an isomorphism of triple complexes (\hyperrefext[XVII][XVII.subsubsec1.1.12]{1.1.12})
+\begin{equation*}
+\Hom^{\bigdot}(f^{\bigdot}_{!}K, I)\xrightarrow{\sim}
+\Hom^{\bigdot}(K,f^{!}_{\bigdot}I){\quoi}.\tag{3.1.4.12}
+\end{equation*}\etiquette[3.1.4.12]{XVIII.eq3.1.4.12}%
+Passing to the $H^{0}$ of the associated simple complex (computed by products),
+one obtains the adjunction statement. The verification of the
+compatibility \eqhyperref[XVIII.eq3.1.4.4]{3.1.4.4} is left to the reader.
+
+\begin{enonce*}[remark]{Remark 3.1.5}\etiquette[3.1.5]{XVIII.rem3.1.5}
+Suppose that the functor $Rf^{!}$ is of finite cohomological
+amplitude. By \hyperrefext[XVII][XVII.prop1.2.10]{1.2.10} the functor $f^{!}_{\bigdot}$ then admits
+a derived functor
+\begin{equation*}
+Rf^{!}:D(S,\mathcal{A})\longrightarrow D(X,\mathcal{A}){\quoi}.\tag{3.1.5.1}
+\end{equation*}\etiquette[3.1.5.1]{XVIII.eq3.1.5.1}%
+This derived functor is still right adjoint to the functor $Rf_{!}$
+\eqhyperref[XVIII.eq3.1.4.1]{3.1.4.1}. Indeed, one has
+\begin{align*}
+& \Hom_{D(S)}(Rf_{!}K,L)\simeq
+\varinjlim_{L\xrightarrow{\sim}L'}\Hom_{K(S)}(f^{\bigdot}_{!}K,L')\simeq
+\varinjlim_{\substack{K'\xrightarrow{\sim}K\\ L\xrightarrow{\sim}
+L'}}\Hom_{K(S)} (f^{\bigdot}_{!}K', L')\\
+& \Hom_{D(X)}(K,Rf^{!}L)\simeq
+\varinjlim_{K'\xrightarrow{\sim}K}\Hom_{K(X)}(K',Rf^{!}L)\simeq
+\varinjlim_{\substack{K'\xrightarrow{\sim}K\\
+L\xrightarrow{\sim}L'}}\Hom_{K(X)}(K', f^{!}_{\bigdot}L')
+\end{align*}
+and, by adjunction,
+$$
+\Hom_{K(S)}(f^{\bigdot}_{!}K',L')=H^{0}\Hom(f^{\bigdot}_{!}K',L')\simeq
+H^{0}\Hom(K',f^{!}_{\bigdot}L')=\Hom_{K(X)}(K',L'){\quoi}. % source misprint: \Hom_{K(X)}(K',L') for \Hom_{K(X)}(K',f^{!}_{\bigdot}L') (3.1.5)
+$$
+\end{enonce*}
+
+\begin{enonce*}{Definition 3.1.6}\etiquette[3.1.6]{XVIII.def3.1.6}
+The triangulated functor
+$$
+Rf^{!}:D^{+}(S,\mathcal{A})\longrightarrow
+D^{+}(X,f^{\ast}\mathcal{A})
+$$
+(or,\pageoriginale under the hypotheses of \hyperref[XVIII.rem3.1.5]{3.1.5},
+$$
+Rf^{!}:D(S,\mathcal{A})\longrightarrow
+D(X,f^{\ast}\mathcal{A})){\quoi},
+$$
+right adjoint to the functor $Rf_{!}$ \eqhyperref[XVIII.eq3.1.4.1]{3.1.4.1} is called the
+\emph{extraordinary inverse image functor.}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.1.7}\etiquette[3.1.7]{XVIII.prop3.1.7}
+Suppose the compactifiable morphism $f:X\rightarrow S$ is of relative
+dimension $\leq d$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $L\in \Ob D^{+}(S,\mathcal{A})$ satisfies $H^{i}(L)=0$ for
+$i\leq k$, then $H^{i}Rf^{!}L=0$ for $i\leq k-2d$.
+
+\item For $L\in \Ob D^{b}(S,\mathcal{A})$, one has
+$$
+\dim \inj (Rf^{!}L)\leq \dim \inj (L){\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+The functor $Rf^{!}$ is the right derived functor of
+$f^{!}_{\bigdot}:\Mod(S,\mathcal{A})\rightarrow
+C^{b}\Mod(X,f^{\ast}\mathcal{A})$. Assertion (i) follows from the fact that
+$(f^{!}_{\bigdot})^{i}=0$ for $i<-2d$, and assertion (ii) follows from
+the fact that $(f^{!}_{\bigdot})^{i}=0$ for $i>0$, and that the functors
+$f^{!}_{i}$ transform injectives into injectives.
+
+\begin{enonce*}{Proposition 3.1.8}\etiquette[3.1.8]{XVIII.prop3.1.8}
+Let $f:X\rightarrow S$ be a quasi-finite compactifiable morphism.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The functor $f_{!}:\Mod(X,f^{\ast}\mathcal{A})\rightarrow
+\Mod(S,\mathcal{A})$ admits a right adjoint
+$f^{!}:\Mod(S,\mathcal{A})\rightarrow \Mod(X,f^{\ast}\mathcal{A})$, and
+$Rf^{!}$ is the derived functor of the functor $f^{!}$.
+
+\item If $f$ is a closed immersion, then $f^{!}$ is the functor
+``sections with support in $X$''.
+
+\item If $f$ is étale, then $f^{!}$ is identified with the functor
+$f^{\ast}$, with
+$$
+\Tr_{f}:f_{!}f^{\ast}F\longrightarrow F
+$$
+as adjunction morphism.
+\end{enumerate}
+\end{enonce*}
+
+Assertion (i) follows at once from the special case $d=0$ of the
+proof of \hyperref[XVIII.thm3.1.4]{3.1.4}: one has $f^{\bigdot}_{!}=f_{!}$ and
+$f^{!}_{\bigdot}=f^{!}$. Equivalently, the existence of an
+adjoint functor $f^{!}$ follows from \hyperref[XVIII.lem3.1.3]{3.1.3} and from the fact that $f_{!}$
+is\pageoriginale exact and commutes with filtered inductive limits;
+the adjunction $(f_{!},Rf^{!})$ is a ``trivial duality
+formula''.
+
+Assertion (ii) is clear, and (iii) is \hyperrefext[XVII][XVII.prop6.2.11]{6.2.11}.
+
+\setcounter{subsubsection}{8}
+\subsubsection{}\etiquette[3.1.9]{XVIII.subsubsec3.1.9}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $\mathcal{A}$
+a sheaf of torsion rings on $S$, and let us ring $X$ by the inverse
+image of $\mathcal{A}$. Let $K\in \Ob
+D^{-}(X,f^{\ast}\mathcal{A})$, $L\in \Ob D^{+}(X,f^{\ast}\mathcal{A})$
+and let us represent $L$ by a bounded below complex of injective
+sheaves, so that
+$$
+R\Hhom(K,L)\simeq \Hhom(K,L){\quoi}.
+$$
+The complex $\Hhom(K,L)$ has flasque components, and therefore
+\begin{equation*}
+Rf_{\ast}R\Hhom(K,L)\simeq f_{\ast}\Hhom(K,L){\quoi}.\tag{3.1.9.1}
+\end{equation*}\etiquette[3.1.9.1]{XVIII.eq3.1.9.1}%
+Let us choose a compactification of $f$ and an integer $d$ as in the
+proof of \hyperref[XVIII.thm3.1.4]{3.1.4}, whence a functor
+$f^{\bigdot}_{!}$ \eqhyperref[XVIII.eq3.1.4.7]{3.1.4.7}.
+\begin{equation*}
+\vcenter{
+\xymatrix@C=1.5cm@R=.5cm{
+X_V \ar[rr]^{k_X} \ar@{^{(}->}[rd]_{j_V} \ar[ddd]^{f_V}&      & X\ar[ddd]^{f} \ar@{^{(}->}[rd]^{j}         \\
+    & \bar{X}_V \ar[ldd]^{\bar{f}_V} \ar[rr]_(.3){k_{\bar{X}}}   &   & \bar{X} \ar[ldd]_{\bar{f}}\\
+    &         &        &\\
+V  \ar[rr]^{k} &      & S.
+}}\tag{3.1.9.2}
+\end{equation*}\etiquette[3.1.9.2]{XVIII.eq3.1.9.2}
+
+
+For every $V\in \Ob S_{\text{\rm et}}$, one has an isomorphism\nde{This
+morphism is given by the construction of \hyperrefext[XVII][XVII.rem4.2.6]{4.2.6}, but there is
+no reason for it to be an isomorphism if one has not previously
+made coherent choices of points on the topoi considered. For this to
+be the case, the
+square that occurs in \hyperrefext[XVII][XVII.rem4.2.6]{4.2.6} must be in some sense
+cartesian. More precisely, one should here fix a family of points
+$(p)_{p\in P}$
+of the topos $S_{\text{\rm et}}$ and, for every $V\in \Ob S_{\text{\rm et}}$, one
+considers the modified canonical flasque resolution using the family of
+points associated by the correspondence of \hyperrefext[IV][IV.subsec6.7]{6.7}
+to the pairs $(p,\xi)$ where $p\in P$ and $\xi\in V_p$.}
+\begin{equation*}
+k^{\ast}f^{\bigdot}_{!}\xrightarrow{\sim}
+f^{\bigdot}_{V!}k^{\ast}_{X}{\quoi},\tag{3.1.9.3}
+\end{equation*}\etiquette[3.1.9.3]{XVIII.eq3.1.9.3}%
+so that
+\begin{equation*}
+\Hhom^{\bigdot}(f^{\bigdot}_{!}K,f^{\bigdot}_{!}L)(V)\simeq
+\Hhom^{\bigdot}(f^{\bigdot}_{V!}(k^{\ast}_{X}K),f^{\bigdot}_{V!}(k^{\ast}_{X}L)){\quoi}.
+\end{equation*}%
+The functoriality of $f^{\bigdot}_{V!}$ provides us with
+$$
+\Hhom^{\bigdot}(K,L)(X_{V})=\Hom^{\bigdot}(k^{\ast}_{X}K,k^{\ast}_{X}L)\longrightarrow
+\Hom^{\bigdot}(f^{\bigdot}_{V!}(k^{\ast}_{X}K),f^{\bigdot}_{V!}(k^{\ast}_{X}L)){\quoi},
+$$
+whence an arrow, at the level of complexes,
+\begin{equation*}
+f_{\ast}\Hhom^{\bigdot}(K,L)\longrightarrow
+\Hhom^{\bigdot}(f^{\bigdot}_{!}K,f^{\bigdot}_{!}L){\quoi}.\tag{3.1.9.4}
+\end{equation*}\etiquette[3.1.9.4]{XVIII.eq3.1.9.4}
+
+By\pageoriginale \eqhyperref[XVIII.eq3.1.9.1]{3.1.9.1}, this arrow is derived into
+\begin{equation*}
+Rf_{\ast}R\Hhom(K,L)\longrightarrow
+R\Hhom(Rf_{!}K,Rf_{!}L){\quoi}.\tag{3.1.9.5}
+\end{equation*}\etiquette[3.1.9.5]{XVIII.eq3.1.9.5}
+
+Now let $K\in \Ob D^{-}(X,\mathcal{A})$ and $L\in \Ob
+D^{+}(S,\mathcal{A})$. The adjunction arrow from $Rf_{!}Rf^{!}L$ to
+$L$ and \eqhyperref[XVIII.eq3.1.9.4]{3.1.9.4} provide a composite arrow
+$$
+Rf_{\ast}R\Hhom(K,Rf^{!}L)\longrightarrow R\Hhom(Rf_{!}K,
+Rf_{!}Rf^{!}L)\longrightarrow R\Hhom(Rf_{!}K,L){\quoi},
+$$
+the local form on $S$ of the adjunction isomorphism:
+\begin{equation*}
+Rf_{\ast}R\Hhom(K,Rf^{!}L)\longrightarrow
+R\Hhom(Rf_{!}K,L){\quoi}.\tag{3.1.9.6}
+\end{equation*}\etiquette[3.1.9.6]{XVIII.eq3.1.9.6}
+
+\begin{enonce*}{Proposition 3.1.10}\etiquette[3.1.10]{XVIII.prop3.1.10}
+The arrow \hyperref[XVIII.eq3.1.9.6]{3.1.9.6} is an isomorphism.
+\end{enonce*}
+
+Let $V\in \Ob S_{\text{\rm et}}$ and let us take up again the notation of
+\eqhyperref[XVIII.eq3.1.9.2]{3.1.9.2}. The (``transitivity'') isomorphism
+$$
+k_{!}Rf_{V!}\simeq Rf_{!}k_{X!}{\quoi},
+$$
+whose existence is the root of the theory of the functor $Rf_{!}$,
+transposes into a \emph{localization isomorphism} (\hyperref[XVIII.prop3.1.8]{3.1.8}. (iii))
+\begin{equation*}
+k^{\ast}_{X}Rf^{!}\simeq Rf^{!}_{V}k^{\ast}{\quoi},\tag{3.1.10.1}
+\end{equation*}\etiquette[3.1.10.1]{XVIII.eq3.1.10.1}%
+represented at the level of complexes by a morphism
+$$
+k^{\ast}_{X}f^{!}_{\bigdot}\longrightarrow f^{!}_{V\bigdot}k^{\ast}{\quoi}.
+$$
+
+To verify that \eqhyperref[XVIII.eq3.1.9.6]{3.1.9.6} is an isomorphism, it suffices to verify
+that for every $V\in \Ob S_{\text{\rm et}}$, \eqhyperref[XVIII.eq3.1.9.6]{3.1.9.6} induces an
+isomorphism
+\begin{align*}
+\Hom &(k^{\ast}_{X}K,k^{\ast}_{X}Rf^{!}L)\simeq
+ H^{0}(V,Rf_{\ast}R\Hhom (K,Rf^{!}L))\tag{3.1.10.2}\\
+& \longrightarrow H^{0}(V,R\Hom(Rf_{!}K,L))\simeq
+ \Hhom(k^{\ast}Rf_{!}K,k^{\ast}L)
+\end{align*}\etiquette[3.1.10.2]{XVIII.eq3.1.10.2}
+
+For $V=X$, this is none other than \eqhyperref[XVIII.eq3.1.4.3]{3.1.4.3}. The general case follows % source misprint: $V=X$ for $V=S$ (V runs over S_et; for V=S, 3.1.10.2 is 3.1.4.3) (proof of 3.1.10)
+from it via the following compatibility, \emph{which the writer has not verified}:
+
+\begin{enonce*}{Lemma 3.1.10.3}\etiquette[3.1.10.3]{XVIII.lem3.1.10.3}
+The\pageoriginale diagram
+$$
+\xymatrix@C=2.5cm@R=1.5cm{
+\Hom(k^{\ast}_XK, k^{\ast}_XRf^{!}L)
+\ar[r]^{\scriptstyle{(3.1.10.2)}} \ar[d]^{\scriptstyle{(3.1.10.1)}}_{\text{\rotatebox{90}{$\backsim$}}}&
+\Hom(k^{\ast}Rf_!K,k^{\ast}L) \ar[d]^{\txt{\rm (localization)}}_{\text{\rotatebox{90}{$\backsim$}}}\\
+\Hom(k^{\ast}_X,K, Rf^{!}_Vk^{\ast}_XL) % source misprint: stray comma in \Hom(k^{\ast}_X,K, ...) (3.1.10.3)
+\ar@{<->}[r]^{\scriptstyle{\rm{(3.1.4.3\; on\; V)}}}_{\sim}& \Hom(Rf_!k^{\ast}K,k^{\ast}L)
+}
+$$
+is commutative.
+\end{enonce*}
+
+\setcounter{subsubsection}{10}
+\subsubsection{}\etiquette[3.1.11]{XVIII.subsubsec3.1.11}
+Let there be given a cartesian square
+\begin{equation*}
+\vcenter{
+\xymatrix@C=2cm@R=1.5cm{
+X' \ar[r]^{g'}\ar[d]^{f'}& X\ar[d]^{f}\\
+S' \ar[r]^{g} & S,
+}}\tag{3.1.11.1}
+\end{equation*}\etiquette[3.1.11.1]{XVIII.eq3.1.11.1}%
+with $f$ compactifiable, $\mathcal{A}$ a sheaf of torsion rings on
+$S$, $\mathcal{B}$ a sheaf of torsion rings on
+$S'$ and $M$ a complex of
+$(f^{\ast}\mathcal{A},\mathcal{B})$-bimodules, bounded above. One then has,
+at the level of complexes, a morphism of functors in $K$ $(K\in \Ob
+C(X,f^{\ast}\mathcal{A}))$
+\begin{equation*}
+M\otimes_{\mathcal{A}}g^{\ast}f^{\bigdot}_{!}K\longrightarrow
+f'_{!}{}^{\bigdot}
+({f'}^{\ast}M\otimes_{\mathcal{A}}{g'}^{\ast}K){\quoi},\tag{3.1.11.2}
+\end{equation*}\etiquette[3.1.11.2]{XVIII.eq3.1.11.2}%
+which transposes into a morphism of functors in $L$ $(L\in \Ob
+C(S',\mathcal{B}))$
+\begin{equation*}
+g'_{\ast}\Hhom_{\mathcal{B}}({f'}^{\ast}M,f'_{\bigdot}{}^{!}L)\longrightarrow
+f^{!}_{\bigdot}g_\ast\Hhom_{\mathcal{B}}(M,L){\quoi}.\tag{3.1.11.3}
+\end{equation*}\etiquette[3.1.11.3]{XVIII.eq3.1.11.3}
+
+This morphism is derived into a morphism of functors in $L$, from $D^{+}$
+$(S',\mathcal{B})$ to $D^{+}(X,f^{\ast}\mathcal{A})$:
+\begin{equation*}
+Rg'_{\ast}R\Hhom_{\mathcal{B}}({f'}^{\ast}M,Rf'{}^{!}L)\longrightarrow
+Rf^{!}Rg_{\ast}R\Hom_{\mathcal{B}}(M,L){\quoi},\tag{3.1.11.4}
+\end{equation*}\etiquette[3.1.11.4]{XVIII.eq3.1.11.4}%
+which makes commutative the following diagram, where $K\in \Ob
+D^{-}(X,f^{\ast}\mathcal{A})$ and $L\in \Ob D^{+}(S',\mathcal{B})$:
+$$
+\xymatrix{
+\scriptscriptstyle{\Hom(K,Rg'_{\ast} R\Hhom_{\Bb}(f'^{\ast}M,Rf'^{!}L))}
+\ar@{<->}[d] \ar[r]^{\text{\ding{172}}} &
+\scriptscriptstyle{\Hom(K,Rf^{!}Rg_{\ast}R\Hhom_{\Bb}(M,L))}
+\ar@{<->}[r]_{{\scriptscriptstyle{\rm adj}}}& \scriptscriptstyle{\Hom(Rf_!K, Rg_{\ast}
+R\Hhom_{\Bb}(M,L))}\ar@{<->}[d]\\
+\scriptscriptstyle{\Hom(g'^{\ast}K,R\Hhom_{\Bb}(f'^{\ast} M, Rf'^{!}L)}\ar@{<->}[d]
+& &  \scriptscriptstyle{\Hom(g^{\ast}Rf_! K, R\Hhom_{\Bb} (M,L))} \ar@{<->}[d]\\
+\scriptscriptstyle{\Hom(f'^{\ast}M\otimes_{\Aa}g'^{\ast}K,
+Rf'^{!}L)} \ar@{<->}[r]_{\scriptscriptstyle{\rm adj}}& \scriptscriptstyle{\Hom(Rf'^{\cdot}_!(f'^{\ast}M\otimes^{L}_\Aa
+g'^{\ast}K),L)}
+\ar[r]^{\text{\ding{173}}} &
+\scriptscriptstyle{\Hom_{\Bb}(M\mathop{\otimes}^{\LL}_\Aa g^{\ast}Rf_!K, L)}.
+}
+$$
+
+In\pageoriginale this diagram, \ding{173} (deduced from the arrow
+\hyperrefext[XVII][XVII.eq5.2.2.1]{5.2.2.1}) is an isomorphism (\hyperrefext[XVII][XVII.thm5.2.6]{5.2.6}). The
+arrow \ding{172}
+is therefore an isomorphism whatever $K$ may be, and this implies that
+\eqhyperref[XVIII.eq3.1.11.4]{3.1.11.4} is an isomorphism.
+
+The base change theorem for a proper morphism therefore
+transposes into the
+
+\begin{enonce*}{Proposition 3.1.12}\etiquette[3.1.12]{XVIII.prop3.1.12}
+The arrow \eqhyperref[XVIII.eq3.1.11.4]{3.1.11.4} is an isomorphism.
+\end{enonce*}
+
+This isomorphism is called \emph{the induction isomorphism}.
+
+Here are 3 special cases of it.
+
+\begin{enonce*}{Corollary 3.1.12.1}\etiquette[3.1.12.1]{XVIII.cor3.1.12.1}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $\mathcal{A}$
+and $\mathcal{B}$ two sheaves of torsion rings on $S$, and
+$\varphi:\mathcal{A}\rightarrow \mathcal{B}$ a
+homomorphism. Let us denote by $\rho$ the restriction of scalars from
+$\mathcal{B}$ to $\mathcal{A}$. One then has, for $K\in \Ob
+D^{+}(S,\mathcal{B})$
+$$
+\rho Rf^{!}K\xrightarrow{\sim} Rf^{!}(\rho K){\quoi}.
+$$
+\end{enonce*}
+
+It suffices in \eqhyperref[XVIII.eq3.1.11.3]{3.1.11.3} to take $S=S'$, $X=X'$,
+$\mathcal{A}=\mathcal{A}$, $\mathcal{B}=\mathcal{B}$, $M=\mathcal{B}$.
+
+One therefore sees that the sheaf of rings plays a dummy role in the
+construction of $Rf^{!}$.
+
+\begin{enonce*}{Corollary 3.1.12.2}\etiquette[3.1.12.2]{XVIII.cor3.1.12.2}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $\mathcal{A}$
+a sheaf of torsion rings on $S$ and $K\in \Ob D^{-}$
+$(S,\mathcal{A})$, $L\in \Ob D^{+}(S,\mathcal{A})$. One has the \emph{induction
+formula}
+\begin{gather*}
+R\Hhom(f^{\ast}K,Rf^{!}L)\xrightarrow{\sim} Rf^{!}R\Hhom(K,L)\\
+(\text{\rm take } S=S', X=X'){\quoi}.
+\end{gather*}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.1.12.3}\etiquette[3.1.12.3]{XVIII.cor3.1.12.3}
+For every square \hyperref[XVIII.subsubsec3.1.11]{3.1.11}, and every $L\in \Ob D^{+}$
+$(S',\mathcal{A})$, one has
+\begin{gather*}
+Rg'_{\ast}R{f'}^{!}L\xrightarrow{\sim} Rf^{!}Rg_{\ast}L\\
+(\text{\rm take } \mathcal{B}=f^{\ast}\mathcal{A}=M){\quoi}.
+\end{gather*}
+\end{enonce*}
+
+\setcounter{subsubsection}{12}
+\subsubsection{}\etiquette[3.1.13]{XVIII.subsubsec3.1.13}
+For\pageoriginale a composite $gh$ of $S$-compactifiable morphisms
+$$
+X\xrightarrow{h}Y\xrightarrow{g}Z
+$$
+the composition isomorphism
+$$
+c_{g,h}:Rg_{!}Rh_{!}\xrightarrow{\sim} R(gh)_{!}
+$$
+transposes into a composition morphism\nde{The transposed morphism actually
+goes in the other direction, but this poses no problem since
+it is an isomorphism.}
+\begin{equation*}
+c^{!}_{g,h}:Rh^{!}Rg^{!}\xrightarrow{\sim} R(gh)^{!}\tag{3.1.13.1}
+\end{equation*}\etiquette[3.1.13.1]{XVIII.eq3.1.13.1}%
+satisfying the usual cocycle condition for a triple
+composite. In other words, the \emph{categories $D^{+}$
+$(X,f^{\ast}\mathcal{A})$ form the fibers of a fibered and
+cofibered category over the category whose objects are the $S$-schemes} $f:X\rightarrow
+S$, having as arrows the $S$-compactifiable morphisms, \emph{the direct
+image} (\resp \emph{inverse image}) \emph{functors being
+the functors} $Rf_{!}$ (\resp $Rf^{!}$). For every commutative square
+of compactifiable morphisms,
+$$
+\xymatrix@=1.75cm{
+X' \ar[r]_{g} \ar[d]^{f'}& X \ar[d]^{f}\\
+S' \ar[r]_{g'}& S,
+}
+$$
+one therefore has a cobase change morphism (\hyperrefext[XVII][XVII.prop2.1.3]{2.1.3})
+\begin{equation*}
+ch^{!}:Rf'_{!}Rg^{!}\longrightarrow Rg^{!} Rf_{!}{\quoi}.\tag{3.1.13.2}
+\end{equation*}\etiquette[3.1.13.2]{XVIII.eq3.1.13.2}
+
+\subsubsection{}\etiquette[3.1.14]{XVIII.subsubsec3.1.14}
+Let there be given a cartesian square
+$$
+\xymatrix@=1.75cm{
+X' \ar[r]^{g'} \ar[d]^{f'}& X \ar[d]^{f}\\
+S' \ar[r]^{g}& S,
+}
+$$
+with $f$ compactifiable, and let $\mathcal{A}$ be a sheaf of torsion rings
+on $S$. One rings $S'$, $X$ and $X'$ by the inverse
+images of $\mathcal{A}$, still denoted\pageoriginale
+by $\mathcal{A}$ by abuse of notation. The base change isomorphism
+\begin{equation*}
+g^{\ast}Rf_{!}\xrightarrow{\sim} Rf'_{!}{g'}^{\ast}\tag{3.1.14.1}
+\end{equation*}\etiquette[3.1.14.1]{XVIII.eq3.1.14.1}%
+makes it possible to regard the categories $D(S,\mathcal{A})$,
+$D(X,\mathcal{A})$, $D(S',\mathcal{A})$ and $D(X',\mathcal{A})$ as
+the fibers of a cofibered category over the category of the commutative
+diagram
+$$
+\xymatrix@C=2cm@R=1cm{
+X \ar[d]& X\ar[l]\ar[d]\\
+X & X\ar[l],
+}
+$$ % source misprint: all four vertices printed $X$ (for $S$, $X$, $S'$, $X'$) (3.1.14)
+the direct image functors being the functors $Rf_{!}$, $Rf'_{!}$,
+$g^{\ast}$ and ${g'}^{\ast}$ (sic). When one restricts to the
+categories $D^{+}$, one even obtains a fibered and cofibered category
+over this diagram, the direct image functors being the functors
+$Rf^{!}$, $R{f'}^{!}$, $Rg_{\ast}$ and $Rg'_{\ast}$ (sic). One
+deduces from it
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item a ``transitivity isomorphism''  $(\sic)$ for the
+``inverse image'' functors
+$$
+Rg_{\ast} Rf^{!}\xrightarrow{\sim} Rf^{!}Rg_{\ast}
+$$
+already obtained in \hyperref[XVIII.cor3.1.12.3]{3.1.12.3} (with the same definition by
+transposition of \eqhyperref[XVIII.eq3.1.14.1]{3.1.14.1}. % source misprint: parenthesis opened before ``with the same definition'' never closed (3.1.14 a))
+
+\item a ``base change morphism''  (\hyperrefext[XVII][XVII.prop2.1.3]{2.1.3})
+\begin{equation*}
+{g'}^{\ast}Rf^{!}\longrightarrow R{f'}^{!}g^{\ast}\tag{3.1.14.2}
+\end{equation*}\etiquette[3.1.14.2]{XVIII.eq3.1.14.2}%
+which, by \loccit, can be described in the following two ways:
+\end{enumerate}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item by adjunction, giving a morphism \eqhyperref[XVIII.eq3.1.14.2]{3.1.14.2} amounts to
+giving a morphism
+$$
+Rf'_{!}{g'}^{\ast}Rf^{!}\longrightarrow g^{\ast}{\quoi}.
+$$
+The base change theorem provides such a morphism as the
+composite
+$$
+Rf'_{!}{g'}^{\ast}Rf^{!}\xleftarrow{\sim}
+g^{\ast}Rf_{!}Rf^{!}\xrightarrow{g^{\ast}\ast \text{adj.}} g^{\ast}{\quoi}.
+$$
+
+\item by\pageoriginale adjunction, giving a morphism \eqhyperref[XVIII.eq3.1.14.2]{3.1.14.2}
+amounts to giving a morphism
+$$
+Rf^{!}\longrightarrow Rg'_{\ast}R{f'}^{!}g^{\ast}{\quoi}.
+$$
+The isomorphism (\hyperref[XVIII.cor3.1.12.3]{3.1.12.3}) provides such a morphism as the composite
+$$
+Rf^{!}\xrightarrow[Rf^{!}\ast \text{adj.}]{} Rf^{!}Rg_{\ast}
+g^{\ast}\xleftarrow{\sim} Rg'_{\ast}R{f'}^{!}g^{\ast}{\quoi}.
+$$
+\end{enumerate}
+
+By their interpretations in terms of fibered and
+cofibered category, it is clear that \emph{the morphisms} (\hyperref[XVIII.cor3.1.12.3]{3.1.12.3}),
+\eqhyperref[XVIII.eq3.1.13.2]{3.1.13.2} \emph{and} \eqhyperref[XVIII.eq3.1.14.2]{3.1.14.2} \emph{each satisfy two
+compatibilities of the type} \hyperrefext[XII][XII.prop4.4]{4.4} \emph{for $f$ or $g$ a composite of two
+morphisms\nde{These constructions can also be interpreted in the
+context of exchange structures and of crossed functors, \cf \cite{0}.}.}
+
+The results of general topology which follow will be used in the
+next no.
+
+\subsubsection{}\etiquette[3.1.15]{XVIII.subsubsec3.1.15}
+Let $f:X\rightarrow S$ be a morphism of sites. Let us denote by
+$\Gamma(f)$ the following site
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $\Gamma(f)$ is the category of triples
+$(U,V,\varphi)$ with
+$$
+U\in \Ob (X), V\in \Ob S,\quad \varphi\in \Hom
+(U,f^{\ast}V){\quoi}.
+$$
+
+\item A family of morphisms
+$(u_{i},v_{i}):(U_{i},V_{i},\varphi_{i})\rightarrow (U,V,\varphi)$ is
+covering if, in $X$, the morphisms $u_{i}:U_{i}\rightarrow U$
+cover $U$.
+\end{enumerate}
+
+One then has
+
+\paragraph{}\etiquette[3.1.15.1]{XVIII.par3.1.15.1}
+The functor from $\Gamma(f)$ to $X$ given by
+$$
+(U,V,\varphi)\longmapsto U
+$$
+is an equivalence of sites $\gamma:X\rightarrow \Gamma(f)$.
+
+\paragraph{}\etiquette[3.1.15.2]{XVIII.par3.1.15.2}
+The functor $f^{\ast}_{\Gamma}$ from $S$ to $\Gamma(f)$
+$$
+V\longmapsto (f^{\ast}V,V,\Id_{f^{\ast}V})
+$$
+is a morphism of sites, denoted $f_{\Gamma}:\Gamma(f)\rightarrow S$, or
+simply $f$ by abuse of notation. It satisfies
+$f_{\Gamma}\gamma\simeq f$. The functor $f^{\ast}_{\Gamma}$ admits a
+left adjoint $f_{\Gamma\bigdot}$:
+$$
+f_{\Gamma\bigdot}:(U,V,\varphi)\longmapsto V{\quoi}.
+$$
+The\pageoriginale functor $f_{\Gamma\bigdot}$ is therefore a comorphism
+of sites from $\Gamma(f)$ to $S$\nde{This terminology not being
+familiar, it is appropriate to specify here that these are the notions
+occurring in \hyperrefext[III][III.sec2]{2} and \hyperrefext[IV][IV.subsec4.7]{4.7} (one should beware of the
+fact that in the original edition, at the place of this second reference,
+misprints made it impossible to understand
+in which direction exactly the arrows went).},
+and defines the same morphism of topoi
+as the morphism of sites $f_{\Gamma}$.
+\begin{equation*}
+\vcenter{
+\xymatrix@R=2.2cm@C=1.75cm{
+X &         &\Gamma(f) \ar[ll]^{\approx}
+\ar@<4pt>[ld]^{f_{\Gamma}.}& \\
+  &    S \ar[lu]^{f^{\ast}}  \ar@<4pt>[ru]^{f^{\ast}_{\Gamma}} & .
+}}\tag{3.1.15.3}
+\end{equation*}\etiquette[3.1.15.3]{XVIII.eq3.1.15.3}
+
+One deduces from it the following rule for computing the inverse image of a
+sheaf\nde{Use is made here of \hyperrefext[III][III.prop2.3]{2.3} or of
+\hyperrefext[IV][IV.eq4.7.3]{4.7.3}.}
+
+\setcounter{paragraph}{3}
+\paragraph{}\etiquette[3.1.15.4]{XVIII.par3.1.15.4}
+Let $\Ff$ be a sheaf on $S$,
+$f^{\bigdot}_{\Gamma}\Ff$ the presheaf on $\Gamma(f)$ given
+by
+$$
+f^{\bigdot}_{\Gamma}\Ff(U,V,\varphi)=\Ff(V){\quoi},
+$$
+and $af^{\bigdot}_{\Gamma}\Ff$ the generated sheaf. Then
+$$
+f^{\ast}\Ff(U)\simeq
+af^{\bigdot}_{\Gamma}\Ff(U,V,\varphi){\quoi}.
+$$
+
+\subsubsection{}\etiquette[3.1.16]{XVIII.subsubsec3.1.16}
+Let $f:X\rightarrow S$ be a morphism of sites, $\mathcal{A}$ a
+sheaf of rings on $S$, $\mathcal{B}$ a sheaf of rings on
+$X$ and $d$ an integer. Let there be given an object $K$ of the following type
+
+\paragraph{}\etiquette[3.1.16.1]{XVIII.par3.1.16.1}
+$K$ associates to each object $U$ of $X$ a complex $K(U)$ of
+$(\mathcal{A},f_{|U\ast}(\mathcal{B}|U))$-modules on $S$, zero in degree
+$>d$, and $K(U)$ is a \emph{covariant} functor of $U$.
+
+For every sheaf of $\mathcal{A}$-modules $ℱ$ on $S$, one
+will denote by $K^{!}ℱ$ the complex of sheaves on $X$ generated
+by the complex of presheaves of $\mathcal{B}$-modules:
+$$
+U\longmapsto \Hom_{\mathcal{A}}(K(U),ℱ){\quoi}.
+$$
+
+One will denote by $RK^{!}$ the derived functor of $K^{!}$
+$$
+RK^{!}:D^{+}(S,\mathcal{A})\longrightarrow
+D^{+}(X,\mathcal{B}){\quoi}.
+$$
+If $U:K_{1}\rightarrow K_{2}$ is a morphism of objects \eqhyperref[XVIII.eq3.1.11.1]{3.1.11.1}, % source misprint: $U$ for $u$, and (3.1.11.1) for (3.1.16.1) (3.1.16)
+then $U$ induces\pageoriginale morphisms of functors
+$$
+{}^{t}u:K^{!}_{2}\longrightarrow K^!_{1}\quaet RK^{!}_{2}\longrightarrow
+RK^{!}_{1}{\quoi}.
+$$
+
+Under the preceding hypotheses, one has
+
+\begin{enonce*}{Proposition 3.1.17}\etiquette[3.1.17]{XVIII.prop3.1.17}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every point $x$ of $X$ and for every $L\in
+\Ob D^{+}(S,\mathcal{A})$, one has, denoting by $V(x)$ the category of
+neighborhoods of $x$
+\begin{equation*}
+ℋ^{n}(RK^{!}L)_{x}\simeq \varinjlim_{U\in \Ob V(x)}
+\Ext^{n}(K(U),L){\quoi}.\tag{3.1.17.1}
+\end{equation*}\etiquette[3.1.17.1]{XVIII.eq3.1.17.1}
+
+\item One therefore has a spectral sequence
+\begin{equation*}
+E^{pq}_{2}=\varinjlim_{U\in \Ob V(x)}
+\Ext^{p}(ℋ^{-q}(K(U)),L)\Longrightarrow
+ℋ^{n}(K^{!}L)_{x}{\quoi}.\tag{3.1.17.2}
+\end{equation*}\etiquette[3.1.17.2]{XVIII.eq3.1.17.2}
+
+\item If $X^{0}$ is a conservative set of points of $X$, and
+$u:K_{1}\rightarrow K_{2}$ a morphism of objects \eqhyperref[XVIII.eq3.1.11.1]{3.1.11.1}, then, % source misprint: (3.1.11.1) for (3.1.16.1) (3.1.17 (iii))
+for
+$$
+{}^{t}u:RK^{!}_{2}\longrightarrow RK^{!}_{1}
+$$
+to be an isomorphism, it is necessary and sufficient that for every $n$ and every
+$x\in X^{0}$, the morphism of pro-objects of $\Mod(S,\mathcal{A})$
+\begin{equation*}
+u_{x}:\mathop{``\varprojlim\mbox{''}}_{U\in \Ob V(x)}
+ℋ^{n}K_{1}(U)\longrightarrow \mathop{``\varprojlim\mbox{''}}_{U\in
+\Ob V(x)} ℋ^{n}K_{2}(U)\tag{3.1.17.3}
+\end{equation*}\etiquette[3.1.17.3]{XVIII.eq3.1.17.3}%
+be an isomorphism.
+\end{enumerate}
+\end{enonce*}
+
+To prove (i), one takes for $L$ a complex of injectives, so
+that \eqhyperref[XVIII.eq3.1.17.1]{3.1.17.1} is trivial; it is clear that (i) $\Rightarrow$ (ii).
+
+That the condition \eqhyperref[XVIII.eq3.1.17.3]{3.1.17.3} of (iii) is sufficient follows at once
+from \eqhyperref[XVIII.eq3.1.17.2]{3.1.17.2}. We shall not have to make use of the fact that it is
+necessary. If ${}^{t}u$ is an isomorphism, then, by
+(\hyperref[XVIII.par3.1.16.1]{3.1.16.1}), for every injective sheaf $I$
+on $(S,\mathcal{A})$, one has
+$$
+\Hom(\mathop{``\varprojlim\mbox{''}}_{V(x)}ℋ^{n}K_{2}(U),I)\xrightarrow{\sim}\Hom(\mathop{``\varprojlim\mbox{''}}_{V(x)}
+ℋ^{n}K_{1}(U),I){\quoi},
+$$
+and one concludes by noting that in every abelian category having enough
+injectives (here, $\Mod(S,\mathcal{A})$), the functors $\Hom(\ast,I)$
+for $I$ injective of $\mathcal{A}$ form a conservative system of
+functors on $\Pro(\mathcal{A})$.
+
+\begin{enonce*}[remark]{Example 3.1.18}\etiquette[3.1.18]{XVIII.exem3.1.18}
+Let\pageoriginale $f:X\rightarrow S$ be a compactifiable morphism of
+schemes, and $\mathcal{A}$ a sheaf of torsion rings on $S$. One
+rings $X$ by $f^{\ast}\mathcal{A}$. Let us choose an integer $d$ that is
+an upper bound for the dimension of the fibers of $f$, as well as a compactification
+of $f$, and let us set \eqhyperref[XVIII.eq3.1.4.7]{3.1.4.7}) % source misprint: unbalanced ")" after (3.1.4.7) (3.1.18)
+\begin{equation*}
+K(U)=f^{\bigdot}_{!}((f^{\ast}\mathcal{A})_{U}){\quoi}.\tag{3.1.18.1}
+\end{equation*}\etiquette[3.1.18.1]{XVIII.eq3.1.18.1}
+\end{enonce*}
+
+By formula \eqhyperref[XVIII.eq3.1.3.1]{3.1.3.1} for the adjoint of $f^{\bigdot}_{!}$, one has
+an isomorphism
+\begin{equation*}
+f^{!}_{\bigdot}\simeq K^{!}:\Mod(S,\mathcal{A})\longrightarrow C^{b}\Mod(X,f^{\ast}\mathcal{A}){\quoi}.\tag{3.1.18.2}
+\end{equation*}\etiquette[3.1.18.2]{XVIII.eq3.1.18.2}%
+and therefore
+\begin{equation*}
+Rf^{!}=RK^{!}:D^{+}(S,\mathcal{A})\longrightarrow
+D^{+}(X,f^{\ast}\mathcal{A}){\quoi}.\tag{3.1.18.3}
+\end{equation*}\etiquette[3.1.18.3]{XVIII.eq3.1.18.3}
+
+\begin{enonce*}[remark]{Example 3.1.19}\etiquette[3.1.19]{XVIII.exem3.1.19}
+Let $f:X\rightarrow S$, $\mathcal{A}$, $\mathcal{B}$ and $d$ be as
+in \hyperref[XVIII.subsubsec3.1.16]{3.1.16}. Let $K$ be an object of the
+following type.
+\end{enonce*}
+
+\setcounter{subsubsection}{19}
+\setcounter{paragraph}{0}
+\paragraph{}\etiquette[3.1.19.1]{XVIII.par3.1.19.1}
+For every $W=(U,V,\varphi)\in \Ob \Gamma(f)$
+(\hyperref[XVIII.subsubsec3.1.15]{3.1.15})\nde{By definition, $\varphi$ is an
+$X$-morphism $U\to V\times_S X$. To understand this example properly, one must
+take the equivalent point of view consisting in interpreting $\varphi$ as
+an $S$-morphism $\varphi\colon U\to V$.}, $K(W)$ is a
+complex of $(\mathcal{A}_{V},\varphi_{\ast}B_{|U})$-Modules on $V$,
+functorial in $W$: for every morphism $(u,v):
+W_{1}=(U_{1},V_{1},\varphi_{1})\to W_{2}=(U_{2},V_{2},\varphi_{2})$ there
+is given
+\begin{align*}
+K(u,v) &: K(W_{1})\longrightarrow v^{\ast}K(W_{2}),\quad\mbox{\ie}\\
+K(u,v) &: v_{!}K(W_{1})\longrightarrow K(W_{2}){\quoi}.
+\end{align*}
+
+To every object $K$ (\hyperref[XVIII.par3.1.19.1]{3.1.19.1}) is associated an object $K'$
+(\hyperref[XVIII.par3.1.16.1]{3.1.16.1})
+relative to $f_{\Gamma}:\Gamma(f)\rightarrow S$, given by
+\begin{equation*}
+K'(U,V,\varphi)=j_{!}K(U,V,\varphi)\tag{3.1.19.2}
+\end{equation*}\etiquette[3.1.19.2]{XVIII.eq3.1.19.2}%
+for $j$ the ``inclusion morphism'' of $V$ into $S$. One sets
+$$
+K^{!}\mathop{=}_{\defn} {K'}^{!}\quaet RK^{!}\mathop{=}_{\defn}
+R{K'}^{!}{\quoi}.
+$$
+
+\begin{enonce*}[remark]{Example 3.1.20}\etiquette[3.1.20]{XVIII.exem3.1.20}
+With the notation of \hyperref[XVIII.exem3.1.19]{3.1.19}, let us take
+$\mathcal{B}=f^{\ast}\mathcal{A}$ and set
+\begin{equation*}
+K(U,V,\varphi)=\mathcal{A}_{V}\quad\text{\rm(in degree 0)}\tag{3.1.20.1}
+\end{equation*}\etiquette[3.1.20.1]{XVIII.eq3.1.20.1}
+\end{enonce*}
+
+By\pageoriginale \hyperref[XVIII.par3.1.15.4]{3.1.15.4}, one then has
+isomorphisms of functors
+\begin{gather*}
+K^{!}\simeq f^{\ast}\tag{3.1.20.2}\\
+RK^{!}\simeq f^{\ast}{\quoi}.\tag{3.1.20.3}
+\end{gather*}\etiquette[3.1.20.2]{XVIII.eq3.1.20.2}
+\etiquette[3.1.20.3]{XVIII.eq3.1.20.3}
+

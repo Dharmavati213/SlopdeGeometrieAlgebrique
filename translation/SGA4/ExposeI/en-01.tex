@@ -1,0 +1,783 @@
+\chapter{Presheaves}
+\begin{center}
+A. Grothendieck and J.-L. Verdier
+\end{center}
+
+
+
+
+
+In\pageoriginale numbers 0 to 5 of this exposé, the
+elementary, and most often well-known, properties of
+categories of presheaves\footnote[1]{The reader may also
+  consult SGA 3 I \S\S 1 to 3.} are presented. These properties are
+used constantly in the rest of the seminar and knowledge of them
+is essential for the understanding of the following
+exposés. The proofs are immediate; they are most
+often omitted. In numbers 6 to 9 some themes are taken up which are
+used at various points in what follows. The hurried reader
+may omit them on a first reading. Number 10 fixes the
+terminology used. Appendix 11 is
+due to N. Bourbaki.
+
+
+\setcounter{section}{-1}
+\section{Universes}\etiquette[0]{I.sec0}
+
+A \emph{universe} is a nonempty set\nde{This definition
+contradicts Bourbaki's appendix \textit{infra}. However,
+the interest of empty universes seems debatable...} $𝒰$ which
+has the following properties:
+\begin{itemize}
+\item[($𝒰$ 1)] If $x\in 𝒰$ and if $y\in x$ then $y\in 𝒰$.
+
+\item[($𝒰$ 2)] If $x$, $y\in 𝒰$, then $\{x,y\}\in 𝒰$.
+
+\item[($𝒰$ 3)] If $x\in 𝒰$, then $\Pp(x)\in 𝒰$.
+
+\item[($𝒰$ 4)] If $(x_i, i\in I)$ is a
+  family of elements of $𝒰$ and $I\in𝒰$, then $\cup_{i\in I}x_i \in
+  𝒰$.
+\end{itemize}
+
+From\pageoriginale the preceding axioms one easily deduces the
+properties:
+\begin{itemize}
+\item If $x\in 𝒰$, the set $\{x\}$ belongs to $𝒰$.
+
+\item If $x$ is a subset of $y\in 𝒰$, then $x\in 𝒰$.
+
+\item If $x$, $y\in 𝒰$, the pair $(x,y)=\{\{x,y\},x\}$ (Kuratowski's
+  definition) is an element of $𝒰$.
+
+\item If $x$, $y\in 𝒰$, the union $x\cup y$ and
+the product $x\times
+   y$ are elements of $𝒰$.
+
+\item If $(x_i, i\in I\in 𝒰)$ is a family
+  of elements of $𝒰$,
+   the product $\prod_{i\in I}x_i$ is an element of $𝒰$.
+
+\item If $x\in 𝒰$, then $\card(x)< \card(𝒰)$ (strictly). In
+   particular the relation $𝒰\in 𝒰$ does not hold.
+\end{itemize}
+
+One can therefore perform all the usual operations of set
+theory starting from elements of a universe without the
+final result ceasing, for all that, to be an element of the universe.
+
+The first interest of the notion of universe is to provide a definition
+of the usual categories: the category of sets belonging to
+the universe $𝒰$ ($𝒰$-$\Ens$), the category of topological
+spaces belonging to the universe $𝒰$, the category of
+commutative groups belonging to the universe $𝒰$
+($𝒰$-$\Ab$), the category of categories belonging to
+the universe $𝒰$\ldots.
+
+However, the only known universe is the set of symbols of the type
+$\{\{∅\}, \{\{∅\}, ∅\}\}$ \etc. (all
+the elements of this universe are finite sets and this universe
+is countable). In particular, no universe is known which
+contains an element of infinite cardinality. One is therefore led
+to add
+to the axioms of set theory the axiom: $(𝒰 A)$
+\emph{For every set $x$ there exists a universe $𝒰$ such
+that $x\in
+  𝒰$.}
+
+Since\pageoriginale the intersection of a family of universes is a
+universe, one immediately deduces that every set is an
+element
+of a smallest universe. One can show that the axiom $(𝒰
+A)$ is independent of the axioms of set theory.
+
+One will also add the axiom:
+
+
+\noindent \emph{$(𝒰 B)$ Let $R\{x\}$ be a relation and
+$𝒰$ a universe. If there
+  exists an element $y\in 𝒰$ such that $R\{y\}$, then
+  $\tau_xR\{x\}\in 𝒰$.}
+
+The consistency of the axioms $(𝒰 A)$ and $(𝒰 B)$
+relative to the other axioms of set theory is neither
+proved nor provable, it seems.
+
+Let $𝒰$ be a universe and $c(𝒰)$ the least upper bound
+of the cardinals of the elements of $𝒰(c(𝒰)\leq
+\card(𝒰))$. The cardinal $c(𝒰)$ has the following
+properties:
+
+$(FI)$ If $a<c(𝒰)$, then $2^a<c(𝒰)$.
+
+$(FII)$ If $(a_i, i\in I)$ is a family of cardinals strictly
+less than $c(𝒰)$ and if $\card(I)$ is
+strictly less than $c(𝒰)$, $\Sigma_{i\in I} a_i <
+c(𝒰)$.
+
+The cardinals which have the properties $(FI)$ and $(FII)$ are
+called \emph{strongly inaccessible cardinals.}
+
+The cardinal 0 and the countably infinite cardinal are strongly
+inaccessible.
+
+The axiom $(𝒰 A)$ implies:
+
+\emph{$(𝒰 A')$ Every cardinal is strictly bounded above by a
+  strongly inaccessible cardinal.}
+
+One can show (11) that conversely the consistency of
+$(UA')$ implies the consistency of $(UA)$, and that the % source misprint: (UA'), (UA) with a plain U for (𝒰 A'), (𝒰 A)
+consistency of these axioms implies that of the axiom
+$(𝒰 B)$.
+
+Let\pageoriginale us call \emph{artinian set} every set $E$
+such that there exist no infinite families $(x_n, n\in N)$ such
+that $x_\circ \in E$, $x_{n+1}\in x_n$. One can then show
+[\loccit] that there is a one-to-one correspondence between strongly
+inaccessible cardinals and artinian universes, defined
+as follows: to every strongly inaccessible cardinal $c$ one assigns
+the unique artinian universe $U_c$ such that % source misprint: U_c for 𝒰_c
+$$
+\card(𝒰_c)=c{\quoi}.
+$$
+Let $c<c'$ be two strongly inaccessible cardinals. One has:
+$$
+𝒰_c\in 𝒰'_{c'}{\quoi}. % source misprint: 𝒰'_{c'} for 𝒰_{c'}
+$$
+In particular the artinian universes of cardinal less than a
+given cardinal form a well-ordered set (for the
+membership relation). The axiom $(𝒰 A')$ is equivalent to
+the axiom:
+
+$(𝒰 A'')$. \emph{Every artinian set is an element of an
+artinian
+  universe.}
+
+Let us note that all the usual sets $(\ZZ, \QQ,\ldots)$ are
+artinian sets.
+
+\section{$𝒰$-categories. Presheaves of sets}\etiquette[1]{I.sec1}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[1.0]{I.sec1.0}
+\emph{In the rest of the seminar, and unless expressly stated
+  otherwise, the universes considered will have an element
+  of infinite cardinality.} Let $𝒰$ be a universe. One says that a set
+  is $𝒰$-\emph{small} (or, when no confusion results from this,
+  \emph{small}) if it is \emph{isomorphic} to an element of
+  $𝒰$. One also uses the terminology: small group, small ring,
+  small category\nde{A category $C$ is viewed as a set of arrows
+  (equipped with the subset of objects, viewed as the set of identity
+  arrows, and with the ``source, target'' maps). Thus the expressions ``$C$ is an element of $𝒰$'' or
+  ``$C$ is $𝒰$-small'' make sense.}
+  \ldots One will often assume, without explicit
+  mention, that the schemes, topological spaces, index
+  sets\ldots with which one works are $\in 𝒰$,
+or\pageoriginale at least have a cardinal $\in 𝒰$;
+  however, many categories with which one will work
+  will not be $\in 𝒰$.
+
+\begin{enonce*}{Definition 1.1}\etiquette[1.1]{I.def1.1}
+Let $𝒰$ be a universe and $C$ a category. One says that $C$
+is a $𝒰$-category if for every pair $(x,y)$ of objects
+of $C$, the set $\Hom_C(x,y)$ is $𝒰$-small.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[1.1.1]{I.sec1.1.1}
+Let $C$ and $D$ be two categories and $\text{Fonct}(C,D)$ the
+category of functors from $C$ to $D$. One immediately verifies
+the following assertions:
+\begin{enumerate}
+\item[a)] If $C$ and $D$ are elements of a universe $𝒰$
+  (\resp  $𝒰$-small) the category $\text{Fonct}(C,D)$ is an element
+  of $𝒰$ (\resp  is $𝒰$-small).
+
+\item[b)] If $C$ is $𝒰$-small and if $D$ is a $𝒰$-category,
+  $\text{Fonct}(C,D)$ is a $𝒰$-category.
+\end{enumerate}
+
+\begin{enonce*}[remark]{Remark 1.1.2}\etiquette[1.1.2]{I.rem1.1.2}
+Let $D$ be a category having the following properties:
+\begin{itemize}
+\item[(C1)] The set $\ob(D)$ is contained in the universe $𝒰$.
+
+\item[(C2)] For every pair $(x,y)$ of objects of $D$, the set
+  $\Hom_D(x,y)$ is an element of $𝒰$.
+\end{itemize}
+(The usual categories constructed from a universe
+$𝒰$ have these two properties: $𝒰$-$\Ens$,
+$𝒰$-$\Ab$,\ldots). Let $C$ be a category belonging to
+$𝒰$. Then the category $\text{Fonct}(C,D)$ does not in general have
+the properties (C1) and (C2). For example the category
+$\text{Fonct}(C,𝒰$-$\Ens$) has neither of the properties
+(C1) and (C2). This is what justifies the adopted definition of
+$𝒰$-category, in preference to the more restrictive notion
+given by the conditions (C1) and (C2) above.
+\end{enonce*}
+
+\begin{enonce*}{Definition 1.2}\etiquette[1.2]{I.def1.2}
+Let\pageoriginale $C$ be a category. One calls category of
+presheaves of sets on $C$ relative to the universe $𝒰$
+(or, when no confusion results from this, category of
+presheaves on $C$) the category of contravariant functors on
+$C$ with values in the category of $𝒰$-sets.
+\end{enonce*}
+
+One denotes by $\widehat{C}_{𝒰}$ (or more
+simply, when no confusion results from this, by
+$\widehat{C}$\,) the category of presheaves
+of sets on $C$ relative to the universe $𝒰$. The objects of
+$\widehat{C}_{𝒰}$ are called
+$𝒰$-presheaves (or more simply presheaves) on $C$.
+When $C$ is $𝒰$-small, the category
+$\widehat{C}_{𝒰}$ is a
+$𝒰$-category. When $C$ is a $𝒰$-category,
+$\widehat{C}_{𝒰}$ is not necessarily a
+$𝒰$-category.
+
+
+\begin{enonce*}[remark]{Construction-definition
+    1.3}\etiquette[1.3]{I.condef1.3}
+Let $x$ be an object of a $𝒰$-category $C$. One calls
+$𝒰$-\emph{functor represented by} $x$ the functor
+$h_{𝒰}(x):C^\circ\rightarrow 𝒰$-$\Ens$ whose
+construction follows \footnote[1]{$C^\circ$ will always denote the
+opposite category
+  of $C$.}. Let $y$ be an object of $C$.
+\begin{enumerate}
+\item[a)] If $\Hom_C(y,x)$ is an element of $𝒰$, then:
+      $$
+      h_{𝒰}(x)(y)=\Hom_C(y,x)
+      $$
+
+\item[b)] Suppose that $\Hom_C(y,x)$ is not an element of $𝒰$
+  and let $R(Z,x,y)$ be the relation: ``The set $Z$ is the target of an
+  isomorphism $\Hom_C(y,x)\xrightarrow{\sim}Z$''. One then sets:
+  $$
+  h_{𝒰}(x)(y)=\tau_ZR(Z){\quoi}.
+  $$
+\end{enumerate}
+(By virtue of the axiom $(𝒰 B)$, $h_{𝒰}(x)(y)$ is an
+element of $𝒰$). Let $R'(u,x,y)$ be the relation: ``$u$ is
+a bijection
+$$
+u:\Hom_C(y,x)\xrightarrow{\sim} h_{𝒰}(x)(y)\mbox{
+''}{\quoi}.
+$$
+One\pageoriginale then sets:
+$$
+\varphi(y,x)=\tau_uR'(u){\quoi}.
+$$
+
+One will note that one has, in cases (a) and (b), a canonical % source misprint: the French verb "a" (has) is typeset as math, "qu'on $a$"
+isomorphism:
+$$
+\varphi(y,x):\Hom_C(y,x)\xrightarrow{\sim}
+h_{𝒰}(x)(y){\quoi}.
+$$
+(In case a) $\varphi(y,x)$ is the identity). Now let
+$u:y\rightarrow y'$ be an arrow of $C$. The morphism $u$ defines, by
+composition of morphisms, a map:
+$$
+\Hom_C(u,x):\Hom_C(y',x)\longrightarrow \Hom_C(y,x){\quoi}.
+$$
+One then sets
+$$
+h_{𝒰}(x)(u)=\varphi(y,x)\Hom_C(x,u)\varphi(y,x)^{{}-1}{\quoi}. % source misprint: \Hom_C(x,u) for \Hom_C(u,x), and \varphi(y,x)^{-1} for \varphi(y',x)^{-1}
+$$
+
+One verifies immediately that $h_{𝒰}(x)$, thus defined, is
+a functor $\widehat{C}\rightarrow 𝒰$-$\Ens$. % source misprint: \widehat{C} for C^\circ
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[1.3.1]{I.sec1.3.1}
+Likewise, one defines, by means of the isomorphisms $\varphi$, for every
+morphism $y:x\rightarrow x'$ a morphism of functors:
+$$
+h_{𝒰}(y):h_{𝒰}(x)\longrightarrow h_{𝒰}(x')
+$$
+and one verifies immediately that one has thus defined a functor
+$$
+h_{𝒰}:C\longrightarrow
+\widehat{C}_{𝒰}{\quoi}.
+$$
+
+\subsubsection{}\etiquette[1.3.2]{I.sec1.3.2}
+Now let $𝒱$ be a universe such that $𝒰\subset
+𝒱$. One then has a canonical fully faithful functor:
+$$
+𝒰\text{-}\Ens\hookrightarrow 𝒱\text{-}\Ens
+$$
+whence a fully faithful functor:
+$$
+\widehat{C}_{𝒰}\hookrightarrow
+\widehat{C}_{𝒱}
+$$
+and\pageoriginale the diagram:
+
+\[
+\xymatrix@R=1.75cm@C=3.5cm@M=.2cm{
+C\ar[r]^{h_{\underline{U}}} \ar[dr]_{h_{\underline{V}}}& C{\widehat{\phantom{i}}}_{\underline{U}}\ar@{_{(}->}[d]\\
+& C\widehat{\phantom{i}}_{\underline{V}} }
+\]
+is commutative up to canonical isomorphism. When $C$ is an
+element of $𝒰$, this canonical isomorphism is the identity.
+
+\subsubsection{}\etiquette[1.3.3]{I.sec1.3.3}
+\emph{In practice, the universe $𝒰$ is fixed
+  once and for all and is not mentioned.} One then uses the
+  notations $\widehat{C}$ (for the category of
+  $𝒰$-presheaves of sets) and
+$$
+h:C\longrightarrow \widehat{C}{\quoi}.
+$$
+For every object $x$ of $C$, the presheaf $h(x)$ is called the
+\emph{presheaf represented by} $x$ and we shall always identify
+the value at $y\in \ob(C)$ of the presheaf $h(x)$ with $\Hom_C(y,x)$.
+
+\begin{enonce*}{Proposition 1.4}\etiquette[1.4]{I.prop1.4}
+Let $C$ be a $𝒰$-category, $F$ a presheaf on $C$ and
+$X$ an object of $C$. There exists an isomorphism functorial in $X$ and
+in $F$:
+$$
+i:\Hom_{\widehat{C}}(h(X),F)\xleftarrow{\sim}
+F(X){\quoi},
+$$
+the map $i$ being none other, when $F$ is of the form $h(Y)$,
+than the map:
+$$
+h:\Hom(h(X), h(Y))\longleftarrow \Hom(X,Y){\quoi}.
+$$
+In particular the functor $h$ is fully faithful.
+\end{enonce*}
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[1.4.1]{I.sec1.4.1}
+This proposition justifies the usual abuses of language identifying
+an object of $C$ and the corresponding contravariant functor. A
+presheaf\pageoriginale isomorphic to an object that is an image under $h$ (or,
+using the abuse of language pointed out above, isomorphic to an object
+of $C$) is called a \emph{representable presheaf.}
+
+\subsubsection{}\etiquette[1.4.2]{I.sec1.4.2}
+Let $𝒱$ be a universe containing a universe $𝒰$. The
+category of $𝒰$-presheaves is a \emph{full}
+subcategory of the category of $𝒱$-presheaves and
+consequently a $𝒰$-presheaf is representable if and only
+if its image in the category of $𝒱$-presheaves is a
+representable $𝒱$-presheaf.
+
+\section{Projective and inductive limits}\etiquette[2]{I.sec2}
+
+Let $C$ be a $𝒰$-category and $I$ a small category.
+Let us denote by $\Fonct(I,C)$ the category of functors from $I$ to $C$. The
+category $\Fonct(I,C)$ is a $𝒰$-category. To every object
+$X$ of $C$ let us associate the subcategory $𝒳$ of $C$ having as
+only object the object $X$ and as only arrow the identity of $X$.
+Let us denote by $i_X:𝒳\rightarrow C$ the inclusion functor.
+There exists one and only one functor $e_X:I\rightarrow 𝒳$, and
+we shall denote by $k_X:I\rightarrow C$ the functor $i_X\circ
+e_X$. (One will say that $k_X$ is the constant functor with value $X$). The
+correspondence $X\mapsto k_X$ is clearly functorial in $X$,
+which allows us to define, for every functor $G:I\rightarrow
+C$, the presheaf $X\mapsto \Hom_{\Fonct(I,C)}(k_X,G)$.
+
+\begin{enonce*}{Definition 2.1}\etiquette[2.1]{I.def2.1}
+One calls projective limit of $G$, and one denotes by $\varprojlim_I G$, the
+presheaf:
+$$
+X\longmapsto \Hom_{\Fonct(I,C)}(k_X,G){\quoi}.
+$$
+When the presheaf $\varprojlim_I G$ is representable, one
+again denotes by $\varprojlim_I G$ an\pageoriginale object of $C$
+which represents it. The object $\varprojlim_I G$ is therefore defined only up
+to isomorphism. When no confusion results from this, one uses
+the abbreviated notation $\varprojlim G$.
+\end{enonce*}
+
+For variable $G$, $\varprojlim G$ is a functor from the category
+$\Fonct(I,C)$ with values in $\widehat{C}$.
+
+\setcounter{subsection}{1} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[2.1.1]{I.sec2.1.1}
+One defines likewise by symmetry (reversal of the direction of the arrows
+in $C$) the inductive limit of a functor: it is a
+covariant functor on $C$ with values in the category of
+$𝒰$-sets. We shall use the notations $\varinjlim_I
+G$ or else $\varinjlim G$.
+
+One will note that products, fibered products, kernels are projective
+limits. Likewise sums, amalgamated sums, cokernels are
+inductive limits.
+
+\begin{enonce*}{Definition 2.2}\etiquette[2.2]{I.def2.2}
+Let $I$ and $C$ be two categories and $G:I\rightarrow C$ a functor.
+One says that the projective limit of $G$ is representable if there exists
+a universe $𝒰$ such that:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $I$ is $𝒰$-small.
+
+\item The category $C$ is a $𝒰$-category.
+
+\item The presheaf $\varprojlim G$ with values in the
+  category of $𝒰$-sets is representable.
+\end{enumerate}
+\end{enonce*}
+
+It follows from no.~1 that the object $\varprojlim G$
+representing the presheaf $\varprojlim G$ does not depend, up to
+isomorphism, on the universe $𝒰$. Let us also note that there
+exists a smallest universe $𝒰'$ having the properties
+(1) and (2), and that the presheaf $\varprojlim G$ necessarily
+has values in the category of $𝒰'$-sets.
+
+\setcounter{subsection}{2} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[2.2.1]{I.sec2.2.1}
+Let\pageoriginale $I$ and $C$ be two categories. One says that
+\emph{$I$-projective limits in $C$ are
+  representable} if for every functor $G:I\rightarrow C$, the
+  projective limit of $G$ is representable. Finally let $C$ be a
+  category and $𝒰$ a universe. One says that
+  $𝒰$-\emph{projective
+  limits in $C$ are representable} if for every
+  $𝒰$-small category $I$ and for every functor $G:I\rightarrow
+  C$, the projective limit of $G$ is representable.
+
+\begin{enonce*}{Proposition 2.3}\etiquette[2.3]{I.prop2.3}
+Let $C$ be a category and $𝒰$ a universe. The following assertions
+are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $𝒰$-projective limits in $C$ are representable.
+
+\item Products, indexed by a small set, are
+  representable, and kernels of pairs of arrows are
+  representable.
+\item Products, indexed by a small set, are
+  representable, and fibered products are representable.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It suffices to note that there exists an isomorphism functorial in
+$G$
+$$
+\varprojlim G=\Ker (\prod_{i\in \ob(I)}
+G(i)\rightrightarrows \prod_{u\in \rm{F\ell}(I)} G(\but(u))){\quoi},
+$$
+the pair of arrows being defined by the morphisms
+\begin{align*}
+\prod_{i\in \Ob(I)}  G(i)
+ & \xrightarrow{\pr_{\but(u)}}{} G(\but(u))\\
+\prod_{i\in \Ob(I)} G(i)
+ &\xrightarrow{\pr_{\text{source}(u)}}{} G(\text{source
+}(u))\xrightarrow{G(u)} G(\but(u)){\quoi}.
+\end{align*}
+Moreover, it is clear that $\Ker (X  \displaystyle \Lright^{u}_{v}Y)=
+X\prod_{X\times Y} X$, the two morphisms from $X$ to $X\times Y$ % source misprint: \prod for the fibered-product sign \times
+being $\id_X \times u$ and $\id_X\times v$.
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[2.3.1]{I.sec2.3.1}
+There obviously exist analogous definitions and assertions for
+inductive limits, which we shall not make explicit. Likewise for
+finite projective\pageoriginale and inductive limits (\ie
+relative to a
+finite category $I$).
+
+
+\begin{enonce*}{Corollary 2.3.2}\etiquette[2.3.2]{I.cor2.3.2}
+Let us denote by $𝒰$-$\Ens$ the category of
+$𝒰$-sets and by $𝒰$-$\Ab$ the category of
+abelian group objects of $𝒰$-$\Ens$. The
+$𝒰$-projective and inductive limits in
+$𝒰$-$\Ens$ and in $𝒰$-$\Ab$ are representable.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.3.3}\etiquette[2.3.3]{I.prop2.3.3}
+Let $I$ be a small category, $F:I\rightarrow 𝒰$-$\Ens$
+a functor and
+$G\in\ob$ $I$ a small set of objects of $I$ such that for every % source misprint: $G\in\ob$ $I$ for $G\subset\ob I$
+object $X$ of $I$ there exist an object $Y\in G$ and a morphism
+$Y\rightarrow X$ (\resp  $X\rightarrow Y$). Then $\varprojlim_I F$
+(\resp  $\varinjlim_I F$ is representable and one has % source misprint: closing parenthesis missing after $\varinjlim_I F$
+$\card(\varprojlim_I F)\leq \Pi_{Y\in G}\card(F(Y))$ (\resp
+$\card(\varinjlim_I F)\leq \Sigma_{Y\in G}\card(F(Y))$).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+One verifies immediately that $\varprojlim_I F'$ (\resp $\varinjlim_I % source misprint: F' for F
+F'$) is isomorphic to a subobject (\resp  a quotient of $\Pi_{Y\in % source misprint: parenthesis after ``a quotient'' never closed
+G}F(Y)$ (\resp  $\amalg_{Y\in G}F(Y)$); whence the proposition.
+\end{enonce*}
+
+\begin{enonce*}{Definition 2.4.1}\etiquette[2.4.1]{I.def2.4.1}
+Let $C$ be a category in which finite projective (\resp
+inductive) limits are representable and $u:C\rightarrow C'$ a
+functor. One says that $u$ is left exact (\resp right exact) if it
+``commutes'' with finite projective (\resp inductive) limits.
+A functor which is left exact and right exact is called an exact functor.
+\end{enonce*}
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[2.4.2]{I.sec2.4.2}
+It follows from 2.3 that, for a functor to be left exact, it is necessary and
+sufficient that it transform the final object (= empty product) into the
+final object, the product of two objects into the product of the two image
+objects, and the kernel of pairs of two arrows into the kernel of the
+image pairs or, again, that it transform the final object into the
+final object and fibered products into fibered products (one
+assumes that in $C$ finite $\varprojlim$ are
+representable).
+
+\setcounter{subsection}{5} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[2.5.0]{I.sec2.5.0}
+Let\pageoriginale $I$, $J$ and $C$ be three categories, $G:I\times
+J\rightarrow C$ a functor (\ie a functor from $I$ with values in the
+category of functors from $J$ to $C$). Suppose that the projective
+limits of the functors
+\begin{align*}
+G_i:&J\longrightarrow C\qquad i\in \ob(I)\\
+    & j\longmapsto G(i\times j)
+\end{align*}
+are representable, and that the functor:
+$$
+i\longmapsto \varprojlim G_i
+$$
+admits a representable projective limit. It is clear that then
+the functor $G$ admits a representable projective limit and that one has
+a canonical isomorphism:
+$$
+\varprojlim_{I\times J} G\\
+\xrightarrow{\sim}\varprojlim_I \varprojlim_J G_i{\quoi},
+$$
+and that consequently one has a canonical isomorphism
+$$
+\varprojlim_I \varprojlim_J G_i\xrightarrow{\sim}\varprojlim_J
+\varprojlim_I G_j{\quoi}.
+$$
+We shall say in what follows, more briefly, that projective limits
+commute with projective limits. One sees likewise that inductive
+limits commute with inductive limits. But it is not true
+in general that inductive limits commute with projective
+limits.
+
+\setcounter{subsection}{5}
+\begin{enonce*}{Definition 2.5}\etiquette[2.5]{I.def2.5}
+Let $C$ be a category with representable fibered products, $I$ a
+category, $G:I\rightarrow C$ a functor, $g:G\rightarrow X$ a
+morphism from $G$ to an object of $C$ (\ie a morphism from $G$ to
+the associated constant functor $X$), $m:Y\rightarrow X$ a morphism
+of $C$. Let\pageoriginale $\fprod{G}{Y}{X}:I\rightarrow C$ be the
+functor
+$$
+i\longmapsto \fprod{G(i)}{Y}{X} {\quoi}.
+$$
+One says that the inductive limit of $G$ is universal if for every
+object $X$, every morphism $g:G\rightarrow X$, every morphism
+$m:Y\rightarrow X$,
+\begin{enumerate}
+\item[a)] the inductive limit of the functor $\fprod{G}{Y}{X}$ is
+  representable,
+
+\item[b)] the canonical morphism $\varinjlim (\fprod{G}{Y}{X}
+  )\rightarrow \fprod{(\varinjlim G)}{Y}{X}$ is an isomorphism.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.6}\etiquette[2.6]{I.prop2.6}
+Let $𝒰$ be a universe. The inductive limits in
+$𝒰$-$\Ens$ which are representable (in particular, the
+$𝒰$-inductive limits $(2.2.1)$ in $𝒰$-$\Ens$)
+are universal.
+\end{enonce*}
+We shall also use another result of commutation between
+projective and inductive limits, which we shall now
+present.
+
+\begin{enonce*}{Definition 2.7}\etiquette[2.7]{I.def2.7}
+A category $I$ is pseudo-filtered when it has the following
+properties:
+\begin{itemize}
+\item[PS 1)] Every diagram of the form:
+\[
+\xymatrix@R=.5cm@C=1cm{
+       & j\\
+i \ar[ru]\ar[dr]     &  \\
+       & j'
+}
+\]
+can be inserted into a commutative diagram:
+\[
+\xymatrix@R=.5cm@C=1cm{
+  & j \ar[rd]&\\
+i\ar[ur]\ar[rd] &   & k\\
+  & j'\ar[ru]&
+}
+\]
+
+\item[PS 2)] Every diagram of the form:
+\[
+\xymatrix@R=.75cm@C=1.5cm@M=.25cm{
+i\ar@<2.5pt>[r]^{u}\ar@<-2.5pt>[r]_{v} & j }
+\]
+  can \pageoriginale be inserted into a diagram:
+\[
+\xymatrix@C=1.75cm@M=.25cm{ i\ar@<2.5pt>[r]^{u}\ar@<-2.5pt>[r]_{v} &
+j\ar[r]%
+^{w} & k\\
+}
+\]
+  such that
+  $$
+  w\circ u=w\circ v{\quoi}.
+  $$
+\end{itemize}
+A category $I$ is said to be filtered if it is pseudo-filtered,
+nonempty and connected, \ie if any two objects of $I$ can
+be joined by a sequence of arrows (no condition is imposed
+on the direction of the arrows); this also means, in the presence of {\rm
+PS 2}, that $I\neq ∅$ and that for two objects $a$, $b$ of
+$I$, there always exist an object $c$ of $I$ and arrows $a\rightarrow c$
+and $b\rightarrow c$. One also says
+that a category $I$ is cofiltered if $I^\circ$ is filtered.
+\end{enonce*}
+
+\begin{enonce*}{Example 2.7.1}\etiquette[2.7.1]{I.exem2.7.1}
+If in $I$ amalgamated sums (\resp  sums of two objects)
+and cokernels of double arrows are representable, then $I$
+is pseudo-filtered (\resp  filtered).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.8}\etiquette[2.8]{I.prop2.8}
+Let $𝒰$ be a universe. Filtered $𝒰$-inductive
+limits in $𝒰$-$\Ens$ commute with finite projective
+limits.
+\end{enonce*}
+
+One immediately reduces to proving that filtered $𝒰$-limits
+commute with fibered products. The proof is
+left to the reader. One may use the description of the limit
+given by
+
+\begin{enonce*}{Lemma 2.8.1}\etiquette[2.8.1]{I.lem2.8.1}
+Let $I$ be a small filtered category, $i\mapsto X_i$ a
+functor from $I$ to $𝒰$-$\Ens$. On the sum set
+$\amalg_{i\in
+ \ob I} X_i$, let $R$ be the relation:
+\begin{itemize}
+\item[(R)] Two elements $x_i\in X_i$ and $x_j\in X_j$ are
+  related if there exist an object $k\in \ob I$ and two morphisms
+  $u:i\rightarrow k$ and $v:j\rightarrow k$ such that the images in
+  $X_k$ of $x_i$ and of $x_j$ under the transition maps $u$ and
+  $v$ respectively are equal.
+\end{itemize}
+Then:\pageoriginale
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $R$ is an equivalence relation.
+
+\item The quotient $\amalg_{i\in \ob I}X_i/R$ is canonically isomorphic
+  to $\varinjlim_I X_i$.
+
+\item Two elements $x_i\in X_i$ and $x_j\in X_j$ are
+  respectively equivalent under $R$ to two elements of one
+  and the same $X_k$.
+
+\item For every $i\in \ob I$, two elements $\alpha$ and $\beta$ of $X_i$ are
+  equivalent under $R$ if and only if there exists a morphism
+  $u:i\rightarrow j$ such that $u(\alpha)=u(\beta)$.
+\end{enumerate}
+\end{enonce*}
+
+Assertion 1) follows from (PS 1) (2.7). To prove 2), one
+verifies that $\amalg_{i\in \ob I}X_i/R$ has the
+universal property of the inductive limit (one uses only (PS 1)).
+Assertion 3) follows from the fact that $I$ is connected. Assertion 4)
+follows from (PS 2).
+
+\begin{enonce*}{Corollary 2.9}\etiquette[2.9]{I.cor2.9}
+Let $\gamma$ be a species of algebraic structure ``defined by finite projective
+limits''. (The reader is asked to give a
+mathematical meaning to the preceding sentence. Let us only note that the
+structures of groups, abelian groups, rings, modules, etc...
+are such structures). Let us denote by $𝒰$-$\gamma$ the
+category of $\gamma$-objects of $𝒰$-$\Ens$. The functor which
+associates to each object of $𝒰$-$\gamma$ the underlying
+set commutes with filtered $𝒰$-limits. Consequently
+filtered $𝒰$-limits in $𝒰$-$\gamma$
+commute with finite projective limits.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.10}\etiquette[2.10]{I.cor2.10}
+Pseudo-filtered $𝒰$-limits in $𝒰$-$\Ab$
+commute with finite projective limits.
+\end{enonce*}
+
+(One reduces to filtered limits by decomposing the index
+category into connected components).
+
+Let\pageoriginale us now note a result which we shall use
+constantly: Let $C$ and $C'$ be two $𝒰$-categories, $u$ and
+$v$ two functors $\xymatrix@C=1.25cm{ C  \ar@<-.6ex>[r]_u & C'
+\ar@<-.6ex>[l]_v }$, $u$ \emph{left adjoint} to $v$. Let us recall
+that this means that there exists an isomorphism between the
+bifunctors with values in $𝒰$-$\Ens$:
+$$
+\Hom_{C'}(u(X),X')\xrightarrow{\sim}\Hom_{C}(X,v(X')){\quoi}.
+$$
+
+\begin{enonce*}{Proposition 2.11}\etiquette[2.11]{I.prop2.11}
+The functor $u$ commutes with representable inductive limits; the
+functor $v$ commutes with representable projective limits.
+\end{enonce*}
+
+This assertion means that for every category $I$ and every
+functor $G:I\rightarrow C'$ such that the projective limit of $G$
+is representable, the functor $v\circ G$ admits a representable
+projective limit and that one has a canonical isomorphism:
+$$
+v(\varprojlim G)\longrightarrow \varprojlim(v\circ G){\quoi}.
+$$
+The reader will make explicit for himself the assertion concerning the
+functor $u$.
+
+Let us finally point out a computation of projective limits in the case where the
+index category admits products.
+
+\begin{enonce*}{Proposition 2.12}\etiquette[2.12]{I.prop2.12}
+Let $I$ and $C$ be two categories, $𝒱$ a universe. One
+assumes that $𝒱$-projective limits in $C$ are
+representable and that there exists in $I$ a family of objects
+$(i_\alpha)_{\alpha\in A}$, where $A$ is an element of $𝒱$,
+such that:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the products $i_\alpha\times i_\beta$ are representable
+  for every pair $(\alpha,\beta)\in A\times A$,
+
+\item every object of $I$ maps into at least one of the $i_\alpha$.
+\end{enumerate}
+
+
+Then for every contravariant functor $F$ from $I$ to $C$
+$$
+F:I^\circ\longrightarrow C{\quoi},
+$$
+the projective limit of $F$ exists and there exists an isomorphism
+functorial in $F$:
+$$
+\varprojlim F\xrightarrow{\sim} \Ker \left(\prod_{\alpha\in
+  A} F(i_\alpha)\rightrightarrows \prod_{(\alpha,\beta)\in A\times A}
+F(i_\alpha \times i_\beta)\right){\quoi},
+$$
+the\pageoriginale two arrows being defined by the projections
+of the products $i_\alpha\times i_\beta$ onto the factors.
+\end{enonce*}
+

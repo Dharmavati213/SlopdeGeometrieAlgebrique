@@ -1,0 +1,542 @@
+\section{Finiteness conditions for a topos}\etiquette[2]{VI.sec2}
+
+\begin{enonce*}{Proposition 2.1}\etiquette[2.1]{VI.prop2.1}
+Let $E$ be a $𝒰$-topos. The following conditions are equivalent
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item There exists a generating full subcategory $C$ of $E$,
+  consisting of quasi-compact objects, and stable under fibered products.
+
+\item There exists a $𝒰$-site $C$ such that every object of $C$ is
+  quasi-compact, such that fibered products are
+  representable in $C$, and such that $E$ is equivalent to the category of
+  sheaves $C^{\sim}$.
+\end{enumerate}
+
+Suppose that these conditions are satisfied. Then one can even
+choose in \emph{(i) (\resp (ii))} the category $C$
+$𝒰$-small. On the other hand, for every $X \in \ob C$, the object
+$X$ \emph{(\resp $\epsilon (X)$)} of the topos $E$ is \emph{coherent}.
+\end{enonce*}
+
+The implication (i) $\Rightarrow$ (ii) follows from IV 1.2.1., and the
+fact that in (i) (\resp (ii)) one can take $C$ $𝒰$-small is seen
+at once by the argument of IV 1.2.3 applied to a small full
+subcategory of $C$ which is generating in the topological sense (II 3.0.1).
+It remains to prove (ii) $\Rightarrow$ (i) and the last
+assertion of \hyperref[VI.prop2.1]{2.1}, which follows at once from the
+
+\begin{enonce*}{Corollary 2.1.1}\etiquette[2.1.1]{VI.cor2.1.1}
+Let\pageoriginale $C$ be a $𝒰$-site in which fibered products are
+representable and every object of which is quasi-compact, and let $E : C^{\sim}$, % source misprint: "E : C^{\sim}" for "E = C^{\sim}"
+and let $\varepsilon : C \to E$ be the canonical functor. Then for every $X \in
+\ob C$, $\varepsilon(X)$ is a coherent object of $E$. The
+full subcategory of $E$ consisting of the coherent objects of $E$ which
+lie over some $\varepsilon(X)$ is stable under fibered
+products (and is evidently generating in $E$).
+\end{enonce*}
+
+One already knows that $\epsilon(X)$ is quasi-compact (\hyperref[VI.prop1.2]{1.2});
+let us prove that it is quasi-separated. So let $F$, $G$ be two
+quasi-compact objects of $E$ and $F \to \varepsilon(X)$, $G \to \epsilon(X)$
+two morphisms; let us prove that the fibered product
+$\fprod{F}{G}{\epsilon(X)}$ is quasi-compact. Covering $F$ and $G$
+by a finite number of objects of the form $\epsilon(Y_i)$ \resp
+$\epsilon(Z_j)$, and proceeding as in \hyperref[VI.prop1.2]{1.2} in order to
+reduce to the case where the composites $\epsilon(Y_i) \to \epsilon(X)$,
+$\epsilon(Z_j) \to \epsilon(X)$ come from morphisms $Y_i \to
+X$ \resp $Z_j \to Y$, % source misprint: "Z_j \to Y" for "Z_j \to X"
+one is reduced, thanks to \hyperref[VI.prop1.3]{1.3}, to the case
+where the morphisms $F \to \epsilon(X)$ and $G \to \epsilon(X)$
+are the transforms under $\epsilon$ of morphisms $Y \to X$, $Z \to
+X$. But since fibered products are representable in $C$ and
+$\epsilon$ commutes with them, one is reduced to proving that
+$\epsilon(\fprod{Y}{Z}{X})$ is quasi-compact, which has already been
+noted above for every object of the form $\epsilon(U)$.
+
+Now let $G \to F$, $H \to F$ be morphisms of coherent
+objects of $E$, such that there exists a morphism $F \to
+\epsilon(X)$, for some $X \in \ob C$; let us prove that
+$\fprod{G}{H}{F}$ is coherent. Since $G$ and $H$ are quasi-compact
+and $F$ quasi-separated, it already follows from the definitions that the
+fibered product is quasi-compact.\pageoriginale It remains to see that it is
+quasi-separated, or what amounts to the same (\hyperref[VI.cor1.15]{1.15}), that $\fprod{G}{H}{\epsilon(X)}$ is
+quasi-separated. This follows from the more general fact:
+
+\begin{enonce*}{Corollary 2.1.2}\etiquette[2.1.2]{VI.cor2.1.2}
+Under the conditions of \hyperref[VI.cor2.1.1]{2.1.1}, for every quasi-separated object $G$ of $E$,
+every morphism $G \to \epsilon(X)$ is quasi-separated. If $H \to
+\epsilon(X)$ is a second morphism, with $H$ quasi-separated,
+then $\fprod{G}{H}{\epsilon(X)}$ is quasi-separated.
+\end{enonce*}
+
+The first assertion implies the second, for it implies by
+base change that $\fprod{G}{H}{\epsilon(X)}$ is quasi-separated,
+hence, since $H$ is quasi-separated, $\fprod{G}{H}{\epsilon(X)}$
+is so too (\hyperref[VI.prop1.14]{1.14} (ii)). To prove that $G \to \epsilon(X)$ is quasi-separated,
+we shall use the
+
+\begin{enonce*}{Lemma 2.1.3}\etiquette[2.1.3]{VI.lem2.1.3}
+Let $E$ be a topos, $f : X \to Y$ a morphism in $E$. Suppose
+that $E$ admits a generating family of quasi-compact objects, and
+that there exists a covering family $(g_i : X_i \to X)_{i \in I}$ of
+$X$ such that the $X_i$ are quasi-compact, and such that for every pair
+of indices $i$, $j \in I$, $\fprod{X_i}{X_j}{Y}$ is
+quasi-separated. Then, if $X$ is a quasi-separated object of $E$, $f$ is
+a quasi-separated morphism.
+\end{enonce*}
+
+Indeed, the family $(\fprod{g_i}{g_j}{Y} : \fprod{X_i}{X_j}{Y} \to
+\fprod{X}{X}{Y})_{(i, j) \in I \times I}$ is covering, so in order to
+see that the morphism $\Delta_{X/Y} : X \to \fprod{X}{X}{Y}$ is
+quasi-compact, it suffices to see that for every $(i, j) \in I \times
+I$, the morphism deduced from it\pageoriginale by the base change
+$\fprod{g_i}{g_j}{Y}$ is so (\hyperref[VI.prop1.10]{1.10} (ii)). Now the latter is none other than
+the canonical morphism $\fprod{X_i}{X_j}{X} \to \fprod{X_i}{X_j}{Y}$;
+since by hypothesis $X$ is quasi-separated and the $X_i$ are
+quasi-compact, $\fprod{X_{i}}{X_{j}}{X}$ is quasi-compact, hence,
+since $\fprod{X_{i}}{X_{j}}{Y}$ is quasi-separated by hypothesis, the
+morphism $\fprod{X_{i}}{X_{j}}{X}\to \fprod{X_{i}}{X_{j}}{Y}$ is
+indeed quasi-compact,\cqfd
+
+We can now finish the proof of \hyperref[VI.cor2.1.2]{2.1.2}, by
+proving that every morphism $f : G \to \epsilon(X)$, with $G$ with
+$G$ quasi-separated, is quasi-separated. % source misprint: "with $G$" printed twice
+For this, let us cover $G$ by
+objects $\epsilon(X_i)$ such that the composite morphisms
+$\epsilon(X_i) \to \epsilon(X)$ come from morphisms $X_i
+\to X$. By virtue of \hyperref[VI.lem2.1.3]{2.1.3}, since the $\epsilon(X_i)$ are
+quasi-compact, it suffices to verify that the fibered products
+$\fprod{\epsilon(X_i)}{\epsilon(X_j)}{\epsilon(X)} =
+\epsilon(\fprod{X_i}{X_j}{X})$ are quasi-separated. Now we have already seen
+that every object of $E$ of the form $\epsilon(U)$ is coherent. This
+proves \hyperref[VI.cor2.1.2]{2.1.2} and completes the proof of \hyperref[VI.prop2.1]{2.1}.
+
+\begin{enonce*}{Proposition 2.2}\etiquette[2.2]{VI.prop2.2}
+Let $E$ be a topos containing a generating full subcategory $C$
+consisting of coherent objects. The following conditions on $E$ are
+equivalent:
+\begin{itemize}
+\item[(i)] Every quasi-separated object of $E$ is quasi-separated over the
+  final object.
+
+\item[(i bis)] For every morphism $f : X \to Y$ in $E$, $X$
+  quasi-separated implies $f$ quasi-separated.
+
+\item[(i ter)] Every object $X$ of $C$ is quasi-separated over the final object of $E$,
+  \ie the diagonal morphism $X \to X \times X$ is quasi-compact.
+
+\item[(ii)] The product\pageoriginale of two quasi-separated objects of $E$ is
+  quasi-separated.
+
+\item[(ii bis)] The product in $E$ of two objects of $C$ is quasi-separated.
+\end{itemize}
+
+These conditions imply that the full subcategory $E_{\coh}$ of
+$E$ consisting of the coherent objects of $E$ is stable under fibered products
+(and a fortiori, that $E$ satisfies the equivalent conditions of \hyperref[VI.prop2.1]{2.1}).
+\end{enonce*}
+
+Evidently (i bis) $\Rightarrow$ (i), and the converse implication
+follows from \hyperref[VI.prop1.8]{1.8} (iii). One has (i) $\Rightarrow$ (ii) by
+an argument already given: if $X$ and $Y$ are quasi-separated, since by
+hypothesis (i) $X$ is quasi-separated over $e$, $X \times Y$ is
+quasi-separated over $Y$ by base change, hence $X$ is % source misprint: "$X$" for "$X \times Y$"
+quasi-separated by virtue of \hyperref[VI.prop1.14]{1.14} (ii). The same argument
+shows that (i ter) $\Rightarrow$ (ii bis), and on the other hand (i)
+$\Rightarrow$ (i ter) and (ii) $\Rightarrow$ (ii bis) are trivial,
+so that it remains to establish (ii bis) $\Rightarrow$ (i). But if
+$X$ is a quasi-separated object of $E$, covering $X$ by objects
+$X_i$ of $C$ (which is possible, $C$ being generating), since the
+$X_i$ are quasi-compact by the hypothesis on $C$, one can apply
+\hyperref[VI.lem2.1.3]{2.1.3} to the morphism $X \to e$, so that to prove
+that the latter is quasi-separated, one is reduced precisely to seeing
+that the $X_i \times X_j$ are quasi-separated, which is the hypothesis
+(ii bis).
+
+\begin{enonce*}[remark]{Remark 2.2.1}\etiquette[2.2.1]{VI.rem2.2.1}
+Condition (i ter) is also equivalent to condition (i quater). For
+every double arrow $g_1$, $g_2 : Y \rightrightarrows X$ in $C$, the
+kernel in $E$ is quasi-compact (or again (\hyperref[VI.cor1.15]{1.15}) coherent).
+\end{enonce*}
+
+To\pageoriginale see this, it suffices to apply the criterion \hyperref[VI.prop1.10]{1.10} (i)
+to the diagonal morphism $X \to X \times X$ considered in (i ter).
+
+\begin{enonce*}{Definition 2.3}\etiquette[2.3]{VI.def2.3}
+A topos $E$ satisfying the equivalent conditions of \emph{\hyperref[VI.prop2.2]{2.2} (\resp of
+\hyperref[VI.prop2.1]{2.1})} is called an \emph{algebraic topos (\resp} a \emph{locally
+algebraic topos}, or \emph{locally coherent)}. An object $X$ of a topos $E$ is
+called an \emph{algebraic object of the topos} $E$ if the induced topos $E_{/X}$ is
+algebraic. A topos $E$ is said to be \emph{quasi-separated (\resp coherent)} if it
+is algebraic and if its final object is quasi-separated (\resp
+coherent).
+\end{enonce*}
+
+\setcounter{subsection}{3}
+\subsubsection{}\etiquette[2.3.1]{VI.subsubsec2.3.1}
+It is in algebraic topoi that the finiteness notions
+developed in no.~1 have fully satisfactory properties,
+analogous to the properties of the notions of the same name in
+the category of schemes. All the locally algebraic (=
+locally coherent) topoi met with in practice are in fact algebraic,
+so the practical interest of this notion seems for the moment rather
+limited. One can however construct topoi that are locally algebraic
+and not algebraic (\hyperref[VI.exer2.17]{2.17} f).
+
+\subsection{}\etiquette[2.4]{VI.subsec2.4}
+Here are a few general remarks concerning the notions introduced
+in \hyperref[VI.def2.3]{2.3}, which will convince the reader (at least so we
+hope) that the terminology introduced is coherent.
+
+\subsubsection{}\etiquette[2.4.1]{VI.subsubsec2.4.1}
+Under the conditions of \hyperref[VI.prop2.1]{2.1} (i) \resp (ii), for every $X \in C$, $X$
+(\resp $\epsilon(X)$) is a (coherent) algebraic object of $E$
+(\hyperref[VI.cor2.1.2]{2.1.2} and 1.19.2);
+in other\pageoriginale words, the induced topos
+$E_{/X}$ (\resp $E_{\epsilon(X)} \approxeq (C_{/X})^{\sim}$) is % source misprint: "E_{\epsilon(X)}" for "E_{/\epsilon(X)}"
+algebraic, hence
+\emph{coherent}. It amounts to the same to say that \emph{when
+$C$ admits a final
+object, then $E$ itself is algebraic, hence coherent.}
+
+\subsubsection{}\etiquette[2.4.2]{VI.subsubsec2.4.2}
+If $E$ is an algebraic topos, then every induced topos $E_{/X}$ is
+also algebraic (\hyperref[VI.prop2.2]{2.2} (i bis)); for a topos $E$ to be
+locally algebraic = locally coherent, it is necessary and sufficient
+that there exist a family $(X_i)_{i \in I}$ of objects of $X$, covering % source misprint: "objects of $X$" for "objects of $E$"
+the final object, such that the $X_i$ are algebraic (\resp
+coherent), \ie such that the induced topoi $E_{/X_{i}}$ are algebraic
+(\resp coherent). -The sufficiency follows at once from the definitions, the
+necessity from the observations \hyperref[VI.subsubsec2.4.1]{2.4.1}. Of course, an algebraic topos
+is locally algebraic, and if $E$ is a locally
+algebraic topos, every induced topos $E_{/X}$ is locally algebraic.
+
+\subsubsection{}\etiquette[2.4.3]{VI.subsubsec2.4.3}
+If $X$ is an algebraic object of a topos $E$, then every object $X'$
+of $E$ which lies over $X$ is again algebraic (\cf
+\hyperref[VI.subsubsec2.4.2]{2.4.2}). In particular, every object of an algebraic topos is
+algebraic, and conversely of course.
+
+\subsubsection{}\etiquette[2.4.4]{VI.subsubsec2.4.4}
+The full subcategory of $E$ consisting of the
+\emph{quasi-separated} objects which are \emph{algebraic} is stable under
+fibered products and under subobjects (\hyperref[VI.cor1.15]{1.15}), hence also
+under kernels. If $E$ is algebraic, this category (which is then none
+other than the category of the quasi-separated objects of $E$
+without\pageoriginale further qualification) is also stable under products of two
+objects. If $E$ is quasi-separated (and only then), this category
+is stable under arbitrary finite projective limits, or again
+contains the final object of $E$.
+
+The full subcategory $C$ of $E$ consisting of the \emph{coherent} objects
+which are \emph{algebraic} is stable under fibered products. If $E$ is
+locally algebraic, \ie locally coherent, to say that $E$ is
+algebraic amounts to saying that $C$ is also stable under kernels of
+double arrows (\hyperref[VI.rem2.2.1]{2.2.1}); and to say that $E$ is quasi-separated amounts to
+saying that moreover $C$ is stable under products of two objects (\cf
+\hyperref[VI.cor1.17]{1.17}). Finally, to say that $E$ is coherent amounts to saying that $C$ is
+stable under arbitrary finite projective limits, or again that it
+contains the final object of $E$.
+
+\subsubsection{}\etiquette[2.4.5]{VI.subsubsec2.4.5}
+Let $E$ be a topos. For $E$ to be locally coherent (\resp
+algebraic, \resp quasi-separated, \resp coherent), it is necessary and sufficient
+that it admit a generating full subcategory $C$ consisting
+of quasi-compact objects (which will automatically be coherent
+(\hyperref[VI.prop2.1]{2.1})), and which is \emph{stable} under fibered products
+(\resp under fibered products and under kernels, \resp under fibered products
+and under products of two objects, \resp under arbitrary finite projective
+limits); or again that $E$ be equivalent to a topos
+$C^{\sim}$, where $C$ is a $𝒰$-site every object of which is
+quasi-compact, and in which fibered products and products of two
+objects (\resp all finite projective limits) are
+representable. (For the necessity, one takes \pageoriginale for $C$
+the category of the objects of $E$ which are coherent and
+\emph{algebraic}, and one applies \hyperref[VI.subsec2.4]{2.4}; for the
+sufficiency, one applies \hyperref[VI.prop2.2]{2.2} (i ter)). In this statement,
+one can evidently moreover assume $C$ $𝒰$-small.
+
+\subsubsection{}\etiquette[2.4.6]{VI.subsubsec2.4.6}
+Let $E$ be a topos. If $E$ is algebraic, an object $X$ of $E$ is
+quasi-separated (\resp coherent) if and only if the induced topos
+$E_{/X}$ is so. When $E$ is no longer assumed algebraic, one can
+only say that $E_{/X}$ is quasi-separated (\resp coherent) if and
+only if $X$ is quasi-separated (\resp coherent) and
+\emph{algebraic}. This is not serious, given that one will doubtless not have
+to use these notions outside the case $E$ algebraic.
+
+\subsubsection{}\etiquette[2.4.7]{VI.subsubsec2.4.7}
+For the notion of coherent (\resp quasi-separated object of a % source misprint: closing parenthesis missing after "quasi-separated"
+topos $E$ to have satisfactory properties, one must restrict oneself to the
+objects which are moreover algebraic, a condition automatically
+satisfied if $E$ is algebraic. Since we shall doubtless
+never have to work with locally algebraic $E$ which are not
+algebraic, the question of revising the terminology introduced in
+\hyperref[VI.def1.13]{1.13}, possibly reserving it for the algebraic objects alone, therefore
+does not arise in very acute terms!
+
+On the other hand, we have abstained from defining the notion of
+quasi-compact topos. In the spirit of the present number, it would be natural
+to give this name to the \emph{algebraic} topoi whose final object is
+quasi-compact.
+
+We \pageoriginale hesitated to introduce such a usage, because if
+$X$ is a topological space, it would not be true that $X$ is
+quasi-compact if and only if the associated topos $\Top(X)$ is so.
+One will note in this connection that $\Top(X)$ is locally coherent if and
+only if $X$ admits a base of open sets consisting of
+quasi-compact open sets $U$ such that for $U_j$, $U_k \subset U_i$, $U_j \cap
+U_k$ is again quasi-compact (and then $\Top(X)$ is even
+algebraic). This condition is satisfied for the topological
+spaces underlying schemes, but rarely for the
+spaces met with by analysts, even if they (the spaces) are
+compact. Let us further make explicit, for convenience of reference:
+
+\begin{enonce*}{Proposition 2.5}\etiquette[2.5]{VI.prop2.5}
+Let $E$ be an algebraic topos, $f : X \to Y$ a morphism in $E$. If
+$Y$ is a quasi-separated (\resp coherent) object of $E$, then, for
+$X$ to be a quasi-separated (\resp coherent) object of $E$, it is necessary and
+sufficient that the morphism $f$ be quasi-separated (\resp coherent).
+\end{enonce*}
+
+The sufficiency has already been seen in \hyperref[VI.prop1.14]{1.14}(ii), and is true without any
+hypothesis on $E$. The necessity in the non-resp.\ case is true without
+even assuming $Y$ quasi-separated, and is none other than the definition \hyperref[VI.def2.3]{2.3}
+via \hyperref[VI.prop2.2]{2.2} i bis). % source misprint: opening parenthesis missing before "i bis"
+It remains to prove that if $Y$ is coherent and $X$
+coherent, then $f$ is coherent. Since one already knows that $f$ is
+quasi-separated, it suffices to see that $f$ is quasi-compact, which
+follows from the fact that $X$ is quasi-compact and $Y$ quasi-separated (\hyperref[VI.def1.13]{1.13}).
+
+\begin{enonce*}{Corollary 2.6}\etiquette[2.6]{VI.cor2.6}
+Let\pageoriginale $E$ be an algebraic topos, $f: X \to Y$ a
+morphism in $E$, $(Y_i \to Y)_{i \in I}$ a covering family, with the $Y_i$
+quasi-separated (\resp coherent). For $f$ to be quasi-separated
+(\resp quasi-compact, \resp coherent), it is necessary and sufficient that for
+every $i \in I$, $X_i = \fprod{X}{Y_i}{Y}$ be a quasi-separated
+(\resp quasi-compact, \resp coherent) object of $E$.
+\end{enonce*}
+
+It suffices to combine \hyperref[VI.prop1.10]{1.10} (ii) and \hyperref[VI.prop2.5]{2.5}
+in the ``quasi-separated'' or ``coherent'' case; the ``quasi-compact'' case has already been seen in \hyperref[VI.cor1.16]{1.16}. One will note that
+the necessity of the condition stated in \hyperref[VI.cor2.6]{2.6} is
+also valid without any hypothesis on the topos $E$.
+
+One finds as a special case of \hyperref[VI.cor2.6]{2.6}:
+
+\begin{enonce*}{Corollary 2.7}\etiquette[2.7]{VI.cor2.7}
+Let $E$ be a coherent topos, $X$ an object of $E$. For $X$ to be
+a quasi-compact (\resp quasi-separated, \resp coherent) object of $E$, it
+is necessary and sufficient that it be quasi-compact (\resp quasi-separated, \resp
+coherent) over the final object (\hyperref[VI.subsubsec1.9.2]{1.9.2}).
+\end{enonce*}
+
+In particular, $X$ is constructible (\hyperref[VI.subsubsec1.9.2]{1.9.2}) if and only if it
+is coherent.
+
+\begin{enonce*}{Corollary 2.8}\etiquette[2.8]{VI.cor2.8}
+Let $E$ be a locally coherent topos, $f:X \to Y$ a morphism in
+$E$. For $f$ to be quasi-separated, it is necessary and sufficient that for
+every quasi-separated object $Y'$ of $E_{/Y}$, $f^{\ast} (Y') =
+\fprod{X}{Y'}{Y}$ be a quasi-separated object of $E_{/X}$ (or of $E$,
+which amounts to the same (\hyperref[VI.subsubsec1.20.2]{1.20.2})).
+\end{enonce*}
+
+The \pageoriginale ``it is necessary'' is valid without any condition on $E$,
+because if $Y'$ is quasi-separated, since $f':X'= \fprod{X}{Y'}{Y} \to Y'$ is quasi-separated by
+base change, $X'$ is quasi-separated (\hyperref[VI.prop1.14]{1.14} (ii)). For the
+converse, note that there exists a covering family $Y_i \to Y$ of
+$Y$ by quasi-separated and algebraic objects. By virtue of \hyperref[VI.prop1.10]{1.10}
+(ii), to verify that $f$ is quasi-separated, it suffices to verify
+that the $f_i : X_i = \fprod{X}{X_i}{Y} \to Y_i$ are so. Now % source misprint: "\fprod{X}{X_i}{Y}" for "\fprod{X}{Y_i}{Y}"
+the hypothesis on $f^{\ast}$ implies that the $X_i$ are quasi-separated,
+hence the $f_i$ are so, since $E_{/Y_i}$ is an algebraic topos.
+
+\begin{enonce*}[remark]{Remark 2.8.1}\etiquette[2.8.1]{VI.rem2.8.1}
+The statements \hyperref[VI.prop2.5]{2.5} and \hyperref[VI.cor2.6]{2.6} remain valid if one replaces in them the hypothesis
+``$E$ algebraic'' by the more general hypothesis ``$Y$ is
+algebraic'', as one sees trivially by applying the original
+statement to the induced topos $E_{/Y}$, which is algebraic. Likewise, in
+\hyperref[VI.cor2.8]{2.8} it suffices to assume that $E_{/Y}$ (instead of $E$) is
+locally coherent.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.9}\etiquette[2.9]{VI.prop2.9}
+Let $E$ be a topos, $C$ a subcategory of $E$. The following
+conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $E$ is locally coherent (\resp coherent), satisfies the
+  equivalent conditions of \hyperref[VI.cor1.25]{1.25}, and $C$ is the full
+  subcategory $E_{\coh}$ of $E$ consisting of the coherent objects.
+
+\item $C$ is a strictly full generating subcategory of
+  $E$, stable under finite inductive limits and under fibered products
+  (\resp and under finite projective limits), and consists of
+  quasi-compact objects.
+\end{enumerate}
+\end{enonce*}
+
+The implication\pageoriginale (i) $\Rightarrow$ (ii) follows trivially from the
+definitions and from the form \hyperref[VI.cor1.25]{1.25} (ii) of the conditions considered in
+\hyperref[VI.cor1.25]{1.25}; let us prove the converse implication. The fact that $C$ is a
+generating full subcategory, consisting of quasi-compact objects, and
+stable under fibered products (\resp under finite projective limits)
+implies, by definition, that $E$ is locally coherent (\resp
+coherent). The fact that moreover $C$ is strictly full and stable
+under finite inductive limits then implies that $C = E_{\coh}$ (by
+virtue of \hyperref[VI.cor1.24]{1.24} (ii) $\Rightarrow$ (iii)), and that condition \hyperref[VI.cor1.25]{1.25}
+(ii) is satisfied, \cqfd
+
+\begin{enonce*}{Definition 2.9.1}\etiquette[2.9.1]{VI.def2.9.1}
+A $𝒰$-topos $E$ is said to be perfect if it is coherent (\hyperref[VI.def2.3]{2.3}) and if it
+satisfies the equivalent conditions of \hyperref[VI.cor1.25]{1.25}. \ie if the
+subcategory $E_{\coh}$ of $E$ consisting of the coherent objects of $E$ is
+stable under finite inductive limits. One says that $E$ is locally
+perfect if there exists a family $(X_i)_{i \in I}$ of objects of $E$
+covering the final object, such that for every $i \in I$, the induced topos
+$E_{/X_i}$ is perfect.
+\end{enonce*}
+
+\setcounter{subsection}{9}
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[2.9.2]{VI.subsubsec2.9.2}
+
+It follows at once from this definition that a perfect (\resp
+locally perfect) topos is coherent (\resp locally coherent). As
+examples of perfect (\resp locally perfect) topoi, let us mention
+the noetherian (\resp locally noetherian) topoi introduced in
+\hyperref[VI.def2.11]{2.11} below (\cf \hyperref[VI.subsec2.14]{2.14}), the
+Zariski topos and the étale topos of a coherent scheme (\resp of an
+arbitrary scheme) (IX, note page 42). As a counterexample,\pageoriginale
+let us mention the fppf topos of a scheme $S$, which is locally coherent
+(and even coherent if $S$ is a coherent scheme, \ie quasi-compact
+and quasi-separated) (\hyperrefext[VII][VII.lem5.6]{5.6}), but which is not locally
+perfect if $S \neq ∅$ (\hyperref[VI.exer1.28]{1.28} f)).
+
+In a locally perfect topos, the notion of constructible object
+is particularly stable (\hyperref[VI.prop2.9.3]{2.9.3} below), which
+is one reason why the notion seems interesting. Another
+reason lies in the fact that, like that of coherent or
+locally coherent topos, the notion of perfect or locally
+perfect topos is stable with respect to the formation of the closed subtopos
+complementary to an open one (\hyperref[VI.prop4.6]{4.6}), and that it
+behaves in a particularly simple way for the operation of
+gluing of topoi (\hyperref[VI.cor4.11]{4.11}, \hyperref[VI.cor4.14]{4.14}).
+
+\begin{enonce*}{Proposition 2.9.3}\etiquette[2.9.3]{VI.prop2.9.3}
+Let $E$ be a locally perfect topos (\hyperref[VI.def2.9.1]{2.9.1}). Then the
+full
+subcategory $E_{\cons}$ of $E$ consisting of the constructible objects of $E$
+(\hyperref[VI.subsubsec1.9.3]{1.9.3}) is stable under finite inductive limits (and
+also under finite
+projective limits of course, by virtue of (\hyperref[VI.subsubsec1.9.3]{1.9.3})).
+\end{enonce*}
+
+Since the property for an object of $E$ of being constructible is
+local on $E$ (\hyperref[VI.prop1.10]{1.10} (ii)), one is reduced to the case
+where $E$ is a perfect
+topos. But then $E_{\cons} = E_{\coh}$ (\hyperref[VI.cor2.7]{2.7}), and the conclusion
+follows from definition \hyperref[VI.def2.9.1]{2.9.1}.
+
+\begin{enonce*}{Corollary 2.9.4}\etiquette[2.9.4]{VI.cor2.9.4}
+Let\pageoriginale $E$ be a locally perfect topos. Then $E$ is perfect if and
+only if $E$ is coherent. For every object $X$ of $E$, the induced
+topos $E_{/X}$ is locally perfect.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Problem 2.9.5}\etiquette[2.9.5]{VI.prob2.9.5}
+It is conceivable that perfect topoi are special enough
+to lend themselves to such an explicit \emph{structure theory}
+(following a model proposed by M.\textsc{Artin} at the time of the oral
+seminar). Let us call \emph{finite topos} a topos equivalent to a
+topos of the form $\widehat{C}$, where $C$ is a finite category
+(\cf exercise \hyperref[VI.exer3.11]{3.11}), and \emph{profinite topos} a topos
+which is a filtered projective limit of finite topoi (in the sense of
+6. below, which applies thanks to \hyperref[VI.exer3.12]{3.12} c)). Since a
+finite topos is noetherian (\hyperref[VI.exer2.17]{2.17} g)), hence perfect, and
+since a filtered projective limit of perfect topoi is perfect
+(6.), one sees that a profinite topos is perfect. The question that
+arises would be to know whether, conversely, every perfect topos is
+profinite. This is equivalent to the question whether every finite subcategory
+of $E_{\coh}$ is contained in a full subcategory $F_{0}$ of
+$E_{\coh}$ which is equivalent to a category $F_{\coh}$, where
+$F$ is a finite topos (\cf \hyperref[VI.exer3.11]{3.11}). (If the answer were
+negative, there would be reason to find supplementary manageable intrinsic
+conditions for a perfect topos which ensure that it
+is profinite.) Finally, it would remain to study the structure of
+profinite topoi in terms of a suitable notion of ``Karoubian profinite
+category'', inspired by IV 7.6 h). This\pageoriginale study
+has not yet been carried out, even in the special case
+where $E$ is
+the Zariski, or étale, topos of a nice coherent scheme $X$, and
+should then give finer invariants than the compact space
+$X_{\cons}$ (\EGA IV 1.) associated with $X$.
+
+In the same order of ideas, let us mention the following question: Let
+$E$ be a perfect topos, $E'$ the topos induced on an open of $E$, and
+$E''$ the corresponding closed subtopos (IV 9.9). If $E'$ and $E''$
+are finite topoi, is the same true of $E$?
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.10}\etiquette[2.10]{VI.prop2.10}
+Let $E$ be a topos. The following conditions are equivalent:
+\begin{itemize}
+\item[(i)] $E$ admits a generating full subcategory
+  stable under
+  fibered products, consisting of prenoetherian objects of $E$.
+
+\item[(ii)] $E$ admits a generating full subcategory
+  consisting of quasi-separated
+  prenoetherian objects (\ie coherent prenoetherian objects).
+
+\item[(iii)] $E$ is locally coherent (\hyperref[VI.def2.3]{2.3}) and every quasi-compact object of
+  $E$ is prenoetherian.
+
+\item[(iii bis)] $E$ is locally coherent and admits a generating
+  family consisting of prenoetherian objects of $E$.
+\end{itemize}
+\end{enonce*}
+
+The equivalence of (iii) and (iii bis) follows from \hyperref[VI.subsec1.32]{1.32},
+and it is trivial that (i) $\Rightarrow$ (iii bis) and (iii)
+$\Rightarrow$ (i), hence (i) is equivalent to (iii) and (iii bis). Finally, (i)
+$\Rightarrow$ (ii) follows from the last assertion of
+\hyperref[VI.prop2.1]{2.1},\pageoriginale and it remains to prove (ii)
+$\Rightarrow$ (i). This implication follows from the fact that the
+full subcategory of $E$ consisting of the quasi-separated noetherian
+objects, if it is generating, is stable under fibered
+products, because such a fibered product is quasi-compact by virtue of the
+definitions, hence noetherian by the first assertion of
+\hyperref[VI.subsec1.32]{1.32}; and it is quasi-separated by the last
+assertion of \hyperref[VI.subsec1.32]{1.32}.
+
+\begin{enonce*}{Definition 2.11}\etiquette[2.11]{VI.def2.11}
+A topos $E$ is said to be a locally noetherian topos if it satisfies the
+equivalent conditions of \hyperref[VI.prop2.10]{2.10}, noetherian if
+moreover its final object
+is coherent (or what amounts to the same (\hyperref[VI.subsec1.32]{1.32})) % source misprint: unbalanced parentheses as printed
+prenoetherian and
+quasi-separated). An object $X$ of a topos $E$ is said to be a
+noetherian object of
+$E$ if the induced topos $E_{/X}$ is a noetherian topos.
+\end{enonce*}
+
+\setcounter{subsection}{11}
+\subsection{}\etiquette[2.12]{VI.subsec2.12}
+If $E$ is a locally noetherian topos, then the same holds for
+every induced topos $E_{/X}$; conversely, if one can find a
+family $(X_i)$ covering the final object such that the $E_{X_i}$ are % source misprint: "E_{X_i}" for "E_{/X_i}"
+locally noetherian, the same holds for $E$. If $C$ is a
+generating full subcategory of $E$ consisting of
+prenoetherian objects and stable under fibered products (\hyperref[VI.def2.11]{2.11} (i)), then for % source misprint: "2.11 (i)" for "2.10 (i)"
+every $X \in C$, $E_{/X}$ is a noetherian topos, \ie the objects of
+$C$ are even \emph{noetherian} (because if $E$ is locally
+noetherian and $X \in \Ob E$, then $E_{/X}$ is noetherian if and
+only if $X$ is coherent). It follows that a topos $E$ is
+locally noetherian if and only if one can cover the final
+object of $E$ by noetherian objects $X_i$.
+

@@ -1,0 +1,588 @@
+\subsection{Topology of the projective limit site: Case of coherent
+  topoi}\etiquette[8.3]{VI.subsec8.3}
+
+\subsubsection{}\etiquette[8.3.1]{VI.subsubsec8.3.1}
+
+In this number, $p : F \to I$ is a fibered $𝒰$-site over an essentially
+small cofiltered category, whose inverse image functors
+$f^{\ast} :F_i \to F_j$ commute with fibered products. One is moreover
+given, for every object $X$ of a fiber category $F_i$, a set
+$\Cov(X)$ of covering families for the topology of $F_i$ which have the
+properties (PTO) and (PT1) of II 1.3 and which generate the topology of % source misprint: PTO (letter O) for PT0, here and below
+$F_i$. Finally one assumes that for every $f : i \to j$, every $Y \in \ob
+F_j$, and every family $(Y_{\alpha} \to Y)_{\alpha \in A}$ of
+$\Cov(Y)$, the family $(f^{\ast}(Y_{\ast}) \to f^{\ast} (Y))_{\alpha % source misprint: Y_{\ast} for Y_{\alpha}
+  \in A}$ belongs to $\Cov(f^{\ast}(Y))$. These conditions on $\Cov(X)$
+are satisfied for example if one takes $\Cov(X) = $ \{all the
+  covering families of $X$ in $F_i$\}.
+One\pageoriginale proposes to study in this number the projective limit
+site of $F$ under suitable finiteness hypotheses (\hyperref[VI.thm8.3.13]{8.3.13}).
+
+\subsubsection{}\etiquette[8.3.2]{VI.subsubsec8.3.2}
+
+Let $\pi : F \to \underrightarrow{F}$ be the canonical functor and $Y$ an
+object of $\underrightarrow{F}$. Let us denote by $\Cov(Y)$ the set of
+families $(Y_{\alpha} \xrightarrow{n_{\alpha}} Y)_{\alpha \in A}$ of the
+following type:
+
+There exist an $i \in I$, an object $X$ of $F_i$, a family
+$(X_{\alpha} \xrightarrow{{n'}_\alpha} X)_{\alpha \in A} \in \Cov(X)$,
+an isomorphism $\phi : \pi(X) \simeq Y$ and a family
+of isomorphisms $\phi_{\alpha} : \pi(X_{\alpha} \simeq Y_{\alpha})$, % source misprint: parenthesis misplaced, for \pi(X_{\alpha}) \simeq Y_{\alpha}
+$\alpha \in A$, such that for every $\alpha \in A$ one has a commutative
+diagram:
+\[
+\xymatrix@C=2.5cm@R=2cm{
+\pi(X_{\alpha})
+\ar@{-}[r]^{\displaystyle{\mathop{\sim}^{\phi_{\alpha}}}} \ar[d]^{\pi(n'_{\alpha})}& Y_{\alpha}\ar[d]^{n_{\alpha}} \\
+\pi(X)  \ar@{-}[r]^{\displaystyle{\mathop{\sim}^{\phi}}} & Y .
+}
+\]
+
+\begin{enonce*}{Proposition 8.3.3}\etiquette[8.3.3]{VI.prop8.3.3}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The set of families $\in \Cov (Y)$, $Y \in \ob
+  \underrightarrow{F}$, generates the topology of the projective limit
+  site (\hyperref[VI.def8.2.5]{8.2.5}).
+
+\item The family $Y \mapsto \Cov (Y)$, $Y \in \ob \underrightarrow{F}$,
+  has the properties \emph{(PTO)} and \emph{(PT1)} of \emph{II 1.3}.
+\end{enumerate}
+\end{enonce*}
+
+We shall need the following lemma:
+
+\begin{enonce*}{Lemma 8.3.4}\etiquette[8.3.4]{VI.lem8.3.4}
+Let $i$ be an object of $I$, $n : X'\to X$ a quarrable morphism of
+$F_i$ such that for every $f : j \to i$, $f^{\ast}(n)$ is
+quarrable. Then $\pi(n)$ is quarrable. The functors:
+$$
+\pi_{j} : F_j \hookrightarrow F \xrightarrow{\pi} \underrightarrow{F},\quad j \in
+\ob I{\quoi},
+$$
+commute with fibered products.
+\end{enonce*}
+
+Let us recall that every object $Y$ of $\underrightarrow{F}$ is equal to an object
+$\pi(Z)$, $Z \in \ob F$, and that every morphism $m : Y \to \pi (X)$ is
+of the form:
+$$
+\pi(Z) \xrightarrow{\pi(s)^{-1}} \pi(Z') \xrightarrow{\pi(m')} \pi(X){\quoi},
+$$
+where $s$ is a cartesian morphism of $F$. Consequently, to show that
+$\pi(n)$ is quarrable,\pageoriginale it suffices to show that the
+fibered product of every diagram % source misprint: in the following diagram \pi(u) for \pi(n)
+\[
+\xymatrix@C=2.5cm@R=1.25cm{
+                           &  \pi(X') \ar[d]^{\pi(u)}\\
+ \pi(Z')  \ar[r]^{\pi(m')} & \pi(X)
+}
+\]
+is representable. But the morphism $m': Z' \to X$ factors as
+$Z'\xrightarrow{m''} X'' \xrightarrow{s'} X$, where $p(m'')$ is
+the identity of $p(Z') = j$ and where $s'$ is cartesian over $p(s')
+= f$. Let us set $X'''= f^{\ast} (X')$, $n' = f^{\ast}(n)$. One then has
+a commutative diagram
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+X'''         \ar[r]^{s''} \ar[d]^{n'}& X'\ar[d]^{n}        \\
+X''         \ar[r]^{s'}  & X,
+}
+\]
+whence a commutative diagram in $\underrightarrow{F}$: % source misprint: in the following diagram \pi(u') for \pi(n') and \pi(m') for \pi(m'')
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+        & \pi(X''\;')   \ar[r]^{\sim} \ar[d]_{\pi(u')}& \pi(X')\ar[d]^{\pi(n)}\\
+\pi(Z')  \ar@{-}[r]^{\pi(m')} & \pi(X'') \ar[r]^{\sim} & \pi(X)
+}
+\]
+where $n'$ is a quarrable morphism of $F_j$. To show that $\pi(n)$
+is quarrable, it therefore suffices to show that the product $\pi(Z')
+\times_{\pi(X'')} \pi(X''')$ is representable, and consequently it
+suffices to show that $\pi_j : F_j \hookrightarrow F \to
+\underrightarrow{F}$ commutes with fibered products.
+
+Let
+\[
+\xymatrix@C=2.5cm@R=1.25cm{
+Y'  \ar[r] \ar[d]& X' \ar[d]\\
+Y  \ar[r]  & X
+}
+\]
+be a cartesian diagram of $F_j$ and $W$ an object of $F$ over $k
+\in \ob I$. One has (\hyperref[VI.prop6.5]{6.5}):
+\def\labelstyle{\scriptstyle}
+$$\displaystyle{\Hhom(\pi(W),\pi(Y'))\simeq\mathop{\varinjlim_{
+\xymatrix@R=.3cm@C=.3cm@M=.05cm{
+            & j\\
+        l \ar[ru]^{f} \ar[rd]_{g} &    \\
+            & k
+}}}\Hhom_{F_{\ell}}(g^{\ast}(W),f^{\ast}(Y'))}$$
+
+But since\pageoriginale $f^{\ast} : F_j \to F_{\ell}$ commutes with
+fibered products, one has
+$$
+\Hom(g^{\ast}(W), f^{\ast}(Y')) \simeq \Hom(g^{\ast}(W), f^{\ast}(Y))
+\times_{\Hom(g^{\ast}(W), f^{\ast}(X))} \Hom(g^{\ast}(W){\quoi},
+f^{\ast}(X')).
+$$
+Using then the commutation of filtered limits with fibered
+products (I 2) and the formula (\hyperref[VI.prop6.5]{6.5}) one obtains an
+isomorphism:
+$$
+\Hom(\pi(W), \pi(Y')) \simeq \Hom(\pi(W), \pi(Y)) \times_{\Hom(\pi(W),
+  \pi(X))} \Hom(\pi(W), \pi(X')){\quoi},
+$$
+which shows that the diagram:
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+\pi(Y')  \ar[r] \ar[d]& \pi(X')\ar[d]\\
+\pi(Y)    \ar[r] & \pi(X)
+}
+\]
+is cartesian in $\underrightarrow{F}$.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[8.3.5]{VI.subsubsec8.3.5}
+\emph{Proof of} \hyperref[VI.prop8.3.3]{8.3.3}. Let us first prove the
+second assertion. It follows from \hyperref[VI.lem8.3.4]{8.3.4} that the families
+of $\Cov(Y)$, $Y \in \underrightarrow{F}$, are composed of
+quarrable morphisms, whence the property (PTO). To show that
+these families have the property (PT1) (stability under base
+change), one is reduced, by proceeding through a sequence of reductions
+as in the proof of \hyperref[VI.prop8.3.3]{8.3.3}, to proving % source misprint: 8.3.3 for 8.3.4 (the reductions are those of the proof of 8.3.4)
+the following assertion:
+
+For every $i \in \ob I$, every $Y \in \ob F_i$, every $(Y_{\alpha} \to
+Y)_{\alpha \in A} \in \Cov(Y)$, and every morphism $u : Z \to Y$ of
+$F_i$, the family $(\pi(Z) \times_{\pi(Y)} \pi(Y) \to \pi(Z)_{\alpha % source misprint: \pi(Y) for \pi(Y_{\alpha}), parenthesis misplaced
+  \in A}$ belongs to $\Cov((Z))$. % source misprint: \Cov((Z)) for \Cov(\pi(Z))
+
+This last assertion follows from the fact that the $\pi_i : F_i
+\hookrightarrow F \xrightarrow{\pi} \underrightarrow{F}$ commute with
+fibered products (\hyperref[VI.prop8.3.3]{8.3.3}) and that the families $X \mapsto \Cov(X)$ of % source misprint: 8.3.3 for 8.3.4
+$F_i$ are stable under base change. Let us prove the first
+assertion. It is clear that the families which belong to the
+$\Cov(Y)$, $Y \in \underrightarrow{F}$, are covering for the coarsest
+topology $T$ making the functor $\pi$ continuous (III 1). Therefore the
+topology $T'$ generated by these families is coarser than $T$. To
+show that it is finer than\pageoriginale $T$ (and consequently
+equal to $T$), it suffices to show that every sheaf $M$ for $T'$ is such that $M \circ
+\pi$ is a sheaf on $F$, or again (\hyperref[VI.rem8.2.4]{8.2.4}) that $M \circ \pi_i$
+is a sheaf on $F_i$ for every $i$ ob $I$. Now, since the functors % source misprint: "$i$ ob $I$" for $i \in \ob I$
+$\pi_i : F_i \to \underrightarrow{F}$ commute with
+fibered products (\hyperref[VI.lem8.3.4]{8.3.4}), $M$ is a sheaf for $T'$ if and only
+if (II 2.3 and I 2.12) for every $i \in \ob I$, for every $Y \in \ob
+F_{i}$, for every $(Y_{\alpha} \to Y)_{\alpha \in A} \in
+\Cov(Y)$, the sequence of sets
+$$
+M(\pi_i (Y)) \to \prod_{\alpha \in A} M (\pi_i (Y_{\alpha}))
+\rightrightarrows \prod_{(\alpha, \beta) \in A \times A} M
+(\pi_i (\fprod{Y_{\alpha}}{Y_{\beta}}{Y}))
+$$
+is exact, \ie (\loccit) if and only if for $i \in \ob I$, $M
+\circ \pi_i$ is a sheaf on $F_i$.
+
+\begin{enonce*}{Proposition 8.3.6}\etiquette[8.3.6]{VI.prop8.3.6}
+One uses the notation and hypotheses of \hyperref[VI.subsubsec8.3.1]{8.3.1} and \hyperref[VI.subsubsec8.3.2]{8.3.2}. If for every
+$i \in \ob I$, $X \mapsto \Cov(X)$ is a pretopology on $F_i$ \emph{(II
+1.3)} and if for every $X \in \ob F_i$, the covering families of
+$\Cov(X)$ are finite, then for every $Y \in \underrightarrow{F}$, the
+covering families of $\Cov(Y)$ are finite and $Y \mapsto \Cov(Y)$ is
+a pretopology on $\underrightarrow{F}$.
+\end{enonce*}
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[8.3.7]{VI.subsubsec8.3.7}
+The only thing to prove is that the families $Y \mapsto \Cov(Y)$
+have the property (PT2) of (II 1.3) (stability under
+composition). Let $i \in \ob I$, $Y$ an object of $F_i$, $(Y_\alpha \to
+Y)_{\alpha \in A} \in \Cov(Y)$. Let moreover $i_\alpha$, $\alpha \in
+A$, be a family of objects of $I$, for every $\alpha$, $Z_{\alpha}$ an
+object of $F_i$ and $(Z_{\alpha \beta} \xrightarrow{n_{\alpha \beta}} % source misprint: F_i for F_{i_{\alpha}}
+Z_{\alpha})_{\alpha \beta \in B_{\alpha}}$ a family of
+$\Cov(Z_{\alpha})$. Finally let us be given, for every $\alpha \in A$, an
+isomorphism $\phi : \pi (Z_{\alpha}) \xrightarrow{\sim} \pi % source misprint: \phi for \phi_{\alpha}
+(Y_{\alpha})$. Going back to the definition of the families of $\Cov(X)$,
+$X \in \ob \underrightarrow{F}$ (\hyperref[VI.subsubsec8.3.2]{8.3.2}), one sees that it is a matter of proving
+that the family
+$$
+(\pi (Z_{\alpha \beta}) \xrightarrow{\pi(n_{\alpha}) \circ \phi_{\alpha} \circ
+  \pi(n_{\alpha \beta})} \pi(Y))_{\alpha \beta \in \mathop{\coprod}_A
+  B_{\alpha}}
+$$
+belongs to $\Cov(\pi(Y))$, which we shall do after five
+reductions.
+
+\setcounter{subsubsection}{7}
+\subsubsection{}\etiquette[8.3.8]{VI.subsubsec8.3.8}
+\emph{Reduction to the case where for every $\alpha \in A$, one has}
+$\phi_{\alpha} = \pi(m_{\alpha})$, $m_{\alpha} : Z_{\alpha} \to
+Y_{\alpha}$. \emph{For every $\alpha \in A$, one has $\phi_{\alpha} =
+\pi(m_{\alpha}) \pi(s_{\alpha})^{-1}$ $(\hyperref[VI.prop6.5]{6.5})$ where $s_{\alpha}$ is a
+cartesian morphism over $f_{\alpha} : i'_{\alpha} \to
+i_{\alpha}$. One therefore has commutative diagrams} % source misprint: in the following diagram f^{\ast}(Z_{\alpha\beta}) for f^{\ast}_{\alpha}(Z_{\alpha\beta})
+\[
+\xymatrix@C=2.5cm@R=1.25cm{
+Z_{\alpha\beta} \ar[d]_{n_{\alpha\beta}} & f^{\ast}(Z_{\alpha\beta})
+\ar[l]_{s_{\alpha\beta}} \ar[d]^{f^{\ast}_{\alpha}(n_{\alpha\beta})}\\
+Z_{\alpha} &   f^{\ast}_{\alpha}(Z_{\alpha}) \ar[l]_{s_{\alpha}},  &
+**[l]\alpha\beta\in \displaystyle{\coprod_A} B_{\alpha},
+}
+\]
+which\pageoriginale yield commutative diagrams % source misprint: in the following diagram m_{\alpha\beta} for n_{\alpha\beta} and S_\alpha for s_\alpha
+\[
+\xymatrix@C=2.5cm@R=1.25cm@H=.2cm{
+\pi(Z_{\alpha\beta})  \ar[r]^{\sim} \ar[d]^{\pi(n_{\alpha\beta})}&
+\pi(f^{\ast}_{\alpha}(Z_{\alpha\beta})) \ar[d]^{\pi(f^{\ast}_{\alpha}(m_{\alpha\beta}))}\\
+\pi(Z_{\alpha})  \ar[r]^{\displaystyle\mathop{\sim}^{\pi(S_\alpha)^{-1}}} & \pi(f^{\ast}_{\alpha}(Z_{\alpha}))
+\ar[r]^{\pi(m_{\alpha})} & \pi(Y_\alpha),\quad
+\alpha\beta\in \displaystyle{\coprod_A} B_{\alpha}.}
+\]
+Since the families
+$(f^{\ast}_{\alpha}(Z_{\alpha\beta})\xrightarrow{f^{\ast}(n_{\alpha})} % source misprint: f^{\ast}(n_{\alpha}) for f^{\ast}_{\alpha}(n_{\alpha\beta}), f^{\ast}(Z_{\alpha}) for f^{\ast}_{\alpha}(Z_{\alpha})
+f^{\ast}(Z_{\alpha}))$ belong to
+$\Cov(f^{\ast}_{\alpha}(Z_{\alpha}))$, one can reduce to the case where
+for every $\alpha$, one has $\phi_{\alpha} = \pi(m_{\alpha})$.
+
+\subsubsection{}\etiquette[8.3.9]{VI.subsubsec8.3.9}
+
+\emph{Reduction to the case where, for every $\alpha \in A$, $i_{\alpha} = j$ and}
+  $p(m_{\alpha}) = k : j \to i$. Let us set $g_{\alpha} =
+  p(m_{\alpha})$. Since $I$ is cofiltered and since $A$ is finite, there
+  exist an object $j$ of $I$ and morphisms $h_{\alpha} : j \to
+  i_{\alpha}$  such that for every pair $(\alpha, \alpha')$ one has
+  $g_{\alpha} h_{\alpha} = g_{\alpha'} h_{\alpha'} = k$. By using
+  the inverse image functors $h^{\ast}_{\alpha}$ as in \hyperref[VI.subsubsec8.3.8]{8.3.8}, one
+  reduces to the case described.
+
+\subsubsection{}\etiquette[8.3.10]{VI.subsubsec8.3.10}
+
+\emph{Reduction to the case where} $i = j$ and $k : j \to i$ \emph{is
+the identity}. One has, for every $\alpha$, a commutative diagram:
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+Z_{\alpha}  \ar[r]^{m'_\alpha} &  k^{\ast}(Y_{\alpha}) \ar[d]_{k^{\ast}(n_{\alpha})}
+\ar[r]^{t_{\alpha}} & Y_{\alpha} \ar[d]^{n_{\alpha}}\\
+                    & k^{\ast}(Y)  \ar[r]^{t} & Y,
+}
+\]
+where the morphisms $t$ and $t_{\alpha}$, $\alpha \in A$, are
+cartesian, where $m'_{\alpha}$ is over the identity of $j$ and
+where $t_{\alpha} \circ  m'_{\alpha} = m_{\alpha}$. By replacing
+the family $(Y_{\alpha} \to Y) \alpha \in A$ by the\pageoriginale family % source misprint: "\alpha \in A" not set as a subscript
+$(k^{\ast} (Y_{\alpha}) \to k^{\ast} (Y))_{\alpha \in A} \in
+\Cov (k^{\ast} (Y_{\alpha}))$, and the morphisms $m_{\alpha}$ by the % source misprint: \Cov (k^{\ast} (Y_{\alpha})) for \Cov (k^{\ast} (Y))
+morphisms $m'_{\alpha}$, one is reduced to the case described.
+
+\begin{enonce*}{Lemma 8.3.11}\etiquette[8.3.11]{VI.lem8.3.11}
+Let $j$ be an object of $I$ and $m : X' \to X$ a morphism of $F_j$ such
+that $\pi(m)$ is an isomorphism. There exists a morphism $\ell : j'
+\to j$ such that $\ell^{\ast}(m)$ is an isomorphism.
+\end{enonce*}
+
+Let us show that there exist a morphism $f : i \to j$ and a morphism $q
+: f^{\ast} (X) \to f^{\ast}(X')$ such that $f^{\ast}(m) q =
+\id_{f^{\ast}(X)}$ and such that $\pi(q)$ is an isomorphism. Indeed,
+there exists an isomorphism $n : \pi (X) \to \pi (X')$ such that
+$\pi(m) \circ n = \id_{\pi(X)}$. There therefore exist (\hyperref[VI.prop6.5]{6.5})
+two morphisms $X \xleftarrow{s_1} Y_1 \xrightarrow{q_1} X'$,
+where $s_1$ is cartesian, such that $n = \pi(q_1) \pi(s_1)^{-1}$.
+One therefore has $\pi(m) \circ \pi(q_1) = \pi(s_1)$. The morphisms $mq_1$
+and $s_1$ from $Y_{1}$ to $X$ have the same image in
+$\underrightarrow{F}$. Consequently (\cf the description of the morphisms
+in the inductive limit (\hyperref[VI.prop6.5]{6.5})), there exists a cartesian
+morphism $s_2 : Y_2 \to Y_1$ such that $mq_1s_2 = s_1 s_2$. Let us set
+$q_1 s_2 = q_2$ and denote by $s_3$ the cartesian morphism $s_1 s_2$. One
+therefore has $mq_2 = s_3$. The morphism $q_2 : Y_2 \to X'$ factors in an
+essentially unique way as $Y_2 \xrightarrow{q} Y_3
+\xrightarrow{s_4} X'$ where $s_4$ is cartesian and where $q$ is
+over the identity of $p(Y_2)$. One therefore has a commutative
+diagram % source misprint: double period after X in the following diagram
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.5cm{
+Y_3 \ar[d]_{s_4} & Y_2 \ar[l]_{q}\ar[d]^{s_3}\\
+X'  \ar[r]^{m} & X.          .
+}}\leqno{(8.3.11.1)}
+\]\etiquette[8.3.11.1]{VI.eq8.3.11.1}
+Let us set $p(s_4) = p(s_3) = f : i \to j$. One has $f^{\ast} (X') \simeq
+Y_3$, $f^{\ast} (X') \simeq Y_2$, and $f^{\ast}(m) : Y_2 \to Y_3$ makes % source misprint: f^{\ast} (X') \simeq Y_2 for f^{\ast} (X) \simeq Y_2, and Y_2 \to Y_3 for Y_3 \to Y_2
+the following diagram commutative:
+\[
+\xymatrix@C=2.25cm@R=1.5cm{
+Y_3  \ar[r]^{f^{\ast}(m)} \ar[d]_{s_4} & Y_2 \ar[d]^{s_3}\\
+X'  \ar[r]^{m} & X.
+}
+\]
+One therefore has\pageoriginale $s_3 = s_3 (f^{\ast}(m) \circ q)$; since
+$s_3$ is cartesian and since $f^{\ast} (m) \circ q$ is over the
+identity of $p(Y_2)$, one has $f^{\ast}(m) \circ q = \id_{Y_2}$.
+Moreover, it follows from the commutativity of the diagram \eqhyperref[VI.eq8.3.11.1]{8.3.11.1}
+that $\pi (q)$ is an isomorphism.
+
+Let us then apply the preceding result to the morphism $q : f^{\ast}
+(X) \to f^{\ast}(X')$: there exist a morphism $f' : j'\to i$ and a
+morphism $q': f'^{\ast}(X') \to f'^{\ast}(X)$, such that
+$f'^{\ast}(q) q'= \id_{f'^{\ast}(f'^{\ast}(X'))}$. But by setting % source misprint: f'^{\ast}(f'^{\ast}(X')) for f'^{\ast}(f^{\ast}(X'))
+$\ell^{\ast} = ff'$, one has an isomorphism $f'^{\ast}f^{\ast} \simeq % source misprint: \ell^{\ast} = ff' for \ell = ff'
+\ell^{\ast}$. One therefore has a morphism $f'^{\ast}(q) : \ell^{\ast} (X)
+\to \ell^{\ast}(X')$ and an isomorphism $f'^{\ast}f^{\ast} \simeq
+\ell^{\ast}$. One therefore has a morphism $f'^{\ast}(q) : \ell^{\ast}(X) % source misprint: the preceding sentence is partly repeated here
+\to \ell^{\ast}(X')$ and a morphism $q':\ell^{\ast}(X')\to
+\ell^{\ast}(X)$, such that
+$\ell^{\ast}(m){f'}^{\ast}(q)=\id_{\ell^{\ast}(X)}$ and
+${f'}^{\ast}(q)q' = \id_{\ell^{\ast}(X')}$. Consequently
+$\ell^{\ast}(m)$ is an isomorphism.
+
+\setcounter{subsubsection}{11}
+\subsubsection{}\etiquette[8.3.12]{VI.subsubsec8.3.12}
+\emph{End of the proof}. Since $I$ is cofiltered and $A$
+finite, it follows from \hyperref[VI.lem8.3.11]{8.3.11} that there exists an inverse
+image functor $\ell^{\ast}$  which transforms all the morphisms
+$m_{\alpha}$, $\alpha \in A$, into isomorphisms. One therefore reduces to the
+case where the $m_{\alpha}$ are isomorphisms. But then the
+covering families $(Z_{\alpha \beta} \to Z)_{\alpha \beta \in % source misprint: Z for Z_{\alpha}
+B_{\alpha}}$ are deduced by the base change $m_{\alpha} :
+Z_\alpha \to Y_{\alpha}$ from covering families $(Y_{\alpha \beta}
+\to Y_{\alpha})_{\alpha \beta \in B_{\alpha}} \in \Cov(Y_{\alpha})$.
+One is therefore reduced to the case where $Z_\alpha = Y_{\alpha}$ and
+$\Phi_{\alpha} = \id_{\pi(Y_{\alpha})}$. But in this case the family % source misprint: \Phi_{\alpha} for \phi_{\alpha}
+$(Y_{\alpha\beta} \xrightarrow{n_{\alpha} \circ n_{\alpha
+    \beta}} Y)_{\alpha \beta \in \mathop{\coprod}_A B_{\alpha}}$
+belongs to $\Cov(Y)$ (property (PT2)). Therefore its image under $\pi$
+belongs to $\Cov(\pi(Y))$ (\hyperref[VI.subsubsec8.3.2]{8.3.2}).
+
+\begin{enonce*}{Theorem 8.3.13}\etiquette[8.3.13]{VI.thm8.3.13}
+Let $p : F \to I$ be a fibered $𝒰$-topos over an essentially small
+cofiltered category. If for every object $i$ of $I$ the fiber topos
+$F_i$ is coherent $(\hyperref[VI.def2.3]{2.3})$ and if for every morphism $f : i \to j$, the
+morphism of topoi $f\bigdot = (f^{\ast}, f_{\ast}) : F_i \to F_j$ is
+coherent (\hyperref[VI.def3.1]{3.1}), then the topos $\limtop{I} F_i$
+is coherent and for every object $i$ of $I$, the canonical morphism of
+topoi
+$$
+\mu_i : \limtop{I} F_i \to F_i
+$$
+is coherent.
+
+Moreover, denoting by $F_{\coh}$ the full subcategory of $F$ defined
+by the objects of $F$ which are coherent in their fiber (\hyperref[VI.def1.13]{1.13}), the
+category $F_{\coh}$ is fibered over $I$ and $\underrightarrow{F}_{\coh}$ is
+canonically equivalent to the category of coherent objects of
+$\limtop{I} F_i$ % source misprint: final period missing
+\end{enonce*}
+
+For every\pageoriginale $i \in \ob I$, let us denote by $(F_i)_{\coh}$ the
+$𝒰$-site (endowed with the induced topology) of coherent objects of
+$F_i$ (\hyperref[VI.def1.13]{1.13}). Since $F_i$
+is coherent, $F_i$ is the topos of sheaves on $(F_i)_{\coh}$. For
+every morphism $f : i \to j$, the morphisms $f\bigdot = (f^{\ast},
+f_{\ast})$ are coherent and consequently $f^{\ast}(F_j)_{\coh} \subset
+(F_i)_{\coh}$. One therefore has a fibered $𝒰$-site $p_{\coh} : F_{\coh} \to I$,
+whose fiber sites are the sites $(F_i)_{\coh}$ and whose associated
+fibered topos is equivalent to $p : F \to I$. Consequently one has (\hyperref[VI.thm8.2.3]{8.2.3}):
+\begin{equation*}
+\limtop{I, f.} F_i \approxeq
+(\underrightarrow{F}_{\coh})^{\sim}\tag{8.3.13.1}
+\end{equation*}\etiquette[8.3.13.1]{VI.eq8.3.13.1}
+Since the topoi $F_i$ are coherent, finite products and
+fibered products are representable in $(F_i)_{\coh}$
+(\hyperref[VI.prop2.2]{2.2}). Moreover the functors $f^{\ast} : (F_i)_{\coh} % source misprint: (F_i)_{\coh} \to (F_j)_{\coh} for (F_j)_{\coh} \to (F_i)_{\coh}
+\to (F_j)_{\coh}$ are left exact. Finally, since the objects of
+$(F_i)_{\coh}$ are quasi-compact, the finite covering families
+form a pretopology. It then follows from (\hyperref[VI.lem8.3.4]{8.3.4})
+that finite products and fibered products are representable
+in $\varprojlim_{I^{\circ},F} (F_i)_{\coh}$ (afterthought to lemma
+\hyperref[VI.lem8.3.4]{8.3.4}.: Show that the canonical functors
+$(F_i)_{\coh} \to \underrightarrow{F}_{\coh}$ transform the final
+object into the final object) and from (\hyperref[VI.prop8.3.6]{8.3.6}) that the objects of
+$\underrightarrow{F}_{\coh}$ are quasi-compact. Consequently
+(\hyperref[VI.subsubsec2.4.5]{2.4.5}), $\limtop{I} (F_i)$  is coherent. Finally
+the canonical morphisms $\mu_{i} : \limtop{I}(F_i) \to F_i$ are
+deduced, by passing to the topoi of sheaves, from the morphisms of
+sites (\hyperref[VI.thm8.2.3]{8.2.3}):
+$$
+(F_i)_{\coh} \to \underrightarrow{F}_{\coh}
+$$
+hence (\hyperref[VI.cor3.3]{3.3}) the morphisms $\mu_i$ are coherent.
+
+Let us prove the last assertion. One has \eqhyperref[VI.eq8.3.13.1]{8.3.13.1} % source misprint: in the following display \limtop{ℐ} with ℐ for I
+$$
+\limtop{ℐ} (F_i) \simeq
+(\underrightarrow{F}_{\coh})^{\sim}{\quoi}.
+$$
+Let $X$ be a coherent object of $(F_{\coh})^{\sim}$. Since $X$ is % source misprint: (F_{\coh})^{\sim} for (\underrightarrow{F}_{\coh})^{\sim}
+quasi-compact, there exists a finite covering family $(Y_{\alpha} \to
+X)$ where $Y_{\alpha} \in \ob \underrightarrow{F}_{\coh}$ (\hyperref[VI.def1.1]{1.1}). At the cost of
+taking an index $i \in \ob I$ small enough, one can assume that the
+$Y_{\alpha}$ are the images under
+$\mu_{i}:F_{i\coh}\to\underrightarrow{F}_{\coh}$ of a family $Y'_{\alpha}$,
+whence, by taking the direct sum of the $Y'_{\alpha}$
+(\hyperref[VI.cor1.15]{1.15}), one sees that there exist an index $i \in \ob I$, a $Y' \in F_{i
+\coh}$ and a surjective morphism $\mu_i(Y') \to X$. The equivalence
+relation $R = \fprod{\mu_i (Y')}{\mu_{i} (Y')}{X}$ is then a
+coherent\pageoriginale object since $(\underrightarrow{F}_{\coh})^{\sim}$
+is a coherent topos (\hyperref[VI.prop2.2]{2.2}). Let us first show that $R$ is an object of
+$\underrightarrow{F}_{\coh}$. By definition $R$ is a subobject of
+$\mu_i(Y'\times Y')$ and since $R$ is coherent, one can, at the cost of
+changing the index $i$, find an arrow $m : Z \to (Y'\times Y')$ of
+$F_{i \coh}$ such that $\text{Im}(\mu_i(m)) = R$. It follows that, $F_i$
+being coherent, $\text{Im}(m)$ is coherent in $F_{i}$ (\hyperref[VI.cor1.17.1]{1.17.1}) and consequently
+belongs to $F_{i \coh}$. There therefore exist an index $i$ and a diagram
+$\def\labelstyle{\scriptstyle} \xymatrix@C=1cm{
+R \ar@<3pt>[r]^{p_1}\ar@<-3pt>[r]_{p_2} & Y'
+}
+$
+of $F_{i \coh}$ such that
+$\def\labelstyle{\scriptstyle}
+\xymatrix@C=1cm{
+  \mu_i(R)\ar@<3pt>[r]^{\mu_i(p_1)} \ar@<-3pt>[r]_{\mu_i(p_2)}& \mu_i(Y')
+}
+$
+is an equivalence relation and such that $X =
+\mu_i(Y')/\mu_i(R)$. Let us set $X_i = \coker(p_1, p_2)$ and $R'=
+\fprod{Y'}{Y'}{X'_i}$. One has a canonical morphism in $F_i : u : % source misprint: X'_i for X_i
+R \to R'$. Moreover $\mu^{\ast}_i(u)$ is an isomorphism. Therefore, at the cost
+of changing the index $i$, one can assume that $R = R'$, \ie that $R$ is
+an equivalence relation. But then $X_i$ belongs to $F_{i \coh}$
+(\hyperref[VI.cor1.17.1]{1.17.1}) and consequently $X = \mu_{i}(X_i)$ belongs to
+$\underrightarrow{F}_{\coh}$.
+
+\begin{enonce*}{Corollary 8.3.14}\etiquette[8.3.14]{VI.cor8.3.14}
+Let $I$ be an essentially small cofiltered category, $p : F
+\to I$ and $q : G \to I$ two fibered $𝒰$-topoi over $I$ such that for
+every object $i$ of $I$ the topoi $F_i$ and $G_i$ are coherent and
+such that for every morphism $f : i \to j$ the morphisms $f. : F_i
+\to F_j$ and $G_i \to G_j$ are coherent. Let moreover $m : F \to G$
+be a cartesian morphism of fibered $𝒰$-topoi such that for every $i \in
+\ob (I)$, $m_i : F_i \to G_i$ is coherent. Then the morphism
+$\underleftarrow{m}$ deduced from $m$ by passage to the projective limit is
+coherent.
+\end{enonce*}
+
+For every object $i$ of $I$, the morphism $m_i$ induces a functor
+$m^{\ast}_{i, \coh} : G_{i, \coh} \to F_{i, \coh}$, whence a
+cartesian functor $m^{\ast}_{\coh} = G_{\coh} \to F_{\coh}$ which is % source misprint: "=" for ":"
+a morphism from the fibered site $F_{\coh}$ to the fibered site $G_{\coh}$
+(7.4.13). The functor $\varinjlim_{I^{\circ}} m^{\ast}_{\coh} :
+\varinjlim_{I^{\circ}} G_{\coh} \to \varinjlim_{I^{\circ}} F_{\coh}$
+is a morphism of sites which yields, on passing to the
+corresponding topoi, the morphism $\underleftarrow{m}$. The assertion
+then follows from \hyperref[VI.thm8.3.13]{8.3.13} and from \hyperref[VI.cor3.3]{3.3}.
+
+\begin{enonce*}[remark]{Exercise 8.3.15}\etiquette[8.3.15]{VI.exe8.3.15}
+With the notation of \hyperref[VI.thm8.3.13]{8.3.13}, show that if the $F_i$, $i \in I$,
+are algebraic (\hyperref[VI.def2.3]{2.3}) and if the morphisms $f. : F_i \to F_j$, $f \in
+\text{\rm Fl}(I)$, are coherent,\pageoriginale $\limtop{I} F_i$ is algebraic
+and that $(\limtop{I} F_i)_{\coh} \xrightarrow{\sim} \underrightarrow{F}_{\coh}$.
+\end{enonce*}
+
+\subsection{Example: Local topoi}\etiquette[8.4]{VI.subsec8.4}
+
+\subsubsection{}\etiquette[8.4.1]{VI.subsubsec8.4.1}
+
+Let $X = (X_i)_{i \in I}$ be a fibered topos over a category $I$. One
+deduces from it a fibered topos over the category $\Pro(I)$ (I 8.10) by the
+formula
+\begin{equation*}
+X_{\sheaf{\alpha}} = \limtop{I_{\alpha}} X_{i \alpha}\tag{8.4.1.1}
+\end{equation*}\etiquette[8.4.1.1]{VI.eq8.4.1.1}
+for every pro-object $\sheaf{\alpha} = (i_{\alpha})$ of $I$ (to see this
+one may generalize to pseudo-functors exercise I \hyperref[VI.subsubsec8.2.8]{8.2.8}).
+
+\subsubsection{}\etiquette[8.4.2]{VI.subsubsec8.4.2}
+
+Let $E$ be a topos and $p : \text{Fl}(E) \to E$ the fibered topos
+considered in \hyperref[VI.exem7.3.1]{7.3.1}. By extending as in
+\hyperref[VI.subsubsec8.4.1]{8.4.1}, one obtains a fibered topos
+$\bar{\text{Fl}(E)} \to \Pro(E)$. The category $\Point(E)$ maps
+by a fully faithful functor into $\Pro(E)$ (IV 6.8.5),
+whence, by base change (\hyperref[VI.subsubsec7.1.9]{7.1.9}), a fibered
+topos $\Loc(E) \to \Point(E)$. The fiber $\Loc_p(E)$ at a point $p$
+of $E$ is called the \emph{localized
+  topos of $E$ at the point} $p$. This topos depends, by what
+precedes, covariantly on the point $p$. One has, by definition,
+\begin{equation*}
+\Loc_p(E) = \Limtop_{X \in \Vois(p)} E_{/X}{\quoi},\tag{8.4.2.1}
+\end{equation*}\etiquette[8.4.2.1]{VI.eq8.4.2.1}
+where $\Vois(p)$ is the category of neighborhoods of $p$ (IV 6.8).
+
+\subsubsection{}\etiquette[8.4.3]{VI.subsubsec8.4.3}
+
+Let $m : p'\to p$ be a morphism of $\Point(E)$ (IV 6). One deduces from it,
+for every $X \in \Vois(p)$, a point $p'_X$ of $E_{/X}$, whence, by the
+universal property of $\limtop{}$ \hyperref[VI.subsec8.1]{8.1}, a point
+$\theta_p(m)$ of $\Loc_p(E)$. One thus defines a functor
+\begin{equation*}
+\theta_p : \Point(E)_{/p} \to \Point(\Loc_p (E)){\quoi},\tag{8.4.3.1}
+\end{equation*}\etiquette[8.4.3.1]{VI.eq8.4.3.1}
+which one immediately verifies to be an equivalence of
+categories. Consequently $\Point(\Loc_p(E))$ is canonically equivalent
+to the category of generizations of $p$ (IV 7.1.8). One moreover has a
+canonical equivalence of topoi:
+$$
+\can \bigdot : \Loc_{\theta(m)} (\Loc_p (E)) \to \Loc_{p'} (E){\quoi},
+$$
+which fits into a diagram commutative up to isomorphism
+\[
+\xymatrix@R=1.5cm{
+\Loc_{\theta(m)} (\Loc_p(E))  \ar[rr]^{\can\bigdot} \ar[rd]_{\phi}  &&\Loc_{p'}(E)\ar[ld]^{m}\\
+                                  & \Loc_p (E)   &       \\
+}
+\]
+where $\phi$\pageoriginale is the canonical morphism \eqhyperref[VI.eq8.4.2.1]{8.4.2.1}.
+
+\subsubsection{}\etiquette[8.4.4]{VI.subsubsec8.4.4}
+
+Localized topoi seem to be of interest only in the case
+of topoi coming from algebraic geometry or at least only
+in the case of topoi having suitable finiteness
+properties. Thus, when $E$ is the topos of sheaves on a
+Hausdorff topological space, one verifies immediately (with the help for
+example of \hyperref[VI.thm8.2.9]{8.2.9}) that the localized topoi are punctual
+topoi. Furthermore in this case, the category $\Point(E)$ is
+discrete and the situation described in \hyperref[VI.subsubsec8.4.2]{8.4.2} is
+trivial. On the other hand, let $E = \Top(X)$ be the topos of sheaves
+for the Zariski topology on a scheme $X$, $x$ a point of $X$,
+$O_x$ the local ring of $X$ at $x$, $Y = \spec(O_x)$. One verifies
+that
+$$
+\Loc_x(E) = \Top(Y){\quoi}.
+$$
+For other examples coming from the étale topology, we refer
+to Exposé VIII of the present seminar.
+
+\subsubsection{}\etiquette[8.4.5]{VI.subsubsec8.4.5}
+
+When $E$ is locally coherent (\hyperref[VI.def2.3]{2.3}), the localized topoi
+$\Loc_p(E)$ are coherent (in \eqhyperref[VI.eq8.4.2.1]{8.4.2.1} one can restrict oneself to the $X \in
+\Vois(p)$ which are algebraic and coherent and then apply
+\hyperref[VI.thm8.3.13]{8.3.13}). For every morphism of points $m : p'\to p$, the morphism of
+topoi $m\bigdot : \Loc_{p'}(E) \to \Loc_p(E)$ is coherent (\hyperref[VI.cor8.3.14]{8.3.14}).
+
+\subsubsection{}\etiquette[8.4.6]{VI.subsubsec8.4.6}
+
+One calls \emph{local topos} a topos $X$ such that the functor
+$\Gamma(X, -)$ = ``section over $X$'' (IV 4.3) is a fiber
+functor (IV 6). The point corresponding to this fiber functor is called the
+\emph{center} of the local topos. When $E$ is locally coherent, the
+localized topoi are local topoi (1.2.3, \hyperref[VI.prop8.5.2]{8.5.2} and \hyperref[VI.cor8.5.7]{8.5.7}). The
+center of $\Loc_p(E)$ is canonically isomorphic to $\theta_p(\id_p)$
+\eqhyperref[VI.eq8.4.3.1]{8.4.3.1}). The image of the center of $\Loc_p(E$ in $E$ is isomorphic to % source misprint: unbalanced parenthesis after 8.4.3.1, and \Loc_p(E for \Loc_p(E)
+$p$. The localized topos $\Loc_p(E)$ endowed with the canonical morphism\pageoriginale
+$\Loc_p(E) \to E$ is the solution of the universal problem (2-universal!)
+which consists in mapping local topoi into $E$ in such a way as to
+send the center ``onto'' $p$.
+
+\subsubsection{}\etiquette[8.4.7]{VI.subsubsec8.4.7}
+
+Concerning local topoi, there arise a certain number of problems
+which the writers have not addressed. Thus, if $X$ is a local
+topos, the final object $e$ of $X$ has a maximal open $U \neq
+e$. The complement $Y$ of $U$ is a local topos which has
+no nontrivial open. Is such a topos punctual? Let $U$ be a
+topos and $X = (U, \Phi : U \to (\Ens))$ a topos obtained by
+gluing. What are the conditions on the gluing functor
+$\Phi$ for $X$ to be a local topos?
+

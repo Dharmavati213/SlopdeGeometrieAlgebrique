@@ -1,0 +1,668 @@
+\subsection{The total topology of a fibered topos or site}\etiquette[7.4]{VI.subsec7.4}
+
+\begin{enonce*}{Definition 7.4.1}\etiquette[7.4.1]{VI.def7.4.1}
+Let $p  : C \to I$ be a fibered $𝒰$-site and for every $i \in \ob (I)$,
+denote by $\alpha_{i!} : C_i \to C$ the inclusion functor of the
+fiber category $C_i$ into $C$. One calls \emph{total topology} on $C$ the
+coarsest topology on $C$ that makes the functors
+$\alpha_{i!}$ continuous for $i \in \ob$ \emph{(I) (III 3.6)}. One calls % source misprint: "i \in \ob" with "(I)" outside the formula, as printed
+\emph{total site} the
+category $C$ endowed with the total topology.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 7.4.2}\etiquette[7.4.2]{VI.prop7.4.2}
+Let\pageoriginale $p : C \to I$ be a fibered $𝒰$-site, $T$ the
+total topology on $C$ and for every $i \in \ob(I)$, $T_i$ the topology of the fiber $C_i$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $X$ be an object of $C$ over an object $i$ of $I$. A
+  family $(X_\beta \to X)_{\beta \in B}$ is covering for $T$ if and
+  only if it is refined by a covering family for $T_i
+  (Y_{\gamma} \to X)_{\gamma \in \Gamma}$ of $C_i$.
+
+\item The topology $T$ induces on the categories $C_i$ the
+  topologies $T_i$.
+
+\item For every $i \in \ob (I)$, the functor $\alpha_{i!} : C_i \to C$
+  is cocontinuous.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{2}
+\setcounter{paragraph}{0}
+\paragraph{}\etiquette[7.4.2.1]{VI.par7.4.2.1}
+
+Property 3) follows from 1) and from III 2.1. Let us prove 1). For
+every object $X$ of $C$, let $J(X)$ be the set of sieves of $C/X$ described
+in 1). One verifies that the $J(X)$ have the properties $T$ 1),
+$T$ 2), $T$ 3 of II 1.1, and that they consequently define a % source misprint: "T 3" without its closing parenthesis
+topology $T'$ on $C$. The topology $T'$ is the coarsest of the
+topologies on $C$ for which the covering families for the
+topologies $T_i$ are covering. The topology $T'$ is therefore
+coarser than $T$ (III 1.6). To show that $T'= T$, it therefore suffices to
+show that for every object $i$ of $I$, the functor $\alpha_{i!} : C_i
+\to C$ is continuous when $C$ is endowed with the topology $T'$; or
+again, it suffices to show that the topology induced by $T'$ on the
+category $C_i$ is the topology $T_i$, which will prove at the same
+time property 2). Let $T'_i$ be the topology on $C_i$ induced
+by $T'$, and $u : R \hookrightarrow X$ a covering sieve for
+$T'_i$. By III 3.2 the morphism $\alpha_{i!} (u) : \alpha_{i!}
+(R)\to \alpha_{i!} (X)$ is bicovering and in particular covering, which
+amounts to saying, by the definition of $T'$, that the sieve $R
+\hookrightarrow X$ is covering for $T_i$. The topology $T'_i$ is
+therefore coarser than $T_i$, and to prove that $T'_i$ is finer
+than $T_i$, it suffices, by definition of the induced topology (III
+3.1), to show that the functor $\alpha_{i!} : C_i \to C$ is continuous
+when the categories $C_i$ and $C$ are endowed with the topologies $T_i$ and
+$T'$ respectively. In summary, to prove properties 1) and
+2), it suffices, via III 1.2 and  1.5, to prove the following lemma:
+
+\begin{enonce*}{Lemma 7.4.2.2}\etiquette[7.4.2.2]{VI.lem7.4.2.2}
+With the hypotheses and notation of \hyperref[VI.prop7.4.2]{7.4.2} and \hyperref[VI.par7.4.2.1]{7.4.2.1}, let $X$ be an
+object of $C$ over $i$ and $R \xrightarrow{u} X$ a morphism of
+$C^{\widehat{\phantom{,}}}_i$. The following properties are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The morphism\pageoriginale $R \to X$ is bicovering for $T_i$.
+
+\item The morphism $\alpha_{i!}(u) : \alpha_{i!}(R) \to
+  \alpha_{i!}(X)$ is bicovering for $T'$.
+\end{enumerate}
+\end{enonce*}
+
+i) $\Rightarrow$ ii): It is clear that if $R \xrightarrow{} X$ is
+bicovering for $T_i$, the morphism $\alpha_{i!} (u)$ is covering
+for $T'$. It remains to show that it is bicovering (II \hyperref[VI.cor5.2]{5.2}). Let $Y$
+be an object of $C$ over an object $j$ of $I$, $m$ and $n$ $n : Y % source misprint: "n" doubled ("m and n n : Y ...")
+\rightrightarrows \alpha_{i!} (R)$ two morphisms of
+$C^{\widehat{\phantom{,}}}$ such that $\alpha_{i!} (u) m = \alpha_{i!}
+(u) n$, and set $f = p(\alpha_{i!} (u)m)$. Since the functor
+$\alpha_{i!}$ commutes with inductive limits (I 5.4.3)), one has (I 3.4):
+$$
+\Hom_{C^{\widehat{\phantom{,}}}} (Y, \alpha_{i!} (R)) \simeq
+\varinjlim_{C_{i}/R} \Hom_C (Y, \alpha_{i!} (.)){\quoi}.
+$$
+Since for every object $Z$ of $C_i$, one has, with the notation of \hyperref[VI.subsubsec6.1.1]{6.1.1}:
+$$
+\Hom_{C} (Y, Z) \simeq \coprod_{w \in \Hom(j, i)} \Hom_w (Y,
+Z){\quoi},
+$$
+one deduces
+$$
+\varinjlim_{C_{i}/R} \Hom (Y, \alpha_{i!} (.)) \simeq
+\coprod_{w \in \Hom(j, i)} \varinjlim_{C_{i}/R}
+\Hom_{w} (Y, \alpha_{i!} (.)){\quoi}.
+$$
+But for every $w \in \Hom(j, i)$, one has an inverse image functor
+$w^{\ast} : C_i \to C_j$, and one has $\Hom_w (Y, \alpha_{i!} (.)) \simeq
+\Hom_{C_{j}}(Y, w^{\ast} (.))$. Hence, denoting again by $w^{\ast} :
+C^{\widehat{\phantom{,}}}_i \to C^{\widehat{\phantom{,}}}_j$ the
+extension of $w^{\ast}$ to presheaves (which, according to I 5.4, should be
+denoted $(w^{\ast})_{!}$) and noting that the functor
+$w^{\ast} : C^{\widehat{\phantom{,}}}_i \to
+C^{\widehat{\phantom{,}}}_j$ commutes with inductive limits (I
+5.4.3)), one obtains an isomorphism:
+$$
+\Hom_{C^{\widehat{\phantom{,}}}} (Y, \alpha_{i!} (R)) =
+\coprod_{w \in \Hom(j, i)}
+\Hom_{C^{\widehat{\phantom{,}}}_{j}}(Y,w^{\ast}(R)){\quoi}.
+$$
+In this isomorphism, the morphisms $m$ and $n : Y \rightrightarrows
+\alpha_{i!} (R)$ correspond to two morphisms $m'$ and $n': Y
+\rightrightarrows f^{\ast} R$ such that $f^{\ast} (u)m' = f^{\ast}
+(u)n'$. Since the inverse image functor is a morphism of topoi, it
+is in particular continuous and consequently $f^{\ast}(u)$ is bicovering
+(III 3.2). There therefore exists a covering family of $C_j$ $(Y_{\delta}
+\xrightarrow{V_{\delta}} Y)_{\delta}$ such that for every $\delta$ one % source misprint: arrow labelled V_\delta, later written v_\delta
+has $m' v_{\delta} = n' v_{\delta}$. One deduces that $m v_{\delta} =
+n v_{\delta}$ for every $\delta$, and consequently that $\alpha_{i!}(u)$
+is bicovering for $T'$.
+
+ii) $\Rightarrow$ i):\pageoriginale Suppose that $\alpha_{i!} (R)
+\xrightarrow{\alpha_{i!}(u)} \alpha_{i!} (X)$ is bicovering.
+The functor $\alpha_{i!} : C_i \to C$ is cocontinuous (III 2.1). Consequently
+$\alpha^{\ast}_{i} \alpha_{i!}(u)$ is bicovering (III 2.3.2) and
+(II \hyperref[VI.cor5.3]{5.3} ii)). The functor $\alpha_{i!} : C_i \to C$ has
+property (PPF) of I 5.14. Consequently one has a cartesian diagram of
+$C^{\widehat{\phantom{,}}}_i$ (I 5.14 3)):
+\[
+\xymatrix@C=2.25cm@R=1.25cm{
+R  \ar[r] \ar[d]_{u}& \alpha_i^{\ast}\alpha_{i!}(R) \ar[d]^{\alpha_i^{\ast}\alpha_{i!}(u)}\\
+X     \ar[r]          & \alpha_i^{\ast}\alpha_{i!}(X).
+}
+\]
+Consequently, $u$ is bicovering (II \hyperref[VI.cor5.2]{5.2}).
+
+\begin{enonce*}[remark]{Remark 7.4.3}\etiquette[7.4.3]{VI.rem7.4.3}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Proposition \hyperref[VI.prop7.4.2]{7.4.2} can be stated and proved in a
+  somewhat more general framework than that of fibered sites, but
+  apparently without interest: instead of a fibered site $p : C \to I$, one
+  considers a fibered category $p : C \to I$ whose fibers are
+  endowed with topologies and whose inverse image functors are
+  continuous for these topologies (whereas in the case of fibered sites
+  one requires moreover that these inverse image functors be
+  morphisms of sites (IV 4.9)).
+
+\item One can prove that the total topology of a fibered site is the
+  finest topology making the functors $\alpha_{i!}
+  : C_i \to C$ cocontinuous (III 2).
+
+\item Let $p : C \to I$ be a fibered $𝒰$-site over a category
+  equivalent to a $𝒰$-small category. Then the total site $C$ is a
+  $𝒰$-site (II 3.0.2). Indeed, if for every object $i$ of $I$
+  $(X_{\beta})_{\beta \in B_i}$ is a small topologically
+  generating family of $C_i$, the family $(X_{\beta})_{\beta \in
+  \amalg_{i}B_i}$ is topologically generating for $C$
+  and is $𝒰$-small. One calls \emph{total topos} and denotes by
+  $\Top(C)$ the topos of sheaves on the total site.
+
+\item Let $p : C \to I$ be a fibered $𝒰$-site over a small
+  category. Since the functor $\alpha_{i!} : C_i \to C$ is
+  cocontinuous, it gives rise to a morphism of topoi $\alpha_i =
+  (\alpha^{\ast}_i, \alpha^{i\ast})$ from $C^{\sim}_i$ to $\Top(C)$ (IV % source misprint: \alpha^{i\ast} for \alpha_{i\ast}
+  4.7). Since moreover the functor $\alpha_{i!}$: $C_i \to C$ is
+  continuous, the functor $\alpha^{\ast}_i : \Top(C) \to C^{\sim}_i$ admits
+  a left adjoint denoted\pageoriginale again $\alpha_{i!} : C^{\sim}_i \to
+  \Top(C)$ which extends the functor $\alpha_{i!} : C_i \to C$ (III 1.2
+  iv)).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 7.4.4}\etiquette[7.4.4]{VI.prop7.4.4}
+Let $p : C \to I$ be a fibered $𝒰$-site over a small category $I$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A presheaf $F$ on $C$ is a sheaf for the total topology
+  if and only if for every object $i$ of $I$, the presheaf
+  $F \circ \alpha_{i!} = F | C_i$ is a sheaf on $C_i$.
+
+\item A functor $m$ from $C$ to a site $D$ is a continuous functor
+  from the total site $C$ to the site $D$ if and only if for every
+  object $i$ of $I$ the functor $m | C_i = m \circ \alpha_{i!} : C_i
+  \to D$ is continuous.
+\end{enumerate}
+\end{enonce*}
+
+If $F$ is a sheaf for the total topology, the presheaf $F
+\circ \alpha_{i!}$ is a sheaf on $C_i$ since $\alpha_{i!} : C_i
+\to C$ is continuous. Suppose that for every $i$, $F \circ
+\alpha_{i!}$ is a sheaf on $C_i$. Let $X$ be an object of $C$
+over an object $i$ of $I$. For every covering sieve $R$ of
+$C_i /X$, one has $F(X) \simeq F \circ \alpha_{i!} (R)$ and consequently
+$F(X) \simeq F(\alpha_{i!} (R))$. Let $R' \hookrightarrow X$ be the
+sieve of $C/X$ that is the image of the canonical morphism of presheaves
+$\alpha_{i!} (R) \to X$. The morphism $\alpha_{i!} (R) \to R'$ is
+an epimorphism of presheaves and consequently $F(R') \to
+F(\alpha_{i!} (R))$ is injective. Since $F(R') \to F(\alpha_{i!}
+(R))$ is also surjective, the map $F(R') \to F(\alpha_{i!}
+(R))$ is bijective, and consequently the map $F(X) \to F(R')$ is
+bijective. Since the sieves covering $X$ \eqhyperref[VI.par7.4.2.1]{7.4.2.1}), % source misprint: sentence lacks its verb ("Comme les cribles couvrants X"), unmatched closing parenthesis
+the presheaf $F$ is a sheaf, since by going back to the
+construction of the associated sheaf (II 3) one finds that $F$ is
+isomorphic to its associated sheaf (II 3.3). The second assertion
+follows immediately from the first and from the definition of
+continuity (III 1.1).
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[7.4.5]{VI.subsubsec7.4.5}
+
+Let $p : C \to I$ be a fibered $𝒰$-site over a category $I$
+equivalent to a small category and
+$$
+f : i \to j
+$$
+an arrow of the index category $I$. Denoting again by $f :
+C^{\sim}_i \to C^{\sim}_j$ the morphism of topoi determined by the
+fibered site structure, one has (with the notation of 7.4.3.4)
+a diagram of morphisms of $𝒰$-topoi
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.25cm{
+C^{\sim}_i \ar[d]_{f} \ar[r]^{\alpha_i} & \Top(C)\\
+C_j  \ar[ru]_{\alpha_j}&
+}}\leqno{(7.4.5.1)}
+\]\etiquette[7.4.5.1]{VI.eq7.4.5.1}% source misprint: lower left vertex C_j for C^{\sim}_j
+where $\Top(C)$\pageoriginale is the total topos (7.4.3.3).
+The diagram \eqhyperref[VI.eq7.4.5.1]{7.4.5.1}
+\emph{is not commutative in general}. We shall define a
+canonical morphism of morphisms of topoi:
+\begin{equation*}
+\rho_f : \alpha_i \to \alpha_j \circ f{\quoi}.\tag{7.4.5.2}
+\end{equation*}\etiquette[7.4.5.2]{VI.eq7.4.5.2}
+It suffices to define such a morphism at the level of inverse images,
+\ie to define a morphism of functors:
+\begin{equation*}
+\beta_f^{\ast} : f^{\ast}\circ \alpha_j^{\ast} \to
+\alpha_i^{\ast}{\quoi}, \tag{7.4.5.3}
+\end{equation*}\etiquette[7.4.5.3]{VI.eq7.4.5.3}
+or again, using the adjunction between the functors $f^{\ast}$ and
+$f_{\ast}$, it suffices to define a morphism of functors:
+\begin{equation*}
+\gamma_f : \alpha^{\ast}_j \to f_{\ast} \alpha^{\ast}_i{\quoi}.\tag{7.4.5.4}
+\end{equation*}\etiquette[7.4.5.4]{VI.eq7.4.5.4}
+So let $Y$ be an object of $C_j$ and $F$ a sheaf on the
+total site $C$. One has, by definition, $\alpha^{\ast}_j F(Y) =
+F(\alpha_{j!} (Y))$ and  $f_{\ast} \alpha^{\ast}_i F(Y) - % source misprint: "-" for "=", and one closing parenthesis too many
+F(\alpha_{i!} f^{\ast} (Y)))$, where in the right-hand side
+$f^{\ast} : C_j \to C_i$ denotes the inverse image functor for the
+fibered structure. But, by definition of this inverse image functor,
+one has a canonical cartesian morphism:
+\begin{equation*}
+m_Y : \alpha_{i!} f^{\ast} \to \alpha_{j!}{\quoi};\tag{7.4.5.5}
+\end{equation*}\etiquette[7.4.5.5]{VI.eq7.4.5.5}
+whence, applying the functor $F$, a map functorial in $Y$;
+\begin{equation*}
+\gamma_f (F) (Y) = F(m_Y) : \alpha_{j}^{\ast} F(Y) \to f_{\ast}
+\alpha^{\ast}_i F(Y){\quoi},\tag{7.4.5.6}
+\end{equation*}\etiquette[7.4.5.6]{VI.eq7.4.5.6}
+a map defining a morphism of sheaves on $C_j$:
+\begin{equation*}
+\gamma_f (F) : \alpha_{j}^{\ast} F \to f_{\ast} \alpha^{\ast}_i
+F{\quoi};\tag{7.4.5.7}
+\end{equation*}\etiquette[7.4.5.7]{VI.eq7.4.5.7}
+whence the morphism of functors $\gamma_f$ of \eqhyperref[VI.eq7.4.5.4]{7.4.5.4}.
+
+Then let\pageoriginale $f : i \to j$ and $g : j \to k$ be two composable
+morphisms of $I$. One has a canonical isomorphism:
+$$
+c'_{g, f} : g_{\ast} f_{\ast} \to (gf)_{\ast}
+$$
+and one verifies immediately the compatibility formula:
+\begin{equation*}
+c'_{g, f} \circ g_{\ast} (\gamma_f) \circ \gamma_g =
+\gamma_{gf}{\quoi}.\tag{7.4.5.8}
+\end{equation*}\etiquette[7.4.5.8]{VI.eq7.4.5.8}
+
+\subsubsection{}\etiquette[7.4.6]{VI.subsubsec7.4.6}
+
+Let us then introduce the fibered $𝒰$-topos $p^{\sim/I} : C^{\sim/I} \to I$
+associated with $p : C \to I$ (\hyperref[VI.subsubsec7.2.6]{7.2.6}) and the corresponding fibered category over $I^{\circ}$
+$(p^{\sim/I})' :(C^{\sim/I})'\to I^{\circ}$ \eqhyperref[VI.eq7.1.3.2]{7.1.3.2}. The
+preceding considerations make it possible to associate with every object $F$ of
+$\Top(C)$ a family $F_i = (\alpha^{\ast}_i F)_{i \in \ob (I)}$
+of objects of the $C^{\sim}_i$ and a family of morphisms
+$$
+\gamma_f F : F_j \to f_{\ast} F_i,\quad f\in F1(I),\quad f : i \to j{\quoi}, % source misprint: F1(I) for Fl(I)
+$$
+this family of morphisms being subject to the compatibility
+conditions of \eqhyperref[VI.eq7.4.5.8]{7.4.5.8}. One has therefore associated with $F$ an
+$I^{\circ}$-functor from the category $I^{\circ}$ to the category
+$(C^{\sim/I})'$ \ie an object $\Theta_C (F)$ of the category
+$\Hhom_{I^{\circ}} (I^{\circ}, (C^{\sim/I})')$. Since this
+construction is functorial in $F$, one finally has a functor:
+\begin{equation*}
+\Theta_C : \Top(C) \to \Hhom_{I^{\circ}} (I^{\circ},
+(C^{\sim/I})'){\quoi}.\tag{7.4.6.1}
+\end{equation*}\etiquette[7.4.6.1]{VI.eq7.4.6.1}
+
+\begin{enonce*}{Proposition 7.4.7}\etiquette[7.4.7]{VI.prop7.4.7}
+Let $C \to I$ be a fibered $\mathcal{U}$-site with $I$ equivalent to a
+small category. The functor $\Theta_C$ \eqhyperref[VI.eq7.4.6.1]{7.4.6.1} is an equivalence
+of categories.
+\end{enonce*}
+
+We shall content ourselves with describing a functor quasi-inverse to
+$\Theta_C$. Let \\ $\sigma \in \Hom_{I^{\circ}} (I^{\circ}, % source misprint: \Hom and (C^{\sim})' for \Hhom and (C^{\sim/I})'
+(C^{\sim})')$, \ie an $I^{\circ}$-functor $i \mapsto \sigma(i)$ from
+$I^{\circ}$ to $(C^{\sim/I})'$. For every object $X$ of $C$ over
+$p(X) = i \in \ob (I)$, one has a sheaf $\sigma(p(X)) \in
+\ob C^{\sim}_i$; whence a set $\sigma (p(X)) (X)$. Let $m : X \to
+Y$ be a morphism of $C$ over the morphism $f : i \to j$ of $I$. The
+morphism $m$ factors uniquely into a morphism $m': X
+\to f^{\ast} Y$ of $C_i$ and the canonical cartesian morphism $f(Y) \to % source misprint: f(Y) for f^{\ast}Y
+Y$. Similarly the morphism $\sigma(f)$ factors uniquely into
+a morphism $\gamma_f(\sigma) : \sigma (p(Y)) \to f_{\ast} \sigma(p(X))$
+and the canonical $I^{\circ}$-cartesian morphism $f_{\ast} \sigma(p(X))
+\to \sigma(p(X))$. One therefore has a map from $\sigma(p(Y))(Y)$ to
+$\sigma(p(X))(X)$,\pageoriginale obtained by composing the maps:
+$$
+\sigma(p(Y))(Y) \xrightarrow{\gamma_f(\sigma)(Y)} f_{\ast} (p(X))(Y) = % source misprint: f_{\ast}(p(X))(Y) for f_{\ast}\sigma(p(X))(Y)
+\sigma(p(X))(f^{\ast}Y) \xrightarrow{\sigma(p(X))(m')} \sigma(p(X))(X){\quoi}.
+$$
+One has therefore associated with every object $X$ of $C$ a set
+$\sigma(p(X))(X)$ and with every morphism $m : X \to Y$ a map
+$\sigma(p(X))(Y) \to \sigma(p(X))(X)$. One verifies that one has indeed % source misprint: \sigma(p(X))(Y) for \sigma(p(Y))(Y)
+thus determined a presheaf on $C$, a presheaf which does not depend
+on the choice of the inverse image functors used to construct it. It
+follows from \hyperref[VI.prop7.4.4]{7.4.4} that the presheaf $X \mapsto \sigma(p(X))(X)$ is a
+sheaf on the total site $C$, and  it is clear that this sheaf
+depends functorially on the object $\sigma$ of $\Hhom_{I^{\circ}}
+(I^{\circ}, (C^{\sim/I})')$. It is also clear, going back to the
+definition of the functor $\Theta_{C}$, that the functor from $\Hhom_{I^{\circ}}
+(I^{\circ}, (C^{\sim/I})')$ to $\Top(C)$ that we have just constructed
+is a functor quasi-inverse to $\Theta_C$.
+
+\begin{enonce*}[remark]{Remark 7.4.8}\etiquette[7.4.8]{VI.rem7.4.8}
+It follows in particular from \hyperref[VI.prop7.4.7]{7.4.7} that the category
+$\Hhom_{I^{\circ}} (I^{\circ}, (C^{\sim/I})')$ is a
+$𝒰$-topos. This last fact can be seen directly. One sees
+immediately, using I 9.21.10, that conditions a), b) and
+c) of IV 1.1.2 are satisfied, and the existence of a small
+generating category follows from I 9.25.
+\end{enonce*}
+
+\setcounter{subsubsection}{8}
+\subsubsection{}\etiquette[7.4.9]{VI.subsubsec7.4.9}
+
+Let $p : C \to I$ and $q : D \to I$ be two fibered $𝒰$-sites over a
+small category and let $m$ be a morphism from the fibered site $C$ to the
+fibered site $D$ (\hyperref[VI.subsubsec7.2.2]{7.2.2}). Denote by $m^{\sim/I} : C^{\sim/I} \to
+D^{\sim/I}$ the corresponding morphism between the associated
+fibered $𝒰$-topoi. The morphism of fibered topoi $m^{\sim/I}$ is defined up to
+canonical isomorphism (\hyperref[VI.prop7.2.7]{7.2.7}). To it corresponds a direct image
+functor $m^{\sim/I}_{\ast} : (C^{\sim /I})'\to (D^{\sim/I})'$ (\hyperref[VI.subsubsec7.1.7]{7.1.7})
+which yields, by passing to sections over $I^{\circ}$, a functor:
+\begin{equation*}
+\Hom_{I^{\circ}} (I^{\circ}, m^{\sim/I}_{\ast}) : \Hhom_{I^{\circ}}
+(I^{\circ}, (C^{\sim/I})') \to \Hhom_{I^{\circ}} (I^{\circ},
+(D^{\sim/I})'){\quoi}.\tag{7.4.9.1}
+\end{equation*}\etiquette[7.4.9.1]{VI.eq7.4.9.1}
+
+On the other hand, the functor $m$ is a continuous functor between the
+total sites (\hyperref[VI.prop7.4.4]{7.4.4}) and consequently yields, by
+composition, a functor $m_{\ast} : \Top(C) \to \Top(F)$. % source misprint: \Top(F) for \Top(D)
+
+In summary, one has a diagram of functors:
+\[\vcenter{
+\xymatrix@C=2.75cm@R=1.5cm{
+\Top(C) \ar[r]^{\theta_C} \ar[d]_{m_{\ast}}& \Hhom_I^{\circ}(I^{\circ},(C^{\sim/I})') \ar[d]_{\Hom_{I^\circ}(I^{\circ},m_{\ast}^{\sim/I})}\\
+\Top(D)  \ar[r]^{\theta_D} & \Hhom_I^{\circ}(I^{\circ},(D^{\sim/I})')
+}}\leqno{(7.4.9.2)}
+\]\etiquette[7.4.9.2]{VI.eq7.4.9.2}
+
+\begin{enonce*}{Proposition 7.4.10}\etiquette[7.4.10]{VI.prop7.4.10}
+The diagram\pageoriginale \eqhyperref[VI.eq7.4.9.2]{7.4.9.2} is commutative up to
+isomorphism. When $m$
+is cartesian, $m$ is a morphism from the total site $C$ to the
+total site $D$.
+\end{enonce*}
+
+We leave to the reader the task of verifying the commutativity up to
+isomorphism of the diagram \eqhyperref[VI.eq7.4.9.2]{7.4.9.2}. To show that
+$m$ is a morphism between the total sites, it suffices, in view
+of \hyperref[VI.prop7.4.7]{7.4.7}, to show that the functor left adjoint
+to the functor $\Hom_{I^{\circ}}(I^{\circ}, m^{\sim/I}_{\ast})$ is
+left exact. We shall first describe the inverse image
+functor of the morphism $m^{\sim/I}$ (\hyperref[VI.prop7.2.7]{7.2.7}), and for every
+object $i$ of $I$, denote by $m^{\ast}_i : D^{\sim}_i \to C^{\sim}_i$ the
+functor induced by $(m^{\sim/i})^{\ast}$ on the fibers at $i$. % source misprint: m^{\sim/i} for m^{\sim/I}
+Let us choose for every morphism $f : i \to j$ of $I$ morphisms
+of topoi, denoted in both cases $(f^{\ast}, f_{\ast}) : C^{\sim}_i
+\to C^{\sim}_j$ and $(f^{\ast}, f_{\ast}) : D^{\sim}_i \to
+D^{\sim}_j$. Since $(m^{\sim/I})^{\ast}$ is a cartesian
+$I^{\circ}$-functor, one has, for every $f : i \to j$, a canonical isomorphism
+\begin{equation*}
+m^{\ast}_i f_{\ast} \to f^{\ast} m^{\ast}_j{\quoi},\tag{7.4.10.1} % source misprint: m^{\ast}_i f_{\ast} for m^{\ast}_i f^{\ast}
+\end{equation*}\etiquette[7.4.10.1]{VI.eq7.4.10.1}
+and since the functors $f^{\ast}$ and $f_{\ast}$ are adjoint, one has
+canonical morphisms (adjunction morphisms)
+\begin{align*}
+& \phi : \id \to f_{\ast} f^{\ast}\\
+& \psi : f^{\ast} f_{\ast} \to \id{\quoi}. \tag{7.4.10.2}
+\end{align*}\etiquette[7.4.10.2]{VI.eq7.4.10.2}
+Let us then consider the sequence of functorial morphisms:
+\begin{equation*}
+m^{\ast}_j f^{\ast} \xrightarrow{(1)} f_{\ast} f^{\ast} m^{\ast}_j % source misprint: source term m^{\ast}_j f^{\ast} for m^{\ast}_j f_{\ast}
+f_{\ast} \xrightarrow{(2)} f_{\ast} m^{\ast}_i f^{\ast} f_{\ast}
+\xrightarrow{(3)} f_{\ast} m^{\ast}_i{\quoi},\tag{7.4.10.3}
+\end{equation*}\etiquette[7.4.10.3]{VI.eq7.4.10.3}
+where morphism (1) is deduced from $\phi$, morphism (2) is deduced
+from the isomorphism \eqhyperref[VI.eq7.4.10.1]{7.4.10.1}) and morphism (3 is deduced from % source misprint: unmatched parentheses "7.4.10.1)" and "(3"
+$\psi$. By composing the various morphisms\pageoriginale of the
+sequence \eqhyperref[VI.eq7.4.10.3]{7.4.10.3},
+one obtains a functorial morphism:
+\begin{equation*}
+\can_f : m^{\ast}_j f_{\ast} \to f_{\ast} m^{\ast}_i{\quoi}.\tag{7.4.10.4}
+\end{equation*}\etiquette[7.4.10.4]{VI.eq7.4.10.4}
+Then let $\tau$ be an object of $\Hhom_{I^{\circ}} (I^{\circ} % source misprint: comma missing after I^{\circ}
+(D^{\sim/I})')$. One therefore has, for every object $i$ of $I$ an object
+$\tau(i)$ of $D^{\sim}_i$ and for every morphism $f : i \to j$, a
+morphism
+\begin{equation*}
+\gamma_{f} (\tau) : \tau(j) \to f_{\ast} \tau(i){\quoi},\tag{7.4.10.5}
+\end{equation*}\etiquette[7.4.10.5]{VI.eq7.4.10.5}
+where the family of the $\gamma_f(\tau)$ has a compatibility
+property analogous to \eqhyperref[VI.eq7.4.5.8]{7.4.5.8}). Let us then set $\sigma(i = % source misprint: unmatched ")" after the reference; \sigma(i for \sigma(i)
+m^{\ast}_i (\tau(i))$ and denote by
+\begin{equation*}
+\gamma_{f} (\sigma) : \sigma(j) \to f_{\ast} \sigma(i)\tag{7.4.10.6}
+\end{equation*}\etiquette[7.4.10.6]{VI.eq7.4.10.6}
+the composite morphism $m^{\ast}_j \tau(j) \xrightarrow{m_j^{\ast}
+  \gamma_f(\tau)} m_j^{\ast} f_{\ast} \tau(i) \xrightarrow{\can_f(\tau(i))}
+f_{\ast} m^{\ast}_i \tau(i)$. One verifies
+  that the $\gamma_f(\sigma)$ have the compatibility property
+  of \eqhyperref[VI.eq7.4.5.8]{7.4.5.8} and consequently that one has thus defined an object of
+  $\Hhom_{I^{\circ}}(I^{\circ}, (C^{\sim/I})')$. An ``adjoint functor
+  chasing'' then shows that the functor from
+  $\Hhom_{I^{\circ}}(I^{\circ}, (D^{\sim/I})')$ to
+  $\Hhom_{I^{\circ}}(I^{\circ}, (C^{\sim/I})')$ that we have just
+  constructed is left adjoint to the functor
+  $\Hom_{I^{\circ}}(I^{\circ}, m^{\sim/I}_{\ast})$. It remains to show
+  that this left adjoint commutes with finite projective limits, which
+  follows immediately from the fact that in the categories of
+  sections projective limits are computed fiber by fiber and that
+  all the functors used to construct this left adjoint
+  commute with finite projective limits.
+
+\begin{enonce*}{Corollary 7.4.11}\etiquette[7.4.11]{VI.cor7.4.11}
+Let $p : C \to I$ be a fibered $𝒰$-site over a small category,
+$p^{\sim/I} : C^{\sim/I} \to I$ the associated fibered $𝒰$-topos (\hyperref[VI.subsubsec7.2.6]{7.2.6}),
+$\epsilon_I : C \to C^{\sim/I}$ the canonical morphism from the fibered $𝒰$-site
+$C^{\sim/I}$ to the fibered $𝒰$-site $C$. The morphism $\epsilon_{I}$ induces an equivalence
+$\Top(\epsilon_I) : \Top(C) \to \Top(C^{\sim/I})$ between the corresponding total
+topoi
+\end{enonce*}
+
+This follows from the commutativity of the diagram \eqhyperref[VI.eq7.4.9.2]{7.4.9.2}
+and from the fact that the morphism $\epsilon_{I}$ yields an equivalence
+between the associated fibered $𝒰$-topoi.
+
+\begin{enonce*}[remark]{Remark 7.4.11.1}\etiquette[7.4.11.1]{VI.rem7.4.11.1}
+It follows from \hyperref[VI.cor7.4.11]{7.4.11} that in questions concerning
+the total topos one can replace the fibered sites by the corresponding
+fibered topoi.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 7.4.12}\etiquette[7.4.12]{VI.lem7.4.12}
+Let\pageoriginale $p : C \to I$ be a fibered site over a small
+category $I$ and $i$ a final object of $I$ \emph{(I 10)}. The
+functor $\alpha_{i!} : C^{\sim}_i \to \Top(C)$ (7.4.3.4) is exact
+and fully faithful. The pairs of functors $\beta_i =
+(\alpha_{i!}, \alpha^{\ast}_i) : \Top(C) \to C^{\sim}_i$ and
+$\alpha_i = (\alpha_{i}^{\ast}, \alpha_{i
+  \ast}) : C^{\sim}_i \to \Top(C)$ are morphisms of topoi. The
+composite morphism $\beta_i \alpha_i : C^{\sim}_i \to C^{\sim}_i$ is
+isomorphic to the identity morphism.
+\end{enonce*}
+
+For every object $j$ of $I$, denote by $f_j : j \to i$ the unique
+morphism from $j$ to $i$. Using the equivalence $\Theta_C :
+\Top(C) \xrightarrow{\sim} \Hhom_{I^{\circ}} (I^{\circ},
+(C^{\sim/I})')$ (\hyperref[VI.prop7.4.7]{7.4.7}) one sees that for every object $X$
+of $C_i$, $\alpha_{i! (X)}$ is the section $j \to f^{\ast}_i(X)$ and % source misprint: \alpha_{i! (X)} for \alpha_{i!}(X); f^{\ast}_i for f^{\ast}_j
+that for every section $j \mapsto \sigma(j) \in \Hom_{I^{\circ}}
+(I^{\circ}, (C^{\sim/I})')$, $\alpha^{\ast}_i (j \mapsto \sigma(j))$
+is  the object $\sigma(i)$. Consequently $\alpha^{\ast}_{i} \alpha_{i!}$
+is isomorphic to the identity. Hence $\alpha_{i!}$ is fully
+faithful. Since the functors $f^{\ast}_{j}$ are left exact, the
+functor $\alpha_{i!}$ is left exact. Hence $\beta_i$ is a
+morphism of topoi, and since $\alpha^{\ast}_{i} \alpha_{i!}$ is
+isomorphic to the identity, the morphism $\beta_i \alpha_i$ is
+isomorphic to the identity morphism.
+
+
+\begin{enonce*}{Theorem 7.4.13.1}\etiquette[7.4.13.1]{VI.thm7.4.13.1}
+Let $p : C \to I$ and $q : D \to I$ be two fibered $𝒰$-sites over a
+small category $I$ and $m : D \to C$ an $I$-functor. For
+$m$ to be a morphism from the fibered site $C$ to the fibered site $D$
+\emph{(\hyperref[VI.subsubsec7.2.2]{7.2.2})}, it suffices that $m$ be a morphism from the total site $C$
+to the total site $D$.
+\end{enonce*}
+
+\setcounter{subsubsection}{13}
+\setcounter{paragraph}{1}
+\paragraph{}\etiquette[7.4.13.2]{VI.par7.4.13.2}
+
+One must show that if an $I$-functor $m : D \to C$ is a morphism
+from the total site $C$ to the total site $D$, the functor $m$ is a
+morphism from the fibered site $C$ to the fibered site $D$, \ie for every
+object $i$ of $I$, the functor $m_i : D_i \to C_i$ induced by $m$ on
+the fibers at $i$ is a morphism from the site $C_i$ to the site
+$D_i$. The proof of this last assertion occupies paragraphs
+\hyperref[VI.par7.4.13.3]{7.4.13.3} to \hyperref[VI.par7.4.13.7]{7.4.13.7}.
+
+\paragraph{}\etiquette[7.4.13.3]{VI.par7.4.13.3}
+Let us show that for every object $i$ of $I$, the functor $m_i : D_i \to
+C_i$ is continuous. Indeed one has a commutative diagram:\etiquette[133]{page133}
+\[
+\xymatrix@C=2cm@R=1.5cm{
+D_i \ar[r]^{m_i} \ar[d]_{\alpha_{i!}}& C_i \ar[d]^{\alpha_{i!}}\\
+D   \ar[r]^{m}& C
+}
+\]
+and it\pageoriginale suffices to show that for every covering sieve $R
+\hookrightarrow X$ of $C_i / X$, the morphism $m_{i!} (R) \to m_i(X)$ % source misprint: C_i / X for D_i / X
+is bicovering (III 1.2 and 1.5). But, by virtue of the commutativity of the
+diagram on page \pagehyperref[page133]{133} and of the fact that the functors $\alpha_{i!}$ and
+$m$ are continuous, the morphism $\alpha_{i!} m_{i!} (R) \to
+\alpha_{i!} m_{i} (X)$ is bicovering. The assertion therefore follows from
+\hyperref[VI.lem7.4.2.2]{7.4.2.2}.
+
+\paragraph{}\etiquette[7.4.13.4]{VI.par7.4.13.4} \emph{Reduction to the case where $C$ and $D$ are
+  fibered $𝒰$-topoi.} Since the functors $m_i$ are continuous, they admit
+natural extensions to the categories of sheaves, which we shall denote
+$m^{\ast}_{i}: D^{\sim}_{i}\to C^{\sim}_{i}$ (III 1.2 iv)). Let
+$D^{\sim/I}$ and $C^{\sim/I}$ be the fibered $𝒰$-topoi associated with the fibered sites $D$ and $C$
+respectively, and for every morphism $f$ of $I$, denote by $f^{\ast}$
+the inverse image functors for the four fibered categories $C$,
+$D$, $C^{\sim /I}$ and $D^{\sim/I}$. Since the functor $m$ is an
+$I$-functor, one has for every $f : i \to j$ a canonical morphism
+$$
+f^{\ast} mj \leftarrow m_i f^{\ast}{\quoi}. % source misprint: mj for m_j
+$$
+Since the functors $f^{\ast}$, $m_i$ and $m_j$ are continuous, one
+deduces from it, by passing to the categories of sheaves, canonical
+isomorphisms
+$$
+f^{\ast} m_j^{\ast} \longleftarrow m_i^{\ast} f^{\ast}{\quoi}.
+$$
+These isomorphisms have compatibility properties,
+making it possible to construct a cartesian functor $m^{\ast} : D^{\sim/I}
+\to C^{\sim /I}$ which induces on the fiber topoi the functors
+$m^{\ast}_i$. Moreover, the diagram
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+D \ar[r]^{m} \ar[d]_{\varepsilon_I}& C \ar[d]^{\varepsilon_I}\\
+D^{\sim/I}   \ar[r]^{m^{\ast}}& C^{\sim/I}
+}
+\]
+is commutative up to isomorphism. Since the functors $\epsilon_I$
+induce equivalences on the total topoi (\hyperref[VI.cor7.4.11]{7.4.11}) and since $m$
+is a morphism between the total sites, the functor $m^{\ast} :
+D^{\sim/I} \to C^{\sim/I}$ is a morphism between the total sites. One
+is therefore reduced to proving the assertion of \hyperref[VI.par7.4.13.2]{7.4.13.2} when $D$ and $C$
+are fibered $𝒰$-topoi, which we shall assume from now on.
+
+\paragraph{}\etiquette[7.4.13.5]{VI.par7.4.13.5}
+\emph{For every\pageoriginale object $i$ of $I$, the functor $m_i : D_i
+  \to C_i$ transforms
+the final object of $D_i$ into the final object of $C_{i}$}. Denote by $m :
+  D^{\sim} \to C^{\sim}$ the
+natural extension of $m$ to the total topoi (III 1.2). Using the
+equivalences $\Theta_D :D^{\sim} \to \Hhom_{I^{\circ}} (I^{\circ}, D')$
+(\hyperref[VI.prop7.4.7]{7.4.7}), one verifies immediately that $m$ associates with every section
+$\sigma \in \Hom_{I^{\circ}}({I^{\circ}}, D')$ the section $(i \mapsto
+m_i \sigma(i)) \in \Hom_{I^{\circ}} ({I^{\circ}}, C')$. Since $m$ is
+a morphism of sites, the functor $m$ is left exact and in
+particular transforms the final object of $\Hhom_{I^{\circ}}
+({I^{\circ}}, D)$ into the final object of $\Hhom_{I^{\circ}}({I^{\circ}}, % source misprint: D for D'
+C')$. For every object $i$ of $I$, denote by $e_i$ a final object of
+$D_i$. A final object of $\Hhom_{I^{\circ}}({I^{\circ}}, D')$ is the
+section $i \mapsto e_i$. Hence the section $i \mapsto m_i (e_i)$ is a
+final object of $\Hhom_{I^{\circ}}({I^{\circ}}, C')$ and consequently, for
+every object $i$ of $I$, $m_i(e_i)$ is a final object of $C_i$.
+
+\paragraph{}\etiquette[7.4.13.6]{VI.par7.4.13.6}
+\emph{Reduction to the case where $i$ is a final object of} $I$. Let $i$ be an object
+of $I$. The functor $\alpha_{i!} : D_i \to D$ factors as
+$$
+D_i \xrightarrow{\bar{\alpha}_{i!}} D_{/e_i} \xrightarrow{\loc(e_i)} D{\quoi},
+$$
+where $\bar{\alpha}_{i}$ is the obvious functor and $\loc(e_i)$ the
+  forgetful functor. Denote by $m/i : D_{/e_i} \to D_{m(e_i)}$ the functor % source misprint: D_{m(e_i)} for C_{/m(e_i)}
+  which associates with every object $u : X \to e_i$ of $D_{/e_i}$ the object
+  $m(u) : m(X) \to m(e_i)$ of $C_{/m(e_i)}$. One has a
+  commutative diagram:
+\[
+\xymatrix@C=2.25cm@R=1.5cm{
+D_i \ar[r]^{m_i} \ar[d]_{\bar{\alpha}_{i!}}& C_i\ar[d]^{\bar{\alpha}_{i!}}\\
+D_{/e_i}  \ar[r]^{m/i} & C_{/m(e_i)}
+}
+\]
+Since $e_i$ and $m(e_i)$ are final objects of $D_i$ and $C_i$
+respectively (\hyperref[VI.par7.4.13.5]{7.4.13.5}), the categories $D_{/e_{i}}$
+and $C_{/m(e_i)}$ are fibered $𝒰$-topoi over $I_{/i}$ and
+the functor $m_{/i}$ is an $I_{/i}$-functor. Since the property
+for a functor of being a morphism of sites is preserved by localization (IV 4.9),
+the functor $m_{/i}$ is a morphism from the total site $C_{/m(e_i)}$
+to the total site $D_{/(e_i)}$. One is therefore reduced to proving that
+$m_i$ is a morphism of topoi when $i$ is a final object of
+$I$, which we shall assume from now on.\pageoriginale
+
+\paragraph{}\etiquette[7.4.13.7]{VI.par7.4.13.7}
+\emph{End of the proof}. Denote by $\alpha_{i!} : D_i \to
+D^{\sim}$, $m^{\sim} : D^{\sim} \to C^{\sim}$, $\alpha_{i!} : C_i \to
+C^{\sim}$ the natural extensions to the categories of sheaves of the
+  functors $\alpha_{i!}$ and $m$. One has a diagram commutative up to
+  isomorphism:
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+D_i \ar[r]^{m_i} \ar[d]_{\alpha_{i!}}& C_i\ar[d]^{\alpha_{i!}}\\
+D^{\sim}  \ar[r]^{m^{\sim}} & C . % source misprint: lower right vertex C for C^{\sim}
+}
+\]
+Since $i$ is a final object, the functor $\alpha^{\ast}_i \alpha_{i!} :
+C_i \to C_i$ is isomorphic to the identity (\hyperref[VI.lem7.4.12]{7.4.12}) and consequently $m_i$
+is isomorphic to $\alpha^{\ast}_i m^{\sim} \alpha_{i!}$. Moreover the
+functors $\alpha^{\ast}_i$, $m^{\sim}$ and $\alpha^{\ast}_i$ are left % source misprint: \alpha^{\ast}_i listed twice (presumably \alpha_{i!} meant once)
+exact (\hyperref[VI.lem7.4.12]{7.4.12}). Consequently $m_i$ is left exact and is therefore a
+morphism from the site $C_i$ to the site $D_i$.
+
+\begin{enonce*}[remark]{Exercise 7.4.14}\etiquette[7.4.14]{VI.exe7.4.14}
+Let $X = (X_i)_{i \in I}$ be a fibered topos over $I$ and $T$ a
+topos. Show that the categories $\Hhomtop(X_i, T)$ are the fibers
+of a fibered category which will be denoted $\Hhomtop_I(X, T\times
+I)$. Show that the category of sections over $I$ of $\Hhomtop_I(X,
+T\times I)$ is canonically equivalent to $\Hhomtop_I(\Top(X), T)$
+where $\Top(X)$ is the total topos of $X$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 7.4.15}\etiquette[7.4.15]{VI.exe7.4.15}
+Let $X = (X_i)_{i \in I}$ be a fibered topos over $I$. Define a
+cartesian morphism $m$ from $X$ to the constant fibered topos with fiber
+$(\Ens)$. Show that the total topos of the constant fibered topos with fiber
+$(\Ens)$ is canonically equivalent to
+$I^{\widehat{\phantom{,}}}$. Deduce from this a morphism of topoi
+$$
+\Top(m) :\Top(X) \to I^{\widehat{\phantom{,}}}{\quoi}.
+$$
+Let $F = (F_i)_{i \in I}$ (where $F_i = F | X_i$) be an object of $\Top(X)$
+(\hyperref[VI.prop7.4.7]{7.4.7}). Show that
+$$
+\Top(m)(F) = (i \mapsto \Gamma (X_i, F_i)){\quoi}.
+$$
+Deduce from \hyperref[VI.lem7.4.12]{7.4.12} that if $F$ is injective abelian, $F_i$ is injective
+abelian for every $i \in \ob I$. Deduce from this that
+$$
+R^q \Top(m)(F) = (i \mapsto H^{q} (X_i, F_i)){\quoi}.
+$$
+Show\pageoriginale that the Cartan-Leray spectral sequence of the
+morphism $m$ (\hyperrefext[V][V.sec5]{5}) is:
+$$
+H^{p+q} (\Top(X), F) \Leftarrow {\varprojlim_{I}}^{(p)} H^{q}
+(X_i, F|X_i){\quoi}.
+$$
+\end{enonce*}

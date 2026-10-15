@@ -39,6 +39,13 @@ English translations are the slightly corrected SMF recompositions:
   (Société Mathématique de France, Documents Mathématiques;
   corrected PDFs of 2008–2024). The French PDFs are not in this
   repository.
+- M. Artin, A. Grothendieck, J.-L. Verdier, with N. Bourbaki,
+  P. Deligne and B. Saint-Donat, *Théorie des topos et cohomologie étale
+  des schémas* (SGA 4), Séminaire de géométrie algébrique du Bois Marie
+  1963–64 (Lecture Notes in Mathematics 269, 270, 305).
+  The English follows the TeX recomposition coordinated by F. Orgogozo
+  (<http://www.normalesup.org/~forgogozo/SGA4/>, git commit `71766d9`
+  of 2024-07-30). The French TeX is not in this repository.
 
 The French texts are not redistributed in this repository. They remain the
 copyright of their authors and publishers (IHÉS, Springer, Société

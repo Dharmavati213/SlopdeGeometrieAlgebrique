@@ -1,0 +1,655 @@
+\subsection{Cohomology of symmetric powers}\etiquette[5.5]{XVII.subsec5.5}
+\pageoriginale
+
+The main result of this no. is theorem \hyperref[XVII.thm5.5.21]{5.5.21},
+giving in particular the cohomology with proper supports of a
+symmetric power of a scheme $X$ over an algebraically closed field $k$,
+for suitable coefficients (for example $\ZZ/n\ZZ$) in
+terms of the cohomology with proper supports of $X$. The analogue of this
+theorem in semi-simplicial topology is well known, at least
+for cohomology with coefficients in a commutative ring $A$; it
+is verified at the level of semi-simplicial cochains. Indeed, if
+$X_{\ast}$ is a semi-simplicial set, there exists a canonical continuous
+bijection from the geometric realization of the
+n-th symmetric power $(X_{\ast})^{n}/\Sf_{n}$ of $X_{\ast}$ to the
+$n$-th symmetric power of the geometric
+realization of $X_{\ast}$, and this bijection induces an isomorphism
+on cohomology.
+
+\subsubsection{}\etiquette[5.5.1]{XVII.subsubsec5.5.1}
+Let us recall some properties (due to \textsc{D. Lazard}) of flat modules,
+some properties (due to \textsc{Roby}) of the functors $TS^{n}$ and $T^{n}$,
+and some properties (due to \textsc{Dold} and \textsc{Puppe}) of the
+derived functors of non-additive functors.
+
+\paragraph{}\etiquette[5.5.1.1]{XVII.par5.5.1.1}
+\emph{Every flat module over a ring $A$ is a filtered inductive
+limit of free modules of finite type} (\textsc{Lazard} \cite[I 1.2]{La}). This
+result implies the following ones:
+
+\paragraph{}\etiquette[5.5.1.2]{XVII.par5.5.1.2}
+The functor $\varinjlim$ is an equivalence of the category of
+\iInd-objects (\hyperrefext[I][I.sec8.1]{8.1}) of the category of free $A$-modules of finite type
+(\resp projective of finite type) with the category of flat
+$A$-modules.
+
+\paragraph{}\etiquette[5.5.1.3]{XVII.par5.5.1.3}
+If\pageoriginale $A$ and $B$ are two rings, every functor
+$T:\Mod(A)\rightarrow \Mod(B)$ that transforms free modules of finite
+type into flat modules and commutes with filtered inductive limits
+transforms flat modules into flat modules (\textsc{Lazard} \cite[I 1.5]{La}).
+
+\paragraph{}\etiquette[5.5.1.4]{XVII.par5.5.1.4}
+Every exact sequence of $A$-modules, with $L''$ flat,
+$$
+0\longrightarrow L'\longrightarrow L\longrightarrow L''\longrightarrow
+0
+$$
+is an inductive limit of split exact sequences (\textsc{Lazard} \cite[I 2.3]{La}).
+
+\subsubsection{}\etiquette[5.5.2]{XVII.subsubsec5.5.2}
+Let $A$ be a commutative ring and $M$ an $A$-module.
+
+\paragraph{}\etiquette[5.5.2.1]{XVII.par5.5.2.1}
+For every integer $n$, one denotes by $TS^{n}(M)$ (or $TS^{n}_A(M)$) the
+module of symmetric tensors of degree $n$ of $M$. Denoting by
+$\Sf_n$ the symmetric group of degree $n$, one has by definition
+$$
+TS^{n}(M)=(\bigotimes^{n}M)^{\Sf_n}{\quoi}.
+$$
+
+If $B$ is an $A$-algebra, then $TS^{n}(B)$ is a subalgebra of
+$\bigotimes\limits^{n}B$. If moreover $B$ is commutative,
+then $\Spec (TS^{n}(B))$ is by definition the $n$-th symmetric power
+of $\Spec(B)$ over $\Spec(A)$:
+$$
+\Spec(TS^{n}_{A}(B))=\Sym^{n}_{\Spec(A)}(\Spec(B)\underset{\dfn}{=}(\Spec(B)/\Spec(A))^{n}/\Sf_n{\quoi}. % source misprint: unbalanced parenthesis, no ")" closes "\Sym^{n}_{\Spec(A)}(\Spec(B)"
+$$
+
+\paragraph{}\etiquette[5.5.2.2]{XVII.par5.5.2.2}
+Let us recall (\textsc{Roby} \cite[I 2 p.~219]{Ro}) that a \emph{polynomial law} $f$ from an
+$A$-module $M$ to an $A$-module $N$ is the datum, for every commutative
+$A$-algebra $A'$, of a map
+$f_{A'}:M\otimes_{A}A'\rightarrow N\otimes_{A}A'$, these maps
+being such that for every homomorphism of $A$-algebras
+$u:A'\rightarrow A''$, the diagram
+\[
+\xymatrix{
+M \otimes_A A'  \ar[r]^{f_{A'}} \ar[d]^{u}& N \otimes_A A' \ar[d]^{u}\\
+M \otimes_A A'' \ar[r]^{f_{A''}}& N \otimes_A A''
+}
+\]
+is\pageoriginale commutative.
+
+A polynomial law $f$ is said to be \emph{homogeneous of degree} $n$ (\textsc{Roby} \cite[I
+8 p.~226]{Ro}) if, for every $a'\in A'$, one has identically
+\[
+f_{A'}(a'x)={a'}^{n}f_{A'}(x){\quoi}.
+\]
+Such a polynomial law will also be called an \emph{$n$-ic
+map} (quadratic, cubic, \ldots); one will denote their
+set by
+\[
+\Hom n^{\text{\rm ic}} (M,N){\quoi}.
+\]
+
+More generally, if $(M_{i})_{i\in I}$ is a finite family of
+$A$-modules and $\sheafn =(n_{i})_{i\in I}$ a family of integers, a
+multihomogeneous polynomial law of multidegree $\sheafn $ from the modules $M_{i}$ to
+$N$ is a polynomial law from $\oplus M_{i}$ to $N$ satisfying
+identically, for $a_{i}\in A'$,
+\[
+f_{A'}((a_{i}x_{i})_{i\in I})=\prod_{i\in I} a^{n_{i}}_i\cdot
+f_{A'}((x_{i})_{i\in I}){\quoi}.
+\]
+One will denote by $\Hom \sheafn ^{\text{\rm ic}}((M_{i}),N)$ the set of these
+polynomial laws.
+
+\paragraph{}\etiquette[5.5.2.3]{XVII.par5.5.2.3}
+For every module $M$, the covariant functor from $A$-modules to
+sets
+$$
+N\longmapsto \Hom n^{\text{\rm ic}} (M,N)
+$$
+is representable by an $A$-module $\Gamma^{n}(M)$ (or
+$\Gamma^{n}_{A}(M)$), endowed with a \emph{universal\pageoriginale
+$n$-ic map} $\gamma^{n}:M\rightarrow
+\Gamma^{n}(M)$ (\textsc{Roby} \cite[IV 1 p.~265]{Ro}). Given $(M_{i})_{i\in I}$
+and $\sheafn $ as in \hyperref[XVII.par5.5.2.2]{5.5.2.2}, the covariant functor
+$$
+N\longmapsto \Hom \sheafn ^{\text{\rm ic}} ((M_{i}),N)
+$$
+is represented by the module $\bigotimes\limits_{i\in
+I}\Gamma^{n_i}(M_{i})$, endowed with the \emph{universal multihomogeneous
+polynomial law (of multidegree $\sheafn $)} $(m_{i})\mapsto
+\bigotimes\limits_{i\in I}\gamma^{n_{i}}(m_{i})$.
+
+\paragraph{}\etiquette[5.5.2.4]{XVII.par5.5.2.4}
+The functors $TS^{n}$ and $\Gamma^{n}$ commute with filtered inductive
+limits (for the second, \textsc{Roby} \cite[IV 7 p.~277]{Ro}). They
+transform free modules into free modules, hence flat modules into
+flat modules (\hyperref[XVII.par5.5.1.2]{5.5.1.2}).
+
+\paragraph{}\etiquette[5.5.2.5]{XVII.par5.5.2.5}
+The $n^{\text{\rm ic}}$ map from $M$ to $TS^{n}(M)$ given by
+$m\mapsto \bigotimes\limits^{n}m$ defines a
+map $\varphi$, called canonical, from $\Gamma^{n}(M)$ to
+$TS^{n}(M)$, satisfying
+$$
+\varphi(\gamma^{n}(m))=\bigotimes^{n}m{\quoi}.
+$$
+This map is an isomorphism for $M$ free of finite type
+(\textsc{Roby} \cite[IV 5 p.~272]{Ro}) hence also for $M$ flat (\hyperref[XVII.par5.5.2.4]{5.5.2.4}
+and \hyperref[XVII.par5.5.1.1]{5.5.1.1}).
+
+Let $M$ be an $A$-module and $P$ an exact sequence
+$$
+P:P_{1}\xrightarrow{d} P_{0} \xrightarrow{\epsilon} M\longrightarrow
+0{\quoi}.
+$$
+Let $P'_{1}=P_{1}\times P_{0}$, and let $j_{0}$ and $j_{1}$ be the
+morphisms from $P'_{1}$ to $P_{0}$ with coordinates $(d,\Id)$ and
+$(0,\Id)$. The sequence
+$$
+\xymatrix@C=1.75cm{
+\Gamma^{n}(P'_1) \ar@<2pt>[r]^{\Gamma^{n}(j_0)} \ar@<-2pt>[r]_{\Gamma^{n}(j_1)}& \Gamma^{n}(P_0) \ar[r]& \Gamma^{n}(M) \ar[r]& 0
+}
+$$
+is then exact (\textsc{Roby} \cite[IV 10 p.~284]{Ro}). \emph{For $P$ a flat
+presentation of} $M$,\pageoriginale one deduces from it a description of the functor
+$\Gamma^{n}$ via the functor $TS^{n}$
+$$\etiquette[5.5.2.5.1]{XVII.eq5.5.2.5.1}
+TS^{n}(P'_1)\rightrightarrows TS^{n}(P_{0})\rightarrow
+\Gamma^{n}(M)\rightarrow 0{\quoi}.\leqno(5.5.2.5.1)
+$$
+
+\paragraph{}\etiquette[5.5.2.6]{XVII.par5.5.2.6}
+If $M=M'\oplus M''$, the $n^{\text{\rm ic}}$ map
+\[
+m\longmapsto (\gamma^{n'}m\otimes \gamma^{n''}m)_{n'+n''=n}
+\]
+defines an isomorphism, called canonical (\textsc{Roby} \cite[III 9 p.~262]{Ro})
+$$\etiquette[5.5.2.6.1]{XVII.eq5.5.2.6.1}
+\Gamma^{n}(M)\isomto \bigoplus_{n'+n''=n} \Gamma^{n'}(M)\otimes \Gamma^{n''}(M){\quoi}.\leqno(5.5.2.6.1) % source misprint: "\Gamma^{n'}(M)\otimes \Gamma^{n''}(M)" where \Gamma^{n'}(M')\otimes \Gamma^{n''}(M'') is meant
+$$
+
+If $\Sigma$ is an exact sequence
+\[
+\Sigma:0\longrightarrow M'\longrightarrow M\longrightarrow
+M''\longrightarrow 0{\quoi},
+\]
+the module $\Gamma^{n}(M)$ is endowed with a canonical (decreasing)
+filtration and with morphisms
+$$\etiquette[5.5.2.6.2]{XVII.eq5.5.2.6.2}
+\Gamma^{i}(M'')\otimes \Gamma^{n-i}(M')\longrightarrow \Gr^{i}(\Gamma^{n}(M)){\quoi}.\leqno(5.5.2.6.2)
+$$
+These data are characterized by the properties of being functorial
+in $\Sigma$ and of satisfying an obvious compatibility with \eqhyperref[XVII.eq5.5.2.6.1]{5.5.2.6.1}
+for $\Sigma$ splittable. The arrows \eqhyperref[XVII.eq5.5.2.6.2]{5.5.2.6.2} are
+isomorphisms for $\Sigma$ splittable, hence also for $M''$ flat
+(\hyperref[XVII.par5.5.1.4]{5.5.1.4}).
+
+\paragraph{}\etiquette[5.5.2.7]{XVII.par5.5.2.7}
+The functor $\Gamma^{n}$ commutes with extension of scalars (\textsc{Roby} \cite[III 8 p.~262]{Ro}) (the analogous property for $TS^{n}$ is in general
+false).
+
+\paragraph{}\etiquette[5.5.2.8]{XVII.par5.5.2.8}
+If $u:M_{1}\times M_{2}\rightarrow N$ is a bilinear map,
+then $\gamma^{n}\circ u$ is a bihomogeneous polynomial law of bidegree
+$(n,n)$ and therefore defines (\hyperref[XVII.par5.5.2.3]{5.5.2.3}) $u^{n}:\Gamma^{n}(M_{1})\otimes
+\Gamma^{n}(M_{2})\rightarrow \Gamma^{n}(N)$ satisfying
+$u^{n}(\gamma^{n}x\otimes
+\gamma^{n}y)=\gamma^{n}u(x,y)$. In\pageoriginale particular, if $B$
+is an $A$-algebra, the product: $B\times B\rightarrow B$ induces a
+product on $\Gamma^{n}(B)$. This product makes $\Gamma^{n}(B)$ an
+$A$-algebra, and the canonical map from $\Gamma^{n}(B)$ to
+$TS^{n}(B)$ is a homomorphism of algebras.
+
+\subsubsection{}\etiquette[5.5.3]{XVII.subsubsec5.5.3}
+Let $\Aa$ be an abelian category. One will denote by
+$\text{\rm ssimpl}^{+}(\Aa)$ the category of
+co-semi-simplicial objects\nde{they are called \emph{cosimplicial} objects in modern terminology.} of $\Aa$, by $C^{\geq 0}(\Aa)$ the category of
+differential complexes $K$ with $K^{i}=0$ for $i<0$, and by $K^{\geq
+  0}(\Aa)$ the image of $C^{\geq 0}(\Aa)$ in $K(\Aa)$. If $K\in \Ob
+\text{ssimpl}^{+}(\Aa)$, the associated normalized complex
+$N(K)\in \Ob C^{\geq 0}(\Aa)$ is defined by
+$$\etiquette[5.5.3.1]{XVII.eq5.5.3.1}
+\begin{cases}
+N(K)^{n} =\text{intersection of the kernels of the degeneracy}\\
+\qquad\qquad\text{operators from $K^{n}$ to $K^{n-1}$}\\
+d=\sum(-1)^{i}\partial_{i}{\quoi}.
+\end{cases}\leqno(5.5.3.1)
+$$
+
+If one again denotes by $K$ the complex with components $K^{n}$, and with
+differential $d=\sum(-1)^{i}\partial_{i}$, then $N(K)$ is a
+subcomplex that is a direct factor in $K$, and $K/N(K)$ is homotopic to
+zero.
+
+According to \textsc{Dold-Puppe} \cite{DP}, the functor $N$ is an equivalence of
+categories
+$$
+N:\;\text{\rm ssimpl}^{+}(\Aa)\longrightarrow C^{\geq
+0}(\Aa){\quoi}.
+$$
+This equivalence and its inverse transform homotopic morphisms into
+homotopic morphisms. Moreover, for every $K\in \Ob\text{\rm
+ssimpl}^{+}(\Aa)$, $K^{n}$ is a sum of copies of $N(K)^{i}$
+$(i\leq n)$; if $\PP$ is a property of objects of
+$\Aa$, stable under finite sums and direct factors, one
+deduces that the $K^{i}$ have the property $\PP$ for $i\leq n$ if
+and only if the $N(K)^{i}$ have this property for $i\leq n$.
+
+The equivalence\pageoriginale $N$ is used by \textsc{Dold} and
+\textsc{Puppe} to
+extend every (not necessarily additive) functor
+$T:\Aa\rightarrow \Bb$ from $\Aa$ to an
+arbitrary category $\Bb$ to a functor $C^{\geq 0}
+(T)$ (or simply $T$) from $C^{\geq 0}(\Aa)$ to $C^{\geq
+0}(\Bb)$
+$$\etiquette[5.5.3.2]{XVII.eq5.5.3.2}
+C^{\geq 0}(T)=NTN^{-1}{\quoi}.\leqno(5.5.3.2)
+$$
+
+The functor $C^{\geq 0}(T)$ passes to the quotient to define
+$$\etiquette[5.5.3.3]{XVII.eq5.5.3.3}
+T\quad\mbox{\rm or}\quad K^{\geq 0}(T):K^{\geq
+0}(\Aa)\longrightarrow K^{\geq 0}(\Bb){\quoi}.\leqno(5.5.3.3)
+$$
+
+\setcounter{paragraph}{3}
+\paragraph{}\etiquette[5.5.3.4]{XVII.par5.5.3.4}
+If $T$ is \emph{of degree} $\leq n$, \ie if the $(n+1)$-th ``cross effect'' is zero (\textsc{Dold-Puppe} \cite[4.18 p.~232]{DP}),
+then, for every $K\in \Ob C^{\geq 0}(\Aa)$ such that $K^{i}=0$
+for $i>m$, one has $[T(K)]^{i}=0$ for $i>nm$ (\textsc{Dold-Puppe} \cite[4.23
+p.~233]{DP}).
+
+\paragraph{}\etiquette[5.5.3.5]{XVII.par5.5.3.5}
+In particular, if $T$ is a functor of finite degree from the category
+of $A$-modules to that of $B$-modules, which transforms flat objects
+into flat objects, then a bounded flat complex has as its image a bounded
+flat complex.
+
+\begin{enonce*}{Lemma 5.5.4}\etiquette[5.5.4]{XVII.lem5.5.4}
+Let $\Aa$ be an abelian category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The quasi-isomorphisms in $K^{\geq 0}(\Aa)$
+admit a calculus of left and right fractions.
+
+\item The obvious functor is an equivalence between the category
+deduced from $K^{\geq 0}(\Aa)$ by inverting the
+quasi-isomorphisms and the category $D^{\geq 0}(\Aa)$.
+\end{enumerate}
+\end{enonce*}
+
+The\pageoriginale functor $\tau_{\geq 0}:C(\Aa)\rightarrow
+C^{\geq 0}(\Aa)$ (\hyperref[XVII.def1.1.13]{1.1.13}) passes to the quotient to define a
+functor $\tau_{\geq 0}:K(\Aa)\rightarrow K^{\geq
+0}(\Aa)$, left adjoint to the inclusion of $K^{\geq
+0}(\Aa)$ in $K(\Aa)$. The functor $\tau_{\geq 0}$
+transforms quasi-isomorphisms into quasi-isomorphisms, and the adjunction
+arrow $X\rightarrow \tau_{\geq 0}(X)$ is a quasi-isomorphism
+if and only if $H^{i}(X)=0$ for $i<0$. Lemma
+\hyperref[XVII.lem5.5.4]{5.5.4} therefore follows
+from \textsc{Verdier} \cite{CD} and from points (i) and (ii) of the following lemma, whose
+proof is left to the reader:
+
+\begin{enonce*}{Lemma 5.5.4.1}\etiquette[5.5.4.1]{XVII.lem5.5.4.1}
+Let $K$ be a category, $K'$ a full subcategory, $S$ a
+set of morphisms of $K$ equal to the inverse image of the set of
+isomorphisms of $K(S^{-1})$ (\cf \cite[\chap~1]{GZ}) and $S'$ its
+trace on $K'$. Suppose that the inclusion $i$ of $K'$ in $K$ admits
+a left adjoint $\tau$, and that $\tau(S)\subset S'$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The obvious functor from $K'({S'}^{-1})$ to $K(S^{-1})$ is
+fully faithful, and admits $\tau$ as left adjoint.
+
+\item If $K(S^{-1})$ can be computed by a calculus of left fractions
+(\resp right fractions), then $K'({S'}^{-1})$ has the same property.
+
+If the inclusion $i$ does not necessarily have a left adjoint, and if
+$\tau$ denotes the not everywhere defined functor left adjoint to $i$,
+one has:
+
+\item If $K(S^{-1})$ can be computed by a calculus of left fractions
+(\resp right fractions) and if for every $u\in S$ with target (\resp with source)
+in $K'$, $\tau(u)$ is defined and in $S'$, then $K'({S'}^{-1})$
+admits a calculus of left (\resp right) fractions and the functor
+$K'({S'}^{-1})\rightarrow K(S^{-1})$ is fully faithful.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[5.5.5]{XVII.subsubsec5.5.5}
+Let\pageoriginale $T:\Aa\rightarrow \Bb$ be a functor
+between abelian categories. As in \hyperref[XVII.def1.2.1]{1.2.1}, one defines the derived functors of
+$T$
+\begin{align*}
+LT &: D^{\geq 0}(\Aa)\longrightarrow \Pro(D^{\geq
+0}(\Bb))\\
+RT &: D^{\geq 0}(\Aa)\longrightarrow \Ind(D^{\geq 0}(\Bb))
+\end{align*}
+by the formulas
+\begin{align*}
+LT(K) &= \quotprojlim_{s:K'\rightarrow K}T(K')\\
+RT(K) &= \quotinjlim_{s:K\rightarrow K'}T(K'){\quoi},
+\end{align*}
+where $s$ runs through the filtered category of quasi-isomorphisms with target
+(\resp with source) $K$.
+
+One says that $T$ is \emph{left (\resp right) derivable at $K$ if
+$LT(K)$} $(RT(K))$ is representable. One says that $K$ is \emph{left
+(\resp right) deployed} for $T$ (or, by abuse of language,
+deployed for $LT$ (\resp $RT$)) if the following canonical arrow is an
+isomorphism:
+\[
+LT(K)\isomto  TK\text{ (\resp $TK \isomto  RT(K)$)}{\quoi}.
+\]
+
+\begin{enonce*}{Proposition 5.5.6}\etiquette[5.5.6]{XVII.prop5.5.6}
+Let $F$ be a functor from the category of modules over a ring $A$
+to an abelian category $\Bb$. Suppose that the filtered inductive
+limits in $\Bb$ are representable and
+are exact, and that $F$ commutes with filtered inductive
+limits. Then every bounded complex $M^{\bigdot}\in \Ob K^{\geq
+0}(A)$ of flat modules is deployed for $LF$.
+\end{enonce*}
+
+The\pageoriginale proposition follows immediately from the definitions, from the
+following lemma, which will be proved in \hyperref[XVII.par5.5.6.4]{5.5.6.4}, and from the fact that the
+quasi-isomorphisms $u:N^{\bigdot}\rightarrow M^{\bigdot}$, with
+$N^{\bigdot}\in C^{b,\geq 0}(A)$ with flat components, form a
+cofinal set in the category of quasi-isomorphisms with target
+$M^{\bigdot}$.
+
+\begin{enonce*}{Lemma 5.5.6.1}\etiquette[5.5.6.1]{XVII.lem5.5.6.1}
+Let $u:N^{\bigdot}\rightarrow M^{\bigdot}$ be a quasi-isomorphism
+between flat complexes, objects of $C^{b,\geq 0}(A)$. Then $F(u)$ is
+a quasi-isomorphism.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 5.5.6.2}\etiquette[5.5.6.2]{XVII.lem5.5.6.2}
+Let $\Aa$ be an additive category and $d$ an interval of $\ZZ$ bounded
+above. One denotes by $C^{d}$ (\resp
+$C^{d,b}$, \resp $K^{d}$, \resp $K^{d,b}$) the category of complexes
+zero in degrees $i\not\in d$ (\resp and bounded, \resp up to
+homotopy). One has an equivalence
+$$
+\ell:\Ind(C^{d,b}(\Aa))\isomto
+C^{d}(\Ind\Aa){\quoi};
+$$
+the inverse of this equivalence induces a functor
+$$
+\ell':K^{d}(\Ind\Aa)\longrightarrow
+\Ind(K^{d,b}(\Aa)){\quoi}.
+$$
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\Alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let us prove that $\ell$ is fully faithful. So let $K$ be a
+bounded complex of objects of $\Aa$ and $L=\quotinjlim
+L_{\alpha}$ an \iInd-complex. One has
+\begin{align*}
+\Hom(K,L)\overset{\dfn}{=} \varinjlim \Hom(K,L_{\alpha})  = & \varinjlim
+Z^{0}(\Hom^{\bigdot} (K,L_{\alpha}))\simeq Z^{0}
+\varinjlim_{\alpha} \Hom^{\bigdot} (K,L_{\alpha})\\
+& \isomto
+Z^{0} \Hom^{\bigdot} (K,\ell L)=\Hom(K,\ell L){\quoi},
+\end{align*}
+the penultimate isomorphism coming from the fact that $K$ is finite, so
+that the $\varinjlim$ commutes with the passage from the double to the simple
+complex. This proves the assertion.
+
+\item We\pageoriginale leave to the reader the (rather tedious) task of
+verifying that $\ell$ is essentially surjective by constructing,
+from left to right, starting from an arbitrarily chosen degree, ``enough'' bounded complexes mapping into a
+bounded above complex of \iInd-objects $K$; and of developing likewise the
+following point:
+
+\item If $\ell f:\ell \varinjlim K_{\alpha}\rightarrow \ell \varinjlim
+L_{\beta}$ is homotopic to zero: $f=dH+Hd$, then, for every $\alpha$,
+$H$ lifts to $H^{i}_{\alpha}:K^{i}_{\alpha}\rightarrow
+L^{i-1}_{\beta(\alpha)}$ which, for $\beta$ large enough, defines a
+homotopy to zero of $f_{\alpha}:K_{\alpha}\rightarrow L_{\beta(\alpha)}$.
+\end{enumerate}
+
+\setcounter{subsubsection}{6}
+\setcounter{paragraph}{2}
+\paragraph{}\etiquette[5.5.6.3]{XVII.par5.5.6.3}
+Let $A$ be a ring, $d$ an interval of $\ZZ$ bounded above,
+$P(A)$ the category of projective $A$-modules of finite
+type, $\Pl(A)$ the category of flat $A$-modules. Let us denote by
+$D^{\Tor\subset d}(A)$ the image of $C^{d}(\Pl(A))$ in $D(A)$ and by
+$D^{\parf\subset d}(A)$ the image of $C^{d,b}(P(A))$ in
+$D(A)$. By \hyperref[XVII.par5.5.1.2]{5.5.1.2}, one has $\Pl(A)\simeq \Ind
+P(A)$. On the other hand, one has $K^{d,b}(P(A))\simeq D^{\parf\subset d}(A)$. One therefore
+deduces from \hyperref[XVII.lem5.5.6.2]{5.5.6.2}, and from the fact that $H^{i}$ commutes with
+filtered inductive
+limits, that there exists a commutative diagram of functors
+$$
+\xymatrix@C=2.25cm{
+C^{d}(\text{Pl}(A)) \ar[d]& \Ind C^{d,b}(P(A)) \ar[d]\ar[l]_{\substack{\varinjlim\\\sim}}\\
+K^{d}(\text{Pl}(A)) \ar[d]\ar[r]^{\ell'}& \Ind K^{d,b}(P(A)) \ar[d]^{\simeq}\\
+D^{\Tor\subset d}(A) \ar[r]^{\ell''}& \Ind D^{\parf \subset d}(A).
+}
+$$
+
+\setcounter{subsubsection}{6}
+\paragraph{}\etiquette[5.5.6.4]{XVII.par5.5.6.4}
+Let us prove\pageoriginale \hyperref[XVII.lem5.5.6.1]{5.5.6.1}. With the notation of
+\hyperref[XVII.par5.5.6.3]{5.5.6.3}, if $d$ is an interval $[0,k]$, one has
+(since $F$ commutes with the $\varinjlim$) commutative diagrams
+$$
+\xymatrix@C=2.5cm{
+K^{d}(\text{Pl}(A))          \ar[r]^{\ell'} \ar[d]_{K^{\geq 0}(F)} & \Ind K^d(P(A))  \ar[d]_{\Ind(K^{\geq 0}(F))}             \\
+K^{+}(\Bb) \ar[d]_{H^i}                        & \Ind K^{+}(\Bb)     \ar[d]_{\Ind(H^i)}       \\
+\Bb                  & \Ind \Bb  \ar[l]_{\varinjlim}.
+}
+$$
+If $u$ is as in \hyperref[XVII.lem5.5.6.1]{5.5.6.1}, then, by
+\hyperref[XVII.par5.5.6.3]{5.5.6.3}, $\ell'(u)$ is an isomorphism, and
+$H^{i}K^{\geq 0}(F)(u)$ is therefore an isomorphism, which was to be
+proved.
+
+\subsubsection{}\etiquette[5.5.7]{XVII.subsubsec5.5.7}
+Let $X$ be a scheme over a scheme $S$ and $k$ an integer. Suppose
+that the symmetric power $\Sym^{k}_{S}(X)$ is defined. The reader
+who would prefer not to make this hypothesis may place himself in the
+category of algebraic spaces (\textsc{Artin}\nde{in the original text,
+an unspecified work is cited here, which is probably one of the two works of Artin cited in the notes on pages \pageref{XVII.noteArtin1} and \pageref{XVII.noteArtin2}.}). One endows $S$ with a
+sheaf of \emph{commutative} rings $\Aa$. From
+\hyperref[XVII.subsubsec5.5.19]{5.5.19} on, $\Aa$ will be assumed to be \emph{torsion}. One
+\emph{will again denote by} $\Aa$, by abuse of notation,
+the inverse image of $\Aa$ on an arbitrary $S$-scheme.
+
+Let $ℱ$ be a sheaf of modules on $X$; the sheaf
+$\mathop{\boxtimes}\limits^{k} ℱ$, external tensor product
+of $n$ copies of $ℱ$, is a sheaf on $X^{k}/S$, equivariant under % source misprint: "$n$ copies" where $k$ copies are meant
+the action of the symmetric group $\Sf_{k}$ on $X^{k}/S$. By
+passage\pageoriginale to invariants, it defines a sheaf
+$TS^{k}_{\ext}(ℱ)$ on $\Sym^{k}_{S}(X)$, called the \emph{external
+symmetric tensor power of $ℱ$}.
+
+To reason ``point by point'', it is useful to work
+with the points of $\Sym^{k}_{S}(X)$ described as follows.
+
+\paragraph{}\etiquette[5.5.7.1]{XVII.par5.5.7.1}
+Let $s$ be a geometric point of $S$. A point $x$ of $\Sym_{S}(X)$ with
+values in $k(s)$ defines a geometric point of $\Sym_{S}(X)$. One
+will denote by $(x_{1}\ldots x_{k})$ a point of $(X/S)^{k}$ with values
+in $k(s)$ with image $x$, by $y_{1}\ldots y_{\ell}$ the distinct
+elements of the sequence $x_{1}\ldots x_{k}$ and by $n_{i}$ $(1\leq i\leq
+\ell)$ the multiplicity of $y_{i}$ in this sequence $(\sum n_{i}=k)$.
+
+With the notation of \hyperref[XVII.par5.5.7.1]{5.5.7.1}, and denoting by $\Sf$ a
+symmetric group, one has
+$$\etiquette[5.5.7.2]{XVII.eq5.5.7.2}
+TS^{k}_{\ext}(F)_x\simeq (\bigotimes^{\ell}_{1}
+(\bigotimes^{n_{i}} F_{y_{i}}))^{\prod^{\ell}_{1}\Sf_{
+n_{i}}}{\quoi},\leqno(5.5.7.2)
+$$
+the tensor products being taken over $\Aa_{S}$. In
+particular, \emph{for $F$ flat}, one has, thanks to \hyperref[XVII.par5.5.2.5]{5.5.2.5}:
+$$\etiquette[5.5.7.3]{XVII.eq5.5.7.3}
+TS^{k}_{\ext}(F)_x\isomfrom  \bigotimes^{\ell}_{1}
+\Gamma^{n_{i}} F_{y_{i}}{\quoi},\leqno(5.5.7.3)
+$$
+by using an argument by induction on $\ell$, using the
+flatness of the $\Gamma^{n_{i}}F_{y_{i}}$ (\hyperref[XVII.par5.5.2.4]{5.5.2.4}) and the following fact:
+if $G$ (\resp $H$) is a finite group acting on an $A$-module
+$M$ (\resp $N$), and if $M$ and $N^{H}$ are flat, then
+$M^{G}\otimes_{A}N^{H}\isomto  (M\otimes_{A}N)^{G\times H}$.
+
+\subsubsection{}\etiquette[5.5.8]{XVII.subsubsec5.5.8}
+Let $F$ be a Module on $X$, and $P$ a flat presentation of $F$
+$$
+P:P_{1}\longrightarrow P_{0}\longrightarrow F\longrightarrow 0{\quoi}.
+$$ One\pageoriginale defines $P'_{1}$, $j_{0}$ and $j_{1}$ as in
+\hyperref[XVII.par5.5.2.5]{5.5.2.5}, and one defines $\Gamma^{k}_{\ext}(F)$
+(\emph{external $\Gamma$ functor}) as the cokernel of the double
+arrow $(TS^{k}_{\ext}(j_{0}),TS^{k}_{\ext}(j_{1}))$. With the
+notation of \hyperref[XVII.par5.5.7.1]{5.5.7.1}, one deduces from \eqhyperref[XVII.eq5.5.7.3]{5.5.7.3} and
+\hyperref[XVII.par5.5.2.5]{5.5.2.5} isomorphisms
+$$\etiquette[5.5.8.1]{XVII.eq5.5.8.1}
+\Gamma^{k}_{\ext}(F)_{x}\simeq \bigotimes^{\ell}_{1} \Gamma^{n_{i}}(F_{y_{i}}){\quoi}.\leqno(5.5.8.1)
+$$
+
+From this formula, one deduces that $\Gamma^{k}_{\ext}(F)$, which a priori
+depends functorially on $P$, depends, up to unique isomorphism,
+only on $F$.
+
+\subsubsection{}\etiquette[5.5.9]{XVII.subsubsec5.5.9}
+One has a functorial morphism
+$$
+\alpha:\Gamma^{k}_{\ext}(F)\longrightarrow TS^{k}_{\ext}(F){\quoi}.
+$$
+The pair $(\Gamma,\alpha)$ is characterized by the two properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For $F$ flat, $\alpha$ is an isomorphism
+
+\item With the notation of \hyperref[XVII.par5.5.2.5]{5.5.2.5}, for every presentation
+$$
+P_{1}\xrightarrow{d} P_{0} \xrightarrow{\epsilon} F\longrightarrow 0
+$$
+of $F$, the sequence
+$$
+\Gamma^{k}_{\ext}(P'_{1})\rightrightarrows
+\Gamma^{k}_{\ext}(P_{0})\rightarrow \Gamma^{k}_{\ext}(F)\rightarrow 0
+$$
+is exact.
+
+Moreover, one has:
+
+\item The functors $TS^{k}$ and $\Gamma^{k}$ commute with filtered
+inductive limits (by \eqhyperref[XVII.eq5.5.7.2]{5.5.7.2}, \eqhyperref[XVII.eq5.5.8.1]{5.5.8.1},
+\hyperref[XVII.par5.5.2.4]{5.5.2.4}).
+
+\item The functor $\Gamma^{k}$ commutes with every extension
+$\Aa\rightarrow \Aa'$ of the base ring.
+
+\item The\pageoriginale functor $\Gamma^{k}$ commutes with every base
+change $S'\rightarrow S$: for every cartesian square
+$$
+\xymatrix@C=2.5cm@R=1.5cm{
+X' \ar[r]^{g'}\ar[d]^{f'}& X \ar[d]^{f}\\
+S' \ar[r]^{g}& S,
+}
+$$
+one has
+$$
+\Sym^{k}_{g}(g')^{\ast}\Gamma^{k}_{\ext}\simeq
+\Gamma^{k}_{\ext}{g'}^{\ast}{\quoi}.
+$$
+(\eqhyperref[XVII.eq5.5.8.1]{5.5.8.1} and \hyperref[XVII.par5.5.2.7]{5.5.2.7}).
+
+\item The functor $\Gamma^{k}$ commutes with inverse images by every
+\emph{radicial} morphism $i:X'\rightarrow X$ (for example a
+closed immersion): one has
+$$
+\Sym^{k}_{S}(i)^{\ast} \Gamma^{k}_{\ext}\simeq
+\Gamma^{k}_{\ext}i^{\ast}
+$$
+\eqhyperref[XVII.eq5.5.8.1]{5.5.8.1}.
+
+\item For $j:X'\rightarrow X$ an \emph{immersion}, one has
+$$
+\Sym^{k}_{S}(j)_{!} \Gamma^{k}_{\ext}\simeq \Gamma^{k}_{\ext} j_{!}
+$$
+\eqhyperref[XVII.eq5.5.8.1]{5.5.8.1}.
+\end{enumerate}
+
+\subsubsection{}\etiquette[5.5.10]{XVII.subsubsec5.5.10}
+
+Let $k_{1}$, $k_{2}$ and $k=k_{1}+k_{2}$ be three integers $\geq 0$. One
+then has a finite morphism (\quad):\nde{I have not found references for the finiteness of $\vee_{k_1k_2}$ in general.}
+$$
+\vee_{k_{1}k_{2}}: \Sym_{S}^{k_{1}}(X)\times_{S} \Sym_{S}^{k_{2}}(X)\longrightarrow \Sym_{S}^{k}(X){\quoi}.
+$$
+If $F_{i}$ $(i=1,2)$ is a Module on $\Sym_{S} {}^{k_{i}}(X)$, one
+denotes by $F_{1}\vee F_{2}$ the sheaf on $\Sym_{S}^{k}(X)$
+$$
+F_{1}\vee F_{2}=\vee_{k_{1}k_{2}\ast}(F_{1}\boxtimes F_{2}){\quoi}.
+$$
+
+\subsubsection{}\etiquette[5.5.11]{XVII.subsubsec5.5.11}
+Consider\pageoriginale an exact sequence of Modules on $X$
+\[
+\Sigma:0\longrightarrow F'\longrightarrow F\longrightarrow
+F''\longrightarrow 0{\quoi}.
+\]
+With the notation \hyperref[XVII.par5.5.7.1]{5.5.7.1}, one has, thanks to
+\eqhyperref[XVII.eq5.5.8.1]{5.5.8.1} and \hyperref[XVII.par5.5.2.6]{5.5.2.6}, a filtration on
+$\Gamma^{k}_{\ext}(F)_{x}$, and morphisms:
+\[
+\sum_{\sum^{\ell}_{1} i_{\alpha}=i}
+\bigotimes^{\ell}_{1}
+\Gamma^{i_{\alpha}}(F'_{y_{\alpha}})\otimes
+\bigotimes^{\ell}_{1}
+\Gamma^{n_{i}-i_{\alpha}}(F''_{y_{\alpha}})\longrightarrow % source misprint: exponent "n_{i}-i_{\alpha}" where n_{\alpha}-i_{\alpha} is meant
+\Gr^{i}(\Gamma^{k}_{\ext}(F)_{x}){\quoi}.
+\]
+The left-hand side is none other than $(\Gamma^{i}_{\ext}(F')\vee
+\Gamma^{k-i}_{\ext}(F''))_{x}$. One easily verifies that these data,
+constructed point by point, come from a (unique) filtration in
+$k+1$ steps of $\Gamma^{k}_{\ext}(F)$, and from (unique) morphisms
+$$\etiquette[5.5.11.1]{XVII.eq5.5.11.1}
+\Gamma^{i}_{\ext}(F')\vee \Gamma^{k-i}_{\ext}(F'')\longrightarrow \Gr^{i}(\Gamma^{k}_{\ext}(F)){\quoi}.\leqno(5.5.11.1)
+$$
+
+If the exact sequence $\Sigma$ is split, one has more precisely
+(verification point by point from \eqhyperref[XVII.eq5.5.2.6.1]{5.5.2.6.1}).
+$$\etiquette[5.5.11.2]{XVII.eq5.5.11.2}
+\Gamma^{k}_{\ext}(F'\oplus F'')\simeq
+\bigoplus_{k_{1}+k_{2}=k}\Gamma^{k_{1}}_{\ext}(F')\vee
+\Gamma^{k}_{\ext}(F''){\quoi}.\leqno(5.5.11.2) % source misprint: "\Gamma^{k}_{\ext}(F'')" where \Gamma^{k_{2}}_{\ext}(F'') is meant
+$$
+
+If the exact sequence $\Sigma$ is splittable point by point, or if $F''$
+is flat, the morphisms \eqhyperref[XVII.eq5.5.11.1]{5.5.11.1} are isomorphisms (\cf
+\hyperref[XVII.par5.5.1.4]{5.5.1.4}).
+
+\subsubsection{}\etiquette[5.5.12]{XVII.subsubsec5.5.12}
+Let $u:X\rightarrow Y$ be a morphism of $S$-schemes. Suppose that
+the symmetric powers $\Sym_{S}^{k}(X)$ and $\Sym_{S}^{k}(Y)$
+exist. Let $F$ be a Module on $X$, $G$ a Module on $Y$ and $v\in
+\Hom(u^{\ast}G,F)\underset{}{\simeq}\Hom(G,u_{\ast}F)$
+a $u$-homomorphism from $F$ to $G$ (0.2). If
+$\prod\limits^{n} u$ is the $n$-th cartesian
+power of $u$, the homomorphism $v$ induces a
+$\prod\limits^{n} u$-homomorphism
+$\mathop{\boxtimes}\limits^n v$ from
+$\mathop{\boxtimes}\limits^n F$ to
+$\mathop{\boxtimes}\limits^n G$. By\pageoriginale passage
+to invariants, the latter defines
+\[
+TS^{n}(v):TS^{n}_{\ext}(F)\xrightarrow[\Sym_{S}^{n}(u)]{}
+TS^{n}_{\ext}(G){\quoi}.
+\]

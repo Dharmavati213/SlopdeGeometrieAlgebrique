@@ -1,0 +1,518 @@
+\section{Finiteness conditions in a topos obtained by
+  gluing}\etiquette[4]{VI.sec4}
+
+The present paragraph will not be used again in the remainder of the Seminar.
+
+\subsection{}\etiquette[4.1]{VI.subsec4.1}
+Let $E$ be a topos, $U$ an open of $E$ (\ie a subobject of
+the final object of $E$), and consider the corresponding open and closed
+subtopoi of\pageoriginale $E$ (IV 9)
+$$
+E'= E_{/U}, E'' = E_{/U}{\quoi}. % source misprint: '$E'' = E_{/U}$': the closed subtopos $E''$ is not $E_{/U}$
+$$
+We shall denote by
+$$
+j : E'\to E, i : E''\to E
+$$
+the canonical morphisms of topoi. Recall (\hyperref[VI.prop3.4]{3.4}) that for $j$
+to be a quasi-compact (\resp coherent) morphism of topoi, it is necessary and
+sufficient that the inclusion
+$$
+j : U \to e
+$$
+of $U$ into the final object of $E$ (an inclusion which we shall also
+denote by $j$) be a quasi-compact (\resp coherent) morphism in
+$E$; on the other hand, $j : E'\to E$ is always quasi-separated (since $j : U
+\to e$ is (\hyperref[VI.cor1.8.1]{1.8.1})). We propose to give criteria for
+the topos $E''$ to be coherent, and for the morphism of topoi $i : E''\to
+E$ to be coherent. Let us first note:
+
+\begin{enonce*}{Proposition 4.2}\etiquette[4.2]{VI.prop4.2}
+The notation being that of \hyperref[VI.subsec4.1]{4.1}, the inclusion morphism $i :
+E''\to E$ is quasi-compact, \ie for every quasi-compact object $X$ of
+$E$, the object $i^{\ast} (X)$ of $E''$ is quasi-compact; moreover, if
+$X$ is prenoetherian (\hyperref[VI.def1.30]{1.30}), $i^{\ast}(X)$ is prenoetherian.
+\end{enonce*}
+
+This follows from definition 1.1 and from
+
+\begin{enonce*}{Lemma 4.2.1}\etiquette[4.2.1]{VI.lem4.2.1}
+The map\pageoriginale $Y \mapsto i^{\ast}(Y)$ induces an isomorphism
+of ordered sets between the set of subobjects of $X$ which
+contain the subobject $X_U = X \times U$ of $X$, and the set of
+subobjects of $i^{\ast}(X)$.
+\end{enonce*}
+
+Let us note that, $i_{\ast}$ being conservative (since fully faithful) and
+left exact (in particular, commuting with fibered products), it
+follows at once that a morphism $u : Y \to Z$ in $E''$ is a
+monomorphism if and only if $i_{\ast}(u) : i_{\ast}(Y) \to
+i_{\ast}(Z)$ is one. It follows at once, identifying (by
+$i_{\ast}$) $E'$ with the full subcategory of $E$ formed by the objects % source misprint: '$E'$' for '$E''$' (the closed subtopos identified by $i_*$)
+$Z$ satisfying the equivalent conditions of IV 9.7 1), that the
+subobjects without $E'$ of the object $Z$ of $E''$ are identified with the % source misprint: 'sans $E'$' (without $E'$) for 'dans $E''$' (in $E''$)
+subobjects $Y$ of $Z$ in $E$ which happen to belong to $E''$,
+or, what amounts to the same, which contain $Z_U \xrightarrow{\sim}
+U$. Now for $Z$ of the form $i_{\ast} i^{\ast} (X) = X_{\complement
+U}$ given by the amalgamated sum IV (9.5.1),
+$$
+i_{\ast} i^{\ast} (X) = X_{\complement U} = X \amalg_{X_U} U {\quoi},
+$$
+the datum of a subobject $Y$ of the latter in $E$ is equivalent to the
+datum of a pair formed by a subobject $Y_1$ of $X$ and a subobject
+$Y_2$ of $U$, with the condition that the inverse images of these
+subobjects in $X_U$ coincide. The condition that $Y$ contain $U$
+then means that $Y_2 = U$, and the condition that remains on $Y_1$ is
+that $Y_1$ contain $X_U$. This therefore establishes a bijection between
+the set of subobjects of $i^{\ast}(X)$ in $E''$, and the set
+of subobjects of $X$ which contain $X_U$. It is
+clear\pageoriginale that it is an isomorphism of ordered sets,
+and that the inverse map is indeed the one announced
+in 3.14.1. % source misprint: '3.14.1' (no such number in this exposé), probably for 4.2.1
+
+\begin{enonce*}{Corollary 4.3}\etiquette[4.3]{VI.cor4.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $X$ be an object of $E$. For $X$ to be quasi-compact, it
+  suffices that $i^{\ast}(X)$ and $j^{\ast}(X)$ be so, and this
+  condition is also necessary if $j : U \to e$ is
+  quasi-compact.
+
+\item Let $Y$ be an object of $E''$. For $Y$ to be quasi-compact, it
+  suffices that $i_{\ast} (Y)$ be so, and this condition is also
+  necessary if $U$ is quasi-compact.
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\underline{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The sufficiency follows from definition 1.1 and from the fact that the
+  pair $(i^{\ast}, j^{\ast})$ is conservative (IV 9.11 3)). The
+  necessity follows from the fact that $i$ and $j$ are quasi-compact (by
+  virtue of 3.14 and of the hypothesis that $j$ is quasi-compact). % source misprint: '3.14' (no such number in this exposé), probably for 4.2
+
+\item Since $Y \simeq i^{\ast} i_{\ast}(Y)$, the sufficiency follows from
+  \hyperref[VI.prop4.2]{4.2}. The necessity follows from the sufficiency in a), taking into account that
+  $i^{\ast}i_{\ast}(Y) \simeq Y$ and $j^{\ast}i_{\ast}(Y)\simeq U$.
+\end{enumerate}
+
+\begin{enonce*}{Corollary 4.4}\etiquette[4.4]{VI.cor4.4}
+Let $Y$ be an object of $E''$. If $U$ is quasi-compact or if $E$ admits
+a generating family formed of quasi-compact objects, then for
+$Y$ to be quasi-separated (\resp coherent), it \emph{suffices} that the same be true
+of $i_{\ast} (Y)$. If $U$ is quasi-separated (\resp coherent) and if $j :
+U \to e$  is a quasi-compact morphism, then for $Y$ to be
+quasi-separated (\resp coherent), it is necessary that $i_{\ast}(Y)$ be so.
+\end{enonce*}
+
+The resp.\ case\pageoriginale follows from the non-resp.\ case, taking into account
+\hyperref[VI.cor4.3]{4.3} b). Let us assume $i_{\ast}(Y)$ quasi-separated, and
+let us prove that the same holds for $Y$, under either of the two hypotheses
+made. We must therefore prove that for two quasi-compact objects
+$Y'$  and $Y''$ over $Y$, the fibered product
+$\fprod{Y'}{Y''}{Y}$ is quasi-compact. When one assumes $Y$ % source misprint: '$Y$' for '$U$' (the hypothesis 'U quasi-compact')
+quasi-compact, one notes that it suffices to prove that
+$i_{\ast}(\fprod{Y'}{Y''}{Y})$ is quasi-compact (\hyperref[VI.cor4.3]{4.3}
+b)), which follows from the fact that $i_{\ast}(Y')$ and $i_{\ast}(Y'')$
+are so (\hyperref[VI.cor4.3]{4.3} b)), using here the quasi-compactness of
+$U)$, that $i_{\ast}$ commutes with fibered products, and the hypothesis
+$i_{\ast}(Y)$ quasi-separated. When one assumes that $E$ admits a
+generating family formed of quasi-compact objects, then
+$i_{\ast}(Y')$ is the filtered inductive limit of its quasi-compact
+subobjects ${X'}_{\alpha}$, hence $Y' \simeq i^{\ast}
+i_{\ast}(Y')$ is the filtered inductive limit of the subobjects
+$i^{\ast}({X'}_{\alpha})$, and since $Y'$ is quasi-compact, it is
+equal to one of the $i^{\ast}({X'}_{\alpha})$. Likewise $Y''$ is of the
+form $i^{\ast}({X''}_{\beta})$, where ${X''}_{\beta}$ is a
+quasi-compact subobject of $i_{\ast}(Y'')$. But then
+$\fprod{Y'}{Y''}{Y} =
+i^{\ast}(\fprod{X'_{\alpha}}{X''_{\beta}}{i_{\ast}Y})$, and since
+$\fprod{X'_{\alpha}}{X''_{\beta}}{i_{\ast}(Y)}$ is quasi-compact by
+virtue of the hypothesis $i_{\ast}(Y)$ quasi-separated, it follows that
+$\fprod{Y'}{Y''}{Y}$ is so too by virtue of \hyperref[VI.prop4.2]{4.2}.
+
+Conversely, assuming $U$ quasi-separated and $j : U \to e$
+quasi-compact, let us show that if $Y$ is quasi-separated, the same
+holds for $i_{\ast}(Y)$, \ie that for two quasi-compact objects $X'$, $X''$
+over $i_{\ast}(Y)$, the fibered product
+$\fprod{X'}{X''}{i_{\ast}(Y)}$ is quasi-compact. For this,
+applying \hyperref[VI.cor4.3]{4.3} a), it suffices to prove that its image
+under $i^{\ast}$ is quasi-compact\pageoriginale (which follows from
+\hyperref[VI.prop4.2]{4.2} and from the hypothesis that $Y$ is quasi-separated)
+\emph{and} that its image under $j^{\ast}$ is quasi-compact; now the
+latter is $j^{\ast}(X')\times j^{\ast}(X'')$, and is indeed
+quasi-compact since $j^{\ast}(X')$ and $j^{\ast}(X'')$ are so ($j$
+being quasi-compact) and $U$ is quasi-separated.
+
+\begin{enonce*}{Corollary 4.5}\etiquette[4.5]{VI.cor4.5}
+Assume that $E$ admits a generating subcategory formed
+of quasi-compact (\emph{\resp} prenoetherian) objects; then the same holds
+for $E''$.
+\end{enonce*}
+
+This follows from \hyperref[VI.prop4.2]{4.2} and from
+
+\begin{enonce*}{Lemma 4.5.1}\etiquette[4.5.1]{VI.lem4.5.1}
+If $(X_{\alpha})_{\alpha}$ is a generating family in $E$, then
+$(i^{\ast}(X_{\alpha}))_{\alpha}$ is a generating family in $E''$.
+\end{enonce*}
+
+Indeed this means that the family of functors
+$$
+Y \to \Hom (i^{\ast}(X_{\alpha}), Y)
+$$
+on $E''$ is conservative; now one has $\Hom(i^{\ast}(X_{\alpha}), Y)
+\simeq \Hom(X_{\alpha}, i_{\ast} (Y))$, and it suffices to use the
+fact that the functor $i_{\ast}$ is conservative.
+
+\begin{enonce*}{Proposition 4.6}\etiquette[4.6]{VI.prop4.6}
+The notation is that of \hyperref[VI.subsec4.1]{4.1}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $E$ admits a generating family formed of coherent objects,
+  the same holds for the closed subtopos $E''$, and the inclusion
+  morphism $i : E''\to E$ is coherent.
+
+\item Assume that the morphism $j : U \to e$ in $E$ is quasi-compact.
+If\pageoriginale $E$ is locally coherent (\emph{\resp} coherent, \emph{\resp}
+quasi-separated, \emph{\resp} locally noetherian, \emph{\resp} noetherian,
+\emph{\resp} locally perfect, \emph{\resp} perfect) the same holds for $E''$, and the inclusion
+morphism $i : E''\to E$ is coherent.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The first assertion will follow from the second and from \hyperref[VI.lem4.5.1]{4.5.1}. In
+  any case, \hyperref[VI.cor4.5]{4.5} implies that $E''$ admits a generating family
+  formed of quasi-compact objects, hence \hyperref[VI.prop3.2]{3.2} applies and shows us
+  that it suffices to check that for every coherent object $X$ of $E$,
+  the object $i^{\ast}(X)$ of $E''$ is coherent. Using the
+  compatibility of the formation of the topos complementary to an open
+  with localization (IV 9.13 b)), one is reduced to the case where $X$ is
+  the final object of $E$, hence to proving that the final object of $E''$ is
+  coherent. Now, \hyperref[VI.cor4.4]{4.4} applies, hence it suffices to prove that
+  $i_{\ast}(e_{E''}) = e_E$ is coherent, which is indeed the case.
+
+\item Since under each of the hypotheses made in b), $E$ admits a
+  generating family formed of coherent objects, it already follows from a)
+  that $i : E'' \to E$ is coherent. Moreover, \hyperref[VI.lem4.5.1]{4.5.1} then implies that
+  $E''$ admits the full subcategory ${E''}_{\coh}$ formed by its
+  coherent objects as a generating subcategory. Let us assume $E$
+  coherent, and let us show that $E''$ is so too, \ie (\hyperref[VI.subsubsec2.4.5]{2.4.5}) let us show
+  that the subcategory ${E''}_{\coh}$ of $E''$ is stable under finite projective
+  limits, knowing that this is so for the
+  subcategory $E_{\coh}$ of $E$; now this follows at once from the criterion
+  \hyperref[VI.cor4.4]{4.4} resp.\ (which applies, since $U$ is now coherent, $e$
+  being so\pageoriginale and $j : U \to e$ being quasi-compact), taking into account that
+  $i_{\ast}$ is left exact. By localization, again using IV
+  9.13 b), one concludes that if $E$ is locally coherent, the same
+  holds for $E''$. If $E$ is quasi-separated, then $E''$ is so too:
+  indeed its final object is quasi-separated by virtue of \hyperref[VI.cor4.4]{4.4}, that of
+  $E$ being so, and it remains to prove that the product of two
+  quasi-separated objects of $E''$ is quasi-separated (knowing that this is so
+  in $E''$), which again follows from the criterion \hyperref[VI.cor4.4]{4.4} and from the fact that % source misprint: '$E''$' for '$E$' (the hypothesis is on $E$)
+  $i_{\ast}$ commutes with products (taking into account that the subobject $U$
+  of $e$ is quasi-separated, $e$ being so, so that \hyperref[VI.cor4.4]{4.4}. applies).
+\end{enumerate}
+
+Since a topos is locally noetherian (\resp noetherian) if and
+only if it is locally coherent (\resp coherent) and admits a
+generating family formed of prenoetherian objects (\hyperref[VI.prop2.10]{2.10} (iii
+bis)), it follows from the above and from \hyperref[VI.cor4.5]{4.5} that if $E$ is
+locally noetherian (\resp noetherian), the same holds for
+$E''$. Let us now assume $E$ perfect, and prove that $E''$
+is so. Since we already know that it is coherent, it remains to check
+that it satisfies criterion \hyperref[VI.cor1.25]{1.25} (i), \ie that every object $Y$ of $E''$
+is a filtered inductive limit of coherent objects, knowing that
+the analogous statement is true in $E$; now $i_{\ast}(Y)$ being a filtered
+inductive limit of coherent objects $X_{\alpha}$, $Y \simeq
+i^{\ast}i_{\ast}(Y)$ is the filtered inductive limit of the coherent
+objects $i^{\ast}(X_{\alpha})$. By localization (IV 9.13 b)) one
+concludes that if $E$ is locally perfect, the same holds for
+$E''$. This completes the proof of \hyperref[VI.prop4.6]{4.6}.
+
+\begin{enonce*}[remark]{Remark 4.6.1}\etiquette[4.6.1]{VI.rem4.6.1}
+In fact,\pageoriginale in \hyperref[VI.prop4.6]{4.6} b) the hypothesis that $j :
+U \to e$ be quasi-compact is unnecessary, except perhaps in the case
+``$E$ quasi-separated''. Indeed it suffices, by virtue of the
+preceding proof, to see that $E$ coherent implies $E''$
+coherent. Now $U$ is the filtered inductive limit of its quasi-compact
+subobjects $U_{\alpha}$, and one will then check in
+\hyperref[VI.sec7]{7}. that then $E''$ is identified with the projective limit topos
+(in the sense of \hyperref[VI.sec7]{7}.) of the closed subtopoi $E''_i$ % source misprint: index $i$ here and in $E_{/U_i}$ for the $\alpha$ of $U_{\alpha}$
+complementary to the $E_{/U_i}$, which by virtue of \hyperref[VI.prop4.6]{4.6} b)
+are coherent topoi with coherent transition morphisms. It
+then follows that $E''$ is a coherent topos (\hyperref[VI.sec7]{7}).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.7}\etiquette[4.7]{VI.cor4.7}
+Assume that the subcategory $E_{\coh}$ of $E$ formed by the coherent
+objects is generating, and let $X$ be an object of $E$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For $X$ to be quasi-separated, it is necessary that $i^{\ast}(X)$ and
+  $j^{\ast}(X)$ be so, and this condition is also sufficient if $j
+  :U \to e$ is quasi-compact.
+
+\item Assume that $j : U \to e$ is quasi-compact. Then $X$ is
+  coherent if and only if $i^{\ast}(X)$ and $j^{\ast}(X)$ are.
+
+\item Assume $E$ coherent and $j : U \to e$ quasi-compact. Then $E$
+  is perfect (\hyperref[VI.def2.9.1]{2.9.1}) if and only if $E'$ and $E''$ are.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item We pointed out in \hyperref[VI.subsec4.1]{4.1} that $j : E'\to E$ is quasi-separated, and
+  on the other hand we know by \hyperref[VI.prop4.6]{4.6} a) that the same holds for $i$, whence the
+  necessity. For the sufficiency, let $X'$ and $X''$ be
+  quasi-compact objects over $X$; we must prove that
+  $\fprod{X'}{X''}{X}$ is quasi-compact, and for this
+  it\pageoriginale suffices to
+  prove that its images under $i^{\ast}$ and $j^{\ast}$ are so (\hyperref[VI.cor4.3]{4.3}
+  a)). Since $i$ and $j$ are quasi-compact, by virtue of \hyperref[VI.prop4.2]{4.2} and of
+  the hypothesis $j : U \to e$ quasi-compact, the conclusion then follows
+  from the fact that $i^{\ast}$ and $j^{\ast}$ commute with fibered products,
+  and from the hypothesis that $i^{\ast}(X)$ and $j^{\ast}(X)$ are
+  quasi-separated.
+
+\item Follows from the conjunction of a) and of \hyperref[VI.cor4.3]{4.3} a).
+
+\item The necessity has already been seen (\hyperref[VI.prop4.6]{4.6} b)). The sufficiency follows from the
+  fact that, $E$ being coherent, $E'$ and $E''$ are so (\hyperref[VI.prop4.6]{4.6} b)), so
+  that for any one of the topoi under consideration, the fact that it is perfect
+  means that the category of its coherent objects is stable under
+  finite $\varinjlim$. One therefore concludes by b).
+\end{enumerate}
+
+\begin{enonce*}[remark]{Exercise 4.8}\etiquette[4.8]{VI.exer4.8}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Solve the following question (to which the writer confesses, to his
+  embarrassment, not to know the answer): with the notation of
+  \hyperref[VI.subsec4.1]{4.1}, if $E$
+  is quasi-separated \\ (\resp algebraic), does the same
+  hold for $E''$?
+
+\item Assume that $E$ is equivalent to a topos of the form
+  $\widehat{C}$, where $C$ is a category equivalent to a category
+  $\in 𝒰$. Prove directly, using \hyperref[VI.exer2.17]{2.17} c) and IV 9.24, that
+  if $E$ is locally coherent (\resp coherent, \resp algebraic,
+  \resp quasi-separated, \resp locally noetherian, \resp noetherian)
+  the same holds for $E''$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{8}
+\subsection{}\etiquette[4.9]{VI.subsec4.9}
+Let us keep the notation of \hyperref[VI.subsec4.1]{4.1}, and recall (IV 9.16) that the datum
+of a situation $(E, U)$, formed by a topos $E$ and an open $U$ of
+$E$, is essentially equivalent to that of a triple $(E', E'', f)$, where
+$E'$ and $E''$ are\pageoriginale topoi and where
+\begin{equation*}
+f : E'\to E''\tag{4.9.1}
+\end{equation*}\etiquette[4.9.1]{VI.eq4.9.1}
+is a ``gluing functor'', \ie a \emph{left exact
+  and accessible} functor; starting from $(E, U)$ as in \hyperref[VI.subsec4.1]{4.1}, the
+  associated gluing functor is given by
+\begin{equation*}
+  f = i^{\ast} j_{\ast}{\quoi}.\tag{4.9.2}
+\end{equation*}\etiquette[4.9.2]{VI.eq4.9.2}
+
+We propose to express, in terms of the data $E'$, $E''$,
+$f$, the fact that $E$ is a coherent (\resp perfect) topos and that
+$U$ is a quasi-compact object, or, what amounts to the same, that $E$
+and $E'$ are coherent. We already know that this implies
+that $E''$ is also coherent (\hyperref[VI.prop4.6]{4.6} b)), so that
+the question comes down to the following: given two
+\emph{coherent} topoi $E'$ and $E''$ and a gluing functor $f$
+\eqhyperref[VI.eq4.9.1]{4.9.1}, under what conditions on $f$ is the glued topos $E$
+coherent (\resp perfect)? We know moreover
+(\hyperref[VI.cor4.7]{4.7} c)) that $E$ is perfect if and only if $E$ is
+coherent, and $E'$ and $E''$ are perfect; hence the resp.\ case of the
+problem posed reduces to the non-resp.\ case. Let us point out,
+however, that the
+solution (\hyperref[VI.prop4.10]{4.10}) of the latter is nicer if one
+already assumes $E'$ perfect.
+
+\setcounter{subsection}{9}
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[4.9.3]{VI.subsubsec4.9.3}
+
+Let us first note that if $E$ is coherent, then one reconstructs the
+full subcategory $E_{\coh}$ of $E$ formed by the objects $X = (X',
+X'', u : X''\to f(X'))$ of $E$ which are coherent, as being the
+subcategory $E_{0}$ of $E$ formed by the $X$ for\pageoriginale
+which $X'= j^{\ast} (X)$ and $X''= i^{\ast}(X)$ are coherent
+(\hyperref[VI.cor4.7]{4.7}
+b)). A necessary condition for $E$ to be coherent is
+therefore that the
+preceding subcategory $E_{0}$ be
+generating. This condition
+is also sufficient, since by virtue of \hyperref[VI.cor4.3]{4.3} a) $E_0$
+is formed
+of quasi-compact objects; on the other hand it is clear that $E_{0}$ is
+stable under finite projective limits, and one concludes
+by 3.4.5. % source misprint: '3.4.5' (no such number in this exposé), probably for 2.4.5
+
+Let us now recall (IV 9.18) that the datum of a gluing
+functor \eqhyperref[VI.eq4.9.1]{4.9.1} is equivalent to that of a \emph{sheaf} on $E''$ with
+values in $\Pro(E')^{0}$:
+\begin{equation*}
+G \in \Ffaisc (E'', \Pro(E')^{0}), G : {E''}^{0} \to \Pro({E'}^{0}) % source misprint: '\Pro({E'}^{0})' for '\Pro(E')^{0}'
+\tag{4.9.4}{\quoi},
+\end{equation*}\etiquette[4.9.4]{VI.eq4.9.4}
+or, what amounts to the same, to that of a functor $g = G^{0}$,
+\begin{equation*}
+g:E''\to \Pro (E')\tag{4.9.5}
+\end{equation*}\etiquette[4.9.5]{VI.eq4.9.5}
+which \emph{commutes with inductive limits}. If $C$ is a
+generating subcategory of $E''$, endowed with the induced
+topology, one knows (II \hyperref[VI.subsec6.10]{6.10}) that the datum of $G$ is also equivalent (up to
+unique isomorphism) to that of a sheaf on $C$ with values in
+$\Pro(E')^{0}$
+\begin{equation*}
+G_C \in \Ffaisc (C, \Pro(E')^0), G_C : C^{\circ} \to \Pro (E')^{0}{\quoi},\tag{4.9.6}
+\end{equation*}\etiquette[4.9.6]{VI.eq4.9.6}
+or, what amounts to the same, to that of a functor $g_C = G_C^{0}$,
+\begin{equation*}
+g_C : C \to \Pro (E'){\quoi},\tag{4.9.7}
+\end{equation*}\etiquette[4.9.7]{VI.eq4.9.7}
+satisfying\pageoriginale the known left exactness conditions (II
+6.2.1)). Of course, $g_C$ is nothing but the \emph{restriction of % source misprint: unbalanced closing parenthesis after '6.2.1)'
+$g$ $(4.9.5)$ to $C$}. The most interesting case for us is the one where
+one takes $C = E'_{\coh}$, whence objects % source misprint: '$E'_{\coh}$' for '$E''_{\coh}$' (C is a subcategory of $E''$; cf. 4.9.8)
+\begin{align*}
+& G_0 \in \Ffaisc (E''_{\coh}, \Pro (E')^{0}), G_0 : {E''}_{\coh}^0 \to
+ \Pro (E')^0 {\quoi},\tag{4.9.8}\\
+& g_0 = G^0_0 : E''_{\coh} \to \Pro(E'){\quoi},\tag{4.9.9}
+\end{align*}
+each of which again amounts to the datum of $f$.
+
+\setcounter{subsubsection}{9}
+\subsubsection{}\etiquette[4.9.10]{VI.subsubsec4.9.10}
+
+Assume that the full generating subcategory $C$ of $E''$ is formed
+of quasi-compact objects and that it is stable in $E''$ under finite
+sums, under passage to the quotient by equivalence relations, and
+under fibered products: this is the case for example for $C = E''_{\coh}$
+(\hyperref[VI.cor1.15]{1.15} and \hyperref[VI.cor1.17.1]{1.17.1}). It is then immediate, if $P$ is a category in which
+finite projective limits are representable (for example $P =
+\Pro(E')^{0}$), that a functor $G_C : G^{0} \to P$ is a sheaf with % source misprint: '$G^{0}$' for '$C^{0}$'
+values in $P$ if and only if the functor $g_C = G_C^0 : C \to
+P^0$ commutes with finite sums and with passage to the quotient by an
+equivalence relation. In particular this makes precise which are the
+sheaves \eqhyperref[VI.eq4.9.6]{4.9.6} (thus expressing the gluing functors $f :
+E'\to E''$).
+
+These recollections having been made, we can give the solution to the problem
+posed in \hyperref[VI.subsec4.9]{4.9}:
+
+\begin{enonce*}{Proposition 4.10}\etiquette[4.10]{VI.prop4.10}
+Let $E'$, $E''$\pageoriginale be two coherent topoi, and $f : E'\to
+E''$ a gluing functor \emph{(IV 9.10)}, \ie a left exact
+and accessible functor. Let $E$ be the topos deduced from them by
+gluing \emph{(IV 9.16)}, and denote by $E'_{\coh}$ (\resp
+$E'_{PF}$) the strictly full subcategory of $E'$ formed by the
+coherent objects (\resp by the objects $X$ such that the covariant
+functor $\Hom(X, -)$ represented by $X$ commutes with small
+filtered inductive limits). Consider the following
+conditions:
+\begin{itemize}
+\item[(i)] $E$ is coherent.
+
+\item[(ii)] For every object $X'$ of $E'$, there exists a family of
+  morphisms
+$$
+v_{\alpha} : Y'_{\alpha} \to X'
+$$
+with target $X'$, with sources coherent objects of $E'$, such that the
+family of the
+$$
+f(v_{\alpha}) : f(Y'_{\alpha}) \to f(X')
+$$
+in $E''$ is covering.
+
+\item[(ii bis)] $f$ commutes with (small) filtered inductive
+  limits, and \emph{(ii)} is true for every $X'\in \Ob E'_{PF}$.
+
+\item[(ii ter)] The canonical functor \emph{(IV 9.20.1)}
+\begin{equation*}
+\pi : \Ppoint(E'') \to \Pro(E')\tag{4.10.1}
+\end{equation*}\etiquette[4.10.1]{VI.eq4.10.1}
+defined by the gluing functor $f$ factors (up to
+isomorphism) through $\Pro(E'_{\coh})$ (via the fully faithful functor
+$\Pro(E'_{\coh}) \to \Pro(E')$ coming from the inclusion $E'_{\coh}
+\to E'$):
+\begin{equation*}
+\pi_0 : \Ppoint (E'') \to \Pro(E'_{\coh}){\quoi}.\tag{4.10.2}
+\end{equation*}\etiquette[4.10.2]{VI.eq4.10.2}
+
+\item[(iii)] The\pageoriginale functor $f$ commutes with (small)
+  filtered inductive
+  limits.
+
+\item[(iii bis)] The functor $g_0$ (4.9.9) factors (up to
+  isomorphism) through a functor
+\begin{equation*}
+E''_{\coh} \to \Pro(E'_{PF}){\quoi},\tag{4.10.3}
+\end{equation*}\etiquette[4.10.3]{VI.eq4.10.3}
+via the fully faithful functor $\Pro(E'_{PF}) \to \Pro(E')$ deduced
+from the inclusion $E'_{PF} \to E'$.
+
+\item[(iii ter)] The canonical functor $\pi$ \eqhyperref[VI.eq4.10.1]{4.10.1} factors (up to
+  isomorphism) as
+\begin{equation*}
+\pi_1 : \Ppoint(E'') \to \Pro(E'_{PF}){\quoi}.\tag{4.10.4}
+\end{equation*}\etiquette[4.10.4]{VI.eq4.10.4}
+
+\item[(iv)] The functor $g_0$ (4.9.9) factors (up to isomorphism)
+  through a functor
+\begin{equation*}
+E''_{\coh} \to \Pro(E'_{\coh}){\quoi}.\tag{4.10.5}
+\end{equation*}\etiquette[4.10.5]{VI.eq4.10.5}
+One then has the diagram of implications:
+\begin{equation*}
+\text{\rm (iv) $\Rightarrow$ (i) $\Leftrightarrow$ (ii) $\Leftrightarrow$ (ii bis)
+  $\Leftrightarrow$ (ii ter) $\Rightarrow$ (iii) $\Leftrightarrow$ (iii bis)
+  $\Leftrightarrow$ (iii ter)}{\quoi}.\tag{4.10.6}
+\end{equation*}\etiquette[4.10.6]{VI.eq4.10.6}
+\end{itemize}
+\end{enonce*}
+
+Let us point out right away the
+
+\begin{enonce*}{Corollary 4.11}\etiquette[4.11]{VI.cor4.11}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Assume that $E'$ is perfect. Then all the conditions
+  considered in \hyperref[VI.prop4.10]{4.10} are equivalent; in particular $E$ is
+  coherent if and only if $f$ commutes with filtered inductive
+  limits, or again if and only if the functor $g_0$ (4.9.9)
+  factors (up to isomorphism)\pageoriginale through $\Pro(E'_{\coh})$.
+
+\item For $E$ to be perfect, it is necessary and sufficient that $E'$ and
+  $E''$ be so, and that $f$ (\resp $g_0$) satisfy the condition
+  stated in {\rm a)}.
+\end{enumerate}
+\end{enonce*}
+
+Indeed, a) follows from the fact that $E'$ perfect means $E'_{\coh} =
+E'_{PF}$, so that (iii bis) implies (iv). Assertion b)
+follows, as is seen from the preliminary remarks of
+4.9.
+
+
+\setcounter{subsection}{11}

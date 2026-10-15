@@ -1,0 +1,449 @@
+% compile fix: \degtr is defined in the body of chunk 1 (en-01.tex); this line is a no-op in the full build.
+\providecommand{\degtr}{{\rm deg.tr.\ }}
+\subsection{}\etiquette[2.1]{XIV.subsec2.1}
+Let $X$ be a scheme. One will write
+\begin{equation*}
+d(x)=\dim\bar{\{x\}}\tag{2.1.1}
+\end{equation*}\etiquette[2.1.1]{XIV.eq2.1.1}
+for $x\in X$, where $\bar{\{x\}}$ is the closure of $\{x\}$. If $F$ is
+an abelian sheaf on $X$, one sets
+\begin{equation*}
+d(F)=\sup \{d(x)\mid x\in X \quaet F_{\bar{x}}\neq 0\}{\quoi}.\tag{2.1.2}
+\end{equation*}\etiquette[2.1.2]{XIV.eq2.1.2}
+One will need a rectified notion in the local case:
+
+\begin{enonce*}{Definition 2.2}\etiquette[2.2]{XIV.def2.2}
+Let $Y$ be the spectrum of a universally catenary noetherian local
+ring (\EGA IV 5.6.2) and $f:X\rightarrow Y$ a morphism of
+finite type. Let $x\in X$ and $y=f(x)$. One sets
+$$
+\delta(x)=\dim\bar{\{y\}}+\degtr k(x)/k(y){\quoi}.
+$$
+If $F$ is an abelian sheaf on $X$, one sets
+$$
+\delta(F)=\sup \{\delta(x)\mid x\in X\quaet F_{\bar{x}}\neq 0\}{\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.3}\etiquette[2.3]{XIV.prop2.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $i:X'\rightarrow X$ be an immersion and $x'\in X'$. Then
+$\delta(i(x'))=\delta(x')$.
+
+\item Let $X_{0}$ be the closed fiber of $X/Y$. One has
+$$
+\delta(x)=
+\begin{cases}
+d(x) & \mbox{if } \bar{\{x\}}\cap X_{0}\neq ∅\\
+d(x)+1 & \mbox{if } \bar{\{x\}}\cap X_{0}=∅{\quoi};
+\end{cases}
+$$
+
+\item  $\delta(x)=d(x)$ if $f$ is proper.
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale Assertion (i) is trivial from the
+definition. Since $\bar{\{x\}}\cap X_{0}$ is not empty in the
+case $f$ proper, (iii) is a consequence of (ii). For (ii), we may
+replace $X$ by $\bar{\{x\}}$ and $Y$ by $\bar{\{y\}}$ (with the
+induced reduced structure), which is permitted by (i). Let
+$x'\in X'$ and $y'=f(x')$. One has the formula (\EGA IV 5.6.1.1) % source misprint: "$x'\in X'$" for $x'\in X$
+$$
+\dim 𝒪_{X,x'}=\dim
+𝒪_{Y,y'}+\degtr k(x)/k(y) - \degtr k(x')/k(y'){\quoi}.
+$$
+
+Suppose that $X_{0}\neq ∅$. Then it is clear that
+$\displaystyle{\mathop{\sup}_{x'}}$
+$\{\dim 𝒪_{X,x'}\}=\dim X$ is attained by taking for $x'$ a closed
+point of $X_{0}$, whence
+$$
+\dim X=\dim 𝒪_{X,x'}=\dim Y + \degtr k(x)/k(y)=\delta(x){\quoi}.
+$$
+If $X_{0}=∅$, the supremum is evidently attained by taking for
+$x'$ a point closed in its fiber $f^{-1}(y')$, such that
+$\dim\bar{\{y'\}}=1$. Such points exist, because the $y'\in
+Y$ with $\dim\bar{\{y'\}}=1$ form a very dense set (\EGA IV
+10.1.3, 10.3.1, 10.4.1, 10.5.9). One therefore has:
+\begin{align*}
+\dim X=\dim 𝒪_{X,x'} &= \dim 𝒪_{Y,y'}+\degtr k(x)/k(y)\\
+&= \dim Y-1 +\degtr k(x)/k(y)=\delta(x) - 1{\quoi},
+\end{align*}
+whence the result.
+
+\begin{enonce*}{Proposition 2.4}\etiquette[2.4]{XIV.prop2.4}
+Let $f:X\rightarrow Y$ be a morphism of schemes of finite type over the
+spectrum of a field $k$. Let $x\in X$, $y=f(x)$, and $y_{0}$ a
+specialization of $y$. Let $f':X'\rightarrow Y'$ be the strict
+localization of $f$ at a geometric point $\bar{y}_{0}$ over
+$y_{0}$, and $x'\in X'$ a point over $x$. Then one has
+$$
+\delta(x')=d(x)-d(y_{0}){\quoi}.
+$$
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale One has
+\begin{align*}
+d(x) &= d(y)+\degtr k(x)/k(y)\\
+\delta(x') &= d(y')+\degtr k(x')/k(y'){\quoi},
+\end{align*}
+where $y'=f'(x')$. Moreover
+$$
+\degtr k(x)/k(y)=\degtr k(x')/k(y'){\quoi},
+$$
+because the extensions $k(x')/k(x)$ and $k(y')/k(y)$ are
+algebraic. It therefore remains to prove that
+$$
+d(y')=d(y)-d(y_{0}){\quoi}.
+$$
+
+One may assume $y$ maximal in $Y$, hence $y'$ maximal in $Y'$, and
+then
+\begin{align*}
+d(y') &= \dim \Oo_{Y',\bar{y}_{0}}\\
+      &= \dim \Oo_{Y,y_{0}}\quad \text{\rm (\EGA IV 6.1.3)}\\
+      &= \dim_{y_0} Y -d(y_{0})\quad \text{\rm (\EGA IV 5.2.3.1)}\\
+      &= d(y)-d(y_{0}){\quoi},
+\end{align*}
+whence the result.
+
+\section{Cohomological dimension of affine algebraic schemes}\etiquette[3]{XIV.sec3}
+
+\begin{enonce*}{Theorem 3.1~(d)}\etiquette[3.1]{XIV.thm3.1}\nde{Theorem \ref{XIVthm1.1} is known today as the \textit{affine Lefschetz theorem}.} % source misprint: the N.D.E. refers to theorem 1.1 (key XIVthm1.1) for theorem 3.1
+Let $f:X\rightarrow Y$ be an affine morphism of schemes of finite type
+over a field $k$. Let $F$ be a torsion sheaf on $X$ such that
+$d(F)\leq d$ \emph{(\cf \hyperref[XIV.subsec2.1]{2.1})}.
+Then $d(R^{q}f_{\ast}F)\leq d-q$.
+\end{enonce*}
+
+In particular, taking $Y=\Spec(k)$:
+
+\begin{enonce*}{Corollary 3.2}\etiquette[3.2]{XIV.cor3.2}
+Let\pageoriginale $X$ be an affine scheme of finite type over a
+separably closed field $k$.
+Then\nde{Consider the analogous assertion in complex analytic geometry:
+Let $X$ be an affine variety over $\mathbf{C}$ and let $F$ be a constructible sheaf on $X$. Then one has $H^m(X^{\rm an},F) = 0$ for all $m>\dim X$, where $X^{\rm an}$ is the analytic space associated with $X$. Although this assertion follows from \hyperref[XIV.cor3.2]{3.2} by the comparison theorem \hyperrefext[XVI][XVI.thm4.1]{4.1}, there are also two proofs of an entirely analytic nature, given by Pierre Deligne and Hélène Esnault, see Esnault, H., Variation on Artin's vanishing theorem, \textit{Advances in Math.} \textbf{198} (2005), 435--438.}
+$$
+\cd X\leq \dim X{\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.3}\etiquette[3.3]{XIV.cor3.3}
+Let $X\subset \PP^N_k$ be a projective scheme of dimension $n$
+over a separably closed field $k$, and let $Y=H\cap X$ be a ``hyperplane section'' of $X$. Then for every torsion sheaf
+$F$ on $X$, the canonical homomorphism
+$$
+H^{q}_Y(X,F)\longrightarrow H^{q}(X,F)
+$$
+is bijective for $q>n+1$, and surjective for $q=n+1$.
+\end{enonce*}
+
+The corollary is trivial from \hyperref[XIV.cor3.2]{3.2} and the exact sequence for
+a closed subset (\hyperrefext[V][V.6.5.4]{6.5.4}),
+taking into account that $X-Y=U$ is
+affine of dimension $\leq n$. Let us remark that \hyperref[XIV.cor3.3]{3.3} is a
+generalization of one of the Lefschetz theorems on hyperplane
+sections: indeed, if $X$ is smooth over $k$ and $F$ is locally
+constant and prime to the characteristic, one can compute the
+cohomology $H^{q}_Y(X,F)$ explicitly by using the relative cohomological
+purity theorem (\hyperrefext[XVI][XVI.sec3]{3}) and the spectral sequence (\hyperrefext[V][V.6.4.3]{6.4.3}),
+and
+one finds that
+$$
+H^{q}_Y(X,\ZZ/n)\simeq H^{q-2}(Y,\mu_n^{-1}) \mbox{\rm\quad for
+all $q$;}
+$$
+the homomorphism $H^{q-2}$ $(Y,\mu_n^{-1})\rightarrow
+H^{q}(X,\ZZ/n)$ deduced from \hyperref[XIV.cor3.3]{3.3} being none other than
+the ``Gysin homomorphism'', which will be studied later%
+\footnote[1]{\Cf \SGA 2 XIV for a systematic study of theorems
+of Lefschetz type.}.
+
+Theorem \hyperref[XIV.thm3.1]{3.1}~(d) is equivalent\nde{More precisely,
+the argument of the text gives the following result. Assertion \hyperref[XIV.cor3.4]{3.4}~(d') for $d' \leq d$ implies \hyperref[XIV.thm3.1]{3.1}~(d), and assertion \hyperref[XIV.thm3.1]{3.1}~(d) implies \hyperref[XIV.cor3.4]{3.4}~(d). This suffices to conclude below.}
+ to the following:
+
+\begin{enonce*}{Corollary 3.4~(d)}\etiquette[3.4]{XIV.cor3.4}
+Let $Y'$ be a strictly local scheme which is a strict localization of an
+algebraic scheme over a field. Let $f':X'\rightarrow Y'$ be an
+affine\pageoriginale morphism of finite type, and $F'$ a
+torsion sheaf on $X'$ such that $\delta(F')\leq d$ \emph{(\cf (\hyperref[XIV.def2.2]{2.2}))}. Then
+$H^{q}(X',F')=0$ for $q>d$.
+\end{enonce*}
+
+Indeed, suppose that \hyperref[XIV.cor3.4]{3.4}~(d) is true. Let $f:X\rightarrow Y$ be an
+affine morphism of algebraic schemes over $k$ and let $F$ be a
+torsion sheaf on $X$ such that $d(F)\leq d$. Let $y$ be a point of
+$Y$ and $\xi$ a geometric point over $y$. To prove
+\hyperref[XIV.thm3.1]{3.1} (d),
+one must prove that the fiber $(R^{q}f_{\ast}F)_{\xi}$ is zero
+if $d(y)>d-q$.
+
+Let $f':X'\rightarrow Y'$ be the strict localization of $f$ at the point $\xi$,
+that is, let $Y'$ be the strict localization of $Y$ at $\xi$ and let
+$X'=\fprod{X}{Y'}{Y}$.
+
+Let $F'$ be the sheaf induced by $F$ on $X$, so that % source misprint: "on $X$" for on $X'$
+$(R^{q}f_{\ast}F)_{\xi}=H^{q}(X',F')$ (\hyperrefext[VIII][VIII.thm5.2]{5.2}).
+One has by (\hyperref[XIV.prop2.4]{2.4})
+$$
+\delta(F')\leq d(F)-d(y)\leq d-d(y){\quoi},
+$$
+and by applying \hyperref[XIV.cor3.4]{3.4}~(d), one finds $H^{q}(X',F')=0$ if $q>d-d(y)$,
+whence the result.
+
+Conversely, suppose that \hyperref[XIV.thm3.1]{3.1}~(d)
+is true, and let $F'$,
+$f':X'\rightarrow Y'$ be as in the statement of \hyperref[XIV.cor3.4]{3.4}~(d). Since
+cohomology commutes with inductive limits (\hyperrefext[VII][VII.prop3.3]{3.3}) and $F'$ is the
+inductive limit of its constructible subsheaves (\hyperrefext[IX][IX.prop2.9]{2.9}), one
+may assume $F'$ constructible. Now $Y'$ is the strict localization of an
+algebraic scheme $Y$ at a geometric point $\xi$ over a
+\emph{closed} point $y_{0}$ (\hyperrefext[X][X.lem3.3]{3.3}). Let us write
+$Y'=\varprojlim_{\alpha} Y_{\alpha}$, where $(Y_{\alpha})$ is a filtered
+projective system of affine schemes étale over $Y$
+(\hyperrefext[VIII][VIII.subsec4.5]{4.5}). By \hyperrefext[IX][IX.cor2.7.4]{2.7.4}, $F'$ is induced by a constructible
+torsion sheaf $F_\alpha$ on
+$X_\alpha = \fprod{X}{Y_\alpha}{Y}$ for $\alpha$ sufficiently
+large, and one sees immediately, using 2.4 and\pageoriginale \EGA IV
+9.5.5, that one may moreover assume that $d(F_{\alpha})=\delta(F')\leq
+d$. Replacing $Y$ by $Y_{\alpha}$, one is reduced to the case where
+$F'$ is induced by a sheaf $F$ on $X$, with $d(F)\leq d$. One
+then has $R^{q}f_{\ast}F=0$ if $q>d$,
+by \hyperref[XIV.thm3.1]{3.1}~(d), hence in
+particular
+$$
+(R^{q}f_{\ast}F)_{\xi}=H^{q}(X',F')=0\quad{\mbox{\rm if}}\quad
+q>d{\quoi},
+$$
+whence \hyperref[XIV.cor3.4]{3.4}~(d).
+
+As a special case of \hyperref[XIV.cor3.4]{3.4}~(d), one has
+
+\begin{enonce*}{Corollary 3.5}\etiquette[3.5]{XIV.cor3.5}
+Let $Y'$ be a strictly local scheme of dimension $\leq d$, strict
+localization of an algebraic scheme over a field $k$. Let $U\subset Y'$ be
+an affine open subset. Then $\cd U\leq d$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 3.6}\etiquette[3.6]{XIV.rem3.6}
+It seems very plausible\nde{Ofer Gabber has succeeded in proving the following analogue of \ref{XIVthm3.1}: Let $f: X \to Y$ be an affine morphism of finite type with $Y$ quasi-excellent (\EGA IV 7.8) possessing a dimension function $\delta_Y$. Let $\delta_X$ be the associated rectified dimension function on $X$. For $n$ invertible on $Y$ and every sheaf $F$ of $\mathbf{Z}/n$-modules on $X$ one has $\delta_Y(R^q f_\ast F) \leq \delta_X(F) - q$ for all $q \geq 0$. Here, one defines as above $\delta(G) = \sup \{\delta(x) \mid x\in X \quaet G_{\bar{x}}\neq 0\}$ for a sheaf $G$.
+} % source misprint: \ref key XIVthm3.1 in this N.D.E. (the label is XIV.thm3.1)
+that \hyperref[XIV.cor3.4]{3.4}, hence \hyperref[XIV.cor3.5]{3.5},
+remains valid for
+\emph{every} noetherian local scheme $Y'$ (not necessarily a
+strict localization of an algebraic scheme), at least if $Y'$ is
+\emph{excellent} (\EGA IV 7.8). This is what will be proved in (\hyperrefext[XIX][XIX.sec6]{6})
+when one assumes moreover $Y$ of characteristic zero.
+\end{enonce*}
+
+\section{Proof of theorem \hyperref[XIV.thm3.1]{3.1}}\etiquette[4]{XIV.sec4}
+
+The proof proceeds by induction on $d$.
+
+\begin{enonce*}{Lemma 4.1}\etiquette[4.1]{XIV.lem4.1}
+\emph{\hyperref[XIV.thm3.1]{3.1}~(0)} and \emph{\hyperref[XIV.thm3.1]{3.1}~(1)} are true.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Trivial for $d=0$, in which case $\supp F$ is
+finite over $k$, and one applies (\hyperrefext[VIII][VIII.prop5.5]{5.5}). Let $F$, $f:X\rightarrow
+Y$ be as in the statement of \hyperref[XIV.thm3.1]{3.1} and suppose that $d(F)\leq 1$. By
+replacing $F$ by a constructible subsheaf (\hyperrefext[IX][IX.prop2.9]{2.9} and \hyperrefext[VII][VII.prop3.3]{3.3}),
+one reduces to the case where $F$ is constructible. Then the
+support\pageoriginale of $F$ is contained in a closed subscheme of
+$X$ of dimension $\leq 1$ (\hyperrefext[IX][IX.def2.3]{2.3}), and one may replace $X$ by
+this subscheme, that is, one may assume that one has $\dim X\leq
+1$. By \hyperrefext[IX][IX.cor5.7]{5.7}, the cohomological dimension of an affine algebraic
+scheme of dimension $1$ over a separably closed field is $\leq 1$. It
+suffices moreover to treat the case where $k$ is separably closed: indeed,
+let $\bar{f}:\bar{X}\rightarrow \bar{Y}$ be the morphism deduced
+from $f$ by the base change $\Spec \bar{k}\rightarrow \Spec k$
+($\bar{k}$ the separable closure of $k$). For a geometric point
+$\xi$ of $Y$, the strict localization $f':X'\rightarrow Y'$ of $f$ at $\xi$
+is identified with a strict localization of $\bar{f}$, hence the fiber
+$(R^{q}f_{\ast}F)_{\xi}$ with a fiber of
+$R^{q}\bar{f}_{\ast}\bar{F}$. Since $f$ is affine, one therefore finds
+that $R^{q}f_{\ast}F=0$ if $q>1$. Moreover, it is evident that
+$d(f_{\ast}F)\leq 1$. For the case $q=1$, note that
+the hypothesis that $X$ be of dimension~$\leq 1$ implies that there exists
+a finite closed subset $Z$ of $Y$ such that $f$ is finite over
+$Y-Z$. It follows that $R^{1}f_{\ast}F$ is zero in $Y-Z$ (\hyperrefext[VIII][VIII.cor5.6]{5.6}),
+whence $d(R^{1}f_{\ast}F)\leq 1$, which completes the proof
+of the lemma.
+
+Let $d\geq 2$ and suppose now that \hyperref[XIV.thm3.1]{3.1}~(d') (or, what
+amounts to the same, \hyperref[XIV.cor3.4]{3.4}~(d')) is true for $d'<d$.
+
+\begin{enonce*}{Lemma 4.2}\etiquette[4.2]{XIV.lem4.2}
+To prove \emph{\hyperref[XIV.cor3.4]{3.4}~(d)} in all cases, it suffices to treat
+the case where $X'=\EE^{1}_{Y'}$ is the affine space of dimension $1$
+over $Y'$, and where $f$ is the structure morphism. % source misprint: "$f$" for $f'$
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Evidently, one may assume
+$X'=\EE^{N}_{Y'}$ for suitable $n$, because one can embed % source misprint: "$n$" for $N$
+$X'$ in some $\EE^{N}_{Y'}$. Suppose $N>1$ and the result
+known for all $Y'$ and for $\EE^{r}_{Y'}$ with $r<N$. Let
+$F'$ be a torsion sheaf on $\EE^{N}_{Y'}$,
+with\pageoriginale $d(F')\leq d$. Consider the diagram % source misprint: "$d(F')$" for $\delta(F')$ (hypothesis of 3.4 (d))
+$$
+\xymatrix@=1.5cm{
+\EE^{N}_{Y'} \ar[rd]_{f'}       \ar[rr]^{g'}&      &
+\EE^{N-1}_{Y'} \ar[ld]^{h'}\\
+                       & Y' & &,
+}
+$$
+$g'$ and $h'$ the canonical projections, so that
+$\EE^{N}_{Y'}$ is isomorphic to the affine space of dimension $1$
+over $\EE^{N-1}_{Y'}$. Since evidently each strictly
+localized ring of $\EE^{N-1}_{Y'}$ is also the strict
+localization of an algebraic scheme, one can apply the induction
+hypothesis to the fibers of $R^{q}g'_{\ast}F'$, and one finds that
+\begin{equation*}
+\delta(R^{q}g'_{\ast}F')\leq d-q{\quoi}.\tag{$\ast$}
+\end{equation*}
+Moreover, \hyperref[XIV.cor3.4]{3.4}~(d') is true for $h'$, $d'\leq d$, by
+the induction hypothesis on $N$.
+
+Consider the Leray spectral sequence
+$$
+E^{p,q}_2=H^{p}(\EE^{N-1}_{Y'}, R^{q}
+g'_{\ast}(F'))\Longrightarrow H^{n}(\EE^{N}_{Y'}, F'){\quoi}.
+$$
+One has $E^{p,q}_2=0$ if $p>d-q$, as one finds by applying $(\ast)$
+and \hyperref[XIV.cor3.4]{3.4}~(d') to the morphism $h'$. It follows that the abutment
+is zero if $n>d$, whence the lemma.
+
+Consider the following supplementary statement, which is a special case of \hyperref[XIV.cor3.5]{3.5}:
+
+\begin{enonce*}{Statement 4.3~(d)}\etiquette[4.3]{XIV.enon4.3}
+Let $X'$ be strictly local of dimension $\leq d$, strict localization
+of an algebraic scheme over a field. Let $f\in \Gamma$
+$(X',\Oo_{X'})$ and let $U\subset X'$ be the open subset $U=X'-V(f)$.
+Then $\cd U\leq d$.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 4.4}\etiquette[4.4]{XIV.lem4.4}
+\emph{\hyperref[XIV.enon4.3]{4.3}~(d)} implies \emph{\hyperref[XIV.cor3.4]{3.4}~(d)}.
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale Consider the diagram
+$$
+\xymatrix@=1.5cm{
+\EE^{1}_{Y'} \ar[rr]^{i} \ar[rd]_{f'}&            &
+\PP^{1}_{Y'} \ar[ld]^{g'}\\
+                    &       Y'   &
+}
+$$
+where $Y'$ is as in the statement of \hyperref[XIV.cor3.4]{3.4} and where $\PP^{1}_{Y'}$ is
+the projective space, deduced from $\EE^{1}$ ``by adding the
+section $Y'_{\infty}$ at infinity''. Let $F'$ be a torsion sheaf
+on $\EE^{1}$ with $d(\supp F')\leq d$. One has the spectral sequence % source misprint: "$d(\supp F')$" for $\delta(\supp F')$, as used below
+$$
+H^{p}(\PP^{1}, R^{q}i_{\ast}F')\Longrightarrow
+H^{n}(\EE^{1},F'){\quoi}.
+$$
+
+Now the $R^{q}i_{\ast}F$, for $q>0$, are concentrated on % source misprint: "$R^{q}i_{\ast}F$" for $R^{q}i_{\ast}F'$
+$Y'_{\infty}$, which is $Y'$-isomorphic to $Y'$. Since $Y'$ is
+strictly local, it follows that $H^{p}$ $(\PP^{1},
+R^{q}i_{\ast}F')=0$ if $p$, $q>0$. Moreover, by the \emph{base
+change theorem for a proper morphism} (\hyperrefext[XII][XII.thm5.1]{5.1}), the
+cohomology of a torsion sheaf on $\PP^{1}$ can be
+computed on the closed fiber, which is a scheme of cohomological
+dimension $\leq 2$ (\hyperrefext[X][X.cor4.3]{4.3}). One therefore has $H^{p}$ $(\PP^{1},
+i_{\ast}F')=0$, if $p>2$. As one wants to prove $H^{n}
+(\EE^{1},F')=0$ for $n>d$, and as $d\geq 2$, one is reduced
+to proving that $H^{0} (\PP^{1}, R^{q}i_{\ast}F')=0$ for
+$q>d$. This group, also isomorphic to $H^{0} (Y'_{\infty},
+R^{q}i_{\ast}(F'))$, is by virtue of (\hyperrefext[VIII][VIII.prop4.6]{4.6}) isomorphic to the fiber
+of $R^{q}i_{\ast}F'$ at the point $Q$, $Q$ being the point at infinity of
+$\PP^{1}$ in the closed fiber.
+
+It suffices (\hyperrefext[VII][VII.prop3.3]{3.3} and \hyperrefext[IX][IX.prop2.9]{2.9}) to treat the case where $F'$ is
+constructible. Then, since $\delta(\supp F')\leq d$, there exists a
+closed subscheme $X'$ of $\PP^{1}$ with $\dim X'\leq d$, such
+that $X'$ contains the support of $F'$. Let $\widetilde{X}'$ be the
+localization of $X'$ at the geometric point $Q$, let
+$\widetilde{U}=\widetilde{X}'-
+\fprod{\widetilde{X}}{Y'_{\infty}}{\PP^{1}}$, and let $F$ be the
+sheaf\pageoriginale induced by $F'$ on $U$ by the morphism % source misprint: notation of this paragraph as printed ($X'$ reused, $\widetilde{X}$ for $\widetilde{X}'$, $F$ on $U$ vs $\widetilde{F}$ on $\widetilde{U}$, $R^{q}i_{\ast}F$ for $R^{q}i_{\ast}F'$)
+$\widetilde{U}\rightarrow \PP^{1}$. Then the fiber of
+$R^{q}i_{\ast}F$ at the point $Q$ is none other than $H^{q}(\widetilde{U},
+\widetilde{F})$ (\hyperrefext[VIII][VIII.thm5.2]{5.2}), and one applies \hyperref[XIV.enon4.3]{4.3}~(d) to the strictly
+local scheme $X'$ and to the open subset $\widetilde{U}$.
+
+The lemma below, together with \hyperref[XIV.lem4.4]{4.4}, will complete the proof.
+
+\begin{enonce*}{Lemma 4.5}\etiquette[4.5]{XIV.lem4.5}
+\emph{\hyperref[XIV.cor3.4]{3.4}~ (d')} for $d'<d$ implies
+\emph{\hyperref[XIV.enon4.3]{4.3}~(d')}
+for $d'\leq d$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Suppose \hyperref[XIV.cor3.4]{3.4}~(d') for $d'<d$. By
+induction, we may assume that \hyperref[XIV.enon4.3]{4.3}~(d') is true for
+$d'<d$. Let the data $X'$, $f$, $U$ be as in statement \hyperref[XIV.enon4.3]{4.3}~(d).
+Then $X$ is the strict localization of an algebraic scheme $X_{0}$ % source misprint: "$X$" for $X'$ (here and below); $x_{0}$ is not introduced
+over a field $k$ at a \emph{closed} geometric point. One may take
+$X_{0}$ affine and of dimension $\leq d$, at the cost of replacing it by
+a neighborhood of $x_{0}$. Then $X$ is the projective limit of
+affine schemes $X_i$ étale over $X_{0}$ (\hyperrefext[VIII][VIII.subsec4.5]{4.5}).
+
+Let $F$ be a torsion sheaf on $U$. One must prove that
+$H^{q}(U,F)=0$ if $q>d$, and it again suffices to treat the case where $F$
+is constructible. Then the data $f$, $F$, $U$ come from
+analogous data on one of the $X_i$ (\hyperrefext[IX][IX.cor2.7.4]{2.7.4}).
+One will have a sheaf
+$F_i$ on $U_i=X_i-V(f_i)$ which ``induces'' $F$ on $U$. Since
+$U=\varprojlim U_i$, one has (\hyperrefext[VII][VII.cor5.8]{5.8})
+$$
+H^{q}(U,F)=\varinjlim H^{q}(U_i, F_i){\quoi}.
+$$
+It therefore suffices to prove the following fact: whatever $i$ may be, there
+exists a commutative diagram
+$$
+\xymatrix@=1.5cm{
+ U \ar[rr] \ar[rd]&        & U''\ar[ld]\\
+   &  U_i   &
+}
+$$
+where $U\rightarrow U_i$ is the given arrow, such that $\cd(U'')\leq d$.
+Indeed, this will imply that\pageoriginale each element of
+$H^{q}(U_i,F_i)$, for $q>d$, has zero image in $H^{q}(U,F)$.
+
+Suppose $i=0$, and consider the morphism $g:X_{0}\rightarrow
+\EE^{1}_k=Y_{0}$ given by $f_{0}\in\Gamma$
+$(X_{0},\Oo_{X_{0}})$. Let $Y''$ be the strict localization of
+$\EE^{1}_k$ at a geometric point over the origin,
+so $Y''$ is the spectrum of a discrete valuation ring, and let
+$X''=\fprod{X_{0}}{Y''}{Y_{0}}$.
+
+The morphism $X\rightarrow X_{0}$ factors through $X''$ since
+$X$ is strictly local. Moreover, the open subset
+$U''=\fprod{X''}{U_{0}}{X_{0}}$ is none other than the generic
+fiber of $X''/Y''$. It is therefore an affine algebraic scheme
+over the generic point of $Y'$, and one evidently has $\dim U''\leq % source misprint: "$Y'$" for $Y''$
+d-1$.
+
+Let us verify that $\cd U''\leq d$ (which will complete the proof). Let
+$K$ be the residue field of $Y''$ at the generic point. It is a field of
+cohomological dimension 1, that is, one has $\cd(G)=1$, $G$ the
+Galois group of the separable closure $\bar{K}$ of $K$
+(\hyperrefext[X][X.thm2.2]{2.2}). Let $\bar{U}''=\fprod{U''}{(\Spec \bar{K})}{\Spec K}$. One has
+$\cd\bar{U}''\leq d-1$ by the induction hypothesis on $d$ (it is
+\hyperref[XIV.cor3.2]{3.2} for a scheme of dimension $< d$). The fact that $\cd U''\leq d$
+then follows from the Hochschild-Serre spectral sequence (\hyperrefext[VIII][VIII.prop8.4]{8.4})
+$$
+H^{q}(G,H^{q}(\bar{U}'',\bar{F}))\Longrightarrow H^{n}(U,F){\quoi}, % source misprint: "$H^{q}(G,\dots)$" for $H^{p}(G,\dots)$, and "$H^{n}(U,F)$" for $H^{n}(U'',F)$
+$$
+whence lemma \hyperref[XIV.lem4.5]{4.5}.

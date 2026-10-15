@@ -1,0 +1,586 @@
+\subsection{The gluing theorem}\etiquette[9.5]{IV.subsec9.5}
+
+\subsubsection{}\etiquette[9.5.1]{IV.subsubsec9.5.1}
+Let $f:A\rightarrow B$ be a functor between two categories. Let us denote
+by $(B,A,f)$ the following category: the objects of $(B,A,f)$ are
+the triples
+$$
+(X,Y,u)
+$$
+where $X$ is an object of $B$, $Y$ an object of $A$, and $u$ a morphism
+from $X$ to $f(Y)$; the morphisms between two objects $(X,Y,u)$ and
+$(X',Y',u')$ are the pairs $(m,m')$, where $m$ is a morphism from
+$X$ to $X'$ and $m'$ a morphism from $Y$ to $Y'$, such that the
+following diagram is commutative:
+\[
+\xymatrix@C=1.5cm@R=1cm{
+X \ar[r]^{u} \ar[d]_{m} & **[r]f(Y) \ar[d]^{f(m')}\\
+X' \ar[r]^{u'}& **[r]f(Y') }
+\]
+the\pageoriginale composition of morphisms is defined in the
+obvious way.
+
+\subsubsection{}\etiquette[9.5.2]{IV.subsubsec9.5.2}
+Let us remark that the category $(B,A,f)$ depends functorially
+on the system of data $A$, $B$, $f$, in a sense that we leave
+to the reader to make precise. In particular, if $f'$ is a
+second functor from $A$ to $B$, then every morphism of functors
+$$
+f\xrightarrow{u} f'
+$$
+defines a functor $(A,B,f)\rightarrow (A,B,f')$, which is an % source misprint: $(A,B,f)\rightarrow (A,B,f')$ for $(B,A,f)\rightarrow (B,A,f')$ (notation of 9.5.1)
+isomorphism if $u:f\rightarrow f'$ is one.
+
+\subsubsection{}\etiquette[9.5.3]{IV.subsubsec9.5.3}
+Let us return to the situation of \hyperref[IV.subsec9.3]{9.3}, and consider the
+category $(\mathcal{F},\mathcal{U}, \rho)$ defined in
+\hyperref[IV.subsubsec9.5.1]{9.5.1}. To each object $X$ of $E$ there corresponds an
+object $(i^{\ast}X, j^{\ast}X, h(X):i^{\ast}X\rightarrow \rho
+j^{\ast}X)$ of $(\mathcal{F}, \mathcal{U},\rho)$ where $h(X)$ is obtained
+by transforming by the functor $i^{\ast}$ the adjunction morphism
+$X\rightarrow j_{\ast}j^{\ast}(X)$ (one has $\rho=i^{\ast}j_{\ast}$
+\hyperref[IV.eq9.3.6.3]{9.3.6.3}). One has thus defined a functor
+\begin{equation*}
+\Phi:E\longrightarrow (\mathcal{F}, \mathcal{U},
+\rho){\quoi}.\tag{9.5.3.1}
+\end{equation*}\etiquette[9.5.3.1]{IV.eq9.5.3.1}
+
+\begin{enonce*}{Theorem 9.5.4}\etiquette[9.5.4]{IV.theo9.5.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $E$ be a topos, $\mathcal{U}$ an open subtopos of $E$,
+$\mathcal{F}$ the complementary closed subtopos. The functor
+$$
+\rho=i^{\ast}j_{\ast}:\mathcal{U} \longrightarrow \mathcal{F}
+$$
+is left exact and accessible and the functor $\Phi$ $(9.5.3.1)$
+is an equivalence of categories.
+
+\item Conversely, let $\mathcal{U}$ and $\mathcal{F}$ be two topoi and
+$\rho:\mathcal{U}\rightarrow \mathcal{F}$ a gluing functor
+$(\hyperref[IV.subsubsec9.3.6]{9.3.6})$ (\ie accessible {\rm (\hyperrefext[I][I.def9.2]{9.2})}
+and left exact). The category $E=(\mathcal{F},\mathcal{U},\rho)$
+is a topos. Let $\phi_{\mathcal{F}}$ be an initial object of
+$\mathcal{F}$, $e_{\mathcal{U}}$ a final object of $\mathcal{U}$, and
+let $U=(\phi_{\mathcal{F}},e_{\mathcal{U}},
+\phi_{\mathcal{F}}\rightarrow \rho(e_{\mathcal{U}}))\in \Ob E$. The
+functor $X\mapsto (\phi_{\mathcal{F}},
+X,\phi_{\mathcal{F}}\rightarrow \rho(X))$ induces an equivalence of
+$\mathcal{U}$ onto $E_{/U}$, hence with the open subtopos
+$\mathcal{U}'$ of $E$ defined by $U$. The functor $Y\mapsto
+(Y,e,Y\rightarrow \rho(e))$ is a closed embedding
+$(\hyperref[IV.subsubsec9.3.5]{9.3.5})$, \ie induces an equivalence of
+$\mathcal{F}$ with a closed subtopos $\mathcal{F}'$ of $E$. The
+subtopoi $\mathcal{U}'$ and $\mathcal{F}'$\pageoriginale are
+complementary. Let $\rho':\mathcal{U}'\rightarrow \mathcal{F}'$ be
+the gluing functor. The functors $\rho$ and $\rho'$ are
+compatible with the equivalences made explicit above.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Definition 9.5.5}\etiquette[9.5.5]{IV.def9.5.5}
+Let $\mathcal{U}$ and $\mathcal{F}$ be two topoi and
+$\rho:\mathcal{U}\rightarrow \mathcal{F}$ a gluing functor
+$(\hyperref[IV.subsubsec9.3.6]{9.3.6})$. The topos $(\mathcal{F},
+\mathcal{U},\rho)$ is called the topos constructed from
+$\mathcal{U}$ and $\mathcal{F}$ by gluing by means of the
+functor $\rho$.
+\end{enonce*}
+
+\setcounter{subsubsection}{5}
+\subsubsection{}\etiquette[9.5.6]{IV.subsubsec9.5.6}
+\emph{Proof of} \hyperref[IV.theo9.5.4]{9.5.4} a) \footnote[1]{For a
+gluing statement more general than \hyperref[IV.def9.5.5]{9.5.5}, \cf
+exercise\nde{This exercise does not seem to exist.}.} The first assertion is only a reminder of
+\hyperref[IV.prop9.4.1]{9.4.1} d). The pair of functors $(i^{\ast},j^{\ast})$
+is conservative, or equivalently, faithful (\hyperref[IV.prop9.4.1]{9.4.1} c)). A
+fortiori the functor $\Phi$ is faithful. Let us show that it is
+fully faithful. It follows from \hyperref[IV.prop9.3.3]{9.3.3} b) that, for
+every object $X$ of $E$, the following diagram is cartesian:
+\[\vcenter{
+\xymatrix@C=2.5cm{
+X  \ar[r] \ar[d]               & j_{\ast}j^{\ast}X \ar[d]\\
+i_{*}i^{*}X   \ar[r]     & i_{\ast}i^{\ast}j_{\ast}j^{\ast}X ;
+}}\leqno{(*)}
+\]
+Let then $X$ and $Y$ be two objects of $E$, and $(m,m')$:
+\[\vcenter{
+\xymatrix@C=2.75cm@R=1cm{
+ i^{\ast}X  \ar[r] \ar[d]_{m}               & i^{\ast}j_{\ast}j^{\ast}X \ar[d]_{i^{\ast}j_{\ast}m'}\\
+i^{*}Y   \ar[r]     & i^{\ast}j_{\ast}j^{\ast}Y ; }}
+\]
+a morphism between $\Phi(X)$ and $\Phi(Y)$. Using the
+functoriality of the cartesian product and the diagrams $(\ast)$, one
+obtains a morphism $w:X\rightarrow Y$ which makes the following
+diagrams commutative:
+\begin{displaymath}
+\xymatrix@C=.5cm@R=1.25cm{
+X \ar@{-}[rr]^{w} \ar[d]  &             &Y \ar[d]\\
+ j_{\ast}j^{\ast}X \ar[rr]^{j_{\ast}m'}       &   &
+j_{\ast}j^{\ast}Y , }\qquad\qquad \xymatrix@C=.5cm@R=1.25cm{
+X \ar@{-}[rr]^{w} \ar[d]& &Y \ar[d]\\
+ i_{\ast}i^{\ast}X \ar[rr]^{i_{\ast}m}&   & i_{\ast}i^{\ast}Y
+}
+\end{displaymath}
+By\pageoriginale applying respectively the functors $j^{\ast}$
+and $i^{\ast}$ one obtains: $j^{\ast}w=m'$, $i^{\ast}w=m$. Let us
+now show that the functor $\Phi$ is essentially surjective.
+Let $(Y,X,u:Y\rightarrow i^{\ast}j_{\ast}(X))$ be an object of
+$(\mathcal{F},\mathcal{U},i^{\ast} j_{\ast})$. One deduces from it a
+diagram:
+\[
+\xymatrix@C=2cm{
+                             & j_{\ast}X \ar[d]\\
+i_{\ast}Y \ar[r]^{i_{\ast}u} & i_{\ast}i^{\ast}j_{\ast}X }
+\]
+Whence, by taking the fibered product, a cartesian diagram:
+\[\vcenter{
+  \xymatrix@C=2.75cm@R=1.25cm{
+W \ar[r] \ar[d]& j_{\ast}X \ar[d]\\
+i_{\ast}Y \ar[r]^{i_{\ast}u}& i_{\ast}i^{\ast}j_{\ast} X\\
+}}\leqno{(**)}
+\]
+
+We leave to the reader the task of showing that $\Phi(W)$ is
+isomorphic to $(Y,X,u:Y\rightarrow i^{\ast}j_{\ast}(X))$ and that the
+diagram (${\ast}{\ast}$) is isomorphic to the diagram ($\ast$)
+relative to $W$.
+
+\subsubsection{}
+\emph{Proof} of \hyperref[IV.theo9.5.4]{9.5.4} b). We shall confine ourselves to
+showing that $(\mathcal{F},\mathcal{U},\rho)$ is a topos. The
+proof of the other assertions is left to the reader.
+Let us verify the properties a), b), c), d) of \hyperref[IV.subsubsec1.1.2]{1.1.2}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item \emph{Finite projective limits are representable}: Clear
+since the categories $\mathcal{U}$ and $\mathcal{F}$ are topoi and
+$\rho$ commutes with finite projective limits.
+
+\item \emph{Direct sums are representable, disjoint and
+universal}: Let $(Y_i\xrightarrow{u_i}\rho(X_i))$, $i\in I$, be a
+family of objects of $(\mathcal{F},\mathcal{U},\rho)$. By definition
+of inductive limits, one has a canonical morphism
+$$
+\coprod_{i\in I}\rho(X_i)\longrightarrow \rho(\coprod_{i\in I} X_i)
+$$
+whence,\pageoriginale by composing with the morphism $\coprod{u_i}$,
+a morphism
+$$
+n:\coprod_{i\in 1} Y_i\longrightarrow (\coprod_{i\in I}X_i){\quoi}. % source misprint: $i\in 1$ for $i\in I$, and $(\coprod_{i\in I}X_i)$ for $\rho(\coprod_{i\in I}X_i)$
+$$
+One verifies immediately that this last object is the direct sum
+of the family considered, and that this direct sum is disjoint
+and universal.
+
+\item \emph{Equivalence relations are effective and
+universal}:
+
+Let
+\[
+\xymatrix@C=2cm@R=1.5cm{
+R_1 \ar@<3pt>[r] \ar@<-3pt>[r] \ar[d]& Y \ar[d]^{w}\\
+\rho(R_2) \ar@<3pt>[r]^{f(u)} \ar@<-3pt>[r]_{f(v)} & \rho(X) } % source misprint: $f(u)$, $f(v)$ for $\rho(u)$, $\rho(v)$
+\]
+be an equivalence relation on the object $Y\xrightarrow{w}\rho(X)$. The
+relation $\xymatrix@C=.6cm{R_1 \ar@<-2pt>[r]\ar@<2pt>[r]& Y}$ is
+then an equivalence relation on $Y$ in $\mathcal{F}$, and the
+relation $\xymatrix{
+R_2 \ar@<2pt>[r]^{u} \ar@<-2pt>[r]_{v}& X\\
+}$ is an equivalence relation on $X$ in $\mathcal{U}$. The
+quotients $Y/R_1$, $\rho(X)/\rho(R_2)$, $X/R_2$ are representable
+in $\mathcal{F}$ and $\mathcal{U}$ since these categories are
+topoi. Moreover, by definition of inductive limits, the
+canonical morphism $\rho(X)\rightarrow \rho(X/R_2)$ factors through
+$\rho(X)/\rho(R_2)$. One deduces from this, by the functoriality of inductive
+limits, a canonical morphism
+$Y/R_1\xrightarrow{t}\rho(X/R_2)$. One verifies that this last object
+is the quotient of $Y\xrightarrow{w}\rho(X)$ by the equivalence
+relation considered, that this quotient is effective (I~10) and that
+all these properties are preserved by base change.
+
+\item $(\mathcal{F},\mathcal{U},\rho)$ \emph{admits a small generating
+family.} This property follows from \hyperrefext[I][I.cor9.25]{9.25} (taking into account
+that $\rho$ is accessible), by taking
+$B=\Delta_1=(0\xrightarrow{f}1)$, $E_0=\mathcal{F}$,
+$E_{1}=\mathcal{U}$, $f^{\ast}=\rho$: $E_1\rightarrow E_0$, whence
+$\Hhom_B(B,E)=(\mathcal{F},\mathcal{U},\rho)$.
+
+One can also avoid recourse to \hyperrefext[I][I.cor9.25]{9.25} (whose proof
+as given was rather painful!) and use the hypothesis on $\rho$
+in the form that $\rho$ admits a pro-adjoint
+$$
+\sigma:\Pro(\mathcal{F})\longrightarrow \Pro(\mathcal{U}){\quoi},
+$$
+(this\pageoriginale interpretation (\hyperrefext[I][I.sec8]{8}) resting on
+(\hyperrefext[I][I.sec9]{9}), whose proof is distinctly more
+understandable). It then suffices to note that if $C'$ (\resp $C''$)
+is a generating subcategory of $\mathcal{U}$ (\resp
+$\mathcal{F}$), and if for every $X''\in \Ob C''$, one represents
+$\sigma(X'')$ in the form of a projective system
+$(\sigma(X'')_i)_{i\in I(X')}$, where $I(X')$ is a small filtered % source misprint: $I(X')$ (twice) for $I(X'')$
+ordered set, then the family of objects of $E$ which are either
+of the form $(\phi_{\mathcal{F}}, X',\phi_{\mathcal{F}}\rightarrow
+\phi(X'))$ with $X'\in \Ob C'$, or of the form $(X'',\sigma % source misprint: $\phi(X')$ for $\rho(X')$
+(X'')_i, u_{X''}:X''\rightarrow \rho(\sigma (X'')_i)$, where $X''\in \Ob % source misprint: closing parenthesis of the triple missing
+{C''}$, $i\in I (X'')$, and $u_{X''}$ corresponds by adjunction to the
+canonical morphism $\sigma(X'')\rightarrow \sigma (X'')_i$, --is
+a generating family (obviously small) if $C'$, $C''$ are
+chosen small. The verification of this fact is indeed
+immediate, and left to the reader.
+\end{enumerate}
+
+\setcounter{subsubsection}{4} \setcounter{paragraph}{7}
+\paragraph{}\etiquette[9.5.4.8]{IV.par9.5.4.8}
+Let us use the notation of 9.5.7 b), and show how one can
+make explicit, up to canonical isomorphisms of functors, the system
+of functors \eqhyperref[IV.eq9.3.6.2]{9.3.6.2}, where one takes
+$E=(\mathcal{F},\mathcal{U},\rho)$. The detail of the verifications of the
+assertions below (essentially mechanical by means of
+\hyperref[IV.theo9.5.4]{9.5.4}) is left to the reader.
+
+\setcounter{subsubsection}{8} \setcounter{paragraph}{0}
+\paragraph{}\etiquette[9.5.8.1]{IV.par9.5.8.1}
+The functor
+$$
+i^{\ast}:(\mathcal{F},\mathcal{U},\rho)\longrightarrow \mathcal{F}
+$$
+is given by
+$$
+i^{\ast}(X,Y,u:X\longmapsto \rho(Y))=X{\quoi}. % source misprint: $\longmapsto$ for $\longrightarrow$
+$$
+
+\paragraph{}\etiquette[9.5.8.2]{IV.par9.5.8.2}
+The functor
+$$
+i_{\ast}:\mathcal{F}\longrightarrow (\mathcal{F},\mathcal{U},\rho)
+$$
+is given by $i_{\ast}(X)=(X,e,X\rightarrow \rho(e))$ ($e=$ final
+object of $\mathcal{U}$).
+
+\paragraph{}\etiquette[9.5.8.3]{IV.par9.5.8.3}
+The adjunction morphism
+$$
+\id\longrightarrow i_{\ast}i^{\ast}
+$$
+is isomorphic to the functorial morphism
+\[
+\xymatrix@C=2cm{
+X \ar[r]^{u} \ar[d]_{id}& \rho(Y) \ar[d]\\
+X \ar[r]                & \rho(e) }
+\]
+
+\paragraph{}\etiquette[9.5.8.4]{IV.par9.5.8.4}
+The\pageoriginale functor
+$$
+j^{\ast}:(\mathcal{F},\mathcal{U},\rho)\longrightarrow \mathcal{U}
+$$
+is given by\qquad $j^{\ast}(X,Y,u:X\longrightarrow \rho(Y))=Y$.
+
+\paragraph{}\etiquette[9.5.8.5]{IV.par9.5.8.5}
+The functor
+$$
+j_{!}:\mathcal{U}\longrightarrow (\mathcal{F}, \mathcal{U}, \rho)
+$$
+is given by\qquad
+$j_{!}(Y)=(\phi_{\mathcal{F}},Y,\phi_{\mathcal{F}}\longrightarrow
+\rho(Y))$
+
+\noindent ($\phi$ initial object of) % source misprint: the category ($\mathcal{F}$) is missing after "objet initial de"
+
+\paragraph{}\etiquette[9.5.8.6]{IV.par9.5.8.6}
+The functor
+$$
+j_{\ast}:\mathcal{U}\longrightarrow (\mathcal{F}, \mathcal{U},\rho)
+$$
+is given by\qquad $j_{\ast}(Y)=(\rho(Y),Y,\id
+:\rho(Y)\longrightarrow \rho(Y))$.
+
+\paragraph{}\etiquette[9.5.8.7]{IV.par9.5.8.7}
+The adjunction morphism
+$$
+j_{!}j^{\ast}\longrightarrow \id
+$$
+is isomorphic to the functorial morphism
+\[
+\xymatrix{
+\phi_{\Ff} \ar[r] \ar[d] & \rho(Y) \ar[d]^{\rho(\id)}\\
+X \ar[r]^{u}                 & \rho(Y)     &. }
+\]
+
+\paragraph{}\etiquette[9.5.8.8]{IV.par9.5.8.8}
+The adjunction morphism
+$$
+\id\longrightarrow j_\ast j^{\ast}
+$$
+is isomorphic to the functorial morphism
+\[
+\xymatrix{
+X  \ar[r]^{u} \ar[d]_{u}& \rho(Y) \ar[d]^{\rho(\id)}\\
+\rho(Y) \ar[r]^{\id}& \rho(Y) }
+\]
+\begin{enonce*}[remark]{Exercise 9.5.9}\etiquette[9.5.9]{IV.exer9.5.9}
+(\emph{Exactness properties of a glued topos.}) Let
+$\mathcal{U}$, $\mathcal{F}$ be two topoi,
+$\rho:\mathcal{U}\rightarrow \mathcal{F}$ a gluing
+functor, $E=(\mathcal{F}, \mathcal{U},\rho)$ the glued topos,
+$j:\mathcal{U}\rightarrow E$ and $i:\mathcal{F}\rightarrow E$ the
+canonical morphisms of topoi, so that
+$\rho=i^{\ast}j_{\ast}$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Prove that $i^{\ast}$ commutes with (small) products (\ie (\hyperref[IV.rem1.8]{1.8}
+or \hyperrefext[I][I.sec8]{8}) the functor $i^{\ast}$ admits a left adjoint
+$i_{!}$) if and only if the same holds for $\rho$, \ie
+(\loccit) if and only if $\rho$ admits a left adjoint
+$\sigma:\mathcal{F}\rightarrow \mathcal{U}$ (or equivalently if and
+only if the proadjoint of $\rho$ restricted\pageoriginale to
+$\mathcal{F}$ \eqhyperref[IV.eq9.6.3]{9.6.3} factors up to isomorphism through
+$\mathcal{U}$): one then has $\sigma=j^{\ast}i_{!}$. Hence the
+gluing functors $\rho$ having this property correspond
+up to isomorphism to the functors $\sigma:\mathcal{F}\rightarrow
+\mathcal{U}$ which have a right adjoint, \ie (\hyperref[IV.cor1.6]{1.6}) which
+commute with $𝒰$-inductive limits, or equivalently which are
+continuous. When $\mathcal{F}$ is equivalent to a topos
+$C^{\sim}$, where $C$ is a $𝒰$-site, these functors
+therefore correspond up to isomorphism to the continuous functors
+$C\rightarrow \mathcal{U}$ (\hyperrefext[III][III.prop1.2]{1.2} and \hyperrefext[III][III.prop1.7]{1.7}).
+
+\item Suppose that the functor $i_{!}$ is defined. Show that for
+$i_{!}$ to commute with a given type of small projective
+limits, it is necessary and sufficient that $\sigma:\mathcal{F}\rightarrow
+\mathcal{U}$ commute with it. (For the necessity, use that $j^{\ast}$
+commutes with small projective limits; for the sufficiency,
+use the equivalent description of $E$ in terms of $\sigma$
+as formed of the triples $(Y,X,u)$ with $Y\in \Ob \mathcal{F}$, $X\in
+\Ob \mathcal{U}$, $u:\sigma (Y)\rightarrow X$.)
+
+\item Deduce from a) and b) an example of a closed embedding of topoi
+$i:\mathcal{F}\rightarrow E$ such that $i_{!}$ exists, but commutes
+neither with fibered products nor with filtered projective limits. (It
+suffices to find a continuous functor between two topoi which
+possesses neither of these two exactness properties.)
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.5.10}\etiquette[9.5.10]{IV.exer9.5.10}
+(\emph{Gluing of topoi of the form $\widehat{C}$.}) Let $C$
+be a small category, and $E=\widehat{C}$, which is a
+$𝒰$-topos.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Recall that the opens $U$ of $E$ correspond to the
+\emph{sieves} $C'$ of $C$ (\hyperrefext[I][I.def4.1]{4.1}, \hyperref[IV.subsubsec8.4.4]{8.4.4}, $E_{/U}$ % source misprint: closing parenthesis missing after 8.4.4
+then being equivalent to $\widehat{C'}$, the functor
+$j^{\ast}:E\rightarrow E_{/U}$ being identified with the restriction functor
+\ref{VI.subsec5.4}, \ie the inclusion morphism $j:E_{/U}\rightarrow E$ being
+$\widehat{f}:\widehat{C'}\rightarrow \widehat{C}$
+(\hyperref[IV.subsubsec4.6.1]{4.6.1}), where $f:C'\rightarrow C$ is the inclusion.
+Let $C''$ be the full subcategory of $C$ complementary to $C'$
+(\ie $\Ob C''$ is the complement of $\Ob C'$ in $\Ob C$),
+$g:C''\rightarrow C$ the inclusion. Then the closed subtopos
+$\mathcal{F}$ of $E=\widehat{C}$, complementary to the open
+subtopos defined by $C'$, is canonically equivalent to
+$\widehat{C''}$, the inclusion morphism $i:\mathcal{F}\rightarrow
+E$ being identified with $\widehat{g}:\widehat{C''}\rightarrow
+\widehat{C}$.
+
+\item Consider\pageoriginale the functor
+\begin{equation*}
+h:{C'}^0\times C''\longrightarrow (\Ens),\quad
+h(X',X'')=\Hom_C(X',X''){\quoi},\tag{9.5.10.1}
+\end{equation*}\etiquette[9.5.10.1]{IV.eq9.5.10.1}
+and note that $C$ is reconstructed up to isomorphism, together with its
+full subcategory $C'$, from the knowledge of the categories $C'$,
+$C''$ and of the bifunctor $h$ (the latter can be chosen
+arbitrarily). (Compare \hyperref[IV.subsec9.7.1]{9.7.1} below.) The datum
+of $h$ is equivalent to that of a functor $C''\rightarrow
+\widehat{C'}=\Hhom({C'}^0,(\Ens))$, or equivalently (\hyperrefext[III][III.prop1.2]{1.2} and
+\hyperrefext[III][III.prop1.7]{1.7}) to that of a functor
+\begin{equation*}
+\sigma:\widehat{C}''\longrightarrow \widehat{C}'\tag{9.5.10.2}
+\end{equation*}\etiquette[9.5.10.2]{IV.eq9.5.10.2}
+which is continuous, \ie (\hyperref[IV.cor1.6]{1.6}) commuting with small inductive
+limits, or equivalently, admitting a right adjoint.
+\begin{equation*}
+\rho:\widehat{C}'\longrightarrow \widehat{C''}{\quoi}.\tag{9.5.10.3}
+\end{equation*}\etiquette[9.5.10.3]{IV.eq9.5.10.3}
+Show that $\rho$ is none other than the gluing functor
+associated with the open subtopos $\widehat{C}'$ of $E=\widehat{C}$.
+
+\item Deduce from a) and b) that if one is given a gluing
+functor \eqhyperref[IV.eq9.5.10.3]{9.5.10.3} between two categories of
+presheaves,
+whence a glued topos $E$, the following conditions are
+equivalent:
+\begin{itemize}
+\item[(i)] $E$ is equivalent to a topos of the form $\widehat{C}$.
+
+\item[(ii)] The functor $\rho$ commutes with small products (or equivalently, it % source misprint: closing parenthesis missing
+admits a left adjoint \eqhyperref[IV.eq9.5.10.2]{9.5.10.2}.
+
+\item[(iii)] The inclusion morphism $i:\widehat{C''}\rightarrow E$ is ``essential'' \ie $i^{\ast}$ commutes with products, or equivalently
+$i^{\ast}$ admits a left adjoint $i_{!}$.
+\end{itemize}
+When this is so, make explicit a category $C$ such that
+$E\approx \widehat{C}$ by means of the bifunctor \eqhyperref[IV.eq9.5.10.1]{9.5.10.1}
+defined by the restriction of \eqhyperref[IV.eq9.5.10.2]{9.5.10.2} to $C''$.
+
+\item Show that a topos obtained by gluing two punctual topoi
+is not necessarily equivalent to a topos of the form
+$\widehat{C}$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.5.11}\etiquette[9.5.11]{IV.exer9.5.11}
+(Morphism of a glued topos into a topos.)
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $\rho : \mathcal{U} \rightarrow \mathcal{F}$ be a functor between two
+categories, $E=(\mathcal{F},\mathcal{U},\rho)$\pageoriginale the
+``glued'' category of \hyperref[IV.subsubsec9.5.1]{9.5.1}, and $F$ an
+arbitrary category. Consider the functor $f\mapsto \rho\circ f$:
+$$
+\bar{\rho}:\bar{\mathcal{U}}=\Hhom(F,\mathcal{U})\longrightarrow
+\bar{\mathcal{F}}=\Hhom(F,\mathcal{F}){\quoi},
+$$
+and define an equivalence of categories
+$$
+\Hhom(F,E)\xrightarrow{\approx}(\bar{\mathcal{U}},\bar{\mathcal{F}},\bar{\rho}){\quoi}. % source misprint: $(\bar{\mathcal{U}},\bar{\mathcal{F}},\bar{\rho})$ for $(\bar{\mathcal{F}},\bar{\mathcal{U}},\bar{\rho})$ (order of 9.5.1)
+$$
+
+\item Let $f:F\rightarrow E$ be a functor, and let us consider its composites
+with the canonical functors $j^{\ast}:E\rightarrow \mathcal{U}$ and
+$i^{\ast}:E\rightarrow \mathcal{F}$. Show that $f$ commutes with a
+given type of inductive limits (assumed representable in
+$\mathcal{U}$ and $\mathcal{F}$, hence in $E$) if and only if
+$j^{\ast}f$ and $i^{\ast}f$ commute with it. Show that if $\rho$
+commutes with a given type of projective limits (which is therefore
+representable in $E$), then $f$ commutes with it if and only if
+the same holds for $j^{\ast}f$ and $i^{\ast}f$.
+
+\item Suppose now that $\mathcal{U}$ and $\mathcal{F}$ are
+  topoi, and
+$\rho$ a gluing functor. Let $F$ be a topos,
+$f:F\rightarrow E$ a functor. Conclude from b) that $f$ is an
+inverse image functor associated with a morphism of topoi $E\rightarrow
+F$ if and only if the same holds for the functors
+$j^{\ast}f:F\rightarrow \mathcal{U}$ and $i^{\ast}f:F\rightarrow
+\mathcal{F}$. Conclude from this and from a) that one has an equivalence
+between the category $\Hhomtop(E,F)$, and the category of triples
+$(f',f'',u)$, where $f'$ (\resp $f''$) is an object of
+$\Hhomtop(\mathcal{U}, F)$ (\resp $\Hhomtop(\mathcal{F}, F)$), and where
+$u:{f''}^{\ast}\rightarrow \rho\circ {f'}^{\ast}$ is a
+homomorphism of functors $F\rightarrow \mathcal{F}$: if $f$ is an
+object of $\Hhomtop(E,F)$, $(f',f'',u)$ the corresponding triple,
+then $f'=f\circ j$, $f''=f\circ i$.
+
+\item Make precise in what sense one can say that c) provides a
+characterization up to equivalence (in a 2-category of topoi)
+of the topos $E$ in terms of the triple $(\mathcal{U},\mathcal{F},\rho)$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.5.12}\etiquette[9.5.12]{IV.exer9.5.12}
+(\emph{Gluing of two topological spaces.})
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $X$ be a topological space, $\rho:\Top(X)\rightarrow
+(\Ens)=\Top(pt)$ a gluing functor, \ie (\hyperrefext[I][I.sec8]{8}) a
+pro-representable functor, $A\in \Ob \Pro(\Top(X))$ the object which
+pro-represents it, $E$ the topos deduced from $\rho$ by gluing.
+Show that $E$ is equivalent to a topos of the form $\Top(Y)$ if
+and only if $A$ is isomorphic to an object of $\Pro(\Ouv(X))$.
+Conclude\pageoriginale from this that if $X$ is not empty, one can find
+$\rho$ such that $E$ is not equivalent to a topos of the form
+$\Top(Y)$.
+
+\item More generally, let us consider a gluing functor
+$\rho:\Top(X)\rightarrow \Top(Y)$, with $X$, $Y$ two topological
+spaces. Deduce from it a map
+$$
+\phi:X\longrightarrow \Ob \Pro(\Top(Y))
+$$
+(composite of $X\rightarrow \Ob \Ppoint(\Top(X))\rightarrow
+\Ob\Pro(\Top(X))$ (\hyperref[IV.subsubsec6.8.5]{6.8.5}) and of the pro-adjoint % source misprint: closing parenthesis of "(composée de ..." missing
+$\sigma$ of $\rho$. (N.B. for $x\in X$, $\phi(x)$ is identified with the
+\emph{fiber at $x$ of the gluing sheaf} \eqhyperref[IV.eq9.6.4]{9.6.4}
+\emph{defined by} $\rho$.) Show that if $E$ is equivalent to a
+topos of the form $\Top(Z)$, then $\phi$ takes its values in the
+essential image of $\Pro(\Ouv(Y))$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Problem}
+Does one have a converse? % source misprint: the French "$A$-t-on" sets the verb "A" in math italic
+\end{enonce*}
+
+\subsection{Gluing sheaf}\etiquette[9.6]{IV.subsec9.6}
+
+We have seen in \hyperref[IV.theo9.5.4]{9.5.4} that the datum of a topos $E$
+endowed with an open $U$ amounts essentially to that of two topoi
+$\mathcal{U}$ and $\mathcal{F}$ and of a gluing functor
+\begin{equation*}
+\rho:\mathcal{U}\longrightarrow \mathcal{F}\tag{9.6.1}
+\end{equation*}\etiquette[9.6.1]{IV.eq9.6.1}
+\ie of a functor admitting a pro-adjoint
+\begin{equation*}
+\sigma:\Pro(\mathcal{F})\longrightarrow
+\Pro(\mathcal{U}){\quoi}.\tag{9.6.2}
+\end{equation*}\etiquette[9.6.2]{IV.eq9.6.2}
+By the sorites on proadjoint functors (\hyperrefext[I][I.sec8]{8}), the
+functor $\rho$ is known up to unique isomorphism (and consequently
+the glued topos $E=(\mathcal{F},\mathcal{U},\rho)$ is known up to
+equivalence of topoi) when one knows the functor $\sigma$, or
+equivalently, the functor induced by $\sigma$
+\begin{equation*}
+\sigma_{\circ}:\mathcal{F}\longrightarrow
+\Pro(\mathcal{U}){\quoi}.\tag{9.6.3}
+\end{equation*}\etiquette[9.6.3]{IV.eq9.6.3}
+The functor $\sigma$ is determined, up to unique isomorphism, by
+the property of commuting with small filtered projective limits
+and of extending the functor $\sigma_\circ$. On the other hand, for a
+given functor \eqhyperref[IV.eq9.6.3]{9.6.3} to be isomorphic to a pro-adjoint, it
+is obviously necessary and sufficient that for every object $X$ of
+$\mathcal{U}$, the contravariant functor
+$$
+Y\longmapsto \Hom_{\Pro(\mathcal{U})}(\sigma_{\circ}(Y),X)
+$$
+on\pageoriginale $\mathcal{F}$ be representable, or equivalently, that
+it be a sheaf on $\mathcal{F}$ for the canonical topology
+(\hyperref[IV.theo1.2]{1.2} iii)). One sees at once that this
+also means that the opposite functor
+\begin{equation*}
+\sigma_{\circ}^{\circ}:\mathcal{F}^{\circ}\longrightarrow
+\Pro(\mathcal{U})^{\circ}\subset
+\check{\mathcal{U}}=\Hhom(\mathcal{U},(\Ens))\tag{9.6.4}
+\end{equation*}\etiquette[9.6.4]{IV.eq9.6.4}
+is a \emph{sheaf} on $\mathcal{F}$ with values in
+$\Pro(\mathcal{U})^{\circ}$ (\hyperrefext[II][II.def6.1]{6.1}). Thus, \emph{the
+datum of a gluing functor} \eqhyperref[IV.eq9.6.1]{9.6.1} \emph{is
+also equivalent} (up to isomorphism) \emph{to that of a sheaf on
+$\mathcal{F}$ with values in} $\Pro(\mathcal{U})^{\circ}$. The
+sheaf thus associated with a gluing functor (or with a
+situation $(E,U,\mathcal{F})$ as in (\hyperref[IV.subsec9.3]{9.3}) % source misprint: closing parenthesis of "(ou à une situation ..." missing
+is called the \emph{gluing sheaf} associated with the
+gluing functor $\rho$ under consideration (\resp with the open $U$ of the topos $E$).
+
+\begin{enonce*}[remark]{Exercise 9.6.5}\etiquette[9.6.5]{IV.exer9.6.5}
+Make \hyperref[IV.theo9.5.4]{9.5.4} precise as a statement of 2-equivalence of
+2-categories, between the 2-category formed by the pairs $(E,U)$ of a
+topos $E$ and an open $U$ of it, and the 2-category formed by the
+triples $(\mathcal{U},\mathcal{F},\rho)$ of topoi $\mathcal{U}$,
+$\mathcal{F}$ and a gluing functor
+$\rho:\mathcal{U}\rightarrow \mathcal{F}$ (the explicit description
+of the 2-categories in question being left to the reader). Give
+a variant of this statement involving the 2-category of
+triples $(\mathcal{U},\mathcal{F}, \phi)$, where $\phi$ is now
+a sheaf on $\mathcal{F}$ with values in
+$\Pro(\mathcal{U})^{\circ}$.
+\end{enonce*}

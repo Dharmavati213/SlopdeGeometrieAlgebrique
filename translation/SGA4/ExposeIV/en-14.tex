@@ -1,0 +1,737 @@
+\subsection{Points of a glued topos}\etiquette[9.7]{IV.subsec9.7}
+
+\subsubsection{}\etiquette[9.7.1]{IV.subsec9.7.1}
+Let $C$ be a category, and
+$$
+u:D'\longrightarrow C\quav v:D''\longrightarrow C
+$$
+two fully faithful functors, such that the essential images
+$C'$, $C''$ of $u$ and of $v$ are such that
+$$
+\Ob C'\cap \Ob C''=\phi\quav \Ob C'\cup \Ob C''=\Ob C{\quoi}.
+$$
+Suppose moreover that
+$$
+X'\in \Ob C'\quav X''\in \Ob C''\Rightarrow
+\Hom(X'',X')=\phi{\quoi},
+$$
+or, what amounts to the same, that one has
+$$
+\Hom(v(A''), u(A'))=\phi\mbox{ for } A'\in \Ob D', A''\in \Ob
+D''{\quoi}.
+$$
+It is then immediate that the category $C$ can be reconstructed, up
+to canonical\pageoriginale isomorphism, from the knowledge of the
+categories $C'$ and $C''$ and of the functor
+$$
+(X',X'')\longmapsto \Hom(X',X''):{C'}^{\circ}\times
+C''\longrightarrow (\Ens){\quoi};
+$$
+likewise, $C$ can be reconstructed up to equivalence (the latter
+defined up to unique isomorphism) from the knowledge of $D'$, $D''$
+and of the functor
+$$
+(A',A'')\longmapsto \Hom(u(A'), v(A'')):{D'}^{\circ}\times
+D''\longrightarrow (\Ens){\quoi}.
+$$
+This remark applies in particular to the situation described in
+the following proposition, and shows us that the category
+$\Ppoint(E)$ is determined, up to equivalence, by the knowledge
+of the categories $\Ppoint(\mathcal{U})$ and $\Ppoint(\mathcal{F})$ and
+of a certain functor
+$$
+\Ppoint(\mathcal{U})^{\circ}\times
+\Ppoint(\mathcal{F})\longrightarrow (\Ens)
+$$
+deduced from the gluing functor $\rho:\mathcal{U}\rightarrow
+\mathcal{F}$.
+
+\begin{enonce*}{Proposition 9.7.2}\etiquette[9.7.2]{IV.prop9.7.2}
+Let $E$ be a topos, $U$ an open of $E$, $\mathcal{U}=E_{/U}$ and
+$\mathcal{F}$ the closed subtopos of $E$ complementary to $U$.
+Consider the functors $p\mapsto p\circ j$ and $q\mapsto q\circ i$
+induced by the inclusion morphisms $j:\mathcal{U}\rightarrow E$
+and $i:\mathcal{F} \rightarrow E$:
+\begin{equation*}
+u:\Ppoint(\mathcal{U})\longrightarrow \Ppoint(E),\quad
+v:\Ppoint(\mathcal{F})\longrightarrow
+\Ppoint(E){\quoi}.\tag{9.7.2.1}
+\end{equation*}\etiquette[9.7.2.1]{IV.eq9.7.2.1}
+Then the following holds:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The preceding functors $u$ and $v$ are fully faithful, and
+every point of $E$ belongs to the essential image of one or
+the other of the functors $u$ and $v$, exclusively.
+
+\item Let $p$ and $q$ be two points of $E$, such that $p$ (\resp $q$)
+belongs to the essential image of $u$ (\resp of $v$). Then one has
+\begin{equation*}
+\Hom(q,p)=\phi{\quoi}.\tag{9.7.2.2}
+\end{equation*}\etiquette[9.7.2.2]{IV.eq9.7.2.2}
+
+\item Let $p$ (\resp $q$) be a point of $\mathcal{U}$ (\resp $\mathcal{F}$). One
+then has an isomorphism, functorial in $(q,p)$:
+\begin{equation*}
+\Hom(u(p),v(q))\simeq \Hom(\Pro(\rho)(p),q)\simeq
+\Hom(p,\sigma(q)){\quoi},\tag{9.7.2.3}
+\end{equation*}\etiquette[9.7.2.3]{IV.eq9.7.2.3}
+where
+$$
+\sigma:\Pro(\mathcal{F})\longrightarrow \Pro(\mathcal{U})
+$$
+is the functor $\eqhyperref[IV.eq9.6.2]{9.6.2}$ pro-adjoint to the
+gluing functor $\rho:\mathcal{U}\rightarrow \mathcal{F}$, and where
+$$
+\rho:\mathcal{U}\longrightarrow \mathcal{F}{\quoi}, % source misprint: the display of rho is repeated after "and where", as printed
+$$
+one\pageoriginale has identified (up to equivalence) the categories
+$\Ppoint(\mathcal{U})$, $\Ppoint(\mathcal{F})$ with full subcategories
+of $\Pro(\mathcal{U})$, $\Pro(\mathcal{F})$ respectively
+(\hyperref[IV.subsubsec6.8.5]{6.8.5}).
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The full faithfulness of $u$ and $v$ is known (\hyperref[IV.prop9.1.4]{9.1.4}). The
+assertion on the essential images of $u$, $v$ follows from the criteria
+\hyperref[IV.subsubsec9.2.5]{9.2.5} and \hyperref[IV.prop9.2.4]{9.2.4} for a point
+$P\rightarrow E$ to factor up to isomorphism through $\mathcal{U}$
+\resp $\mathcal{F}$, taking into account the fact that the punctual topos $P$
+has only two opens, namely the initial object and the final object of
+$P$.
+
+\item Taking a) into account, the assertion means that if the point
+$p:P\rightarrow E$ factors through $\mathcal{U}$, the same holds
+for every point $p':P\rightarrow E$ such that $\Hom(p',p)\neq \phi$. Now
+if $\alpha :p'\rightarrow p$, it induces
+$p^{\ast}(e_{\mathcal{U}})\rightarrow {p'}^{\ast}(e_{\mathcal{U}})$, and
+then $p^{\ast}(e_{\mathcal{U}})=e_p$ implies
+${p'}^{\ast}(e_{\mathcal{U}})=e_p$, \cqfd
+
+\item Thanks to lemma \hyperref[IV.lem9.7.2.4]{9.7.2.4} below, applied to the inclusions
+$j:\mathcal{U}\rightarrow E$ and $i:\mathcal{F}\rightarrow E$, one has
+a diagram of functors commutative up to canonical
+isomorphisms
+\[
+\xymatrix@C=2cm@R=.55cm@M=.18cm{ \Point(\Uu) \ar@{^{(}->}[d]
+\ar[r]^{u}& \Point(E) \ar@{^{(}->}[d]&
+\Point(\Gg) \ar@{^{(}->}[d] \ar[l]_{v}\\
+\Pro(\Uu) \ar[r]^{\Pro(j_{\ast})}  & \Pro(E)   & \Pro(\Gg)
+\ar[l]_{\Pro(i_{\ast})} , } % source misprint: \Gg (calligraphic G) for the closed subtopos \mathcal{F}, as printed
+\]
+where the vertical arrows denote the canonical fully faithful functors
+(\hyperref[IV.subsubsec6.8.5]{6.8.5}). On the other hand, since $i_{\ast}$
+admits a left adjoint $i^{\ast}$, $\Pro(i_{\ast})$ admits a
+left adjoint $\Pro(i^{\ast})$ \ref{I.subsubsec8.11.5}, and one finally obtains
+functorial isomorphisms % source misprint: in the display below the sign \simeq is missing at the start of the second and third lines, as printed
+\begin{align*}
+\Hom(u(p),v(q)) \simeq & \Hom_{\Pro(E)}(\Pro(j_{\ast})(p),
+\Pro(i_{\ast})(q))\\
+& \Hom_{\Pro(\mathcal{F})}(\Pro(i^{\ast})(\Pro(j_{\ast})(p)),q)\\
+& \Hom_{\Pro(\mathcal{F})}(\Pro(i^{\ast}j_{\ast})(p),q),
+\end{align*}
+which is none other than the first formula (9.7.2.3), the second
+then being trivial by definition of $\sigma$ as pro-adjoint of
+$\rho$. This therefore proves \hyperref[IV.prop9.7.2]{9.7.2}, modulo the
+\end{enumerate}
+
+\begin{enonce*}{Lemma 9.7.2.4}\etiquette[9.7.2.4]{IV.lem9.7.2.4}
+Let $f:F\rightarrow E$ be a morphism of topoi. Then the diagram of
+functors
+\[\vcenter{
+\xymatrix@C=2cm@R=.5cm{
+  \Point(F)\ar[r]^{p \mapsto f \circ p} \ar[d] & \Point(E)\ar[d]\\
+\Pro(F) \ar[r]^{\Pro(f_{\ast})}     & \Pro(E) }}\leqno{(9.7.2.4.1)}
+\]\etiquette[9.7.2.4.1]{IV.eq9.7.2.4.1}
+is\pageoriginale commutative up to canonical isomorphism (the
+vertical arrows denoting the fully faithful functors
+$\hyperref[IV.subsubsec6.8.5]{6.8.5}$).
+\end{enonce*}
+
+The verification is immediate from the definitions, and is left
+to the reader.
+
+\begin{enonce*}{Corollary 9.7.3}\etiquette[9.7.3]{IV.cor9.7.3}
+Let $E$ be a topos admitting enough points, then the same holds
+for every closed subtopos $\mathcal{F}$ of $E$. More precisely,
+if $(p_i)_{i\in I}$ is a conservative family of points of $E$,
+then the family of points of $\mathcal{F}$ defined by the
+subfamily $(p_i)_{i\in J}$ formed by the $p_i$ that come from
+points of $\mathcal{F}$ is conservative. (Compare
+$\hyperref[IV.cor6.7.3]{6.7.3}$, $\hyperref[IV.rem6.7.4]{6.7.4}$.)
+\end{enonce*}
+
+Indeed, let $f:X\rightarrow Y$ be an arrow of $\mathcal{F}$
+transformed into an isomorphism by the fiber functors associated with
+the points of $\mathcal{F}$ under consideration. Since $i^{\ast}i_{\ast}\simeq
+\id_{\mathcal{F}}$, one sees that $i_{\ast}(f):i_{\ast}(X)\rightarrow
+i_{\ast}(Y)$ is transformed into an isomorphism by the fiber functors
+associated with the $p_i$ with $i\in J$; the same holds for the $p_i$
+with $i\in I-J$, \ie coming from points of $U$, since
+$j^{\ast}i_{\ast}$ is the constant functor with value the final object.
+Hence $i_{\ast}(f)$ is an isomorphism, hence so is $f\simeq
+i^{\ast}i_{\ast}(f)$, \cqfd
+
+\begin{enonce*}[remark]{Remark 9.7.4}\etiquette[9.7.4]{IV.rem9.7.4}
+If $E$ is a topos having enough points, it is clear that an open
+$U$ of $E$ is determined when one knows the full subcategory
+of $\Ppoint(E)$ that is the essential image of $\Ppoint(E_{/U})$; in fact, if
+$C$ is a full subcategory of $\Ppoint(E)$ defining a
+conservative family of points of $E$, it even suffices to know
+the subcategory $C_{/U}$ of the elements of $C$ belonging to the essential
+image of $\Ppoint(U)$. From this and from \hyperref[IV.prop9.7.2]{9.7.2} a) it
+follows that a closed subtopos $\mathcal{F}$ of $E$ is determined
+when one knows the essential image of $\Ppoint(\mathcal{F})$ in
+$\Ppoint(E)$, or even only the intersection of the latter with $C$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.7.5}\etiquette[9.7.5]{IV.exer9.7.5}
+Let $E$ be a topos. For every subtopos $F$ of $E$, let $P(F)$ be the
+subset of $\Point(E)$ formed by the isomorphism classes of
+points of $E$ that factor through $F$. Thus, $P(F)$ is
+homeomorphic to $\Point(F)$ (\hyperref[IV.exer9.1.8]{9.1.8} c)). Show that if
+$F$ is an open (\resp closed, \resp locally closed
+(\hyperref[IV.exer9.4.9]{9.4.9})) subtopos of $E$, then $P(F)$ is an
+open\pageoriginale (\resp closed, \resp. locally closed) subset of % source misprint: "\resp." (doubled period after resp.), as printed
+$\Point(E)$. Show that when $E$ has enough points, the same
+is true of every locally closed subtopos of $E$, and the map
+$F\mapsto P(F)$ induces a bijection between the set of
+open (\resp closed, \resp locally closed) subtopoi of $E$ and
+the set of open (\resp closed, \resp locally
+closed) subsets of $\Point(E)$. Generalize the
+preceding considerations
+to the case where one replaces $\Point(E)$ by any subspace $X$
+of $\Point(E)$ corresponding to a conservative family of points of
+$E$.
+\end{enonce*}
+
+\subsection{Complements on certain topoi related to topological spaces}\etiquette[9.8]{IV.subsec9.8}
+
+We indicate in this number some complements, which will be
+given in the form of exercises. The reader is advised to
+go through them, in order to become accustomed to the point of view of
+topoi in various situations of classical type.
+
+\begin{enonce*}[remark]{Exercise 9.8.1}\etiquette[9.8.1]{IV.exer9.8.1}
+(\emph{Descent of sheaves on a topological space.})
+
+Let $f:X\rightarrow Y$ be a continuous map of topological spaces
+$\in 𝒰$, whence a functor
+$$
+f^{\ast}:\Top(Y)\longrightarrow \Top(X){\quoi}.
+$$
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item $f^{\ast}$ is faithful.
+
+\item $f^{\ast}$ is conservative.
+
+\item $f(X)$ is a very dense subset (EGA IV 10.1.3) of $Y$.
+\end{enumerate}
+For this it suffices that $f$ or $f_{\sob}$ be surjective. Give an
+example where $f^{\ast}$ is faithful and where $f=f_{\sob}$ is not
+surjective (take $X$ discrete, $f$ injective, $f(X)=$ set of
+closed points of $Y$, $Y$ a non-discrete noetherian topological
+space). Give an example where $f_{\sob}$ is surjective but not
+$f$, another where $f$ is surjective but not $f_{\sob}$.
+
+\item Suppose $f(X)$ very dense in $Y$, and its topology the quotient
+of that of $X$. Prove that the arrow $f$ of $(\Esp)$ is a
+descent morphism for the fibered category of sheaves
+of sets on variable spaces, \ie that the functor
+$f^{\ast}$ induces a \emph{fully faithful}\pageoriginale functor
+from the category $\Top(Y)$ into the category of objects of $\Top(X)$
+endowed with a descent datum relative to $f:X\rightarrow Y$. Reduce
+to the case $f$ surjective, and imitate the reasoning of VIII 9.1
+given in the context of the étale topologies of schemes.) Give a % source misprint: closing parenthesis with no opening one, as printed
+converse.
+
+\item Suppose that $f(X)$ is very dense in $Y$, that its topology
+is the quotient of that of $X$, and that the fibers of $f$ are
+connected. Prove that the functor $f^{\ast}$ is fully faithful.
+(Imitate the reasoning of \SGA 1 IX 3.4.) Give a converse,
+at least if the points of $Y$ are closed.
+
+\item Suppose that $Y$ is a union of opens $Y_i$ over
+which $X$ admits sections. Prove that then $f$ is an
+\emph{effective descent morphism} for the fibered category of
+sheaves of sets on variable topological spaces, \ie
+that the functor considered in $c$) is even an equivalence of % source misprint: "c)" where the functor of b) (into descent data) is meant, as printed
+categories.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.8.2}\etiquette[9.8.2]{IV.exer9.8.2}
+(\emph{Quotient topoi of topological spaces. Topological
+étendues.})
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let
+\[
+\xymatrix@C=1.5cm@R=1.5cm@M=.2cm{
+X_2 \ar@<6pt>[r] \ar@<-1.5pt>[r] \ar@<-8pt>[r]& X_1 \ar@<2pt>[r]^{p_1} \ar@<-4pt>[r]_{p_2}& X_0\\
+}\leqno{(9.8.5.1)} % source misprint: tag (9.8.5.1) for (9.8.2.1), as printed
+\]\etiquette[9.8.2.1]{IV.eq9.8.2.1}
+be a semi-simplicial object truncated at order 2 of the category
+$(\Esp)$ of topological spaces $\in 𝒰$, whence, by the
+inverse image functors, a diagram of categories of sheaves
+\[
+\xymatrix@M=.2cm@C=1.25cm{
+  \Top(X_0) \ar@<2pt>[r]^{p_1^{\ast}} \ar@<-2pt>[r]_{p_2^{\ast}}&
+  \Top(X_1) \ar@<-5pt>[r] \ar[r] \ar@<5pt>[r]& \Top(X_2),
+}
+\]
+(more precisely, one has a cofibered category over the
+category of standard simplices $\Delta_{n}$, $0\leq n\leq 2$).
+Show that the category $\varprojlim$ of this diagram (\ie the
+category of sheaves of sets on $X_0$ \emph{endowed} with a
+descent datum relative to the diagram \hyperref[IV.eq9.8.2.1]{9.8.2.1}, \ie with an
+isomorphism $p^{\ast}_1(F)\simeq p^{\ast}_2(F)$ such that\ldots) is
+a $𝒰$-topos $T$. (For a more general statement of stability
+of topoi under $\varprojlim$ operations, \cf \hyperrefext[VI][VI.sec8]{8} Define a morphism % source misprint: the parenthesis opened at "(For a more general" is not closed, as printed
+of topoi $q:\Top(X_0)\rightarrow T$, and prove that for every
+$𝒰$-topos\pageoriginale $E$, $\Hhomtop(T,E)$ is
+equivalent via $q^{\ast}$ to the category $\varprojlim$ of the following
+diagram of categories, deduced from (9.8.2.1):
+\[
+\xymatrix@M=.2cm{ \Hhomtop(\Top(X_o),E)\ar@<2pt>[r] \ar@<-4pt>[r]& % source misprint: X_o (letter o) for X_0, as printed
+\Hhomtop(\Top(X_1),E)\ar[r]\ar@<6pt>[r]\ar@<-6pt>[r]&
+\Hhomtop(\Top(X_2),E). }
+\]
+\item In particular, let $R$ be an equivalence relation in an
+object $X$ of $(\Esp)$, \ie (\hyperrefext[I][I.sec10.9]{10.9}) a subobject $R$ of
+$X\times X$ (N.B. the inclusion $R\hookrightarrow X\times X$ is
+continuous, but the topology of $R$ is not necessarily induced
+by that of $X\times X$), such that for every object $Y$ of $(\Esp)$,
+$\Hom(Y,R)$ is the graph of an equivalence relation in
+$\Hom(Y,X)$. One deduces from it a diagram of the form (9.8.2.1), with
+$X_0=X$, $X_1=R$, $X_2=\fprod{(R,p_2)}{R,p_1}{X}$, where $p_1$, $p_2$
+are the two projections of $R$ into $X$, whence a topos, which one
+will denote $\Top(X)/R$, or even $\Top(X/R)$, or indeed $X/R$, by abuse of
+notation, and which plays the role of a quotient of $X$ by $R$, in a
+sense made precise by a). Suppose that the topology of $R$ is induced
+by that of $X\times X$, and that, denoting by $X/R$ the ordinary
+quotient topological space, $X$ admits sections locally
+over $X/R$, prove that then $T$ is equivalent to $\Top(X/R)$.
+(Use \hyperref[IV.exer9.8.1]{9.8.1} d)).
+
+\item Let $H\rightarrow X$ be an injective morphism of topological
+groups, \ie a monomorphism of group objects in $(\Esp)$,
+and let $R$ be the equivalence relation that it defines in $X$, \ie
+$R=H\times X$, with $p_1=\pr_1$ and $p_2$ defined by the action of $H$
+on $X$ via left translations. Show that for the topology
+of $R$ to be induced by that of $X\times X$, it is necessary and
+sufficient that the topology of $H$ be induced by that of $X$. Give
+examples where this condition is not fulfilled, and where the ordinary
+quotient topology of $X/H$ is the coarse topology, with a)
+$H=\mathbb{Z}\times \mathbb{Z}$, $X=\mathbb{R}$, and b) $H=\mathbb{R}$,
+$X=\mathbb{T}\times \mathbb{T}$, with
+$\mathbb{T}=\mathbb{R}/\mathbb{Z}$, (``geodesics of the torus''). Prove that the two topoi obtained are equivalent and are
+not equivalent to $\Top(X/H)$ (which is a final topos
+(\hyperref[IV.subsec2.2]{2.2}), nor to any topos of the form $\Top(Y)$).
+
+\item Let $G$ be a topological group acting on a topological space
+$X$, whence in a well-known way a semi-simplicial object
+\[
+\xymatrix@M=.2cm{ ... G\times G \times X
+\ar@<6pt>[r]\ar@<-1.5pt>[r]\ar@<-8pt>[r] &
+  G\times X \ar@<3pt>[r] \ar@<-4pt>[r] & X.
+}
+\]
+Show\pageoriginale that the topos $T$ deduced from it by virtue of
+a) can be identified with the category of spaces $X'$ with group
+of operators
+$G$ over $X$, such that $X'\rightarrow X$ is a local homeomorphism
+(compatible with the action of $G$). In particular, when $G$ is
+discrete, one recovers the topos $\Top(X,G)$ of \hyperref[IV.subsec2.3]{2.3}.
+
+The preceding considerations justify the notation $\Top(X)/G$,
+or indeed $\Top(X/G)$ or even simply $X/G$, for the preceding topos
+$T$. One should be careful, however, that when $G$ is a
+discrete group (to fix ideas) acting \emph{properly} on $X$, so
+that the ordinary quotient space $X/G$ has fairly
+reasonable properties, the natural morphism of topoi $T\rightarrow
+\Top(X/G)$ deduced from the universal characterization a) of $T$ is
+an equivalence of topoi only if $G$ acts freely, \ie without fixed
+points, \ie when $G\times X\rightarrow X\times X$ is a
+monomorphism; hence in the case of a ``pre-equivalence
+relation'' (or ``groupoid'' in the sense of (\SGA 3 V 1) which is not an % source misprint: the parenthesis opened at "(or ``groupoid''" is not closed, as printed
+equivalence relation, the notion of passage to the quotient in the sense of
+topoi (or ``fine passage to the quotient'') does not correspond in
+general (via the correspondence $X\rightarrow \Top(Y)$) to the usual % source misprint: $X\rightarrow \Top(Y)$ for the correspondence $X\mapsto \Top(X)$
+topological passage to the quotient.
+
+\item Let $T$ be a $𝒰$-topos. Show that the following conditions
+are equivalent:
+\begin{itemize}
+\item[(i)] There exists a family $(S_i)_{i\in I}$ of objects of $T$
+covering the final object of $E$, such that for every $i\in I$, the % source misprint: final object of $E$ for that of $T$
+induced topos $T_{/S_1}$ is equivalent to a topos of the form % source misprint: $T_{/S_1}$ for $T_{/S_i}$
+$\Top(X)$, with $X\in(\Esp)$.
+
+\item[${\rm (i')}$] There exists an $S\in \Ob E$ covering the final object % source misprint: $\Ob E$ for $\Ob T$
+such that the induced topos $T_{/S}$ is equivalent to a topos of the
+form $\Top(X)$.
+
+\item[(ii)] There exist a topological space $X$ and a pre-equivalence
+relation $R$ in $X$ (in the sense of the category $(\Esp)$) which
+is \emph{étale} (\ie such that $p_1:R\rightarrow X$ is a
+local homeomorphism), such that $T$ is equivalent to $\Top(X/R)$, where the
+notation is that of b).
+\end{itemize}
+
+One\pageoriginale will then say that the topos $T$ is \emph{locally a
+topological space,} or also that $T$ is a \emph{topological
+étendue} (or simply an \emph{étendue,} if no confusion
+is to be feared).
+
+\item Show that the topos $T$ constructed in a) has enough
+points, and more precisely, that it admits a conservative family of
+points parametrized by the (small) set $X_0$. In particular,
+every étendue has a small conservative family of points, hence has
+enough points. When an étendue $T$ is realized in the
+form $\Top(X/R)$ as in e) ii), prove that every point of $T$
+is isomorphic to the image of a point of $\Top(X)$, hence is defined by
+an ordinary point of $X_{\sob}$ (or also of $X$, when $X$ is
+sober).
+
+\item Show that the topos $\Top(X/G)$ of \hyperref[IV.subsec2.3]{2.3} is an
+étendue. (Use its description d) or \hyperref[IV.exer7.1.10]{7.1.10} c).)
+Show that for every $x\in X$, the monoid of endomorphisms of the
+point of $\Top(X,G)=\Top(X)/G$ defined by $x$ is canonically
+isomorphic to the stabilizer $G_x$ of $x$. In particular, the
+points of an étendue can have nontrivial automorphism
+groups. Determine $\Ppoint(J)$ for the étendue $T$ defined by an % source misprint: $\Ppoint(J)$ for $\Ppoint(T)$
+étale pre-equivalence relation in a space $X$, and show that
+every endomorphism of a point of $T$ is an automorphism.
+
+\item Let $T$ be a topos. Show that the following conditions are
+equivalent:
+\begin{itemize}
+\item[i)] For every point $p$ of $T$, every endomorphism of $p$
+(\resp every automorphism of $p$) is the identity.
+
+\item[ii)] For every topos $S$ having enough points, and every
+morphism of topoi $f:S\rightarrow T$, every endomorphism of $f$
+(\resp every automorphism of $f$) is the identity.
+\end{itemize}
+Show likewise that the following conditions are equivalent:
+\begin{itemize}
+\item[${\rm i')}$] For two points $p$, $q$ of $T$, there exists at
+most one morphism from $p$ to $q$.
+
+\item[${\rm ii')}$] For two morphisms $f$, $g:S\rightrightarrows
+T$ from a topos $S$ having enough\pageoriginale points into
+$T$, there exists at most one morphism from $f$ to $g$.
+\end{itemize}
+
+When these last conditions are satisfied, one says that the topos
+$T$ is \emph{punctually rigid,} or simply \emph{rigid}.
+Show that if $X$ is a topological space endowed with an étale
+pre-equivalence relation $R$, the quotient étendue $T=\Top(X)/R$ is rigid
+if and only if $R$ is an equivalence relation.
+
+\item Let $(X,G)$ be a topological space with a discrete group of operators,
+$H$ a normal subgroup of $G$ such that the induced action of
+$H$ on $X$ is proper and free, and let $X'=X/H$, $G'=G/H$, so
+that $G'$ acts on $X'$ in an evident way. Prove that the
+morphism of topoi
+$$
+\Top(X,G)\longrightarrow \Top(X',G')
+$$
+induced by the canonical morphism $(X,G)\rightarrow (X',G')$
+of spaces with operators (\hyperref[IV.subsubsec4.1.2]{4.1.2}) is an equivalence
+of topoi.
+
+Show that the set of opens of the topos $\Top(X/G)$ can be identified
+with the set of opens of $X$ stable under the action of $G$, or
+also with the set of opens of the quotient topological space
+$X/G$. Conclude from this that $\Top(X/G)$ is connected if and only if
+every subset of $X$ that is at once open and closed and stable under
+the action of $G$ is empty or equal to $X$. When the connected
+components of $X$ are open, $\Top(X/G)$ is connected if and
+only if $G$ acts transitively on the set $\pi_0(X)$ of
+connected components of $X$; more generally $\pi_0(\Top(X/G))$
+(\hyperref[IV.exer8.7]{8.7} g)) is an essentially constant pro-set
+isomorphic to the quotient set $\pi_0(X)/G$.
+
+Show that when $X$ is locally connected and locally
+simply connected, and $T=\Top(X,G)$ connected, \ie $G$ transitive on
+$\pi_0(X)$, then among all the ways of realizing $T$ by
+means of a space with operators $(X',G')$ (\cf above for
+certain such ways), there is one, unique up to non-unique
+isomorphism, for which $X'$ is connected and simply
+connected. Show that the choice of such an $(X',G')$ amounts to the choice
+of a ``universal covering'' of the final object of $T$, and that
+$G'$ is isomorphic to the group $\pi_1(T)$ relative to this universal
+covering (\cf \hyperref[IV.exer2.7.5]{2.7.5}).
+
+\noindent (Hint:\pageoriginale show that giving an
+equivalence of $T$ with a $\Top(X,G)$ amounts to giving a
+$G_T$-torsor $P$ in $T$, and that if $(X,G)$ and $P$
+correspond to each other, one has a canonical equivalence $\Top(X)-T/P$). % source misprint: "-" for an equivalence sign between Top(X) and T/P, as printed
+
+Conclude from this a trivial proof of the last assertion
+of c). Characterize the topoi $T$ equivalent to topoi $\Top(X,G)$, where
+$G$ is a discrete group acting on a locally connected and locally
+simply connected topological space by permuting
+transitively the connected components, as being the connected,
+locally connected and locally simply connected étendues whose
+universal covering $P$ of the final object $e_T$ of $T$ is such
+that the induced topos $T_{/P}$ is equivalent to a topos of the form
+$\Top(X)$ (or, as one will simply say by abuse of language, $T_{/P}$
+``is'' a topological space).
+
+Give an example of an étendue, locally isomorphic to $\mathbb{R}$,
+which is connected and simply connected but which is not a topological
+space. (Take the universal covering of the line
+$\mathbb{R}$ with doubled origin.)
+
+\item A ringed topos $(T,{\Oo}_T)$ (\cf \S 11) is called a
+\emph{differentiable étendue} (\resp a \emph{real analytic
+étendue.} \resp a \emph{complex analytic étendue}) if there exist % source misprint: period for comma after "real analytic étendue", as printed
+objects $S_i$ of $T$ covering the final object, such that the induced
+ringed topos $(T_{/E}, {\Oo}_T/E)$ is equivalent to the ringed topos % source misprint: $E$ for $S_i$ (twice)
+defined by a differentiable manifold with its sheaf of
+real $C^{\infty}$ functions (\resp to the ringed topos defined by a
+real analytic space, \resp to the ringed topos defined by a
+complex analytic space). Give a constructive description of these
+ringed topoi, of the type of e) ii) (where one will take for $X$
+respectively a differentiable manifold, a complex analytic
+space or a real analytic space). Give examples of such
+ringed topoi that are not equivalent to ringed topoi
+associated with topological spaces, by taking up again the examples
+considered in c).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.8.3}\etiquette[9.8.3]{IV.exer9.8.3}
+(\emph{Topoi\pageoriginale associated with local equivalence relations
+and with foliations}) \footnote[1]{This exercise is given
+with all reservations, having been written up hastily and insufficiently
+checked. Mr. N. \textsc{Saavedra} has checked parts a) to
+e). The reader is kindly asked to communicate to us any
+observations he may have.}.
+
+Let $X$ be a topological space.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every open $U$ of $X$, let $\Quot(U)$ be the set of
+equivalence relations in $U$, and for an open $V\subset U$,
+consider the natural map $\Quot(U)\rightarrow \Quot(V)$,
+whence a presheaf $\Quot_X$ on $X$. Let $Q_X$ or simply $Q$ be
+the associated sheaf, and let $r$ be a section of $Q$ (``\emph{local equivalence relation on $X$}''). From the order
+relation on the set $\Quot(U)$ of equivalence relations on an
+open $U$ of $X$, deduce on the presheaf $\Quot$, and on the
+associated sheaf $Q$, an order structure, \ie a structure of
+presheaf \resp of sheaf with values in the category of
+ordered sets.
+
+\item Consider, for every equivalence relation $R$ on $X$, the
+section $\loc(R)$ of $Q$ that it defines. Let $E(r)$ be the set of
+equivalence relations on $X$ such that $\loc(R)$ is coarser
+than $r$, and let $\glob(r)$ be the equivalence relation that is the
+least upper bound of $E(r)$, (whose graph is the intersection of the graphs
+of the $R\in E(r)$). Let $(U_x)_{x\in X}$ be a family of open
+neighborhoods of the $x\in X$, and for every $x\in X$ let $R_x$ be an
+equivalence relation in $U_x$ whose germ at $x$ is $r_x$. For every
+family $𝒱$ of opens $V_x$ $(x\in X, x\in V_x\subset U_x)$,
+let $R_{𝒱}$ be the equivalence relation in $X$ generated
+by the family of relations $R_x| V_x$. Show that if
+$𝒱'\leq 𝒱$ (in an evident sense) one has
+$R_{𝒱'}\geq R_{𝒱}$, and that $\glob(r)$ is the
+least upper bound of the increasing filtered family of equivalence
+relations $R_{𝒱}$. Give an example where $\glob(r)$ is not
+in $E(r)$, \ie where there exists an $a\in X$ such that,
+for\pageoriginale every open neighborhood $W\subset U_a$ of $a$, there
+exist a $𝒱=(V_x)$ and two points $y$, $z$ of $W$ which are
+equivalent for $R_a$, but which are not equivalent for
+$R_{𝒱}$. Show that for every $R\in \Quot(X)$ one has
+$\glob\loc(R)\geq R$.
+
+\item One says that $r$ is a \emph{precoherent (\resp coherent) local
+equivalence relation} if $\glob(r)\in E(r)$ \ie
+$\loc(\glob(r))\leq r$ (\resp if for every open $U$ of $X$, the
+restriction of $r$ to $U$ is precoherent). One says that $r$ is
+globally coherent if it is coherent and if, moreover, $r=\loc
+\glob(r)$. One says that an equivalence relation $R$ on $X$ is
+\emph{locally coherent} if $r=\loc(R)$ is coherent,
+\emph{coherent} if moreover $R=\glob(r)$ \ie $R=\glob(\loc(R))$.
+Show that the \emph{locally}
+coherent equivalence relations $r$ on $X$ correspond one-to-one to the
+coherent equivalence relations $R$ on $X$, by $r\mapsto \glob(r)$ and
+$R\mapsto \loc(R)$;
+
+\item Show that for $r$ to be coherent it suffices that for every
+$a\in X$ and every open neighborhood $W'\subset U_a$ of $a$, there exist
+an open neighborhood $W\subset W'$ of $a$ such that every equivalence
+class of $R_a| W$ is contained in a connected component
+of an equivalence class of $R_a| W'$ (a fortiori, it suffices that
+there exist a fundamental family of open neighborhoods $W_a\subset
+U_a$ of $a$ such that the fibers of the induced equivalence
+relation $R_a| W_a$ are connected). (Hint: reduce to establishing the
+precoherence in the case where $r$ is defined by an $R\in
+\Quot(X)$, and note in this case that the fibers of the equivalence
+relations $R_{𝒱}$ are relatively open subsets
+- hence also relatively closed- of the fibers of $R$). Show that
+for a global equivalence relation $R$ to be coherent, it
+suffices that it be locally coherent and that its fibers be
+connected; prove that this condition is necessary if the fibers
+are closed. Give an example of an equivalence relation with
+connected and locally connected fibers, and which is not locally
+coherent (?).
+
+\item Let\pageoriginale $f:X'\rightarrow X$ be a continuous
+map. Define a natural homomorphism of presheaves
+$f_{\ast}(\Quot_{X'})\leftarrow \Quot_{X}$, inducing a
+homomorphism of sheaves $f_{\ast}(Q_{X'})\leftarrow Q_X$, whence
+$f^{\ast}(Q_X)\rightarrow Q_{X'}$. If $r$ is a local equivalence
+relation on $X$, one says that $f$ is a ``\emph{fiber map}'' for the local equivalence relation
+$r$ on $X$ if the inverse image of $r$ is the coarse local equivalence
+relation on $X'$. For every topological space $X'$, let
+$\Homfib_r(X',X)$ be the set of continuous maps from $X'$ to
+$X$ that are fiber maps relative to $r$. Show that
+for variable $X'$, one obtains a contravariant functor in $X'$.
+
+\item Suppose $r$ coherent. Show that the preceding functor is
+representable by a topological space $X^r$ over $X$.
+Show that the universal fiber map $\Phi:X^r\rightarrow X$
+is bijective, and that every $x\in X^r$ admits an open neighborhood $U$
+such that the map $U\rightarrow X$ induced by $\Phi$ is a
+homeomorphism of $U$ onto its image. Show that the connected
+components $X^r$ are open and correspond via the bijection % source misprint: "composantes connexes $X^r$" for "composantes connexes de $X^r$" ("of"), as printed
+$\Phi$ to the fibers of the equivalence relation $R=\glob(r)$. Give
+an example where the restriction of $\Phi$ to the connected components of
+$X^r$ does not induce homeomorphisms of these spaces with their
+images in $X$.
+
+\item The local equivalence relation $r$ is said to be \emph{open} if
+it is a section of the subsheaf $\Qouv_X$ of $Q$ coming from the
+subpresheaf $\Quotouv_X$ of $\Quot_X$ whose value at every
+open $U$ of $X$ is the set of \emph{open} equivalence relations
+of $U$. One will say that the local equivalence relation
+$r$ is \emph{strictly open} if it is coherent and open,
+or, what amounts to the same, if it is coherent and if for every
+open $U$ of $X$, $\glob(r| U)$ is an open equivalence relation
+in $U$. One says that the equivalence relation $R$ in $X$
+is \emph{strictly open} if it is coherent and if $\loc(R)$
+is a strictly open local equivalence relation. Prove
+that for $r$, assumed open, to be strictly open, it
+suffices that it satisfy\pageoriginale the condition considered
+in d); if $r$ is locally defined by an $R$ with closed fibers,
+then this condition is also necessary.
+
+\item Let $F$ be a sheaf of sets on $X$. For every open $U$
+of $X$, let $\Quot(U,F)$ be the set of pairs formed by an
+equivalence relation $R_U$ in $U$ and an equivalence
+relation $R_{F| U}$ in $F| U$ ($F$ being interpreted as an
+étalé space over $X$) such that the structure morphism $p:F|
+U\rightarrow U$ is compatible with the equivalence relations
+$R_U$, $R_{F| U}$, and that the corresponding diagram of topological
+spaces
+\[
+\xymatrix@C=2cm@R=1cm{
+F|U \ar[r]\ar[d] \ar[d]_{p}& (F|U)/R_{F|U} \ar[d]_{q}\\
+U   \ar[r]&  U/R_{U} }
+\]
+is cartesian with $q$ a local homeomorphism (so that $F| U$
+is identified with the inverse image of the sheaf $(F| U)/R_{F| U}$ on
+$U/R_U$). Show that the $\Quot(U,F)$ for variable $U$ define
+a presheaf on $X$, whose associated sheaf will be denoted $Q(F/X)$.
+Define a homomorphism of sheaves $Q(F/X)\rightarrow Q_X$. For
+a given section $r$ of $Q_X$, one calls $r$-\emph{structure} on
+the sheaf $F$ any section of $Q(F/X)$ over the given
+section $r$ of $Q_X$. Define the category $\Top(X/r)$ of
+$r$-sheaves on $X$, and define a conservative and faithful functor
+``forgetting the $r$-structure'' $\Top(X/r)\rightarrow \Top(X)$.
+Prove that in $\Top(X/r)$ finite projective limits and
+finite inductive limits are representable, and that the preceding
+functor commutes with the said limits. Conclude from this that in
+$\Top(X/r)$ finite sums are disjoint and universal and
+equivalence relations are universal effective. Prove that
+$\Top(X/r)$ admits a small generating family. Give an example
+with $r$ coherent, where $\Top(X/r)$ does not admit infinite direct
+sums (?), hence is not a topos.
+
+\item Let $f:X\rightarrow Y$ be a continuous map compatible with
+$R=\glob(r)$. Define a functor
+$$
+f^{\ast}_r:\Top(Y)\longrightarrow \Top(X/r)
+$$
+whose\pageoriginale composite with the inclusion functor
+$\Top(X/r)\rightarrow \Top(X)$ is $f^{\ast}$. Show that if $r$
+is globally coherent and strictly open (\ie if $R$ is
+strictly open and $r=\loc(R)$), and if $f$ is the canonical
+map $X\rightarrow Y=X/R$, then $f^{\ast}_r$ is an
+equivalence of categories, hence $\Top(X/r)$ is a
+$𝒰$-topos, and $\Top(X/r)\rightarrow \Top(X)$ is the
+inverse image functor of a morphism of topoi.
+
+\item Conclude from i) that if $r$ is strictly open, then
+$\Top(X/r)$ is a topos, and the inclusion functor
+$\Top(X/r)\rightarrow \Top(X)$ is the inverse image functor associated
+with a morphism of topoi
+$$
+p:\Top(X)\longrightarrow \Top(X/r){\quoi}.
+$$
+
+\item Define a functorial law for the topos $\Top(X/r)$ and the
+preceding morphism of topoi $p$, with respect to the pair $(X,r)$ of a
+topological space $X$ endowed with a strictly open local equivalence
+relation. Show that if $X'\rightarrow X$ is a
+local homeomorphism and if $r'$ is the inverse image of $r$ in $X'$, then the
+induced morphism $\Top(X'/r')\rightarrow \Top(X/r)$ is equivalent to
+a localization morphism $\Top(X/r)_{/E}\rightarrow \Top(X/r)$,
+where $E$ is an object of $\Top(X/r)$ (determined up to unique
+isomorphism). For $E$ to cover the final object of $\Top(X/r)$, it is
+necessary and sufficient that the saturation under $R=\glob(r)$ of the
+image of $X'$ in $X$ be equal to $X$.
+
+\item Deduce from k) that $\Top(X/r)$ is a \emph{rigid étendue}
+(\hyperref[IV.exer9.8.2]{9.8.2} h)). Show that if $X$ is sober the set of
+isomorphism
+     classes of points of $\Top(X/r)$ is homeomorphic, for its
+     canonical topology (\hyperref[IV.exer7.8]{7.8}), to the quotient topological space
+     $X/\glob(r)$, and that for two points of $\Top(X/r)$ coming
+     from points $x$ and $x'$ of $X$, there exists at most one morphism from
+     one to the other; there is in fact one if and only if
+     $x'$ and $x$ are equivalent mod $\glob(r)$ to points $x'_1$
+     and $x_1$ such that $x_1$ generizes $x'_1$.
+
+\item Study the canonical morphism of topoi $\Top(X)\rightarrow
+     \Top(X/r)$, noting\pageoriginale that for every object $U$ of
+     $\Top(X/r)$ such that the topos induced on $U$ ``is'' an
+     ordinary topological space, the induced morphism
+     $\Top(X)_{/p}\ast_{(U)}\rightarrow \Top(X/r)/U$ ``is'' a % source misprint: $\Top(X)_{/p}\ast_{(U)}$ for $\Top(X)_{/p^{\ast}(U)}$, as printed
+     continuous map of ordinary topological spaces
+     $X_U\rightarrow U$. Show that the fibers of the map
+     $X_U\rightarrow U$ are homeomorphic to connected components
+     of the space $X^r$ of $f$. % source misprint: "$f$" in math for the item f), as printed
+
+\item Let $X$ be a differentiable manifold endowed with a foliation, \ie
+     with a subsheaf $F$, locally a direct factor of the tangent
+     sheaf of $X$, stable under brackets. Define on $X$ a strictly open
+     local equivalence relation associated with the foliation,
+     and define on the quotient topos $T=\Top(X/r)$ a Ring that
+     makes it a \emph{differentiable étendue} (\hyperref[IV.exer9.8.2]{9.8.2} j)). Define an
+     equivalence between the category of locally free Modules on
+     the differentiable étendue $T$ (also called differentiable vector
+     bundles on $T$) and the category of locally
+     free Modules on $X$ endowed with a connection relative to the given
+     subbundle $F$ of the tangent bundle. Give variants in the
+     real analytic and complex analytic cases.
+\end{enumerate}
+\end{enonce*}

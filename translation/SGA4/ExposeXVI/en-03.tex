@@ -1,0 +1,592 @@
+\section{Comparison theorem for the cohomology of algebraic preschemes
+over $\CC$.}\etiquette[4]{XVI.sec4}
+
+Let $X$ be an algebraic scheme over $\Spec \CC$. We are going to
+compare the étale and classical sites on $X$, and we take up again the
+notation of \hyperrefext[XI][XI.sec4]{4}. The comparison theorem, which is the
+general form of \hyperrefext[XI][XI.thm4.4]{4.4}, is the following:
+
+\begin{enonce*}{Theorem 4.1}\etiquette[4.1]{XVI.thm4.1}
+Let $f:X\rightarrow S$ be a morphism of finite type of schemes
+locally of finite type over $\Spec \CC$, so that one has a
+commutative diagram of morphisms of sites
+$$
+\xymatrix@C=2cm@R=1.5cm{
+X_{\et}  \ar[d]_{f_{\et}}                   &   X_{\cl}
+\ar[l]_{\varepsilon} \ar[d]^{f_{\cl}} \\
+S_{\et}                    &   S_{\cl}\ar[l]_{\varepsilon}
+}
+$$
+Let\pageoriginale $F$ be a sheaf of sets (\resp of ind-finite
+groups, \resp abelian torsion sheaf) and suppose that one is in one
+of the following cases:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $f$ proper,
+
+\item $F$ constructible.
+\end{enumerate}
+Then the base change morphisms \hyperrefext[XII][XII.eq4.2]{4.2}
+\footnote[1]{In fact, we use the base change homomorphism under
+more general conditions than those considered in
+Exp. XII, where we had restricted ourselves to a \emph{cartesian} square of
+morphisms of \emph{preschemes}. The reader will easily convince himself that
+the definition extends verbatim to an \emph{essentially
+commutative} square of morphisms of \emph{sites}. For further developments
+on this subject, see the following exposé.}
+$$
+\varphi:\epsilon^{\ast}(R^{q}f_{\et\ast})F\longrightarrow
+(R^{q}f_{\cl\ast})\epsilon {}^{\ast}F
+$$
+are bijective for $q=0$ (\resp for $q=0$, $1$, \resp for $q\geq
+0$).
+\end{enonce*}
+
+Let us note that the Grauert-Remmert theorem (\hyperrefext[XI][XI.thm4.3]{4.3} (iii)) which we
+had used in the proof of \hyperrefext[XI][XI.thm4.4]{4.4}, is a special case
+of \hyperref[XVI.thm4.1]{4.1}.
+
+For\pageoriginale the proof, we first treat the case $f$
+proper. In this case, the result will be a consequence of GAGA and of the
+base change theorem for a proper morphism, by an
+elementary argument which could have appeared in Exp. XIV. To
+treat the general case, we shall use in addition resolution of
+singularities [1] and \hyperref[XVI.thm3.7]{3.7}.
+
+One may obviously assume $Y$, hence also $X$, of finite type over % source misprint: $Y$ for $S$
+$\CC$.
+
+\emph{Case $f$ proper.} We recall the following elementary facts:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The topological space $X_{\cl}$ is locally compact.
+
+\item If $f:X\rightarrow S$ is proper, then
+$f_{\cl}:X_{\cl}\rightarrow S_{\cl}$ is a \emph{proper} map
+of topological spaces.
+\end{enumerate}
+
+Indeed, (a) is trivial since locally $X_{\cl}$ is a closed subset
+of some $\CC^n$. For (b) one reduces by Chow's lemma to the
+case where $f$ is projective, this case being trivial.
+
+Let $F$ be a sheaf of sets (\resp\ldots) on $X_{\et}$.
+For the two morphisms $f_{\et}$ and $f_{\cl}$, the
+formation of the $R^{q}$ commutes with the formation of fibers (\hyperrefext[XII][XII.cor5.2]{5.2} and
+\cite{2} 4.11.1). It therefore suffices to verify the theorem fiber by fiber,
+at the closed points of $S_{\et}$.
+
+In the following lemma, we do not assume that $g$ is proper:
+
+\begin{enonce*}{Lemma 4.2}\etiquette[4.2]{XVI.lem4.2}
+Let\pageoriginale
+$$
+\xymatrix@=1.5cm{
+X  \ar[rd]_{g}& &\bar{X} \ar[ll]_{h}\ar[ld]^{\bar{g}}\\
+& S &
+}
+$$
+be a commutative diagram with $h$ proper, and let $U$ be an open of $X$
+such that $h$ induces an isomorphism of the open
+$\bar{U}=\fprod{U}{\bar{X}}{X}$ of $\bar{X}$ onto $U$. Let
+$j:U\rightarrow X$ and $\bar{j}:\bar{U}\rightarrow \bar{X}$ be the
+inclusions, $F$ a sheaf of sets (\resp\ldots) on $U$, and
+$\bar{F}$ the induced sheaf on $\bar{U}$. If theorem $4.1$ is
+true for $(\bar{g},\bar{j}_{!}\bar{F})$, it is also true for $(g,j_{!}F)$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. The theorem is true for % source misprint: $\bar{h}$ for $h$ in the next line
+$(\bar{h},\bar{j}_{!}\bar{F})$ because one is reduced to verifying it
+fiber by fiber, and one then has the following two cases: either the
+restriction of the sheaf to the fiber is zero, or the morphism $h$
+is an isomorphism. In both of these cases, the result is trivial. One
+finds that
+$$
+\epsilon^{\ast}j_{!}F\simeq \epsilon {}^{\ast}h_{\text{\rm
+et\,}\ast}(\bar{j}_{!}\bar{F})\simeq
+h_{\cl\ast}\epsilon^{\ast}(\bar{j}_{!}\bar{F})
+$$
+and
+$$
+(R^{q}h_{\text{\rm % source misprint: $(R^{q}f_{\cl\ast})_{\epsilon}{}^{\ast}$ for $(R^{q}h_{\cl\ast})\epsilon^{\ast}$
+et\,}\ast})\bar{j}_{!}\bar{F}=(R^{q}f_{\cl\ast})_{\epsilon}{}^{\ast}(\bar{j}_{!}\bar{F})=0\text{ if } q>0
+$$
+for the values of $q$ under consideration, hence that
+$$
+(R^{q}g_{\text{\rm et\,}\ast})j_{!}F\simeq (R^{q}\bar{g}_{\text{\rm
+et\,}\ast})\bar{j}_{!}\bar{F}
+$$
+and
+$$
+(R^{q}g_{\cl \ast})j_{!}F\simeq (R^{q}\bar{g}_{\cl
+\ast})\bar{j}_{!}\bar{F}{\quoi},
+$$
+whence 4.2.\pageoriginale
+
+\begin{enonce*}{Lemma 4.3}\etiquette[4.3]{XVI.lem4.3}
+To verify \hyperref[XVI.thm4.1]{4.1} for all data $(f,F)$ with $f$ proper,
+it suffices to do so in the case where one assumes moreover that $f$ is of
+relative dimension $\leq 1$ and $S=\Spec \CC$ is a point.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Induction on the relative dimension. Suppose
+the result known in relative dimension $<n$, and that $n>1$. As we
+have remarked, we can do the verification fiber by fiber,
+that is, we can assume that $S=\Spec \CC$ is a
+point, and hence $X$ of dimension $\leq n$. Moreover, we can
+assume $X$ reduced. Let $\varphi$ be a rational function on $X$
+which is not constant on any irreducible component of $X$, $U$ a
+dense open of $X$ on which $\varphi$ is defined, and
+$\bar{X}\subset X\times \PP^{1}$ the closure of the graph of the
+morphism $\varphi:U\rightarrow \EE^{1}$. One has a commutative
+diagram
+$$
+\xymatrix@R=1.5cm@C=1.5cm{
+&\bar{X}\ar[ld]_{h} \ar[rd]^{a} \ar[dd]^{\bar{g}}   &\\
+X  \ar[rd]_{g}  &                                  &\PP^1 \ar[ld]_{b}\\
+            & **[r]Y              =\Spec \CC& % source misprint: $Y$ for $S$
+}
+$$
+where the relative dimensions of $a$ and $b$ are $<n$. By the induction
+hypothesis, the theorem is true for $(a,.)$ and $(b,.)$, whence one
+concludes that it is also true for $(\bar{g},.)$. Indeed, this is
+trivial for $q=0$; if $F$ is an abelian torsion sheaf on
+$\bar{X}$, it follows\pageoriginale from the morphism of Leray
+spectral sequences
+$$
+\xymatrix{
+\varepsilon^{\ast}(R^{p}h_{\text{et}\ast})(R^{q}a_{\text{et}\ast})F \ar@{=>}[r] \ar[d]& % source misprint: $h$ for $b$
+\varepsilon^{\ast}(R^{p+q}\bar{g}_{\text{et}\ast})F  \ar[d]\\
+(R^{p}b_{\text{cl}\ast}(R^{q}{a_{\text{cl}\ast}}))
+\varepsilon^{\ast}F  \ar@{=>}[r] & (R^{p+q}\bar{g}_{\text{cl}\ast})\varepsilon^{\ast}F;
+}
+$$
+if finally $F$ is a sheaf of ind-finite groups on $\bar{X}$,
+note that since $\epsilon^{\ast}(R^{1}\bar{g}_{\text{\rm
+et\,}\ast})$ is an effaceable functor, it suffices to prove
+(taking into account the result for $q=0$) that
+$(R^{1}\bar{g}_{\cl\ast})\epsilon^{\ast}$ is also effaceable
+(\cf \hyperrefext[XII][XII.cor8.2]{8.2}), which follows from the exact sequence
+$$
+0\longrightarrow (R^{1}b_{\cl\ast})a_{\cl
+\ast}\epsilon^{\ast}F\longrightarrow (R^{1}\bar{g}_{\cl
+\ast})\epsilon^{\ast}F\longrightarrow b_{\cl \ast}(R^{1}a_{\cl
+\ast})\epsilon^{\ast}F{\quoi},
+$$
+and from the fact that $(R^{1}b_{\cl\ast})\epsilon^{\ast}$ and
+$(R^{1}a_{\cl\ast})\epsilon^{\ast}$ are effaceable thanks to
+the induction hypothesis.
+
+Now let $F$ be a sheaf of sets on $X$. One has
+$F\hookrightarrow h_{\text{\rm et\,}\ast}h_{\et}{}^{\ast}F=G$. By the exact sequence
+\begin{equation*}
+F\rightarrow G\rightrightarrows G\amalg_F G{\quoi},\tag{4.3.1}
+\end{equation*}\etiquette[4.3.1]{XVI.eq4.3.1}
+one reduces (for $q=0$) to proving \hyperref[XVI.thm4.1]{4.1} for $G$, hence for a
+sheaf of the form $h_{\text{\rm et\,}\ast}\bar{F}$. But for such a
+sheaf, the result will be a consequence of the theorem for
+$(\bar{g},.)$ and for $(h,.)$, and $h$ is of relative dimension $<n$,
+as one sees immediately.
+
+Let $F$ be an abelian torsion sheaf on $X$. One has the exact sequence
+\begin{equation*}
+0\longrightarrow j_{!}j^{\ast}F\longrightarrow F\longrightarrow
+i_{\ast}i^{\ast}F\longrightarrow 0{\quoi}.\tag{$\ast$}
+\end{equation*}
+Since $U$ is dense in $X$, one has $\dim Y\leq n$, hence \hyperref[XVI.thm4.1]{4.1} is % source misprint: $\dim Y\leq n$ for $\dim Y<n$
+true\pageoriginale for $(g|Y, i^{\ast}F)$, hence for
+$(g,i_{\ast}i^{\ast}F)$. It therefore suffices, thanks to the five lemma, to
+verify \hyperref[XVI.thm4.1]{4.1} for $(f,j_{!}j^{\ast}F)$, which follows from the theorem % source misprint: $(f,j_{!}j^{\ast}F)$ for $(g,j_{!}j^{\ast}F)$
+for $\bar{g}$ (\hyperref[XVI.lem4.2]{4.2}).
+
+Let $F$ be a sheaf of ind-finite groups on $X$. It suffices to
+prove that the functor $(R^{1}g_{\cl\ast})\epsilon^{\ast}$ is
+effaceable for the sheaf $F$, which follows from ($\ast$) and from
+the effaceability for $j_{!}j^{\ast}F$ and for $i_{\ast}i^{\ast}F$,
+\ie from the theorem for $(g,j_{!}j^{\ast}F)$ (\hyperref[XVI.lem4.2]{4.2}) and for
+$(g,i_{\ast}i^{\ast}F)$ (induction hypothesis), \cqfd
+
+\begin{enonce*}{Lemma 4.4}\etiquette[4.4]{XVI.lem4.4}
+To prove $(4.1)$ in the case where $f$ is proper, it suffices to
+prove this: let $X$ be a complete regular curve over $\Spec
+\CC$, and $F$ a constant and constructible sheaf of sets
+(\resp\ldots) on $X$. Then the morphisms
+$$
+H^{q}(X_{\et},F)\longrightarrow H^{q}(X_{\cl},F)
+$$
+are bijective for the values of $q$ under consideration.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Since it suffices to verify the theorem fiber
+by fiber, one is reduced by \hyperref[XVI.lem4.3]{4.3} to the case $X$ proper and of dimension
+$\leq 1$. The case of dimension $0$ is moreover trivial, and it
+follows from this that the theorem is true for a finite
+morphism. Since $f$ is proper, the cohomology of $X_{\et}$ and
+of $X_{\cl}$ commutes with inductive limits (\hyperrefext[VII][VII.prop3.3]{3.3}
+and [2], 4.12.1) and one is therefore reduced to the case $F$ constructible (\hyperrefext[IX][IX.prop2.9]{2.9} (iii)).
+
+One applies \hyperrefext[IX][IX.prop2.14]{2.14}. For a sheaf of sets, the exact sequence
+\eqhyperref[XVI.eq4.3.1]{4.3.1} and \hyperrefext[IX][IX.prop2.14]{2.14} show that one can take $F=\pi{}_{\ast}C$,
+where\pageoriginale $\pi:X'\rightarrow X$ is finite, $X'$ is normal, hence
+regular, and $C$ is a constant sheaf on $X'$. For an abelian torsion
+sheaf, one takes a resolution of $F$ by finite products
+of sheaves of the form $\pi_{\ast}C$ and one applies the spectral
+sequence of a resolution, and one again reduces to the case
+$F=\pi_{\ast}C$. For a sheaf of ind-finite groups, we recall
+that it suffices to prove the effaceability of
+$(R^{1}g_{\cl\ast})\epsilon^{\ast}$ for the sheaf $F$, hence for a
+sheaf $G$ into which one can embed $F$, hence one is again
+reduced to the case $F=\pi_{\ast}C$. Now it is clear by (\hyperrefext[VIII][VIII.prop5.5]{5.5} and \hyperrefext[VIII][VIII.rem5.8]{5.8})
+that one can now replace $X$ by $X'$, whence the lemma.
+
+To treat this last case, it obviously suffices (taking into account the
+cohomological dimension (\hyperrefext[IX][IX.cor5.7]{5.7})
+and \cite{2} 4.14.1)) to prove that for % source misprint: unbalanced closing parenthesis after 4.14.1
+a complete and regular curve one has
+\begin{itemize}
+\item[$(q=0)$:] $X$ connected and nonempty $\Leftrightarrow X_{\cl}$
+connected and nonempty.
+
+\item[$(q=1)$:] The base change morphism induces an
+equivalence between the category of étale coverings of $X$ and the
+category of finite analytic étale coverings of $X_{\cl}$.
+
+\item[$(q=2)$:] One has an isomorphism
+$\epsilon:H^{2}(X_{\et},𝛍_n)\xrightarrow{\sim}
+H^{2}(X_{\cl},𝛍_n)$.
+\end{itemize}
+
+Now the first two assertions follow immediately from GAGA. For
+the last one, let us note that one has $H^{2}(X_{\et},\GG_m)=0$ (\hyperrefext[IX][IX.eq4.5]{4.5})
+and similarly, denoting by $\Oo^{\ast}$ the sheaf of invertible holomorphic
+functions of $X_{\cl}$, $H^{2}(X_{\cl},\Oo^{\ast})=0$
+(this follows from the exact sequence
+$$
+0\longrightarrow \ZZ\longrightarrow \Oo\xrightarrow{\exp}
+\Oo^{\ast}\longrightarrow 0
+$$
+and\pageoriginale from the fact that $H^{2}(X_{\cl},\Oo)=H^{2}(X_{\et},\Oo_X)=0$ by GAGA). Consequently the Kummer exact sequence \hyperrefext[IX][IX.Thr3.2]{3.2}
+(\resp the exact sequence on $X_{\cl}$
+$$
+0\rightarrow 𝛍_n\rightarrow
+\Oo^{\ast}\xrightarrow{n}\Oo^{\ast}\rightarrow 0)
+$$
+gives
+\begin{align*}
+& H^{1}(X_{\et}, \GG_m)/n\xrightarrow{\sim}
+H^{2}(X_{\et},𝛍_n)\\
+(\resp & H^{1}(X_{\cl},\Oo^{\ast})/n\xrightarrow{\sim}
+H^{2}(X_{\cl},𝛍_n)){\quoi}.
+\end{align*}
+By GAGA, the canonical morphism
+$$
+H^{1}(X_{\et},\GG_m)=\Pic X\longrightarrow \Pic
+X_{\cl}=H^{1}(X_{\cl},\Oo^{\ast})
+$$
+is bijective, whence the result, which proves \hyperref[XVI.thm4.1]{4.1} in the case where $f$
+is proper.
+
+\medskip
+\noindent
+\emph{Case $F$ constructible}. The proof is by induction
+on $\dim X$. Suppose the result known if the dimension is $<n$, and
+let us prove it when the dimension of $X$ is $\leq n$.
+
+\begin{enonce*}{Lemma 4.5}\etiquette[4.5]{XVI.lem4.5}
+One may assume $f:X\rightarrow S$ is a dense open immersion and $F$
+constant.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. As in the proof of \hyperref[XVI.lem1.3]{1.3}, one can
+indeed assume $X$ and $S$ affine, hence $f$ quasi-projective. Then one
+applies the argument of \hyperref[XVI.lem4.4]{4.4} to reduce to the case
+$F=\pi_{\ast}C$, $\pi:X'\rightarrow X$ finite, and $C$ constant, whence, by
+replacing $X$ by $X'$, to\pageoriginale the case $F$ constant. 
+One can replace $X$ by $X_{\red}$. Let
+$$
+\xymatrix@=1.25cm{
+  X  \ar[rr]^{h}\ar[rd]_{f} &      &\bar{X} \ar[ld]^{\bar{f}}\\
+             &     S  &   
+}
+$$
+be a commutative diagram such that $\bar{X}$ is reduced, $\bar{f}$
+is projective, and $h$ is a dense open immersion. It
+suffices to verify the theorem for the two morphisms $h$, $\bar{f}$
+(\cf proof of \hyperref[XVI.lem4.3]{4.3}), hence for $h$ since $\bar{f}$ is proper, hence
+for a dense open immersion.
+
+\begin{enonce*}{Lemma 4.6}\etiquette[4.6]{XVI.lem4.6}
+One may moreover assume $S$ regular.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Let $S'\xrightarrow{h}S$ be a ``resolution
+of singularities of $S$'', \ie, a surjective, proper and
+birational morphism such that $S'$ is regular, and let
+$$
+\xymatrix@C=2cm@R=1.25cm{
+X'     \ar[r]^{f'} \ar[d]^{h'}&     S'\ar[d]^{h}\\
+X   \ar[r]^{f}  & S
+}
+$$
+be the cartesian diagram deduced from $h$.
+
+Let $F$ be a constant sheaf of sets on $X$. One has
+$F\hookrightarrow G=h'_{\ast}{h'}^{\ast}F$ and one deduces from this that it
+suffices (for $q=0$) to verify \hyperref[XVI.thm4.1]{4.1} for $G$ (\cf \eqhyperref[XVI.eq4.3.1]{4.3.1}),
+that is, for a sheaf of the form ${h'}_{\ast}F'$, where $F'$
+is constant on $X'$. Now one has a commutative diagram\pageoriginale
+(where the symbol ``et'' is omitted) % source misprint: in the diagram, $h_{\text{cl}\ast}\varepsilon^{\ast}f_{\ast}F'$ for $h_{\text{cl}\ast}\varepsilon^{\ast}f'_{\ast}F'$
+$$
+\xymatrix@C=2cm@R=1.5cm{
+\varepsilon^{\ast}f_{\ast} (h'_{\ast}F') = \varepsilon^{\ast}h_{\ast}f'_{\ast}F'  \ar[d]^{d}\ar[r]^(.6){a} & h_{\text{cl}\ast}
+	    \varepsilon^{\ast}f_{\ast}F' \ar[d]^{b}\\
+	    f_{\text{cl}\ast}\varepsilon^{\ast}(h'_{\ast}F')  \ar[r]^(.4){c} &
+	    f_{\text{cl}\ast} h'_{\text{cl}\ast}\varepsilon^{\ast}F' = h_{\text{cl}\ast}f'_{\text{cl}\ast}
+	    \varepsilon^{\ast}F',
+}
+$$
+and $a$, $c$ are bijective by the result for a proper
+morphism. To prove that $d$ is bijective, it suffices to prove
+that $b$ is, hence that
+$$
+\epsilon^{\ast}f'_{\ast}F'\xrightarrow{\sim}
+f'_{\cl\ast}\epsilon^{\ast}F'
+$$
+hence one is reduced to the case $S=S'$, hence $S$ regular.
+
+\noindent
+(Remark: we have used without mentioning it explicitly the
+finiteness theorem for a proper morphism \hyperrefext[XIV][XIV.thm1.1]{1.1}).
+
+Let $F$ be a constant abelian torsion sheaf on $X$. It suffices to
+treat the case $F=(\ZZ/n)_X$. Now the morphism $h'$ induces an
+isomorphism above a dense open $j:U\rightarrow X$ of $X$;
+let $j':U'\rightarrow X'$ be the open
+${h'}^{-1}(U)\xrightarrow{\sim}U$, and $Y=X-U$. One has $\dim Y<n$ because
+$U$ is dense, hence the theorem is true for
+$(f,(\ZZ/n)_Y)$. By the exact sequence
+$$
+0\longrightarrow j_{!}(\ZZ/n)_U\longrightarrow
+(\ZZ/n)_X\longrightarrow (\ZZ/n)_Y\longrightarrow 0
+$$
+and the five lemma, one reduces to proving the theorem for the
+sheaf $j_{!}(\ZZ/n)_U$ and the morphism $f$, hence by \hyperref[XVI.lem4.2]{4.2} to
+proving the theorem for $(hf', {j'_!}(\ZZ/n)_{U'})$. Now one
+has an exact sequence
+$$
+0\longrightarrow {j'_!}(\ZZ/n)_{U'}\longrightarrow
+(\ZZ/n)_{X'}\longrightarrow (\ZZ/n)_{Y'}\longrightarrow
+0{\quoi},
+$$
+and\pageoriginale the theorem is true for $(hf',(\ZZ/n)_{Y'})$
+by the induction hypothesis. It therefore suffices to prove the theorem
+for $(hf',(\ZZ/n)_{X'}$). But by the proper case, the theorem
+is true for $(h,.)$, and it follows, by the Leray spectral sequence
+for the pair of morphisms $h$, $f'$, that it suffices to prove it
+for $(f',\ZZ/n)$, whence the lemma in this case.
+
+Suppose finally that $F$ is a constant sheaf of finite
+groups. Let us recall that it suffices to prove that the functor
+$(R^{1}f_{\cl \ast})\epsilon^{\ast}(\cdot)$ is effaceable for $F$,
+hence for a $G$ into which one can embed $F$, hence for
+$G={h'_\ast}{h'}^{\ast}F$, that is, for a sheaf of the form
+${h'_\ast}F'$ where $F'$ is constant on $X'$. One has
+$$
+\epsilon^{\ast}({h'_\ast}F')\xrightarrow{\sim}h'_{\cl \ast}(\epsilon^{\ast}F')
+$$
+and
+$$
+0\longrightarrow
+(R^{1}f_{\cl\ast})h'_{\cl\ast}\epsilon^{\ast}(\cdot)\longrightarrow
+(R^{1}f_{\cl}h'_{\cl\ast})\epsilon^{\ast}(\cdot)=(R^{1}h_{\cl}f'_{\cl\ast})\epsilon^{\ast}(\cdot){\quoi},
+$$
+hence it suffices to prove the effaceability of this last functor
+for a constant sheaf. But one has the exact sequence
+$$
+0\longrightarrow (R^{1}h_{\cl \ast})f'_{\cl
+\ast}\epsilon^{\ast}(\cdot)\longrightarrow (R^{1}h_{\cl}f'_{\cl
+\ast})\epsilon^{\ast}(\cdot)\longrightarrow
+h_{\cl\ast}(R^{1}f'_{\cl\ast})\epsilon^{\ast}(\cdot){\quoi},
+$$
+and the first term is effaceable, say effaced by the Godement
+resolution (\hyperrefext[XII][XII.prop3.3]{3.3}), because $h$ is proper. It therefore suffices to
+prove that the right-hand term is effaced by the Godement
+resolution, hence that $(R^{1}f'_{\cl\ast})\epsilon^{\ast}(\cdot)$ is,
+hence that the theorem is true for $(f',F')$ where $F'$ is constant,
+whence the lemma.
+
+\noindent
+\emph{End of the proof}.\pageoriginale We now 
+assume that $F$ is
+a constant sheaf and that $f:X\rightarrow S$ is a dense open
+immersion, with $S$ regular. The set-theoretic case now follows
+immediately from \hyperref[XVI.prop3.2]{3.2} and from the analogous trivial lemma for the
+classical topology. Indeed, one deduces from this that
+$\epsilon^{\ast}f_{\ast}F$ and $f_{\cl\ast}\epsilon^{\ast}F$ are
+constant with the same value, hence isomorphic via $\varphi$.
+
+For $q>0$, we shall first reduce to the case where moreover $X=S-Y$ with
+$Y$ regular, \ie to the case where $(Y,S)$ is a smooth $\Spec \CC$-pair.
+Indeed, let us write $X=S-C_1$, where $C_1$ is endowed with the
+reduced induced structure, and let us define recursively
+
+$Y_{\nu}=$ the dense open of regular points of $C_{\nu}$,
+
+$C_{\nu +1}=C_{\nu}-Y_{\nu}$, with reduced induced structure.
+
+\noindent
+One has $\dim C_{\nu+1}<\dim C_{\nu}$ because $Y_{\nu}$ is dense in
+$C_{\nu}$, whence a sequence
+$$
+X=X_1\subset X_2=S-C_2\subset X_3=S-C_3\subset\ldots \subset
+X_r=S{\quoi},
+$$
+where the inclusions $i_{\nu}:X_{\nu}\rightarrow X_{\nu +1}$ are
+open immersions and where one has
+$$
+X_{\nu}=X_{\nu+1}-Y_{\nu}, Y_{\nu}\;\mbox{\rm closed in
+$X_{\nu+1}$, and regular}{\quoi}.
+$$ Now the direct image $i_{\nu\ast}F$ of a constant sheaf on $X$
+is constant (\hyperref[XVI.prop3.2]{3.2}), and the $R^{q}i_{\nu}\ast F$ are
+constructible and concentrated on the varieties of $Y$ of dimension
+$\leq n-1$ (\hyperref[XVI.cor3.4]{3.4}, \hyperref[XVI.cor3.6]{3.6}, \hyperref[XVI.thm3.7]{3.7}) for
+the values of $q$ under consideration. Hence by the induction hypothesis and
+the Leray spectral sequence (\resp the exact sequence \hyperrefext[XII][XII.prop3.2]{3.2}), one
+reduces\pageoriginale to the case of $i_{\nu}$, whence the announced reduction.
+
+But for a smooth pair $(Y,S)$ we have computed explicitly the value
+of the $(R^{q}f_{\ast})F$ for the étale topology (\hyperref[XVI.cor3.4]{3.4}, \hyperref[XVI.cor3.6]{3.6}, 
+\hyperref[XVI.thm3.7]{3.7}), and an analogous and easy
+computation, which we leave to the reader, gives the
+analogous results for the classical topology. One deduces from this the
+theorem for $f$ by a direct comparison.
+
+\section{The finiteness theorem for algebraic preschemes in
+characteristic zero}\etiquette[5]{XVI.sec5}
+
+\begin{enonce*}{Theorem 5.1}\etiquette[5.1]{XVI.thm5.1}
+Let $k$ be a field of characteristic zero, and $f:X\rightarrow S$ a
+morphism of finite type of schemes locally of finite type over
+$k$. Let $F$ be a constructible sheaf of sets (\resp of finite
+groups, \resp abelian torsion sheaf) on $X$. Then the $R^{q}f_{\ast}F$
+are also constructible for $q=0$ (\resp for $q=0$, $1$, \resp
+for all $q$).
+\end{enonce*}
+
+One makes the hypothesis that $k$ be of characteristic $0$ because one is going
+to make use of the theorem of resolution of singularities [1]. The
+proof is equally valid for characteristic $p>0$ if one
+admits resolution of singularities, \emph{provided that $F$ is
+of orders prime to $p$}. One can therefore deduce a result in
+characteristic $\neq 0$ for $\dim X\leq 2$, by applying the
+results of Abhyankar \cite{3}. Another ingredient of the proof, in
+addition to the sempiternal base change th.\pageoriginale for a
+proper morphism, is the ``absolute cohomological purity
+theorem'' \hyperref[XVI.cor3.9]{3.9}\nde{Work of Deligne and Gabber XXX}.
+
+Let us recall that the theorem has already been proved for a proper morphism
+and for arbitrary $S$ (\hyperrefext[XIV][XIV.thm1.1]{1.1}). Moreover one
+will obtain in Exposé XIX
+(again in char. $0$) the finiteness theorem under the
+much weaker hypotheses that $S$ be an \emph{excellent} scheme and that
+$f$ be of finite type, by proving for such schemes the absolute
+purity theorem in the form indicated in \hyperref[XVI.rems3.10]{3.10}.
+
+In the case of characteristic $\neq 0$ and of a scheme of dimension
+$\geq 3$, one has for the moment only the following easy consequence of
+\hyperrefext[XI][XI.prop3.3]{3.3}:
+
+\begin{enonce*}{Theorem 5.2}\etiquette[5.2]{XVI.thm5.2}
+Let $X$ be a smooth algebraic scheme over $\Spec k$, $k$ a separably
+closed field, and let $F$ be a sheaf of finite abelian groups
+(\resp of finite groups) which is \emph{locally constant,} and
+of orders prime to the characteristic of $k$. Then $H^{q}(X,F)$ is
+a finite group (\resp a finite pointed set) for all $q$ (\resp
+for $q=0,1$).
+\end{enonce*}
+
+\noindent
+\emph{Proof of} \hyperref[XVI.thm5.2]{5.2}. One can assume $k$
+algebraically closed (\hyperrefext[VIII][VIII.thm1.1]{1.1}).
+Induction on $n=\dim X$: By \hyperrefext[XI][XI.prop3.3]{3.3} and there exists a % source misprint: stray ``and'' (``et'') after 3.3
+hypercovering of $X$ by opens which are ``good
+neighborhoods''. One reduces immediately, by the spectral sequence
+of a hypercovering, to the case where $X$ is a good neighborhood, hence
+admits an elementary fibration (\hyperrefext[XI][XI.def3.1]{3.1})
+$$
+\xymatrix@=1.5cm{
+X \ar[rr]^{j} \ar[rd]_{f}&         &
+\bar{X}\ar[ld]^{\bar{f}} \\
+             &      S  & .
+}
+$$
+By\pageoriginale (\hyperref[XVI.prop3.2]{3.2}, \hyperref[XVI.cor3.6]{3.6}, \hyperref[XVI.thm3.7]{3.7}),
+the sheaf $j_{\ast}F$ is % source misprint: ``on $X$'' for ``on $\bar{X}$''
+locally constant on $X$, $(R^{1}j_{\ast})F$ is locally
+constant on $Y=\bar{X}-X$, and $(R^{q}j_{\ast})F=0$ if $q>0$. Hence % source misprint: $q>0$ for $q>1$
+it follows from \hyperref[XVI.thm2.1]{2.1} that $(R^{p}\bar{f}_{\ast})(R^{q}j_{\ast})F$
+is a locally constant sheaf on $S$ for the values of $q$
+under consideration, and the result follows from the induction hypothesis and from
+the Leray spectral sequence (\resp from the exact sequence \hyperrefext[XII][XII.prop3.2]{3.2}).
+
+The proof of \hyperref[XVI.thm5.1]{5.1} is very close 
+to that of \hyperref[XVI.thm4.1]{4.1} for the case
+$F$ constructible. We shall confine ourselves to indicating the main lines:
+induction on $\dim X=n$. One first reduces to the case $X$ and $S$
+affine, hence $f$ quasi-projective, by applying the method of the
+proof of 1.3. Next one applies \hyperrefext[IX][IX.prop2.14]{2.14} and (\hyperrefext[VIII][VIII.prop5.5]{5.5} and \hyperrefext[VIII][VIII.rem5.8]{5.8})
+to reduce to the case $F$ constant. One has a commutative diagram
+$$
+\xymatrix@=1.5cm{
+X \ar[rr]^{h} \ar[rd]_{f}&         &                  \bar{X}\ar[ld]^{\bar{f}}\\
+             &      S  & ,                  
+}
+$$
+where $h$ is a dense open immersion and where $\bar{f}$ is proper,
+hence the theorem is true for $\bar{f}$ (\hyperrefext[XIV][XIV.thm1.1]{1.1}). It thus suffices to
+prove the theorem for $(h,F)$, that is, for a dense open
+immersion\pageoriginale and a constant sheaf. Let
+$h:S'\rightarrow S$ be a resolution of singularities of $S$ and
+$$
+\xymatrix@C=1.75cm@R=1cm{
+X  \ar[d]^{f} & X' \ar[l]_{h'} \ar[d]^{f'}\\
+S          & S' \ar[l]_{h} 
+}
+$$
+the cartesian diagram deduced from $h$. One reduces to proving the
+theorem for $f'$, hence to the case where moreover $S=S'$ is regular. By the
+induction method used at the end of the proof of \hyperref[XVI.thm4.1]{4.1},
+one reduces to the case where $Y=S-X$ is nonsingular, \ie where $(Y,S)$ is
+a smooth pair, and one finishes by applying (\hyperref[XVI.prop3.2]{3.2}, \hyperref[XVI.cor3.4]{3.4},
+\hyperref[XVI.cor3.6]{3.6}, \hyperref[XVI.thm3.7]{3.7}).
+
+\begin{enonce*}[remark]{Remark 5.3}\etiquette[5.3]{XVI.rem5.3}
+The proof of \hyperref[XVI.thm5.1]{5.1} just sketched is equally valid
+when one is given a left noetherian ring $A$, annihilated by an
+integer $n>0$ (which must be assumed prime to the characteristic if
+the latter is not assumed to be zero, \cf remarks following \hyperref[XVI.thm5.1]{5.1}), and
+one considers constructible sheaves of left $A$-modules.
+\end{enonce*}
+
+\begin{thebibliography}{99}
+\bibitem{1} Hironaka, H. Resolution of singularities of an
+algebraic variety over a field of characteristic zero, Annals of
+Math., vol. 79 (1964), p. 109.
+
+\bibitem{2} Godement,\pageoriginale P. Théorie des
+faisceaux, Paris, 1958.
+
+\bibitem{3} Abhyankar, S. Local uniformization on algebraic
+surfaces over ground fields of characteristic $p\neq 0$, Ann. of
+Math., vol. 63 (1956), p. 491.
+
+\bibitem{4} J.P. Serre, Géométrie algébrique et géométrie analytique,
+Annales Inst. Fourier 1956, p. 1-42 (cited as GAGA).
+\end{thebibliography}

@@ -326,3 +326,11 @@ Macros live in `translation/SGA2/sga2-en.sty`. Do not redefine them.
 
 Keep the source’s underlined sheafified functors (`\sheaf`, `\SheafH`,
 `\SheafExt`, `\SheafGamma`). Quotes: `` ... ''. Emphasis: keep `\emph`.
+
+---
+
+## SGA 4
+
+SGA 4 is translated from F. Orgogozo's TeX recomposition with its own
+package, LuaLaTeX build and glossary: see
+[`SGA4/CONVENTIONS.md`](SGA4/CONVENTIONS.md).

@@ -1,0 +1,978 @@
+\section{Appendix. Local inductive limits (by P. Deligne)}\etiquette[8]{V.sec8}
+
+The writer recommends that the reader avoid, in principle, reading
+this appendix. It sets out a technique which sometimes makes it possible
+to extend to topoi not having enough points assertions which
+the existence of points makes trivial. This technique makes it possible to obtain
+a sheaf-theoretic variant of the theorem of D. Lazard asserting that
+the flat modules over a ring are the inductive limits of free modules
+of finite type.
+
+\subsection{Locally filtered categories}\etiquette[8.1]{V.subsec8.1}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[8.1.0]{V.subsubsec8.1.0}
+If $\Bb$ is a category and if $p : \Aa \to
+\Bb$ is a category over $\Bb$, one will use the
+following notation
+\begin{itemize}
+\item For $U \in \Ob$, $\Aa_U$ is the fiber category % source misprint: $\Ob$ for $\Ob \Bb$
+  $p^{-1}(U)$
+
+\item For $f : U \to V$ in $\Bb$ and $\lambda$, $\mu \in \Ob
+  \Aa$ such that $p(\lambda) = U$ and $p(\mu) = V$, one sets
+$$
+\Hom_f(\lambda, \mu) = p^{-1}(f), \mbox{ where } p : \Hom(\lambda, \mu)
+\to \Hom(U, V){\quoi}.
+$$
+\end{itemize}
+
+\begin{enonce*}{Definition 8.1.1}\etiquette[8.1.1]{V.def8.1.1}
+Let $\Ss$ be a site. One calls \emph{locally co-filtered category (or
+locally left filtered category)} over $\Ss$ a category $p :
+\Ll \to \Ss$ over $\Ss$ such that:
+\begin{itemize}
+\item[($\Ll0$)] For every $f:U \to V$ in $\Ss$ and every $\mu
+  \in \Ob \Ll_V$, there exists $\lambda \in \Ob \Ll_V$ such % source misprint: $\Ll_V$ for $\Ll_U$
+  that $\Hom_f(\lambda, \mu) \neq ∅$,
+
+\item[($\Ll1$)] For every $U \in \Ob \Ss$ and every finite
+  family $(\Ss_i)$ of objects of $\Ll_U$, there exist a covering % source misprint: $(\Ss_i)$ for $(\lambda_i)$
+  $f_j : U_j \to U$ of $U$ and objects $\mu_j \in \Ob
+  \Ll_{U_{j}}$ such that for all $i$ and $j$ one has
+  $\Hom_{f_{j}}(\mu_j, \lambda_i) \neq ∅$,
+
+\item[($\Ll2$)] For\pageoriginale every $f:U \to V$ in $\Ss$ and every
+  double arrow $(\phi_0, \phi_1): \Ss \rightrightarrows \mu$ % source misprint: $\Ss$ for $\lambda$
+  over $f$, there exist a covering $f_j : V_j \to V$ of
+  $V$ and arrows $\psi_j$ with target $\lambda$ such that $p(\psi_j)
+  \neq f_j$ and $\phi_0 \psi_j = \phi_1, \psi_j$, % source misprint: $\neq$ for $=$; stray comma in $\phi_1, \psi_j$; final comma for a period
+\end{itemize}
+\end{enonce*}
+
+\setcounter{subsubsection}{1}
+\paragraph{}\etiquette[8.1.1.1]{V.par8.1.1.1}
+This definition simplifies when $\Ll$ is fibered
+  over $\Ss^{\ast}$: the axiom % source misprint: $\Ss^{\ast}$ for $\Ss$
+\begin{itemize}
+\item[$(\Ll_\ast 0)$] is then satisfied, and $(\Ll_1)$,
+  $(\Ll_2)$, can be stated:
+
+\item[$(\Ll'1)$] For every $U \in \Ob S$ and every finite family % source misprint: $\Ob S$ for $\Ob \Ss$ (also in $(\Ll'2)$); labels $(\Ll_\ast 0)$, $(\Ll_1)$, $(\Ll_2)$ for $(\Ll0)$, $(\Ll1)$, $(\Ll2)$
+  $\lambda_i$ of objects of $\Ll_U$, locally on $U$, there
+  exists $\mu$ mapping to all the $\lambda_i$.
+
+\item[$(\Ll'2)$] For every $U \in \Ob S$, every double arrow
+  $(\phi_0, \phi_1) : \lambda \rightrightarrows \mu$ in
+  $\Ll_U$ can, locally on $U$, be equalized by
+  an arrow with target $\lambda$.
+\end{itemize}
+
+\subsubsection{}\etiquette[8.1.2]{V.subsubsec8.1.2}
+Let $\Ss$ be a site, $\Ll$ a category over $\Ss$ and
+$\mathsf{e}$ a stack over $\Ss$. One denotes by $\sheaf{\Gamma}\mathsf{e}$ the
+category of global sections $\Hhom^{\cart}_{\Ss}(\Ss, C)$ of
+$\mathsf{e}$. If $\Ss$ has a final object $S$,
+$\sheaf{\Gamma}\mathsf{e}$ ``is none
+other'' than $\mathsf{e}_S$.
+
+\begin{enonce*}{Definition 8.1.2.1}\etiquette[8.1.2.1]{V.def8.1.2.1}
+The category of \emph{local projective systems of objects of $C$, % source misprint: "dans" for "des" (rendered "of")
+indexed by} $\Ll$ is the category $\Hhom_{\Ss}(\Ll, \mathsf{e})$.
+\end{enonce*}
+
+Let us denote by $c$ (``associated constant local projective
+system'') the composite functor
+$$
+\sheaf{\Gamma} C = \Hhom^{\cart}_{\Ss} (\Ss, C) \hookrightarrow \Hhom_{\Ss}(\Ss, C)
+\xrightarrow{u \mapsto u \circ p} \Hom_{\Ss}(\Ll, C)
+$$
+When one has to make the dependence on $\Ll$ explicit, one
+will rather write $c_{\Ll}$.
+
+\begin{enonce*}{Definition 8.1.3}\etiquette[8.1.3]{V.def8.1.3}
+  The local projective limit functor, denoted $\varprojlim_{\lambda
+    \in \Ll}$, is the partially defined functor
+  right adjoint to the functor $c$.
+\end{enonce*}
+
+The functor
+$$
+\varprojlim : \Hhom_{\Ss}(\Ll, C) \to \sheaf{\Gamma} \mathsf{e}
+$$
+therefore satisfies
+$$
+\Hom(X, \varprojlim_{\lambda \in \Ll} X_{\lambda}) \simeq
+\Hom(c(X), (X_{\lambda})_{\lambda \in \Ll}){\quoi}.
+$$
+
+\begin{enonce*}{Definition 8.1.4}\etiquette[8.1.4]{V.def8.1.4}
+An $\Ss$-functor $F : \Ll \to \Mm$ between locally
+cofiltered categories over $\Ss$ is said to be cofinal if it satisfies the
+following two conditions:
+\begin{itemize}
+\item[$(C \mathfrak{F} 1)$] For\pageoriginale every $U \in
+\Ob \Ss$ and every $\mu \in \Ob \Mm_U$, there exist a covering $f_j :
+U_j \to U$ of $U$ and objects $\lambda_j \in \Ob \Ll_{U_{j}}$
+such that $\Hom_{f_j} (F (\lambda_j), \mu) \neq ∅$.
+
+\item[$(C \mathfrak{F} 2)$] For every $f : U \to V$ in $\Ss$ and every
+double arrow $(\phi_0, \phi_1) : f(\lambda) \rightrightarrows \mu$ % source misprint: $f(\lambda)$ for $F(\lambda)$
+over $f$, there exist a covering $f_j : U_j
+\rightrightarrows U$ of $U$ and arrows $\psi_j$ with target $\lambda$ % source misprint: $\rightrightarrows$ for $\to$
+in $\Ll$ such that $p(\psi_j) = f_j$ and $\phi_0
+F(\psi_j) = \phi_1 F(\psi_j)$.
+\end{itemize}
+\end{enonce*}
+
+The composite of two cofinal functors is a cofinal functor;
+equivalences of locally filtered categories are cofinal
+(the proof is left to the reader).
+
+\begin{enonce*}{Proposition 8.1.5}\etiquette[8.1.5]{V.prop8.1.5}
+Let $F : \Ll \to \Mm$ be a cofinal functor of locally
+cofiltered categories over $\Ss$, $\mathsf{e}$ a stack over $\Ss$
+and $(X_{\mu})_{\mu \in \Mm}$ a local projective system indexed by
+$\Mm$. Then the morphism of functors in $X$ from $\Gamma C$ to
+\emph{(ens)}:
+$$
+F^{\ast} : \Hom(c_{\Mm}({}_X), (X_{\mu})_{\mu \in \Mm}) \to
+\Hom (c_{\Ll} ({}_X), X_{F(\lambda)})_{\lambda \in
+  \Ll} ) % source misprint: unbalanced parentheses
+$$
+is an isomorphism, so that
+$$
+F^{\ast} : \varprojlim_{\Mm} X_{\mu} \to \varprojlim_{\Ll} X_{F(\lambda)}
+$$
+is an isomorphism, the two sides being simultaneously
+defined or undefined.
+\end{enonce*}
+
+The proof uses the following lemma, left to the reader:
+
+\begin{enonce*}{Lemma 8.1.6}\etiquette[8.1.6]{V.lem8.1.6}
+If $F : \Ll \to \Mm$ is cofinal, then, for every
+$f : U \to V$ in $\Ss$ and all arrows over $f$ $\phi_i
+: F(\lambda'_i) \to \mu$ $(i = 1, 2)$ there exist a covering $f_j :
+U_j \to U$ of $U$, objects $\lambda'_j \in \Ob \Ll_{U_j}$
+and commutative diagrams % source misprint: "est" for "et"; $\lambda'_i$ in the hypothesis but $\lambda_1$, $\lambda_2$ in the diagram
+\[
+\xymatrix@=1.25cm{
+              & F(\lambda_1)   \ar[rd]^{\phi_1}&\\
+F(\lambda'_j) \ar@{--}[ru] \ar@{--}[rd]&                & \mu\\
+              & F(\lambda_2) \ar[ru]_{\phi_2}  &
+}
+\]
+$$
+U_{j}\xrightarrow{f_{j}}U\to V
+$$
+with\pageoriginale projection $(f_j, f)$ in $\Ss$.
+\end{enonce*}
+
+For every $U \in \Ob \Ss$ and every $\mu \in \Mm_U$, there exist,
+by $(C \mathfrak{F} 1)$, a covering $f_j : U_j \to U$ of $U$ and
+arrows $\phi_j : F(\lambda_j) \to \mu$ over the $f_j$. If
+$$
+\psi = (\psi_{\lambda}) \in \Hom(c_{\Ll} X,
+(X_{F(\lambda)})_{\lambda \in \Ll}) : \psi_{\lambda} : X |
+  p(\lambda) \to X_{F(\lambda)}
+$$
+is the image of
+$$
+\phi = (\phi_{\mu}) \in \Hom(c_{\Mm} X,
+(X_{\mu})_{\mu \in \Ll}) : \phi_{\mu} : X | % source misprint: $\mu \in \Ll$ for $\mu \in \Mm$; $X_{F(\mu)}$ for $X_{\mu}$
+  p(\mu) \to X_{F(\mu)},
+$$
+the diagrams
+\[
+\xymatrix@=1.5cm{
+                               & X_{F(\lambda_j)}
+                               \ar[ld]_{\psi_{\lambda_j}} \ar[rd]^{\phi_j}&        \\
+X|U_j \ar[rr]_{\phi_{\mu}|U_j} &                  & X_{\mu}|U_j
+}
+\]
+are commutative, so that the $\phi_{\mu}$ are determined,
+locally, by $\psi$; since $\mathsf{e}$ is a stack, one
+concludes that $F^{\ast}$ is injective. To prove $F^{\ast}$
+surjective, let us start from $\psi$ and construct $\phi$ such that $\psi =
+F^{\ast} \phi$. The preceding construction provides the composite
+arrows:
+$$
+\phi_{\mu, j} : \phi_j \circ \psi_{\lambda j} : X | U_j \to X_{\mu} | U_j{\quoi}. % source misprint: first colon for $=$
+$$
+Let us check that these arrows glue, so that there exists
+$\phi_{\mu} : X | U \to X_{\mu}$ such that $\phi_{\mu} | U_{j} =
+\phi_{\mu, j}$. Let there be a commutative diagram in % source misprint: "dans" with no object (in $\Ss$?)
+\[
+\xymatrix@=1cm{
+                 & U_{ij}\ar[ld]_{g_i} \ar[rd]^{g_j}     &            \\
+U_i  \ar[rd]_{f_i}            &            & U_j \ar[ld]^{f_j}\\
+                 &  U     &             \\
+}
+\]
+To\pageoriginale check that $\phi_{\mu, n} | U_{ij} = \phi_{\mu, i} | U_{ij}$, % source misprint: $\phi_{\mu, n}$ for $\phi_{\mu, j}$
+it suffices to do so locally on $U_{ij}$, which allows one,
+by 8.1.6 and $(\Ll0)$, to restrict to the case where there
+exists a commutative diagram
+\[
+\xymatrix@=1.5cm{
+             & F(\lambda_{ij}) \ar[ld]_{F(a_{ij})} \ar[rd]^{F(a_{ji})} &\\
+F(\lambda_i) \ar[rd]_{\phi_i}&                 & F(\lambda_{j}) \ar[ld]^{\phi_j}\\
+             & \mu             &
+}
+\]
+over the preceding one. The diagram
+\[
+\xymatrix@R=1.5cm@C=2cm{
+  & X_{F(\lambda_{ij})} \ar[ld] \ar[rd] \ar@/_1.68pc/[dd]&\\
+X_{F(\lambda_i)}\ar[rd] & X|U_{i j}\ar[u]\ar[l]\ar[r]           & X_{F(\lambda_j)} \ar[ld]\\
+                 & X_{\mu}             &
+}
+\]
+is then commutative, and there exists $(\phi_{\mu})$ such that, for
+every $\phi : F(\lambda) \to \mu$ over $f : V \to U$, the
+diagram
+\[
+\xymatrix@=1.5cm{
+                              & X_{F(\lambda)} \ar[rd]^{\phi}      &    \\
+X|V \ar[rr]_{\phi_{\mu}|V}  \ar[ru]^{\psi_{\lambda}}  &
+                              &     X_{\mu}|V\\}
+\]
+is commutative. If $\sigma : \mu \to \mu'$ is an arrow of
+$\Mm$, one will have $(\sigma | V) (\phi_{\mu} | V) = (\sigma | V)
+\phi \cdot \psi_{\lambda} = (\sigma\phi | V) \cdot \psi_{\lambda} =
+\phi_{\mu'} | V$ and hence $\phi = (\phi_{\mu})$ is a morphism
+of functors such that $\psi = F^{\ast}$ as required. % source misprint: $\psi = F^{\ast}$ for $\psi = F^{\ast}\phi$
+
+If\pageoriginale $E$ is an ordered set, one will again denote by $E$ the
+category having $E$ as its set of objects, such that $\Hom(i, j)$
+is reduced to $1$ element or is empty according as $i \leq j$ or not.
+
+\begin{enonce*}{Proposition 8.1.7}\etiquette[8.1.7]{V.prop8.1.7}
+Let $\Ll$ be a locally cofiltered category over a site
+$\Ss$. There exist an ordered set $E$ and a functor $F$ from $E$
+to $\Ll$ such that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $E$, regarded as a category over $\Ss$ by means of $p^F : E
+  \to \Ss$, is locally cofiltered.
+\item The functor $F$ is cofinal.
+\end{enumerate}
+\end{enonce*}
+
+Let $\Ll'$ be the locally cofiltered category product of % source misprint: "est" for "et"
+$\Ll$ and of the category defined by the ordered set
+$\ZZ$. The projection of $\Ll'$ to $\Ll$ is
+cofinal, so that it suffices to prove (\hyperref[V.prop8.1.7]{8.1.7}) for $\Ll'$ % source misprint: final period missing
+
+If $X$ is a finite set of arrows in $\Ll'$, one
+will denote by $X^{0}$ the set of endpoints of the
+arrows in $X$. Let $E$ be the set of nonempty finite subsets
+of $\mathrm{Fl}(\Ll')$ such that there exists $\Ss_X \in \Ob \Ll'$ % source misprint: $\Ss_X$ for $\lambda_X$
+satisfying
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item no arrow of $X$, except $1_{\lambda_{X}}$, ends at $\lambda_X$,
+
+\item if $\mu \in X^{0}$, then $1_{\mu} \in X$ and $\Hom(\Ss_{X},
+  \mu) \cap X \neq ∅$,
+
+\item Every diagram of the type
+\[
+\xymatrix@=1.75cm{
+\lambda_{X} \ar[r] \ar[rd]& \mu \ar[d]\\
+            & \mu'
+}
+\]
+of arrows of $X$ is commutative.
+\end{enumerate}
+
+One orders $E$ by the relation opposite to the inclusion
+relation. If $X \in E$, and if $\mu \in X^{0}$, there exists one and
+only one arrow from $\lambda_X$ to $\mu$ which lies in
+$X$. If $X$, $Y \in E$ and $X \supset Y$, let $\lambda_{X, Y}$ be
+the unique arrow in $X$ from $\lambda_X$ to
+$\lambda_Y$. The functions $X \mapsto \lambda_X$ and $(X \supset Y)
+\mapsto \lambda_{X, Y}$ form a functor from $E$ to $\Ll'$.
+
+\begin{enonce*}{Lemma 8.1.8}\etiquette[8.1.8]{V.lem8.1.8}
+The category\pageoriginale $E$ is locally cofiltered over $\Ss$ and the functor
+$\lambda : E \to \Ll'$ is cofinal.
+\end{enonce*}
+
+One must check the axioms in turn:
+\begin{itemize}
+\item[(i) \emph{axiom} ($\Ll0$)] Let $f : V \to U$ and $X \in
+  E_U$. There exist $\lambda \in \Ob \Ll'_V$ and $\phi \in
+  \Hom_f(\lambda, \lambda_X)$. Moreover, one can choose $\lambda$ such
+  that $\lambda \not\in X^{0}$ (here one uses $\Ll' =
+  \Ll \times \ZZ$). Let $X' = X \cup \{1_{\lambda}\}
+  \cup Y$ where $Y$ is the set of composite arrows $\lambda
+  \xrightarrow{\phi}\lambda_{X} \xrightarrow{\psi}\mu$ $(\psi \in
+  X)$. Then $X'
+  \in E$, $\lambda_{X'} = \lambda$ and $\Hom(X', X)\neq ∅$.
+
+\item[(ii) \emph{axiom} ($\Ll1$)] Let $X_i$ be a finite family
+  of objects of $E_U$. There exist a covering $f_j : U_j \to U$,
+  objects $\lambda_j \in \Ob \Ll_{U_j}$ and arrows % source misprint: $\Ll_{U_j}$ for $\Ll'_{U_j}$
+  $\phi_{ji} \in \Hom_{f_{j}} (\lambda_j, \lambda_{X_{i}})$. If $x \in
+  X^{0}_a \cap X^{0}_b$, there exist for each $j$ a
+  covering $g_{jk} : U_{jk} \to U_j$ and arrows $\psi_{jk} :
+  \lambda_{jk} \to \lambda_j$ such that $p(\psi_{jk}) = g_{jk}$ and
+  which equalize the double arrow $\lambda_j \rightrightarrows x$,
+  where one arrow belongs to $X_a$, the other to $X_b$. One can
+  arrange that the $\lambda_{jk}$ belong to none of the
+  $X^{0}_i$. Let us replace the $(f_j, \lambda_j, \phi_{ji})$ by
+  the $(f_jg_{jk}, \lambda_{jk}, \phi_{ji} \psi_{jk})$, and
+  let us repeat this construction for all the $x$ in an
+  intersection of $X_i$. One obtains a new system $(f_j,
+  \lambda_j, \phi_{ji})$; let us set
+$$
+X_j = \cap_i X_i \cup \{1_{\lambda_{j}}\} \cup Y_j
+$$
+where $Y_j$ is the set of composite arrows
+$$
+\lambda_j \xrightarrow{\phi_{ji}} \lambda_{X_{i}}
+\xrightarrow{\psi} x\quad (\psi \in X_i){\quoi}.
+$$
+Then $X_j \in E_{V_{j}}$, and these $X_j$ satisfy $(\Ll1)$. % source misprint: $E_{V_{j}}$ for $E_{U_{j}}$ (also in (v))
+
+\item[(iii) \emph{axiom} $(\Ll3)$] Trivial, for lack of nontrivial double % source misprint: $(\Ll3)$ for $(\Ll2)$
+  arrows!
+
+\item[(iv) \emph{axiom} $(C \mathfrak{F} 1)$] Trivial, since the functor
+  $\lambda$ is surjective.
+
+\item[((v) \emph{axiom} $(C \mathfrak{F} 2)$] Let $f : U \to V$ and % source misprint: doubled opening parenthesis in the label "((v)"
+ a double
+ arrow $(\phi_{0}, \phi_{1}) : \lambda_X \rightrightarrows \lambda$
+ over $f$ be given. There exist a covering $f_j : U_j \to U$ of $U$
+ and arrows $\psi_j : \lambda_j \to \lambda_X$ such that
+ $p(\psi_j) = f_j$, $\phi_{0}$, $\psi_j = \phi_1 \psi_j$ and $\lambda_j
+ \not\in X^{0}$. % source misprint: stray comma in "$\phi_{0}$, $\psi_j$"
+ Let $X_j = X \cup \{1_{\lambda_{j}}\} \cup
+ Y_j$, where $Y_j$ is the set of composite arrows
+$$
+\lambda_j \xrightarrow[]{\psi_j} \lambda_X \xrightarrow{\psi} \mu\quad
+(\psi \in X){\quoi}.
+$$
+Then\pageoriginale $X_j \in E_{V_{j}}$, and $F(\lambda_{X_{j}, X}) = \psi_j$
+equalizes $(\phi_0, \phi_1)$.
+\end{itemize}
+
+\setcounter{subsubsection}{9}
+\setcounter{paragraph}{-1}
+\paragraph{}\etiquette[8.1.9.0]{V.par8.1.9.0}
+
+Suppose that $\Ss$ is (the site of nonempty open sets of) the
+topological space reduced to a point. A locally
+cofiltered category over $\Ss$ is then nothing other than a left filtered
+category (\ie such that $\Ss^{0}$ is filtered in the sense of I 2.7), % source misprint: $\Ss^{0}$ for $\Ll^{\circ}$
+the cofinal functors corresponding to the cofinal functors of
+left filtered categories (I 8). Proposition \hyperref[V.prop8.1.7]{8.1.7} can be
+reformulated
+
+\begin{enonce*}{Proposition 8.1.9}\etiquette[8.1.9]{V.prop8.1.9}
+For every cofiltered category $\Ll$ there exist a cofiltered ordered
+set $E$ and a cofinal functor from $E$ to $\Ll$.
+\end{enonce*}
+
+In this particular case, the proof of \hyperref[V.prop8.1.7]{8.1.7} reduces
+essentially to the proof of (\hyperref[V.prop8.1.9]{8.1.9}) given in I 8.
+
+\subsubsection{}\etiquette[8.1.10]{V.subsubsec8.1.10}
+Let $\Tt \to \Ss$ be a morphism of sites and $p : \Ll
+\to \Ss$ a locally cofiltered category over $\Ss$. Let us denote by % source misprint: the morphism $\Tt \to \Ss$ is not named $q$
+$\Ll^{\ast}$ the following category:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item an object of $\Ll^{\ast}$ is a quadruple $(V, U, \phi,
+  \lambda)$ such that $V \in \Ob \Tt$, $U \in \Ob \Ss$, $\phi \in
+  \Hom(V, q^{\ast} U)$ and $\lambda \in \Ob \Ll_U$.
+
+\item an arrow $f: (V, U, \phi, \lambda) \to (V',\phi', U',
+  \lambda')$ is a triple % source misprint: $(V',\phi', U', \lambda')$ for $(V', U', \phi', \lambda')$
+  $(f_1, f_2, f_3)$ with $f_1 \in \Hom(V,
+  V')$, $f_2 \in \Hom(U, U')$, $f_3 \in \Hom (\lambda, \lambda')$ and
+  $q^{\ast} f_2 \circ \phi = \phi' \circ f_1$, $p(f_3) = f_2$.
+
+The functor $f\mapsto f_1$ makes $\Ll^{\ast}$ a category over $\Tt$.
+\end{enumerate}
+
+\begin{enonce*}{Lemma 8.1.11}\etiquette[8.1.11]{V.lem8.1.11}
+The category $\Ll^{\ast}$ is locally cofiltered over
+$\Tt$.
+\end{enonce*}
+
+Axiom $(\Ll0)$ is trivial. Let us check $(\Ll1)$:
+
+Let there be a finite family $L_i = (V, U_i, \phi_i, \lambda_i)$. The
+$\phi_i$ define a morphism from $V$ to the sheaf $q^{\ast} a
+\prod U_i = a \prod q^{\ast} U_i$, so that there exist commutative
+diagrams
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+V_j    \ar[r]^{f_j}   \ar[d]^{\psi_j}      & V \ar[d]^{\phi_i}\\
+q^{\ast}U_j  \ar[r]_{q^{\ast}(P_{ij})}  & q^{\ast}U_i
+}
+\]
+such\pageoriginale that the $f_j$ cover $V$.
+
+Let $\lambda_{ji}$ satisfy $\Hom p_{ij} (\lambda_{ji},
+\lambda_i) \neq ∅$. By $(\Ll1)$, after % source misprint: $\Hom p_{ij}$ for $\Hom_{p_{ij}}$; $q^{\ast}(P_{ij})$ in the diagram
+refining $U_j$ (and $V_j$), one can take $\lambda_{ji} = \lambda_j$
+independent of $i$, and the $L_j = (V_j, U_j, \psi_j, \lambda_j)$
+satisfy $(\Ll1)$.
+
+Let us check $(\Ll2)$. Let $(f_1, f_2) : L^1 \rightrightarrows
+L^2$, with $L^i = (V^i, U^i, \phi^i, \lambda^i)$ and $f = (f, g_i,
+h_i)$. The $\phi_i$ define a morphism from $V$ to the sheaf
+$q^{\ast} a \Ker(U^1 \rightrightarrows U^2) = a \Ker(q^{\ast} U1 \rightrightarrows
+q^{\ast} U_2)$, so that there exist commutative diagrams % source misprint: $f = (f, g_i, h_i)$; $U1$, $U_2$ for $U^1$, $U^2$
+\[
+\xymatrix@C=2cm@R=1.5cm{
+V_j \ar[r]^{f_j} \ar@{-}[d]^{\psi_j}& V^1 \ar[r] \ar@{-}[d]^{\phi^{1}}
+& V^2 \ar@{-}[d]^{\phi^{2}}\\
+q^{\ast}U_j \ar[r]_{p_j} & q^{\ast}U^{1} \ar@<2pt>[r] \ar@<-2pt>[r]&  U^{2} &\kern-1cm  (\mathsf{g}_1p_j =  \mathsf{g}_2p_j),
+}
+\]
+such that the $f_j$ cover $V$. Let $\chi_j : \lambda_j \to
+\lambda^1$ be such that $p(\chi_j) = p_j$. By $(\Ll2)$ applied to the
+$(\lambda_1 \chi_j, h_2 \chi_j)$, after refining $U_j$ (and % source misprint: $\lambda_1 \chi_j$ for $h_1 \chi_j$
+$V_j$), one can arrange that $h$, $\chi_j = h_2 \chi_j$, % source misprint: "$h$, $\chi_j$" for "$h_1 \chi_j$"
+and the $L_j = (V_j, U_j, \psi_j, \lambda_j)$ satisfy ($\Ll_2$).
+
+\begin{enonce*}{Proposition 8.1.12}\etiquette[8.1.12]{V.prop8.1.12}
+Let $t^{\ast} : \Ss^{\ast} \to \Ss$ be a locally cofiltered category over $\Ss$,
+and let us endow $\Ss^{\ast}$ with the topology induced by that of $\Ss$ by means
+of $t^{\ast}$. Then $t^{\ast}$ is an equivalence of sites $t : \Ss \to \Ss^{\ast}$.
+\end{enonce*}
+
+By construction, $t_x : \Ff \to \Ff \circ t^{\ast}$ transforms % source misprint: $t_x$ for $t_{\ast}$
+sheaves on $\Ss$ into sheaves on $\Ss^{\ast}$. By $\Ll0$,
+and $\Ll1$ applied to the empty family, every ``small enough'' object
+of $\Ss$ is in the image of $t^{\ast}$ (\ie the image of $t^{\ast}$
+is a \emph{covering sieve} in $\Ss$). hence by the ``comparison % source misprint: sentence begins in lower case ("donc")
+lemma'' (III 4) the inclusion in $\Ss$ of its full subcategory
+defined by $t^{\ast}(\Ob \Ss^{\ast})$ is an equivalence of
+sites, which allows one to assume $t^{\ast}$ surjective on
+objects.
+
+Let $\Ff$ be a sheaf on $\Ss^{\ast}$.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $f_j : U_j \to U$ be a covering in $\Ss$, $\Ss^1$ and % source misprint: $\Ss^1$, $\Ss^2$ for $\lambda^1$, $\lambda^2$ (also below)
+  $\Ss^2$ in $\Ss^{\ast}U$ and $f^i_j \in \Hom_{f_j}(\mu_j, \lambda^i)$ for
+  $i = 1, 2$. Then $\Ff(\Ss^1)$ and $\Ff(\Ss^2)$ have
+  the same image in $\displaystyle\mathop{\prod}_j
+  \Ff(\mu_j)$.
+
+Indeed,\pageoriginale let $x = (x_j)$ be in the image of
+$\Ff(\Ss^1)$. For
+$x$ to be in that of $\Ff(\lambda^2)$, it suffices that
+for every commutative diagram
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+\mu \ar[r] \ar[d]& \mu_j \ar[d]\\
+\mu_k \ar[r]& 2 % source misprint: $2$ for $\lambda^2$
+}
+\]
+$x_j$ and $x_k$ have the same image in $\Ff(\mu)$. Since
+$\Ff$ is a sheaf, it suffices to check this after
+having replaced $\mu$ by the various objects of one of its
+coverings; by $(\Ll2)$, this allows one to assume
+the diagrams analogous to the preceding one, with $\Ss^2$ replaced by
+$\Ss^1$, also commutative, in which case the assertion is obvious.
+
+\item Let $f:U\to V$ be in $\Ss^{\ast}$, $\lambda \in \Ob
+  \Ss^{\ast}_U$ and $\mu \in
+  \Ob \Ss^{\ast}_V$. There then exist a covering $f_j : U_j \to U$, an
+  object $\mu' \in \Ob {\ }^{\ast}_U$ and arrows % source misprint: $\Ob {\ }^{\ast}_U$ (letter missing); in the diagram $\Ss$ for $\lambda$ and the second $\mu$ for $\mu'$; $\Ff(\Ss_j)$ in the next diagram for $\Ff(\lambda_j)$
+\[
+\xymatrix@C=2.5cm@R=1cm{
+           & \Ss &\\
+\lambda_j  \ar[ru]^{\phi_j} \ar[rd]_{\psi_j}&   & \mu\\
+           & \mu \ar[ru]_{\psi}&
+}
+\]
+over
+$$
+U_{j}\xrightarrow{f_{j}}U\xrightarrow{f}V{\quoi}.
+$$
+By (i), there exists one and only one arrow $\overline{f}$
+making the following diagram commutative:
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+\Ff(\mu)  \ar[r]^{\overline{f}} \ar[d]_{\psi}&
+\Ff(\lambda) \ar[d]^{\phi_j}\\
+\Ff(\mu') \ar[r]_{\psi_j}       & \Ff(\Ss_j)
+}
+\]
+The arrow $\overline{f}$ does not change when one replaces $(f_j)$
+by a finer covering given by $f_k : U_k \to U_{j(k)}$, % source misprint: $\Ss_k$ for $\lambda_k$ (next line)
+when one replaces $\lambda_j$ by $\Ss_k$, endowed with $\phi_k \in \Hom_{f_k}
+(\lambda_k, \lambda_{j(k)})$,\pageoriginale and when one replaces $\phi_j(\psi_j)$ by
+$\phi_{j(k)} \circ \phi_k (\psi_{j(k)} \circ \phi_k)$.
+
+One leaves it to the reader to deduce from this that $\overline{f}$
+depends only on $f$.
+
+\item Let us prove that $\overline{f}$ is functorial in $f$. So let
+$$
+W \xrightarrow{h} V \xrightarrow{g}U
+$$
+be in $\Ss$ and $\lambda^{0}$, $\mu^{0}$, $\nu^{0}$ in $\Ob
+\Ss_U$, $\Ob \Ss_{V}$ and $\Ob \Ss_W$ respectively. There exists a commutative diagram
+\[
+\xymatrix@C=.5cm@R=.5cm{
+\nu^{0}  &         &          &         &        &\mu^{0} &        & \lambda^{0}\\
+         &         &\nu^{1}\ar[rrru]   &         &        & &\mu^{1}\ar[ru] &            \\
+         &         &          & {\nu^{2}}\ar[rrru] &       &&         &\\
+         &        &         &         &       & &        & \\
+         &\nu_{jk} \ar[luuuu]^(.7){e^{0}_{jk}} \ar[uuur]^(.7){e^{1}_{jk}} \ar[rruu]_{e^{2}_{jk}} \ar[rrrr]&  &        &         & \mu_j \ar[uuur]_{f^{1}_j}   \ar[uuuu]^(.3){f^{0}_j}  &         &
+}
+\]
+such that
+
+\begin{enumerate}
+\renewcommand{\theenumii}{\alph {enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\item $t^{\ast} (\nu^i)$, $t^{\ast} (\mu^i)$, $t^{\ast} (e^i_{jk})$, $t^{\ast} (f^i_j)$ do
+  not depend on $i$,
+
+\item $i$ being fixed, the $e^i_{jk}$ cover $W$ and the $f^i_j$
+  cover $V$.
+\end{enumerate}
+
+One first constructs $\mu^1$, $\nu^1$ and $\nu^2$ by
+$(\Ll0)$, and the $\mu_j$ as in (ii). Let $W'_{jk}$ be a
+covering of $W$ mapping to the covering $V_j = t^{\ast}(\mu_j)$
+as required by the diagram. Refining ${W'}_{jk}$ and applying
+$(\Ll0)$ and $(\Ll1)$, one obtains a not
+necessarily commutative diagram, of the required type, satisfying a) and
+b).
+
+Refining further and applying $(\Ll2)$, one makes it
+commutative.
+
+It then remains to contemplate the following commutative diagram:
+\[
+\xymatrix@C=1.5cm@R=.25cm{
+  \Ff(\lambda^{0}) \ar[r]^{\bar{g}}& \Ff(\mu^0) \ar[rd]\ar[rr]^{\bar{h}}& &\Ff(\nu^{0})\ar[dddd] \\                                  &            &\Ff(\nu^1)\ar[rddd]   &   \\
+\Ff(\mu^{1}) \ar[r]& \prod\Ff(\mu_j)\ar[rrdd]     &            &
+  &  \\
+ & & &\\
+\Ff(\nu^2) \ar[rrr]&      &             &   \prod\Ff(\nu_{jk})
+}
+\]
+
+\item It\pageoriginale is clear that $\overline{g}$ is functorial in % source misprint: $\overline{g}$ presumably for $\overline{f}$
+  $\Ff$: every sheaf $\Ff$ on $\Ss^{\ast}$ is therefore the
+  direct image under $t$ of a presheaf $\Ff_{0}$
+  (uniquely determined) on $\Ss$, and every morphism of sheaves $f :
+  \Ff \to \mathfrak{g}$ is the image of one and only one morphism
+  of presheaves $f_{0} : \Ff_{0} \to \mathfrak{g}_{0}$.
+\end{enumerate}
+
+It already follows that $t_{\ast}$ is fully faithful; it remains to prove
+that $\Ff_{0}$ is a sheaf. If $f_j : U_j \to U$ is
+a covering, this covering is the image of a covering in
+$\Ss^{\ast}$, so that $\Ff_{0}(U)$ injects into
+$\prod_j \Ff_{0}(U_j)$. If some $x_j
+\in \Ff_{0}(U_j)$ glue, then, a fortiori, they
+glue in $\Ss^{\ast}$ and hence come from an element of
+$\Ff_{0}(U)$. This completes the proof of (\hyperref[V.prop8.1.12]{8.1.12}).
+
+\setcounter{subsubsection}{13}
+\setcounter{paragraph}{-1}
+\paragraph{}\etiquette[8.1.13.0]{V.par8.1.13.0}
+
+Let $q : \Tt \to \Ss$, $p : \Ll \to \Ss$ and
+$\Ll^{\ast}$ be as in (\hyperref[V.subsubsec8.1.10]{8.1.10}) and $\mathsf{e}$ a stack over
+$\Tt$. The stack $q_{\ast}\mathsf{e}$ over $\Ss$ is the stack
+``defined'' by $(q_{\ast} \mathsf{e})_U = \mathsf{e}_q x_{U}$. % source misprint: $\mathsf{e}_q x_{U}$ (for $\mathsf{e}_{q^{\ast}U}$?)
+
+If $(X_{\lambda})_{\lambda \in \Ll}$ is a local projective system % source misprint: main clause missing (one defines a local projective system indexed by $\Ll^{\ast}$)
+indexed by $\Ll$ and with values in $\mathsf{e} : (X_L)_{L
+\in \mathsf{L^{x}}}$ by the formula % source misprint: $\mathsf{L^{x}}$ for $\Ll^{\ast}$
+$$
+X_L = \phi^{\ast} X_{\lambda} \text{ for } L = (V, U, \phi, \lambda){\quoi}.
+$$
+
+One leaves it to the reader to check that:
+
+\begin{enonce*}{Proposition 8.1.13.1}\etiquette[8.1.13.1]{V.prop8.1.13.1}
+With the preceding notation, one has
+$$
+\varprojlim_{\lambda \in \Ll} X_{\lambda}
+\varprojlim_{L \in \Ll^{\ast}} X_L{\quoi}, % source misprint: "=" missing between the two limits
+$$
+the two sides being simultaneously defined or not.
+\end{enonce*}
+
+Let $\Ss$ be a site and $p^{\ast} : \Ss^{\ast} \to \Ss$ a locally
+filtered category over $\Ss$. If $\mathsf{e}$ is a stack over $\Ss$, then $p_{\ast}
+\mathsf{e}$ is a stack over $\Ss^{\ast}$ (\hyperref[V.par8.1.13.0]{8.1.13.0}); moreover, the identity
+functor: $\Ss^{\ast} \to \Ss^{\ast}$ is a locally filtered category over
+$\Ss^{\ast}$, endowed with the induced topology, and every local inductive system
+$(X_{\lambda})$ indexed by $\lambda^{\ast}$ defines a local inductive % source misprint: $\lambda^{\ast}$ for $\Ss^{\ast}$
+system, indexed by $\Ss^{\ast}$, over $\Ss^{\ast}$.
+
+One checks easily:
+
+\begin{enonce*}{Proposition 8.1.14}\etiquette[8.1.14]{V.prop8.1.14}
+With\pageoriginale the preceding notation, one has
+$$
+\varprojlim_{\lambda \in \Ss^{\ast} /\Ss} X_{\lambda} =
+\varprojlim_{\lambda \in \Ss^{\ast} /\Ss^{\ast}} X_{\lambda} {\quoi},
+$$
+the two sides being simultaneously defined or not.. % source misprint: double period
+\end{enonce*}
+
+\subsection{Local inductive limits in categories of
+  sheaves}\etiquette[8.2]{V.subsec8.2}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[8.2.0]{V.subsubsec8.2.0}
+
+Let $p : \Tt \to \Ss$ be a morphism of sites. Let $\mathsf{e}$ be
+the following stack over $\Ss$
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item An object of $\mathsf{e}$ is a pair $(U, \Ff)$ of an
+  object of $\Ss$ and a sheaf $\Ff$ on $p^{\ast}
+  U$.
+
+\item An arrow $f : (U, \Ff) \to (V, g)$ is a pair consisting
+  of an arrow $f_{0} : U \to V$ and a morphism of
+  $\Ff/U$-sheaves: % source misprint: $\Ff/U$ (a sheaf, not a site; presumably $\Tt/p^{\ast}U$)
+$$
+f_1 : p^{\ast} (f_0)^{\ast} g \to \Ff
+$$
+
+\item The functor from $\mathsf{e}$ to $\Ss$ is given by $f \mapsto
+  f_0$.
+\end{enumerate}
+
+Beware that $\mathsf{e}_U$ is the \emph{opposite category} of
+  the category of sheaves on $p^{\ast} U$.
+
+Let $\Ll$ be a locally cofiltered (on the left) category over $s$. % source misprint: $s$ for $\Ss$
+
+\begin{enonce*}{Definition 8.2.1}\etiquette[8.2.1]{V.def8.2.1}
+With the preceding notation, the category of local inductive
+systems, indexed by $\Ll$, of sheaves on $\Tt$, is the category
+$\Hom_{\Ss}(\Ll, \mathsf{e})^{\circ}$.
+\end{enonce*}
+
+The ``projective limit'' functor of \hyperref[V.def8.1.3]{8.1.3} is here called the \emph{``local
+inductive limit'' functor}. It is a functor from
+$\Hom_{\Ss}(\Ll, \mathsf{e})^{\circ}$ to $(\Gamma
+\mathsf{e})^{\circ} = (\Tt)^{\sim}$.
+
+\begin{enonce*}{Theorem 8.2.2}\etiquette[8.2.2]{V.thm8.2.2}
+The ``local inductive limit'' functor from the category of
+inductive systems of sheaves on $\Tt$, indexed by
+$\Ll$, to the category of sheaves on $\Tt$, is
+everywhere defined, commutes with finite projective limits and commutes with
+arbitrary inductive limits.
+\end{enonce*}
+
+Propositions\pageoriginale 8.1.13, % source misprint: 8.1.13 for 8.1.13.1
+\hyperref[V.prop8.1.14]{8.1.14} and \hyperref[V.prop8.1.12]{8.1.12} make it possible to reduce to the
+case where $\Ss = \Tt = \Ll$. A local inductive system is
+then the giving, for each $U \in \Ob \Ss$, of a sheaf
+$\Ff_U$ on $s/U$ and, for each arrow $f: V \to U$ in $\Ss$, % source misprint: $s/U$ for $\Ss/U$
+of an arrow, functorial in $f$, from $f^{\ast} \Ff_U$ to
+$\Ff_V$.
+
+For such inductive systems, the $\varinjlim$ are computed
+as follows:
+
+\begin{enonce*}{Lemma 8.2.3}\etiquette[8.2.3]{V.lem8.2.3}
+Let $U \to \Ff_U$ be a section of the category of
+presheaves over the objects of $\Ss$. One has
+$$
+a(U \mapsto \Gamma(U, \Ff_U)) \simeq \varprojlim_{U} a \Ff_U{\quoi}. % source misprint: $\varprojlim$ for $\varinjlim$
+$$
+\end{enonce*}
+
+By definition, the right-hand side represents the functor which, to
+each sheaf $\Ff$ on $\Ss$, associates the set of coherent
+systems of arrows $\phi_U : \Ff_U \to \Ff|U$. In its turn, an
+arrow $\phi_U$ is a coherent system of arrows $\phi_g$, one
+for each $g : V \to U$, $\phi_g : \Ff_U (V) \to \Ff(V)$.
+Let us apply \hyperref[V.lem8.1.11]{8.1.11} to the identity functor of $\Ss$,
+thus obtaining $\Ss^{\ast}$ locally filtered over $\Ss$. One has seen
+that
+$$
+\varinjlim_{g \in \Ss^{\ast}} \Ff_U(V_g)^{\sim} \simeq
+\varinjlim_{U} a \Ff_U{\quoi},
+$$
+where $V_g$ is the source of $g$ and ${}^{\sim}$ the ``generated constant
+sheaf'' functor. The functor $U \mapsto 1_U$ from $\Ss$ to $\Ss^{\ast}$
+is cofinal, whence again by \hyperref[V.prop8.1.5]{8.1.5}
+$$
+\varinjlim_{U} \Ff_U(U)^{\sim} \simeq
+\varinjlim_{U} a \Ff_U{\quoi}.
+$$
+Returning to the definitions, one finally finds
+$$
+\varinjlim_{U} \Ff_U(U)^{\sim} = a (U \mapsto \Gamma(U,
+\Ff_U)){\quoi}.
+$$
+
+This shows that in the case to which one has reduced, the functor
+$\varinjlim$ is everywhere defined, and that it is computed as the
+composite of the ``sheaf generated by a presheaf'' functor and of the
+functor $(\Ff_U) \mapsto (U \mapsto \Gamma (U,
+\Ff_U))$. These two functors commute with finite projective
+limits, and the functor $\varinjlim$ moreover commutes with
+arbitrary inductive limits by virtue of its definition as an adjoint
+functor.
+
+Lemma\pageoriginale \hyperref[V.lem8.2.3]{8.2.3} provides a systematic procedure for
+proving properties of the local inductive limit functor from
+the analogous properties of the ``sheaf associated with a
+presheaf'' functor. One thus finds:
+
+\begin{enonce*}{Proposition 8.2.4}\etiquette[8.2.4]{V.prop8.2.4}
+Let $\Tt$, $\Ss$ and $\Ll$ be as before,
+$\Aa_{\lambda}$ a local inductive system of sheaves
+of rings on $\Tt$, $\Ll_{\lambda}$ (\resp
+$\Mm_{\lambda}$) a local inductive system of sheaves of
+right modules (\resp left modules) over $\Aa_{\lambda}$, all
+three indexed by $\Ll$.
+
+One has
+$$
+\varinjlim (\Ll_{\lambda}
+\otimes_{\Aa_{\lambda}} \Mm_{\lambda}) =
+\varinjlim \Ll_{\lambda} \mathop{\otimes}_{\varinjlim
+    \Aa_{\lambda}} \varinjlim \Mm_{\lambda}{\quoi}.
+$$
+\end{enonce*}
+
+(Reduce to the case $\Tt = \Ss = \Ll$, and note that the
+two sides coincide with the sheaf generated by the presheaf
+of
+$$
+\Ll_U (U) \mathop{\otimes}_{\Aa_{U} (U)} \Mm_U (U) ){\quoi}.
+$$
+
+\begin{enonce*}{Proposition 8.2.5}\etiquette[8.2.5]{V.prop8.2.5}
+Let $\Tt_1 \xrightarrow{q} \Tt_2 \to \Ss$ be two morphisms of sites,
+and $(F_{\lambda})$ a local inductive system of sheaves on $\Tt_2$
+indexed by a locally cofiltered category $\Ll$ over $\Ss$. One
+has
+$$
+q^{\ast} \varinjlim_{\lambda \in \Ll} F_{\lambda} \simeq
+\varinjlim_{\lambda \in \Ll} q^{\ast} F_{\lambda} {\quoi}.
+$$
+\end{enonce*}
+
+This follows at once from the fact that $q^{\ast}$ admits a right adjoint $q_{\ast}$.
+
+Let $\Ss$ and $\Tt$ be two sites in which finite
+$\varprojlim$ are representable, let
+$p:\Tt\to\Ss$ be a morphism of sites such that $p^{\ast}:\Ss\to\Tt$
+commutes with finite $\varprojlim$, and let $\Ll$ be
+the locally cofiltered category over $\Tt$ having as
+objects the triples $(V, U, \phi)$ where $V \in \Ob \Tt$, $U \in
+\Ob \Ss$ and $\phi \in \Hom (V, p^{\ast} U)$. One obtains it by applying \hyperref[V.lem8.1.11]{8.1.11}
+to $1_{\Ss} : \Ss \to \Ss$.
+
+\begin{enonce*}{Proposition 8.2.6}\etiquette[8.2.6]{V.prop8.2.6}
+For every sheaf $\Ff$ on $\Tt$, one has
+$$
+\Ff = \varinjlim_{\lambda \in \Ll} \phi^{\ast}
+\phi_{\ast} \Ff
+$$
+where, by abuse of notation, $\phi$ denotes the morphism induced by $p$
+from $\Tt/V$ to $s/V$. % source misprint: $s/V$ for $\Ss/U$
+\end{enonce*}
+
+Let\pageoriginale $\phi'$ be the inverse image functor in the sense of presheaves;
+from \hyperref[V.lem8.2.3]{8.2.3}, one derives
+$$
+\varinjlim_{\lambda \in \Ll} {\phi'}^{\ast} \phi_{\ast}
+\Ff = \varinjlim_{\lambda \in \Ll} a {\phi}'
+\phi_{\ast} \Ff = \varinjlim_{\lambda \in \Ll}
+\Ff (V)^{\sim} = \varinjlim_{V} \Ff (V)^{\sim}
+= \Ff{\quoi}.
+$$
+
+\begin{enonce*}{Proposition 8.2.7}\etiquette[8.2.7]{V.prop8.2.7}
+Let $p : T \to S$ be a morphism of topoi, $\Oo_S$ a
+sheaf of rings on $S$ and $\Oo_T$ its inverse image on
+$T$. For a right $\Oo_T$-Module $\Mm$ to be % source misprint: "Modules" (plural) for "Module"
+flat over $\Oo_T$, it is necessary and sufficient that the functor
+\begin{equation*}
+\Nn \to \Mm \mathop{\otimes}_{\Oo_{T}} p^{\ast} \Nn\tag{8.2.7.1}
+\end{equation*}\etiquette[8.2.7.1]{V.8.2.7.1}
+from the category of left $\Oo_S$-Modules to that of
+abelian sheaves on $T$ be exact.
+\end{enonce*}
+
+The assertion ``it is necessary'' is trivial; let us therefore assume the functor
+\eqhyperref[V.8.2.7.1]{8.2.7.1} exact, and let us prove that $\Mm$ is flat.
+
+One can assume $p$ defined by a morphism of sites $p :
+\Tt \to \Ss$ satisfying the hypotheses made in 2.6. % source misprint: 2.6 (presumably for 8.2.6)
+Let $V
+\in \Ob \Tt$, $U \in \Ob \Ss$ and $\phi : V \to p^{\ast} U$. One again
+denotes by $\phi$ the induced morphism of sites: $\phi :
+\Tt/V \to \Ss/U$.
+
+\begin{enonce*}{Lemma 8.2.8}\etiquette[8.2.8]{V.lem8.2.8}
+The functor $\Nn \mapsto \Mm | V
+\displaystyle\mathop{\otimes}_{\Oo_{V}} \phi^{\ast} \Nn$,
+from the category of $\Oo_S | U$-Modules on $s/U$ to that % source misprint: $s/U$ for $\Ss/U$
+of $\Oo_T | V$-Modules on $\Tt/V$, is exact.
+\end{enonce*}
+
+One reduces to taking $V = p^{\ast} U$. Let $j$ and $j'$ be the
+``inclusion morphisms'': $j : \Ss / U \to \Ss$ and $j': \Tt /p^{\ast}
+U \to \Tt$. One has:
+$$
+j'_{!} (\Mm | V \mathop{\otimes}_{\Oo_{V}} \phi^{\ast}
+\Nn) = \Mm \mathop{\otimes}_{\Oo_T} p^{\ast} j_{!} \Nn{\quoi},
+$$
+whence 8.2.8 since $j_{!}$ and $j'_{!}$ are exact and faithful.
+
+Let then $Q$ be an $\Oo_T$-Module. One has (8.2.6) % source misprint: "Modules" (plural) for "Module"
+$$
+Q = \varinjlim_{\phi : V \to P^{\ast} U} \phi^{\ast} \phi_{\ast} Q | V % source misprint: $P^{\ast}$ for $p^{\ast}$
+$$
+so that (\hyperref[V.prop8.2.4]{8.2.4})
+$$
+\Mm \mathop{\otimes}_{\Oo_{T}} Q = \varinjlim_{\phi
+  : V \to p^{\ast} U} \Mm | V
+\mathop{\otimes}_{\Oo_{S_{V}}} \phi^{\ast} \phi_{\ast} Q | V {\quoi}.
+$$
+By\pageoriginale \hyperref[V.lem8.2.8]{8.2.8}, the functors $Q \mapsto \Mm | V
+\displaystyle\mathop{\otimes}_{\Oo_{V}} \phi^{\ast}
+\phi_{\ast} Q | V$ are left exact, so
+that $\Mm \displaystyle\mathop{\otimes}_{\Oo_T} Q$ is left exact
+in $Q$, hence exact.
+
+\begin{enonce*}{Corollary 8.2.9}\etiquette[8.2.9]{V.cor8.2.9}
+Let $f : (T, \Oo_T) \to (S, \Oo_S)$ be a morphism of
+ringed topoi. Then the inverse image under $f$ of a sheaf of
+flat (right) modules is a sheaf of flat modules.
+\end{enonce*}
+
+Factoring $f$ through $(T, f^{\ast} \Oo_S)$, one reduces to the case
+$\Oo_T = f^{\ast} \Oo_S$. Let then $\Mm$ be a
+sheaf of flat modules on $S$. By \hyperref[V.prop8.2.7]{8.2.7}, to check that
+$f^{\ast} \Mm$ is flat, it suffices to check the exactness of the
+functor
+$$
+\Nn \mapsto f^{\ast} \Mm \mathop{\otimes}_{\Oo_T}
+f^{\ast} \Nn = f^{\ast} (\Mm \mathop{\otimes}_{\Oo_S} \Nn)
+$$
+whence the assertion, since $f^{\ast}$ is exact.
+
+\begin{enonce*}{Lemma 8.2.10}\etiquette[8.2.10]{V.lem8.2.10}
+Let $(S, \Oo_S)$ be a ringed topos, $\Ff$ a sheaf of left
+modules locally of finite presentation, $\Gg$ a sheaf of
+bimodules and $\Hh$ a flat sheaf of left modules. Then the
+canonical arrow
+$$
+\Hhom (\Ff, \Gg) \otimes \Hh \to \Hhom
+(\Ff, \Gg \otimes \Hh)
+$$
+is an isomorphism.
+\end{enonce*}
+
+The question is local on $S$, which allows one to assume that
+$\Ff$ admits a finite presentation
+$$
+\Ff_1 \to \Ff_0 \to \Ff \to 0{\quoi}.
+$$
+The first row of the following diagram is exact, since $\Hh$ % source misprint: "cas" for "car"; in the diagram $\Ff_1$, $\Ff_2$ for $\Ff_0$, $\Ff_1$
+is flat:
+\[
+\xymatrix{
+0 \to \Hhom(\Ff,\Gg) \otimes \Hh \ar[r] \ar[d]&
+\Hhom(\Ff_1, \Gg) \otimes \Hh \ar[r]\ar[d]^{S} &
+\Hhom(\Ff_2,\Gg) \otimes \Hh \ar[d]^{S}\\
+0 \to \Hhom(\Ff,\Gg \otimes \Hh) \ar[r]&
+\Hhom(\Ff_1, \Gg \otimes \Hh) \ar[r] &
+\Hhom(\Ff_2,\Gg \otimes \Hh)
+}
+\]
+whence the assertion. Taking $\Gg = \Aa$, one deduces from \hyperref[V.lem8.2.10]{8.2.10}:
+
+\begin{enonce*}{Lemma 8.2.11}\etiquette[8.2.11]{V.lem8.2.11}
+Every\pageoriginale morphism from a sheaf of modules locally of
+finite presentation to a flat sheaf of modules factors,
+locally on $S$, through a free sheaf $\Oo_S^n (n \in \NN)$.
+\end{enonce*}
+
+\begin{enonce*}{Theorem 8.2.12}\etiquette[8.2.12]{V.thm8.2.12}
+\emph{(D. Lazard)}. For a sheaf of modules $\Mm$ on a ringed
+  site $(S, \Oo_S)$ to be flat, it is necessary and sufficient that it
+  be a local inductive limit of free modules of finite type.
+\end{enonce*}
+
+
+The ``it is sufficient'' follows from \hyperref[V.thm8.2.2]{8.2.2}, \hyperref[V.prop8.2.4]{8.2.4}.
+
+For every $U \in \Ob \Ss$, let $\Ll_0(U)$ (\resp
+$\Ll_1(U)$) be the category of sheaves of modules free of
+finite type (\resp of finite presentation) on $U$, endowed with a
+linear map to $\Mm | U$. For every arrow $f : V \to U$
+in $\Ss$, let $f^{\ast}$ be the restriction functor from $\Ll_i(U)$
+to $\Ll_i(V)$. The functors define a category
+$\Ll_i$, fibered over $\Ss$, whose fibers are the opposite
+categories of the categories $\Ll_i(U)$.
+
+The reader will check that the category $\Ll_1$ is locally
+filtered over $\Ss$ and that
+$$
+\Mm = \varinjlim_{(M , f) \in \Ll_1} M % source misprint: final period missing
+$$
+
+If $\Mm$ is flat, the inclusion of $\Ll0$ in
+$\Ll1$ is fully faithful and, by \hyperref[V.lem8.2.11]{8.2.11}, satisfies $(C
+\mathfrak{F} 1)$ of \hyperref[V.def8.1.4]{8.1.4}. It therefore automatically satisfies
+$(\mathsf{e} \mathfrak{F} 2)$, and $\Ll0$ is locally % source misprint: $(\mathsf{e} \mathfrak{F} 2)$ for $(C \mathfrak{F} 2)$
+filtered. By \hyperref[V.prop8.1.5]{8.1.5}, one has
+$$
+\Mm = \varinjlim_{(M, f)\in \Ll_2} M{\quoi}, % source misprint: $\Ll_2$ for $\Ll_0$
+$$
+whence assertion \hyperref[V.thm8.2.12]{8.2.12}.
+
+\begin{thebibliography}{99}\pageoriginale
+\bibitem{1} M. Artin and B. Mazur: Etale Homotopy, Lecture Notes no.~100, Springer Verlag.
+\bibitem{2} Blum and Herrera: Article to appear in Inventiones.
+\bibitem{3} H. Cartan and S. Eilenberg: Homological Algebra.
+\bibitem{4} P. Deligne: Théorie de Hodge (Publication of the I.H.E.S). % source misprint: "1'I.H.E.S" for "l'I.H.E.S"
+\bibitem{5} P. Gabriel and N. Popescu: CRAS.
+\bibitem{6} P. Gabriel and M. Zisman: Homotopie Theory and Calculus of % source misprint: title as printed
+  Fraction, Ergebnisse der Mathematik, Bd 35.
+\bibitem{7} R. Godement: Théorie des faisceaux. Herman. % source misprint: "Herman" for "Hermann"
+\bibitem{8} J. Giraud: Méthode de la descente. Mémoire de la S.M.F.
+\bibitem{9} J. Giraud: Algèbre homologique non commutative (to appear).
+\bibitem{10} A. Grothendieck: On the De Rham Cohomology of Algebraic
+  Varieties, I. H. E. S no.~29.
+\bibitem{11} A. Grothendieck: Sur quelques points d'Algèbre Homologique,
+  Tohoku, Math. Journal.
+\bibitem{12} R. Hartshorne: Residues and Duality. Lecture notes
+  no.~20, Springer Verlag.
+\bibitem{13} L. Illusie: \SGA 6 I.
+\bibitem{14} S. Lubkin: On a Conjecture of A. Weil. Am. J. of
+  Math. p.456, 1967.
+\bibitem{15} G. Segal: Classifying spaces and Spectral Sequences,
+  I.H.E.S. no.~34.
+\bibitem{16} Séminaire Cartan 1957-1957. % source misprint: "1957-1957" as printed
+\bibitem{17} D.Sullivan: Geometric Topology, part I, mimeographed
+  notes. M.I.T. 1970.
+\end{thebibliography}

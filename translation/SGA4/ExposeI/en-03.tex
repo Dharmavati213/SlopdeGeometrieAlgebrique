@@ -1,0 +1,435 @@
+\subsection{}\etiquette[5.13]{I.sec5.13}
+
+Let us point out a result which will be useful to us in Exp. VI. Let
+$u:C\rightarrow C'$ be a functor between small categories. For every
+object $H$ of $\widehat{C}$ denote by
+$u/H:C/H\rightarrow C'/u_{!}H$ the functor which associates to every
+morphism $m:X\rightarrow H$ the morphism
+$u_{!}X\xrightarrow{u_{!}m} u_{!}H$ (one knows (\hyperref[I.prop5.4]{5.4}) that one
+can always set $u_{!}X=uX$). The diagram below is
+commutative:
+\[\vcenter{
+\xymatrix@C=3cm@R=1.75cm{
+C/H \ar[r]^{u/H}\ar[d]_{J_H} & C'/u_{!}H \ar[d]_{j_{u_{!}H}} \\
+C\ar[r]^{u}   & C'\quad. }}\leqno{(5.13.1)}
+\]
+We therefore have a diagram commutative up to isomorphism:
+and since $(u/H)_{!}$ transforms the final object of
+$(C/H)^{\widehat{\phantom{,}}}$ into the final object of
+$(C'/u_{!}H)^{\widehat{\phantom{,}}}$, the diagram:
+\[\vcenter{
+\xymatrix@C=3.5cm@R=1.5cm{ (C/H)\widehat{\phantom{a}}
+\ar[r]^{(u/H)_!} \ar[d]_{e_H}&
+  (C'/u_!H)\widehat{\phantom{a}} \ar[d]_{e_{u_{!}H}}\\
+C\widehat{\phantom{a}}/H  \ar[r]^{u_{!}/H} &
+C'\widehat{\phantom{a}}/u_{!}H }}\leqno{(5.13.3)}
+\]
+is\pageoriginale commutative up to isomorphism (6.1).
+
+\begin{enonce*}{Proposition 5.14}\etiquette[5.14]{I.prop5.14}
+Let $u:C\rightarrow C'$ be a functor between small categories. Suppose
+that $u$ has the following property:
+
+{\rm(PPF)} For every object $X$ of $C$ the functor
+$u/X:C/X\rightarrow C'/uX$ is fully faithful.
+
+Then:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $f$ be the final object of $\widehat{C}$. The
+  functor $u$ factors as
+$$
+C=C/f\xrightarrow{u/f}C'/u_{!}f\xrightarrow{j_{u_{!}f}} C'{\quoi}.
+$$
+The functor $u/f$ is fully faithful.
+
+\item The functor $u_{!}:\widehat{C}\rightarrow
+  \widehat{C'}$ factors as
+$$
+\widehat{C}=(C/f)^{\widehat{\phantom{,}}}\xrightarrow{(u/f)_{!}}
+(C'/u_{!}f)^{\widehat{\phantom{,}}}\xrightarrow{e_{u_{!}f}}\widehat{C'}/u_{!}f\longrightarrow
+\widehat{C'}{\quoi},
+$$
+where the functor $(u/f)_{!}$ is fully faithful, the functor
+$e_{u_{!}f}$ an equivalence, and the functor
+$\widehat{C'}/u_{!}f\rightarrow
+\widehat{C'}$ the forgetful functor.
+
+\item In particular the functor $u_{!}$ is faithful and consequently the
+  adjunction morphism $\id\xrightarrow{\Phi}u^\ast u_{!}$ is a
+  monomorphism. Moreover, for every morphism $\alpha:H\rightarrow K$
+  of $\widehat{C}$, the diagram:
+\[
+\xymatrix@C=3.5cm@R=1.5cm@M=.2cm{
+H \ar@{^{(}->}[r]^{\Phi(H)}\ar[d]_{\alpha} & u^{*}u_{!}H \ar[d]^{u.u^{\bigdot}(\alpha)}\\% source misprint: u.u^{\bigdot}(\alpha) for u^{*}u_{!}(\alpha)
+K \ar@{^{(}->}[r]^{\Phi(K)} &  u^{*}u_!K }
+\]
+is cartesian.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The\pageoriginale factorization comes from diagram
+  (5.13.1). The functor $u$ is faithful. Hence $u/f$ is
+  faithful. Let us show that it is fully faithful. Let $X$ and $Y$
+  be two objects of $C$, $\can_X:uX\rightarrow u_{!}f$
+  (\resp  $\can_Y:uY\rightarrow u_{!}f$) the canonical morphisms and
+\[
+\xymatrix@=1.25cm{
+uX \ar[rr]^{m} \ar[rd]_{\can_X}&               & uY \ar[ld]^{\can_Y}\\
+   & u^{\bigdot}f &% source misprint: u^{\bigdot}f for u_{!}f
+}
+\]
+a morphism of $C'/u_{!}f$. We have $u_{!}f=\varinjlim_{Z\in
+  \ob C} uZ$ and consequently (3.1):
+$$
+\Hom_{\widehat{C'}}(uX,u_{!}f)=\varinjlim_{Z\in
+  \ob C}\Hom_{C'}(uX, uZ){\quoi}.
+$$
+By definition of the inductive limit, to say that $\can_Y m=\can_X$
+is equivalent to saying that there exist
+\begin{enumerate}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\item a finite sequence of objects of $C$, $X_i$, $i\in [0,n]$,
+  $X_\circ=X$, $X_n=Y$,
+
+\item for every $i$, a morphism $m_i:uX\rightarrow
+  uX_i(m_\circ=\id_{X}, m_n=m)$,% source misprint: \id_{X} for \id_{uX}
+
+\item for every pair $(i,i+1)$ a morphism $f_i:X_i\rightarrow
+  X_{i+1}$ or else $f_i:X_{i+1}\rightarrow X_i$,
+\end{enumerate}
+such that the diagrams
+\begin{displaymath}
+\xymatrix@R=1.25cm@C=1.25cm{
+   &  uX \ar[rd]^{\;\;m_{i+1} \qquad\quad\text{ or else}} \ar[ld]_{m_i}&\\
+  uX_i\ar[rr]^{u(f_i)} &          &  uX_{i+1}
+}\qquad \xymatrix@R=1.25cm@C=1.25cm{
+      &  uX \ar[rd]^{\;\;m_{i+1}} \ar[ld]_{m_i}&\\
+ uX_i &                                        &
+   uX_{i+1}\ar[ll]_{u(f_i)}\quad ,
+}
+\end{displaymath}
+are commutative.
+
+One then proves immediately, by induction on $i$ and
+using property (PPF), that $m_i$ is of the form $u(p_i)$. In
+particular $m=u(p)$ and consequently $u/f$ is fully faithful.
+
+\item The\pageoriginale factorization is immediate. The functor
+  $(u/f)_{!}$ is fully faithful by virtue of \hyperref[I.prop5.6]{5.6}. The other
+  assertions follow from \hyperref[I.prop5.11]{5.11}.
+
+\item The functor $u_{!}$ is the composite of the forgetful functor, which is
+  faithful, and of fully faithful functors. It is consequently
+  faithful. It follows, by the general
+  properties of adjoint functors, that the adjunction morphism
+  $\id\rightarrow u^\ast u_{!}$ is a monomorphism. By 2) the
+  functor $u_{!}$ appears as the composite of a
+  fully faithful functor $v:\widehat{C}\to
+  \widehat{C'}/u_{!}f$ and of the forgetful functor. The
+  functor $u^\ast$, right adjoint of $u_{!}$, is therefore the
+  composite of the functor ``product by $u_{!}f$'', right
+  adjoint of the forgetful functor, and of a functor $w$ right adjoint
+  of $v$. Moreover, $v$ being fully faithful, the adjunction
+  morphism $\id\rightarrow wv$ is an isomorphism. The last
+  assertion follows easily.
+\end{enumerate}
+\end{enonce*}
+
+\section{Faithful functors and conservative
+  functors}\etiquette[6]{I.sec6}\pageoriginale
+
+\begin{enonce*}{Definition 6.1}\etiquette[6.1]{I.def6.1}
+Let $E$ be a category, $(\varphi_i:E\rightarrow F_i)_{i\in I}$
+a family of functors
+$$
+\varphi_i:E\longrightarrow F_i{\quoi}.
+$$
+One says that the family of functors $(\varphi_i)$ is faithful if for
+every pair of objects $X$, $Y$, of $E$, and every pair of arrows
+$u$, $v:X\rightrightarrows Y$, the relation
+$\varphi_i(u)=\varphi_i(v)$ for all $i\in I$ implies $u=v$ (in
+other words, if the map $\Hom(X,Y)\rightarrow
+\Pi_i\Hom(\varphi_i(X),\varphi_i(Y))$ defined by $(\varphi_i)$ is
+injective). One says that the family of functors $(\varphi_i)$ is
+conservative if every arrow $u$ of $E$ such that $\varphi_i(u)$
+is an isomorphism for every $i\in I$ is an isomorphism. One says
+that $(\varphi_i)$ is conservative for monomorphisms (\resp
+for epimorphisms, \resp \ldots) if the preceding condition is
+satisfied whenever $u$ is a monomorphism (\resp  an
+epimorphism, \resp \ldots).
+\end{enonce*}
+
+\setcounter{subsection}{1} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[6.1.1]{I.sec6.1.1}
+If one introduces the single functor
+$$
+\varphi:E\longrightarrow F=\prod_{i\in I} F_i
+$$
+defined by the family of functors $(\varphi_i)$, it is clear that
+the latter is faithful (\resp  conservative, \resp  conservative for
+monomorphisms, \resp\ldots) if and only if the functor
+$\varphi$ is faithful (\resp  conservative, \resp\ldots) (by which one
+means that the family reduced to the single object $\varphi$ is faithful,
+\resp  conservative, \resp\ldots). We could therefore without
+major inconvenience restrict ourselves in what follows to the case of a family
+reduced to a single functor. For the convenience of future
+references, we shall nevertheless give the following statements for
+families.
+
+The\pageoriginale notions of 6.1 are above all useful when the
+$\varphi_i$ satisfy suitable exactness properties, and
+in that case have a tendency to coincide:
+
+\begin{enonce*}{Proposition 6.2}\etiquette[6.2]{I.prop6.2}
+The notations are those of \hyperref[I.prop5.1]{5.1}.% source misprint: 5.1 for 6.1
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If kernels of double arrows, or cokernels of double
+  arrows, are representable in $E$, and if the $\varphi_i$
+  commute with them, then one has the implication
+$$
+(\varphi_i)\mbox{ conservative } \Longrightarrow (\varphi_i)\mbox{
+    faithful}{\quoi}.
+$$
+
+\item Suppose that fibered products (\resp  amalgamated
+  sums) are representable in $E$, and that the
+  $\varphi_i$ commute with them. Suppose $(\varphi_i)$ faithful or
+  conservative; then for every arrow $u$ of $E$, $u$ is a
+  monomorphism (\resp  an epimorphism) if and only if for every
+  $i\in I$, the same holds for $\varphi_i(u)$.
+
+\item Suppose that in $E$ fibered products and amalgamated
+  sums are representable and that the $\varphi_i$
+  commute with them, and that every arrow in $E$ which is a bimorphism
+  (\ie a monomorphism and an epimorphism) is an
+  isomorphism. Then one has the implication
+$$
+(\varphi_i)\mbox{ faithful } \Longrightarrow (\varphi_i)\mbox{
+    conservative}{\quoi}.
+$$
+
+\item Suppose that in $E$ fibered products (\resp  amalgamated
+  sums) are representable, and that the $\varphi_i$
+  commute with them. Then, if $(\varphi_i)$ is conservative for
+  monomorphisms (\resp  for epimorphisms) then $(\varphi_i)$
+  is even conservative.
+
+\item Let $D$ be a diagram type, $F:d\mapsto F(d)$ a diagram of
+  type $D$ in $E$, $X$ an object of $E$ and $u=(u_d)_{d\in D}$ a
+  family of arrows
+$$
+X\longrightarrow F(d)\quad (\mbox{\resp  } F(d)\longrightarrow
+X){\quoi}.
+$$
+Suppose\pageoriginale that $(\varphi_i)$ is conservative, that
+projective (\resp  inductive) limits of type $D$ are
+representable in $E$, and that the $\varphi_i$ commute with them.
+Then, for $u$ to make $X$ a projective (\resp
+inductive) limit of $F$ in $E$, it is necessary and sufficient that for every $i\in
+I$, $\varphi_i(u)$ make $\varphi_i(X)$ a projective limit
+(\resp  inductive) of $\varphi_i(D)$ in $E_i$.% source misprint: \varphi_i(D) in E_i for \varphi_i(F) in F_i
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For the non-resp.\ statement, it suffices, for a given double
+  arrow $u$, $v:X\rightrightarrows Y$, to express
+  the equality $u=v$ by the condition that the inclusion
+  $\Ker(u,v)\rightarrow X$ is an isomorphism. Here and in what follows,
+  one dispenses with repeating the dual argument for the dual
+  statement.
+
+\item If $(\varphi_i)$ is faithful, one expresses the condition that
+  $u:X\rightarrow Y$ be a monomorphism by the equality
+  $\pr_1=\pr_2$ for the fibered product $\fprod{X}{X}{Y}$. If $(\varphi_i)$
+  is conservative, one expresses it by the condition that the diagonal
+  morphism $\delta:X\rightarrow \fprod{X}{X}{Y}$ be an isomorphism.
+
+\setcounter{enumi}{3}
+\item As in this last argument the morphism $\delta$ is a
+  monomorphism, one sees that it in fact sufficed to assume
+  $(\varphi_i)$ conservative for monomorphisms. But this then
+  implies that $(\varphi_i)$ is conservative outright. Indeed,
+  if $u\in F\ell\,E$ is such that the $\varphi_i(u)$ are
+  isomorphisms, one concludes that they are monomorphisms
+  by what precedes, hence isomorphisms by
+  the hypothesis on $(\varphi_i)$.
+
+\setcounter{enumi}{2}
+\item Is a trivial consequence of (ii).
+
+\setcounter{enumi}{4}
+\item Is a trivial consequence of the definitions.
+\end{enumerate}
+
+Let us note the following consequence of (i) (ii) (iv):
+
+\begin{enonce*}{Corollary 6.3}\etiquette[6.3]{I.cor6.3}
+Suppose\pageoriginale that in $E$ fibered products and
+amalgamated sums are representable and that the $\varphi_i$
+commute with them, and that kernels of double arrows or cokernels of
+double arrows are representable and that the $\varphi_i$
+commute with them. (It suffices for example that finite projective limits
+and finite inductive limits be representable in $E$, and
+that the $\varphi_i$ be exact functors.) Then the following
+conditions are equivalent:
+\begin{itemize}
+\item[a)] $(\varphi_i)$ is faithful.
+
+\item[b)] $(\varphi_i)$ is conservative.
+
+\item[c)] $(\varphi_i)$ is conservative for monomorphisms.
+
+\item[${\rm c')}$] $(\varphi_i)$ is conservative for epimorphisms.
+\end{itemize}
+\end{enonce*}
+Let us also note, for the record:
+
+\begin{enonce*}{Proposition 6.4}\etiquette[6.4]{I.prop6.4}
+Let $\varphi:E\rightarrow F$ be a functor admitting a right
+adjoint $\psi$ (so $\Hom(\varphi(X),Y)\simeq \Hom(X,\psi(Y))$).
+For $\varphi$ (\resp  $\psi$) to be faithful, it is necessary and sufficient
+that for every element $X$ of $E$ (\resp  every element $Y$ of $F$),
+the adjunction morphism $X\rightarrow \psi\varphi(X)$ be a
+monomorphism. For $\varphi$ (\resp  $\psi$) to be fully
+faithful, it is necessary and sufficient that the preceding adjunction morphism
+be an isomorphism.
+\end{enonce*}
+Indeed, if $X'$, $X$ are two objects of $E$, the map
+\begin{equation*}
+\Hom(X',X)\longrightarrow
+  \Hom(\varphi(X'),\varphi(X))\tag{$\ast$}
+\end{equation*}
+is identified with the map deduced from
+\begin{equation*}
+X\longrightarrow \psi
+  \varphi (X)\tag{${\ast}{\ast}$}
+\end{equation*}
+by application of the functor $\Hom(X',-)$. Hence for $(\ast)$
+to be a monomorphism\pageoriginale (\resp  an isomorphism) for
+every $X'$, $X$ being fixed, it is necessary and sufficient that the
+adjunction morphism $({\ast}{\ast})$ be a monomorphism (\resp  an
+isomorphism).
+
+\begin{enonce*}{Proposition 6.5}\etiquette[6.5]{I.prop6.5}
+Let $p:E'\rightarrow E$ be a functor. The following conditions are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $p$ is faithful, conservative and fibrant {\rm(SGA 1 VI 6.1).}
+
+\item $p$ is a fibrant functor whose fibers are discrete
+  categories.
+
+\item For every $X'\in \ob E'$, the functor $E'_{/X'}\rightarrow
+  E_{/p(X)}$ induced by $p$ is an equivalence of categories,% source misprint: p(X) for p(X')
+  surjective on objects.
+
+\item (When $E$ is a $𝒰$-category). There exist an
+  element $F\in \ob\widehat{C}$ and an equivalence of% source misprint: \widehat{C} for \widehat{E}
+  categories over $E$ {\rm(SGA 1 VI 4.3)} $E'\xrightarrow{\approx}
+  E_{/F}$ (where $E_{/F}$ is the full subcategory of
+  $\widehat{E}_{/F}$ formed by the arrows $X\rightarrow F$ whose
+  source is in $E$).
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{5} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[6.5.1]{I.sec6.5.1}
+Recall that a category $C$ is said to be \emph{discrete} if it is a
+\emph{groupoid} (\ie every arrow in it is invertible) and if it
+is \emph{rigid} (\ie the group of automorphisms of every object
+is reduced to the unit group); it amounts to the same to say that the
+category is equivalent to the category $C'$ defined by a
+set $I$ (with $\text{ob}C'=I$, and as only arrows the
+identity arrows). When one already assumes that $C$ is a
+groupoid, then to say that $C$ is discrete amounts to saying that for
+two objects $X$, $Y$ of $C$, there exists at most one arrow from $X$
+to $Y$, \ie that $C$ is isomorphic to the category defined by a
+preordered set.
+
+The\pageoriginale equivalence of conditions (i) and (ii) of
+\hyperref[I.prop6.5]{6.5} is an immediate consequence of the preceding recollections
+and of the
+
+\begin{enonce*}{Lemma 6.5.2}\etiquette[6.5.2]{I.lem6.5.2}
+Let $p:E'\rightarrow E$ be a fibrant functor. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For $p$ to be conservative, it is necessary and sufficient that its
+  fiber categories be groupoids.
+
+\item For $p$ to be faithful, it is necessary and sufficient that its
+  fiber categories be ordered categories.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof of} 6.5.2.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Suppose $p$ conservative. For every arrow $u$ of a fiber
+  $E'_X$, $p(u)=\id_X$ is an isomorphism, hence $u$ is an
+  isomorphism in $E'$, hence also in $E'_X$ (since an inverse of
+  $u$ in $E'$ will obviously be an inverse in $E'_X$). Hence $E'_X$
+  is a groupoid. Conversely, suppose the $E'_X$ are
+  groupoids, and let $u'$ be an arrow of $E'$ such that $p(u')$
+  is an isomorphism; let us prove that $u$ is an isomorphism. For% source misprint: u for u'
+  this one notes that, $p$ being fibrant, one can factor
+  $u':X'\rightarrow Y'$ as a composite $X'\rightarrow
+  u^\ast(Y')\rightarrow Y'$, where the first arrow is an
+  $X$-morphism (N.B. $X=p(X')$, $u=p(u')$) and the second is a
+  cartesian morphism over $u$. The first arrow is
+  an isomorphism since $E'_X$ is a groupoid, and the second
+  is one too, since a \emph{cartesian} morphism of a fibered category
+  is obviously an isomorphism as soon as its projection is.
+
+\item Suppose $p$ faithful, and let $X'$, $Y'$ be two objects of a
+  fiber category $E_X$. Then two arrows from $X'$ to $Y'$ are% source misprint: E_X for E'_X
+  over the same arrow $\id_X$ of $E$, hence are identical,
+  hence $E_X$ is ordered. Conversely,\pageoriginale suppose the% source misprint: E_X for E'_X
+  fiber categories ordered, and let us prove that $p$ is
+  faithful. So let $u'$, $v':X'\rightrightarrows Y'$ be
+  arrows of $E'$ over the same arrow $u:X\rightarrow Y$
+  of $E$. They then factor as $X'\rightrightarrows
+  u^\ast(Y)\rightarrow Y'$, where the two arrows% source misprint: u^\ast(Y) for u^\ast(Y')
+  $X'\rightrightarrows u^\ast(Y')$ are arrows of $E'_X$ with
+  the same source and the same target; these are therefore equal, hence
+  $u'=v'$, \cqfd
+\end{enumerate}
+
+Let us return to the proof of \hyperref[I.prop6.5]{6.5}. We have proved (i)
+$\Leftrightarrow$ (ii). On the other hand (ii)
+$\Leftrightarrow$ (iv) is fairly clear: indeed, on the one hand the
+category $E_{/F}$ is fibered over $E$ with fiber categories the
+discrete categories defined by the sets $F(X)$, as follows
+immediately from the definitions; on the other hand, if $p$ is as
+in (ii), then by virtue of the sorites SGA 1 VI 8 the fibered category
+$E'$ over $E$ is $E$-equivalent to the split category over $E$
+defined by the functor $E\rightarrow (\Cat)$ defined by the
+functor $F:E\rightarrow (\Ens)$, associating to every $X\in \ob E$
+the set of isomorphism classes of objects of $E'_X$. Now this
+split category is $E$-isomorphic to the category $E_{/F}$. Since
+(iv) $\Rightarrow$ (iii) is clear, it remains to prove (iii)
+$\Rightarrow$ (i). Now it is clear that for $p$ to be faithful
+(\resp  conservative) it is necessary and sufficient that the induced functors
+$E'_{/X'}\rightarrow E_{/p(X)}$ be so, \textit{a fortiori} it% source misprint: p(X) for p(X')
+suffices that these be fully faithful; hence it remains only to
+prove that (iii) implies that $p$ is fibrant. But one
+sees again that a functor $p$ is fibrant if and only if the
+induced functors $E'_{/X'}\rightarrow E_{/p(X')}$ are. This
+is in particular the case if they are equivalences of categories
+surjective on objects.
+

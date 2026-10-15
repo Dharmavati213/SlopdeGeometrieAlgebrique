@@ -1,0 +1,728 @@
+\subsection{Relations between the small and the big topos associated with
+a topological space $X$}\etiquette[4.10]{IV.subsec4.10}
+
+We take up again the notation of \hyperref[IV.subsec2.5]{2.5}. In particular,
+$𝒱$ is a universe such that $𝒰\in 𝒱$. We
+depart from the convention of \hyperref[IV.subsec2.1]{2.1}, by
+denoting by $\Top(X)$ the topos of $𝒱$-sheaves (and not
+of $𝒰$-sheaves) on $X$. Thus, we shall reason
+with $𝒱$-topoi and not $𝒰$-topoi. (NB it
+would be possible to keep the $𝒰$-topoi, by adopting the
+appropriate convention for the definition of $\TOP(X)$, so that
+the latter is a $𝒰$-topos, \cf \hyperref[IV.subsec2.5]{2.5}). This
+being so, we shall define TWO morphisms of topoi
+\begin{equation*}
+\begin{cases}
+ f: \Top(X)\longrightarrow \TOP(X)\\
+ g: \TOP(X)\longrightarrow \Top(X)\quav gf\simeq \id_{\Top(X)}{\quoi},
+\end{cases}\tag{4.10.1}
+\end{equation*}\etiquette[4.10.1]{IV.eq4.10.1}
+giving rise to a sequence of three adjoint functors
+\begin{equation*}
+g^{\ast}=f_{!}\quav g_{\ast}=f^{\ast}\quav
+g^{!}=f_{\ast}{\quoi},\tag{4.10.1.1}
+\end{equation*}\etiquette[4.10.1.1]{IV.eq4.10.1.1}
+the notation being that of \hyperref[IV.subsubsec3.1.3]{3.1.3}. We shall
+define successively the\pageoriginale first two functors
+of this sequence, the third one then being defined as the right
+adjoint of the second.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[4.10.2]{IV.subsubsec4.10.2}
+The functor
+$$
+g_{\ast}=f^{\ast}:\TOP(X)\longrightarrow \Top(X)
+$$
+is defined simply as the \emph{restriction functor} from
+$(\Esp)_{/X}$ to the site $\Ouv(X)$ of open subsets of $X$, which indeed
+transforms sheaves into sheaves, as follows immediately from
+the definition. Denoting by underlined letters the
+sheaves on the big site of $X$, one denotes, for such a
+sheaf $\underline{F}$, by $\underline{F}_X$ its restriction to the site
+$\Ouv(X)$, whence a functor
+\begin{equation*}
+\Restr:\underline{F}\longmapsto \underline{F}_X:\TOP(X)\longrightarrow
+\Top(X){\quoi}.\tag{4.10.2.1}
+\end{equation*}\etiquette[4.10.2.1]{IV.eq4.10.2.1}
+It is evident that this functor commutes with $𝒱$-projective
+limits, since these are computed argument by argument
+(one could also invoke the existence of the left adjoint,
+constructed in \hyperref[IV.subsubsec4.10.4]{4.10.4} below.) I say that it
+also commutes with $𝒱$-inductive limits. To convince
+oneself of this, one will give a very convenient interpretation of the ``big'' sheaves on $X$, \ie of the objects of $\TOP(X)$, in terms
+of ordinary sheaves (NB these are $𝒱$-sheaves) on
+the topological spaces $X'$ over~$X$.
+
+\subsubsection{}\etiquette[4.10.3]{IV.subsubsec4.10.3}
+For a big sheaf $\underline{F}$ on $X$, and for every space $X'$
+over $X$ (understood: $X'\in 𝒰$), one defines in an
+evident way, as in \hyperref[IV.subsubsec4.10.2]{4.10.2}, the ``small''
+sheaf $\underline{F}_{X'}$, restriction of $\underline{F}$ to $X'$. If
+$$
+u:X''\longrightarrow X'
+$$
+is\pageoriginale  a morphism of $(\Esp)_{/X}$, one then defines
+in an evident way a morphism
+$u_{\ast}(\underline{F}_{X''})\rightarrow \underline{F}_{X'}$, or what % source misprint: arrow printed from u_*(F_{X''}) to F_{X'}; the adjoint of (4.10.3.1) goes F_{X'} -> u_*(F_{X''})
+amounts to the same, a ``\emph{transition morphism}''
+\begin{equation*}
+\varphi_u :u^{\ast}(\underline{F}_{X'})\longrightarrow
+\underline{F}_{X''}{\quoi}. \tag{4.10.3.1}
+\end{equation*}\etiquette[4.10.3.1]{IV.eq4.10.3.1}
+These morphisms, for variable $u$, satisfy an evident
+transitivity condition for a composite
+$$
+X'''\xrightarrow{u}X''\xrightarrow{v}X'
+$$
+of morphisms in $(\Esp)_{/X}$, which we leave to the reader
+to make explicit. One obtains in this way a natural functor, which
+goes from the category $\TOP(X)$ of big sheaves on $X$ to the
+category of systems
+$$
+(\underline{F}_{X'})\quad(X'\in \ob (\Esp)_{/X}), (\varphi_u)\quad(u\in
+Fl(\Esp)_{/X}){\quoi},
+$$
+satisfying the transitivity condition considered, and such
+moreover that for every morphism $u:X''\rightarrow X'$ which is an
+\emph{open immersion} (or, more generally, a local homeomorphism), the
+transition morphism $\varphi_u$ is an isomorphism. Since the
+functors $u^{\ast}:\Top(X')\rightarrow \Top(X'')$ used for the
+description of the $\varphi_u$ commute with $𝒱$-inductive
+limits, it follows at once that in the preceding
+description of the objects of $\TOP(X)$ in terms of ``small''
+sheaves $F_{X'}$, the $𝒱$-inductive limits are computed
+argument by argument, \ie the functors of the form
+$\underline{F}\rightarrow \underline{F}_{X'}$ commute with
+$𝒱$-inductive limits.
+
+In particular, this holds for the functor $\underline{F}\mapsto
+\underline{F}_X$ considered in \hyperref[IV.subsubsec4.10.2]{4.10.2}. It therefore indeed
+admits a right adjoint (\hyperref[IV.cor1.5]{1.5}). It remains to construct
+a left adjoint for it (whose existence moreover follows a priori from
+\hyperref[IV.rem1.8]{1.8}), and to verify that the latter is left exact.
+This\pageoriginale will complete the definition of the morphisms of topoi
+announced \eqhyperref[IV.eq4.10.1]{4.10.1} in terms of the functors \eqhyperref[IV.eq4.10.1.1]{4.10.1.1}
+
+\subsubsection{}\etiquette[4.10.4]{IV.subsubsec4.10.4}
+The functor
+$$
+g^{\ast}=f_{!}:\Top(X)\longrightarrow \TOP(X)
+$$
+is obtained by associating with every small sheaf $F$ on $X$ the system
+of its inverse images $(F_{X'})$, $X'\in \ob (\Esp)_{/X}$, under the
+structure morphisms $X'\rightarrow X$, the transition morphism
+$\varphi_u$ for a $u:X''\rightarrow X'$ being the transitivity
+isomorphism for inverse images of sheaves
+(\hyperref[IV.subsubsec4.1.1]{4.1.1}). One sees at once that one thus obtains a
+functor
+$$
+\Prol:\Top(X)\longrightarrow \TOP(X){\quoi},
+$$
+which is \emph{fully faithful}, and whose essential image consists
+of the big sheaves $ℱ$ on $X$ for which all the
+transitivity morphisms $\varphi_u$ of \eqhyperref[IV.eq4.10.3.1]{4.10.3.1} are
+isomorphisms. We leave to the reader the task of defining an
+adjunction isomorphism between this canonical extension
+functor and the restriction functor of \hyperref[IV.subsubsec4.10.2]{4.10.2},
+proving that the latter is right adjoint to the former. It is
+immediate in terms of the description \hyperref[IV.subsubsec4.10.3]{4.10.3} of
+the category $\TOP(X)$.
+
+\begin{enonce*}[remark]{Remarks 4.10.5}\etiquette[4.10.5]{IV.rem4.10.5}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The construction \hyperref[IV.subsubsec4.10.4]{4.10.4} shows at the same time that
+$g^{\ast}=f_{!}$ is fully faithful (or, what amounts to the
+same, that $g_{\ast}=f^{\ast}$ is a functor of passage to a
+category of fractions, or finally that $g^{!}=f_{\ast}$ is
+fully faithful). The big sheaves on $X$ which belong
+to the essential image of the functor $g^{\ast}=f_{!}=\Prol$
+deserve the name of big \emph{étale sheaves} on $X$,
+since they form a category equivalent to that of
+ordinary sheaves on $X$, or again to that of
+étalé spaces over\pageoriginale $X$. One moreover sees easily that
+if $X'$ is a topological space over $X$, then the big
+sheaf on $X$ which it represents is étale in the
+preceding sense if and only if $X'$ is an étalé space over
+$X$.
+
+\item One can also express the full faithfulness of $f_{\ast}$ by
+writing that the adjunction morphism
+$f^{\ast}f_{\ast}\rightarrow \id_{\Top(X)}$ is an isomorphism, \ie
+that $g_{\ast}f_{\ast}\simeq \id$, \ie that $gf\simeq \id$. Thus $g$
+makes $\TOP(X)$ a \emph{topos over} $\Top(X)$, admitting a ``section'' $f$ over $\Top(X)$.
+
+\item The fact that the functor $g^{\ast}=f_{!}$ is fully
+faithful, exact and that it commutes with $𝒱$-inductive limits
+partially justifies the very convenient point of view (due to J.
+\textsc{Giraud}) according to which it is harmless, in practically
+all questions of the theory of sheaves on $X$, to
+replace the usual or ``small'' sheaves by
+the associated ``big'' sheaves. This is in particular
+the case for cohomological questions, since $g_{\ast}$ being
+exact, the functors $R^i g_{\ast}$ (\hyperrefext[V][V.sec5]{5}) are zero for $i>0$,
+hence (\hyperrefext[V][V.prop5.4]{5.4}) for every \emph{big} sheaf $ℱ$ on
+$X$, one has canonical isomorphisms
+$$
+H^i(\TOP(X),ℱ)\simeq H^i(\Top(X),
+ℱ_X)=H^i(X,F){\quoi}.
+$$
+Applying this to a sheaf of the form $\Prol(F)$, where $F$ is
+a small sheaf on $X$, one concludes from it (since $\Prol(F)_X\simeq
+F$ canonically) a canonical isomorphism
+$$
+H^i(X,F)=H^i(\TOP(X), \Prol(F)){\quoi}.
+$$
+Thus, \emph{the cohomological invariants of $X$, computed via the
+small or the big topos of $X$, are essentially identical.} The
+same result moreover holds in non-commutative
+cohomology.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 4.10.6}\etiquette[4.10.6]{IV.exer4.10.6}
+Let\pageoriginale $S$ be a $𝒰$-site whose topology is
+coarser than the canonical topology, $\underline{M}$ a subset of
+$Fl$ $S$ satisfying the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The morphisms of $ℳ$ are quarrable (\hyperrefext[I][I.sec10.7]{10.7}), and % source misprint: ℳ for \underline{M}
+$\underline{M}$ is stable under base change.
+
+\item $\underline{M}$ contains the identity arrows and is stable under
+composition.
+
+\item An arrow $u:X\rightarrow Y$ such that there exists a covering
+family $Y_i\rightarrow Y$, with the $\fprod{X}{Y_i}{Y}\rightarrow
+Y_i$ in $\underline{M}$, is itself an element of $\underline{M}$.
+
+\item For every $X\in \ob S$, every covering family of $X$ is
+refined by a covering family $(f_i:X_i\rightarrow X)$, with
+the $f_i\in \underline{M}$.
+\end{enumerate}
+
+For every $X\in \ob S$, let us consider the site $S(X)$ (``small site
+of $X$'') whose underlying category is the full
+subcategory of $S_{/X}$ consisting of the objects whose structure morphism
+is in $\underline{M}$, endowed with the topology induced
+(\hyperrefext[III][III.subsec3.1]{3.1}) by that of $S$.
+\begin{itemize}
+\item[$1^{\circ})$] For every arrow $u:X\rightarrow Y$ of $S$,
+show that base change by $u$ from $S(Y)$ to $S(X)$ is
+a continuous functor, whence a functor commuting with inductive
+limits (\hyperrefext[III][III.prop1.2]{1.2} iv))
+$$
+S(u)^x:S(Y)^{\sim}\longrightarrow S(X)^{\sim}{\quoi}. % source misprint: ^x for ^\ast (also f^x, g^x, g_x below)
+$$
+
+\item[$2^{\circ})$] Define an equivalence between the topos
+$S^{\sim}$ and the category of systems
+$$
+(F_X)\quad (X\in \ob S)\quav (\varphi_u)\quad (u\in Fl S)
+$$
+consisting\pageoriginale of objects $F_X\in \ob S(X)^{\sim}$, and, for
+every arrow $u:X\rightarrow Y$ in $S$, of a morphism
+$\varphi_u:S(u)^x(F_Y)\rightarrow F_X$, these systems being
+subject to a transitivity condition for a composite $v\circ
+u$ of arrows of $S$, and to the condition that $u\in \underline{M}$ implies
+that $\varphi_u$ is an isomorphism.
+
+\item[$3^{\circ})$] Define ``restriction'' and ``extension'' functors
+$$
+\Res_X:(S_{/X})^{\sim}\longrightarrow S(X)^{\sim},
+\Prol_X:S(X)^{\sim}\longrightarrow (S_{/X})^{\sim}
+$$
+
+Show that $\Res_X$ commutes with small inductive and
+projective limits and that $\Prol_X$ is \emph{fully faithful}, its
+essential image consisting of the sheaves $F$ such that
+$\varphi_u$ is an isomorphism for every arrow $u$ of
+$S_{/X}$.
+
+\item[$4^{\circ})$] Define an adjunction morphism making
+$\Res_X$ the right adjoint of $\Prol_X$. Conclude that there exists
+a morphism of topoi
+$$
+f:S(X)^{\sim}\rightarrow (S_{/X})^{\sim}{\quoi}
+$$
+making $S(X)^{\sim}$ a subtopos of $(S_{/X})^{\sim}$ and such
+that
+\begin{align*}
+f_{!} &= \Prol_X\\
+f^x &= \Res_X{\quoi}.
+\end{align*}
+
+Show that $\Prol_X$ transforms abelian sheaves into abelian
+sheaves.
+
+\item[$5^{\circ})$] Show that if $S(X)$ admits fibered
+products, $\Prol_X$ is exact. Deduce that there then exists a
+morphism of topoi $g:(S_{/X})^{\sim}\rightarrow S(X)^{\sim}$ which
+is a left retraction of $f$, \ie such that
+\begin{align*}
+g^x &= \Prol_X\\
+g_x &= \Res_X{\quoi}.
+\end{align*}
+(For\pageoriginale an example where $S(X)$ does not admit fibered
+products, take for $S$ the category of schemes endowed with the
+étale topology, for $M$ the smooth morphisms, for $X$ a % source misprint: M for \underline{M}
+noetherian scheme of dimension $>0$).
+
+\item[$6^{\circ})$] Show that for every abelian sheaf $F$ of
+$(S_{/X})^{\sim}$ one has an isomorphism
+$$
+H^q(X,F)\simeq H^q(X,\Res_X F)\qquad \forall q{\quoi}.
+$$
+Show, using for example hypercoverings, that for
+every abelian sheaf $G$ of $S(X)^{\sim}$ one has an isomorphism
+$$
+H^q(X,G)\simeq H^q(X,\Prol_X G)\qquad \forall q{\quoi}.
+$$
+
+\item[$7^{\circ})$] Buy a chocolate medal for the writer.
+\end{itemize}
+\end{enonce*}
+
+\section{Induced topos}\etiquette[5]{IV.sec5}
+
+\subsection{}\etiquette[5.1]{IV.subsec5.1}
+Let $E$ be a topos, $X$ an object of $E$. Then the category
+$E_{/X}$ of objects of $E$ below $X$ is a topos, as % source misprint: au-dessous (below) for au-dessus (over)
+follows for example immediately from Giraud's criterion
+\hyperref[IV.theo1.2]{1.2} ii). One can also, thanks to \hyperref[IV.cor1.2.1]{1.2.1},
+realize $E$ as a category of sheaves $C^{\sim}$, where
+$C$ is a generating\pageoriginale subcategory of $E$
+which one can choose such that $X\in \ob C$; then one knows that
+$E_{/X}=C^{\sim}_{/X}$ is equivalent to $(C_{/X})^{\sim}$
+(\hyperrefext[III][III.prop5.4]{5.4}), hence it is a topos.
+
+One calls the topos $E_{/X}$ the \emph{induced topos} on the object $X$
+of $E$.
+
+\subsection{}\etiquette[5.2]{IV.subsec5.2}
+We shall define a canonical morphism of topoi
+\begin{equation*}
+j_X:E_{/X}\longrightarrow E{\quoi},\tag{5.2.1}
+\end{equation*}\etiquette[5.2.1]{IV.eq5.2.1}
+which is called the \emph{inclusion morphism} of the induced topos
+$E_{/X}$ into the ambient topos $E$, or better (\cf
+\hyperref[IV.subsec5.7]{5.7}), the \emph{localization morphism of $E$ at $X$.}
+This morphism corresponds to a sequence of three adjoint functors
+(\cf \hyperref[IV.subsubsec3.1.3]{3.1.3})
+\begin{equation*}
+j_{X!}\quav j^{\ast}_X\quav j_{X^{\ast}}{\quoi},\tag{5.2.2}
+\end{equation*}\etiquette[5.2.2]{IV.eq5.2.2}
+which can be made explicit in the following way:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor
+$$
+j_{X!}:E_{/X}\longrightarrow E
+$$
+is the ``\emph{forgetting the structure arrow}'' functor from
+$E_{/X}$ to $E$.
+
+\item The functor
+$$
+j^{\ast}_X:E\longrightarrow E_{/X}
+$$
+is defined by
+$$
+j^{\ast}_X(Z)=(X\times Z, \pr_1){\quoi},
+$$
+where $\pr_1:X\times Z\rightarrow X$ is the first projection. One
+can also interpret it as the \emph{base change
+functor} relative to the morphism
+$$
+X\longrightarrow e_E{\quoi},
+$$
+where $e_E$ is the final object of $E$. It is trivial, by
+definition of the base change functor, that $j^{\ast}_X$ is
+indeed right adjoint to $j_{X!}$. In particular it commutes with
+projective limits. It also commutes with inductive
+limits,\pageoriginale by virtue of the special exactness
+properties of topoi (\hyperrefext[II][II.sec4]{4}).
+
+\item From this last fact it follows (\hyperref[IV.cor1.6]{1.6}) that $j^{\ast}_X$ admits a
+right adjoint
+$$
+j_{X^{\ast}}:E_{/X}\longrightarrow E{\quoi}.
+$$
+For an object $X'$ over $X$, the object $j_{X^{\ast}}(X')$ is
+also sometimes denoted by one of the symbols $\prod_{X/e_E}(X'/X)$, or
+$\Hhom_{X/e_E}(X,X')$, or $\Res_{X/e_E}(X'/X)$ (``Weil
+restriction''), one or another of which is no doubt already familiar to the
+learned reader of our modest work.
+\end{enumerate}
+
+\subsection{}\etiquette[5.3]{IV.subsec5.3}
+One should take care that the functor $j_{X!}$ commutes with fibered
+products, and transforms monomorphisms into monomorphisms, but it
+is not in general left exact for all that. It is so only
+if $X$ is a final object of $ℰ$ (since % source misprint: ℰ for E
+$X=j_{X!}(X,\id_X)$, and $(X,\id_X)$ is a final object of $E_{/X}$),
+that is to say if and only if $j_X$ is in fact an
+equivalence of topoi (hence if all the functors \eqhyperref[IV.eq5.2.2]{5.2.2}
+are equivalences). \footnote[1]{For a property of
+commutation of $j_{X!}$ with change of topos, \cf XVII 5.1.2.}
+
+Likewise, the functor $j_{X^{\ast}}$ is not in general right
+exact, and does not necessarily transform epimorphisms into
+epimorphisms.
+
+One concludes from these observations that the direction of the morphism of
+topoi linking $E_{/X}$ to $E$, for an object $X$ of the topos $E$, is
+determined without any possible ambiguity.
+
+\subsection{}\etiquette[5.4]{IV.subsec5.4}
+The functor $j^{\ast}_X$ is often called the \emph{localization
+functor} or \emph{restriction functor}. This latter
+terminology is justified by identifying the objects of $E$ \resp of
+$E_{/X}$ with the sheaves on $E$ \resp on $E_{/X}$ (\hyperref[IV.theo1.2]{1.2}
+iii)), and by noting that with this identification, the adjunction
+formula between $j_{X!}$ (forgetful functor) and $j^{\ast}_X$
+can be interpreted by saying that $j^{\ast}_X(F)$ \emph{is\pageoriginale
+the sheaf restriction to $E_{/X}$ of the sheaf $F$ on $E$} (taking
+``restriction'' in the generalized sense: composite with the
+``inclusion'' functor $j_{X!}:E_{/X}\rightarrow E$).
+In accordance with notation familiar in other contexts, one
+will also often write, indifferently:
+\begin{equation*}
+j^{\ast}_X(F)=F| X=F_X=\mbox{ restriction of } F\mbox{ to }
+X{\quoi}.\tag{5.4.1}
+\end{equation*}\etiquette[5.4.1]{IV.eq5.4.1}
+
+Likewise, when $E$ is of the form $C^{\sim}$, where $C$ is a
+(small) site, and $X$ is of the form $\epsilon(S)$ with $S\in
+\ob C$, so that one has an equivalence of categories recalled in
+\hyperref[IV.subsec5.1]{5.1}
+$$
+E_{/X}=C^{\sim}_{/\epsilon(S)}\xrightarrow{\approx}(C_{/S})^{\sim}
+$$
+($C_{/S}$ being endowed with the topology induced by that of $C$),
+the functor $j^{\ast}_X$ is identified simply with the ``restriction'' functor of a variable sheaf $F$ on $C$ to the
+category $C_{/S}$.
+
+These reflections moreover allow one to foresee the important
+role that the induced topoi and the localization morphisms
+\eqhyperref[IV.eq5.2.1]{5.2.1} will play in all questions where one is
+led to reason by ``localization on $E$'' (\cf 8),
+that is to say in practically all questions involving
+sites or topoi.
+
+\subsection{}\etiquette[5.5]{IV.subsec5.5}
+Let
+$$
+f:X\longrightarrow Y
+$$
+be an arrow of $E$, which therefore allows one to interpret $X$ (or more
+correctly, $(X,f)$) as an object of $E_{/Y}$. It is evident
+that one has a canonical isomorphism
+\begin{equation*}
+(E_{/Y})_{/X}\xrightarrow{\sim}E_{/X}\tag{5.5.1}
+\end{equation*}\etiquette[5.5.1]{IV.eq5.5.1}
+(\emph{transitivity of induced topoi}). Applying the
+construction of \hyperref[IV.subsec5.1]{5.1} to $E_{/Y}$ instead of $E$, one
+therefore finds a canonical morphism of topoi
+\begin{equation*}
+\loc(f)\mbox{ or } f:E_{/X}\longrightarrow E_{/Y}{\quoi},\tag{5.5.2}
+\end{equation*}\etiquette[5.5.2]{IV.eq5.5.2}
+also\pageoriginale called the \emph{localization morphism
+(associated with $f$).} When $Y$ is the final object of $E$, one
+essentially recovers \eqhyperref[IV.eq5.2.1]{5.2.1}. The localization morphism
+for $f$ is associated with a sequence of three adjoint functors
+\begin{equation*}
+f_{!}\quav f^{\ast}\quav f_{\ast}{\quoi},\tag{5.5.3}
+\end{equation*}\etiquette[5.5.3]{IV.eq5.5.3}
+which can be interpreted respectively as the forgetful functor,
+as the restriction functor, and as a functor denoted at will ($X'$
+being the argument) $\prod_{X/Y}(X'/X)$, $\Hhom_{X/Y}(X,X')$ or
+$\Res_{X/Y}(X'/X)$.
+
+\subsection{}\etiquette[5.6]{IV.subsec5.6}
+The transitivity of the forgetful functors implies that for two
+composable morphisms
+$$
+X\xrightarrow{f} Y \xrightarrow{g} Z
+$$
+of $E$, one has a canonical isomorphism of morphisms of topoi
+$$
+\loc(gf)\simeq \loc(g)\loc(f):E_{/X}\longrightarrow
+E_{/Y}\longrightarrow E_{/Z}{\quoi}.
+$$
+Moreover, for three composable morphisms, one has the usual
+compatibility relation for the preceding transitivity
+isomorphisms. This therefore allows one to consider, with the usual abuse of
+language, that
+$$
+X\longmapsto E_{/X}
+$$
+is a covariant functor from $E$ to the category
+($𝒱$-$𝒰$-$\text{top}$) (\hyperref[IV.subsubsec3.3.1]{3.3.1}).
+More precisely, one finds a 2-functor (not strict in
+general) from $E$ to the 2-category
+($𝒱$-$𝒰$-$\text{top}$).
+
+Before continuing the generalities on induced topoi
+(\hyperref[IV.subsec5.10]{5.10}), let us give some instructive examples.
+
+\subsection{}\etiquette[5.7]{IV.subsec5.7}
+Let\pageoriginale $X$ be a topological space, whence a topos
+$\Top(X)$ (\hyperref[IV.subsec2.1]{2.1}). Let $X'$ be an object of $\Top(X)$,
+which it will be convenient to interpret as an étalé space over
+$X$, $p:X'\rightarrow X$. The category $\Top(X)_{/X'}$ is then identified
+with the category of étalé spaces $X''$ over $X$, endowed
+with an $X$-morphism $X''\rightarrow X'$. One knows that such a morphism
+makes $X''$ an étalé space over $X'$, and one finds in this
+way a canonical equivalence of topoi
+$$
+\Top(X)_{/X'}\xrightarrow{\approx} \Top(X'){\quoi}.
+$$
+The localization morphism is therefore identified with a morphism of
+topoi $\Top(X')\rightarrow \Top(X)$, and one notes at once that
+the latter is none other than the morphism
+$$
+\Top(p):\Top(X')\longrightarrow \Top(X)
+$$
+associated with the continuous structure map $p:X'\rightarrow
+X$. Intuitively, the localization morphism is therefore none other than
+the translation, in the language of topoi, of the local homeomorphism
+$p:X'\rightarrow X$. This explains at the same time the soundness of the
+terminology ``localization morphism'', and prompts
+caution in the use of the term ``inclusion morphism'',
+the latter seeming appropriate above all in the case where $p$ is an
+open immersion. It will therefore be prudent to reserve
+in \hyperref[IV.subsec5.1]{5.1} the term ``inclusion morphism''
+for the case where the morphism $X\rightarrow e_E$ is a monomorphism,
+\ie where $X$ is identified with a subobject of the final object of $E$.
+
+\subsection{}\etiquette[5.8]{IV.subsec5.8}
+Let $E$ be a topos, $G$ a Group of $E$, $H$ a subgroup of
+$G$,
+$$
+X=G/H
+$$
+the quotient homogeneous space, which one regards as an object of $E$
+with left group of operators $G$, \ie as an object of the classifying
+topos $B_G$ (\hyperref[IV.subsec2.4]{2.4}). We\pageoriginale shall
+determine the induced topos
+$$
+(B_G)_{/X}\quad (X=G/H){\quoi},
+$$
+by defining an equivalence of topoi
+\begin{equation*}
+c:B_H \xrightarrow{\approx} (B_G)_{/X}{\quoi},\tag{5.8.1}
+\end{equation*}\etiquette[5.8.1]{IV.eq5.8.1}
+such that one has commutativity up to canonical isomorphism
+in the diagram
+\[\vcenter{
+\xymatrix@C=2cm{ B_H \ar[r]^{c} \ar[r] \ar
+@{^{(}->}@<-9pt>[rr]_{B_i}& {(B_{G})_{/X}} \ar[r]^{j_X}& B_G
+}}\leqno{(5.8.2)}
+\]\etiquette[5.8.2]{IV.eq5.8.2}
+where $j_X$ is the localization morphism in $B_G$, and where
+$$
+B_i:B_H\longrightarrow B_G
+$$
+is the morphism deduced from the inclusion $i:H\rightarrow G$
+(\hyperref[IV.subsec4.5]{4.5}).
+
+To define \eqhyperref[IV.eq5.8.1]{5.8.1}, we shall simply indicate the
+description of the inverse image functor $c^{\ast}$ and direct image functor
+$c_{\ast}$, leaving to the reader the task of verifying that these are
+indeed equivalences quasi-inverse to each other,
+giving rise to the commutative diagram \eqhyperref[IV.eq5.8.2]{5.8.2} of morphisms of
+topoi. Let $e$ be the subobject of $E$ underlying $X$, the image of
+the section of $X$ (over a chosen final object $e_E$ of $E$) deduced
+from the unit section of $G$. If $X'$ is an object of $B_G$
+over $X$, then one denotes by $c^{\ast}(X')$ the inverse
+image of $e$ in $X'$,
+$$
+c^{\ast}(X')=\fprod{X'}{e}{X}{\quoi},
+$$
+which is stable under the left operation of $H$ on $X'$, restriction
+of the given operation of $G$ on $X'$. This indeed defines a
+functor
+$$
+c^{\ast}:(B_G)_{/X}\longrightarrow B_H{\quoi}.
+$$
+On\pageoriginale the other hand, if $X'$ is an object of $B_H$, then the
+morphism from $X'$ to the final object $e_H$ of $B_H$ (\ie the final
+object $e_E$ of $E$ with trivial operation of $H$) gives, by
+application of the functor $i_{!}$ (\hyperref[IV.subsec4.5]{4.5}), a morphism of
+$B_G$
+$$
+i_{!}(X')\longrightarrow i_{!}(e_H)\simeq X{\quoi},
+$$
+which allows one to interpret $i_{!}(X')$ as an object of
+$(B_G)_{/X}$, whence the desired functor
+$$
+c_{\ast}:X'\longmapsto (i_{!}(X')\longrightarrow
+X):B_H\longrightarrow B_G{\quoi}. % source misprint: target B_G for (B_G)_{/X}
+$$
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[5.8.3]{IV.subsubsec5.8.3}
+One therefore sees, thanks to \eqhyperref[IV.eq5.8.2]{5.8.2}, that if $G$ is a Group
+of a topos, and $H$ a sub-Group, \emph{the functor ``restriction
+of the operators of $G$ to $H$'' can be interpreted as a
+localization functor.} In particular, taking for $H$ the
+unit subgroup, one sees that the functor ``\emph{forgetting the
+operations of $G$}'' is interpreted as a localization functor. One
+concludes from this, more generally, that if $(X,G)$
+is an object of $E$ with operation of $G$ (\ie an object of the classifying
+topos $B_G$), then the functor ``forgetting the operations of
+$G$'',
+$$
+E'=(B_G)_{/(X,G)}\longrightarrow E_{/X}
+$$
+can be interpreted as a localization functor, relative
+to a suitable object $E_{G,(X,G)}$ of $E'$ covering the final
+object. It suffices to take $E_{G,(X,G)}=E_G\times (X,G)$, whence the
+cartesian diagram (where $E_G=G_S=G$ with operation of $G$ by
+left translation)
+\[\vcenter{
+\xymatrix@C=2cm@R=1.5cm{
+E_G \ar[d]& **[r]E_{G,(X,G)} = Z \ar[l] \ar[d]\\
+e_G & (X,G) \ar[l]          \quad , }}\leqno{(5.8.3.1)}
+\]\etiquette[5.8.3.1]{IV.eq5.8.3.1}
+and\pageoriginale to note that by transitivity of induced topoi,
+the induced topos $E'=((B_G)_{X/G)/Z}$ is equivalent to the topos % source misprint: E'=((B_G)_{X/G)/Z} garbled, for E'_{/Z}=((B_G)_{/(X,G)})_{/Z}
+$((B_G)_{/E_G})_{/Z}$; since $(B_G)_{/E_G}$ is equivalent to $E$
+via the functor $c^{\ast}$ of \eqhyperref[IV.eq5.8.1]{5.8.1} (with $H=e$), it suffices
+to verify that this equivalence transforms $Z$ into the object $X$
+of $E$ (which is trivial) in order to deduce the desired
+equivalence of categories
+$$
+E'_{/Z}\xrightarrow{\approx}E_{/X}{\quoi}.
+$$
+We leave to the reader the task of verifying that the composite of
+the latter with the localization functor
+$$
+E'=(B_G)_{/(X,G)}\longrightarrow E'_{/Z}
+$$
+is the functor ``forgetting the operations of $G$''. One thus sees
+that the cartesian diagram above gives, by passage to induced
+topoi, a diagram, commutative up to canonical isomorphism
+(\hyperref[IV.subsec5.6]{5.6}), of morphisms of topoi:
+\[\vcenter{
+  \xymatrix@C=1.25cm@R=1cm{
+**[r](B_G)_{/E_G}\approx E \ar[d]_{j} & **[r](B_G)_{/Z} \approx
+E'_{/Z} \ar[l]_(.3){i}
+  \approx E_{/X} \ar[d]^{j'}\\
+B_G & **[r](B_G)_{/(X,G)} =  E' \ar[l]_(.5){f}\quad,
+}}\leqno{(5.8.3.2)}
+\]\etiquette[5.8.3.2]{IV.eq5.8.3.2}
+where the inverse image functors associated with the vertical arrows
+$j$, $j'$ are the functors ``forgetting the operations of $G$'', and
+where the inverse image functor $i^{\ast}$ is identified with the
+localization functor $E\rightarrow E_{/X}$. This diagram\pageoriginale is
+moreover ``2-cartesian'' in the sense of \hyperref[IV.prop5.11]{5.11}
+below.
+
+\subsubsection{}\etiquette[5.8.4]{IV.subsubsec5.8.4}
+We leave to the reader the task of extending the preceding
+reflections to the case of a pro-group $𝒢=(G_i)$, in the special
+case where $H$ is defined as the ``kernel'' of
+$𝒢\rightarrow G_{i_{\circ}}$. (In the case of profinite
+groups, this means that one restricts oneself to the \emph{open} subgroups $H$ of $G$,
+\ie closed and of \emph{finite index}.)
+
+\begin{enonce*}[remark]{Exercise 5.9}\etiquette[5.9]{IV.exer5.9}
+Let $E$ be a topos, $G$ a Group of $E$, $B_G$ the classifying
+topos of $G$ (\hyperref[IV.subsec2.4]{2.4}),
+$$
+\pi:B_G\longrightarrow E
+$$
+the morphism of topoi deduced from the homomorphism from $G$ to the
+unit Group $e$ of $E$ (taking into account that $B_e\approx E$).
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let
+$$
+E_G=G_s
+$$
+be the object of $B_G$ whose underlying $E$-object is $G$, the
+operations of $G$ being defined by left translation.
+Let us consider $\pi^{\ast}(G)$ as a Group of $B_G$ (it is the
+Group $G$ of $E$ with the trivial operations of $G$ on it).
+Show that the morphism of $E$
+$$
+G_s\times G\longrightarrow G_s
+$$
+defined by the right translations of $G$ on $G_s$ is
+compatible with the operations of $G$ on $G_s$ and on
+$G=\pi^{\ast}(G)$, and defines a morphism of $B_G$
+$$
+E_G\times \pi^{\ast}(G)\longrightarrow E_G{\quoi}.
+$$
+Show that this morphism makes $E_G$ an object of $B_G$ with a
+right operation of the $B_G$-Group $\pi^{\ast}(G)$, and that the
+latter makes $E_G$ a \emph{torsor} under\pageoriginale
+$\pi^{\ast}(G)$ (\ie the final object of $B_G$ can be covered by
+objects $X_i$ such that for every $i$, the restriction of $E_G$ to
+$X_i$ is isomorphic to the trivial bundle with operators
+$(\pi^{\ast}(G)_{X_i})_d$).
+
+\item Let
+$$
+q:E'\longrightarrow E
+$$
+be a topos over $E$. For every topos $B$ over $E$, define the
+category $\Hhomtop_E(E',B)$ of morphisms of topoi from $E'$ to
+$B$ compatible with the structure morphisms $E'\rightarrow E$ and
+$B\rightarrow E$ up to given isomorphism. Taking $B=B_G$,
+define by the formula $f\mapsto f^{\ast}(E_G)$ an equivalence
+of categories
+$$
+\Hhomtop_E(E',B_G)\longrightarrow \Ttors(E,q^{\ast}(G)){\quoi}, % source misprint: E for E' (q^*(G) is a Group of E'), here and in "on $E$" below
+$$
+where the right-hand side denotes the category of
+(right) $q^{\ast}(G)$-torsors on $E$.
+
+\item Let $H$ be a sub-Group of $G$, so that $\pi^{\ast}(H)$ is
+a sub-Group of $p^{\ast}(G)$, and therefore operates on $E_G$ by % source misprint: p^* for \pi^*
+restriction of the Group of operators, whence a quotient object
+$$
+X=E_G/\pi^{\ast}(H){\quoi},
+$$
+which is none other than the object $G/H$ endowed with the usual left
+operation of $G$. Let $e_G$ be the final object of $B_G$ (\ie the final
+object $e_E$ of $E$ with trivial operation - there is no choice
+- of $G$), and let us consider in $B_G$ the diagram of morphisms
+\[
+\xymatrix@C=-1cm@R=.75cm{
+E_G \ar[dd] \ar[rd]& \\
+    & \qquad\qquad\quad X = E_{G}/\pi^{*}(H)\ar[ld]\\
+e_G & }
+\]
+whence,\pageoriginale by passing to the topoi induced by $B_G$ on these
+objects, a diagram of morphisms of topoi, commutative up to
+canonical isomorphism (\hyperref[IV.subsec5.6]{5.6}). Show that this
+diagram is equivalent to the diagram
+\[
+\xymatrix@C=.05cm@R=.85cm{
+E & = & B_e \ar[dd] \ar[rrrd]& & &\\
+  &   &                    &  & &B_H \ar[llld]\\
+  &   & B_G                &  & & &,
+}
+\]
+whose three arrows are the arrows associated by
+\hyperref[IV.subsec4.5]{4.5} with the morphisms of Groups $e\rightarrow
+H\rightarrow G$ of $E$. (Thus, \emph{the classifying topos $B_H$
+is interpreted intuitively as a homogeneous space over
+$B_G$, with group $\pi^{\ast}(G)$, associated with the universal torsor} (= principal
+homogeneous bundle) \emph{$E_G$ over $B_G$}).
+
+\item Take up again example \hyperref[IV.subsec5.7]{5.7} in the case where $X'$ is an
+étale \emph{covering} (locally trivial, \cf
+\hyperref[IV.subsubsec2.7.4]{2.7.4}) of $X$, interpreting it in terms of the
+considerations of the present exercise.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{9}

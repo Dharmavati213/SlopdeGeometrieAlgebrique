@@ -1,0 +1,699 @@
+\chapter{Base change theorem for a proper morphism}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{78}
+
+\section{Introduction}\etiquette[1]{XII.sec1}\pageoriginale
+
+In this exposé we give the fundamental theorem which says, in a
+slightly more precise form, that for a \emph{proper} morphism
+$f:X\rightarrow Y$ of schemes, and for a torsion abelian sheaf $F$ on
+$X$, the fiber of $R^qf_{\ast}F$ at a geometric point of
+$Y$ is isomorphic to the cohomology $H^q(X_{\xi}, F| X_{\xi})$ of the
+fiber $X_{\xi}$.
+
+Let us recall that for a proper morphism of paracompact spaces the
+analogous result is well known (GODEMENT II 4.11) and easy. It is
+much more delicate in the case of schemes. For example, the
+hypothesis that $F$ be torsion is indeed necessary, contrary
+to what happens for paracompact spaces.
+
+The proof is carried out in several steps: by more or less formal
+dévissage methods one reduces to the case where $Y$ is
+noetherian, where the relative dimension of $f$ is $\leq 1$, and where the
+sheaf $F$ is constant. To treat this special case, one uses
+the specialization theorem for the fundamental group
+(\hyperref[XII.thm5.9]{5.9}), which is
+a non-abelian variant of the theorem stated above, and which one can
+prove directly in the special case under consideration (\hyperrefext[XIII][XIII.sec2]{2}).
+
+\section{An example}\etiquette[2]{XII.sec2}\pageoriginale
+
+Let us show that the hypothesis that $F$ be torsion is necessary: Let
+$X$ be a non-singular surface over an algebraically closed field $k$,
+$Y$ a non-singular curve over $k$, and $f:X\rightarrow Y$ a
+proper morphism whose generic fiber is smooth and whose
+geometric fiber at the geometric point $\bar{y}$ of $Y$ has an ordinary
+double point, and is irreducible. Let $F$ be the constant sheaf
+$\ZZ_X$.
+
+Let us recall the following fact: for an arbitrary point $z$ of a scheme
+$Z$, let $i:z\rightarrow Z$ be the inclusion. One has
+$H^1(Z,i_{\ast}\ZZ_z)=0$ (\hyperrefext[IX][IX.prop3.6]{3.6} (i)). Now since $X$ is
+normal, hence unibranch, it follows that $\ZZ_X\simeq
+i_{\ast}\ZZ_x$, where $i:x\rightarrow X$ is the inclusion of the generic
+point. Hence $H^1(X,\ZZ_X)=0$ and likewise
+$R^1f_{\ast}\ZZ_X=0$. But I say that for the geometric fiber
+$X_{\circ}$ of $X/Y$ with the ordinary double point one has
+$H^1(X_{\circ},\ZZ_{X_{\circ}})\simeq \ZZ$\footnote[1]{Compare, from the point of view of $\Pi_1$, with \SGA 3 X (6, Examples) and (1.6).}, which gives the counterexample, since
+$\ZZ_{X_{\circ}}\simeq \ZZ_X| X_{\circ}$.
+
+Let $i_{\circ}:x_{\circ}\rightarrow X_{\circ}$ be the inclusion of the generic
+point of $X_{\circ}$, and let $Q$ be the singular point of
+$X_{\circ}$. The curve $X_{\circ}$ has two ``branches'' at $Q$ and
+it follows that the fiber of $i_{\circ^{\ast}}(\ZZ_{x_{\circ}})$
+at the point $Q$ is isomorphic to $\ZZ\times \ZZ$. Outside
+$Q$ the curve $X_{\circ}$ is normal and hence
+$i_{\circ^{\ast}}(\ZZ_{x_{\circ}})\simeq
+\ZZ_{X_{\circ}}$ in $X_{\circ}-Q$. One therefore has an exact sequence
+$$
+0\longrightarrow \ZZ_{X_{\circ}}\longrightarrow
+i_{\circ^{\ast}}(\ZZ_{x_{\circ}})\longrightarrow
+(\ZZ)_Q\longrightarrow 0{\quoi},
+$$
+where the last term is the extension by $0$ of the sheaf $\ZZ$ at the
+point $Q$. All three terms have an $H^{\circ}$ isomorphic to
+$\ZZ$, and $H^1(X_{\circ},
+i_{\circ^{\ast}}(\ZZ_{x_{\circ}}))=0$, whence
+$H^1(X_{\circ},\ZZ_{X_{\circ}})=\ZZ$\pageoriginale
+by the exact cohomology sequence.
+
+\section{Recollections on non-abelian $H^1$}\etiquette[3]{XII.sec3}
+
+We shall indicate briefly some results on non-abelian
+cohomology which we shall need in what follows. We shall omit
+most of the proofs, which are well known in various special cases,
+and which can be found in the thesis of \textsc{Giraud} [1].
+
+Let $X$ be a scheme, and $F$ a sheaf of groups on $X$. For
+each étale $X'/X$, one defines a pointed set $H^1(X',F)$,
+functorial, covariant in $F$ and contravariant in $X'$. The $H^1$ commutes
+with finite products of sheaves. If $f:X\rightarrow Y$ is a
+morphism, one defines a sheaf of pointed sets (that is,
+with distinguished section) $R^1f_{\ast}F$. It is the sheaf associated to the
+presheaf (of pointed sets) $\Rr^1F$, which, to each
+étale $Y'/Y$, associates the set $H^1(\fprod{X}{Y'}{Y},F)$.
+
+One has the usual exact cohomology sequences, of which we shall
+content ourselves with indicating one:
+
+\begin{enonce*}{Proposition 3.1}\etiquette[3.1]{XII.prop3.1}
+Let $0\rightarrow F\xrightarrow{u} G$ be an injection of sheaves of
+groups, and let $C=G/F$ be the sheaf of sets homogeneous under
+$G$. One has an exact sequence of sheaves of pointed sets
+$$
+0\rightarrow f_{\ast}F\rightarrow f_{\ast}G\rightarrow
+f_{\ast}C\xrightarrow{\partial} R^1f_{\ast}F\xrightarrow{u^1}
+R^1f_{\ast}G{\quoi}.
+$$
+\end{enonce*}
+
+Of course, this exact sequence is obtained by passing to the sequence of
+sheaves associated to the exact sequence of presheaves whose value
+for étale $Y'/Y$ is
+$$
+0\rightarrow F(X')\rightarrow G(X')\rightarrow C(X')
+\xrightarrow{\partial} H^1(X',F)\rightarrow H^1(X',G){\quoi},
+$$
+where\pageoriginale $X'=\fprod{X}{Y'}{Y}$. The equivalence relation
+induced by $\partial$ is the one given by the action of $f_{\ast}G$
+on $F_{\ast}C$. One can as usual make explicit the equivalence % source misprint: F_{\ast}C for f_{\ast}C
+relation induced by $u^1$ thanks to the notion of ``twisting''
+[1].
+
+\begin{enonce*}{Proposition 3.2}\etiquette[3.2]{XII.prop3.2}
+Let $X\xrightarrow{f}Y\xrightarrow{g}Z$ be morphisms of
+schemes. One has an exact sequence for each étale $Z'/Z$, setting
+$Y'=\fprod{Y}{Z'}{Z}$, $X'=\fprod{X}{Z'}{X}$: % source misprint: \fprod{X}{Z'}{X} for \fprod{X}{Z'}{Z}
+$$
+0\longrightarrow H^1(Y',f_{\ast}F)\longrightarrow
+H^1(X',F)\longrightarrow H^{\circ}(Y',R^1f_{\ast}F){\quoi},
+$$
+whence, passing to the associated sheaves, an exact sequence of pointed
+sheaves on $Z$:
+$$
+0\longrightarrow (R^1g_{\ast})f_{\ast}F\longrightarrow
+R^1(gf)_{\ast}F\longrightarrow g_{\ast}(R^1f_{\ast})F{\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.3}\etiquette[3.3]{XII.prop3.3}
+The family of functors of the form $H^1(X',F)$, for $X'$ étale over
+$X$, and of the form $R^1f_{\ast}F$, for an arbitrary morphism
+$f:X\rightarrow Y$, is effaceable, that is, there exists an
+injection $F\xrightarrow{u}G$ such that the induced morphisms
+$H^1(X',F)\rightarrow H^1(X',G)$ and $R^1f_{\ast}F\rightarrow
+R^1f_{\ast}G$ are all zero. More precisely, there exists an
+injection $F\xrightarrow{u}G$ such that each of the sets
+$H^1(X',G)$, with $X'$ étale over $X$, and each of the pointed sheaves
+$R^1f_{\ast}G$, are zero. If $X$ is noetherian and $F$ is a
+constructible sheaf of ind-$\LL$-groups, then there exists
+such an injection, where moreover $G$ is a sheaf of
+ind-$\LL$-groups.
+\end{enonce*}
+
+Proof. The first assertion is no doubt true in an
+arbitrary topos, but for the étale topology, it is convenient to
+do the effacing with the ``Godement resolution''
+\begin{equation*}
+F\longrightarrow G=\prod_{x\in X}i_{x^{\ast}}i_{x}{}^{\ast}F{\quoi},\tag{3.4}
+\end{equation*}\etiquette[3.4]{XII.eq3.4}
+where\pageoriginale $x$ runs through the set of points of $X$ and where
+$i_{x}:\bar{x}\rightarrow X$ is a geometric point of $X$ over
+$x$. Note that for étale $X'/X$, one has
+$$
+G(X')=\prod_{x\in
+  X}(i_{x}{}^{\ast}F)(\fprod{X'}{\bar{x}}{X})=\prod_{x\in
+  X}(\prod_{\bar{x}' /\bar{x}}F_{\bar{x}'}){\quoi},
+$$
+where the $\bar{x}'$ are geometric points of $X'$. Now it is
+clear that for each point of $X'$ there is at least one $\bar{x}'$
+over it, whence $F(X')\subset G(X')$ (VIII 3), hence $F\subset
+G$. On the other hand, an arbitrary étale $\bar{u}/\bar{x}$ is a sum of
+spectra of separably closed fields, whence $H^1(\bar{u},\bar{G})=0$,
+whatever the sheaf $\bar{G}$ on $\bar{x}$. It then follows from
+\hyperref[XII.prop3.2]{3.2} that $H^1(X', i_{x^{\ast}}i_x{}^{\ast}F)=0$ for each étale $X'/X$,
+whence (since $H^1$ commutes with products) $H^1(X',G)=0$, hence
+likewise $R^1f_{\ast}G=0$ for every $f:X\rightarrow Y$, thanks to the
+description of $R^1f_{\ast}(G)$ as the sheaf associated to the presheaf
+$Y'\mapsto H^1(\fprod{X}{Y'}{Y},G)$.
+
+Suppose now that moreover $F$ is constructible and $X$
+noetherian. Then one sees immediately that there exists a finite set
+of points $\{x_1,\ldots,x_n\}$ of $X$ such that the morphism
+$$
+F\longrightarrow \prod_{1\leq i\leq n}i_{x^{\ast}}i_{x}{}^{\ast}F % source misprint: i_{x^{\ast}}i_{x}{}^{\ast}F for i_{x_i^{\ast}}i_{x_i}{}^{\ast}F
+$$
+is already injective. The sheaf $i_{x^{\ast}}i_{\ast}{}^{\ast}F$ is % source misprint: i_{\ast}{}^{\ast} for i_{x}{}^{\ast}
+an ind-finite sheaf of groups (IX 1.5), hence so is the finite product
+(\hyperrefext[IX][IX.prop1.4]{1.4} and \hyperrefext[IX][IX.prop1.6]{1.6} (iii)).
+Replacing $G$ by this sheaf, one
+obtains the last assertion.
+
+\setcounter{subsection}{4}
+\subsection{}\etiquette[3.5]{XII.subsec3.5}
+As in the case of abelian cohomology (treated in V 2.4), one
+can compute the $H^1$ by the procedure of \v{C}ECH [1].
+
+\section{The base change
+  morphism}\etiquette[4]{XII.sec4}\pageoriginale
+
+Let
+$$
+\xymatrix@C=2.75cm@R=1.5cm{
+X   \ar[d]_{f}& X'\ar[l]_{g'}\ar[d]^{f'}\\
+S       & S'\ar[l]
+}
+$$
+be a cartesian square of morphisms of schemes. One deduces from it a morphism
+of functors $\varphi=\varphi_g$
+\begin{equation*}
+g^{\ast}f_{\ast}\xrightarrow{\varphi}f'_{\ast}{g'}^{\ast}\tag{4.1}
+\end{equation*}\etiquette[4.1]{XII.eq4.1}
+in the following way: giving such a morphism is equivalent to giving a
+morphism of functors
+\begin{equation*}
+f_{\ast}\longrightarrow g_{\ast}{f'}_{\ast}{g'}^{\ast}{\quoi},\tag{4.1 adj}
+\end{equation*}\label{4.1 adj}
+because $g_{\ast}$ and $g^{\ast}$ are adjoint. We take for this
+morphism the morphism
+$$
+f_{\ast}\xrightarrow{(\id\rightarrow {g'}_{\ast}{g'}^{\ast})}
+f_{\ast}{g'}_{\ast}{g'}^{\ast}=g_{\ast}{f'}_{\ast}{g'}^{\ast}{\quoi},
+$$
+taking into account that
+$$
+g_{\ast}{f'}_{\ast}=(gf')_{\ast}=(fg')_{\ast}=f_{\ast}{g'}_{\ast}{\quoi}.
+$$
+
+Note that there is another candidate for \eqhyperref[XII.eq4.1]{4.1}. Indeed, giving such a
+morphism is equivalent to giving
+$$
+{f'}^{\ast}g^{\ast}f_{\ast}\longrightarrow {g'}^{\ast}
+$$
+and one can take
+$$
+{f'}^{\ast}g^{\ast}f_{\ast}\simeq
+{g'}^{\ast}f^{\ast}f_{\ast}\xrightarrow{(f^{\ast}f_{\ast}\rightarrow
+  \id)} {g'}^{\ast}{\quoi}.
+$$
+
+I do not know\pageoriginale whether these two choices always coincide
+\footnote[1]{Mr. \textsc{Deligne} has resolved this perplexity in the affirmative,
+in a substantially more general context, \cf Exp. XVII.}, and in
+any case we shall use only the first. We call it the
+\emph{base change morphism.}
+
+By restricting \eqhyperref[XII.eq4.1]{4.1}) to abelian sheaves (\resp of groups one % source misprint: stray ")" after (4.1) and unclosed "(resp. of groups"
+deduces a morphism $\varphi^q=\varphi^g g$ for each $q\geq 0$ % source misprint: \varphi^g g, presumably for \varphi^q_g
+(\resp for $q=0$, 1):
+\begin{equation*}
+g^{\ast}(R^qf_{\ast})\xrightarrow{\varphi^q}(R^q{f'}_{\ast}){g'}^{\ast}{\quoi}.
+\tag{4.2}
+\end{equation*}\etiquette[4.2]{XII.eq4.2}
+Indeed, this amounts to giving
+\begin{equation*}
+(R^qf_{\ast})\longrightarrow
+  g_{\ast}(R^q{f'}_{\ast}){g'}^{\ast}{\quoi},\tag{4.2 adj}
+\end{equation*}\label{4.2 adj}
+and one has ``obvious'' morphisms
+\begin{gather*}
+(R^qf_{\ast})\xrightarrow{a}
+  (R^qf_{\ast}){g'}_{\ast}{g'}^{\ast}\xrightarrow{b}
+  R^q{'}fg')_{\ast}{g'}^{\ast}=\\% source misprint: R^q{'}fg')_{\ast} for R^q(fg')_{\ast}
+=(R^q(gf')_{\ast}{g'}^{\ast}\xrightarrow{c} % source misprint: unbalanced "(R^q(gf')_{\ast}"
+  g^{\ast}(R^q{f'}_{\ast}){g'}^{\ast}{\quoi}. % source misprint: g^{\ast} for g_{\ast} (target of 4.2 adj)
+\end{gather*}
+
+\begin{enonce*}[remark]{Remark 4.3}\etiquette[4.3]{XII.rem4.3}
+Suppose that $g$ (hence $g'$) is a closed immersion. Then the
+morphisms $b$ and $c$ above are isomorphisms (VIII 5.7). It
+follows that \eqhyperref[XII.eq4.2]{4.2} is essentially nothing other than the morphism a % source misprint: the letter a set outside math
+above, which is defined by applying $R^qf_{\ast}$ to the
+canonical morphism $F\rightarrow {g'}_{\ast}{g'}^{\ast}F$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 4.4}\etiquette[4.4]{XII.prop4.4}
+(Composition of base change morphisms).
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let
+$$
+\xymatrix@C=2.5cm@R=1.5cm{
+X   \ar[d]_{f}& X' \ar[l]_{g'} \ar[d]_{f'} & X'' \ar[l]_{h'}\ar[d]_{f''}\\
+S   & S' \ar[l]_{g} &  S''\ar[l]_{h}
+}
+$$
+be a\pageoriginale cartesian diagram of morphisms of schemes. Then
+the following diagram is commutative:
+$$
+\xymatrix@C=2cm@R=1.5cm{
+(gh)^{\ast}f_{\ast}  \ar[rr]^{gh} \ar[d]^{\text{\rotatebox{90}{$\backsim$}}}& &f''_{\ast}(g'h')^{\ast}\ar[d]^{\text{\rotatebox{90}{$\backsim$}}}\\
+h^{\ast}g^{\ast}f_{\ast} \ar[r]^{h^{\ast}{}_{\ast}g} & % source misprint: garbled arrow labels h^{\ast}{}_{\ast}g and h ^{}\ast g'^{\ast} (for h^{\ast}\varphi_g and \varphi_h g'^{\ast})
+h^{\ast}f'_{\ast}g'^{\ast} \ar[r]^{h ^{}\ast g'^{\ast}} &
+f''_{\ast}h'^{\ast}g'^{\ast}}
+$$
+and the diagram with $f_{\ast}$, $f'_{\ast}$, $f''_{\ast}$ replaced by
+$R^qf_{\ast}$, $R^q{f'}_{\ast}$, $R^q{f''}_{\ast}$ is so as well, in
+the natural domains of definition of the functors in question {\rm
+  (\cf no.~3).}
+
+\item Let
+$$
+\xymatrix@C=3.25cm@R=1.25cm{
+Y \ar[d]_{e}& Y'\ar[l]_{g''} \ar[d]^{e'}\\
+X \ar[d]_{f}& X'\ar[l]_{g'}\ar[d]^{f'}\\
+S & S'\ar[l]_{g}
+}$$
+be a cartesian diagram of morphisms of schemes. Then the following
+diagram is commutative:
+$$
+\xymatrix@C=2.75cm@R=1.5cm{
+g^{\ast}(fe)_{\ast} \ar[rr]\ar@{=}[d]& & (f'e')_{\ast}g''^{\ast}\ar@{=}[d]\\
+g^{\ast}f_{\ast}e_{\ast}   \ar[r] &f'_{\ast}g'{}^{\ast}e_{\ast} \ar[r]
+&f'_{\ast}e'_{\ast}g''^{\ast},
+}
+$$
+where the three horizontal arrows come from the base change
+homomorphisms for $fe$, $f$ and $e$ respectively.
+
+In the abelian case, the base change morphisms for $fe$
+are induced by a morphism of spectral sequences
+$$
+\xymatrix{
+E^{p,q}_2 = g^{\ast}(R^p f_{\ast})(R^{q} e_{\ast})F \ar@{=>}[r] \ar[d]_{\varphi}&
+g^{\ast}R^{p+q}(fe)_{\ast}F\ar[d]_{{\varphi}}\\
+(R^{p}f'_{\ast})(R^q e'_{\ast})g''^{\ast}F \ar@{=>}[r]& R^{p+q}(f'e')_{\ast}g''^{\ast}F
+}
+$$
+which,\pageoriginale for the initial terms, is induced by the
+base change morphisms for $e$ and $f$; and for a sheaf
+of groups, one has a morphism of exact sequences
+$$
+\xymatrix{
+0  \ar[r] & g^{\ast}(R^{1}f_{\ast})e_{\ast}F \ar[r]\ar[d]^{\varphi} &
+g^{\ast}R^{1}(fe)_{\ast}F \ar[r] \ar[d]^{\varphi}&
+g^{\ast}f_{\ast}(R^{1}e_{\ast})F \ar[d]^{\varphi}\\
+0 \ar[r]& ((R^{1}f'_{\ast})e'_{\ast}g''^{\ast}F) \ar[r] &
+R^1(f' e')_{\ast}g''^{\ast}F  \ar[r] & f'_{\ast}(R^{1}e'_{\ast})g''^{\ast}F
+}
+$$
+\end{enumerate}
+\end{enonce*}
+
+We leave the proof to the reader.
+
+\section{Statement of the main theorem and of some variants}\etiquette[5]{XII.sec5}
+
+The theorem is the following:
+
+\begin{enonce*}{Theorem 5.1}\etiquette[5.1]{XII.thm5.1}
+(Base change theorem for a proper morphism). Let
+$$
+\xymatrix@C=3.25cm@R=1.5cm{
+X \ar[d]_{f} &   X' \ar[l]_{g'} \ar[d]^{f'}\\
+S                      & S' \ar[l]_{g}
+}
+$$
+be a cartesian diagram of schemes, with $f$ proper.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $F$ be a sheaf of sets on $X$. Then the morphism
+  \eqhyperref[XII.eq4.1]{4.1}
+$$
+\varphi:g^{\ast}f_{\ast}F\longrightarrow {f'}_{\ast}{g'}^{\ast}F
+$$
+is bijective.
+
+\item Let\pageoriginale $f$ be a sheaf of groups % source misprint: $f$ for $F$
+(\resp of ind-finite groups) on
+  $X$. Then the morphism \eqhyperref[XII.eq4.2]{4.2}
+$$
+\varphi^1:g^{\ast}(R^1f_{\ast})F\rightarrow
+(R^1{f'}_{\ast}){g'}^{\ast}F
+$$
+is injective (\resp bijective).
+
+\item Let $F$ be a torsion abelian sheaf on $X$. Then the
+  morphism \eqhyperref[XII.eq4.2]{4.2}
+$$
+\varphi^q:g^{\ast}(R^qf_{\ast})F\longrightarrow
+(R^q{f'}_{\ast}){g'}^{\ast}F
+$$
+is bijective for each $q\geq 0$.
+\end{enumerate}
+\end{enonce*}
+
+We shall first state some immediate consequences of the theorem. If
+$S'=\xi$ is a geometric point of $S$, so that a sheaf on
+$\xi$ is determined by its global sections, one has
+$H^{\circ}(\xi,R^q{f'}_{\ast}G)=H^q(X',G)$ for each sheaf $G$ % source misprint: "sheaf G on X" for "on X'"
+on $X$, whence the following corollary (which is moreover
+essentially equivalent to (\hyperref[XII.thm5.1]{5.1})):
+
+\begin{enonce*}{Corollary 5.2}\etiquette[5.2]{XII.cor5.2}
+Let $f:X\rightarrow S$ be proper, $\xi\rightarrow S$ a geometric
+point, and $X_{\xi}$ the fiber of $f$ at the point $\xi$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $F$ is a sheaf of sets on $X$, the canonical base change
+  morphism
+$$
+(f_{\ast}F)_{\xi}\longrightarrow H^{\circ}(X_{\xi},F| X_{\xi})
+$$
+is bijective.
+
+\item If $F$ is a sheaf of groups (\resp of ind-finite groups)
+  the base change morphism
+$$
+R^1f_{\ast}(F)_{\xi}\longrightarrow H^1(X_{\xi},F| X_{\xi})
+$$
+is injective (\resp bijective).
+
+\item If\pageoriginale $F$ is a torsion abelian sheaf, then
+  for each $q\geq 0$ the base change morphism
+$$
+(R^qf_{\ast})F_{\xi}\longrightarrow H^q(X_{\xi},F| X_{\xi})
+$$
+is bijective.
+\end{enumerate}
+\end{enonce*}
+
+Taking into account (\hyperrefext[X][X.cor4.3]{4.3}) and (\hyperrefext[X][X.cor5.2]{5.2}), one finds:
+
+\begin{enonce*}{Corollary 5.3}\etiquette[5.3]{XII.cor5.3}
+Under the conditions of (\hyperrefext[X][X.cor5.2]{5.2}), let $n$ be the dimension of the fiber % source misprint: reference printed "X 5.2", presumably for XII 5.2
+$X_{\xi}$. Then for each torsion abelian sheaf $F$ on $X$,
+the fiber $(R^qf_{\ast}F)_{\xi}$ is zero for $q>2n$. If $F$ is a
+$p$-torsion sheaf ($p$ the characteristic of $\xi$), then the
+fiber of $R^qf_{\ast}(F)$ at $\xi$ is zero for $q>n$.
+\end{enonce*}
+
+Let us recall that one says that the \emph{relative dimension of $X/S$ is}
+$\leq n$ if the dimension of each fiber is $\leq n$. One therefore has
+
+\begin{enonce*}{Corollary 5.3 bis}\etiquette[5.3 bis]{XII.corbis5.3}
+Let $f:X\rightarrow S$ be proper and $X/S$ of relative dimension $\leq
+n$. Then $R^qf_{\ast}F=0$ if $q>2n$ for each torsion abelian sheaf $F$
+on $X$. If $S$ is of characteristic $p$, and if $F$ is
+an abelian $p$-torsion sheaf, then $R^qf_{\ast}F=0$ if $q>n$.
+\end{enonce*}
+
+Applying (\hyperref[XII.thm5.1]{5.1}) to a morphism of spectra of separably closed
+fields, one obtains
+
+\begin{enonce*}{Corollary 5.4}\etiquette[5.4]{XII.cor5.4}
+(Invariance of cohomology under change of base field in the
+  proper case). Let $k\subset K$ be separably closed fields and $X$
+  a proper scheme over $\Spec k$. Let $X'=X_K$. Let $F$ be a sheaf
+  on $X$ and $F'$ the inverse image sheaf on $X'$. Then
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $H^{\circ}(X,F)\xrightarrow{\sim} H^{\circ}(X',F')$.
+
+\item If\pageoriginale $F$ is a sheaf of groups (\resp of
+  ind-finite groups)
+$$
+H^1(X,F)\xrightarrow{\sim} H^1(X',F') % source misprint: \xrightarrow{\sim} on a map said only to be injective (resp. bijective)
+$$
+is injective (\resp bijective).
+
+\item If $F$ is a torsion abelian sheaf,
+$$
+H^q(X,F)\xrightarrow{\sim} H^q(X',F')
+$$
+for all $q$.
+\end{enumerate}
+\end{enonce*}
+
+A slightly different variant of (\hyperref[XII.cor5.2]{5.2}) is the following:
+
+\begin{enonce*}{Corollary 5.5}\etiquette[5.5]{XII.cor5.5}
+Let $S$ be the spectrum of a henselian ring and let $S'=s_{\circ}$ be the
+closed point. Let $f:X\rightarrow S$ be proper. Set $X_{\circ}=X'$,
+$F_{\circ}={g'}^{\ast}F$. Then one has:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $H^{\circ}(X,F)\xrightarrow{\sim}
+  H^{\circ}(X_{\circ},F_{\circ})$
+
+for every sheaf of sets $F$.
+
+\item $H^1(X,F)\rightarrow H^1(X_{\circ},F_{\circ})$
+
+is injective (\resp bijective) for every sheaf of groups (\resp of
+ind-finite groups)~$F$.
+
+\item $H^q(X,F)\xrightarrow{\sim} H^q(X_{\circ},F_{\circ})$
+
+for every torsion abelian sheaf $F$, and every $q$.
+\end{enumerate}
+\end{enonce*}
+
+Indeed, this statement is only a special case of (\hyperref[XII.cor5.2]{5.2}) if $S$ is
+strictly local. Suppose that (\hyperref[XII.cor5.2]{5.2}) is known. Let $\bar{S}$ be the
+strict localization of $S$, $\bar{s}$ the closed point of $\bar{S}$, and $G$
+the Galois group of $\bar{S}/S$ (which is also the Galois group
+of $\bar{s}/s_{\circ}$). Then $G$ acts on the fibers of the $R^q$, and
+one has (with obvious notation)
+\begin{align*}
+H^{\circ}(X,F) &\simeq H^{\circ}(\bar{X},\bar{F})^G\\
+H^{\circ}(X_{\circ},F_{\circ}) &\simeq H^{\circ}(\bar{X}_{\circ}, \bar{F}_{\circ})^G
+\end{align*}
+for\pageoriginale a sheaf of sets $F$, whence (i) since
+$H^{\circ}(\bar{X},\bar{F})\xrightarrow{\sim}H^{\circ}(\bar{X}_{\circ},\bar{F}_{\circ})$ and since the isomorphism obviously commutes with the action of $G$.
+
+If $F$ is a sheaf of groups, one easily defines a morphism of
+exact sequences of pointed sets
+$$\vcenter{\etiquette[5.5.1]{XII.eq5.5.1}
+\xymatrix{
+0  \ar[r] & H^{1}(G,H^{0}(\bar{X},\bar{F})) \ar[r]\ar[d]& H^{1}(X,F) \ar[r]\ar[d] &
+H^{1}(\bar{X},\bar{F})^G \ar[d]\\
+0  \ar[r] & H^{1}(G,H^{0}(\bar{X}_0,\bar{F}_0)) \ar[r]& H^{1}(X_0,F_0) \ar[r] &
+H^{1}(\bar{X}_0,\bar{F}_0)^G ,
+}}\leqno{(5.5.1)}
+$$
+where the extreme vertical arrows are isomorphisms by
+(\hyperref[XII.cor5.2]{5.2}). Let $\alpha$, $\beta\in H^1(X,F)$ be classes
+which have the same
+image in $H^{\circ}(X_{\circ},F_{\circ})$, and let $F^{\alpha}$ be the % source misprint: H^{\circ}(X_{\circ},F_{\circ}) for H^1(X_{\circ},F_{\circ})
+sheaf obtained by twisting $F$ by means of $\alpha$ \cite{1}. Let $\beta'$
+be the class $H^1(X,F^{\alpha})$ corresponding to $\beta$. Then, since
+the class $\alpha'$ corresponding to $\alpha$ is zero, the image of
+$\beta'$ in $H^1(X_{\circ},(F^{\alpha})_{\circ})$ is zero.
+
+Let us examine the diagram deduced from \eqhyperref[XII.eq5.5.1]{5.5.1} by replacing $F$ by
+$F^{\alpha}$: one finds that the image of $\beta'$ in
+$H^{\circ}(\bar{X},\bar{F}^{\alpha})^G$ is zero, hence that $\beta'$ % source misprint: H^{\circ}(\bar{X},\bar{F}^{\alpha})^G for H^1(\bar{X},\bar{F}^{\alpha})^G
+is the image of an element of $H^1(G,H^{\circ}(\bar{X},\bar{F}))$, and that
+this element must be zero. Hence $\beta'$ is zero, \ie
+$\beta'=\alpha'$, whence $\beta=\alpha$. This gives the injectivity of the
+morphism of (ii).
+
+Suppose now that $F$ is a sheaf of ind-finite groups, and
+let us prove the surjectivity of the arrow (ii). Now it suffices to
+prove that the functor $F\mapsto H^1(X_{\circ},F_{\circ})$ is
+effaceable. Indeed, let $0\rightarrow F\xrightarrow{u}G$ be an
+injection which effaces this functor. Let $C=G/F$. One has a morphism of
+exact sequences (\hyperref[XII.prop4.4]{4.4})
+$$
+\xymatrix{
+H^{0}(X,C)      \ar[r]\ar[d] & H^{1}(X,F) \ar[d]_{\epsilon}         \ar[r]         &
+H^{1}(X,G) \ar[d]\\
+H^{0}(X_0,C_0) \ar[r] & H^{1}(X_{0},F_{0})  \ar[r]^{u_0^1} & H^{1}(X_0,G_0)
+}
+$$
+where the morphism $u^1_{\circ}$ is zero, which indeed implies the
+surjectivity of $\epsilon$.
+
+Let us prove\pageoriginale that the functor $F\mapsto
+H^1(X_{\circ},F_{\circ})$ is effaceable for sheaves $F$ of
+ind-finite groups. Let $F\xrightarrow{u}C$ be the ``Godement % source misprint: the Godement resolution is called C here, but G (also the Galois group) in the next display and diagrams
+resolution'' \eqhyperref[XII.eq3.4]{3.4}. One has
+$$
+H^1(G,H^{\circ}(\bar{X}_{\circ},
+\bar{C}_{\circ}))\simeq H^1(G,H^{\circ}(\bar{X},\bar{C}))\subset
+H^1(X,C)=0{\quoi}.
+$$
+
+Moreover, one has the commutative square:
+$$
+\xymatrix{
+H^{1}(\bar{X},\bar{F}) \ar@{-}[r]^{\sim} \ar[d]& H^{1}(\bar{X}_0,\bar{F}_0)\ar[d]\\
+0 = H^{1}(\bar{X},\bar{C})  \ar[r]     & H^{1}(\bar{X}_0,\bar{C}_0)
+}
+$$
+(since $H^1(\bar{X},\bar{G})=\varinjlim H^1(X',C)=0$, $X'/X$ étale),
+hence it is zero. One therefore has a morphism of exact sequences
+$$
+\xymatrix{
+0 \ar[r] & H^{1}(G,H^{0}(\bar{X}_0, \bar{F}_0))  \ar[r] \ar[d]&
+H^{1}(X_0,F_0) \ar[r] \ar[d]^{\beta}& H^{1}(\bar{X}_0,\bar{F}_0)^G \ar[d]^{\alpha^G}\\
+&0  \ar[r] & H^{1}(X_0,G_0)  \ar[r] & H^{1}(\bar{X}_0,\bar{G}_0)^G
+}
+$$
+where $\alpha^G$ is zero, which implies that $\beta$ is also zero,
+whence the effaceability.
+
+Let us finally prove assertion (iii) of (\hyperref[XII.cor5.5]{5.5}): One has a morphism of
+spectral sequences
+$$
+\xymatrix{
+**[l]E_2^{p,q} = H^{p}(G,H^{q} (\bar{X},\bar{F})  \ar@{=>}[r] \ar[d]& H^{n}(X,F) \ar[d]^{\varphi}\\% source misprint: missing ")" in H^{p}(G,H^{q} (\bar{X},\bar{F})
+H^{p}(G,H^q,\bar{X}_0,\bar{F}_0 ))     \ar@{=>}[r] &  H^{n}(\bar{X}_0,\bar{F}_0)&. % source misprint: H^q,\bar{X}_0 for H^q(\bar{X}_0; H^{n}(\bar{X}_0,\bar{F}_0) for H^{n}(X_0,F_0)
+}
+$$
+By (\hyperref[XII.cor5.2]{5.2}), the morphisms $H^q(\bar{X},\bar{F})\rightarrow
+H^q(\bar{X}_{\circ},\bar{F}_{\circ})$ are isomorphisms. This
+implies that $\varphi$ is an isomorphism for $E^{p,q}_2$, hence
+for the abutments, whence the result, \cqfd
+
+\setcounter{subsection}{5}
+\subsection{}\etiquette[5.6]{XII.subsec5.6}
+Let us examine\pageoriginale (\hyperref[XII.cor5.5]{5.5}) (i) and (ii) in the case where $F$ is
+constant: Let $F=S_X$ be a constant sheaf of sets on the scheme % source misprint: S_X for T_X (the value is T)
+$X$, with value $T$. Then $F(X)$ is nothing other than the set of
+locally constant maps from $X$ to $T$. If $X_{\circ}$ is
+a subscheme of $X$, and if $T$ has at least two elements, one
+concludes from this that $F(X)\rightarrow F(X_{\circ})$ is bijective if and
+only if the map $U\mapsto U_{\circ}=U\cap X_{\circ}$ from
+the set $\Theta(X)$ of subsets of $X$ that are both open and closed
+to the analogous set $\Theta(X_{\circ})$ is bijective. If
+the set $\Pi_{\circ}(X_{\circ})$ of connected components of
+$X_{\circ}$ is finite, this amounts to saying that
+the map $\Pi_{\circ}(X_{\circ})\rightarrow \Pi_{\circ}(X)$ is
+bijective. Thus, (\hyperref[XII.cor5.5]{5.5}) (i) can also be reformulated in the following
+way (taking into account that in this case $X_{\circ}$ is of finite type over
+a field, hence is noetherian, hence $\Pi_{\circ}(X_{\circ})$ is
+finite):
+
+\begin{enonce*}{Corollary 5.7}\etiquette[5.7]{XII.cor5.7}
+Let $S$ be the spectrum of a henselian ring, $s_{\circ}$ its closed
+point. Let $f:X\rightarrow S$ be a proper morphism and $X_{\circ}$ the
+closed fiber of $X/S$. Then the map $\Pi_{\circ}(X)\rightarrow
+\Pi_{\circ}(X_{\circ})$ induced by $X_{\circ}\rightarrow X$ is
+bijective.
+\end{enonce*}
+
+(In particular, this implies that the set $\Pi_{\circ}(X)$ is
+finite). We shall prove (\hyperref[XII.cor5.7]{5.7}) directly in the noetherian case:
+
+\begin{enonce*}{Lemma 5.8}\etiquette[5.8]{XII.lem5.8}
+Statement $(5.7)$ is true if $S$ is noetherian \footnote[1]{\Cf \EGA
+  IV 18.5.19.}.
+\end{enonce*}
+
+Proof. In the noetherian case, $\Pi_{\circ}(X)$ is
+certainly finite, and replacing $X$ by a connected component
+one may assume that $\Pi_{\circ}(X)$ is a one-element set,
+that is, that $X$ is connected and non-empty. One must prove
+that then $X_{\circ}$ is also connected and non-empty. Now the image of
+$X$ in $S$ is closed since $f$ is proper, and non-empty since $X$ is
+non-empty, hence contains $S_{\circ}$, which explains why $X_{\circ}$ % source misprint: S_{\circ} for s_{\circ}
+is non-empty. Let
+$$
+\xymatrix@R=1cm@C=1.5cm{
+X \ar[rd]^{f'} \ar[dd]_{f}& \\
+  & S'\ar[ld]^{\pi}\\
+S &
+}
+$$
+be the\pageoriginale Stein factorization of $f$ (\EGA III 4.3.3), so
+that $S'/S$ is finite and $S'$ is connected. One knows that each
+fiber of $f'$ is connected non-empty, and the underlying space of
+$X_{\circ}$ is the union of the underlying spaces of the closed fibers
+of $S'$. Everything therefore comes down to proving that $S'$ is the spectrum of a
+\emph{local} ring. But since $S$ is henselian, the ring $A'$ of
+$S'$ is a product of local rings (VII 4.1 (i)), hence $A'$ is local
+since $S'$ is connected, which proves \hyperref[XII.lem5.8]{5.8}.
+
+\setcounter{subsection}{9}
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[5.9.0]{XII.subsubsec5.9.0}
+Suppose now that $F=G_X$ is a constant sheaf of groups,
+with value $G$, where $G$ is a finite group. Then $H^1(X,G_X)$ classifies
+the principal Galois coverings of $X$, with group $G$ (VII
+2.1)). Corollary \hyperref[XII.cor5.5]{5.5} (ii) says that the morphism % source misprint: doubled ")" after VII 2.1
+$X_{\circ}\rightarrow X$ induces a bijection between the sets of
+classes of these coverings. It therefore follows, from the definition of the
+$\Pi_1$, that \hyperref[XII.cor5.5]{5.5} (ii) for constant sheaves of finite groups
+(in the presence of (i)) is equivalent to:
+
+\begin{enonce*}{Theorem 5.9}\etiquette[5.9]{XII.thm5.9}
+(Specialization theorem for the fundamental group). With the
+  notation of $(5.5)$, suppose $X$ connected non-empty. Then
+  $X_{\circ}$ is connected non-empty, and if $\bar{x}_{\circ}$ is a
+  geometric point of $X_{\circ}$, the morphism of fundamental
+  groups
+$$
+\Pi_1(X_{\circ},\bar{x}_{\circ})\longrightarrow
+\Pi_1(X,\bar{x}_{\circ})
+$$
+is bijective.
+\end{enonce*}
+
+On the other\pageoriginale hand, by Galois theory (\SGA V) % source misprint: SGA V, presumably for SGA 1 V
+the statement \hyperref[XII.thm5.9]{5.9} (in the case $X_{\circ}$ connected, which one may assume,
+thanks to \hyperref[XII.cor5.7]{5.7}) is equivalent to
+
+\begin{enonce*}{Theorem 5.9 bis}\etiquette[5.9 bis]{XII.thmbis5.9}
+Let $S$ be the spectrum of a henselian ring, $s_{\circ}$ the closed
+point of $S$, $f:X\rightarrow S$ a proper morphism, and $X_{\circ}$
+the closed fiber of $X/S$. For a scheme $Z$, denote by $\Et(Z)$ the
+category of étale coverings of $Z$. Then the restriction functor
+$$
+\Et(X)\longrightarrow \Et(X_{\circ})
+$$
+is an equivalence of categories.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 5.10}\etiquette[5.10]{XII.rem5.10}
+Let us recall that \hyperref[XII.thm5.9]{5.9} has already been proved (\SGA 1 X 2.1) in the case where
+$S$ is the spectrum of a complete noetherian local
+ring. Unfortunately one does not manage to use this result to
+prove \hyperref[XII.thm5.9]{5.9} in general \footnote[1]{The situation has changed since
+  these lines were written, \cf th.~\hyperref[XII.prop3.1]{3.1} in M. Artin, Algebraic
+  approximation of structures over complete local rings (to
+  appear).}, and the proof of 5.9 given in the present
+exposé and the next one is very different from the one given in \SGA 1 X.
+\end{enonce*}
+
+\setcounter{subsection}{10}

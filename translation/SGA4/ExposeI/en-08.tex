@@ -1,0 +1,622 @@
+\subsection{Dual notions: pro-objects, pro-representable functors}\etiquette[8.10]{I.sec8.10}
+
+Let $C$ be a $𝒰$-category. We call \emph{pro-object} of
+$C$ any functor
+$$
+\displaylines{\rlap{$(8.10.1)$}\hfill \varphi:I^\circ\longrightarrow
+C{\quoi},\hfill}
+$$
+where $I$ is an essentially small filtered category (called
+the index category), and as usual $I^\circ$ denotes the
+opposite category. Let $𝒱$ be a universe such that
+$𝒱\supset 𝒰$. One should note that the pro-objects
+of $C$ indexed by $I\in 𝒱$ are in one-to-one
+correspondence with the ind-objects of $C^\circ$ indexed by $I\in
+𝒱$, by associating to every such ind-object $\psi:I\rightarrow
+C^\circ$ the pro-object $\varphi=\psi^\circ:I^\circ\rightarrow C$.
+Guided by this correspondence, one defines ``by transport of
+structure and reversal of arrows'' the notion of morphism
+between pro-objects of $C$ from the analogous notion (8.2.4.2).
+(8.2.5.1) for in-objects, % source misprint: "in-objets" for "ind-objets", and the period between (8.2.4.2) and (8.2.5.1)
+and one defines accordingly the
+category of pro-objects of $C$ indexed by $I\in 𝒱$, and
+a canonical isomorphism:
+$$
+\displaylines{\rlap{$(8.10.2)$}\hfill
+\Pro_{𝒱}(C,𝒰)\simeq \Ind_{𝒱}(C^\circ,
+𝒰)^\circ{\quoi};\hfill}
+$$
+for\pageoriginale $𝒱=𝒰$ one speaks simply of the
+\emph{category of pro-objects of} $C$, denoted $\Pro_{𝒰}(C)$
+or simply $\Pro(C)$, which is therefore defined by
+$$
+\displaylines{\rlap{$(8.10.3)$}\hfill
+\Pro(C)=\Pro_{𝒰}(C,𝒰)\simeq
+\Ind(C^\circ)^\circ{\quoi}.\hfill}
+$$
+If two pro-objects are given in \emph{indexed form}
+\begin{equation}
+𝒳=(X_i)_{i\in I}\quav 𝒴=(Y_j)_{j\in
+J}{\quoi},\tag{8.10.4}
+\end{equation}
+formula (8.2.5.1) here takes the form
+\begin{equation}
+\Hom(𝒳,𝒴)\simeq \varprojlim_j \varinjlim_i
+\Hom(X_i,Y_j){\quoi}.\tag{8.10.5}
+\end{equation}
+The functor (8.4.1) applied to $C^\circ$ gives, by passing to the
+opposite categories, a canonical functor (denoted by
+the same
+letter $c$ if there is no risk of confusion), which makes it possible
+to identify $C$ with a full subcategory of $\Pro(C)$:
+\begin{equation}
+c:C\longrightarrow\Pro(C){\quoi};\tag{8.10.6}
+\end{equation}
+it is in order to have such a functor, and not $C\rightarrow
+\Pro(C)^\circ$, that one has ``reversed the arrows'' in the
+definition of the morphisms of pro-objects from the analogous
+definition for ind-objects. The pro-objects in the essential
+image of (8.10.6) are again called \emph{essentially constant
+pro-objects.}
+
+Let us put
+\begin{equation}
+\check{C}=(C^\circ)^{\widehat{\phantom{,}}}=\Hhom(C,(\Ens)){\quoi},\tag{8.10.7}
+\end{equation}
+then the functor (8.2.4.7) can be regarded
+as a canonical
+fully faithful functor
+\begin{equation}
+L:\Pro_{𝒱}(C,𝒰)\longrightarrow
+\check{C}^\circ{\quoi},\tag{8.10.8}
+\end{equation}\pageoriginale
+and in particular one finds
+\begin{equation}
+L:\Pro(C)\hookrightarrow \check{C}^\circ{\quoi}.\tag{8.10.9}
+\end{equation}
+
+We shall leave to the reader the task of translating, as the need
+arises, the results of the preceding sections and of those which
+follow from the language of ind-objects into that of pro-objects.
+Depending on the mathematical context, it is one or the other
+language which is the more useful, not to mention the cases where the
+two notions come in simultaneously, for example when there is occasion
+to consider composite categories such as $\Pro(\Ind(C))$ or
+$\Ind(\Pro(C))$. We content ourselves with giving a few additional
+indications, in order to fix the terminology and the notation, and to
+make the ``yoga'' precise.
+
+
+\setcounter{subsubsection}{9}
+\subsubsection{}\etiquette[8.10.10]{I.sec8.10.10}
+A \emph{covariant functor $F:C\rightarrow (\Ens)$} is called a
+\emph{pro-representable functor} if it is in the essential image
+of (8.10.9) (or 8.10.8, which amounts to the same); the full
+subcategory
+of $\check{C}$ formed by these functors is therefore equivalent to
+$\Pro(C)^\circ$. One will generally prefer to work in the
+opposite category, the essential image \emph{as a
+subcategory of} (8.10.9), which is therefore equivalent to $\Pro(C)$
+itself. In accordance with this usage, it is often preferable to
+regard the covariant functors
+$$
+F:C\longrightarrow (\Ens)
+$$
+as objects of $\Hhom(C,(\Ens))^\circ=\check{C}^\circ$, and
+accordingly to write the category of homomorphisms
+$$
+X\longrightarrow F\mbox{ in } \check{C}^\circ{\quoi},
+$$
+\ie\pageoriginale of pairs $(X,u)$ consisting of an object $X$ of $C$
+and a $u\in F(X)$, as
+\begin{equation}
+{}_{\displaystyle F}\backslash C{\quoi}
+\ .\tag{8.10.11}
+\end{equation}
+With this convention, one will therefore find a \emph{covariant}
+functor (source functor)
+\begin{equation}
+{}_{\displaystyle F}\backslash C\rightarrow C{\quoi},\tag{8.10.12}
+\end{equation}
+and 3.4 can be rewritten in the form
+\begin{equation}
+F\xrightarrow{\sim}
+\textrm{``}\varprojlim_{({}_{\displaystyle F}\backslash C)^\circ}\textrm{''\,}
+X\tag{8.10.13}
+\end{equation}
+
+\setcounter{subsubsection}{13}
+\subsubsection{}\etiquette[8.10.14]{I.sec8.10.14}
+Criterion \hyperref[I.them8.3.3]{8.3.3} applied to $C^\circ$ becomes
+a criterion of
+pro-representability for $F:$ it is necessary and sufficient that
+$({}_F\backslash C)^\circ$ be filtered and essentially small,
+this last condition being superfluous if $C$ is equivalent to
+a small category; if moreover finite projective limits are
+representable in $C$, it amounts to the same to say that $F$
+commutes with them, \ie is \emph{left exact.}
+
+\subsubsection{}\etiquette[8.10.15]{I.sec8.10.15}
+In $\Pro(C)$ small filtered projective limits are
+representable and the functor (8.10.9) commutes with them; in other
+words, this functor transforms projective limits in $\Pro(C)$ into
+\emph{inductive} limits of $\check{C}=\Hhom(C,(\Ens))$, just like
+its composite $C\rightarrow \check{C}^\circ$ with (8.10.6), which
+shares with it the unfortunate property of being
+contravariant when one
+regards it as taking values in $\check{C}$. One should note that the
+pro-representable functors\pageoriginale from $C$ to $(\Ens)$ are
+the functors which are small filtered \emph{inductive} limits
+of representable functors (and not projective
+limits, as the terminology might possibly
+suggest).
+
+\subsection{Ind-adjoints and pro-adjoints}\etiquette[8.11]{I.sec8.11}
+
+\subsubsection{}\etiquette[8.11.1]{I.sec8.11.1}
+Let
+\begin{equation}
+f:C\longrightarrow C'\tag{8.11.1.1}
+\end{equation}
+be a functor between $𝒰$-categories, whence a functor
+$F ↦ F\circ f$
+\begin{equation}
+f^\ast:\widehat{C}'\longrightarrow\widehat{C}{\quoi}.\tag{8.11.1.2}
+\end{equation}
+One says that $f$ \emph{admits an ind-adjoint} if the preceding functor
+transforms ind-representable functors into
+ind-representable functors. Since $f^\ast$ commutes with inductive
+limits, and the full subcategory of $C'$ formed by the % source misprint: C' for \widehat{C}
+ind-representable functors is stable under small filtered inductive
+limits, it amounts to the same to say that $f$ admits an ind-adjoint,
+or that $f^\ast$ maps objects of $C$ (identified with a full % source misprint: C for C', and \widehat{C} for \widehat{C}'
+subcategory of $\widehat{C}$) into ind-representable functors on
+$C$, \ie
+\begin{equation}
+X\longmapsto \Hom(f(X),Y')\mbox{ is ind-representable for every }
+Y'\in \Ob C'{\quoi}.\tag{8.11.1.3}
+\end{equation}
+Another way of expressing the condition that $f$ admit an
+ind-adjoint is to say that there exists a functor
+\begin{equation}
+g:\Ind(C')\longrightarrow \Ind(C)\tag{8.11.1.4}
+\end{equation}
+which is essentially induced by $f^\ast$, \ie such that one has an
+isomorphism of bifunctors
+\begin{equation}
+\Hom_{\Ind(C)}(X,g(𝒴'))\simeq
+\Hom_{\Ind(C')}(f(X),𝒴'){\quoi},\tag{8.11.1.5}
+\end{equation}
+where\pageoriginale $X\in \Ob C$ and $Y'\in \Ob \Ind(C')$. In fact, it % source misprint: Y' for 𝒴'
+even suffices to have a functor
+\begin{equation}
+g_\circ:C'\longrightarrow \Ind(C)\tag{8.11.1.6}
+\end{equation}
+and an isomorphism of bifunctors
+\begin{equation}
+\Hom_{\Ind(C)}(X,g_\circ(Y'))\simeq \Hom_{C'}(f(X),Y')\tag{8.11.1.7}
+\end{equation}
+in $X\in \Ob C$, $Y'\in \Ob C'$. The functor $g$ (\resp $g_\circ$)
+is obviously determined up to unique isomorphism by $f$, and
+conversely one reconstructs $f$ up to canonical isomorphism from
+the knowledge of this $g$ (\resp $g_\circ$). It is clear from
+(8.11.1.5) that the functor $g$ commutes with inductive limits, and
+that it ``extends'' the functor $g_\circ$; this therefore determines it
+up to unique isomorphism in terms of $g_\circ$
+(\hyperref[I.sec8.7.2]{8.7.2}). The
+functor $g$, and sometimes also the functor $g_\circ$ which it extends,
+is called the \emph{ind-adjoint functor of} $f$ (no need here to
+specify: on the right, since the other one, if it exists, will be called
+the pro-adjoint, \cf \hyperref[I.sec8.11.5]{8.11.5} below).
+
+Of course, when $f$ admits a right adjoint
+$$
+f^{\ad}:C'\longrightarrow C{\quoi},
+$$
+it admits an ind-adjoint $g$, and the latter is canonically isomorphic
+to the canonical extension of $f$ to ind-objects: % source misprint: extension of f for extension of f^{\ad}
+\begin{equation}
+g\simeq\Ind(f^{\ad}){\quoi}.\tag{8.11.1.8}
+\end{equation}
+The notion of ind-adjoint is therefore a natural generalization of the
+notion of right adjoint.
+
+Let us now consider\pageoriginale the canonical extension
+\begin{equation}
+\Ind(f):\Ind(C)\longrightarrow\Ind(C'){\quoi}.\tag{8.11.1.9}
+\end{equation}
+We then have:
+
+\begin{enonce*}{Proposition 8.11.2}\etiquette[8.11.2]{I.prop8.11.2}
+For the functor $f:C\rightarrow C'$ to admit an ind-adjoint, it
+is necessary and sufficient that the functor $\Ind(f)$ $(8.11.1.9)$ admit a
+right adjoint. The latter is canonically isomorphic to the
+ind-adjoint $(8.11.1.4)$.
+\end{enonce*}
+
+The sufficiency and the last assertion are trivial from the
+ind-adjunction formula (8.11.1.5). For the necessity, one
+notes that by
+passing to the projective limit in this formula over the $X_i$, one
+deduces an adjunction isomorphism in the pro-objects % source misprint: pro-objects for ind-objects
+$𝒳=(X_i)_{i\in I}$ and $𝒴'$:
+\begin{equation}
+\Hom_{\Ind(C)}(𝒳, g(𝒴'))\simeq
+\Hom_{\Ind(C')}(\Ind(f)(𝒳),𝒴'){\quoi},\tag{8.11.2.1}
+\end{equation}
+\cqfd
+
+\begin{enonce*}{Corollary 8.11.3}\etiquette[8.11.3]{I.cor8.11.3}
+If $f$ admits an ind-adjoint, then $\Ind(f)$ commutes with inductive
+limits, and the ind-adjoint $g$ commutes with projective limits.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 8.11.4}\etiquette[8.11.4]{I.prop8.11.4}
+For the functor $f:C\rightarrow C'$ to admit an ind-adjoint, it
+is necessary that $f$ be right exact, and this condition is sufficient
+when $C$ is equivalent to a small category.
+\end{enonce*}
+
+This follows from criterion (8.11.1.3), and from \hyperref[I.prop8.3.1]{8.3.1}
+and \hyperref[I.them8.3.3]{8.3.3} (iv).
+
+For another criterion in terms of the notion of accessible functor,
+\cf 8.13.3.
+
+\setcounter{subsubsection}{4}\etiquette[8.11.5]{I.sec8.11.5}
+\subsubsection{}
+Let us now consider\pageoriginale the functor $F\mapsto F\circ f$
+\begin{equation}
+f^{\circ\ast}:\check{C}'\longrightarrow \check{C}\tag{8.11.5.1}
+\end{equation}
+induced by $f$. One says that $f$ \emph{admits a pro-adjoint} if the
+preceding functor maps pro-representable functors to
+pro-representable functors, \ie if there exists a functor (called the
+\emph{pro-adjoint functor of $f$})
+\begin{equation}
+g:\Pro(C')\longrightarrow \Pro(C){\quoi},\tag{8.11.5.2}
+\end{equation}
+and an isomorphism of bifunctors
+\begin{equation}
+\Hom_{\Pro(C)}(g(𝒴'),𝒳)\simeq
+\Hom_{\Pro(C')}(𝒴',f(𝒳)){\quoi}.\tag{8.11.5.3}
+\end{equation}
+Of course, to say that $f$ admits a pro-adjoint means that
+$f^\circ$ admits an ind-adjoint, so that the notions and
+results for ind-adjoints translate trivially into terms
+of pro-adjoints. Let us only point out that $f$ admits a pro-adjoint if
+and only if $\Pro(f):\Pro(C)\rightarrow \Pro(C')$ admits a
+\emph{left} adjoint, and that in this case the preceding functor $g$
+is such a left adjoint of
+$\Pro(f)$; and that for this it is necessary
+that $f$ be \emph{left} exact, this condition being
+likewise sufficient when $C$ is equivalent to a small
+category. In this case, $f$ is therefore exact if and only if it
+admits both an ind-adjoint and a pro-adjoint.
+
+\begin{enonce*}[remark]{Example 8.11.6}\etiquette[8.11.6]{I.exem8.11.6}
+Consider the case of a functor
+$$
+f:C\longrightarrow (\Ens){\quoi}.
+$$
+If this functor admits a pro-adjoint, it is pro-representable, and the
+converse is true if and only if the full subcategory of
+$\check{C}$ formed by the pro-representable functors is stable under
+small products; this is\pageoriginale the case in particular if $C$
+is equivalent to a small category (\hyperref[I.sec8.10.14]{8.10.14}) or if
+small products are representable in $C$ (\hyperref[I.prop8.9.5]{8.9.5}
+b) applied to $C^\circ$). Up to minor details, one can therefore say
+that for a functor $f:C\rightarrow C'$, the notion of existence of a
+pro-adjoint is the \emph{natural generalization of the notion of
+pro-representability of $f$}, which is defined when $C'=(\Ens)$.
+\end{enonce*}
+
+\subsection{Strict ind-objects and pro-objects. Application to a
+criterion of representability}\etiquette[8.12]{I.sec8.12}
+
+\subsubsection{}\etiquette[8.12.1]{I.sec8.12.1}
+Let
+$$
+𝒳=(X_i)_{i\in I}
+$$
+be an ind-object of the $𝒰$-category $C$, and let $F$ be the
+presheaf which it ind-represents. One then sees at once that it
+amounts to the same to say that the canonical morphisms
+$$
+X_i\longrightarrow F=\textrm{``}\varinjlim_i\textrm{''\,}X_i
+$$
+are monomorphisms of $\Ind(C)$ (or, what amounts to the same, of
+$\widehat{C}$, \ie monomorphisms of functors ``argument by
+argument''), or to say that for every arrow $i\rightarrow j$ of
+$I$, the corresponding transition arrow
+$$
+X_i\longrightarrow X_j
+$$
+is a monomorphism. When these conditions are fulfilled, and if
+moreover $I$ is an ordered category, one says that $𝒳$ is a
+\emph{strict ind-object}. One\pageoriginale will note that this condition
+is not invariant under isomorphism of ind-objects; an ind-object
+will be called \emph{essentially strict} if it is isomorphic to a
+strict ind-object. A presheaf will be called \emph{strictly
+ind-representable} if it is ind-representable by a strict
+ind-object; hence $F=\textrm{``}\varinjlim_i\textrm{''\,}X_i$ is strictly
+ind-representable if and only if $𝒳=(X_i)_{i\in I}$ is
+essentially strict.
+
+\paragraph{}\etiquette[8.12.1.1]{I.8.12.1.1}
+Let $F$ be a presheaf on $C$, and consider the full subcategory
+of $C_{/F}$ formed by the arrows $X\rightarrow F$ with source
+in $C$ which are monomorphisms. It will be called the
+\emph{category of representable subfunctors of $F$}; it is the
+category associated with the ordered set of representable
+subfunctors of $F$, ordered by the order induced from that of
+the set of subobjects of $F$. It then follows at once from the
+definitions:
+
+\begin{enonce*}{Proposition 8.12.2}\etiquette[8.12.2]{I.prop8.12.2}
+For the presheaf $F$ on $C$ to be strictly
+ind-representable, it is necessary and sufficient that the (ordered)
+category $I$ of representable subfunctors of $F$ be filtered and
+essentially small and that one have
+\begin{equation*}
+\varinjlim_I X_i \xrightarrow{\sim}F{\quoi}.\tag{8.12.2.1}
+\end{equation*}
+When for every object $X$ of $C$, the set of subobjects of
+$X$ in $C$ is small (for example if $C$ admits a small
+generating subcategory $(7.4)$), this implies that the category
+of representable subfunctors is even small.
+\end{enonce*}
+
+\setcounter{subsubsection}{2} \setcounter{paragraph}{1}
+\paragraph{}\etiquette[8.12.2.2]{I.sec8.12.2.2}
+If\pageoriginale $F$ is strictly ind-representable, there is therefore
+a privileged way of ind-representing it by an ind-object, and the
+latter is even a strict ind-object: one takes the representation
+(8.12.2.1). A strict ind-object $𝒴$ is said to be
+\emph{saturated} if it is isomorphic to an ind-object of the form $(X_i)$
+appearing in (8.12.2.1), for suitable $F$; hence there
+exists, up to unique isomorphism, only one saturated strict ind-object
+isomorphic to the given strict ind-object, namely the one considered in
+\hyperref[I.prop8.12.2]{8.12.2}, taking $F=\varinjlim 𝒴$ (limit in
+$\widehat{C}$).
+
+\paragraph{}\etiquette[8.12.2.3]{I.sec8.12.2.3}
+Suppose one already knows that one can find a small cofinal
+subset in the set $\Ob C_{/F}$, which is the case in
+particular if $F$ is ind-representable; then it follows that the
+same condition is satisfied in the full subcategory $I$
+considered in \hyperref[I.prop8.12.2]{8.12.2}, hence in the criterion
+\hyperref[I.prop8.12.2]{8.12.2} one can omit the condition that $I$ be
+essentially small.
+
+\subsubsection{}\etiquette[8.12.3]{I.sec8.12.3}
+Let $F$ be a presheaf on $C$, and consider an object
+$$
+u:X\longrightarrow F
+$$
+of $C_{/F}$. One says that $u$ (or the pair $(X,u)$) is
+\emph{minimal} if for every factorization of $u$ as
+\begin{equation}
+X\xrightarrow{p}X'\xrightarrow{u'}F{\quoi},\tag{8.12.3.1}
+\end{equation}
+with $p$ a strict epimorphism (\hyperref[I.sec10.2]{10.2}), $p$ is an isomorphism.
+Regarding $u$ as an object of $F(X)$ (1.4), to say that $u$ is
+minimal therefore means that\pageoriginale every strict epimorphism
+$p:X\rightarrow X'$ such that $u\in \Iim(F(p):F(X')\rightarrow F(X))$
+is an isomorphism. This notion is clarified by part a) of the
+following lemma:
+
+\begin{enonce*}{Lemma 8.12.4}\etiquette[8.12.4]{I.lem8.12.4}
+Let $F$ be a presheaf on $C$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose that $F$ transforms cokernels into kernels and consider
+a morphism
+$$
+u:X\longrightarrow F{\quoi},
+$$
+with $X\in \Ob C$. For $u$ to be a monomorphism, it suffices,
+when cokernels of double arrows are representable in $C$, that $u$
+be minimal; this condition is also
+necessary if fibered products are representable in $C$.
+
+\item Suppose that finite $\varinjlim$ are
+representable in $C$. For
+the subcategory of representable subfunctors of $F$
+(\hyperref[I.8.12.1.1]{8.12.1.1}) to be filtered (not necessarily small) and to have
+$F$ as inductive limit, it suffices that $F$ be left exact and
+that every morphism $u:X\rightarrow F$, with $X\in \Ob C$,
+factor as
+$$
+X\rightarrow X'\xrightarrow{u'}F{\quoi},
+$$
+with $u'$ minimal; this condition is also necessary if fibered
+products are representable in $C$.
+
+\item Suppose that $C$ admits a small generating
+subcategory (\hyperref[I.def7.1]{7.1}), and that $I$, the category of
+representable subfunctors of $F$, is filtered; then $I$ is small.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}.\pageoriginale
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose $u$ minimal; let us prove that $u$ is a monomorphism,
+\ie that for every double arrow $v$, $v':Y\rightrightarrows X$
+such that $uv=uv'$, one has $v=v'$. Indeed, if $X'=\Coker(v,v')$,
+then $u$ factors as $X\xrightarrow{p}X'\xrightarrow{u'}F$ ($F$
+transforming cokernels into kernels), and since $p$ is a strict
+epimorphism by construction, it follows that $p$ is an isomorphism,
+\ie $v=v'$. Suppose that $u$ is a monomorphism; let us prove that it is
+minimal. Consider a factorization (8.12.3.1); since $p$ is a strict
+epimorphism, it is the cokernel of the canonical double arrow
+$v$, $v':\fprod{X}{X}{X'}\rightrightarrows X$, and since
+$(u'p)v=(u'p)v'$ and $u'p=u$ is a monomorphism, one has $v=v'$,
+hence $p$ is an isomorphism.
+
+\item Sufficiency: Since $F$ is left exact, $C_{/F}$ is
+filtered. Since one knows that $F=\varinjlim_{C_{/F}}X$, one is reduced
+by \hyperref[I.prop8.1.3]{8.1.3} c) to proving that the full subcategory $I$
+of $C_{/F}$ of the subobjects of $F$ is cofinal in $C_{/F}$; now by
+virtue of the ``it suffices'' in a), this is what is ensured by the
+hypothesis that every object of $C_{/F}$ is bounded above by a ``minimal''
+object. Necessity: Since every filtered inductive limit of right exact % source misprint: right exact for left exact
+functors is again such, the first condition is trivially
+necessary. The second then follows from the ``it is necessary'' in a).
+
+\item A representable subfunctor $X\hookrightarrow F$ of $F$ is
+known when one knows the full subcategory $C'_{/X}$ of
+$C'_{/F}$, where $C$ is a fixed small generating subcategory of % source misprint: C for C'
+$C$. (Use the hypothesis $I$ filtered.) Since $C'_{/F}$ is
+small, the set of its full subcategories is small, whence the
+conclusion.
+\end{enumerate}
+
+\begin{enonce*}{Proposition 8.12.5}\etiquette[8.12.5]{I.prop8.12.5}
+Let\pageoriginale $C$ be a $𝒰$-category in which finite inductive
+limits are representable, and which admits a small
+generating subcategory (\hyperref[I.def7.1]{7.1}). Let $F$ be a
+presheaf on $C$.
+For $F$ to be strictly ind-representable, it suffices that it
+satisfy the following two conditions, and these are
+also necessary if fibered products are representable
+in $C$:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $F$ is left exact.
+
+\item Every pair $(X,u)$, with $X\in \Ob C$ and $u\in F(X)$, is
+bounded above in $C_{/F}$ by a minimal pair $(8.12.3)$, \ie there exist
+a minimal pair $(X',u')$ $(X'\in \Ob C, u'\in F(X))$ and a % source misprint: u'\in F(X) for u'\in F(X')
+morphism $f:X\rightarrow X'$ such that $u=F(f)(u')$.
+\end{enumerate}
+\end{enonce*}
+
+The sufficiency follows from \hyperref[I.prop8.12.2]{8.12.2} and from \hyperref[I.lem8.12.4]{8.12.4}
+b), c), the necessity from \hyperref[I.prop8.3.1]{8.3.1} and from \hyperref[I.lem8.12.4]{8.12.4}
+a).
+
+\begin{enonce*}[remark]{Remark 8.12.6}\etiquette[8.12.6]{I.rem8.12.6}
+When $F$ transforms amalgamated sums of $C$ into fibered products,
+one sees at once that for a pair $(X,u)$ given as in b),
+the set of strict quotients $X'$ of $X$ such that $u\in
+\Iim(F(X')\rightarrow F(X))$ is decreasingly filtered, which
+implies that if the set of strict quotients of $X$ is
+artinian, then condition b) of \hyperref[I.prop8.12.5]{8.12.5} is
+automatically satisfied. If therefore the preceding condition on $X$
+is satisfied for every object $X$ of $C$ (one then also says,
+sometimes, that the objects of $C^\circ$ are \emph{artinian}), then
+it follows from 8.12.5 that $F$ is strictly ind-representable if and
+only if $F$ is left exact; in this case, $F$ is therefore
+strictly ind-representable as soon as it is ind-representable
+(\hyperref[I.prop8.3.1]{8.3.1}).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 8.12.7}\etiquette[8.12.7]{I.cor8.12.7}
+Let\pageoriginale $C$ be a $𝒰$-category in which small
+projective limits are representable, and which admits a small
+cogenerating subcategory (\hyperref[I.sec7.9]{7.9},
+\hyperref[I.exem7.13]{7.13}). Then a functor
+$F:C\rightarrow (\Ens)$ is representable if and only if $F$
+commutes with small projective limits.
+\end{enonce*}
+The necessity is clear. For the sufficiency, one applies
+\hyperref[I.prop8.12.5]{8.12.5} to the opposite category $C^\circ$. To prove
+first that $F$ is (strictly) pro-representable, one is reduced to
+proving that every pair $(X,u)$, $X\in \Ob C$ and $u\in F(X)$, is
+bounded above by a ``minimal'' pair. Now the family $(X_i)_{i\in I}$
+of the \emph{strict} subobjects of $X$ such that $u\in
+\Iim(F(X_i)\rightarrow F(X))$ is small (\hyperref[I.cor7.5]{7.5} in dual
+form). Thanks to the fact that $F$ is left exact, it is
+cofiltered (\hyperref[I.rem8.12.6]{8.12.6}), and thanks to the fact that $F$ commutes
+with small projective limits one sees that $X'=\varprojlim_i X_i$
+is a smallest object of this family. (Use the fact that $F$, being
+left exact, transforms monomorphisms into monomorphisms.)
+If $u'\in F(X')$ is the unique element whose image in $F(X)$ is
+$u$, one then sees that $(X',u')$ is a minimal pair which is an upper bound of
+$(X,u)$. This proves that $F$ is pro-representable, and the conclusion
+then follows from the
+
+\begin{enonce*}{Lemma 8.12.8.1}\etiquette[8.12.8.1]{I.lem8.12.8.1}
+Let $F:C\rightarrow(\Ens)$ be a functor, where $C$ is a
+$𝒰$-category in which small projective limits are
+representable. For $F$ to be representable, it is necessary and
+sufficient that it be pro-representable and that it commute with small
+projective limits.
+\end{enonce*}
+
+The\pageoriginale necessity is clear; let us prove the sufficiency. To
+say that $F$ is representable obviously means that ${}_F\backslash C$
+admits an initial element (in fact, the initial objects of
+${}_F\backslash C$ are precisely the isomorphisms $F\rightarrow
+X$, \ie the representation data for $F$). Now, $F$ being
+pro-representable, $({}_F\backslash C^\circ)$ is filtered and % source misprint: ({}_F\backslash C^\circ) for ({}_F\backslash C)^\circ
+equivalent to a small category, hence
+$X=\varprojlim_{({}_F\backslash C)^\circ} X$ is representable in
+$C$, and since $F$ commutes with the limit considered, it follows that $X$
+is an initial object of ${}_F\backslash C$, \cqfd
+
+\begin{enonce*}{Corollary 8.12.8}\etiquette[8.12.8]{I.cor8.12.8}
+The hypotheses on $C$ being those of $8.12.7$, let
+$f:C\rightarrow C'$ be a functor from $C$ to a
+$𝒰$-category $C'$. For $f$ to admit a left
+adjoint, it is necessary and sufficient that $f$ commute with small
+projective limits.
+\end{enonce*}
+
+Indeed, this reduces trivially to \hyperref[I.cor8.12.7]{8.12.7}, by applying
+this statement to the composite functors of the form $X\mapsto \Hom(
+Y',f(X))$.
+
+\begin{enonce*}[remark]{Examples 8.12.9}\etiquette[8.12.9]{I.exer8.12.9}
+As was pointed out in \hyperref[I.exem7.13]{7.13}, the hypotheses on
+$E$ of \hyperref[I.cor8.12.7]{8.12.7} and % source misprint: E for C
+\hyperref[I.cor8.12.8]{8.12.8} are satisfied if $C$ is the category of
+$𝒰$-sheaves of sets on a topological space $X\in
+𝒰$ (or more generally, on a $𝒰$-site (II
+(3.0.2)). % source misprint: unbalanced parenthesis, one ")" missing
+Let us give an instructive example\footnote[1]{(due to H.
+BASS).} which shows that the hypothesis of existence of a small
+cogenerating subcategory $D$ of $C$ is not superfluous in
+\hyperref[I.cor8.12.7]{8.12.7}. Take for $C$ the category of groups
+that are elements of
+$𝒰$. Let $J$ be the set of isomorphism classes of simple
+groups $\in C$, choose for every $j\in J$ a simple group
+$G_j$ in the class of $j$, and let $I$ be the filtered ordered set
+of the $𝒰$-small subsets of $J$, and for $i\in I$, let
+$X_i=\amalg_{j\in i}G_j$. The $X_i$ then form a\pageoriginale
+projective system $(X_i)_{i\in I}$ in $E$, with transition morphisms % source misprint: E for C
+that are epimorphisms, and the corresponding functor
+\begin{equation}
+F(X)=\varinjlim_i \Hom(X_i,X)\tag{$\ast$}
+\end{equation}
+takes its values in $(𝒰\text{-}\Ens)$ (although
+the index set $I$ obviously does not have a cardinality $\in
+𝒰$); more precisely, let us show that for every small
+full subcategory $C_\circ$ of $C$, there exists an $i_\circ\in I$
+such that the restriction of $F$ to $C_\circ$ is representable by
+$X_{i_\circ}$, which will prove at the same time that $F$ takes its
+values in $𝒰\text{-}\Ens$, and that it commutes with small projective
+limits. To prove our assertion, it suffices to note that
+for every $X\in \Ob C_\circ$, the cardinality of the set $J(X)$ of
+the $j\in J$ such that there exists a nontrivial homomorphism from $G_j$
+to $X$ is necessarily small, since such a morphism is
+necessarily a monomorphism ($G_j$ being simple); consequently, if
+$i_\circ$ is the subset of $J$ which is the union of the $J(X)$ for
+$X\in \ob C_\circ$, $i_\circ$ is small, \ie $i_\circ\in I$, and it does
+the job. On the other hand it is clear that $F$ is not
+representable, since one has $\card I\not\in 𝒰$. From this and
+from 8.12.7 one therefore concludes that \emph{the category $C$ of groups
+$\in 𝒰$ does not admit a small full cogenerating
+subcategory.} Since the object $\ZZ$ of $C$ is on the other hand a
+generator, it then follows from the proof of
+\hyperref[I.cor7.12]{7.12} that there
+exists a group $G$ with two generators which does not embed
+in an injective object of the category $C$ of groups $\in 𝒰$. It
+seems moreover plausible that $C$ admits no injective
+objects other than the unit groups.
+\end{enonce*}

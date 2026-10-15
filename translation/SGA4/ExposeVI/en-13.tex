@@ -1,0 +1,448 @@
+\subsection{Cohomology of sheaves of a projective limit of
+  topoi}\etiquette[8.7]{VI.subsec8.7}
+
+\subsubsection{}\etiquette[8.7.1]{VI.subsubsec8.7.1}
+
+In this number, $I$ denotes a small cofiltered category, $(p : F
+\to I, A)$ and $(q : G \to I, B)$ two ringed fibered $𝒰$-topoi, $m :
+(p : F \to I, A) \to (q : G \to I, B)$ a morphism of ringed fibered
+$U$-topoi. One assumes that for every morphism $f : i \to j$ of % source misprint: "$U$-topos" for "$𝒰$-topos"
+$I$, the derived functors $R^n f_{\ast}$, $n \in \NN$, of the
+functor $f_{\ast} : \Mod(F_i, A_i)\to \Mod(F_j, A_j)$ for modules,
+commute with filtered inductive limits, and that for every object $i
+\in I$, the derived functors $R^{n} m_{i\ast}$ of the functor
+$m_{i\ast} : (F_i, A_i) \to (G_i, B_j)$ for modules\footnote{To % source misprint: "(G_i, B_j)" for "(G_i, B_i)"
+fix ideas we shall take left modules.} commute with filtered
+inductive limits. Recall that these hypotheses are
+satisfied when the categories $F_i$, $G_i$ $(i \in \ob (I))$ are
+\emph{coherent} and when the morphisms $f. : F_i \to F_j$, $(f :
+i \to j \in F1(I))$ and $m_i : F_i \to G_i$, $(i \in I)$ are % source misprint: "F1(I)" for "Fl(I)"
+\emph{coherent} (\hyperref[VI.cor5.2]{5.2}). One uses the notation of \hyperref[VI.subsubsec8.5.1]{8.5.1}. Moreover one
+denotes by $\underrightarrow{A}$ (\resp $\underrightarrow{B}$) the sheaf
+$\varinjlim\mu^{\ast}_i (A_i)$ (\resp $\varinjlim\mu^{\ast}_i
+(B_i)$). Finally for Modules, one uses the notation $\mu^{-1}_i$
+to denote the inverse image in the sense of abelian sheaves,
+reserving the notation $\mu_i^{\ast}$ for the inverse image in the sense of
+Modules (IV 11).
+
+\begin{enonce*}{Lemma 8.7.2}\etiquette[8.7.2]{VI.lem8.7.2}
+Let\pageoriginale $j \mapsto M_j$ be an injective $A$-Module of $\Top(F)$. Then
+$Q^{\ast} (j \mapsto M_j)$ is an $A$-Module acyclic for
+$\underleftarrow{m}_{\ast}$ and for every $i \in \ob(I)$, $M_i$ is flasque.
+\end{enonce*}
+
+Let $i \in \ob (I)$ and let $e_i$ be a final object of $F_i$. The
+fibered $U$-topos $F_{/e_{i}} \to I_{/i}$ is deduced from $F \to I$ by % source misprint: "$U$-topos" for "$𝒰$-topos"
+the base change $I_{/i} \to I$. The sheaf $j \to M_j$, being
+injective, is flasque (\hyperrefext[V][V.subsec4.6]{4.6}). Its restriction to the localized
+topos $F_{/e_i}$ is flasque (\hyperrefext[V][V.subsec4.12]{4.12}). The
+restriction functor from $F_{/e_i}$ to $F_i$ is a direct image functor by
+a morphism of topoi (\hyperref[VI.lem7.4.12]{7.4.12}). Consequently, it transforms
+flasque Modules into flasque Modules (\hyperrefext[V][V.prop5.2]{5.2}). Hence
+$M_i$ is flasque.
+
+Let us prove the first assertion of the lemma. Set $N' = Q^{\ast} (j
+\mapsto M_j)$. By \eqhyperref[VI.eq8.5.3.1]{8.5.3.1}), one has, for every $i \in \ob (I$ % source misprint: unbalanced parentheses in "(8.5.3.1))" and "\ob (I"
+$$
+\mu_{i\ast}(N') = \mu_{i\ast} Q^{\ast} (j \mapsto M_j) \simeq
+\varinjlim_{f : j \to i} f_{\ast} (M_j){\quoi}.
+$$
+Using the hypothesis (\hyperref[VI.subsubsec8.7.1]{8.7.1}), one sees that the
+sheaf $N'$ has
+the following property:
+
+(P)~ For every object $i \in \ob (I)$, $\mu_{i\ast}(N')$ is
+$m_{i\ast}$-acyclic, and for every morphism $f : i \to j$ of $I$,
+$\mu_{i \ast} (N')$ is $f_{\ast}$-acyclic.
+
+It suffices to show that every object $N'$ which has property
+(P) is $\underleftarrow{m}_{\ast}$-acyclic. Since injectives
+have property (P), it suffices to verify the following two
+properties (\hyperrefext[V][V.prop0.4]{0.4}): For every exact sequence $0
+\to N' \to N'' \to 0$, where $N'$ and $N$ have property % source misprint: the exact sequence "0 \to N' \to N'' \to 0" lacks the middle term $N$
+(P), (a) $N''$ has property (P) and (b) $m_{\ast} (N) \to
+m_{\ast} (N'')$ is an epimorphism. The verification of (a) is % source misprint: "m_{\ast}" for "\underleftarrow{m}_{\ast}" in (b)
+trivial. Let us verify (b). Set $K = \coker (Q_{\ast}(N') \to
+Q_{\ast} (N))$ so that $K$ is the section $(i \mapsto K_i =
+\coker (\mu_{i\ast} (N') \to \mu_{i\ast} (N)))$. For every $f : i
+\to j$, one has a commutative diagram
+\[
+\xymatrix{
+0  \ar[r] & f_{\ast}\mu_{i\ast}(N') \ar[r] & f_{\ast}\mu_{i\ast}(N)\ar[r]
+ & f_{\ast}(K_i) \ar[r]& 0\\
+0  \ar[r] & \mu_{j\ast}(N')\ar[u] \ar[r] & \mu_{j\ast}(N) \ar[u] \ar[r] & K_j
+\ar[r] \ar[u]&0.
+}
+\]
+Since\pageoriginale $\mu_{i \ast}(N')$ is $f_{\ast}$-acyclic, the
+top horizontal sequence is exact. Since $i \mapsto \mu_{i\ast}
+(N')$ and $i \mapsto \mu_{i\ast} (N)$ are cartesian sections,
+the first two vertical morphisms are isomorphisms. Consequently
+the canonical morphism $K_j \to f_{\ast} (K_i)$ is an
+isomorphism and $i \mapsto K_i$ is a cartesian section. Hence
+$K$ is of the form $Q_{\ast} (K')$, and the canonical morphisms
+$Q_{\ast}(N) \to K$ and $K \to Q_{\ast}(N'')$ are of the form
+$Q_{\ast}(u)$ and $Q_{\ast}(v)$ respectively, since $Q_{\ast}$ is
+fully faithful. Since $Q^{\ast}$ is exact and since
+$Q^{\ast}Q_{\ast}$ is isomorphic to the identity, $v$ is an
+isomorphism and consequently $Q_{\ast}(v)$ is an isomorphism. The
+sequence $0 \to Q_{\ast} (N') \to Q_{\ast}(N) \to Q_{\ast}(N'') \to 0$
+is therefore exact and consequently, for every object $i$ of $I$, the sequence
+$0 \to \mu_{i\ast}(N) \to \mu_{i\ast}(N') \to \mu_{i\ast}(N'') \to
+0$ is exact. Since $\mu_{i\ast}(N')$ is $m_{i\ast}$-acyclic, the % source misprint: $N$ and $N'$ interchanged in "0 \to \mu_{i\ast}(N) \to \mu_{i\ast}(N') \to ..."
+sequence $0 \to m_{i\ast} \mu_{i\ast} (N') \to m_{i\ast} \mu_{i\ast}
+(N) \to m_{i\ast} \mu_{i\ast} (N'') \to 0$ is exact. Moreover one has
+an isomorphism $\underleftarrow{m}_{\ast} \simeq
+\varinjlim_{I^{\circ}} \mu^{-1}_j m_{j\ast} \mu_{j\ast}$
+\eqhyperref[VI.eq8.5.8.2]{8.5.8.2}. The functor $\mu^{-1}_j$ is exact and filtered
+inductive limits are exact. Hence the sequence $0 \to
+\underleftarrow{m}_{\ast}(N') \to \underleftarrow{m}_{\ast}(N) \to
+\underleftarrow{m}_{\ast}(N'') \to 0$ is exact.
+
+\begin{enonce*}{Theorem 8.7.3}\etiquette[8.7.3]{VI.thm8.7.3}
+The notation and hypotheses are those of \hyperref[VI.subsubsec8.7.1]{8.7.1}. For every integer $n
+\in \NN$, the derived functor $R^{n}\underleftarrow{m}_{\ast}$ commutes
+with filtered inductive limits, and one has a functorial isomorphism
+for every $A$-Module $j \mapsto M_j$:
+\begin{equation*}
+R^{n} m_{\ast} Q^{\ast} (j \to M_j) \sim \varinjlim_{I^{\circ}}
+\mu^{\ast}_j R^n m_{j\ast} (M_j)\tag{8.7.3.1}{\quoi}. % source misprint: "R^{n} m_{\ast}" for "R^{n}\underleftarrow{m}_{\ast}", and \sim for \simeq (previous line)
+\end{equation*}\etiquette[8.7.3.1]{VI.eq8.7.3.1}
+\end{enonce*}
+
+One has $Q^{-1} (A) = \underrightarrow{A}$, and consequently the inverse image
+for Modules is isomorphic to the inverse image for abelian
+sheaves. One deduces from this by \hyperref[VI.eq8.5.8.2]{8.5.8.2} that for every section $j
+\mapsto M_j$, one has a
+canonical isomorphism $\varinjlim_{I^{\circ}} \mu^{-1}_j (M_j) \simeq
+\varinjlim_{I^{\circ}} \mu^{\ast}_j (M_j)$. Moreover,
+under the hypotheses of \hyperref[VI.subsubsec8.7.1]{8.7.1}, one has a canonical isomorphism \eqhyperref[VI.eq8.5.9.1]{8.5.9.1}
+$\underleftarrow{m}_{\ast} Q^{\ast} (j \mapsto M_j) \simeq
+\varinjlim_{I^{\circ}} \mu^{-1}_j
+m_{j\ast}(M_j)$. Since for every injective $j \mapsto M_j$, the $M_j$
+are flasque and $Q^{\ast} (j \to M_j)$ is acyclic for
+$\underleftarrow{m}_{\ast}$ (\hyperref[VI.lem8.7.2]{8.7.2}), one has an isomorphism $R^{n}
+\underleftarrow{m}_{\ast} (Q^{\ast} (j \mapsto M_j)) \simeq
+\varinjlim_{I^{\circ}} \mu^{-1}_j R^n m_{j\ast}(M_j)$,
+whence formula \eqhyperref[VI.eq8.7.3.1]{8.7.3.1}, using what
+precedes. The first
+assertion follows immediately from formula \eqhyperref[VI.eq8.7.3.1]{8.7.3.1}.
+
+\begin{enonce*}{Corollary 8.7.4}\etiquette[8.7.4]{VI.cor8.7.4}
+One\pageoriginale has functorial isomorphisms for $n \in \ZZ$:
+\begin{equation*}
+R^n \underleftarrow{m}_{\ast} (N) \simeq \varinjlim_{I^{\circ}}
+\mu^{\ast}_j R^n m_{j\ast} \mu_{j\ast} (N)){\quoi}.\tag{8.7.4.1} % source misprint: unbalanced closing parenthesis in "\mu_{j\ast} (N))"
+\end{equation*}\etiquette[8.7.4.1]{VI.eq8.7.4.1}
+\end{enonce*}
+
+Indeed $N$ is isomorphic to $Q^{\ast}(j \mapsto \mu_{j \ast}(N))$.
+
+\begin{enonce*}{Corollary 8.7.5}\etiquette[8.7.5]{VI.cor8.7.5}
+For every object $i$ of $I$, for every integer $n$ and every $A_i$-Module
+$M_i$, one has a functorial isomorphism
+\begin{equation*}
+R^n \underleftarrow{m}_{\ast} \mu^{\ast}_i (M_i) \simeq
+\varinjlim_{f : j \to i} \mu^{\ast}_j R^n m_{j\ast} f^{\ast}
+(M_i){\quoi}.\tag{8.7.5.1}
+\end{equation*}\etiquette[8.7.5.1]{VI.eq8.7.5.1}
+\end{enonce*}
+
+Making the base change $I_{/i} \to I$ if necessary, one may assume
+that $i$ is a final object of $I$ (\hyperref[VI.lem8.2.1]{8.2.1}). The object $\mu_{i}^{\ast}
+(M_i)$ is then isomorphic to $Q^{\ast} (f : j \to i) \mapsto % source misprint: unbalanced closing parenthesis in "f^{\ast}(M_i))" (next line)
+f^{\ast}(M_i))$ (\cf \hyperref[VI.cor8.5.5]{8.5.5}).
+
+\begin{enonce*}{Corollary 8.7.6}\etiquette[8.7.6]{VI.cor8.7.6}
+Let $i$ be an object of $I$ and $n$ an integer. One has an isomorphism
+functorial in the section $j \mapsto M_j$:
+\begin{equation*}
+R^n m_{i\ast} Q^{\ast} (j \mapsto M_j) \simeq \varinjlim_{f :
+  j \to i} R^n f_{\ast} (M_j){\quoi}.\tag{8.7.6.1}
+\end{equation*}\etiquette[8.7.6.1]{VI.eq8.7.6.1}
+One has an isomorphism in the $\underrightarrow{A}$-Module $N$:
+\begin{equation*}
+R^n \mu_{i\ast} (N) \simeq \varinjlim_{f:j\to i}
+R^n f_{\ast} \mu_{j\ast} (N)){\quoi}.\tag{8.7.6.2} % source misprint: unbalanced closing parenthesis in "\mu_{j\ast} (N))"
+\end{equation*}\etiquette[8.7.6.2]{VI.eq8.7.6.2}
+One has an isomorphism functorial in the $A_i$-Module $M_i$:
+\begin{equation*}
+R^n \mu_{i\ast} \mu^{\ast}_i (M_i) \simeq \varinjlim_{f:j\to i}
+R^n f_{\ast} f_{\ast} (M_i)){\quoi}.\tag{8.7.6.3} % source misprint: "f_{\ast} f_{\ast}" for "f_{\ast} f^{\ast}"
+\end{equation*}\etiquette[8.7.6.3]{VI.eq8.7.6.3}
+The functors $R^n \mu_{i \ast}$ commute with filtered inductive limits.
+\end{enonce*}
+
+By making the base change $I_{/i} \to I$ one reduces to the case where
+$i$ is a final object of $I$. Formulas \eqhyperref[VI.eq8.7.6.1]{8.7.6.1}) and (\eqhyperref[VI.eq8.7.6.2]{8.7.6.2} % source misprint: doubled parentheses here and in the next line; two formulas named against three (8.7.6.3 presumably omitted)
+are then special cases of formulas \eqhyperref[VI.eq8.7.3.1]{8.7.3.1}), (\eqhyperref[VI.eq8.7.4.1]{8.7.4.1} and
+\eqhyperref[VI.eq8.7.5.1]{8.7.5.1}, obtained respectively by taking for $G$ the constant fibered topos
+with fiber $F_i$ and for morphism $m$ the morphism $(f., f \in
+\ob (I_{/i}))$. The last assertion follows from \eqhyperref[VI.eq8.7.6.2]{8.7.6.2}, taking into account
+(\hyperref[VI.cor8.5.4]{8.5.4}).
+
+\begin{enonce*}{Corollary 8.7.7}\etiquette[8.7.7]{VI.cor8.7.7}
+Let\pageoriginale $i$ be an object of $I$, $X$ an object of $F_i$ such that the
+functors $H^{n} (X, -)$, $n \in \NN$, commute with filtered
+inductive limits. One has for every $n$ a canonical isomorphism,
+functorial in the $A_i$-Module $M_i$:
+\begin{equation*}
+H^n (\mu_{i}^{\ast}(X), \mu^{\ast}_i (M_i)) \simeq \varinjlim_{f:j\to i}
+H^n (f^{\ast} (X), f^{\ast} (M_i))\tag{8.7.7.1}
+\end{equation*}\etiquette[8.7.7.1]{VI.eq8.7.7.1}
+and the functors $H^{n} (\mu^{\ast}_i (X), -)$ commute with filtered
+inductive limits. In particular if the functors $H^{n} (F_i,
+-)$ commute with filtered inductive limits, the functors $H^n
+(\underleftarrow{F}, -)$ commute with filtered inductive limits, and
+one has canonical isomorphisms, functorial in the $A_i$-Modules
+$M_i$
+\begin{equation*}
+H^n (\underleftarrow{F}, \mu_{i}^{\ast} (M_i)) \simeq \varinjlim_{f:j\to i}
+H^n (F_j, f^{\ast} (M_i)){\quoi}.\tag{8.7.7.2}
+\end{equation*}\etiquette[8.7.7.2]{VI.eq8.7.7.2}
+\end{enonce*}
+
+\noindent
+It follows from (\hyperrefext[V][V.prop5.3]{5.3}) that one has two spectral sequences
+\begin{align*}
+'E_{2}^{p, q} &= \varinjlim_{f:j\to i} H^p(X, R^q f_{\ast}
+f^{\ast} (M_i)) \Rightarrow \varinjlim_{f:j\to i}
+H^{p+q}(f^{\ast} (X), f^{\ast} (M_i))\\
+''E_{2}^{p, q} &=  H^p(X, R^q \mu_{i\ast} \mu^{\ast}_i (M_i))
+\Rightarrow H^{p+q} (\mu^{\ast}_i (X), \mu^{\ast}_i (M_i)){\quoi},
+\end{align*}
+and from \eqhyperref[VI.eq8.5.7.1]{8.5.7.1} that one has a morphism between these two spectral
+sequences. Since the $H^{p+q} (X, -)$ commute with filtered
+inductive limits, it follows from \eqhyperref[VI.eq8.7.6.2]{8.7.6.2} that this morphism of
+spectral sequences is an isomorphism at the level of the $E^{p, q}_2$.
+Consequently it induces an isomorphism on the abutments, whence
+\eqhyperref[VI.eq8.7.7.1]{8.7.7.1}. For every $\underrightarrow{A}$-Module $N$, one has a spectral
+sequence (\hyperrefext[V][V.prop5.3]{5.3}).
+$$
+E^{p, q}_2 = H^{p} (X, R^q \mu_{i\ast} (N)) \Rightarrow H^{p+q}
+(\mu^{\ast}_i (X), N){\quoi}.
+$$
+The condition on filtered inductive limits for the functors $H^{n}
+(\mu^{\ast}_i (X, -))$ then follows from the analogous properties of the % source misprint: "H^{n}(\mu^{\ast}_i (X, -))" for "H^{n}(\mu^{\ast}_i (X), -)"
+functors $H^{n} (X, -)$ and $R^n \mu_{i\ast}$ (\hyperref[VI.cor8.7.6]{8.7.6}).
+
+\begin{enonce*}[remark]{Remark 8.7.8}\etiquette[8.7.8]{VI.rem8.7.8}
+When the topoi $F_j$, $j \in \ob (I)$ are coherent and when the
+transition morphisms are coherent, the hypothesis made on $X$
+(\resp $F_i$) in 8.6.7 is satisfied % source misprint: "8.6.7" for "8.7.7"
+when $X$ (\resp $F_i$) is
+coherent (\hyperref[VI.cor5.2]{5.2}). One knows moreover that in this case $\mu^{\ast}_i (X)$
+(\resp $\underleftarrow{F}$) is coherent (\hyperref[VI.thm8.3.13]{8.3.13}).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 8.7.9}\etiquette[8.7.9]{VI.cor8.7.9}
+Let\pageoriginale $i$ be an object of $I$, $M_i$ a left $A_i$-Module, $L_i$ a
+right $A_i$-Module having a resolution of the type:
+$$
+P_{i, k} \to P_{i, k-1} \to \cdots \to P_{i, 0} \to L_i \to 0
+$$
+where, for every integer $k$, $P_{i, k}$ is isomorphic to a finite direct
+sum of objects of the form $A_{i|X}$ \emph{(IV 11.3.3)}, where $X$ satisfies the
+hypotheses of \hyperref[VI.cor8.7.7]{8.7.7}. If, besides the hypotheses of \hyperref[VI.subsubsec8.7.1]{8.7.1}, the fibered topos
+$F$ is right flat (\hyperref[VI.subsec8.6]{8.6}), one has canonical isomorphisms, for
+$n \leq k$-$1$:
+\begin{equation*}
+\Ext^n_{\underrightarrow{A}}(\underleftarrow{F}), \mu^{\ast}_i(L_i), % source misprint: unbalanced closing parenthesis in "(\underleftarrow{F})"
+\mu^{\ast}_i (M_i)) \simeq \varinjlim_{f : j \to i}
+\Ext^{n}_{A_j} (F_j, f^{\ast}(L_i), f^{\ast} (M_i)){\quoi}.\tag{8.7.9.1}
+\end{equation*}\etiquette[8.7.9.1]{VI.eq8.7.9.1}
+\end{enonce*}
+
+\noindent
+Denote by $P_{i,.}$ the resolution of $L_i$. Since $F$ is right
+flat, for every $f : j \to i$, $f^{\ast}(P_{i,.})$ is a
+resolution of $f^{\ast}(L_i)$ and $\mu^{\ast}_i(P_{i,.})$ is a
+  resolution of $\mu^{\ast}_i(L_i)$ (\hyperref[VI.subsec8.6]{8.6}). These resolutions make it possible
+  to construct two spectral sequences which converge respectively
+  to the two sides of \eqhyperref[VI.eq8.7.9.1]{8.7.9.1}, and a morphism between these two
+  spectral sequences. At the level of the $E^{p, q}_1$ this morphism is an
+  isomorphism \eqhyperref[VI.eq8.7.7.1]{8.7.7.1}. It therefore induces an isomorphism on the
+  abutments.
+
+\section{Appendix. Criterion for the existence of points}\etiquette[9]{VI.sec9}
+
+\centerline{\textit{by} P. \textsc{Deligne}}
+
+\medskip
+\begin{enonce*}{Proposition 9.0}\etiquette[9.0]{VI.prop9.0}
+Every locally coherent topos $S$ has enough points.
+\end{enonce*}
+
+The question being local on $S$, one may assume the topos $S$
+defined by a site $\Ss$, in which finite projective limits
+are representable and such that every covering $f_i : U_i \to U$
+admits a finite subcovering. It suffices to prove that if $f :
+\Ff \to \Gg$ is not a monomorphism, then there exists a point
+$x$ of $\Ss$ such that $f_x$ is not injective. By hypothesis, there
+exist $u \in \ob \Ss$ and $\ss$, $\ss'\in \Ff(U)$ such that $\ss \neq % source misprint: "u \in \ob \Ss" for "U \in \ob \Ss"
+\ss'$ and $f(\ss) = f(\ss')$. Replacing $\Ss$ by $\Ss/U$, one
+reduces to the
+
+\begin{enonce*}{Lemma 9.1}\etiquette[9.1]{VI.lem9.1}
+If\pageoriginale $\ss$ and $\ss'$ are two distinct global sections of a sheaf
+$\mathfrak{F}$ on a site $\Ss$ satisfying the preceding hypotheses,
+then there exists a point $x$ of $\Ss$ such that $\ss_x
+\neq \ss'_x$.
+\end{enonce*}
+
+Let $P = (U_i)_{i \in I}$ be a projective system in $\Ss$, indexed by
+a filtered ordered set $I$. For every sheaf $\Hh$ on
+$\Ss$, one sets $P(\Hh) = \varinjlim \Hh(U_i)$, and for
+every $V \in \Ob \Ss$, one sets $P(V) = \varinjlim \Hom (U_i, V)$. The
+functors $P(\Hh)$ and $P(V)$ commute with fibered products. If
+the functor $P(V)$ transforms coverings into surjective families
+of functions, it is a morphism of sites from the punctual topos
+into $\Ss$, and $P(\Hh)$ is the corresponding fiber
+functor.
+
+If $P = (U_i)_{i \in I}$ and $Q = (V_j)_{j \in J}$ are two projective
+systems in $\Ss$, one says that $Q$ refines $P$ if $I$ is a subset
+of $J$ endowed with the induced order and if $P$ is the restriction of $Q$ to
+$J$. One then has morphisms of functors from $P(\Hh)$ % source misprint: restriction of $Q$ "to $J$" for "to $I$"
+to $Q(\Hh)$ and from $P(V)$ to $Q(V)$.
+
+For any $P$ as above, one will denote by $\ss_p$ and
+$\ss'_p$ the images in $P(\Ff)$ of $\ss$ and $\ss'$. Lemma \hyperref[VI.lem9.1]{9.1} follows from the
+following lemma, in which one takes for $P$ the projective system
+indexed by $\{0\}$ and reduced to the final object of $\Ss$.
+
+\begin{enonce*}{Lemma 9.2}\etiquette[9.2]{VI.lem9.2}
+For every $P$ as above satisfying $\ss_p \neq \ss'_p$, there
+exists $Q$ refining $P$, satisfying $\ss_q \neq \ss'_p$, and such that, % source misprint: "\ss_q \neq \ss'_p" for "\ss_q \neq \ss'_q"
+for every covering $f_i : V_i \to V$ and every $f \in Q(V)$,
+$f$ lies in the image of one of the $Q(V_i)$.
+\end{enonce*}
+
+One first proves:
+
+\begin{enonce*}{Lemma 9.3}\etiquette[9.3]{VI.lem9.3}
+Let $P = (U_i)_{i \in I}$ satisfy the hypotheses of lemma \hyperref[VI.lem9.2]{9.2},
+let $f_i : V_i \to V$ be a finite covering in $\Ss$, and let $f \in P(V)$. There
+exists $Q$ refining $P$, satisfying $\ss_Q \neq
+\ss'_Q$ and such that the image of $f$ in $Q(V)$ lies in the image of one of the $(V_i)$. % source misprint: "$(V_i)$" for "$Q(V_i)$"
+\end{enonce*}
+
+There exist $i_{\circ} \in I$ and $f'\in \Hom(U_{i_{\circ}}, V)$ which
+define $f$. For $i \geq i_\circ$, set $U_{i, k} =
+\fprod{U_i}{V_k}{V}$, this fibered product being defined by $f'$. One knows
+that $(V_k)$ is a covering of $V$, hence that $U_{i, k}$ is a
+covering of $U_i$; the following arrow will be injective (for $i >
+i_{\circ}$):
+$$
+\Ff (U_i) \to \prod_k \Ff (U_{i, k})
+$$
+Passing\pageoriginale to the limit, taking into account that
+\emph{finite} products commute with filtered inductive limits, one sees that
+$$
+P(\Ff) \to \prod_k \varinjlim \Ff (U_{i, k})
+$$
+is injective, hence that there exists $k$ such that $\ss_p$ and
+$\ss'_p$ have distinct images in $\varinjlim_{i > i_\circ} \Ff
+(U_{i, k})$. Let then $I_{\circ} = \{i | i \geq i_{\circ} \mbox{ and }
+  i \in I\}$, and $J = I \coprod I_{\circ}$. One orders $J$ by saying
+that $j' \leq j''$ if the images of $j'$ and $j''$ in $I$ satisfy
+$j' \leq j''$ and if one does not have $j' \in I_{\circ}$, $j''\in I$. The
+$U_i$ and $U_{i, k}$ are indexed by $J$, and form a refinement $Q$ of $P$, such
+that $\ss_Q \neq \ss'_Q$, and such that the image of $f$ in
+$Q(V)$ lies in the image of $Q(V_k)$.
+
+\begin{enonce*}{Lemma 9.4}\etiquette[9.4]{VI.lem9.4}
+Let $P = (U_i)_{i \in I}$ satisfy the hypotheses of lemma \hyperref[VI.lem9.2]{9.2}. There
+exists $Q$ refining $P$, such that $\ss_Q \neq \ss'_Q$,
+and such that for every finite covering $(V_k)$ of an open $V$ of $S$, and every $f \in
+P(V)$, the image of $f$ in $Q(V)$ lies in the image of one of the $Q(V_k)$.
+\end{enonce*}
+
+Let $E$ be the set of triples formed by an open $V$ of $S$, a
+finite covering $(V_k)$ of $V$ and $f \in P(V)$. Let $\leq$
+be a well-ordering on $E$ and $\bar{E}$ the set deduced from $E$ by
+adjoining a largest element, denoted $\infty$. One is going to define by
+transfinite induction on $e \in \bar{E}$ refinements $Q_e$ of
+$P$, satisfying $\ss_{Q_e} \neq \ss'_{Q_e}$ and such that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item if $e'\leq e$, then $Q_e$ refines $Q_{e'}$.
+
+\item if $e = (V, (V_k), f)$, then the image of $f$ without $Q_e(V)$ % source misprint: "sans" (without) for "dans" (in)
+  lies in the image of one of the $Q_{e} (V_k)$.
+\end{enumerate}
+
+Suppose the $Q_{e'}$ already defined for $e'< e$. If $e$ is the
+first element of $E$, set $Q'_e = P$. If $e$ has a predecessor
+$e-1$, set $Q'_e = Q_{e-1}$. Otherwise, let $Q'_e$ be the projective
+system with index set $\cup_{e' < e}
+I_{e'}$ which refines the $Q_{e'}$ for $e' < e$. In this case, one has
+$$
+Q'_e (\Ff) = \varinjlim_{e' < e} Q_{e'} (\Ff)
+$$
+so \pageoriginale that, in all cases, $Q'_e$ refines the
+$Q_{e'}$ for $e'< e$ and satisfies $\ss_{Q'_q} \neq \ss'_{Q'_e}$. % source misprint: "\ss_{Q'_q}" for "\ss_{Q'_e}"
+
+One obtains the required projective system $Q_e$ by applying lemma
+\hyperref[VI.lem9.3]{9.3} to $Q_{e'}$ and to $e = (V, (V_k), f)$ (\resp by taking $Q_e = % source misprint: lemma 9.3 applied "to $Q_{e'}$" for "to $Q'_e$"
+Q'_e$ if $e = \infty$).
+
+The projective system $Q_{\infty}$ satisfies lemma \hyperref[VI.lem9.4]{9.4}.
+
+Lemma \hyperref[VI.lem9.4]{9.4}. makes it possible to define, by induction on $n$, a sequence
+$Q_n = (U_i)_{i \in I_n}$ of projective systems in $\Ss$ such that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $Q_\circ = P$
+
+\item $Q_{n+1}$ refines $Q_n$
+
+\item $\ss_{Q_n} \neq \ss'_{Q^n}$ % source misprint: "\ss'_{Q^n}" for "\ss'_{Q_n}"
+
+\item For every covering $f_k : V_k \to V$ and every $f \in Q_n
+  (V)$, the image of $f$ in $Q_{n+1} (V)$ lies in the image of
+  one of the $Q_{n+1} (V_k)$.
+\end{enumerate}
+
+The projective system $Q$, with index set the union of the $I_n$,
+which extends the various $Q_n$, then satisfies lemma \hyperref[VI.lem9.2]{9.2}. The
+proof shows moreover that:
+
+\begin{enonce*}{Corollary 9.5}\etiquette[9.5]{VI.cor9.5}
+Let $\Ss$ be a site in which fibered products are representable
+and such that every covering in $\Ss$ admits a finite
+subcovering. Let $e$ be the cardinal $\sup(\quad)_{\circ}$, $\card(\text{\rm Fl } % source misprint: "$e$" for "$c$", and "\sup(\quad)_{\circ}" garbled for "\sup(\aleph_0, \card(\Fl \Ss))"
+\Ss))$. Then there exists a very dense set of points of % source misprint: the set of points is not named ($X$ is used in (i) and (ii))
+$\Ss$, such that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\card(X) \leq 2^c$
+
+\item if $x \in X$ and $U \in \Ob \Ss$, then $\card(U_x) \leq c$.
+\end{enumerate}
+\end{enonce*}
+
+
+\begin{thebibliography}{99}\pageoriginale
+\bibitem{1} P.\textsc{Gabriel} and M.\textsc{Zisman}: Homotopy Theory
+  and Calculus   of Fraction, Ergebnisse der Mathematik, Bd 35. % source misprint: "Calculus of Fraction" for "Calculus of Fractions"
+
+\bibitem{2} J. \textsc{Giraud}: Méthode de la descente. Mémoire de la S.M.F.
+
+\bibitem{3} A. \textsc{Grothendieck} and J. \textsc{Dieudonne}: Eléments de
+  Géométrie Algébrique I, 2nd edition.
+
+\bibitem{4} A. \textsc{Grothendieck} and J. \textsc{Dieudonne}: Eléments de
+  Géométrie Algébrique IV I, I.H.E.S.~no.
+
+\bibitem{5} \SGA. 1 VI, by A. \textsc{Grothendieck}, I.H.E.S.
+
+\bibitem{6} \SGA. 3 IV 6.3 by M. \textsc{Demazure}, Lecture Notes
+  no., Springer Verlag.
+
+\bibitem{7} A. \textsc{Grothendieck}: Sur quelques points d'algèbres
+  homologiques, Tohoku Math. J.
+\end{thebibliography}

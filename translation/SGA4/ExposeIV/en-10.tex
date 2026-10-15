@@ -1,0 +1,570 @@
+\subsection{Subtopoi and embeddings of
+  topoi}\etiquette[9.1]{IV.subsec9.1}
+
+\begin{enonce*}{Definition 9.1.1}\etiquette[9.1.1]{IV.def9.1.1}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A morphism of topoi $f:F\rightarrow E$ is called an
+embedding if the functor $f_{\ast}:F\rightarrow E$ is fully
+faithful (\ie if the adjunction morphism
+$f^{\ast}f_{\ast}\rightarrow \id_F$ is an isomorphism).
+
+\item A subtopos of a topos $E$ is a strictly full subcategory
+$E'$ of $E$ which is a topos and such that the inclusion
+functor $\alpha:E'\rightarrow E$ is of the form
+$i_{\ast}$, where $i:E'\rightarrow E$ is a morphism of topoi (\ie
+$(\hyperref[IV.subsubsec3.1.1]{3.1.1})$ $\alpha$ has a left adjoint
+$i^{\ast}$ which is left exact). The morphism $i$ (which is
+determined up to unique isomorphism) is then called
+the inclusion
+morphism of the subtopos $E'$ into $E$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 9.1.2}\etiquette[9.1.2]{IV.rem9.1.2}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item It is clear that the inclusion morphism of a subtopos is an
+embedding, and that a subcategory $E'$ of the topos $E$ is a
+subtopos if and only if it is the essential image of a
+direct image functor $f_{\ast}$ associated with a morphism of topoi % source misprint: f_{\ast} for g_{\ast} (the morphism is called g)
+$g:F\rightarrow E$ which is an embedding.
+
+\item It follows at once from the definitions that a morphism of topoi
+$f:F\rightarrow E$ is an embedding if and only if it is
+isomorphic to a composite morphism
+$$
+F\xrightarrow{g}E'\xrightarrow{i}E{\quoi},
+$$
+where $g$ is an equivalence of topoi and $i$ the inclusion morphism
+of a subtopos $E'$ of $E$. The latter is determined
+uniquely by the preceding conditions, as the essential image of
+$f_{\ast}$, and the preceding factorization is likewise unique up to
+unique isomorphism. Of course, in practice one should
+identify, by means of $g$, $F$ with the subtopos $E'$ of $E$
+(compare \hyperref[IV.subsubsec3.4.1]{3.4.1}).
+
+\item An equivalence of topoi (\hyperref[IV.subsec3.4]{3.4})
+  $u:E\xrightarrow{\approx}E_1$
+defines in an obvious way a bijection between the set of
+subtopoi of $E$ and the set of subtopoi of $E_1$. Indeed,
+$u_{\ast}$, being an equivalence of categories,\pageoriginale
+establishes a bijection between the set of strictly full
+subcategories of $E$ and the set of strictly full
+subcategories of $E_1$ (with $E'\subset E$ corresponding to the essential
+image $E'_1$ of $u_{\ast}| E'$), and one sees at once that
+$E'$ is a subtopos of $E$ if and only if $E'_1$ is a
+subtopos of $E_1$. One can therefore, for the study of subtopoi,
+reduce to the case where $E$ is of the form $\widetilde{C}$, where $C$ is a
+small site. In this case, it follows from \hyperrefext[II][II.theo5.5]{5.5} that a
+strictly full subcategory $E'$ of $E$ is a subtopos if
+and only if the inclusion functor $\alpha:E'\rightarrow E$
+has a left adjoint which is left exact (this therefore already
+implies that $E'$ is a topos), and that the set of these subtopoi is
+in one-to-one correspondence with the set of topologies $T'$ on
+$C$ which are finer than the given topology $T$ of $C$, by
+associating with every such $T'$ the strictly full subcategory
+$(C,T')^{\sim}$ of $C^{\sim}$ formed by the sheaves for the
+topology $T'$. This shows at the same time, for \emph{every}
+$\sheaf{\mathcal{U}}$-topos $E$: a strictly
+full subcategory $E'$ of $E$ is a subtopos if and only if the
+inclusion functor $\alpha:E'\rightarrow E$ has a left adjoint which
+is left exact; \emph{the ordered set $\mathfrak{E}(E)$ of
+subtopoi of $E$ is $\mathcal{U}$-small, and every subset of
+$\mathfrak{E}(E)$ has a least upper bound and a greatest
+lower bound.}
+
+\item If $E'$ and $E''$ are two subtopoi of the topos $E$, their
+intersection is a subtopos of $E$. Indeed, since this
+intersection is strictly full, one is reduced to the case where $E$ is
+of the form $C^{\sim}$. With the notation of c), $E'$ and $E''$
+then correspond to two topologies $T'$, $T''$ on $C$ finer
+than $T$, and it suffices to see that then $E'\cap E''$ \emph{is the
+category of sheaves for the topology $T'''$, least upper bound of
+$T'$ and of $T''$}. Let us indicate the proof of this fact (which
+should have appeared as a corollary after \hyperrefext[II][II.theo4.4]{4.4} or
+\hyperrefext[II][II.theo5.5]{5.5}!). Let $E'''$ be the category of sheaves for
+$T'''$, obviously contained in $E'$ and $E''$, hence in $E'\cap
+E''$. For every full subcategory $D$ of $E$, let $t(D)$ be the
+finest topology among those for which the elements of
+$D$ are sheaves\pageoriginale (\hyperrefext[II][II.prop2.2]{2.2}). The
+inclusions $E'''\subset E'\cap E''\subset E'$, $E''$ obviously
+imply $t(E')$, $t(E'')\leq t(E'\cap E'')\leq t(E''')$; on the other
+hand one has (\hyperrefext[II][II.cor4.4.4]{4.4.4}) $t(E')=T'$, $t(E'')=T''$,
+$t(E''')=T'''$, so that the preceding inequalities and the
+definition of $T'''$ as least upper bound imply that
+$T'''=t(E'\cap E'')$, hence $E'\cap E''\subset E'''$, \cqfd\  More
+generally, this argument shows that if $T'$ is a topology
+which is the least upper bound of an arbitrary family of topologies $(T_i)$, the
+category $E'$ of sheaves for $T'$ is the intersection of the
+categories $E_i$ of sheaves for the $T_i$. One concludes in
+particular:
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proposition 9.1.3}\etiquette[9.1.3]{IV.prop9.1.3}
+Let $E$ be a topos. Then for every family of subtopoi
+$(E_i)_{i\in I}$ of $E$, the intersection $\bigcap_{i\in I} E_i$ is
+a subtopos of $E$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 9.1.4}\etiquette[9.1.4]{IV.prop9.1.4}
+Let $i:E'\rightarrow E$ be an embedding of topoi, and $F$ a topos.
+The functor
+\begin{equation*}
+f\longmapsto i\circ f:\Hhomtop(F,E')\longrightarrow
+\Hhomtop(F,E)\tag{9.1.4.1}
+\end{equation*}\etiquette[9.1.4.1]{IV.eq9.1.4.1}
+is fully faithful, and its essential image consists of the
+morphisms of topoi $g:F\rightarrow E$ such that the essential image
+of $g_{\ast}$ is contained in that of $i_{\ast}$.
+\end{enonce*}
+
+Indeed, consider the obvious commutative diagram
+\[
+\xymatrix@C=1.75cm@R=1cm@M=6pt{
+\Hhomtop (F,E') \ar @{^{(}->}[d] \ar[r]& \Hhomtop (F,E) \ar @{^{(}->}[d]\\
+\Hhom (F,E') \ar[r] &\Hhom (F,E) , }
+\]
+where the vertical arrows are the functors $h\mapsto h_{\ast}$,
+which are fully faithful by definition of $\Hhomtop$
+(\hyperref[IV.subsec3.2]{3.2}). On the other hand, the second horizontal arrow
+$G\mapsto i_{\ast} G$ is fully faithful, since $i_{\ast}$
+is, hence the same holds for the first horizontal arrow.
+It remains to prove the characterization of the essential image of
+\eqhyperref[IV.eq9.1.4.1]{9.1.4.1}. The necessity of the condition being
+obvious from the
+formula $(if)_{\ast}=i_{\ast}f_{\ast}$, it remains to prove that if
+the essential image of $g_{\ast}$ is contained in that of
+$i_{\ast}$, \ie if one can write $g_{\ast}=f_{\ast}i_{\ast}$, with % source misprint: g_{\ast}=f_{\ast}i_{\ast} for g_{\ast}=i_{\ast}f_{\ast}
+$f_{\ast}:F\rightarrow E'$ a functor, then $g$ is in the essential
+image of \eqhyperref[IV.eq9.1.4.1]{9.1.4.1}. It amounts to the same to say that
+$f_{\ast}$ has a left adjoint which is right exact. % source misprint: "right exact" (exact à droite) for "left exact"
+Now\pageoriginale it is clear that $f_{\ast}$ has
+$g^{\ast}i_{\ast}$ as left adjoint, and this functor is left
+exact, as the composite of the left exact functors $g^{\ast}$ and
+$i_{\ast}$, \cqfd
+
+For a converse of \hyperref[IV.prop9.1.4]{9.1.4}, \cf exercise
+\hyperref[IV.exer9.1.6]{9.1.6}.
+
+Taking for $F$ the punctual topos (\hyperref[IV.subsec2.2]{2.2}), one deduces
+in particular from 9.1.5: % source misprint: 9.1.5 for 9.1.4
+
+\begin{enonce*}{Corollary 9.1.5}\etiquette[9.1.5]{IV.cor9.1.5}
+If $f:E'\rightarrow E$ is an embedding morphism of topoi, the
+corresponding functor
+\begin{equation*}
+\Point (f):\Ppoint(E')\longrightarrow \Ppoint(E)\tag{9.1.5.1}
+\end{equation*}\etiquette[9.1.5.1]{IV.eq9.1.5.1}
+is fully faithful.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.6}\etiquette[9.1.6]{IV.exer9.1.6}
+(\emph{Embeddings of topoi and 2-monomorphisms}).
+
+Let $i:E'\rightarrow E$ be a morphism of topoi.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $F$ and $G$ are two topoi \emph{over} $E'$, define
+(with the notation of \hyperref[IV.exer5.14]{5.14} a)) a canonical functor
+\begin{equation*}
+f\longmapsto f\ast i:\Hhomtop_{E'}(F,G)\longrightarrow
+\Hhomtop_E(F,G){\quoi}.\tag{9.1.6.1}
+\end{equation*}\etiquette[9.1.6.1]{IV.eq9.1.6.1}
+
+\item Suppose that $i$, as a 1-arrow of the 2-category of
+$𝒱\text{-}𝒰$-topoi (\hyperref[IV.subsubsec3.3.2]{3.3.2}), is
+a $2$-monomorphism, \ie such that for every $𝒰$-topos $F$ which
+is an element of $𝒱$, the functor (9.1.4.1) is fully
+faithful. Show that for every pair of $𝒰$-topoi $F$, $G$
+(not necessarily $\in 𝒱$) the functor (9.1.6.1) is
+fully faithful.
+
+\item Show that $i$ is an embedding if and only if $i$ is a
+$2$-monomorphism. (For sufficiency, apply b) to induced
+topoi $E'_{/X'}$ and $E'_{/Y'}$, and use \hyperref[IV.exer5.14]{5.14} c)).
+
+\item Let $g:F\rightarrow E$ be a morphism of topoi, and suppose that
+the $2$-fibered product (\hyperref[IV.prop5.11]{5.11})
+$F'=F\times_{E}^{2}E'$
+exists (a condition always satisfied, as P. DELIGNE has shown\nde{See also
+[16] proposition 4.47.}).
+Let $j:F'\rightarrow F$ be the projection morphism. Prove that if
+$i$ is an embedding, so is $j$. (Use c), and
+note that the stability of the notion of 2-monomorphism under
+2-base change is formal). In the case where $E'$ is a
+subtopos of $E$ and $i:E'\rightarrow E$ is the canonical inclusion
+morphism, the essential image of $F'$ under $j_{\ast}$ (which is a
+subtopos of $F$ which does not depend\pageoriginale on
+the indeterminacy in the construction of a 2-fibered product)
+is called the \emph{subtopos of $F$ inverse image under
+$g:F\rightarrow E$ of the subtopos $E'$ of $E$.}
+
+\item With the notation of the end of d), let us choose as
+$2$-fibered product the subtopos of $F$ inverse image of the subtopos $E'$ of
+$E$. Let $X$ be an object of $F$. Show that for $X$ to belong
+to $F'$, it is necessary that it satisfy the following condition: for every
+object $U$ of $F$, denoting by $g_U:F_{/U}\rightarrow E$ the
+morphism of topoi induced by $f$, one has $g_{U\ast}(X| U)\in \Ob E'$, % source misprint: "induced by f" for "induced by g"
+where $X| U=(X\times U\xrightarrow{\pr_2}U)$ is the ``restriction of
+$X$ to $U$''. (NB: One may note that if $i_U:F_{/U}\rightarrow F$
+is the canonical inclusion, one has $g_U=g\circ i_U$, whence $g_{U\ast}(X|
+U)=g_{\ast}(i_{U\ast}(X| U))=g_{\ast}(\Hhom(U,X))$ where $\Hhom(U,X)$
+is the object defined in 10.1 below).
+
+\noindent \emph{Problem} Conversely, is the preceding condition
+on $X$ sufficient for $X$ to belong to $F'$? It
+amounts to the same to ask whether the strictly full subcategory
+of $F$ formed by these objects $X$ is a \emph{subtopos} of $F$.
+
+\item Let $X$ be an object of $E$, $X'=i^{\ast}(X)$, and
+$i_{/X}:E'_{/X'}\rightarrow E_{/X}$ the morphism of topoi induced by
+$i$ \eqhyperref[IV.eq5.10.1]{5.10.1}. Show that if $i$ is an embedding, so
+is $i_{/X}$. (Use d) and \hyperref[IV.prop5.11]{5.11}).
+Conversely, if $(X_{\alpha})_{\alpha}$ is a family of objects
+covering the final object, and if for every $\alpha$, $i_{/X\alpha}$ is % source misprint: i_{/X\alpha} for i_{/X_{\alpha}}
+an embedding, then so is $i$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.7}\etiquette[9.1.7]{IV.exer9.1.7}
+(\emph{Subtopoi and multiplicative sets of arrows}).
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $i:E'\rightarrow E$ be a morphism of topoi, $S$ the set of
+arrows $u$ of $E$ such that $i^{\ast}(u)$ is an isomorphism, and
+consider the canonical functor induced by $i^{\ast}$ (\cf [2,
+Chap I] or the proof of \hyperrefext[VI][VI.prop6.2]{6.2}):
+\begin{equation*}
+\rho:E[S^{-1}]\longrightarrow E'{\quoi}.\tag{9.1.7.1}
+\end{equation*}\etiquette[9.1.7.1]{IV.eq9.1.7.1}
+
+Show that $i$ is an embedding if and only if the preceding functor
+$\rho$ is an equivalence of categories, and in this case
+$S$ admits a calculus of left fractions and a calculus of
+right fractions. (Use [2, Chap 1 1.3]). In this case, the essential
+image of $i_{\ast}$ is recovered from $S$ as consisting
+of the $X\in \Ob (E)$ such that for every\pageoriginale
+$u:Y\rightarrow Y'$ in $S$ $\Hom(u,X):\Hom(Y',X)\rightarrow
+\Hom(Y,X)$ is bijective.
+
+\item We assume from now on that i is an embedding. Show that
+for every topos $F$, the functor
+$$
+f^{\ast}\longmapsto f^{\ast}i^{\ast}:\Hhom(E',F)\longrightarrow
+\Hhom(E,F)
+$$
+induces an equivalence between the category of the $f^{\ast}$ coming
+from morphisms of topoi $f:F\rightarrow E'$ (\ie left exact and
+having a right adjoint) and the category of functors
+$g^{\ast}:E\rightarrow F$ coming from morphisms of topoi
+$g:F\rightarrow E$, and such that $g^{\ast}$ transforms objects of $S$
+into isomorphisms.
+
+\item Let $S$ be a subset of $Fl$ $E$, where $E$ is a
+$𝒰$-topos. Show that $S$ is associated with a subtopos $E'$
+of $E$ by the procedure of a) if and only if $S$ satisfies the
+following conditions:
+\begin{itemize}
+\item[ST 1)] $S$ contains the invertible arrows, is stable under
+composition and under base change.
+
+\item[ST 2)] If a composite vu is in $S$, then $u\in S$ if and
+only if $v\in S$.
+
+\item[ST 3)] If $u:X\rightarrow Y$ is such that there exists a
+covering family $Y_i\rightarrow Y$, $i\in I$, such that
+$u_i:X_i=\fprod{X}{Y_i}{Y}\to Y_{i}$ is in $S$ for every $i\in
+I$, then $u\in S$.
+\end{itemize}
+
+Show that one thus obtains a one-to-one correspondence between
+the set of subtopoi $E'$ of $E$, and the set of subsets $S$
+of $Fl$ $E$ satisfying the conditions ST 1), ST 2), ST 3). ($S$
+being given, associate with it a $𝒰$-topology $T'$, finer
+than the canonical topology $T$ of $E$, whose covering families
+$(X_i\rightarrow X)_{i\in I}$ are those for which
+the inclusion $X'\hookrightarrow X$ of the image of the $X_i$ is $\in S$.
+Show that the category of sheaves for $T'$ is equivalent to
+a subtopos $E'$ of $E$, and use \hyperrefext[II][II.theo4.4]{4.4}. to
+prove that the latter gives back $S$.
+
+\item Show that $S$ is known when one knows the subset $S_0$ of
+$S$ formed by the \emph{monomorphisms}. Show that the map
+$S\mapsto S_0$ establishes a bijection between the set of subsets
+$S$ of $Fl$ $E$ satisfying the conditions ST 1) to ST 3) of c), and
+the set of subsets of $Fl$ $E$ consisting of
+monomorphisms\pageoriginale and satisfying the same conditions ST
+1) to ST 3).
+
+\item Let $(E'_i)_{i\in I}$ be a family of subtopoi of $E$, and
+$(S_i)_{i\in I}$ the family of the corresponding subsets of $Fl$ $E$.
+Show that $\bigcap_{i\in I} S_i$ satisfies the conditions ST 1) to
+ST 3) of c), hence corresponds to a subtopos $E'$ of $E$, and that the
+latter is the \emph{subtopos generated by the} $E_i$, \ie % source misprint: E_i for E'_i
+\emph{the least upper bound} (\cf \hyperref[IV.rem9.1.2]{9.1.2} c)) of the subtopoi
+$E'_i$.
+
+\item Let $A$ be a subset of $Fl$ $E$. Show that there exists a
+smallest subset $S$ of $Fl$ $E$ among those containing $A$ and
+satisfying the conditions ST 1) to ST 3), and that $S$ corresponds to the
+largest subtopos $E'$ of $E$ such that the corresponding multiplicative
+subset of $Fl$ $E$ contains $S$. Show that $S$ is equal % source misprint: probably "contains A" (contienne S as printed)
+to the union of the subsets $A_n$ $(n\geq 0)$ of $Fl$ $E$, constructed
+by induction in the following way: $A_0=A$, $A_{n+1}$
+consists of the arrows $u:X\rightarrow Y$ which are of one of the
+following three types (i) to (iv): % source misprint: "three types" for four
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item $u$ is invertible, or the composite of two arrows of $A_n$,
+or deduced by base change from an arrow of $A_n$.
+
+\item $u$ is one of the factors of a composite arrow whose
+other factor as well as the composite are in $A_n$.
+
+\item $u$ is a sum of a small family of arrows $\in
+A_n$.
+
+\item There exists an epimorphism $Y'\rightarrow Y$ such that
+$u'=X'=\fprod{X}{Y'}{Y}\rightarrow Y'$ deduced from $u$ by base % source misprint: u'=X'= for u':X'=
+change is in $A_n$.
+\end{enumerate}
+
+\item With the notation of e), let $A$ be the union of the $S_i$, $S$
+the subset of $Fl$ $E$ deduced from $A$ by the procedure of f), and $E'$
+the corresponding subtopos of $E$. Show that $E'$ is
+the intersection (= greatest lower bound) of the subtopoi $E'_i$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.7.2}\etiquette[9.1.7.2]{IV.exer9.1.7.2}
+(\emph{Canonical factorization of a morphism of topoi}).
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $f:F\longrightarrow E$
+be a morphism of topoi. Show that one can find a factorization
+of $f$, up to isomorphism, as
+\begin{equation*}
+F\xrightarrow{f'}E'\xrightarrow{i} E,\tag{9.1.7.3}
+\end{equation*}\etiquette[9.1.7.3]{IV.eq9.1.7.3}
+where $f'$ is \emph{conservative} (\ie (\hyperref[IV.subsubsec6.4.0]{6.4.0})
+${f'}^{\ast}$ is conservative, or equivalently faithful)\pageoriginale and where
+$i$ is an embedding, and that this factorization is unique up to
+equivalence (\cf \hyperref[IV.prop9.1.4]{9.1.4}). For this, introduce
+the set $S_f\subset Fl$ $E$ of arrows $u$ of $E$ such that
+$f^{\ast}(u)$ is an isomorphism, prove that $S_f$ satisfies the
+conditions of 9.1.7. c), take for $E'$ the corresponding
+subtopos of $E$, and define ${f'}^{\ast}$ by (9.1.7.1), which
+corresponds to a morphism of topoi $f'$ thanks to 9.1.7 b).
+
+\item The subtopos of $E$ defined by the embedding $i$ is called the
+subtopos of $E$ \emph{image of the morphism of topoi} $f$. Show
+that it is the smallest of the subtopoi $E_1$ of $E$ such that $f$
+factors, up to isomorphism, through $E_1$, \ie
+(\hyperref[IV.prop9.1.4]{9.1.4}) the smallest of the subtopoi of $E$ containing
+the image of $f_{\ast}$ (or equivalently, the essential image of
+$f_{\ast}$). For $f$ to be an embedding, it is necessary and sufficient
+that $f$ induce an equivalence $f'$ of $E$ with its image; for % source misprint: "of E" for "of F"
+$f$ to be conservative, it is necessary and sufficient that its image be equal
+to the whole of $E$.
+
+\item Suppose that $f=\Top(f_0)$ is associated with a continuous
+map of sober topological spaces $f_0:Y\rightarrow X$
+(\hyperref[IV.subsec4.1]{4.1}) Consider the canonical factorization of
+$f_0$ as
+$$
+Y\xrightarrow{{f'}_0}X'=f_0(Y)\xrightarrow{i_0}X{\quoi},
+$$
+where $i_0$ is the inclusion. Show that the canonical factorization of
+$f$ is then identified with the corresponding factorization
+\[
+\xymatrix@C=2cm@M=.2cm{ \Top(Y) \ar[r]^{\Top(f'_0)}& \Top(X')
+\ar@{^{(}->}[r]^{\Top(i_0)}& \Top(X). }
+\]
+Let $Z$ be the smallest sober subspace of $X$ containing $X'=f(Y)$,
+\ie the set of points $x$ of $X$ such that $\{\bar{x}\}\cap X'$
+is dense in $\{\bar{x}\}$. (Note that $Z=X'$ if the points
+of $X$ are closed, or if $X'$ is a \emph{constructible} subset
+of $X$, assumed locally noetherian). Then $f$ is conservative,
+\ie the subtopos of $E=\Top(X)$ image of $F=\Top(Y)$ under
+$f=\Top(f_0)$ is equal to $E$ itself, if and only if $Z=X$, \ie
+if and only if $f(Y)$ is \emph{very dense} (EGA IV 10.13) in
+$X$. This makes precise to what extent it is legitimate to regard the
+notion of conservative morphism of topoi as the natural
+generalization of the notion of \emph{surjective} continuous map
+of topological spaces.
+
+\item Let\pageoriginale
+\[
+\xymatrix{
+Y \ar[d]& Y'\ar[l] \ar[d]\\
+X & X'\ar[l] }
+\]
+be a cartesian diagram of topological spaces. If $Y$ and $X'$ are
+discrete spaces, hence $Y'$ discrete, then the
+corresponding diagram of topoi is 2-cartesian (\hyperref[IV.prop5.11]{5.11}). (NB.
+For a counterexample when one no longer assumes $Y$, $X'$
+discrete, $Y$, $X'$ being subspaces of the Hausdorff space $X$,
+\cf \hyperref[IV.exer9.1.10]{9.1.10} c)). Deduce from this an example of a
+2-cartesian diagram of topoi
+\[
+\xymatrix{
+F \ar[d]_{f}& F'\ar[l] \ar[d]^{f'}\\
+E & E'\ar[l] }
+\]
+such that $f$ is conservative, but $f'$ not conservative, more
+precisely $E'=$ punctual topos, $F'=$ empty topos
+(\hyperref[IV.subsec2.2]{2.2}). (Take $Y$ such that the image of $Y$ in $X$
+is very dense and $\neq X$, and take $X'$ reduced to a point which
+is not in the image).
+
+\item Let $(E_i)_{i\in I}$ be a family of subtopoi of a topos
+$E$. Prove that $E$ is the sup of the $E_i$ if and only if the
+family of embedding morphisms $E_i\rightarrow E$ is
+conservative (\hyperref[IV.subsubsec6.4.0]{6.4.0}).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.8}\etiquette[9.1.8]{IV.exer9.1.8}
+(\emph{Subtopoi and points of $E$. Case of topological spaces}).
+
+Let $E$ be a topos.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $Z$ be a full subcategory of $\Ppoint(E)$ (or, what
+amounts to the same: a subset of $\Ob \Ppoint(E)$). Show that
+the set $S(Z)$ of arrows of $E$ which are transformed into
+bijections by the fiber functors corresponding to the $z\in \Ob Z$
+satisfies the conditions of 9.1.7. c), and therefore defines a subtopos
+$E_Z$ of $E$. Show that the latter has enough points, and
+that $Z$ is equivalent to a full subcategory of
+$\Ppoint(E_Z)$. Show that one can obtain by the preceding procedure
+every subtopos $E'$ of $E$ which has enough points.
+(Take for $Z$ the essential image of the functor (9.1.5.1.)).
+Show that one obtains\pageoriginale a bijection between the set
+of subtopoi $E'$ of $E$ having enough points, and a
+subset of the set of strictly full subcategories
+$Z$ of $\Ppoint(E)$ which are stable under direct factors
+(\hyperrefext[I][I.sec10.6]{10.6}) and under small filtered projective limits (\cf
+\hyperref[IV.subsec7.3]{7.3}.). (Problem: Which subcategories of
+$\Ppoint(E)$ does one find in this way? It is essentially, in
+another form, the problem already raised in 6.5.3., taking into account the
+dictionary \hyperref[IV.rem9.1.2]{9.1.2} c). Note that in addition to the
+necessary conditions pointed out just now, there are also more
+subtle conditions on the topological nature of $\Point(E)$, such as sobriety,
+\cf e)).
+
+\item Let $(Z_i)_{i\in I}$ be a family of full subcategories of
+$\Ppoint(E)$, and let $Z$ be the full subcategory union of the
+$Z_i$. Show that the corresponding subtopos $E_Z$ defined in a)
+is the subtopos of $E$ generated by the $E_{Z_i}$. (Use
+9.1.7. e)). Conclude that the subtopos of $E$ generated by a
+family of subtopoi having enough points also has
+enough points.
+
+\item Let $f:E'\rightarrow E$ be an embedding of topoi. Show that
+the map $U\mapsto f^{\ast}(U)$
+\begin{equation*}
+\Ouv(E)\longrightarrow \Ouv(E')\tag{9.1.8.1}
+\end{equation*}\etiquette[9.1.8.1]{IV.eq9.1.8.1}
+is surjective, and conclude that the map
+\begin{equation*}
+\Point(E')\longrightarrow \Point(E)\tag{9.1.8.2}
+\end{equation*}\etiquette[9.1.8.2]{IV.eq9.1.8.2}
+induced by $f$ on the isomorphism classes of points induces a
+homeomorphism of $\Point(E')$ onto a subspace of $\Point(E)$,
+for the topologies defined in \hyperref[IV.exer7.8]{7.8} a). (For
+injectivity, use 9.1.5.).
+
+\item Let $f:X'\rightarrow X$ be a continuous map, whence a
+morphism of topoi (\hyperref[IV.subsec4.1]{4.1})
+$$
+\Top(f):\Top(X')\longrightarrow \Top(X){\quoi}.
+$$
+Prove that the latter is an embedding if and only if the
+topology of $X'$ is the inverse image under $f$ of that of $X$ (\ie,
+when $X'$ is a Kolmogoroff space, for example a sober
+space, if and only if $f$ induces a homeomorphism of $X'$ onto
+a subspace of $X$). (For necessity,\pageoriginale use
+c), for sufficiency, \hyperref[IV.exer9.1.7.2]{9.1.7.2} c)).
+
+\item Let $X$ be a sober topological space, and $E=\Top(X)$. Using
+a) and d), establish an isomorphism of ordered sets $X'\mapsto
+E_{X'}$ between the set of sober subspaces $X'$ of $X$ (\ie,
+when $X$ is Hausdorff, between the set of \emph{all} the
+subsets of $X$ and the set of subtopoi of $E$ having
+enough points. Show that $E_{X'}$ is equivalent to
+$\Top(X')$. If $(X'_i)_{i\in I}$ is a family of sober
+subspaces of $X$, show that there exists a smallest sober subspace
+$X'$ of $X$ containing the $X'_i$, equal to the union of the $X'_i$ if I
+is finite or $X$ is Hausdorff, and that $E_{X'}$ is the subtopos of $E$
+generated by the $E_{X'_i}$. (Use b)).
+
+\item Give an example of a topos $E$ of the form $\Top(X)$, and of a
+subtopos $E'$ which does not have enough points, and which is even
+nonempty (\hyperref[IV.subsec2.2]{2.2}) without points. (Take $E$ of the form
+$\widehat{U}$, $E'=U^{\sim}$, where $U$ is the ordered set defined
+in \hyperref[IV.subsec7.4]{7.4}. Or better, take the example of \hyperref[IV.exer9.1.10]{9.1.10} b),
+which shows that one can take for $X$ any nonempty compact space
+without isolated points).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.9}\etiquette[9.1.9]{IV.exer9.1.9}
+(\emph{Case of topoi defined by an ordered set}).
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item We use the yoga of \hyperref[IV.exer7.8]{7.8} b) and c), giving a dictionary
+between, on the one hand, the topoi generated by their opens and the
+morphisms of such topoi, and on the other hand the ordered sets having
+arbitrary $\Sup$, finite Inf, and in which the Inf of two elements
+is distributive with respect to arbitrary $\Sup$, the morphisms
+between such ordered sets being the increasing maps
+commuting with finite Inf and with arbitrary $\Sup$.
+
+\item Let $E$ be a topos, $f:E'\rightarrow E$ an embedding of
+topoi. Show that for every generating family $(X_i)_{i\in I}$
+in $E$, the family $(f^{\ast}(X_i))_{i \in I}$ is generating.
+Deduce from this that if $E$ is generated by its opens, so is
+$E'$ (Use \hyperref[IV.exer9.1.8]{9.1.8}. c)).
+
+\item Let $f:E'\rightarrow E$ be a morphism of topoi generated by
+their opens, associated with a morphism $g:\Oo\rightarrow \Oo'$ on
+the corresponding ordered sets. Show that $f$ is an
+embedding if and only if $g$ is surjective, \emph{and}
+$g$\pageoriginale is surjective on the graphs of the order
+relations, \ie the order of $\Oo'$ is a quotient of that of $\Oo$.
+
+\item Let $E$ be a topos of the form $\Oo^{\sim}$ as in
+a). Deduce from b) and c) a one-to-one correspondence between
+the set of subtopoi of $E$, and the set of equivalence
+relations $R$ in $\Oo$ having the following properties,
+analogous to the conditions ST 1) to ST 3) of 9.1.7 c):
+\begin{itemize}
+\item[Q0 1)] The relation $R$ is compatible with finite Inf, or
+equivalently: if $U$, $U'$ are equivalent under $R$, so are
+$U\cap V$ and $U'\cap V$ for every $V\in \Oo$.
+
+\item[Q0 2)] The relation $R$ is compatible with arbitrary $\Sup$,
+or equivalently: if $U_i$ is equivalent to $U'_i$ for every $i\in I$,
+then $\Sup_i U_i$ is equivalent to $\Sup_i U'_i$.
+\end{itemize}
+
+Show that if subtopoi $E^{!}_i$ of $E$ correspond to the
+equivalence relations $R_i$, then the subtopos generated by the
+$E^{!}_i$ corresponds to the intersection relation of the~$R_i$.
+\end{enumerate}
+\end{enonce*}
+

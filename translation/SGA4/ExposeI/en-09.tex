@@ -1,0 +1,649 @@
+\subsection{Prorepresentable functors and accessible
+  functors}\etiquette[8.13]{I.sec8.13}\pageoriginale
+
+\subsubsection{}\etiquette[8.13.1]{I.sec8.13.1}
+In the present number, we use some notions and results
+of the following paragraph, and in particular \hyperref[I.prop9.11]{9.11} and
+\hyperref[I.prop9.13]{9.13}, to obtain a criterion of pro-representability that
+we shall use (incidentally) in IV 9.16. $C$ denotes in what
+follows a $𝒰$-category satisfying condition $L$ of
+\hyperref[I.def9.1]{9.1} b), this condition being fulfilled for example if in
+$C$ small filtered inductive limits are representable.
+
+\begin{enonce*}{Proposition 8.13.2}\etiquette[8.13.2]{I.prop8.13.2}
+Let $C$ be as above, and
+$$
+f:C\longrightarrow(\Ens)
+$$
+a functor.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose that each object of $C$ is accessible (\hyperref[I.def9.3]{9.3}). If $f$
+is pro-representable, $f$ is accessible (\hyperref[I.def9.2]{9.2}) and
+left exact.
+
+\item Suppose that in $C$ finite projective limits are
+representable, and that $C$ admits a cardinal filtration
+(\hyperref[I.def9.12]{9.12}). If $f$ is accessible and left exact, then $f$ is
+pro-representable.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The hypothesis on $C$ means that the representable covariant
+functors from $C$ to $(\Ens)$ are accessible. The same therefore holds
+for every small inductive limit of such functors
+(\hyperref[I.prop9.6]{9.6} (i)), hence also for every
+pro-representable functor.
+
+\item By virtue of \hyperref[I.them8.3.3]{8.3.3} (iii), it remains to prove that in
+$\Ob({}_F\backslash C)^\circ$ there is a small cofinal
+subcategory. Now by hypothesis there exists a cardinal $\Pi$ such that $f$
+is $\Pi$-accessible. Let then $(X,u)$,\pageoriginale $u\in
+F(X)$, be an object of ${}_F\backslash C$. With the notations of 9.12 c) % source misprint: $F$ for $f$ (${}_F\backslash C$, $F(X)$, $F(X_i)$ in this proof)
+one then has $X=\varinjlim_i X_i$, with $I$ filtered, large compared to
+$\Pi$, and the $X_i$ in $C'=\Filt^{\Pi}(C)$, whence
+$F(X)\xleftarrow{\sim}\varinjlim_i F(X_i)$. This shows that the
+small subcategory $({}_F\backslash C')^\circ$ is cofinal in
+$({}_F\backslash C)^\circ$, and completes the proof.
+\end{enumerate}
+
+\begin{enonce*}{Corollary 8.13.3}\etiquette[8.13.3]{I.cor8.13.3}
+Let $C$ be a $𝒰$-category satisfying the following
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item In $C$ finite projective limits are representable.
+
+\item In $C$ small filtered inductive limits are
+representable.
+
+\item The functor $\Ker$ on the category of double arrows of
+$C$ is accessible (for example, it commutes with small filtered
+$\varinjlim$).
+
+\item Every strict epimorphism of $C$ is universal strict $(10.2)$.
+
+\item There exists a small subcategory of $C$ that is generating by
+strict epimorphisms $(7.1)$.
+\end{enumerate}
+Under these conditions, a functor $f:C\rightarrow (\Ens)$ is
+pro-representable if and only if it is left exact and
+accessible (\hyperref[I.def9.2]{9.2}).
+\end{enonce*}
+
+Indeed, the conditions of \hyperref[I.prop8.13.2]{8.13.2} a) and b) on $C$ are
+satisfied, by virtue of \hyperref[I.prop9.11]{9.11} and \hyperref[I.prop9.13]{9.13}
+respectively.
+
+
+\begin{enonce*}{Corollary 8.13.4}\etiquette[8.13.4]{I.cor8.13.4}
+Let $f:C\rightarrow C'$ be a functor between $𝒰$-categories
+satisfying conditions {\rm a)} to {\rm e)} of \hyperref[I.cor8.13.3]{8.13.3}. For
+$f$ to admit a pro-adjoint, it is necessary and sufficient that $f$ be
+left exact and accessible.
+\end{enonce*}
+
+Since\pageoriginale the representable functors
+$h_{Y'}:X'\rightarrow \Hom(Y',X'):C'\rightarrow(\Ens)$ are left
+exact and accessible (\hyperref[I.prop9.11]{9.11}), if $f$ has these same
+properties, the same holds for its composites with the
+preceding functors, which are therefore pro-representable by \hyperref[I.cor8.13.3]{8.13.3},
+\ie $f$ admits a proadjoint. Conversely, suppose that $f$ admits a
+proadjoint, and let $C'_1$ be a small generating subcategory
+of $C$, $\Pi$ a cardinal such that the $Y'\in \Ob C'$ are % source misprint: "of $C$" for "of $C'$"; $\Ob C'$ (here and below) presumably for $\Ob C'_1$
+$\Pi$-accessible; to prove that $f$ is $\Pi$-accessible, it
+therefore suffices to prove that the same holds for its composites with the
+$h_{Y'}$, $Y'\in \Ob C'$; now by hypothesis these composites are
+pro-representable, hence they are accessible (\hyperref[I.cor8.13.3]{8.13.3}),
+hence $\Pi$-accessible provided one takes $\Pi$ large enough, \cqfd
+
+\section{Accessible functors, cardinal filtrations and construction
+of small generating subcategories}\etiquette[9]{I.sec9}
+
+The present paragraph, more technical in nature than the other
+paragraphs of this exposé, will be used in this seminar only in IV
+9 and in VI 4, which are not used elsewhere in the Seminar.
+It is therefore advisable to skip the reading of the present paragraph, at
+least on a first reading!
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[9.0]{I.sec9.0}
+All the categories considered in the present number are
+assumed to be $𝒰$-categories. Except for the small index
+categories $I$, $J\ldots$ that we shall have to use, the
+developments that follow will apply above all to ``big''
+categories $E$, $F\ldots$ which are stable under small filtered inductive
+limits. It will however suffice most\pageoriginale
+often that a somewhat weaker condition be satisfied (condition
+$L$ in \hyperref[I.def9.1]{9.1} below). All the cardinals considered in the
+present number are assumed to be $\in 𝒰$.
+
+Following a suggestion of P. \textsc{Deligne}, we shall study,
+for a functor $f:E\rightarrow F$ between big categories, a
+condition of commutation of $f$ with certain types of filtered inductive
+limits, a remarkably stable condition, and one which will be
+satisfied for the most important functors that one meets in
+nature. The applications that we have in view, for our
+seminar, are 9.13.3, 9.13.4 (used in VI
+4) and above all \hyperref[I.cor9.25]{9.25},
+which gives, in a nontrivial case, the existence of a small generating
+family in a category of sections of a
+fibered category;
+this result will be used in IV 9.16.
+
+\begin{enonce*}{Definition 9.1}\etiquette[9.1]{I.def9.1}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $I$ be a preordered set, $\pi$ a cardinal. We
+say that $I$ is large compared to $\pi$ if $I$ is filtered, and if every
+subset of $I$ of cardinality $\leq \pi$ has an upper bound in $I$.
+
+\item Let $E$ be a category. If $\pi$ is a cardinal, we say that
+$E$ satisfies condition $L_{\pi}$ if for every small ordered
+set $I$ large compared to $\pi$, $E$ is stable under inductive
+limits of type $I$. We say that $E$ satisfies condition $L$
+if there exists a cardinal $\pi\in 𝒰$ such that $E$ satisfies
+condition $L_{\pi}$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[9.1.1]{I.sec9.1.1}
+When in \hyperref[I.def9.1]{9.1} a) one has $\pi \geq 2$, the second condition
+stated
+already implies that $I$ is filtered, and if $\pi$ is finite, $I$ large
+compared to $\pi$ simply means that $I$ is filtered. We shall hardly be
+interested in what follows except in the case where $\pi$ is infinite.
+Note that if $\pi$, $\pi'$ are two cardinals such that $\pi'\geq
+\pi$, then $I$ large compared to $\pi'$ obviously implies $I$ large
+compared to $\pi$.
+
+\subsubsection{}\etiquette[9.1.2]{I.sec9.1.2}
+As\pageoriginale announced in \hyperref[I.sec9.0]{9.0}, the conditions
+$L_{\pi}$, $L$
+must be regarded as technical variants of the
+stronger condition of stability under small filtered inductive
+limits. It is clear that if $\pi$, $\pi'$ are cardinals
+such that $\pi'\geq \pi$, then condition $L_{\pi}$ implies
+condition $L_{\pi'}$.
+
+\begin{enonce*}{Definition 9.2}\etiquette[9.2]{I.def9.2}
+Let $f:E\rightarrow F$ be a functor. If $\Pi$ is a cardinal, we
+say that $f$ is $\Pi$-preaccessible (\resp $\Pi$-accessible) if $E$
+satisfies $L_{\Pi}$ (\hyperref[I.def9.1]{9.1}) and if for every ordered set $I\in
+𝒰$ large compared to $\Pi$, and every inductive system $(X_i)_{i\in
+I}$ in $E$ of type $I$, the canonical morphism
+$$
+\varinjlim f(X_i)\longrightarrow f(\varinjlim X_i)
+$$
+is a monomorphism (\resp an isomorphism). We say that $f$ is
+preaccessible (\resp accessible) (relative to the universe
+$𝒰$) if there exists a cardinal $\Pi\in 𝒰$ such that $f$
+is $\Pi$-preaccessible (\resp $\Pi$-accessible).
+\end{enonce*}
+
+The category of $\Pi$-accessible (\resp accessible) functors from
+$E$ to $F$ will be denoted $\Hhom(E,F)_{\Pi}$ \resp $\Hhom(E,F)_{\acc}$.
+
+\setcounter{subsection}{2} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[9.2.1]{I.sec9.2.1}
+Obviously, a functor commuting with small filtered $\varinjlim$
+(e.g.\ a functor admitting a right adjoint) is
+$\Pi$-accessible for every cardinal $\Pi\geq 2$.
+
+\begin{enonce*}{Definition 9.3}\etiquette[9.3]{I.def9.3}
+Let $E$ be a category, $X$ an object of $E$,
+$$
+h^\circ_X:E\longrightarrow (𝒰\text{-}\Ens)
+$$
+the covariant functor that it represents, $\Pi\in 𝒰$ a
+cardinal. We say that $X$ is a \emph{$\Pi$-preaccessible
+(\resp $\Pi$-accessible) object of} $E$ if the functor
+$h^\circ_X$\pageoriginale is $\Pi$-preaccessible (\resp
+$\Pi$-accessible); we say that $X$ is \emph{preaccessible (\resp
+accessible)} if there exists a cardinal $\Pi\in 𝒰$ such that $X$
+is a $\Pi$-preaccessible (\resp $\Pi$-accessible) object of $E$.
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[9.3.1]{I.sec9.3.1}
+We denote by $E_{\Pi}$ the full subcategory of $E$ consisting of the
+$\Pi$-accessible objects of $E$.
+
+When one applies definition 9.3 to a category of the form
+$\Hhom(C,F)$, the terminology introduced presents \textit{a priori}
+an ambiguity with the analogous terminology introduced in 9.2,
+when one interprets the objects of $\Hhom(C,F)$ as functors;
+it does not seem, however, that there is a risk of serious
+confusion.
+
+\begin{enonce*}{Definition 9.4}\etiquette[9.4]{I.def9.4}
+Let $E$ be a category, $\pi\in 𝒰$ a cardinal. We say that
+$E$ is a $\pi$-preaccessible (\resp $\pi$-accessible) category
+if there exists in $E$ a small full subcategory $C$ which is
+generating (\hyperref[I.def7.1]{7.1}) and whose objects are
+$\pi$-preaccessible
+(\resp $\pi$-accessible) (\hyperref[I.def9.3]{9.3}). We say that $E$ is a
+pre-accessible
+category (\resp. accessible) if there exists a cardinal $\pi\in
+𝒰$ such that $E$ is $\pi$-preaccessible (\resp
+$\pi$-accessible).
+\end{enonce*}
+
+For important examples, \cf \hyperref[I.rem9.11.3]{9.11.3} below.
+
+\begin{enonce*}{Proposition 9.5}\etiquette[9.5]{I.prop9.5}
+Let $f:E\rightarrow F$ be a functor between categories such that $F$
+is accessible and every object of $E$ is accessible. Then, if
+$f$ admits a left adjoint, $f$ is accessible.
+\end{enonce*}
+
+Indeed,\pageoriginale by hypothesis, $F$ admits a small conservative
+family of representable functors $F\rightarrow
+(𝒰\text{-}\Ens)$ which are accessible, so one is reduced
+at once to showing that the composite of $f$ with each of the
+preceding functors is accessible. Now since $f$ admits a left adjoint,
+these composites are \emph{representable} functors $E\rightarrow
+(𝒰\text{-}\Ens)$, hence accessible
+by the hypothesis on $E$.
+
+\begin{enonce*}{Proposition 9.6}\etiquette[9.6]{I.prop9.6}
+Let $E$ and $F$ be two categories, $\pi\in 𝒰$ a cardinal, and % source misprint: cardinal named $\pi$ here and in (ii), $\Pi$ elsewhere in 9.6
+consider the full subcategory $\Hhom(E,F)_{\Pi}$ of
+$\Hhom(E,F)$ consisting of the $\Pi$-accessible functors $(9.2)$ from $E$
+to $F$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item This subcategory is stable under every type of $\varinjlim$
+which is representable in~$F$.
+
+\item Suppose $F$ is $\pi$-accessible (\hyperref[I.def9.4]{9.4}), and let $J$ be a
+category such that $\card  F\ell \  J\leq \pi$ and such that the
+$\varprojlim$ of type $J$ are representable in $F$, so that the
+$\varprojlim$ of type $J$ are representable in $\Hhom(E,F)$.
+Then the subcategory $\Hhom(E,F)_{\Pi}$ is stable under
+$\varprojlim$ of type $J$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 9.7}\etiquette[9.7]{I.cor9.7}
+Let $E$ and $F$ be two categories, with $F$ accessible (\hyperref[I.def9.4]{9.4}).
+Then the full subcategory $\Hhom(E,F)_{\acc}$ of $\Hhom(E,F)$
+consisting of the accessible functors is stable under every type of
+inductive or projective limit, relative to a small index category
+$J$, which is representable in $F$ (hence in $\Hhom(E,F)$).
+\end{enonce*}
+
+Proof of \hyperref[I.prop9.6]{9.6}. Assertion (i) follows trivially from
+the commutation of the functor $\varinjlim$ with arbitrary inductive
+limits. For (ii), let $(f_j)_{j\in J}$ be a projective system
+of $\Pi$-accessible functors $E\rightarrow F$, $f=\varprojlim
+f_j$\pageoriginale its projective limit, which is computed ``argument
+by argument''; let us prove that $f$ is $\Pi$-accessible, \ie that
+for every ordered set $I\in 𝒰$ large compared to $\Pi$, and
+every inductive system $(X_i)_{i\in I}$ in $E$, the canonical
+morphism
+$$
+\varinjlim_i ((\varprojlim_j f_j)(X_i))\longrightarrow
+(\varprojlim_j f_j) (\varinjlim_i X_i)
+$$
+is an isomorphism. Now the ``argument by argument'' computation of the
+functor $\varprojlim_j f_j$ allows us to identify the preceding canonical
+morphism with the canonical morphism
+$$
+\varinjlim_i \varprojlim_j f_j (X_i)\longrightarrow \varprojlim_j
+\varinjlim_i f_j (X_i)
+$$
+associated with the bifunctor
+$$
+(i,j)\longmapsto f_j(X_i):I\times J\longrightarrow F{\quoi}.
+$$
+Hence \hyperref[I.prop9.6]{9.6} is a consequence of the more
+general assertion:
+
+\begin{enonce*}{Corollary 9.8}\etiquette[9.8]{I.cor9.8}
+Let $F$ be a $\Pi$-accessible category, $I$ an ordered set
+large compared to $\Pi$, $J$ a small category such that $\card F\ell % source misprint: $J$ missing after $\card F\ell$
+\leq \Pi$, and such that the $\varprojlim$ of type $J$ are
+representable in $F$, $h:I\times J\rightarrow F$ a functor;
+then the canonical morphism
+\begin{equation}
+\varinjlim_i \varprojlim_j h(i,j)\longrightarrow \varprojlim_j
+\varinjlim_i h(i,j)\tag{9.8.1}
+\end{equation}
+is an isomorphism. In other words, the functor
+\begin{equation}
+\varinjlim_i:\Hhom(I,F)\longrightarrow F\tag{9.8.2}
+\end{equation}
+commutes with projective limits of type $J$ (for every small
+category $J$\pageoriginale such that $\card  F\ell\, (J)\leq \Pi$
+and such that projective limits of type $J$ are
+representable in $F$). Or again, for every $J$ as above,
+the functor
+\begin{equation}
+\varinjlim_j:\Hhom(J,F)\longrightarrow F\tag{9.8.3} % source misprint: \varinjlim_j for \varprojlim_j
+\end{equation}
+is $\Pi$-accessible.
+\end{enonce*}
+
+Since by hypothesis $F$ admits a conservative family of $\Pi$-accessible
+representable covariant functors $g:F\rightarrow
+(𝒰\text{-}\Ens)$, one sees at once that one is reduced to
+proving 9.8 in the case where $F=𝒰\text{-}\Ens$. We
+shall then prove the assertion in the form of the commutation of
+(9.8.2) with $\varprojlim$ of type $J$, with $\card F\ell\,  J\leq
+\Pi$. Since $I$ is filtered, we know that (9.8.2) commutes with
+finite projective limits (2.8). One is therefore reduced by a
+standard argument (\cf 2.3) to proving that it commutes with products indexed by
+a set $J$ such that $\card J\leq \Pi$. This reduces us to
+proving the bijectivity of (9.8.1) when $J$ is discrete. Let us prove
+injectivity: consider two elements $a$, $b$ of the
+left-hand side;
+they therefore come from $\prod_j h(i_\circ, j)$
+for suitable $i_\circ \in I$, say $\prod_j a(i_\circ, j)$ and
+$\prod_j b(i_\circ, j)$; suppose that the elements $\prod_j
+h(\infty, j)$ of the right-hand side which they define are equal,
+\ie that for every $j$, there exists $i(j)\geq i_\circ$ such that
+$a(i_\circ, j)$ and $b(i_\circ, j)$ have the same image in $h(i,j)$. % source misprint: $h(i,j)$ for $h(i(j),j)$
+Since $I$ is large compared to $\card J$, it follows that there exists a
+common upper bound $i_1\in I$ of all the $i(j)$, which implies that
+the two elements considered of $\prod_j h(i_\circ, j)$ have the same
+image in $\prod_j h(i_1,j)$, hence define
+the same element of the left-hand side of (9.8.1), which establishes
+injectivity.\pageoriginale For surjectivity, let $\prod_j
+a(\infty, j)$ be an element of the right-hand side; then for every $j\in J$,
+$a(\infty, j)$ comes from an element of $h(i(j),j)$, for a
+suitable $i(j)\in I$. As before, one can find a
+common upper bound $i\in I$ of the $i(j)$, so $\prod_j a(\infty, j)$
+comes from an element $\prod_j a(i,j)$ of $\prod_j h(i,j)$, hence is
+in the image of (9.8.1). This completes the proof.
+
+\begin{enonce*}{Corollary 9.9}\etiquette[9.9]{I.cor9.9}
+Let $F$ be a $\Pi$-accessible (\resp accessible) category; then
+for every category $J$ such that $\card F\ell\,  J\leq \Pi$ (\resp
+every small category $J$) and for every functor $(X_j)_{j\in
+J}:J\rightarrow F$ whose inductive limit in $F$ is
+representable, if the $X_j$ are $\Pi$-accessible (\resp
+accessible) the same holds for $\varprojlim X_j$. % source misprint: \varprojlim X_j for \varinjlim X_j
+\end{enonce*}
+
+Indeed, the functor $F\rightarrow(𝒰\text{-}\Ens)$
+represented by $\varinjlim X_j$ is the projective limit of the
+functors represented by the $X_j$, and one applies \hyperref[I.prop9.6]{9.6}
+(ii) to the projective system formed by these functors.
+
+\begin{enonce*}[remark]{Remark 9.10}\etiquette[9.10]{I.rem9.10}
+In the statements \hyperref[I.prop9.6]{9.6}, \hyperref[I.cor9.7]{9.7}, \hyperref[I.cor9.8]{9.8} and
+\hyperref[I.cor9.9]{9.9} one may replace everywhere the words ``$\Pi$-accessible'', ``accessible'' by
+``$\Pi$-preaccessible'', ``preaccessible''. The proof
+given indeed also proves this variant of the preceding
+statements.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 9.11}\etiquette[9.11]{I.prop9.11}
+Let $E$ be a category satisfying condition $L$ (\hyperref[I.def9.1]{9.1}), $C$
+a small full generating subcategory (\hyperref[I.def7.1]{7.1}). Suppose
+the following condition satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $E$ is stable under kernels of double arrows, and the functor
+$\Ker$ on the category of double arrows of $E$ is accessible
+(for example, it\pageoriginale commutes with small filtered inductive
+limits).
+
+Then every object of $E$ is preaccessible (\hyperref[I.def9.3]{9.3}), \textit{a
+fortiori} $E$ is preaccessible. Suppose that $C$ is even
+generating by strict epimorphisms (\hyperref[I.def7.1]{7.1}), and
+suppose that $E$
+satisfies the conditions:
+
+\item $E$ is stable under fibered products.
+
+\item Every small strict epimorphic family in $E$ is
+universal strict epimorphic (\hyperref[I.sec10.3]{10.3}), or in $E$ small
+direct sums are representable, and every strict epimorphism of
+$E$ is a universal strict epimorphism.
+\end{enumerate}
+
+Then every object of $E$ is accessible, \textit{a fortiori} $E$ is
+accessible.
+\end{enonce*}
+
+The fact that, granted (a), every object of $E$ is accessible % source misprint: "accessible" for "preaccessible"
+follows from the fact that for every object $X$ of $E$, the set of
+strict subobjects of $E$ is small (\hyperref[I.prop7.4]{7.4}), and from the % source misprint: "of $E$" for "of $X$"
+
+\begin{enonce*}{Lemma 9.11.1}\etiquette[9.11.1]{I.lem9.11.1}
+Under the conditions of (\hyperref[I.prop9.11]{9.11}a), let $X\in \ob E$ and
+$\Pi$ be a cardinal such that $E$ satisfies $L_{\Pi}$
+(\hyperref[I.def9.1]{9.1}), that the functor $\Ker$ in (\hyperref[I.prop9.11]{9.11}a)
+is $\Pi$-accessible, and that the set of strict subobjects of
+$X$ has cardinality bounded above by $\Pi$. Then $X$ is
+$\Pi$-preaccessible.
+\end{enonce*}
+
+Indeed, if $I$ is a set large compared to $I$, $(Y_i)_{i\in I}$ % source misprint: "large compared to $I$" for "large compared to $\Pi$"
+an inductive system in $E$ with inductive limit $Y$, and $(u_i,
+v_i:X\rightrightarrows Y_i)$ a double arrow such that the composite double
+arrow $ \xymatrix{ X \ar@<2pt>[r]^{u,v} \ar@<-2pt>[r]& Y
+}$ satisfies $u=v$, let us prove that there exists $j\geq i$ in $I$ such
+that $u_j=v_j$. For this,\pageoriginale consider the inductive
+system of double arrows $(u_j,v_j:X\rightrightarrows
+Y_j)_{j\geq i}$, whose inductive limit is $(u,v)$. By hypothesis
+one has $X=\Ker(u,v)=\varinjlim_j \Ker (u_j,v_j)=\varinjlim_j X_j$, where
+$X_j=\Ker(u_j,v_j)$. Now the $X_j$ are strict subobjects of
+$X$, so there exists a subset $I'$ of $I$ consisting of indices $j\geq
+i$, such that $\card J\leq\Pi$ and every $X_j$ is equal to one of the % source misprint: $\card J$ for $\card I'$
+$X_{i'}$ $(i'\in I')$. Since $I$ is large compared to $\Pi$, there exists
+an upper bound $j$ of $I'$ in $I$. Then $X_j$ contains all the
+$X_{j'}$ for $j'\geq i$, so $X_j\rightarrow X$ is an
+epimorphism (since the family of the $X_{j'}\rightarrow X$ is
+epimorphic), hence an isomorphism since it is a strict
+monomorphism. Hence one has $u_j=v_j$, which proves \hyperref[I.lem9.11.1]{9.11.1}.
+
+The second assertion of \hyperref[I.prop9.11]{9.11} follows from the first, and
+from the
+
+\begin{enonce*}{Lemma 9.11.2}\etiquette[9.11.2]{I.lem9.11.2}
+Under the conditions of (\hyperref[I.prop9.11]{9.11}a), b), c), let $X$ be an
+object of $E$, and $\Pi$ an infinite cardinal such that $E$ satisfies
+$L_{\Pi}$ $(9.1)$, that one has $\card \ob C_{/X}\leq \Pi$, that for
+two objects $X'\rightarrow X$ and $X''\rightarrow X$ of $C_{/X}$,
+$\fprod{X'}{X''}{X}$ is $\Pi$-preaccessible, and finally that $X$ is
+$\Pi$-preadmissible. Then $X$ is a $\Pi$-accessible. % source misprint: "preadmissible" for "preaccessible"; noun missing after "a $\Pi$-accessible"
+\end{enonce*}
+
+With the notations of the proof of \hyperref[I.lem9.11.1]{9.11.1}, it suffices to
+prove that every morphism $u:X\rightarrow Y$ comes from a
+morphism $u_i:X\rightarrow Y_i$. Now consider the family of
+morphisms $Y_i\rightarrow Y$, which is strict epimorphic; thanks to
+b) and c), the family of the $\fprod{Y_i}{X}{Y} \rightarrow X$ is
+also strict epimorphic; on the other hand, for every $i$, since
+$C$ is generating by strict epimorphisms, the family of
+arrows
+$$
+T\longrightarrow \fprod{Y_i}{X}{Y}
+$$
+with\pageoriginale source in $C$ is strict epimorphic. In the
+second alternative considered in c), one can find such a strict
+epimorphic arrow with source a (small) sum of objects
+of $C$. By virtue of the transitivity of the notion of universal
+strict epimorphic family (II 2.5) it then follows that the
+family of arrows $T_\alpha\xrightarrow{f_\alpha}X$ with source in
+$C$ which factor through one of the $\fprod{Y_i}{X}{Y}$ is
+strict epimorphic. Let $J$ be the index set of this
+family, which has cardinality bounded above by $\card \ob C_{/X}\leq \Pi$.
+Choose for every $\alpha\in J$ an $i=i(\alpha)\in I$ and an
+$X$-morphism $T_\alpha\rightarrow \fprod{Y_i}{X}{Y}$, or what
+amounts to the same, a $v_\alpha:T_\alpha\rightarrow Y_i$ such that
+$p_iv_\alpha=uf_\alpha$, where $p_i:Y_i\rightarrow Y$ is the canonical
+morphism. Since $I$ is large compared to $\Pi$, one can choose
+$i(\alpha)$ independent of $\alpha$, say $i$. For every pair
+of indices $\alpha$, $\beta\in J$, consider the composites
+$$
+\pr_1 v_\alpha, \pr_2
+v_\beta:\fprod{T_\alpha}{T_\beta}{X}\rightrightarrows Y_i{\quoi}.
+$$
+Their composites with $Y_i\rightarrow Y$ are equal, so, since
+$\fprod{T_\alpha}{T_\beta}{X}$ is $\Pi$-preaccessible by
+hypothesis, there exists an index $i'=i(\alpha,\beta)\geq i$ such that
+the composites of the arrows considered with $Y_i\rightarrow Y_i$, % source misprint: $Y_i\rightarrow Y_i$ for $Y_i\rightarrow Y_{i'}$
+are equal. Since the set of pairs $\alpha$, $\beta$ has
+cardinality $\leq \Pi^2=\Pi$ ($\Pi$ being infinite), it again follows
+that one can choose $i'$ independent of $\alpha$, $\beta$. One may
+obviously assume $i'=i$. But then, the family
+$(f_\alpha:T_\alpha\rightarrow X)$ being strict epimorphic, one
+can find a morphism $u_i:X\rightarrow Y_i$ such that one has
+$u_if_\alpha=v_i$. One then has $p_iu_i=p$, since for every $\alpha$ one % source misprint: $v_i$ for $v_\alpha$; $p_iu_i=p$ for $p_iu_i=u$
+has $(p_iu_i)f_\alpha=p_i(u_if_\alpha)=p_iv_\alpha=uf_\alpha$, and the
+family of the $f_\alpha$ is epimorphic. This completes the
+proof of \hyperref[I.lem9.11.2]{9.11.2}.
+
+\begin{enonce*}[remark]{Remark 9.11.3}\etiquette[9.11.3]{I.rem9.11.3}
+One\pageoriginale sees, as a special case of \hyperref[I.prop9.11]{9.11},
+that in the category $E$ every object is accessible, in each of the
+two following cases: 1) $E$ is an abelian $𝒰$-category with
+exact filtered inductive limits and admitting a small
+generating subcategory (here, it is the \emph{second}
+alternative of c), which applies). 2) $E$ is the category of
+sheaves of sets on a topological space $X\in 𝒰$.
+More generally, it suffices that $E$ be the category of sheaves
+of sets on a $𝒰$-site (II 2.1), or again, that $E$
+be a $𝒰$-topos (IV 1.1).
+\end{enonce*}
+
+\begin{enonce*}{Definition 9.12}\etiquette[9.12]{I.def9.12}
+Let $E$ be a category. A cardinal filtration of $E$ is an
+increasing filtration $(\Filt^{\Pi}(E))_{\Pi\geq \Pi_\circ}$ of $E$
+by strictly full subcategories $\Filt^{\Pi}(E)$,
+indexed by the cardinals $\Pi\in 𝒰$ such that $\Pi\geq
+\Pi_\circ$ (where $\Pi_\circ$ is a fixed infinite cardinal, depending on
+the cardinal filtration considered), and satisfying the following
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every $\Pi\geq\Pi_\circ$, $\Filt^{\Pi}(E)$ is
+equivalent to a small category.
+
+\item $E$ satisfies $L_{\Pi_\circ}$ (\hyperref[I.def9.3]{9.3}), and for every % source misprint: reference 9.3 for 9.1
+$\Pi\geq \Pi_\circ$, $\Filt^{\Pi}(E)$ is stable in $E$ under
+filtered inductive limits indexed by ordered sets
+$I$ large compared to $\Pi_\circ$ such that $\card I\leq \Pi$.
+
+\item For every $\Pi\geq \Pi_\circ$, and every $X\in \ob E$, one can
+find an isomorphism
+$$
+X\simeq \varinjlim_I X_i{\quoi},
+$$
+where $(X_i)_{i\in I}$ is an inductive system in $E$ indexed by an
+ordered set $I$\pageoriginale large compared to $\Pi$
+(\hyperref[I.def9.1]{9.1}), and where
+the $X_i$ are in $\Filt^{\Pi}(E)$. Moreover, if $X\in \ob
+\Filt^{\Pi}(E)$, $\Pi'\geq \Pi$, one can take $I$ such that $\card % source misprint (probably): $\Filt^{\Pi}(E)$ for $\Filt^{\Pi'}(E)$, cf. the proof of 9.13 c)
+I\leq {\Pi'}^{\Pi}$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{12} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[9.12.1]{I.9.12.1}
+Note that it follows from b) and c) that every $X\in \ob E$ belongs
+to some $\Filt^{\Pi}(E)$, for $\Pi$ large enough.
+
+\begin{enonce*}[remark]{Example 9.12.2}\etiquette[9.12.2]{I.exem9.12.2}
+Take $E=(𝒰\text{-}\Ens)$, $\Phi_\circ=\aleph_\circ$, % source misprint: $\Phi_\circ$ for $\Pi_\circ$
+$\Filt^{\Pi}(E)=$ full subcategory of $E$ consisting of the sets
+such that $\card X\leq \Pi$. More generally:
+\end{enonce*}
+
+\begin{enonce*}{Proposition 9.13}\etiquette[9.13]{I.prop9.13}
+Let $E$ be a $𝒰$-category. Suppose that $E$ is stable
+under small filtered $\varinjlim$, under sum of two objects and under
+cokernels of double arrows, that $E$ is stable under fibered products,
+and that the epimorphic morphisms in $E$ are universal strict
+epimorphic. Let $C$ be a small full subcategory of $E$
+which is generating by strict epimorphisms. Let $\Pi_\circ$ be an
+infinite cardinal $\geq \card F\ell\,  C$. For every cardinal $\Pi\geq
+\Pi_\circ$, let $\Filt^{\Pi}(E)$ be the strictly
+full subcategory of $E$ consisting of the objects $X$ of $E$ such that there exists a
+strict epimorphic family $(X_i\rightarrow X)_{i \in I}$ with target
+$X$, such that $\card I\leq \Pi$ and $X_i\in \ob C$ for every
+$i\in I$. Then $(\Filt^{\Pi}(E))_{\Pi\geq \Pi_\circ}$ is a
+cardinal filtration of $E$. Moreover, for every $X\in \ob
+\Filt^{\Pi}(E)$, the cardinality of the set of arrows of $C_{/X}$
+(and \textit{a fortiori}, of the set of objects of $C_{/X}$) is
+bounded above by $\Pi^{\Pi_\circ}$.
+\end{enonce*}
+
+This last assertion is none other than \hyperref[I.prop7.6]{7.6}.
+
+To show that one has a cardinal filtration, one must prove
+conditions a), b) and c) of \hyperref[I.def9.12]{9.12}. Condition a)
+follows at once from
+7.5.2. For b), suppose that one has $X=\varinjlim_I X_i$, with
+$\card I\leq \Pi$ and the\pageoriginale $X_i\in \ob \Filt^{\Pi}(E)$.
+Hence the family of canonical morphisms $X_i\rightarrow X$ is
+strict epimorphic, and by hypothesis on the $X_i$, there exists for
+every $i\in I$ a strict epimorphic family $(X_{ij}\rightarrow
+X_i)_{j\in J_i}$, with $\card J_i\leq \Pi$. Passing to the sums
+$\amalg_i X_i$ and $\amalg_{i,j}X_{ij}$, one sees by transitivity of
+universal strict epimorphisms (II 2.5) that the family of
+composites $X_{ij}\rightarrow X_i\rightarrow X$ (indexed by
+the sum set of the $J_i$, for $i\in I$) is strict epimorphic.
+Now one has $\card J\leq \Pi^2=\Pi$, whence the conclusion. (NB. we have
+only used the fact that $\varinjlim_I X_i$ exists, and not the
+fact that $I$ is large compared to $\Pi_\circ$ nor even filtered.)
+Let us finally prove c). Note that for every $X\in \ob E$, the family of
+arrows $X_i\rightarrow X$ with source in $\ob C$ is strictly
+epimorphic, since $C$ is generating by
+strict epimorphisms,
+and obviously small, so there exists a cardinal $\Pi\geq \Pi_\circ$
+such that $X\in \ob \Filt^{\Pi}(E)$. It remains to prove that if one has
+cardinals $\Pi'\geq \Pi\geq \Pi_\circ$, and if $X\in \ob
+\Filt^{\Pi'}(E)$, then one has an isomorphism
+$$
+X\simeq \varinjlim_I X_i{\quoi},
+$$
+with $I$ large compared to $\Pi$, $\card I\leq {\Pi'}^{\Pi}$, the $X_i$
+in $\ob \Filt^{\Pi}(E)$. Now one has, $C$ being generating by
+strict epimorphisms,
+\begin{equation*}
+X\simeq \varinjlim_{C_{/X}} T\tag{$\ast$}{\quoi}.
+\end{equation*}
+Note also
+that by successively adding to $C$ sums and cokernels of
+double arrows of $C$, and likewise for the category thus obtained,
+etc., one reduces to the case where $C$ is stable under sum of two objects
+in $E$ and under cokernels of double arrows in $E$, and this without
+destroying the hypothesis $\Pi_\circ \geq \card F\ell\, C$. One may
+moreover assume that, if $E$ contains a\pageoriginale fixed initial
+object $∅_E$, one has $∅_E\in \ob C$. This implies
+that the category $C_{/X}$ is stable under sum of two objects and
+cokernels of double arrows. It is then filtered, for it is
+nonempty, since if it were empty, the relation $(\ast)$
+would show that $X$ is an initial object, so $C_{/X}$ contains the
+arrow $∅_E\rightarrow X$, a contradiction. Let then
+$I$ be the set, ordered by inclusion, of the full subcategories
+$i$ of $C_{/X}$ which are filtered and such that $\card \ob i\leq
+\Pi$. For every $i\in I$, let $X_i\in \ob E$ be the inductive limit of the
+composite functor $i\rightarrow C_{/X}\rightarrow E$, which exists by
+hypothesis. Then one obviously has
+$$
+\varinjlim_I X_i \simeq \varinjlim_{C/X} T\simeq X{\quoi}.
+$$
+On the other hand, we have already noted that $\card \ob C_{/X}\leq
+{\Pi'}^{\Pi_\circ}$. It follows that $I$ is large compared to $\Pi$, and
+that $\card I\leq
+({\Pi'}^{\Pi_\circ})^{\Pi}={\Pi'}^{\Pi\Pi_\circ}={\Pi'}^{\Pi}$ by
+virtue of the following lemma, whose proof is left to the reader
+(where one takes $I=C_{/X}$, $c={\Pi'}^{\Pi_\circ}$): % source misprint: $I=C_{/X}$ for $J=C_{/X}$ (the filtered category of Lemma 9.13.1 is $J$)
+

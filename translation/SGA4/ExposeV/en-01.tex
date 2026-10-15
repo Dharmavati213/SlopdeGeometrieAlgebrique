@@ -1,0 +1,753 @@
+\chapter{Cohomology in topoi}
+\begin{center}
+J.-L. Verdier
+\end{center}
+
+
+\setcounter{pageoriginal}{1}
+
+\section*{Introduction}
+
+One\pageoriginale presents in this exposé the commutative and elementary
+cohomological invariants of topoi. In no.~1, one studies flat modules
+and flat morphisms
+of ringed topoi. The proofs are carried out using
+the hypothesis, most often satisfied in practice, that the
+topoi have enough points (IV 6). These proofs are
+taken up again in the general case in appendix no.~8,
+where Deligne, with the help of the technique of local inductive
+limits, moreover generalizes to the case of topoi the theorem of D.
+Lazard on the structure of flat modules. The theorems of this
+exposé are theorems of existence of spectral sequences relating
+the various cohomological invariants (no.~3, 5, 6). One
+knows that, even for topological spaces, Čech cohomology
+does not in general coincide with the cohomology of sheaves
+\cite{11}. One introduces in appendix no.~7 a
+modified Čech calculus making it possible to obtain, with the help of
+coverings, the cohomology of sheaves in an arbitrary topos.
+One is led in this appendix to use simplicial
+coverings (hypercoverings) whose homotopy invariants
+have been studied in \cite{1} (\cf also \cite{17}).
+
+The cohomological invariants introduced are elementary in the
+sense that we do not use derived categories \cite{12}. The
+reader familiar with this language will immediately make the translation
+of the various statements of this exposé and will then be able to
+generalize them to complexes and to hypercohomology. This language of
+derived categories is moreover used in the sequel of this
+seminar.
+
+One restricts oneself here to commutative cohomology. For the
+non-commutative $H^1$, used in this seminar, and for the
+non-commutative $H^2$, we refer to \cite{9}. The functors that one derives are
+additive; one remains silent on multiplicative structures (\cf \cite{7}).
+
+\setcounter{section}{-1}
+\section{Generalities on abelian categories}\etiquette[0]{V.sec0}
+
+In \pageoriginale this number we recall some lemmas most of which
+are to be found in \cite{11}.
+
+\begin{enonce*}{Proposition 0.1}\etiquette[0.1]{V.prop0.1}
+Let $\mathfrak{A}$ be an abelian category possessing a
+generator. The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $\mathfrak{A}$ satisfies the axiom $AB$ $5$): small
+  direct sums are representable and if $(X_i)$, $i \in
+  I$, is a small filtered increasing family of subobjects of an
+  object $X$ of $\mathfrak{A}$ and $Y$ is a subobject of $X$, one has
+$$
+(\displaystyle{\sup_i}\ X_i) \cap Y = \displaystyle{\sup_i}\ (X_i \cap Y) {\quoi}.
+$$
+\item Small pseudo-filtered inductive limits \emph{(I.2.7)}
+are representable and commute with finite projective limits.
+\end{enumerate}
+
+Moreover, if the above conditions are fulfilled, small filtered
+inductive limits are universal \emph{(I 2.6)}.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It is clear that (ii) $\Rightarrow$ (i). To show that
+(i) $\Rightarrow$ (ii), and to prove the additional
+assertion, it suffices to use that $\mathfrak{A}$ is a
+full subcategory of a category of modules $\Mm$
+over a suitable ring, such that the inclusion functor $u :
+\mathfrak{A} \rightarrow \Mm$ admits an exact left adjoint
+$v$ \cite{5}. The verification is then trivial.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[0.1.1]{V.subsubsec0.1.1}
+
+One knows \cite{11} that an abelian category $\mathfrak{A}$
+possessing a generator and satisfying the axiom $AB$ 5) possesses
+enough injectives \ie every object embeds into an
+injective object. Moreover, by the result already cited \cite{5}, the
+small products are representable in $\mathfrak{A}$ (axiom $AB$
+3) $^{\ast}$).
+
+\begin{enonce*}{Proposition 0.2}\etiquette[0.2]{V.prop0.2}
+Let $\mathfrak{A}$ and $\mathfrak{B}$ be two
+  abelian categories and
+$\xymatrix{\mathfrak{A} \ar@<-2pt>[r]_{u}& \mathfrak{B} \ar@<-2pt>[l]_{v}
+}
+$
+two adjoint functors ($u$ is left adjoint to
+$v$). Consider the two properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u$ is exact.
+
+\item The\pageoriginale functor $v$ transforms the injective objects of $\mathfrak{B}$
+  into injective objects of $\mathfrak{A}$.
+\begin{enumerate}
+\renewcommand{\theenumii}{\arabic {enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\item One always has the implication \emph{(i) $\Rightarrow$ (ii)}.
+
+If, moreover, every nonzero object of $\mathfrak{B}$ is the source of a nonzero
+  morphism into an injective object, then \emph{(ii) $\Leftrightarrow$ (i)}.
+\item Assume that:
+\begin{enumerate}
+\renewcommand{\theenumiii}{\alph {enumiii}}
+\renewcommand{\labelenumiii}{\theenumiii)}
+\item the category $\mathfrak{B}$ possesses enough
+  injectives.
+\item one of the two equivalent conditions {\rm(i)} and {\rm(ii)} above
+  is fulfilled.
+\item the functor $u$ is faithful.
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+Then the category $\mathfrak{A}$ possesses enough injectives.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The proof is left to the reader.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 0.2.1}\etiquette[0.2.1]{V.rem0.2.1}
+The category of commutative groups possesses enough
+injectives. Applying proposition \hyperref[V.prop0.2]{0.2} one deduces from this that every
+category of unitary modules over a ring with unit element
+possesses enough injectives. Applying then the result of
+\cite{5} (used in the proof of \hyperref[V.prop0.1]{0.1}) and \hyperref[V.prop0.2]{0.2}, one deduces that every
+abelian category possessing a generator and exact small
+filtered inductive limits possesses enough
+injectives; which furnishes a new proof of this fact.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 0.3}\etiquette[0.3]{V.prop0.3}
+Let $\mathfrak{A}$, $\mathfrak{B}$, $\mathfrak{C}$ be three
+abelian categories and $u : \mathfrak{A} \rightarrow
+\mathfrak{B}$, $v : \mathfrak{B} \rightarrow \mathfrak{C}$ two
+left exact additive functors. Assume that $\mathfrak{A}$ and
+$\mathfrak{B}$ possess enough injective objects. The following two
+properties are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item There exists a spectral functor whose term $E^{p, q}_2$ is:
+$$
+R^p vR^qu
+$$
+and which abuts to $R^{p+q} vu$ (suitably filtered).
+\item The functor $u$ transforms the injective objects of
+  $\mathfrak{A}$ into objects acyclic for the functor $v$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+(i) $\Rightarrow$ (ii) is trivial since it suffices to apply the spectral
+  functor to an\pageoriginale injective object. The implication (ii) $\Rightarrow$ (i)
+  is proved in \cite{11}.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 0.4}\etiquette[0.4]{V.prop0.4}
+Let $\mathfrak{A}$ and $\mathfrak{B}$ be two abelian categories
+and $u : \mathfrak{A} \rightarrow \mathfrak{B}$ a left exact
+additive functor. Let $M$ be a subset of the set of objects
+of $\mathfrak{A}$ possessing the following properties:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Every object of $\mathfrak{A}$ embeds into an element of
+  $M$.
+
+\item If $X \oplus Y$ belongs to $M$, the object $X$ belongs to
+  $M$.
+
+\item If
+$$
+0 \longrightarrow X' \longrightarrow X \longrightarrow X''
+\longrightarrow 0
+$$
+is an exact sequence and if $X'$ and $X$ belong to $M$, then
+$X''$ belongs to $M$ and the sequence
+$$
+0 \longrightarrow u(X') \longrightarrow u(X) \longrightarrow u(X'')
+\longrightarrow 0
+$$
+is exact. The zero objects belong to $M$.
+\end{enumerate}
+
+Then every injective belongs to $M$, and the objects of $M$ are
+acyclic for $u$, \ie for every $q \neq 0$ and every object $X$ of
+$M$, one has $R^q u(X) = 0$. (In particular resolutions by
+objects of $M$ make it possible to compute the derived functors of $u$.)
+\end{enonce*}
+
+For the proof, see \cite{11} 3.3.1.
+
+\begin{enonce*}{Proposition 0.5}\etiquette[0.5]{V.prop0.5}
+Let $𝒰 \subset 𝒱$ be two universes, $\mathfrak{A}$
+(\resp $\mathfrak{B}$) an abelian $𝒰$-category (\resp $𝒱$-category)
+satisfying the axiom $AB$ 5) relative to $𝒰$
+(\resp to $𝒱$) and possessing a $𝒰$-small generating family
+(\resp $𝒱$-small). Let $\epsilon : \mathfrak{A} \to \mathfrak{B}$
+be an exact and fully faithful functor. The following conditions
+are equivalent:
+\begin{itemize}
+\item[1)] There exists a generating family $(X_i)_{i\in I}$ of
+  $\mathfrak{A}$ such that the family $(\epsilon(X_i))_{i\in I}$
+  is generating in $\mathfrak{B}$.
+
+\item[1′)] Every object of $\mathfrak{B}$ is isomorphic to a quotient
+  of an object of the type $\displaystyle{⨁_{\alpha \in A}} \epsilon
+  (Y_\alpha)$ where $A \in 𝒱$.
+
+   Under these conditions, one has the following property:
+
+\item [2)] $\epsilon$ transforms $𝒰$-small products into
+  products (hence commutes with $𝒰$-small projective limits).
+\end{itemize}
+
+Moreover, under the equivalent conditions 1) or 1′), the following
+conditions are equivalent\pageoriginale:
+\begin{itemize}
+\item[a)] For every object $Y$ of $\mathfrak{A}$, every subobject of
+  $\epsilon(Y)$ is isomorphic to the image under $\epsilon$ of a
+  subobject of $Y$.
+
+\item[a′)] There exists a generating family $(X_i)_{i \in I}$ of
+  $\mathfrak{A}$ such that the family $(\epsilon(X_i))_{i \in I}$
+  is generating in $\mathfrak{B}$ and such that for every $i
+  \in I$, every subobject of $\epsilon(X_i)$ is isomorphic to
+  the image under $\epsilon$ of a subobject of $X_i$.
+
+\item[b)] Every object of $\mathfrak{B}$ is isomorphic to a subobject of an
+  object of the type $\prod_{\alpha \in A} \epsilon(Y_\alpha)$ where
+  $A \in 𝒱$.
+
+\item[c)] $\epsilon$ commutes with $𝒰$-small direct sums (hence
+  commutes with $𝒰$-small inductive limits. % source misprint: the parenthesis opened at "(hence" is never closed
+
+Moreover, under the conditions 1) and a′) one has:
+
+\item[d)] $\epsilon$ transforms injective objects into injective objects.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 0.5.1}\etiquette[0.5.1]{V.rem0.5.1}
+When in \hyperref[V.prop0.5]{0.5} one has $𝒰 = 𝒱$, the conditions 1) and
+a′) imply
+that $\epsilon$ is an equivalence of categories (since one then
+has b), 2) and a)).
+\end{enonce*}
+
+\setcounter{subsection}{5}
+\subsubsection{}\etiquette[0.5.2]{V.subsubsec0.5.2}
+We shall confine ourselves to giving indications on the proof.
+The implications 1) $\Leftrightarrow$ $1'$), 1) $\Rightarrow$ 2),
+are left to the reader. It is clear that a) $\Rightarrow$
+a′). Let us show that a′) implies d). Let $M$ be an injective
+in $\mathfrak{A}$. For every $i \in I$ and every subobject $Y
+\hookrightarrow X_i$ of $X_i$, the homomorphism $\Hom(X_i, M)
+\rightarrow \Hom(Y, M)$ is surjective. Hence, by virtue of a′) and of
+the full faithfulness of $\epsilon$, for every subobject $U
+\hookrightarrow \epsilon(X_i)$, the homomorphism $\Hom(\epsilon
+(X_i), \epsilon(M)) \to \Hom(U, \epsilon(M))$ is surjective. Since
+the $\epsilon(X_i)$ form a generating family of
+$\mathfrak{B}$, $\epsilon(M)$ is injective \cite{11}.
+
+Let us show that a′) $\Rightarrow$ b). At the cost of enlarging the family of the
+$X_i$, one may assume that for every $i \in I$, every quotient of
+$X_i$ is isomorphic to an $X_j$ for a suitable $j$. Then let,
+for every $i \in I$, $X_i \hookrightarrow M_i$ be a monomorphism into
+an injective object. The family $(\epsilon (X_i))_{i\in I}$ is stable
+under quotients and for $i \in I$, the morphism $\epsilon(X_i)
+\hookrightarrow \epsilon(M_i)$ is, by d), a monomorphism
+into an injective object. One then verifies immediately that, the
+family $\epsilon(X_i)$ being generating, the family
+$(\epsilon(M_i))_{i \in I}$ is cogenerating, whence b).
+
+Let us show that b) $\Rightarrow$ c). Let $(Z_\alpha)_{\alpha \in A}$ be a
+$𝒰$-small family of objects of $\mathfrak{A}$ and let us show that the
+canonical morphism
+$$
+⨁_{\alpha\in A} \epsilon(Z_\alpha) \to \epsilon(⨁_{\alpha \in A} Z_\alpha)
+$$
+is\pageoriginale an isomorphism. Since the family of objects
+$\epsilon(Y)$ is cogenerating, it suffices to show that for
+every object $Y$ of $\mathfrak{A}$, the homomorphism
+$$
+\Hom(\epsilon(⨁_a Z_a), \epsilon(Y)) \to
+\Hom(⨁_a \epsilon(Z_a), \epsilon(Y))
+$$
+is an isomorphism, which follows from the full faithfulness of $\epsilon$.
+
+It remains to show that c) $\Rightarrow$ a). Let $Z$ be a
+subobject of $\epsilon(Y)$. There exist, by virtue of $1'$), a
+$𝒰$-small family $Y_\alpha$ of objects of $\mathfrak{A}$ and
+an epimorphism of $\bigoplus_{\alpha} \epsilon(Y_\alpha)$ onto $Z$.
+Since $\epsilon$ commutes with $𝒰$-small direct sums, there
+therefore exists an epimorphism $\epsilon(Y') \to Z$. Let us denote by $u : \epsilon(Y')
+\to Z \to \epsilon(Y)$ the composite morphism. One has $Z =
+\text{Im}(u)$. Since $\epsilon$ is fully faithful, one has $u = \epsilon(v)$
+and consequently $Z = \text{Im}(\epsilon(v)) = \epsilon(\text{Im}(v))$.
+
+
+\begin{enonce*}[remark]{Exercise 0.5.2}\etiquette[0.5.2]{V.exe0.5.2}
+Let $\Sex_{𝒱} (\mathfrak{A})$ be the category of contravariant
+functors
+from $\mathfrak{A}$ into the category of commutative $𝒱$-groups which
+commute with $𝒰$-small inductive limits. Show that under the
+conditions 1) and a′) the canonical functor from $\mathfrak{B}$ into
+$\Sex_{𝒱}(\mathfrak{A})$ is an equivalence.
+\end{enonce*}
+
+\section{Flat modules}\etiquette[1]{V.sec1}
+
+\begin{enonce*}{Definition 1.1}\etiquette[1.1]{V.def1.1}
+Let $(E, A)$ be a ringed topos \emph{(IV 11.1.1)}.
+A right
+(\resp left) $A$-Module $M$ is said to be flat if the functor $M
+\otimes_A ⋅$ (\resp $⋅\otimes_A M$) from the category of left
+(\resp right) $A$-Modules into the category of abelian
+sheaves of $E$ is exact.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.2}\etiquette[1.2]{V.prop1.2}
+Let $M$ be a $B$-$A$ bi-Module.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The following properties are equivalent:
+\renewcommand{\theenumii}{\roman {enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\begin{enumerate}
+\item The module $M$ is left $A$-flat.
+\item For every injective $B$-Module $I$, the left $A$-Module
+  $\Hhom_{B}(M, I)$ is injective.
+\end{enumerate}
+\item A Module $M$ which is a pseudo-filtered inductive limit \emph{(I 2.7.1)}
+of flat Modules is flat.
+
+\item Finally, if $M_∙ = \cdots \to M_{i + 1} \to M_i \to \cdots$ is an
+  acyclic complex of flat Modules $(M_i = 0$ for $i < i_0)$, then
+  for every Module $F$, the complex:
+$$
+M_∙ \otimes_A F = \cdots \to M_{i + 1} \otimes_A F \to M_i \otimes_A F \to \cdots
+$$
+is\pageoriginale acyclic.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+By (IV 12.12)
+one has an adjunction isomorphism:
+$$
+\Hom_B (M \otimes_A \cdot , \cdot) \xrightarrow{\sim} \Hom_A (\cdot ,
+\Hhom_B(M , \cdot) ){\quoi}.
+$$
+It then suffices to apply \hyperref[V.prop0.2]{0.2} to obtain
+the equivalence (i) $\Leftrightarrow$ (ii). This adjunction
+isomorphism shows moreover that the tensor product commutes
+with inductive limits. The fact that pseudo-filtered inductive limits
+are exact (\hyperref[V.prop0.1]{0.1}) implies the
+second assertion. To show that the complex $M_∙ \otimes_A F$
+is acyclic, it suffices to show that for every injective abelian
+sheaf I the complex $\Hom^{∙}_{\ZZ} (M_∙ \otimes_A F, I)$ is % source misprint: the first "I" (injective abelian sheaf I) is set in text, not in math
+acyclic. This complex is isomorphic, by virtue of the adjunction
+formulas, to the complex $\Hom^{∙}_A(F, \Hhom_{\ZZ}(M_∙ , I))$. Now
+by the equivalence (i) $\Leftrightarrow$ (ii), the complex of
+sheaves
+$$
+\Hhom_{\ZZ}(M_∙ , I)
+$$
+is an acyclic complex whose objects are injective, whence the conclusion.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.3.1}\etiquette[1.3.1]{V.prop1.3.1}
+Let $(E, A)$ be a ringed topos, $H$ an object of $E$, $M$ a
+flat $A_{/H}$-Module. Then $j_{H!}M$ is a flat $A$-Module. In
+particular $A_H$ is right and left flat.
+\end{enonce*}
+
+Assume, to fix ideas, that $M$ is a right $A_{/H}$-Module.
+For every left $A$-Module $P$, one has a canonical
+isomorphism (IV 12)
+$$
+P \otimes_A j_{H!} M \simeq j_{H!} (P \otimes_{A_{/H}} M){\quoi}.
+$$
+The functors $j_{H!}$ and $j^{\ast}_H$ are exact (IV 11.3.1 and 11.12.2)
+and by hypothesis, the functor $-\otimes_{A_{/H}} M$ is exact.
+Consequently the functor $P \to P \otimes_A j_{H!}M$ is exact and $j_{H!}M$
+is flat.
+
+\begin{enonce*}{Proposition 1.3.2}\etiquette[1.3.2]{V.prop1.3.2}
+(Projection formula for closed immersions):
+
+Let $(E,A)$ be a ringed topos, $i : F \to E$ a closed subtopos of
+$E$. Set $i^{\ast} A = A_{/F}$. For every (right) $A_{/F}$-Module $M$ and
+every (left) $A$-Module $P$, one\pageoriginale has a functorial isomorphism
+$$
+i_\ast (M \otimes_{A_{/F}} i^\ast P) \simeq (i_\ast M) \otimes_A P
+$$
+\end{enonce*}
+
+Let $U$ be the open complement of $F$ and $j : U \to E$ the
+canonical immersion morphism. One has $j^{\ast} (i_\ast M \otimes_A P)
+\simeq 0 \otimes_{A_{/U}} j^\ast (P)$ (IV 12); consequently $i_{\ast} M
+\otimes_{A} P$ has its support in $F$. Hence the adjunction morphism
+$i_{\ast} M \otimes_{A} P \to i_\ast i^\ast (i_\ast M_A P)$ is an % source misprint: "i_\ast M_A P" for "i_\ast M \otimes_A P"
+isomorphism (IV 14). One has $i^{\ast} (i_\ast M \otimes_{A} P) \simeq
+i^\ast i_\ast M \otimes_{A_{/F}} i^\ast P$ (IV 12) and since $i : F \to
+E$ is a closed immersion, $i^{\ast} i_{\ast} M \simeq M$ (IV 14);
+whence the announced isomorphism.
+
+\begin{enonce*}{Corollary 1.3.3}\etiquette[1.3.3]{V.cor1.3.3}
+For every flat $A_{/F}$-Module $M$, $i_{\ast} M$ is flat.
+\end{enonce*}
+
+It follows from \hyperref[V.prop1.3.2]{1.3.2}, and from (IV 14) that the functor $P \mapsto
+(i_\ast M) \otimes_A P$ is an exact functor.
+
+\setcounter{subsection}{3}
+\subsection{}\etiquette[1.4]{V.subsec1.4}
+Let $(E, A)$ be a ringed topos, $x : P \to E$ a point of $E$ (IV
+6.1), $\Vois(x)$ the category of neighborhoods of $x$ (IV 6.8). To every
+object $V$ of $\Vois(x)$ there corresponds an object of $E$, again denoted $V$,
+and a point $x_V : P \to E/V$ of $E/V$. Moreover, to every morphism $u
+: V \to W$ of $\Vois(x)$ there corresponds an essentially
+commutative diagram of morphisms of topoi (IV 6.7)
+\[\vcenter{
+\xymatrix@C=2.5cm@R=1.5cm{
+P \ar[r]^{x_V} \ar[rd]_{x_W}& E/V \ar[d]^{j_u}\\
+& E/W\quad .
+}}\leqno{(1.4.1)}
+\]\etiquette[V.1.4.1]{1.4.1}
+Let $N$ be an $A_x$-module (\resp a set). From the diagram \eqhyperref[V.1.4.1]{1.4.1}, one
+deduces a diagram of $A_x$-modules (\resp of sets):
+\[\vcenter{
+\xymatrix@C=2cm@R=1.5cm{
+x^{\ast}_W x_{W\ast}N \ar[r]^{\ad_W} \ar[d]_{\phi(u)}& N\\
+x^{\ast}_V x_{V\ast}N \ar[ru]_{\ad_{V}}&
+}}\leqno{(1.4.2)}
+\]\etiquette[1.4.2]{V.1.4.2}
+where \pageoriginale $\ad_W$ and $\ad_V$ are the adjunction
+morphisms. Moreover, one verifies immediately that $\phi (uv) =
+\phi (v) \phi{(u)}$. One therefore has a functor from the filtered category
+$\Vois(x)^{\circ}$ into the category of $A_x$-modules
+(\resp sets) and a homomorphism:
+\begin{equation}
+\Lambda (N) : \varinjlim_{V \in \Vois(x)^{\circ}}
+x^{\ast}_V x_{V\ast}N \to N {\quoi}.\tag{1.4.3}
+\end{equation}\etiquette[1.4.3]{V.1.4.3}
+
+\begin{enonce*}{Proposition 1.5}\etiquette[1.5]{V.prop1.5}
+For every $A_x$-module (\resp set) $N$, $\Lambda(N)$ is an isomorphism.
+\end{enonce*}
+
+This proposition is a special case of a proposition due to
+Deligne (\hyperref[V.prop8.2.6]{8.2.6}). Let us give a direct proof of it. By passing
+to the underlying sets, it suffices to prove the proposition
+when $N$ is a set (I 2.8).
+The cofiltered category $\mathrm{Fl}(\Vois(x))$ of arrows of $\Vois(x)$ is fibered over the
+category $\Vois(x)$ by the functor $p : \mathrm{Fl}(\Vois(x)) \to
+\Vois(x)$ which associates to an arrow its target. Let $D$ be a
+category and $F : \mathrm{Fl}(\Vois(x)) \to D$ a pro-object (I 8.10).
+For every object $V$ of $\Vois(x)$, let us denote by $F_V$ the pro-object obtained by
+restricting the functor $F$ to the fiber category $\Vois(x)/V$. To
+every morphism $m : U \to V$ of $\Vois(x)$, the base change functor
+by $m$ associates a morphism from the pro-object $F_U$ into the pro-object
+$F_V$, and the canonical morphisms of pro-objects $F \to F_V$
+determine a morphism of pro-objects:
+\begin{equation*}
+F \to \varprojlim_{V\in \Vois(x)^{\circ}} F_V\tag{1.5.1}
+\end{equation*}\etiquette[1.5.1]{V.1.5.1}
+which one verifies immediately to be an
+isomorphism. Let us apply this remark to the pro-object of pointed
+sets:
+\begin{equation*}
+(U, V, m) \longmapsto x^{\ast}_V (m) = F(U, V, m){\quoi},\tag{1.5.2}
+\end{equation*}\etiquette[1.5.2]{V.1.5.2}
+one obtains an isomorphism of pro-objects:
+\begin{equation*}
+F \xrightarrow{\sim} \varprojlim_{\Vois(x)}
+\varprojlim_{\Vois(x)/V} x^{\ast}_V(m){\quoi};\tag{1.5.3}
+\end{equation*}\etiquette[1.5.3]{V.1.5.3}
+whence, for every set $N$, a bijection
+\begin{equation*}
+\varinjlim_{\mathrm{Fl} (\Vois(x))^{\circ}} \Hom(x^{\ast}_V(m), N) \simeq
+\varinjlim_{\Vois(x)^{\circ}}
+\varinjlim_{(\Vois(-x)/V)^{\circ}} \Hom(x^{\ast}_V (m), N).\tag{1.5.4} % source misprint: "\Vois(-x)" for "\Vois(x)"
+\end{equation*}\etiquette[1.5.4]{V.1.5.4}
+But,\pageoriginale for fixed $V$,
+$\varinjlim_{(\Vois(x)/V)^{\circ}} \Hom(x^{\ast}_V (m), (N))$
+is identified with $x^{\ast}_V x_{V\ast} N$. Indeed, one has
+$x^{\ast}_V x_{V\ast} N \simeq \varinjlim_{\Vois(x_V)^\circ}
+\Hom_{E/V} (W, x_{V\ast}N)$ by IV 6.8.1, hence, by adjunction,
+one has $x^{\ast}_V x_{V\ast} N \simeq \varinjlim_{\Vois(x_V)^\circ}
+\Hom(x^{\ast}_V(w), N)$, and moreover the category $\Vois(x_V)$ is % source misprint: "x^{\ast}_V(w)" for "x^{\ast}_V(W)"
+equivalent to the category $\Vois(x)/V$ (IV 6.7.2). Finally, the
+canonical transition maps
+$\varinjlim_{(\Vois(x)/U)^{\circ}} \Hom(x^{\ast}_U(m), N) \to
+\varinjlim_{(\Vois(x)/V)^{\circ}} \Hom(x^{\ast}_V(n), N)$ in
+\eqhyperref[V.1.5.4]{1.5.4} are identified with the canonical maps $x^\ast _U
+x_{U\ast} N \to x^{\ast}_V x_{V\ast} N$ \eqhyperref[V.1.4.3]{1.4.3}, as the
+reader will kindly verify. One therefore has a bijection
+\begin{equation*}
+\varinjlim_{\mathrm{Fl}(\Vois(x))^{\circ}} \Hom(x^{\ast}_V(m), N) \simeq
+\varinjlim_{\Vois(x)^{\circ}} x^{\ast}_V x_{V\ast} N \tag{1.5.5}
+\end{equation*}\etiquette[1.5.5]{V.1.5.5}
+and the map $\Lambda(N): \varinjlim_{\Vois(x)^{\circ}} x^{\ast}_V
+x_{V\ast} N \to N$ \eqhyperref[V.1.4.3]{1.4.3} composed with the bijection
+\eqhyperref[V.1.5.5]{1.5.5} comes from the maps $\Hom(x^{\ast}_V (m), N) \to N$ which to
+a map $r : x^{\ast}_V(m) \to N$ associate the image under $r$ of the
+marked point of $x^{\ast}_V (m)$. To prove the proposition,
+it then suffices to remark that every object $(U, V, m)$ of
+$\mathrm{Fl}(\Vois(x))$ is bounded below by $(U, U, \id_U)$ and that
+$x^{\ast}_U(\id_U)$ is reduced to one element or, in other
+words, that the canonical morphism from the constant pro-object reduced to
+one element into $F$ is an isomorphism of pro-objects.
+
+\begin{enonce*}{Proposition 1.6}\etiquette[1.6]{V.prop1.6}
+Let $(E, A)$ be a ringed topos, $M$ an $A$-Module.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item When $M$ is flat, for every point $x : P \to E$ of $E$, the
+  $A_x$-module $M_x$ is flat.
+\item Let $(x_i)_{i \in I}$ be a conservative family of points of $E$
+  such that for every $i \in I$, $M_{x_i}$ is a flat $A_{x_i}$-module.
+\end{enumerate}
+Then $M$ is flat.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 1.6.1}\etiquette[1.6.1]{V.lem1.6.1}
+Let $M$ be a flat Module and $V$ an object of $E$. The $A/V$-Module
+$j^{\ast}_V M$ is flat.
+\end{enonce*}
+
+One must show that the functor $P \mapsto P \otimes_{A/V}
+j^{\ast}_V M$ is exact. Since the extension by zero functor
+$j_{V!}$ is exact and faithful (IV 11.3.1), it suffices to show that
+the functor $P \mapsto j_{V!} (P \otimes_{A/V} j^{\ast}_V M)$ is
+exact. One has a functorial isomorphism \pageoriginale $j_{V!} (P
+\otimes_{A/V} j^{\ast}_V M) \simeq j_{V!} (P) \otimes_A M$ (IV
+12.11) and consequently the functor $P \mapsto j_{V!} (P) \otimes_A M$
+is exact (IV 11.3.1).
+
+\setcounter{subsection}{6}
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[1.6.2]{V.subusbsec1.6.2}
+Let us prove 1).
+Assume to fix ideas that $M$ is a flat left $A$-Module
+  and let $x : P \to E$ be a point of $E$. Let us show that
+  the functor $N \mapsto N\otimes_{A_x} M_x$ from the category of
+  right $A_x$-modules into the category of commutative groups
+  is exact. For this it suffices to show that this functor is left
+  exact. With the notation of \hyperref[V.subsec1.4]{1.4}, let $V$ be a neighborhood of
+  $x$ and $j_V: E/V \to E$ the localization morphism. One has, for
+  every $A_x$-module $N$, $x^\ast_V x_{V\ast} N \otimes_{A_x} M_x
+  \simeq x^{\ast} _V x_{V\ast} N \otimes _{A_\ast}
+  x^\ast_{V}j^{\ast}_V M \simeq x^\ast_V (x_{V_\ast} N \otimes_{A_x}
+  j^\ast_V M)$ (IV 12.11). Hence the functor $N \mapsto x^\ast_V % source misprint: "\otimes_{A_\ast}" for "\otimes_{A_x}"; "x_{V_\ast}" for "x_{V\ast}"; the last "\otimes_{A_x}" is presumably "\otimes_{A/V}"
+  x_{V\ast} N \otimes_{A_x} M_x$ is left exact. Consequently, the
+  functor $N \mapsto N \otimes_{A_x} M_x$, being a filtered inductive limit
+  of left exact functors (\hyperref[V.prop1.5]{1.5}), is left exact.
+Let us prove 2). Let $0 \to P' \to P \to P'' \to 0$ be an exact sequence
+of $A$-Modules and let us show that the sequence $0 \to P' \otimes_A M \to P
+\otimes_A M \to P'' \otimes_A M \to 0$ is exact. For this it suffices
+to show that for every $i \in I$, the sequence obtained by passing to the
+fibers at $x_i$ is exact (IV 6). Now the sequence of fibers at $x_i$ is
+the sequence (IV 13.5)
+$0 \to P'_{x_i} \otimes_{A_x} M_x \to P_{x_i} \otimes_{A_{x_i}} M_{x_i} % source misprint: "\otimes_{A_x} M_x" for "\otimes_{A_{x_i}} M_{x_i}" in the first term
+\to P''_{x_i} \otimes_{A_{x_i}} M_{x_i} \to 0$ and since $M_{x_i}$ is
+flat, this sequence is exact.
+
+\begin{enonce*}{Proposition 1.7}\etiquette[1.7]{V.prop1.7}
+Let $(E, A)$ be a ringed topos, $u : E' \to E$ a morphism of
+topoi, and set $A' = u^{\ast} A$. Let $M$ be a right $A'$-Module
+(\resp left). The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $N \mapsto M \otimes_{A'} u^{\ast} N$ (\resp $N
+  \mapsto u^{\ast} N \otimes_{A'} M$) from the category of left
+  (\resp right) $A$-Modules into the category of abelian
+  sheaves of $E'$ is exact.
+\item $M$ is a flat $A'$-Module.
+\end{enumerate}
+\end{enonce*}
+
+It is clear that ii) $\Rightarrow$ i).
+
+Let us show that i) $\Rightarrow$ ii). We shall give the proof
+only in the case where $E'$ possesses a conservative family of
+points $(x_i)_{i \in I}$. The general case is treated in
+(\hyperref[V.prop8.2.7]{8.2.7}). In this special case, which covers most
+of the applications, one is reduced \pageoriginale to the case where $E'$
+is the punctual topos and where, consequently, the morphism $u$, which we
+shall denote $x$, is a point of $E$ (\hyperref[V.prop1.6]{1.6} and IV 11.3.1). We shall
+confine ourselves to the case where $M$ is a right $A'$-Module. The case
+where $M$ is a left $A'$-Module reduces to it by passing to the
+opposite rings. Let $V$ be a neighborhood of $x$ and $V_x$ its fiber at
+$x$. One has, with the notation of \hyperref[V.subsec1.4]{1.4}, an
+essentially commutative diagram of morphisms of topoi:
+\[
+\xymatrix@C=2.25cm@R=1.5cm{
+P \ar[r]^{j} \ar[rd]_{x_V}& P/V_{x}\ar[r]^{j_{V_x}} \ar[d]^{x/V}& P\ar[d]^{x}\\
+  &  E/V \ar[r]   & E\quad
+}
+\]
+where $x /V$ is the morphism deduced from $x$ by localization over
+$V$ (IV 5.10) and $j$ is the morphism deduced from the marked point of
+$V_x$. Let us show that the functor $N' \mapsto M \otimes_{A'} x^{\ast}_V
+N'$ is exact. One has $x^\ast_V - j^\ast(x / V)^{\ast}$ and $\id = j^* % source misprint: "-" for "=" in "x^\ast_V - j^\ast(x / V)^{\ast}"
+j^*_{V_x}$, and consequently one has a canonical isomorphism $M
+\otimes_{A'} x^*_V N' \simeq j^*(j^*_{V_x} M \otimes_{A'/V_x} (x/
+V)^*N')$. Since the functor $j^*$ is exact and since the functor
+$j_{V_x !}$ is exact and faithful (IV 11.3.1), it suffices to show
+that the functor $N'\mapsto j_{V_{x}!}$ $(j^{\ast}_{V_{x}}M\otimes
+(x/V)^{\ast}N')$ is exact, and consequently (IV 12.11), it suffices to
+show that the functor $N' \mapsto M \otimes_{A'} x^* j_{V!}N'$ is
+exact. But it follows from the definition of the inverse image of an
+induced topos (\hyperrefext[IV][IV.eq5.10.2]{5.10.2}) that $j_{V_{x}!}(x/V)^{\ast}N'$
+is equal to $x^*j_{V!}N'$, and since the functor $j_{V!}$ is exact
+(\hyperrefext[IV][IV.prop11.3.1]{11.3.1}), the functor $N' \mapsto M \otimes
+j_{V_{x}!}(x/V)^{\ast}N'$ is exact by hypothesis.
+For every $A'$-module $Q$, one has a functorial
+isomorphism (\hyperref[V.prop1.5]{1.5}):
+$$
+Q \simeq \varinjlim_{\Vois(x)^{\circ}} x^*_V x_{V*} Q{\quoi}.
+$$
+By what precedes, the functor $Q \mapsto M \otimes_{A'} Q$ is
+a filtered inductive limit of left exact functors. It is therefore
+left exact and consequently $M$ is flat.
+
+\begin{enonce*}{Corollary 1.7.1}\etiquette[1.7.1]{V.cor1.7.1}
+Let $u : (E', A') \to (E, A)$ be a morphism of ringed topoi,
+and $M$ a flat $A$-Module. Then $u^*M$ is a flat $A'$-Module.
+\end{enonce*}
+
+This follows from the criterion given in \hyperref[V.prop1.7]{1.7} and from the formula (IV 13.4.5).
+
+\begin{enonce*}{Corollary 1.7.2}\etiquette[1.7.2]{V.cor1.7.2}
+Let\pageoriginale $u : (E', A') \to (E, A)$ be a morphism of ringed topoi. The
+following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the right (\resp left) $u^{-1} (A)$-Module $A'$ is
+  flat.
+\item the functor $u^{*}$ from the category of left $A$-Modules
+  (\resp right) into the category of left $A'$-Modules
+  (\resp right) is exact.
+\end{enumerate}
+\end{enonce*}
+
+The equivalence follows from \hyperref[V.prop1.7]{1.7} and from the definition of $u^\ast$ (IV
+13.2.1).
+
+\begin{enonce*}{Definition 1.8}\etiquette[1.8]{V.def1.8}
+A morphism of ringed topoi which possesses the equivalent
+properties of \hyperref[V.cor1.7.2]{1.7.2} is called a morphism of topoi which is flat
+on the left (\resp on the right).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.9}\etiquette[1.9]{V.prop1.9}
+Let $𝒰 \subset 𝒱$ be two universes, $C$ a $𝒰$-site, $C^{\sim}_{𝒰}$ and
+$C^{\sim}_{𝒱}$ the categories of
+$𝒰$- and $𝒱$-sheaves of sets
+respectively, $\epsilon: C^{\sim}_{𝒰} \to C^{\sim}_{𝒱}$ the canonical
+inclusion functor, $A$ a $𝒰$-sheaf of rings on $C$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $\epsilon$ commutes with $𝒰$-small inductive and
+  projective limits of Modules. The functor $\epsilon$ is
+  conservative and fully faithful on the categories of Modules.
+
+\item For every object $H$ of $C^{\sim}_{𝒰}$, there
+  exists a canonical
+  isomorphism $\epsilon(A_H) \simeq \epsilon
+  (A)_{\epsilon(H)}$.
+
+\item Every left or right injective $A$-Module is
+  transformed by $\epsilon$ into an injective $\epsilon(A)$-Module.
+
+\item Every right or left flat $A$-Module is transformed
+  by $\epsilon$ into a flat $\epsilon(A)$-Module.
+
+\item The functor $\epsilon$ commutes with the formation of the tensor
+  product and of the sheaf of homomorphisms.
+\end{enumerate}
+\end{enonce*}
+
+The formation of the associated sheaf does not depend on the universe (II
+3.6). It then follows from the construction of inductive and
+projective limits in the categories of sheaves (II 4.1 and 6.4) that the
+functor $\epsilon$ commutes with $𝒰$-small projective limits
+of sets or of Modules, whence 1). Let us prove 2). By taking a
+$𝒰$-small generating subcategory of $
+C^{\sim}_{𝒰}$, one can
+reduce to the case where $C$ is $𝒰$-small\pageoriginale (III
+4.1). It then follows
+from (II 6.5) that the free $A$-Module generated by $H$ is obtained by
+forming the presheaf of free $A$-modules generated by $H$,
+a formation which commutes with the enlargement of universes, then by
+forming the associated sheaf, an operation which also commutes with
+the enlargement of universes (II 3.6). To prove 3) it suffices
+to show, by virtue of \hyperref[V.prop0.5]{0.5}, that every sub-$𝒱$-sheaf of a
+$𝒰$-sheaf is a $𝒰$-sheaf, which is quite
+clear. Let us prove
+4). Let $M$ be a flat $A$-Module. It suffices to show that for every
+injective $\epsilon(A)$-Module $J$, the abelian sheaf
+$\Hhom_{\epsilon(A)} (\epsilon(M), J)$ is injective
+(\hyperref[V.prop1.2]{1.2}). By virtue of \hyperref[V.prop0.5]{0.5}, $J$ is a subobject, hence a direct factor, of an
+object of the type $\prod_{\alpha} \epsilon(I_{\alpha})$, where the
+$I_{\alpha}$ are injective. One may therefore assume that $J = \epsilon(I)$
+where $I$ is an injective object. If the homomorphism $\epsilon(
+\Hhom_A (M, I)) \to \Hhom_{\epsilon (A)}
+(\epsilon(M), \epsilon (I))$ is an isomorphism, one deduces that
+$\Hhom_{\epsilon(A)} (\epsilon(M), \epsilon(I))$
+is injective by 3). It therefore remains to prove 5). The fact
+that the formation of the tensor product commutes with the functor
+$\epsilon$ follows from IV 12.6 and from the fact that the formation of the
+associated sheaf commutes with the enlargement of the universe (II
+3.6). For every object $X$ of $C^{\sim}_{\sheaf U}$ and every pair of $A$-Modules
+$M$ and $N$ of $C^{\sim}_{\sheaf U}$ one therefore has
+$$
+\Hom_{C^{\sim}_{\sheaf V}} (\epsilon(X), \epsilon(\Hhom_A (M, N))) \simeq
+\Hom_{C^{\sim}_{\sheaf U}} (X, \Hhom_A (M, N)) \simeq \Hom_A (\ZZ_X
+\otimes_{\ZZ} M, N)
+$$
+by virtue of the full faithfulness of $\epsilon$, then
+$$
+\Hom_A (\ZZ_X \otimes_{\ZZ} M, N) \simeq \Hom_{\epsilon(A)}(\epsilon
+(\ZZ_A \otimes_{\ZZ} M), \epsilon (N)) \simeq \Hom_{\epsilon (A)}(\epsilon % source misprint: "\ZZ_A" for "\ZZ_X" (twice in this display)
+\ZZ_A \otimes_{\ZZ} \epsilon (M), \epsilon (N))
+$$
+by virtue of the full faithfulness of $\epsilon$ and of what
+precedes. Using then 2) and IV 12.14, one finally
+obtains an isomorphism
+$$
+\Hom_{C^{\sim}_{\sheaf V}} (\epsilon (X), \epsilon
+(\Hhom_A (M,N))) \simeq \Hom_{C^{\sim}_{\sheaf V}} (\epsilon (X),
+\Hhom_{\epsilon (A)} (\epsilon (M), \epsilon (N)));
+$$
+whence the announced isomorphism.
+
+\setcounter{subsection}{9}

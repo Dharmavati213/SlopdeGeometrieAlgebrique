@@ -1,0 +1,804 @@
+\subsection{Indexed representation of a functor $J\rightarrow
+\Ind(C)$}\etiquette[8.8]{I.sec8.8}\pageoriginale
+
+\subsubsection{}\etiquette[8.8.1]{I.sec8.8.1}
+Let
+$$
+\varphi:J\longrightarrow \Ind(C)\text{ \ie } \varphi\in \Ob
+\Hhom(J,\Ind(C))
+$$
+be a functor, $C$ being a $𝒰$-category. Recall (8.5.4)
+that an \emph{indexed representation of} $\varphi$ is by
+definition an ind-object of $\Hhom(J,C)$
+$$
+\psi:I\longrightarrow \Hhom(J,C){\quoi},
+$$
+I an essentially small filtered category, whose inductive limit
+in $\Hhom(J,\Ind(C))$ is isomorphic to $\varphi$ by a given
+isomorphism. Thus $\varphi$ admits an indexed representation
+if and only if it is isomorphic to an essentially small filtered
+inductive limit in $\Hhom(J,\Ind(C))$ of objects of the full
+subcategory $\Hhom(J,C)$. We shall say that the category $J$ is
+\emph{admissible for} $C$ if every functor
+$\varphi:J\rightarrow \Ind(C)$ admits an indexed representation.
+
+Since in $\Ind(C)$ small filtered inductive limits are
+representable (\hyperref[I.prop8.5.1]{8.5.1}), the same holds in
+$\Hhom(J,\Ind(C))$, and they are computed ``argument by argument''.
+Consequently, the inclusion functor
+$$
+\displaylines{\rlap{$(8.8.1.1)$}\hfill \Hhom(J,C)\hookrightarrow
+\Hhom(J,\Ind(C))\hfill}
+$$
+extends canonically to a functor
+$$
+\displaylines{\rlap{$(8.8.1.2)$}\hfill
+\Ind(\Hhom(J,C))\longrightarrow \Hhom(J,\Ind(C))\hfill}
+$$
+(8.7.2). The elements of the essential image of this functor are
+then precisely the $\varphi$ admitting an indexed representation;
+thus to say that $J$ is admissible for $C$ also means that the
+functor (8.8.1.2) is essentially surjective. Let us point out in
+this connection:
+
+\begin{enonce*}{Proposition 8.8.2}\etiquette[8.8.2]{I.prop8.8.2}
+If\pageoriginale the category $J$ is equivalent to a finite
+category, the canonical functor $(8.8.1.2)$ is fully faithful; thus
+$J$ is admissible for $C$ if and only if it is an equivalence
+of categories.
+\end{enonce*}
+
+By virtue of \hyperref[I.prop8.7.5]{8.7.5} a) everything comes down to proving that for
+every small filtered inductive system $(\varphi_i)_{i\in I}$ in
+$\Hhom(J,C)$ and every object $\varphi$ of $\Hhom(C,J)$, the canonical % source misprint: \Hhom(C,J) for \Hhom(J,C)
+map
+$$
+\displaylines{\rlap{$(8.8.2.1)$}\hfill \varinjlim_i \Hom(\varphi,
+\varphi_i)\longrightarrow \Hom(\varphi, \varinjlim_i
+\varphi_i)\hfill}
+$$
+is bijective, where $\varinjlim_i \varphi_i$ denotes the inductive
+limit taken in $\Hom(J,\Ind(C))$. Now, if $\varphi$, $\psi$
+are two functors $J\rightarrow C$, we have an exact diagram
+of sets, functorial in $\varphi$ and $\psi$:
+$$
+\Hom(\varphi,\psi)\longrightarrow \prod_{X\in \Ob J}
+\Hom(\varphi(X),\psi(X))\rightrightarrows \prod_{\substack{f\in
+F\ell J\\ f:X\rightarrow Y}} \Hom(\varphi(X), \psi (Y)){\quoi}.
+$$
+Since filtered inductive limits commute with kernels of
+double arrows and with finite products, the bijectivity of
+(8.8.2.1) follows when $J$ is finite. The case where $J$ is
+equivalent to a finite category reduces at once to the preceding
+case.
+
+\begin{enonce*}{Proposition 8.8.3}\etiquette[8.8.3]{I.prop8.8.3}
+Let $\varphi:J\rightarrow \Ind(C)$ be a functor, with $J$
+equivalent to a small category. For $\varphi$ to admit an
+indexed representation, it suffices that it satisfy the following two
+conditions, and this is also necessary when $J$
+is equivalent to a finite category:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $\Hhom(J,C)_{/\varphi}$ (formed by the
+arrows of $\Hhom(J,\Ind(C))$ with target $\varphi$ and with source in
+$\Hom(J,C)$) is filtered.
+
+\item For\pageoriginale every object $j$ of $J$, the functor
+$$
+\displaylines{\rlap{$(8.8.3.1)$}\hfill \psi\longmapsto
+\psi(j):\Hhom(J,C)_{/\varphi}\longrightarrow C_{/\varphi(j)}\hfill}
+$$
+\end{enumerate}
+is cofinal. \ie satisfying the conditions {\rm F 1), F 2)} of $8.1.3$.
+\end{enonce*}
+
+\noindent \emph{Proof}. Suppose a) and b) hold, and
+let us prove that $\varphi$ admits an indexed representation. We may
+obviously assume $J$ small. Let
+$$
+\displaylines{\rlap{$(8.8.3.2)$}\hfill
+I=\Hhom(J,C)_{/\varphi}{\quoi},\hfill}
+$$
+which is a filtered category by hypothesis, and suppose first
+$I$ essentially small, so that ``the inclusion'' of $I$
+in $\Hhom(J,C)$ defines an ind-object of $\Hhom(J,C)$, $i\mapsto
+\psi_i$. Moreover, we have a canonical homomorphism
+$$
+\displaylines{\rlap{$(8.8.3.3)$}\hfill \varinjlim_i
+\psi_i\longrightarrow \varphi{\quoi},\hfill}
+$$
+given argument by argument by the homomorphism
+$$
+\varinjlim_I \psi_i (j)\longrightarrow
+\varphi(j)=\varinjlim_{C_{/\varphi(j)}}X
+$$
+deduced from the functor (8.8.3.1). Since the latter is cofinal,
+we conclude that (8.8.3.3) is an isomorphism, whence the
+conclusion. In the case where $I$ is not assumed essentially small,
+it suffices to construct an essentially small full subcategory $I'$
+such that (8.8.3.3) remains an isomorphism when taking
+$\varinjlim_{I'}$ instead of $\varinjlim_I$. For this, it suffices
+that the composite functors
+$$
+I'\longrightarrow I\longrightarrow C_{/\varphi(j)}
+$$
+induced\pageoriginale by the functors (8.8.3.1) all be
+cofinal. One then concludes by the following lemma, whose
+proof is immediate thanks to the criterion (8.1.3 b)), and is
+left to the reader:
+
+\begin{enonce*}{Lemma 8.8.3.4}\etiquette[8.8.3.4]{I.lem8.8.3.4}
+Let $I$ be a filtered $𝒰$-category, and
+$$
+f_j:I\longrightarrow I_j\quad (j\in J)
+$$
+a small family of cofinal functors from $I$ into essentially small
+filtered categories. Then there exists a full subcategory $I'$ of
+$I$ which is filtered and essentially small, and such that the
+functors induced by the $f_j$ are cofinal.
+\end{enonce*}
+
+Let us finally prove the necessity in \hyperref[I.prop8.8.3]{8.8.3} when one assumes
+$J$ equivalent to a finite category. An indexed representation
+of $\varphi$ by means of an essentially small filtered category of
+indices $I$ defines a functor $\psi$
+\[
+\xymatrix@C=1.25cm@R=2cm{
+ I \ar[rr]^(.4){\psi} \ar@{-->}[rrd]^{\psi_j}&&  \Hhom(J,C)_{/\varphi} \ar@{-->}[d] &\\
+                        &     &   C_{/\varphi(j)}\quad ,\\
+}\tag{8.8.3.5}
+\]
+and it suffices to prove that $\psi$ and each of the functors
+$\psi_j$ deduced from it are cofinal: by virtue of
+\hyperref[I.prop8.1.3]{8.1.3} b) it will indeed follow that
+$\Hhom(J,C)_{/\varphi}$ is filtered, and by
+definition \hyperref[I.def8.1.1]{8.1.1} that the vertical arrow of (8.8.3.5) is
+also cofinal. By virtue of 8.8.2 we may identify $\varphi$ with
+an object of $\Ind(E)$, where $E=\Hhom(J,C)$, and the fact that the
+functor
+$$
+\psi:I\longrightarrow E_{/\varphi}{\quoi},
+$$
+deduced\pageoriginale from the ind-object $\varphi$ of $E$ indexed by $I$,
+is cofinal is a general fact, which is verified immediately by
+means of the criteria (F 1) and (F 2) of \hyperref[I.prop8.1.3]{8.1.3}. The same
+reasoning (where $E$, $\varphi$ are replaced by $C$, $\varphi(j)$)
+shows that $\psi_j$ is cofinal, which completes the proof.
+
+\begin{enonce*}[remark]{Remark 8.8.4}\etiquette[8.8.4]{I.rem8.8.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item In the case where $J$ is equivalent to a finite
+category, if $\varphi$ admits an indexed representation, we have seen that
+(8.8.3.5) is a cofinal functor, which implies that the category
+$\Hhom(J,C)_{/\varphi}$ is itself essentially small.
+
+\item Suppose that in $C$ finite inductive limits are
+representable. Then the same holds in $E=\Hhom(J,C)$, and
+these are computed argument by argument, and they are also
+inductive limits in $\Hhom(J,\widehat{C})$ and \textit{a
+fortiori} in $\Hhom(J,\Ind(C))$. It follows at once that
+condition a) of \hyperref[I.prop8.8.3]{8.8.3} is then automatically
+satisfied, and everything comes down to looking at condition b). I do
+not know whether it is automatically satisfied when moreover $J$ is
+assumed small.
+\end{enumerate}
+\end{enonce*}
+We now arrive at the main result of the present number:
+
+\begin{enonce*}{Proposition 8.8.5}\etiquette[8.8.5]{I.prop8.8.5}
+Let $J$ be a category equivalent to a finite category, and
+suppose moreover $J$ rigid \ie that for every $j\in \Ob J$, every
+endomorphism of $j$ is the identity. Then $J$ is admissible for
+$C$ (whatever the $𝒰$-category $C$), \ie every
+functor $J\rightarrow \Ind(C)$ admits an indexed representation.
+\end{enonce*}
+
+Replacing \pageoriginale $J$ by an equivalent category if need be,
+we may assume that $J$ is \emph{reduced} \ie that two isomorphic
+objects of $J$ are identical. Then $J$ is even finite. We proceed by
+induction on $\text{card}\Ob J$, the case where this number is
+$\leq 0$ being trivial; we shall therefore assume it $\geq 1$. Let
+$j_\circ$ be a \emph{maximal} object of $J$, \ie such that for
+every arrow $j_\circ\rightarrow j$, there exists an arrow
+$j\rightarrow j_\circ$; taking into account the fact that $J$ is
+rigid, this implies that $j_\circ\rightarrow j$ is an isomorphism,
+and since $J$ is reduced, this implies $j_\circ=j$. So let $J'$ be
+the full subcategory deduced from $J$ by removing from it the object
+$j_\circ$, and $J''$ the full subcategory reduced to the object
+$j_\circ$. The proposition then follows from the
+
+\begin{enonce*}{Lemma 8.8.5.1}\etiquette[8.8.5.1]{I.lem8.8.5.1}
+Let $J$ be a finite category, $J'$ and $J''$ two full
+subcategories such that $\Ob J=\Ob J'\cup \Ob J''$, and such that
+for every $j'\in \Ob J'$ and $J''\in \Ob J''$, we have % source misprint: J''\in\Ob J'' for j''\in\Ob J''
+$\Hom(j'',j')=∅$. If $J'$ and $J''$ are admissible for
+$C$, so is $J$.
+\end{enonce*}
+
+Everything comes down to proving the criteria a) and b) of
+\hyperref[I.prop8.8.3]{8.8.3}, which amounts to making six elementary
+verifications, namely the last two conditions of filtered categories
+for $\Hhom(J,C)_{/\varphi}$, and the conditions
+F 1) and
+F 2) for the functors (8.8.3.1), in the case $j\in \Ob J'$ and
+$j\in \Ob J''$ successively; these last conditions moreover implying
+that $\Hhom(J,C)_{/\varphi}$ is nonempty. The rather tedious
+verification offers no difficulty, and is left to the reader. (The
+writer has vainly sought an elegant proof which would short-circuit
+these unpleasant verifications.)
+
+\begin{enonce*}[remark]{Exercise 8.8.6}\etiquette[8.8.6]{I.exer8.8.6}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let\pageoriginale $J$, $J'$ be two categories admissible
+for $C$, one of them being finite. Prove that $J\times J'$ is
+admissible for $C$. (Use 8.8.2.)
+
+\item Prove that a small discrete category is admissible for
+every category $C$.
+
+\item Let $J$ be a category satisfying the following conditions:
+(i) $J$ is rigid, (ii) $\Ob J$ is countable, (iii) For any two
+objects $j$, $j'$ of $J$, $\Hom(j,j')$ is finite, (iv)
+For every object $j$ of $J$, the set of objects of $J$ which are
+bounded above by $j$ \ie which are the source of an arrow with target
+$j$, is finite. Show that $J$ is admissible for every
+$𝒰$-category $C$. (Show first that one can write $J$
+as a filtered union of finite full subcategories $J_n$,
+such that every object of $J$ bounded above by an object of $J_n$ is in
+$J_n$. Then verify the criteria a), b) of 8.8.3.)
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.8.7}\etiquette[8.8.7]{I.exer8.8.7}
+In the notation we identify an ordered set and the category it
+defines.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $C$ be an ordered set. Let $C^{\widetilde{\phantom{,}}}$
+be the set of subsets $A$ of $C$ which are filtered and such that
+$x\in A$ and $y\leq x$ implies $y\in A$. Let $L_\circ:C\rightarrow
+C^{\widetilde{\phantom{,}}}$ be the map which associates to every $x\in
+C$ the set $L_\circ(x)$ of the $y\in A$ such that $y\leq x$. Show % source misprint: y\in A for y\in C
+that $L$ is an injective map and that the order of $C$ is % source misprint: L for L_\circ
+induced by that of $C^{\widetilde{\phantom{,}}}$. For every $A\in
+C^{\widetilde{\phantom{,}}}$, consider the inclusion
+$f(A):A\rightarrow C$, it is an ind-object of $C$; for every
+ind-object $\varphi:I\rightarrow C$ of $C$, let
+$g(\varphi)\in C^{\widetilde{\phantom{,}}}$ be the subset of $C$
+formed by the elements of $C$ bounded above by an element of the form
+$\varphi(i)$. Show\pageoriginale that one thus obtains two
+equivalences quasi-inverse to each other
+\[
+\xymatrix@C=1.5cm{ \Ind(C)
+\ar@{<->}[r]^(.5){\displaystyle\mathop{f,g}_{\approx}}&
+C^{\widetilde{\phantom{a}}}, }
+\]
+transforming the functor $L_\circ$ into the canonical functor
+$L:C\rightarrow \Ind(C)$.
+
+\item Suppose that for every $x\in C$, the set of upper bounds
+(\resp lower bounds) of $x$ is finite. Show that every ind-object
+(\resp pro-object) of $C$ is essentially constant, and even that
+for every such $\varphi:I\rightarrow C$ (\resp
+$\varphi:I^\circ\rightarrow C$) there exists an $i_\circ\in \Ob I$
+such that the functor induced on $I_{/i_\circ}$ is constant (\ie
+transforms every arrow into an isomorphism).
+
+\item Take $C\subset\NN^\circ\times
+\NN$ formed by the pairs of natural integers $(j,i)$ such that $i\geq
+j$. Show that $\NN^{\widetilde{\phantom{,}}}$ is isomorphic to
+the ordered set deduced from $\NN$ (identified with an ordered
+subset of $\NN^{\widetilde{\phantom{,}}}$ as in a)) by adding to it
+a greatest element $\infty$. Show that
+$C^{\widetilde{\phantom{,}}}$ is isomorphic to $\NN^\circ\times
+\NN^{\widetilde{\phantom{,}}}$. Consider the functor
+$$
+\varphi:\NN^\circ\longrightarrow C^{\widetilde{\phantom{,}}}\quav
+\varphi(j)=(j,\infty){\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+\noindent Show that:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the projective limit of $\varphi$ is not representable in
+$C^{\widetilde{\phantom{,}}}$, although filtered projective limits
+in $C$ are representable (and are essentially
+constant, by virtue of b)).
+
+\item For every functor $\psi:\NN^\circ\rightarrow
+C$, we have $\Hom(\psi,\varphi)=∅$, and \textit{a fortiori} the
+functor $\varphi$ does not admit a representation in
+indexed form.
+\end{enumerate}
+
+\begin{enonce*}[remark]{Exercise 8.8.8}\etiquette[8.8.8]{I.exer8.8.8}
+Let\pageoriginale $X=\NN\amalg \NN$ be the sum set of two
+copies of $\NN$, $s$ the symmetry of $X$, and for every $i\in \NN$,
+let $X_i$ be the subset $\Delta_{i+1}\amalg\Delta_i$ of $\NN$ (where % source misprint: "of N" for "of X"
+$\Delta_i$ denotes the subset of $\NN$ formed by the $j$ such that $j\leq
+i$). Let $C$ be the subcategory of the category of subsets
+of $X$ whose objects are the $X_i$, and whose arrows are the
+maps between the $X_i$ which are induced by the identity of $X$
+or by its symmetry $s$, and $C^{\widetilde{\phantom{,}}}$ the
+category defined analogously, but where one moreover admits
+the object $X$.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that $\Ind(C)$ is equivalent to
+$C^{\widetilde{\phantom{,}}}$, the canonical functor $C\rightarrow
+\Ind(C)$ corresponding to the inclusion $C\rightarrow
+C^{\widetilde{\phantom{,}}}$. Show that there does not exist a pair
+$(Y,f)$ of an object $Y$ of $C$ and an endomorphism $f$ of $Y$, and
+of a morphism of objects with endomorphism of $\Ind(C)$ from $(Y,f)$ to
+$(X,s)$.
+
+\item Conclude that if $J$ is the category having a single object,
+and besides the identity arrow a single arrow of order 2, then
+the functor $J\rightarrow \Ind(C)$ defined by $(X,s)$ does not admit an
+indexed representation.
+\end{enumerate}
+\end{enonce*}
+
+\subsection{Exactness properties of $\Ind(C)$}\etiquette[8.9]{I.sec8.9}
+
+\begin{enonce*}{Proposition 8.9.1}\etiquette[8.9.1]{I.prop8.9.1}
+Let $C$ be a $𝒰$-category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The canonical functors $L$ (8.2.4.8) and $c$ (8.4.1)
+$$
+C\xrightarrow{c}\Ind(C)\xrightarrow{L}\widehat{C}
+$$
+commute with projective limits.
+
+\item Suppose that in $C$ finite inductive limits are
+representable, and that $C$ is equivalent to a small
+category.
+Then in $\Ind(C)$ small projective limits are
+representable.
+
+\item If\pageoriginale in $C$ small projective limits
+(\resp finite projective limits) are representable, then the
+same holds in $\Ind(C)$. Let $J$ be a category which is finite
+and rigid, or discrete; if projective limits of type $J$ are
+representable in $C$, this same type of projective limits is
+representable in $\Ind(C)$.
+
+\item Small filtered inductive limits in $\Ind(C)$ (they
+are representable by virtue of \hyperref[I.prop8.5.1]{8.5.1}) are left
+exact, \ie commute with finite projective limits.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The fact that $L$ commutes with projective limits follows from the
+fact that it is fully faithful and from the computation of projective
+limits in $\widehat{C}$ ``argument by argument'', which
+implies that to verify that a projective system of morphisms
+$F\rightarrow F_i$ $(i\in I)$ in $\widehat{C}$ makes $F$ a
+projective limit of the $F_i$, it suffices to verify that the analogous
+assertion is true for the
+projective systems of set-theoretic maps
+$\Hom(X,F)\rightarrow \Hom(X,F_i)$, for every $X\in \Ob C$. Now
+$C\subset \Ind(C)$.
+
+The fact that $c$ commutes with projective limits follows formally
+from the fact that $L$ commutes with them, as does the composite $L\circ
+c:C\rightarrow \widehat{C}$.
+
+\item Taking a) into account, the assertion amounts to saying that every
+projective limit of ind-representable presheaves is
+ind-representable, which follows at once from criterion
+\hyperref[I.them8.3.3]{8.3.3} (v),
+taking into account that a projective limit of left exact functors
+is left exact (which follows from the fact that ``projective
+limits commute with projective limits'' (\hyperref[I.sec2.5.0]{2.5.0})).
+
+\item Follows\pageoriginale formally from the analogous
+property of
+$\widehat{C}$ (\hyperref[I.cor3.3]{3.3}), and from the fact that $L$ is conservative (being
+fully faithful) and commutes with limits of the type considered (a) and
+8.5.1).
+
+\item It is well known (\cf \hyperref[I.prop2.3]{2.3}) that the
+representability of
+finite projective limits is equivalent to that of projective limits
+of the types
+
+\begin{center}
+empty $, \ldots ,\quad \vcenter{ \xymatrix@C=.25cm@R=.5cm{
+                     \bigdot \ar[rd]&       &\bigdot\ar[ld]\\
+                             &\bigdot&
+}}$
+\end{center}
+
+\noindent (corresponding to particular finite ordered sets), and
+that of small projective limits comes down to
+that of products and of finite projective limits. Thus the
+second assertion made in (c) implies the first.
+\end{enumerate}
+
+\emph{Suppose first $I$ finite.} Using the result % source misprint: $I$ for $J$
+\hyperref[I.prop8.8.5]{8.8.5} on the representability of
+functors $\varphi:J\rightarrow \Ind(C)$ in indexed form
+(\hyperref[I.sec8.5.4]{8.5.4})
+$$
+\displaylines{\rlap{$(8.9.1.1)$}\hfill \phi:J\times I\longrightarrow
+C{\quoi},\hfill}
+$$
+the existence of the $\varprojlim \varphi$ is therefore a special case of the
+more precise and more general result:
+
+\begin{enonce*}{Corollary 8.9.2}\etiquette[8.9.2]{I.cor8.9.2}
+Consider a functor $\varphi:J\rightarrow \Ind(C)$ given in
+indexed form $\Phi$ (8.9.1.1), $J$ being a
+finite category.
+If for every $i\in \Ob I$, the partial functor $j\rightarrow
+\Phi(j,i)$ has a representable projective (\resp inductive) limit
+in $C$, then $\varphi$ has a representable projective (\resp inductive)
+limit in $\Ind(C)$, and we have a canonical isomorphism
+$$
+\displaylines{\rlap{$(8.9.2.1)$}\hfill
+\varprojlim\varphi\simeq\textrm{``}{\varinjlim_i}\textrm{''} \varprojlim_j
+\Phi(j,i)\hfill}
+$$
+(\resp\pageoriginale
+$$
+\displaylines{\rlap{$(8.9.2.2)$} \hfill \varinjlim \varphi \simeq
+\textrm{``}{\varinjlim_i}\textrm{''} \varprojlim_j\Phi(j,i)){\quoi},\hfill} % source misprint: \varprojlim_j for \varinjlim_j
+$$
+where $\varprojlim_j$ (\resp. $\varinjlim_j$) is computed in $C$.
+\end{enonce*}
+
+For the first formula, one simply uses that in $\Ind(C)$
+filtered inductive limits commute with $\varprojlim_j$, and
+that $c$ commutes with $\varprojlim_J$ (8.9.1 d) and a)):
+$$
+\varprojlim \varphi=\varprojlim_j \textrm{``}{\varinjlim_i}\textrm{''\,} \Phi
+(j,i) \xleftarrow{\sim} \textrm{``}{\varinjlim_i}\textrm{''\,}
+{\varprojlim_j}^{\Ind(C)} \Phi(j,i)\simeq \textrm{``}{\varinjlim_i}\textrm{''}%
+\varprojlim_j{^C \ \Phi(j,i){\quoi}}.
+$$
+The second is proved in the same way, using the commutation of
+inductive limits of type $I$ with inductive limits of type $J$
+(\hyperref[I.sec2.5.0]{2.5.0}) and the fact that $c$ commutes with inductive limits of type
+$J$, proved in \hyperref[I.rem8.9.4]{8.9.4} a) below.
+
+\emph{Case $J$ discrete}. This case is contained in the following
+more precise assertion:
+
+\begin{enonce*}{Corollary 8.9.3}\etiquette[8.9.3]{I.cor8.9.3}
+Let $I_\alpha$ be essentially small filtered categories
+indexed by a small set $A$, and for every $\alpha \in A$,
+let $X(\alpha)=(X(\alpha)_{i_\alpha})_{i_\alpha \in I_\alpha}$ be an
+ind-object of $C$ indexed by $I_\alpha$. Let $I$ be the product
+category of the $I_\alpha$, and suppose that for every
+$\sheaf{i}=(i_\alpha)_{\alpha\in A}\in I$, the product
+$\prod_{\alpha\in A}%
+X (\alpha)_{i_\alpha}$ is representable in $C$. Then the product
+$\prod_{\alpha \in A} %
+X (\alpha)$ is representable in $\Ind(C)$, and it is
+canonically isomorphic to the ind-object indexed by $I$ given by the
+formula
+$$
+\displaylines{\rlap{$(8.9.3.1)$}\hfill \prod_{\alpha \in A}\;
+\mathop{\textrm{``}\varinjlim\textrm{''}}_{i_\alpha\in I_\alpha}\;
+X(\alpha)_{i_\alpha}\simeq
+\mathop{\textrm{``}\varinjlim\textrm{''}}_{\sheaf{i}=(i_\alpha)_{\alpha\in
+A}\in I}\; \left(\prod_{\alpha\in
+A}A(\alpha)_{i_\alpha}\right){\quoi},\hfill} % source misprint: A(\alpha)_{i_\alpha} for X(\alpha)_{i_\alpha}
+$$
+where\pageoriginale the product of the right-hand side is the product
+computed in $C$. (Note that $I$ is filtered and essentially
+small, the $I_\alpha$ being so.)
+\end{enonce*}
+
+Indeed, it is well known (and immediate by reduction to the case where one
+works in the category of sets) that the formula considered
+is valid when one computes the limits in $\widehat{C}$. The
+conclusion then follows from the fact that $L$ commutes with the limits
+considered (\hyperref[I.prop8.9.1]{8.9.1} a) and \hyperref[I.prop8.5.1]{8.5.1}).
+
+\begin{enonce*}[remark]{Remarks 8.9.4}\etiquette[8.9.4]{I.rem8.9.4}
+The proof given of 8.9.2, 8.9.3 shows, more
+generally,
+that if for every $i\in \Ob I$, $\varprojlim_j \Phi(j,i)$ (\resp
+$\varinjlim_j \Phi(j,i)$) \emph{computed in} $\Ind(C)$ is
+representable, then so is $\varprojlim_i\varphi$ % source misprint: \varprojlim_i\varphi for \varprojlim_j\varphi
+(\resp $\varinjlim_j\varphi$). This and the argument of c) show
+that for a given category
+$J$ coming from a finite or discrete ordered set (or more
+generally, which is $C$-admissible (\hyperref[I.prop8.3.1]{8.3.1})), projective
+(\resp inductive) limits of type $J$ are
+representable in $\Ind(C)$ if (and only if) for every
+functor $\varphi:J\rightarrow C$, the projective (\resp
+inductive) limit of $\varphi$ \emph{computed in} $\Ind(C)$ is
+representable. In the non-resp.\ case, this also means, by virtue
+of (a), that every projective limit of type $J$ of representable
+presheaves on $C$ is ind-representable.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 8.9.5}\etiquette[8.9.5]{I.prop8.9.5}
+Let $C$ be a $𝒰$-category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The canonical functor
+$$
+c:C\longrightarrow \Ind(C)
+$$
+is right exact (hence exact, taking into account $8.9.1$ {\rm a)}).
+
+\item If finite inductive limits (\resp finite sums) are
+representable in $C$, then small inductive limits (\resp
+small sums) are representable in $\Ind(C)$. Let $J$ be a
+finite or discrete preordered\pageoriginale set; if inductive
+limits of type $J$ are representable in $C$, the same holds in
+$\Ind(C)$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose that in $C$ we have $X\simeq \varinjlim_J X_j$, where
+$J$ is a finite category, $X$ and the $X_j$ in $C$. We then have,
+for every ind-object $𝒴=(Y_i)_{i\in I}$ of $C$:
+\begin{gather*}
+\Hom(X,𝒴)\simeq \varinjlim_i \Hom(X,Y_i)\simeq \varinjlim_i
+\varprojlim_j \Hom(X_j,Y_i)\\
+\mathrel{\mathop\simeq^{2.8}}\varprojlim_j \varinjlim_i \Hom(X_j,
+Y_i) \simeq \varprojlim_j \Hom (X_j,𝒴){\quoi},
+\end{gather*}
+and the desired conclusion follows from comparing the extreme
+terms.
+
+\item We have already noted in \hyperref[I.rem8.8.4]{8.8.4} that the
+assertions made
+follow from a) and from \hyperref[I.cor8.9.2]{8.9.2}, at least for finite
+inductive limits. To prove the conclusions made in the
+infinite cases, one is reduced to the case of sums, which can be interpreted
+as a filtered inductive limit of finite sums, and one therefore concludes
+thanks to \hyperref[I.prop8.5.1]{8.5.1}.
+\end{enumerate}
+
+\begin{enonce*}[remark]{Remark 8.9.6}\etiquette[8.9.6]{I.rem8.9.6}
+We have already observed that the functor $c$ does not commute in general with
+filtered inductive limits, hence not with infinite sums either,
+contrary to what happens for $L:\Ind(C)\rightarrow
+\widehat{C}$. On the other hand, with the exception of commutation with
+\emph{filtered} inductive limits (\hyperref[I.prop8.5.1]{8.5.1}), $L$ has
+practically never any properties of commutation with any other
+type of inductive limits (initial object, sum of two objects % source misprint: missing comma after "sum of two objects"
+cokernels of double arrows). Thus, if $C$ admits an initial object
+$∅_C$, which is therefore an initial object of $\Ind(C)$ by virtue of
+a), $∅_C$ is never an initial object of $\widehat{C}$ (\ie
+identical to the constant presheaf with value $∅$), since
+$\Hom(∅_C,∅_C)\neq ∅$!
+\end{enonce*}
+
+\begin{enonce*}{Proposition 8.9.7}\etiquette[8.9.7]{I.prop8.9.7}
+Let\pageoriginale
+$$
+f:C\longrightarrow C'
+$$
+be a functor between $𝒰$-categories, and let $J$ be a finite
+and rigid category $(8.8.5)$. If inductive (\resp
+projective) limits of type $J$ are representable in $C$ and if $f$
+commutes with them, then $\Ind(f):\Ind(C)\rightarrow \Ind(C')$ also
+commutes with this type of limits.
+\end{enonce*}
+
+This follows at once from \hyperref[I.prop8.8.5]{8.8.5} and from the computation
+\hyperref[I.cor8.9.2]{8.9.2} of finite limits in a category of
+ind-objects, for a functor represented in indexed form.
+
+\begin{enonce*}{Corollary 8.9.8}\etiquette[8.9.8]{I.cor8.9.8}
+If in $C$ finite inductive (\resp projective) limits are
+representable, and if $f$ is right (\resp left) exact then
+the same holds for $\Ind(f)$; in the non-resp.\ case, $\Ind(f)$
+even commutes with arbitrary small inductive limits.
+\end{enonce*}
+
+The first assertion follows from \hyperref[I.prop8.9.7]{8.9.7}. The second
+follows from the first, taking into account that $\Ind(f)$ commutes with
+filtered inductive limits (\hyperref[I.prop8.6.3]{8.6.3}).
+
+\begin{enonce*}[remark]{Exercise 8.9.9}\etiquette[8.9.9]{I.exer8.9.9}
+Let $C$ be a $𝒰$-category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose that in $C$ finite sums are
+representable. Show that if in $C$ \emph{finite} sums
+are disjoint (\resp universal) (\cf II 4.5), then in
+$\Ind(C)$ \emph{small} sums are disjoint (\resp
+universal).
+
+\item Suppose that in $C$ every morphism factors as an
+epimorphism followed by a monomorphism (\resp as an effective
+epimorphism followed\pageoriginale by a monomorphism, \resp as an
+epimorphism followed by an effective monomorphism, \resp an
+effective epimorphism followed by an effective monomorphism). Show
+that $\Ind(C)$ satisfies the same property. In the last resp.\
+case, one therefore concludes that every epimorphism of $\Ind(C)$ is
+effective, every monomorphism of $\Ind(C)$ is effective, every
+bimorphism of $\Ind(C)$ is an isomorphism; show that in this
+case every epimorphism (\resp monomorphism) of $\Ind(C)$ can be
+represented by an inductive system of epimorphisms (\resp of
+monomorphisms) of $C$. If one assumes moreover that in $C$ every
+epimorphism (\resp every monomorphism) is \emph{universal}, the
+same property is true in $\Ind(C)$.
+
+\item Suppose $C$ additive (\resp abelian); then $\Ind(C)$
+is so as well.
+
+\item Let $X=\textrm{``}\varinjlim_I\textrm{''\,}X_i$ be an ind-object of $C$,
+and $R\rightrightarrows X$ an equivalence relation in $X$. For
+every $i\in \Ob I$, let $R_i\rightrightarrows X_i$ be the equivalence
+relation in $X_i$ (considered as an object of $\Ind(C)$)
+induced by $R$ via $X_i\rightarrow X$. (One assumes that the fibered
+product $R_i=R\times_{X_XX}X_i \times X_i$ in $(\Ind(C))$ is % source misprint: garbled fibered product R\times_{X_XX}X_i \times X_i
+representable by an object of $\Ind(C)$, which is the case if in
+$C$ finite projective limits are representable.) Show that
+for $R$ to be effective, it suffices that the $R_i$ be so.
+
+\item Let $X$ be an object of $C$, and $R$ an equivalence relation
+in $c(X)$ \ie in $X$ considered as an object of $\Ind(C)$.
+Suppose that in $C$ fibered products are representable.
+For $R$ to be effective, it is necessary that $R$ be of the form
+$\textrm{``}\varinjlim_i\textrm{''\,} R_i$, where the $R_i$ are
+equivalence relations in $X$ (regarded as an object of $C$), and this
+condition is\pageoriginale sufficient if one assumes that in $C$
+equivalence relations are effective.
+
+\item Suppose that in $C$ every morphism factors as an
+effective epimorphism followed by an effective monomorphism, and that
+finite projective limits are representable. Let $X$ be an object
+of $C$, and $R$ a subobject of $X\times X$, regarded as an element
+of $\Ind(C)$. Write $R$ in the form $\textrm{``}\varinjlim\mbox{''}Z_i$,
+where $(Z_i)_{i\in I}$ is an increasing filtered family of
+subobjects of $X\times X$ \emph{in} $C$ (this is possible thanks to
+b)). Show that for $R$ to be an equivalence relation in
+$X$, it is necessary and sufficient that for every $i\in \Ob I$, there exist a
+$j\in \Ob I$ which contains $s(Z_i)$ and $Z_i\circ Z_i$, where $s$ is the
+symmetry of $X\times X$.
+
+\item Suppose that in $C$ finite projective limits as well as
+finite sums are representable, that every equivalence
+relation in it is effective, and every morphism in it factors as an
+effective epimorphism followed by an effective monomorphism. Show
+that in $\Ind(C)$ equivalence relations are universal if
+and only if $C$ satisfies the following condition:
+\begin{itemize}
+\item[ST)] For every object $X$ of $C$ and every subobject $Z$ of $X\times
+X$ in $C$, if one defines by induction the sequence of subobjects
+$Z_n$ $(n\geq 0)$ of $X\times X$ in $C$ by $Z_\circ=Z$,
+$Z_n=\Sup(Z_n,s(Z_n),Z_n\circ Z_n)$ (the $\Sup$ taken in the set % source misprint: Z_n= for Z_{n+1}=
+of subobjects of $X\times X$, which exists thanks to the hypotheses
+made on C), then the sequence $(Z_n)_{n\geq 0}$ is
+\emph{stationary.}
+\end{itemize}
+
+\setcounter{enumi}{10}
+\item Show that in $\Ind((\Ens))$, equivalence relations
+are not necessarily effective.
+
+$^\ast$ NB. For criteria for $\Ind(C)$ to be a topos, \cf
+VI 8.9.9.${}_\ast$
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.9.10}\etiquette[8.9.10]{I.exer8.9.10}
+Let\pageoriginale $C$ be a $𝒰$-category. Set
+$\Pro(C)=(\Ind(C^\circ))^\circ$ (\cf 8.11).
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose that in $C$ finite sums (\resp small
+sums) are representable. Show that if they are disjoint
+(\cf II 4.5), then $\Pro(C)$ satisfies the same
+condition.
+
+\item Let $J$ be a small set, such that sums indexed by
+$J$ are representable in $C$, hence also in $\Pro(C)$. Let
+$(X(\alpha))_{\alpha\in J}$ be a family of elements of $\Pro(C)$,
+with $X(\alpha)=\textrm{``}\varprojlim_{I_\alpha}\textrm{''\,}X_{i_\alpha}$.
+Show that for the sum of the $X(\alpha)$ in $\Ind(C)$ to be % source misprint: \Ind(C) for \Pro(C)
+universal, it suffices that the same hold for each of the
+families $\varprojlim_J X_{i_\alpha}$, where $(i_\alpha)_{a\in I}\in % source misprint: (i_\alpha)_{a\in I} for (i_\alpha)_{\alpha\in J}
+\prod_{\alpha\in J}I_\alpha$. Conclude that if in $C$ sums
+of type $J$ are universal, then for the same to hold in
+$\Pro(C)$, it is necessary and sufficient that for every family
+$(X(\alpha))_{\alpha\in J}$ as above, with $I_\alpha=I$ for
+every $\alpha\in J$, the canonical homomorphism in $\Pro(C)$
+$$
+\textrm{``}\varprojlim_I\textrm{''\,}\amalg_\alpha X(\alpha)_i\longleftarrow
+\textrm{``}\varprojlim_{I^J}\textrm{''\,} \amalg_{\alpha\in
+J}X(\alpha)_{i_\alpha}
+$$
+be an isomorphism. Conclude that in $\Pro((\Ens))$ sums
+of type $J$ are universal if and only if $J$ is finite.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.9.11}\etiquette[8.9.11]{I.exer8.9.11}
+Let $C$ be a $𝒰$-category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $(X_i\rightarrow X)_{i\in I}$ be a family of morphisms
+in $C$. Show that for it to be epimorphic in $\Ind(C)$,
+it suffices that there exist a \emph{finite} subfamily which is
+epimorphic in $C$. Prove that this condition is also
+necessary when one assumes that in $C$ every finite family of
+morphisms with target $X_i$ factors as an epimorphic % source misprint: target X_i for target X
+family,\pageoriginale followed by an effective monomorphism
+(10.5). (For this last assertion, let $P$ be the set of
+finite subsets of $I$, ordered by inclusion, and let
+$X'=(X'_J)_{J\in P}$ be the ind-object formed by the images of the
+finite subfamilies of the given family, and finally let
+$X''=X\amalg_{X'}X=\textrm{``}\lim\textrm{''\,}X\amalg_{X'_J}X$. Show
+that the two canonical morphisms $X\rightrightarrows X''$ are
+distinct, but coincide on the $X'_J$.)
+
+\item Suppose that in $C$ every finite family of morphisms with the
+same target factors as an epimorphic family, followed
+by an effective monomorphism. Prove that $\Ind(C)$ admits a
+small subcategory generating by epimorphisms
+(\hyperref[I.def7.1]{7.1}) if and only if $C$ admits a small
+subcategory
+$C'$ such that every object of $C$ is the target of a \emph{finite}
+epimorphic family with source in $C'$. When one
+assumes that $C$ admits a small generating
+subcategory (\hyperref[I.def7.1]{7.1}), then $\Ind(C)$ admits a small
+subcategory generating by epimorphisms if and
+only if $C$ is equivalent to a small
+category. (For this last statement, use
+\hyperref[I.var7.5.2]{7.5.2}.)
+
+\item $\Ind((\Ens))$ does not admit a small generating
+subcategory.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.9.12}\etiquette[8.9.12]{I.8.9.12}
+Let $C$ be a $𝒰$-category, and consider
+$\Pro(C)=\Ind(C^\circ)^\circ$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that if $\Pro(C)$ admits a small subcategory $P'$
+generating by epimorphisms (7.1), then there exists a small
+subcategory $C'$ of $C$ which is generating by epimorphisms
+in $\Pro(C)$. (Take the category of components of the objects of
+$P'$.)
+
+\item Show\pageoriginale that the category $\Pro((\Ens))$ does not have a small
+subcategory generating by epimorphisms. (If $C'$ is as
+in a), choose a set $X$ whose cardinality is strictly greater than
+the cardinalities of the elements of $C'$, and consider the pro-set
+$𝒳$ formed by the complements in $X$ of the subsets of
+cardinality $<\card(X)$. Show that for every nonempty set $Y$ of
+cardinality $<\card(X)$, we have $\Hom(Y,𝒳)=∅$, but that
+$𝒳$ is not isomorphic to the constant pro-set
+$∅$.)
+\end{enumerate}
+\end{enonce*}
+

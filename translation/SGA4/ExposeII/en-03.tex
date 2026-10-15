@@ -1,0 +1,663 @@
+\subsection{}\etiquette[4.9]{II.subsec4.9}
+Let\pageoriginale $C$ be a site whose underlying category
+is a $𝒰$-category. Then the category $C$ of % source misprint: $C$ for $\widetilde{C}$ (category of sheaves), here and in "generating family in $C$" below
+$𝒰$-sheaves on $C$ satisfies the conditions considered
+in \hyperrefext[I][I.cor7.3]{7.3} ((i) or (ii), as one chooses), hence by \loccit the
+various variants considered in \hyperrefext[I][I.def7.1]{7.1} for the notion
+of \emph{generating
+  family} in $C$ coincide. This being said:
+
+\begin{enonce*}{Proposition 4.10}\etiquette[4.10]{II.prop4.10}
+With the preceding notation, consider the
+canonical functor $\epsilon:C\rightarrow \widetilde{C}$
+(\hyperref[II.subsubsec4.4.0]{4.4.0}), and let $G\subset \ob C$ be a
+topologically generating family in $C$ (\hyperref[II.def3.0.1]{3.0.1}). Then
+the family $(\epsilon(X))_{X\in G}$ of objects of $\widetilde{C}$ is
+a generating family. In particular the family
+$(\epsilon(X))_{X\in \ob C}$ of objects of $C$ is generating. % source misprint: "objects of $C$" for "objects of $\widetilde{C}$"
+\end{enonce*}
+
+One must prove that every morphism $u:F\rightarrow F'$ in
+$\widetilde{C}$ such that
+\begin{equation}
+\Hom(\epsilon(X),F)\longrightarrow \Hom(\epsilon(X),F')\tag{4.10.1}
+\end{equation}\etiquette[4.10.1]{II.eq4.10.1}
+is a bijection for every $X\in G$, is an isomorphism. Now
+the preceding map is identified with the map
+\begin{equation}
+u(X):F(X)\longrightarrow F'(X){\quoi},\tag{4.10.2}
+\end{equation}\etiquette[4.10.2]{II.eq4.10.2}
+and one must show that if the latter is bijective for every $X\in G$,
+the same holds for every $X\in \ob C$. Now let $(X_i\rightarrow
+X)_{i\in I}$ be a covering family of $X$ by objects of $G$, and
+for every pair of indices $(i,j)$ of $I$, consider the set
+of all morphisms $X_{ijk}\rightarrow X_i\times_XX_j$ in
+$\widehat{C}$, with $X_{ijk}\in G$ ($k$ varying in a set
+of indices $I_{i,j}$). One then obtains a homomorphism of
+exact diagrams of sets
+\[
+\xymatrix{ F(X) \ar[r] \ar[d]& \displaystyle{{\prod_i}} F(X_i)
+\ar[d]^{\wr} \ar@<3pt>[r] \ar@<-3pt>[r] & \displaystyle{\prod_{ijk}}
+F(X_{ijk}) \ar[d]^{\wr}\\
+F(X) \ar[r] & \displaystyle{{\prod_i}} F(X_i) \ar@<3pt>[r]
+\ar@<-3pt>[r] & \displaystyle{\prod_{ijk}} F(X_{ijk})&, }
+\]
+% source misprint: the bottom row of the diagram has F for F'
+where\pageoriginale by hypothesis the last two vertical arrows
+are bijections. Hence the same holds for the
+first vertical arrow, \cqfd
+
+\begin{enonce*}{Corollary 4.11}\etiquette[4.11]{II.cor4.11}
+Suppose that $C$ is a $𝒰$-site (\hyperref[II.def3.0.2]{3.0.2}).
+Then the category $\widetilde{C}$ is a $𝒰$-category
+and admits a $𝒰$-small generating family.
+\end{enonce*}
+
+Indeed, by hypothesis one can take in \hyperref[II.prop4.10]{4.10} for
+$G$ a small generating family, which proves the existence of a
+small generating family. On the other hand, if $F$, $F'\in \ob C$, a % source misprint: \ob C for \ob\widetilde{C}
+homomorphism from $F$ to $F'$ is known when one knows
+the homomorphism \eqhyperref[II.eq4.10.1]{4.10.1} \ie \eqhyperref[II.eq4.10.2]{4.10.2} for every
+$X\in \ob G$ (I 7.1.1), from which it follows that the map
+$$
+\Hom(F,F')\longrightarrow \prod_{X\in G} \Hom(F(X),F'(X))
+$$
+is injective. Since the right-hand side is $𝒰$-small, so
+is the left-hand side, which proves that $\widetilde{C}$ is a
+$𝒰$-category.
+
+\begin{enonce*}{Corollary 4.12}\etiquette[4.12]{II.cor4.12}
+Let $C$ be a $𝒰$-site. Then for every object of % source misprint: "every object" lacks its name $X$
+$\widetilde{C}$, the set of subobjects of $X$ and the set of
+quotient objects of $X$ are $𝒰$-small.
+\end{enonce*}
+
+This follows from \hyperrefext[I][I.prop7.4]{7.4} \resp \hyperrefext[I][I.cor7.5]{7.5}, which
+apply thanks to \hyperref[II.cor4.11]{4.11}.
+
+\section{Extension of a topology on $C$ to
+  $C^{\shat{\;\hbox{}}}$}\etiquette[5]{II.sec5}
+
+\begin{enonce*}{Proposition 5.1}\etiquette[5.1]{II.prop5.1}
+Let $C$ be a $𝒰$-site and $f:H\rightarrow K$ a morphism of
+$C^{\widehat{\phantom{,}}}$. The following conditions are
+equivalent:
+\begin{itemize}
+\item[i)] For every $X\rightarrow K$, with $X\in \ob C$, the
+  corresponding morphism $H\times_K X\rightarrow X$ has as its image a
+  covering sieve of $X$.
+
+\item[ii)] The morphism $\underline{a}(f):\underline{a}H\rightarrow \underline{a}K$ on
+  the associated sheaves is an epimorphism\pageoriginale of
+  $C^{\widetilde{\phantom{,}}}$.
+
+\item[ii bis)] For every sheaf $F$ on $C$, the map
+  $\Hom(K,F)\rightarrow \Hom(H,F)$ deduced from $f$ is injective.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It is clear that ii) is equivalent to ii bis).
+\end{enonce*}
+
+Let us prove that (i) $\Rightarrow$ (ii). By virtue of \hyperref[II.theo4.4]{4.4},
+(i) means that $u:(H\times_K X)\rightarrow \underline{a}(X)$ is an % source misprint: probably \underline{a}(H\times_K X) for (H\times_K X)
+epimorphism. Now, since $\underline{a}(H\times_K X)\simeq
+\underline{a}(H)\times_{\underline{a}(K)}\underline{a}(X)$, $\underline{a}$
+commuting with finite $\varprojlim$ (\hyperref[II.theo4.1]{4.1}), the morphism
+under consideration is deduced from $\underline{a}(f):\underline{a}(H)\rightarrow
+\underline{a}(K)$ by base change. Since the epimorphisms of
+$\widetilde{C}$ are universal, this shows that (ii) $\Rightarrow$
+(i). Conversely, since the family of the $X_i\rightarrow K$ is % source misprint: probably X\rightarrow K (all X\in\ob C over K) for X_i\rightarrow K
+epimorphic, so is the family of the
+$\underline{a}(X)\rightarrow \underline{a}(K)$ in $\widetilde{C}$
+(\hyperref[II.theo4.1]{4.1}), hence to verify that
+$\underline{a}(f):\underline{a}(H)\rightarrow \underline{a}(K)$ is
+epimorphic, it suffices to see it after every base change
+of the preceding type $\underline{a}(X)\rightarrow \underline{a}(K)$, which
+proves i) $\Rightarrow$ ii), \cqfd
+
+\begin{enonce*}{Definition 5.2}\etiquette[5.2]{II.def5.2}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A morphism $f:H\rightarrow K$ satisfying the three
+  equivalent conditions of \hyperref[II.prop5.1]{5.1} is called a \emph{covering
+  morphism}. A family of morphisms $f_i:H_i\rightarrow K$, $i\in
+  I$, with the same target is said to be \emph{covering} if the corresponding morphism
+  $f:\amalg_i H_i\rightarrow K$ is covering.
+
+\item A morphism $f:H\rightarrow K$ is said to be \emph{bicovering} if it is
+  covering and if the diagonal morphism $H\rightarrow H\times_K H$ is
+  covering. A family $f_i:H_i\rightarrow K$, $i\in I$, with the same
+  target is said to be bicovering if the corresponding morphism $f:\amalg_i
+  H_i\rightarrow K$ is bicovering.
+\end{enumerate}
+\end{enonce*}
+
+By condition i) of \hyperref[II.prop5.1]{5.1}, to say that a family
+$(f_i:H_i\rightarrow K)$, $i\in I$, is covering means that for
+every morphism $X\rightarrow K$, with $X\in \ob C$, the family of the
+$H_i\times_K X\rightarrow X$, $i\in I$, has as its image a covering
+sieve of\pageoriginale $X$; or again, by ii), that the family of
+morphisms $\underline{a}(f_i):\underline{a}H_i\rightarrow \underline{a}K$ in
+$C^{\widetilde{\phantom{,}}}$ is epimorphic (taking into account the fact
+that the functor $\underline{a}$ commutes with direct sums
+(\hyperref[II.theo4.1]{4.1})).\footnote[1]{Let us note that the property, for a
+morphism or
+  a family of morphisms of $C^{\widehat{\phantom{,}}}$, of being
+  covering (\resp bicovering) is stable under base change.}
+
+\begin{enonce*}{Proposition 5.3}\etiquette[5.3]{II.prop5.3}
+Let $C$ be a $𝒰$-site and $f:H\rightarrow K$ a morphism of
+$C^{\widehat{\phantom{,}}}$. The following conditions are
+equivalent:
+\begin{itemize}
+\item[i)] The morphism $f$ is bicovering (\hyperref[II.def5.2]{5.2})). % source misprint: extra closing parenthesis
+
+\item[i bis)] The morphism $f$ is covering and for every object $X$ of
+  $C$ and every pair of morphisms $u$, $v:X\rightrightarrows H$ such
+  that $fu=fv$, the kernel of $(u,v)$ is a covering sieve of $X$.
+
+\item[ii)] The morphism $\underline{a}(f):\underline{a}H\to \underline{a}K$ is an
+  isomorphism
+  of $C^{\widetilde{\phantom{,}}}$.
+
+\item[ii bis)] For every sheaf $F$ on $C$, the map
+  $\Hom(K,F)\rightarrow \Hom(H,F)$ is a bijection.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The equivalence i) $\Leftrightarrow$ i bis) follows from
+condition i) of \hyperref[II.prop5.1]{5.1}, applied to the diagonal morphism
+$H\rightarrow H\times_K H$; the equivalence ii) $\Leftrightarrow$ ii
+bis) is trivial.
+
+\noindent i) $\Rightarrow$ ii). The morphism
+$\underline{a}(f):\underline{a}H\rightarrow \underline{a}K$ is an
+epimorphism (\hyperref[II.prop5.1]{5.1}). Since the functor $\underline{a}$
+commutes with the formation of fibered products (\hyperref[II.theo4.1]{4.1}), the
+diagonal morphism $\underline{a}H\rightarrow
+\underline{a}H\times_{\underline{a}K}\underline{a}H$ is an epimorphism
+(\hyperref[II.prop5.1]{5.1}). Since the diagonal morphism is always a
+monomorphism, it is an isomorphism (\hyperref[II.prop4.2]{4.2}). Consequently
+the morphism $\underline{a}(f)$ is a monomorphism. It is therefore an
+isomorphism (\hyperref[II.prop4.2]{4.2}).
+
+\noindent ii) $\Rightarrow$ i). Since the functor $\underline{a}$
+commutes with the formation of fibered products, the morphism $f$ and the
+diagonal morphism $H\rightarrow H\times_K H$ are transformed by
+$\underline{a}$ into isomorphisms. In particular, they are transformed
+by $\underline{a}$ into epimorphisms. They are therefore covering, \cqfd
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[5.3.1]{II.subsubsec5.3.1}
+It\pageoriginale follows from \hyperref[II.prop5.3]{5.3}, and from the fact that
+$\underline{a}$ commutes with direct sums, that a family
+$(f_i:H_i\rightarrow K)$, $i\in I$, of morphisms of
+$C^{\widehat{\phantom{,}}}$ is bicovering if and only if the
+$f_i$ induce on the associated sheaves an isomorphism of the
+direct sum $\amalg_i \underline{a}H_i$ onto $\underline{a}K$, or again if
+and only if, for every sheaf $F$, the map
+$$
+\Hom(K,F)\longrightarrow \prod_i \Hom(H_i,F)
+$$
+is bijective.
+
+\begin{enonce*}{Proposition 5.4}\etiquette[5.4]{II.prop5.4}
+Let $C$ be a $𝒰$-site. There exists on
+$C^{\widehat{\phantom{,}}}$ a topology (obviously unique)
+such that a family $H_i\rightarrow K$ of arrows of
+$C^{\widehat{\phantom{,}}}$ with the same target is covering for this
+topology if and only if it is covering in the sense of
+\hyperref[II.def5.2]{5.2}. It is also the coarsest topology on
+$C^{\widehat{\phantom{,}}}$ among the topologies $T$ having the
+following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $T$ is finer than the canonical topology of
+  $C^{\widehat{\phantom{,}}}$ (\ie every epimorphic family of
+  $C^{\widehat{\phantom{,}}}$ is covering for $T$).
+
+\item Every covering family in $C$ is covering in
+  $C^{\widehat{\phantom{,}}}$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+We shall confine ourselves to giving indications. We leave to the
+reader the task of showing that the covering families in the sense of
+\hyperref[II.def5.2]{5.2} are the covering families of a topology $T_C$
+on $C^{\widehat{\phantom{,}}}$ (one uses \hyperref[II.theo4.1]{4.1}). The
+covering families of the canonical topology on
+$C^{\widehat{\phantom{,}}}$ are the epimorphic families on
+$C^{\widehat{\phantom{,}}}$ (\hyperref[II.prop2.6]{2.6} and I 3.1). Since
+$\underline{a}$ commutes with inductive limits (\hyperref[II.theo4.1]{4.1}), the
+topology $T_C$ is finer than the canonical topology of
+$C^{\widehat{\phantom{,}}}$. Moreover the covering families of $C$
+are covering families of $T_C$ (\hyperref[II.prop5.1]{5.1}). If therefore
+$T'$ denotes the coarsest of the topologies of
+$C^{\widehat{\phantom{,}}}$ possessing properties a) and b), $T_C$
+is finer than $T'$. Let $(f_i:H_i\rightarrow K)$, $i\in I$,
+be a\pageoriginale covering family of $T_C$. Let us show that
+$(f_i,i\in I)$ is a covering family of $T'$. Let
+$s_i:H_i\rightarrow H=\amalg_i H_i$ be the canonical monomorphisms and
+$f=(f_i,i\in I):H=\amalg_i H_i\rightarrow K$ the morphism defined by
+the $f_i$. The family of the $s_i$ is covering for $T'$. To
+show that $(f_i,i\in I)$ is a covering family of $T'$, it
+therefore suffices to show, by virtue of axiom (T~2) of topologies,
+that the morphism $f:H\rightarrow K$ is covering for $T'$. There
+exists an epimorphic family of $C^{\widehat{\phantom{,}}}$,
+$u_{\lambda}:X_{\lambda}\rightarrow K$, $\lambda\in \Lambda$,
+$X_{\lambda}\in \ob C$ (\hyperrefext[I][I.prop3.4]{3.4}). To show that
+$f:H\rightarrow K$ is covering for $T'$, it therefore suffices, by virtue
+of axiom (T 2) of topologies, to show that for every
+$\lambda\in \Lambda$, the morphism $\pr_2:H\times_K
+X_{\lambda}\rightarrow X_{\lambda}$ is covering for $T'$. Let
+then $v_j:Y_j\rightarrow H\times_K X_{\lambda}$, $j\in J$, $Y_j\in
+\ob C$, be an epimorphic family of $C^{\widehat{\phantom{,}}}$. The
+family $(\pr_2\circ v_j, j\in J)$ is covering for $T_{C}$. It is
+therefore a covering family of $C$ (\hyperref[II.prop5.1]{5.1}). It is therefore a
+covering family of $T'$. Consequently the sieve generated by
+$\pr_2:H\times_K X\rightarrow X$ contains a covering sieve for % source misprint: X for X_\lambda (twice, here and in the last line of the proof)
+$T'$. It is therefore covering for $T'$ and consequently $\pr_2:H\times_K
+X\rightarrow X$ is covering, \cqfd
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 5.4.1}\etiquette[5.4.1]{II.rem5.4.1}
+The proof of \hyperref[II.prop5.4]{5.4} in fact shows that every
+topology $T'$ on $C^{\widehat{\phantom{,}}}$, finer than the
+canonical topology of $C^{\widehat{\phantom{,}}}$, is the coarsest
+of the topologies $T$ on $C^{\widehat{\phantom{,}}}$ which
+possess the following properties:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $T$ is finer than the canonical topology of
+  $C^{\widehat{\phantom{,}}}$.
+
+\item Every family covering for $T'$ of the form
+  $u_i:X_i\rightarrow X$, $i\in I$, where $X$ and the $X_i$ are
+  objects of $C$, is covering for $T$.
+\end{enumerate}
+\end{enonce*}
+
+In particular, every topology $T'$ on
+$C^{\widehat{\phantom{,}}}$, finer than the canonical topology,
+is uniquely determined by the families $u_i:X_i\rightarrow
+X$, $i\in I$, $X_i$ and $X$ objects of $C$, which are covering for
+$T'$.
+
+\begin{enonce*}[remark]{Remark 5.4.2}\etiquette[5.4.2]{II.rem5.4.2}
+One\pageoriginale can easily show that for every topology
+$T'$ on $C^{\widehat{\phantom{,}}}$, finer than the canonical
+topology, the set of families of morphisms $(X_i\rightarrow
+X)$, $i\in I$, of $C$ with the same target, which are covering for $T'$,
+is the set of covering families of a topology on $C$. Hence
+\hyperref[II.prop5.4]{5.4} and \hyperref[II.rem5.4.1]{5.4.1} make it possible to establish a
+one-to-one correspondence between the topologies on $C$ and the
+topologies on $C^{\widehat{\phantom{,}}}$ finer than the
+canonical topology.
+\end{enonce*}
+
+\setcounter{subsection}{5} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[5.5.0]{II.subsubsec5.5.0}
+Let $C$ be a small category. Denote by $\Caf$ the set of
+strictly full subcategories (every object isomorphic to an object
+of the subcategory is an object of the subcategory) of
+$C^{\widehat{\phantom{,}}}$ whose inclusion functor admits a
+left adjoint which commutes with finite projective limits.
+Denote also by $\Tt$ the set of topologies on $C$.
+Theorem \hyperref[II.theo3.4]{3.4} defines for us a map:
+$$
+\Phi:\Tt\longrightarrow \Caf{\quoi}.
+$$
+
+We shall define a map in the opposite direction. For this, one
+must associate to every element $\xymatrix{ e=i': C' \ar@<-4pt>[r]&
+\ar@<-2pt>[l]_(.35){a'} C^{\widehat{\phantom{,}}} }$, $\underline{a}'$
+left adjoint of $i'$) a topology $T_e$ on $C$. For every
+object $X$ of $C$, we shall define $J_e(X)$ as being
+the set of subobjects of $X$ whose inclusion morphism is
+transformed by $\underline{a}'$ into an isomorphism. One verifies
+immediately, with the help of the hypotheses made on $\underline{a}'$,
+that one thus defines a topology $T_e$ on $C$. One has therefore
+defined a map:
+$$
+\Psi:\Caf\longrightarrow \Tt{\quoi}.
+$$
+
+One then has the result (due to J. GIRAUD):
+
+\begin{enonce*}{Theorem 5.5}\etiquette[5.5]{II.theo5.5}
+The\pageoriginale map $\Phi$ is a bijection, and $\Psi$ is
+the inverse map.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The map $\Psi\circ \Phi$ is the identity. Indeed, this
+follows immediately from \hyperref[II.prop5.1]{5.1}. The map
+$\Phi\circ \Psi$ is the identity. Indeed, let ($\xymatrix{ i':
+C' \ar@<-4pt>[r]& \ar@<-2pt>[l]_(.35){{\underline{a}'}}
+C^{\widehat{\phantom{,}}} }$) be an element of $\Caf$, $T_e$ the
+topology which corresponds to it by $\Psi$, $C_e$ the category of
+sheaves for $T_e$. One then proves, using the
+definition of the topology $T_e$ and the definition of bicovering
+morphisms (\hyperref[II.def5.2]{5.2}), the equivalence of the following
+assertions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The morphism $u$ of $C^{\widehat{\phantom{,}}}$ is bicovering
+  for the topology $T_e$.
+
+\item The morphism $u$ of $C^{\widehat{\phantom{,}}}$ is transformed
+  by $\underline{a}'$ into an isomorphism,
+\end{enumerate}
+
+It is clear that $C'$ is a full subcategory of $C_e$. It
+therefore suffices to show that every sheaf $F$ for the topology $T_e$
+is an object of $C'$. But, by the above equivalence, the
+morphism $F\rightarrow i'\circ a'(F)$ is bicovering, and since its source
+and its target are sheaves, one deduces by
+\hyperref[II.prop5.3]{5.3} (ii) that $F\rightarrow i'\circ a'(F)$ is an
+isomorphism, \cqfd
+\end{enonce*}
+
+\section{Sheaves with values in a category}\etiquette[6]{II.sec6}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[6.0]{II.subsec6.0}
+Let $C$ and $D$ be two categories. A contravariant functor from
+$C$ to $D$, $F:C^{\circ}\rightarrow D$, is called a
+\emph{presheaf on $C$ with values in $D$.}
+
+\begin{enonce*}{Definition 6.1}\etiquette[6.1]{II.def6.1}
+Let $C$ be a site, $D$ a category. A presheaf
+$F:C^{\circ}\rightarrow D$ is called a \emph{sheaf on $C$ with
+values in} $D$ (or, more briefly, a sheaf with values in
+$D$) if for every object $S$ of $D$, the presheaf of sets:
+$$
+X\longmapsto \Hom_D(S,F(X))\quav X\in \ob(C)
+$$
+is a sheaf. The full subcategory of $\Hhom(C^{\circ},D)$
+formed by the sheaves on $C$ with values in $D$ will be denoted
+$\Hhom^{\sim}(C^{\circ},D)$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remarks 6.2}\etiquette[6.2]{II.rem6.2}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The\pageoriginale condition \hyperref[II.def6.1]{6.1} means that for
+  every object $X$
+  of $C$, every covering sieve $R$ of $X$, and every object $S$ of $D$,
+  one has an isomorphism (\hyperrefext[I][I.cor3.5]{3.5} and \hyperref[II.def2.1]{2.1}):
+$$
+\Hom_D(S,F(X))\xrightarrow{\sim}\varprojlim_{C/R}F(.){\quoi}.
+$$
+One thus recovers, when $D$ is the category of
+$𝒰$-sets, the definition of sheaves of sets
+(\loccit).
+
+\item Let $D'$ be a $𝒰$-category and $G:D\rightarrow D'$
+  a functor commuting with projective limits. The functor $G$
+  transforms, by composition, sheaves with values in $D$ into
+  sheaves with values in $D'$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[6.3.0]{II.subsubsec6.3.0}
+Let $\gamma$ be a species of algebraic structure defined by
+finite projective limits (\hyperrefext[I][I.cor2.9]{2.9}) and $𝒰-\gamma$ the
+category of $\gamma$-sets which belong to $𝒰$.
+Denote by $\esj:𝒰-\gamma\rightarrow 𝒰-\Ens$ the
+``underlying set'' functor. The functor $\esj$ commutes
+with projective limits and, consequently, by the preceding
+remark, defines by composition functors:
+\begin{align*}
+&\esj^{\widehat{\phantom{,}}} :
+\Hhom(C^{\circ},𝒰-\gamma)\longrightarrow
+C^{\widehat{\phantom{,}}}\\
+&\esj^{\widetilde{\phantom{,}}} :
+\Hhom^{\sim}(C^{\circ},𝒰-\gamma) \longrightarrow
+C^{\widetilde{\phantom{,}}}{\quoi}.
+\end{align*}
+
+The functor $\esj^{\widetilde{\phantom{,}}}$ is called the
+``underlying sheaf of sets'' functor. In fact, it
+factors canonically through the category
+$\gamma-\widetilde{C}$ of $\gamma$-objects of
+$C^{\widetilde{\phantom{,}}}$, and, denoting again by
+$\widetilde{\esj}$ the functor
+$$
+\Hhom^{\sim}(C^{\circ}, 𝒰-\gamma)\longrightarrow
+\gamma-\widetilde{C}
+$$
+thus obtained, one can state:
+
+\begin{enonce*}{Proposition 6.3.1}\etiquette[6.3.1]{II.prop6.3.1}
+The functor $\esj^{\widetilde{\phantom{,}}}$ establishes an
+equivalence of categories between the category of sheaves on
+$C$ with values in $𝒰-\gamma$, that of $\gamma$-objects of
+the category of sheaves of sets, and the category of
+$\gamma$-objects of the category of presheaves of sets
+whose underlying presheaf is a sheaf.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The\pageoriginale proof uses essentially (\hyperrefext[I][I.cor3.2]{3.2}) and
+the fact that a finite projective limit of sheaves in the
+category of presheaves is a sheaf (\hyperref[II.theo4.1]{4.1}).
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[6.3.2]{II.subsubsec6.3.2}
+The preceding proposition justifies the abuse of language which
+consists in identifying a sheaf with values in $𝒰-\gamma$
+and the corresponding $\gamma$-object in
+$C^{\widetilde{\phantom{,}}}$. We shall henceforth
+systematically make this abuse of language.
+
+We shall use the classical terminology: \emph{sheaves of
+  groups, sheaves of commutative groups} (which we shall
+  most often call \emph{abelian sheaves}), \emph{sheaves
+  of rings, sheaves of $A$-modules} \ldotsn
+
+\subsubsection{}\etiquette[6.3.3]{II.subsubsec6.3.3}
+We denote by
+$$
+C^{\widetilde{\phantom{,}}}_{\gamma}(\resp
+C^{\widehat{\phantom{,}}}_{\gamma})
+$$
+the category of $\gamma$-objects of $C^{\widetilde{\phantom{,}}}$
+(\resp of $C^{\widehat{\phantom{,}}}$). When $\gamma$ is
+the species of structure ``$A$-module'', one also writes
+$C^{\widetilde{\phantom{,}}}_{A}$, or simply
+$\widetilde{C}_{\ab}$ when $A=\ZZ$.
+
+Suppose that $C$ is a $𝒰$-site. The ``associated
+sheaf'' functor is left exact (\hyperref[II.theo4.1]{4.1}) and consequently:
+
+\begin{enonce*}{Proposition 6.4}\etiquette[6.4]{II.prop6.4}
+The inclusion functor
+$i_{\gamma}:C^{\widetilde{\phantom{,}}}_{\gamma}\rightarrow
+C^{\widehat{\phantom{,}}}_{\gamma}$ admits a left adjoint
+$a_{\gamma}$ which is left exact, \ie one has an isomorphism:
+$$
+\Hom_{C^{\widetilde{\phantom{,}}}_{\gamma}}(a_{\gamma},\;)\xrightarrow{\sim}\Hom_{C^{\widehat{\phantom{,}}}_{\gamma}}(\;,i_{\gamma}){\quoi}.
+$$
+
+Let $X$ be an object of $C^{\widehat{\phantom{,}}}_{\gamma}$. The
+sheaf of sets underlying $a_{\gamma}(X)$ is canonically
+isomorphic to the sheaf of sets associated to the presheaf
+of sets underlying $X$. The morphism of presheaves
+of sets underlying the adjunction morphism $\id\rightarrow
+i_{\gamma} a_{\gamma}$ is identified with the adjunction morphism
+applied to the underlying presheaf of sets.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.5}\etiquette[6.5]{II.prop6.5}
+Suppose\pageoriginale that the functor
+$\esj:\gamma-𝒰\rightarrow 𝒰-\Ens$ admits a left
+adjoint\footnote[1]{One proves that such an adjoint always
+  exists [C.F.]: free group, free abelian group, free
+  $A$-module \ldotsn}:
+$$
+\Hom_{𝒰-\Ens}(.,\esj(.))\xrightarrow{\sim}\Hom_{\gamma-𝒰}(\Lib(.),.){\quoi}.
+$$
+
+The functor
+$\esj^{\widetilde{\phantom{,}}}:C^{\widetilde{\phantom{,}}}_{\gamma}\rightarrow
+C^{\widetilde{\phantom{,}}}$ (\resp
+$\esj^{\widehat{\phantom{,}}}:C^{\widehat{\phantom{,}}}_{\gamma}\rightarrow
+C^{\widehat{\phantom{,}}}$) admits a left adjoint
+$\Lib^{\widetilde{\phantom{,}}}$ (\resp
+$\Lib^{\widehat{\phantom{,}}}$) and one has a canonical isomorphism
+$$
+\Lib^{\widetilde{\phantom{,}}}=a_{\gamma}\Lib^{\widehat{\phantom{,}}}
+i{\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The proof is formal and is left to the reader.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 6.6}\etiquette[6.6]{II.cor6.6}
+Let $(X_i)$, $i\in I$, be a generating family of
+$C^{\widetilde{\phantom{,}}}$ (\hyperref[II.subsec4.9]{4.9}). Then the family
+$\Lib^{\widetilde{\phantom{,}}}(X_i)$ is a generating
+family of $C^{\widetilde{\phantom{,}}}_{\gamma}$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The proof is formal once one has remarked that the functor
+$\esj^{\widetilde{\phantom{,}}}$ commutes with projective limits and
+that it is conservative ($\esj^{\widetilde{\phantom{,}}}(u)$ is an
+isomorphism $\Leftrightarrow$ $u$ is an isomorphism).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.7}\etiquette[6.7]{II.prop6.7}
+Let $A$ be a $𝒰$-sheaf of rings, or else a small
+ring, $C^{\widetilde{\phantom{,}}}_A$ (\resp
+$C^{\widehat{\phantom{,}}}_A$) the category of sheaves (\resp
+of presheaves) of unitary $A$-modules
+$(\hyperref[II.subsubsec6.3.3]{6.3.3})$ on a $𝒰$-site $C$. Then
+$C^{\widetilde{\phantom{,}}}_A$ is an abelian
+$𝒰$-category satisfying the axioms {\rm (AB 5)} (``existence of
+left exact filtered inductive limits'') and {\rm (AB
+  3)$^{\ast}$} (``existence of infinite products'') of
+{\rm[\textsc{Tohoku}]}. It possesses a family of generators
+indexed by an element of $𝒰$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It is clear that the category $C^{\widehat{\phantom{,}}}_A$ is an
+abelian category satisfying the axioms (AB 3), (AB 4), and (AB 5)
+(\hyperrefext[I][I.prop2.8]{2.8} and \hyperrefext[I][I.cor3.3]{3.3}). One then
+deduces\pageoriginale from \hyperref[II.prop6.4]{6.4} that the category $C^{\widetilde{\phantom{,}}}_A$
+is an additive category in which kernels and cokernels are
+representable. More precisely, let $i_A$ and $a_A$ be the
+inclusion functor into the presheaves and the associated sheaf functor, and
+$u:X\rightarrow Y$ a morphism of $C^{\widetilde{\phantom{,}}}_A$.
+The functor $a_A$ is left exact and commutes with inductive
+limits. The functor $i_A$ commutes with projective limits.
+Consequently the functor $i_A a_A:C^{\widehat{\phantom{,}}}\rightarrow % source misprint: C^{\widehat{\phantom{,}}} for C^{\widehat{\phantom{,}}}_A (source of i_A a_A)
+C^{\widehat{\phantom{,}}}_A$ is a left exact additive functor.
+One deduces from this canonical isomorphisms:
+\begin{gather*} % source misprint: i_a for i_A in ($\ast$), (${\ast}{\ast}$) and (${\ast}{\ast}{\ast}$)
+i_a(\Ker(u))\xrightarrow{\sim} \Ker(i_A(u)){\quoi},\tag{$\ast$}\\
+\coker(u)\xrightarrow{\sim} a_A \coker
+(i_a(u)){\quoi}.\tag{${\ast}{\ast}$}
+\end{gather*}
+One consequently has a canonical isomorphism:
+\begin{equation}\coim(u)\xrightarrow{\sim} a_A \coim (i_a (u)){\quoi}.
+\tag{${\ast}{\ast}{\ast}$}
+\end{equation}
+Let us show that the canonical morphism $\coim(u)\rightarrow \im(u)$ is
+an isomorphism. For this, it suffices to show, by (*), that
+the sequence:
+$$
+0\longrightarrow i_A(\coim(u))\longrightarrow i_A(Y)\longrightarrow
+i_A(\coker(u))
+$$
+is exact. Using the isomorphisms $({\ast}{\ast})$ and
+$({\ast}{\ast}{\ast})$ and remarking that $a_A i_A(Y)$ is isomorphic
+to $Y$, one sees that this sequence is isomorphic to the sequence:
+$$
+0\longrightarrow i_A a_A(\coim(i_A(u))\longrightarrow i_A a_A i_A
+(Y)\longrightarrow i_A a_A (\coker(i_A (u)){\quoi},
+$$
+which is none other than the transform by the functor $i_Aa_A$ of the
+sequence:
+$$
+0\longrightarrow \coim(i_A (u))\longrightarrow i_A(Y)\longrightarrow
+\coker (i_A(u)){\quoi}.
+$$
+Now, this sequence is exact and the functor $i_Aa_A$ is left
+exact. The category $C^{\widetilde{\phantom{,}}}_A$ is therefore an
+abelian category. The functor
+$a_A:C^{\widehat{\phantom{,}}}_A\rightarrow
+C^{\widetilde{\phantom{,}}}_A$\pageoriginale is left exact and
+commutes with arbitrary inductive limits. Consequently it is
+additive, exact and commutes with inductive limits. Since the category
+$C^{\widehat{\phantom{,}}}_A$ satisfies axiom (AB 5), so does
+the category $C^{\widetilde{\phantom{,}}}_A$. Finally
+it is clear that in the category
+$C^{\widetilde{\phantom{,}}}_A$, products indexed by an
+element of $𝒰$ are representable and, consequently, that
+axiom (AB 3)$^{\ast}$ is satisfied, which completes the
+proof of the first assertion.
+\end{enonce*}
+
+For every ring $A$ which is an element of $𝒰$, the functor:
+$$
+\esj:𝒰-A-\mbox{module}\longrightarrow 𝒰-\Ens
+$$
+admits a left adjoint $X_A$ (free $A$-module generated). It
+therefore suffices to apply \hyperref[II.prop4.10]{4.10} and \hyperref[II.cor6.6]{6.6} in order to
+complete the proof.
+
+\begin{enonce*}[remark]{Notation 6.8}\etiquette[6.8]{II.not6.8}
+Let $H$ be a sheaf of sets. The sheaf of $A$-modules
+associated to the presheaf (\cf notation \hyperref[II.prop6.5]{6.5})
+$$
+X\longmapsto \Lib_A H(X)\qquad X\in \ob C
+$$
+is denoted $A_H$. When $H=\underline{a}(X)$ (sheaf associated to the
+presheaf represented by $X$) one sometimes writes simply
+$A_X$ (by abuse of notation). The proof of \hyperref[II.prop6.7]{6.7}
+shows that the family of sheaves of $A$-modules $𝒜_X$, % source misprint: 𝒜_X for A_X
+$(X\in \ob(C))$, is a generating family, indexed by an
+element of $𝒰$, of the category of sheaves of
+$A$-modules.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 6.9}\etiquette[6.9]{II.rem6.9}
+By [\textsc{Tôhoku}], \hyperref[II.prop6.7]{6.7} shows that the category
+$C^{\widetilde{\phantom{,}}}_A$, when $A$ is an element of
+$𝒰$, possesses enough injectives. One knows, moreover,
+that infinite products are not necessarily
+exact in $C^{\widetilde{\phantom{,}}}_A$, and, consequently, that the
+category $C^{\widetilde{\phantom{,}}}_A$ does not have, in general,
+enough projectives [\textsc{Roos}].
+\end{enonce*}
+
+\begin{thebibliography}{99}
+\bibitem{1} M. \textsc{Artin};\pageoriginale Grothendieck's topologies.
+
+\bibitem{2} M. \textsc{Demazure}: Séminaire de Géométrie Algébrique III,
+  Exposé IV
+
+Lecteur Notes. Springer-Verlag. % source misprint: "Lecteur Notes" for "Lecture Notes"
+
+\bibitem{3} A. \textsc{Grothendieck}: Sur quelques points d'AIgèbre % source misprint: "AIgèbre" (capital I) for "Algèbre"
+Homologique.
+
+ Tohoku Math. Journal.
+
+\bibitem{4} J.E. \textsc{Roos}: CR
+\end{thebibliography}

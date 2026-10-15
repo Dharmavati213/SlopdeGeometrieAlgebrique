@@ -1,0 +1,306 @@
+\begin{enonce*}{Lemma 9.13.1}\etiquette[9.13.1]{I.lem9.13.1}
+Let $J$ be a filtered category, $c$ and $\Pi$ two cardinals such
+that $c\geq \Sup(\card  F\ell\,  J,\Pi)$, and such that $\card
+\Hom(j,J')\leq \Pi_\circ$ for every pair of objects $j$, $j'$ of % source misprint: \Hom(j,J') for \Hom(j,j')
+$J$. Let $I$ be the set of filtered full subcategories $i$
+of $J$ such that $\card \ob i\leq \Pi$. Then, ordered by
+inclusion, $I$ is large compared to $\Pi$, and one has $\card I\leq
+c^{\Pi}$.
+\end{enonce*}
+
+This completes the proof of \hyperref[I.prop9.13]{9.13}.
+
+\begin{enonce*}[remark]{Remark 9.13.2}\etiquette[9.13.2]{I.rem9.13.2}
+A\pageoriginale slight additional effort should make it possible to
+replace in \hyperref[I.prop9.13]{9.13} the hypothesis that $E$ is stable under
+small filtered inductive limits by the hypothesis that $E$
+satisfies $L$ (\hyperref[I.def9.1]{9.1}), if one assumes $E$ stable under
+small sums, or that in $E$ every epimorphic \emph{family}
+is universal epimorphic. One must then, in the proof
+of c), choose $\Pi_\circ$ such that $E$ satisfies $L_{\Pi_\circ}$,
+and restrict oneself to the full subcategories $i$ of $C_{/X}$ which are
+not only filtered, but such that the preordered set $\ob
+i$ is large compared to $\Pi_\circ$. Using 8. and the hypothesis that
+$E$ satisfies $L_{\Pi_\circ}$, one then finds that the $X_i$
+exist, and one should conclude by a suitable variant of
+\hyperref[I.lem9.13.1]{9.13.1}, which the writer has not checked.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 9.14}\etiquette[9.14]{I.prop9.14}
+Let $f:E\rightarrow F$ be an accessible functor (\hyperref[I.def9.2]{9.2}) between two
+categories endowed with cardinal filtrations
+$(\Filt^{\Pi}(E))_{\Pi\geq\Pi_\circ}$ and
+$(\Filt^{\Pi}(F))_{\Pi\geq\Pi'_\circ}$. Then there exists a cardinal
+$\Pi_1\geq \Sup(\Pi_\circ, \Pi'_\circ)$ such that for every cardinal
+$\Pi\geq \Pi_1$, one has
+\begin{equation}
+f(\Filt^{\Pi}(E))\subset \Filt^{\Pi^{\Pi'}}(F){\quoi}.\tag{9.14.1} % source misprint: \Pi^{\Pi'} for \Pi^{\Pi_1}
+\end{equation}
+In particular, if one has $\Pi=2^c$ with $c\geq \Pi_1$, whence
+$\Pi^{\Pi_1}=2^{c\Pi_1}=2^c=\Pi$, one has
+\begin{equation}
+f(\Filt^{\Pi}(E))\subset \Filt^{\Pi}(F){\quoi}.\tag{9.14.2}
+\end{equation}
+\end{enonce*}
+
+Let us point out right away the following
+
+\begin{enonce*}{Corollary 9.15}\etiquette[9.15]{I.cor9.15}
+Let\pageoriginale $E$ be a category, endowed with two cardinal
+filtrations $(\Filt^{\Pi}(E))_{\Pi\geq\Pi_\circ}$ and
+$({\Filt'}^{\Pi}(E))_{\Pi\geq \Pi'_\circ}$. Then there exists a cardinal $\Pi_1\geq \Sup(\Pi_\circ,
+\Pi'_\circ)$ such that, for every cardinal $c\geq\Pi_1$, setting
+$\Pi=2^c$, one has $\Filt^{\Pi}(E)={\Filt'}^{\Pi}(E)$.
+\end{enonce*}
+
+\noindent \emph{Proof of} 9.14. Let $c$ be a cardinal such that
+$c\geq\Sup(\Pi_\circ, \Pi'_\circ)$, and such that $f$ is
+$c$-admissible. Let on the other hand $\Pi_1\geq c$ be such that one has
+\begin{equation}
+f(\Filt^c(E))\subset \Filt^{\Pi_1}(F){\quoi}.\tag{$\ast$}
+\end{equation}
+Such a $\Pi_1$ exists, thanks to the fact that $\Filt^c(E)$ is
+equivalent to a small category (9.12 a)), hence $f(\Filt^c(E))$
+is as well, so that one can apply 9.12.1 to the objects of
+the latter to find a $\Filt^{\Pi}(F)$ which contains them
+all (taking into account that the $\Filt^{\Pi}(F)$ are full
+subcategories). So let $\Pi\geq \Pi_1$, and $X\in \ob \Filt^{\Pi}(E)$;
+let us prove that $f(X)\in \Filt^{\Pi^{\Pi_1}}(F)$. Indeed, let us write
+$$
+X=\varinjlim_I X_i{\quoi},
+$$
+with the $X_i\in \ob \Filt^c(E)$, $I$ large compared to $c$, $\card I\leq
+\Pi^c\leq \Pi^{\Pi^1}$ (\hyperref[I.def9.12]{9.12}c)). Since $f$ is $c$-admissible, $I$ % source misprint: \Pi^{\Pi^1} for \Pi^{\Pi_1}
+large compared to $c$, one has
+$$
+f(X)\simeq \varinjlim_I f(X_i){\quoi},
+$$
+and since $\card I\leq \Pi^{\Pi_1}$ and $f(X_i)\in \ob
+\Filt^{\Pi_1}(F)\subset \ob \Filt^{\Pi^{\Pi_1}}(F)$ by $(\ast)$, one
+has $f(X)\in \Filt^{\Pi^{\Pi_1}}(F)$ by \hyperref[I.def9.12]{9.12} b), \cqfd
+
+\setcounter{subsection}{15} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[9.15.1]{I.sec9.15.1}
+The notion of cardinal filtration \hyperref[I.def9.12]{9.12} is of hardly any
+interest except when the objects of $E$ are accessible. Let us point out
+that it follows from \hyperref[I.prop9.11]{9.11} that this condition is satisfied
+when, in addition to the hypotheses of\pageoriginale \hyperref[I.prop9.13]{9.13},
+one assumes that the functor $\Ker$ on the category of double
+arrows of $E$ is accessible. Let us point out on the other hand:
+
+\begin{enonce*}{Proposition 9.16}\etiquette[9.16]{I.prop9.16}
+Let $E$ be a category endowed with a cardinal filtration
+$(\Filt^{\Pi}(E))_{\Pi\geq\Pi_\circ}$. Suppose that the elements of
+$\Filt^{\Pi_\circ}(E)$ are accessible objects of $E$; then
+there exists a cardinal $\Pi_1\geq\Pi_\circ$ in $𝒰$ such that
+the objects of $\Filt^{\Pi_\circ}(E)$ are $\Pi_1$-accessible; if
+$\Pi_1$ is chosen in this way, then for every cardinal $\Pi\geq \Pi_1$,
+one has (with the notation of \hyperref[I.sec9.3.1]{9.3.1}):
+\begin{equation}
+E_{\Pi}\subset \Filt^{\Pi}(E)\subset
+E_{(\Pi^{\Pi_\circ})}{\quoi}.\tag{9.16.1}
+\end{equation}
+\end{enonce*}
+
+The existence of $\Pi_1$ follows immediately from the fact that
+$\Filt^{\Pi_\circ}(E)$ is equivalent to a small
+category (\hyperref[I.def9.12]{9.12}a)). Now let $\Pi\geq \Pi_1$. If $X$
+is in $\Filt^{\Pi}(E)$,
+writing $X\simeq \varinjlim_I X_i$ with $\card I\leq
+\Pi^{\Pi_\circ}$, $X_i\in \ob \Filt^{\Pi_\circ}(E)$ for every $i$
+(\hyperref[I.def9.12]{9.12}c)), it then follows from \hyperref[I.cor9.9]{9.9} that $X$ is
+$\Pi^{\Pi_\circ}$-accessible, whence the second inclusion (9.16.1).
+Suppose that $X$ is $\Pi$-accessible, and let us write $X\simeq
+\varinjlim_I X_i$, with $I$ large compared to $\Pi$ and the $X_i\in \ob
+\Filt^{\Pi}(E)$ (\hyperref[I.def9.12]{9.12}c)). By the hypothesis on $X$, the given
+isomorphism $X\xrightarrow{\sim} \varinjlim_I X_i$ factors through one of the
+$X_i$, hence $X$ is isomorphic to a direct factor of this $X_i$. One
+concludes that $X\in \ob \Filt^{\Pi}(E)$, hence the first inclusion
+(9.16.1), thanks to the
+
+\begin{enonce*}{Lemma 9.16.2}\etiquette[9.16.2]{I.lem9.16.2}
+Every object of $E$ which is a direct factor of an object of
+$\Filt^{\Pi}(E)$ is in $\Filt^{\Pi}(E)$.
+\end{enonce*}
+
+Indeed, if $X$ is the image of a projector $p$ in the object $Y$ of
+$E$ (\ie of an endomorphism $p$ such that $p^2=p$), and if $I$ is a
+filtered ordered\pageoriginale set, $X$ is the inductive limit
+of the filtered inductive system $(Y_i)_{i\in I}$ defined by $Y_i=Y$
+for every $i\in I$, $p:Y_i\rightarrow Y_j$ if $i<j$. Taking $I$
+large compared to $\Pi_\circ$ and $\card I\leq \Pi$, one therefore sees that if
+$Y\in \Filt^{\Pi}(E)$, the same holds for $X$ by virtue of
+\hyperref[I.def9.12]{9.12} b).
+
+\begin{enonce*}{Corollary 9.17}\etiquette[9.17]{I.cor9.17}
+Under the conditions of \hyperref[I.prop9.16]{9.16}, for every cardinal $c\geq
+\Pi_1$, setting $\Pi=2^c$, $\Filt^{\Pi}(E)$ is identical to the
+strictly full subcategory of $E_{\Pi}$ of $E$ formed by the % source misprint: "of $E_{\Pi}$ of $E$" for "$E_{\Pi}$ of $E$"
+$\Pi$-accessible objects.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 9.18}\etiquette[9.18]{I.cor9.18}
+Let $E$ be a category satisfying the condition $L_{\Pi}$
+(\hyperref[I.def9.1]{9.1}), where $\Pi$ is a cardinal, and $C$ a
+full subcategory
+of $E$. Denote by $\Ind(C)_{\Pi}$ the full subcategory of
+the category $\Ind(C)$ of ind-objects of $C$ (\hyperref[I.sec8.2]{8.2})
+formed by the
+ind-objects of the form $(X_i)_{i\in I}$, where $I$ is an ordered
+set large compared to $\Pi$. Consider the canonical functor
+\begin{equation}
+(X_i)_{i\in I}\longmapsto \varinjlim_I
+X_i:\Ind(C)_{\Pi}\longrightarrow E{\quoi}.\tag{9.18.1}
+\end{equation}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For this functor to be fully faithful, it is necessary and
+sufficient that every object $X$ of $C$ be a $\Pi$-accessible object
+(\hyperref[I.def9.3]{9.3}) of $E$.
+
+\item Let us place ourselves under the conditions of \hyperref[I.cor9.17]{9.17}, in particular
+$\Pi=2^c$, and take $C=\Filt^{\Pi}(E)$. Then the functor (9.18.1)
+is an equivalence of categories.
+\end{enumerate}
+\end{enonce*}
+
+Assertion a) is an immediate generalization of \hyperref[I.prop8.7.5]{8.7.5}
+a), and is proved in the same way. Then b) follows from
+\hyperref[I.cor9.17]{9.17} and from condition \hyperref[I.def9.12]{9.12} c) of
+cardinal filtrations, which implies that the functor under consideration is
+essentially surjective.
+
+\begin{enonce*}{Corollary 9.19}\etiquette[9.19]{I.cor9.19}
+Under\pageoriginale the conditions of \hyperref[I.cor9.17]{9.17}, let
+$C=\Filt^{\Pi}(E)$, $F$ a $𝒰$-category, and consider the
+functor
+\begin{equation}
+\Hhom(E,F)_{\Pi}\longrightarrow \Hhom(C,F)\tag{9.19.1}
+\end{equation}
+induced by the ``restriction to $C$'' functor $f\mapsto f| C$), % source misprint: unmatched closing parenthesis
+where the source of (9.19.1) is the category of
+$\Pi$-accessible functors from $E$ to $F$ (\hyperref[I.def9.2]{9.2}). The
+preceding functor is
+fully faithful. If $F$ satisfies the condition $L_{\Pi}$
+(\hyperref[I.def9.1]{9.1}), then the functor (9.19.1) is an equivalence of
+categories.
+\end{enonce*}
+
+The first assertion is proved like \hyperref[I.prop7.8]{7.8}, using
+\hyperref[I.cor9.18]{9.18} b). The second is obtained by constructing a
+quasi-inverse functor of (9.19.1), by associating to every
+functor $f:C\rightarrow F$ the functor $(X_i)_{i\in I}\rightarrow
+\varinjlim_i f(X_i)$ from $\Ind(E_{\Pi})$ to $F$, and by using
+\hyperref[I.cor9.18]{9.18} b) to deduce from it a functor $\bar{f}:E\rightarrow
+F$. Everything comes down to
+showing that the latter is $\Pi$-accessible. Now this is proved like the
+analogous assertion \hyperref[I.prop8.7.3]{8.7.3}.
+
+\begin{enonce*}{Corollary 9.20}\etiquette[9.20]{I.cor9.20}
+Let $E$ be a category admitting a cardinal filtration and such
+that every object of $E$ is accessible (\cf \hyperref[I.prop9.16]{9.16}), and $F$
+a category. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $\Hhom(E,F)_{acc}$ of accessible functors
+from $E$ to $F$ (\hyperref[I.def9.2]{9.2}) is a
+$𝒰$-category. ({\rm NB} recall
+(\hyperref[I.sec9.0]{9.0}) that the given categories $E$, $F$
+are assumed to
+be $𝒰$-categories.)
+
+\item Suppose that $F$ is stable under small filtered inductive
+limits. For every full subcategory $C$ of $E$ equivalent
+to a small category, with inclusion functor $i:C\rightarrow E$,
+consider the corresponding functor
+$$
+i_{!}:\Hhom(C,F)\longrightarrow \Hhom(E,F)
+$$
+$(5.1)$.\pageoriginale For a functor $f:E\rightarrow F$ to be
+accessible, it is necessary and sufficient that there exist a small
+subcategory $C$ of $E$ such that $f$ is in the
+essential image of the preceding functor $i_{!}$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item It suffices to prove that for every cardinal $\Pi$ such that $E$
+satisfies $L_{\Pi}$, the full subcategory $\Hhom(E,F)_{\Pi}$ of
+$\Hhom(E,F)_{acc}$ is a $𝒰$-category. It obviously suffices
+to check this for the cardinals of the form $2^c$, with
+$c$ large enough. But then this follows from \hyperref[I.cor9.19]{9.19}, since
+($C=\Filt^{\Pi}(E)$ being essentially small) $\Hhom(C,F)$ is
+obviously a $𝒰$-category.
+
+\item By transitivity of the formation of the functors $i_{!}$, one
+can in the statement restrict oneself to the subcategories $C$ of the form
+$\Filt^{\Pi}(E)$, where $\Pi$ is as in \hyperref[I.cor9.17]{9.17}. One then sees
+easily that the composite functor $\Hhom(\Filt^{\Pi}(E),F)\rightarrow
+\Hhom(E,F)_{\Pi}\rightarrow \Hhom(E,F)$, where the first arrow is
+quasi-inverse to (9.19.1), and the second is the inclusion, is none
+other than the functor $i_{!}$, up to isomorphism. Hence assertion
+b) follows from \hyperref[I.cor9.19]{9.19}.
+\end{enumerate}
+
+\begin{enonce*}[remark]{*Exercise 9.20.1}\etiquette[9.20.1]{I.exer9.20.1}
+(The present exercise uses the notions of site and of topos,
+developed in Exposés II and IV.) Let $E$ be a
+$𝒰$-topos, $𝒱$ a universe such that $𝒰\in
+𝒱$, $C$ a small generating full subcategory of the
+$𝒰$-topos $E$, $\Pi_\circ\in 𝒰$ an infinite cardinal
+such that $\Pi_\circ\in \card F\ell\,  C$. For every cardinal $\Pi\geq % source misprint: \Pi_\circ\in \card F\ell\, C for \Pi_\circ\geq \card F\ell\, C
+\Pi_\circ$, $\Pi\in 𝒰$, let $\Filt^{\Pi}(E)$ be the
+strictly full subcategory of $E$ formed by the objects $X$ such that
+there exists a strict epimorphic family\pageoriginale
+$(X_i\rightarrow X)_{i\in I}$ with target $X$, such that $\card I\leq
+\Pi$ and $X_i\in \Ob C$ for every $i\in I$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that $(\Filt^{\Pi}(E))_{\Pi\geq \Pi_\circ}$ is a
+cardinal filtration of the $𝒰$-category $E$, and that one can
+choose $\Pi_\circ$ such that for every $\Pi\geq \Pi_\circ$, one has
+the inclusions
+$$
+E_{\Pi}\subset \Filt^{\Pi}(E)\subset E_{\Pi^{\Pi_\circ}}{\quoi},
+$$
+where for every cardinal $c$, $E_c$ denotes the strictly full
+subcategory of $E$ formed by the $c$-accessible objects.
+
+\item Choosing a cardinal $\Pi\geq \Pi_\circ$ such that
+$\Pi=\Pi^{\Pi_\circ}$ (for example $\Pi$ of the form $2^c$, with
+$c>\Pi_\circ$), and setting $C=\Filt^{\Pi}(E)$, show that one has an
+equivalence of categories
+$$
+\Ind(C)_{\Pi}\xrightarrow{\approx} E{\quoi},
+$$
+(notation $\Ind(C)_{\Pi}$ of \hyperref[I.cor9.18]{9.18}).
+
+\item Keep the notation of b), and let $𝒱$ be a universe such
+that $𝒰\subset 𝒱$, $E^{\sim{\phantom{,}}}_{\underline{V}}$ the $𝒱$-topos of
+$𝒱$-sheaves on the site $E$ (endowed with its canonical
+topology). Denote by $\Ind(C,𝒱)_{\Pi}$ the category of
+$𝒱\text{-}\Ind$-objects of $C$ indexed by preordered sets of
+indices \emph{large compared to} $\Pi$. Show that one has
+an equivalence of categories
+$$
+\Ind(C,𝒱)_{\Pi}\xrightarrow{\approx}E^{\tilde{\phantom{,}}}_{𝒱}{\quoi}.
+$$
+
+\item Let $c\in 𝒱$ be a cardinal, $\Ind(E,𝒱)'_c$ the
+full subcategory of $\Ind(E,𝒱)$ formed by the
+$𝒱$-ind-objects of $E$ indexed by a preordered set which
+is large compared to every cardinal $<c$. Taking $c=\card 𝒰$,
+show\pageoriginale that one has an equivalence of categories
+$$
+\displaylines{\hfill \Ind(E,𝒱)'_{c}\xrightarrow{\approx}E^{\tilde{\phantom{,}}}_{𝒱}{\quoi}.\hfill{\llap{\textbf{*}}}}
+$$
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{20}

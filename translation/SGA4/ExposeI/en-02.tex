@@ -1,0 +1,762 @@
+\section{Exactness properties of the category of presheaves}\etiquette[3]{I.sec3}
+
+Let $C$ be a $𝒰$-category, and $\widehat{C}$ the
+category of presheaves on $C$. The exactness properties of
+$\widehat{C}$ are all deduced from the following
+proposition:
+
+\begin{enonce*}{Proposition 3.1}\etiquette[3.1]{I.prop3.1}
+$𝒰$-projective and inductive limits in
+$\widehat{C}$ are representable. For every object $X$
+of $C$, the functor on $\widehat{C}$:
+$$
+F\longmapsto F(X)\qquad F\in \widehat{C}
+$$
+commutes with inductive and projective limits.
+
+In other words, ``inductive and projective limits in
+$\widehat{C}$ are computed argument by argument''.
+Let us cite a few corollaries.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.2}\etiquette[3.2]{I.cor3.2}
+Let $\gamma$ be an algebraic structure defined by finite projective
+limits. The category of contravariant functors with
+values in $𝒰$-$\gamma$ is equivalent to the category of
+$\gamma$-objects of $\widehat{C}$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.3}\etiquette[3.3]{I.cor3.3}
+A morphism of $\widehat{C}$ which is both a
+monomorphism and an epimorphism is an isomorphism. A morphism
+of $\widehat{C}$ factors uniquely as an
+epimorphism followed by a monomorphism. The inductive limits in
+$\widehat{C}$ which are representable are
+universal. Filtered $𝒰$-inductive limits in
+$\widehat{C}$ commute with finite projective
+limits. The canonical functor $C\rightarrow
+\widehat{C}$ commutes with representable projective
+limits.
+\end{enonce*}
+
+More\pageoriginale generally one can say that the category
+$\widehat{C}$ inherits all the properties of the
+category of $𝒰$-sets that involve inductive and projective
+limits.
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[3.4.0]{I.sec3.4.0}
+Let $F$ be an object of $\widehat{C}$. One denotes by
+$C/F$ the following category: The objects of $C/F$ are the pairs
+consisting of an object $X$ of $C$ and a morphism $u$ from $X$ to $F$.
+Let $(X,u)$ and $(Y,v)$ be two objects. A morphism from $(X,u)$ to
+$(Y,v)$ is a morphism $g$ from $X$ to $Y$ such that the diagram
+below is commutative:
+\[
+\xymatrix@=1.25cm{
+X \ar[rr]^{g}\ar[rd]_{u}&   & Y\ar[ld]^{v}\\
+            & F &.
+}
+\]
+
+\begin{enonce*}{Proposition 3.4}\etiquette[3.4]{I.prop3.4}
+With the notations of $(3.4.0)$, the source functor $C/F\rightarrow
+\widehat{C}$ admits a representable inductive limit
+in $\widehat{C}$. The canonical morphism:
+$$
+\mathop{\underrightarrow{\text{\rm lim source}}}_{C/F}\;
+(.)\longrightarrow F
+$$
+is an isomorphism.
+\end{enonce*}
+
+
+\begin{enonce*}{Corollary 3.5}\etiquette[3.5]{I.cor3.5}
+Let $F$ and $H$ be two objects of $\widehat{C}$. There
+exists a canonical isomorphism:
+$$
+\Hom(F,H)\xrightarrow{\sim}\varprojlim_{(X,u)\in \ob(C/F)}
+H(X){\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The corollary follows immediately from \hyperref[I.prop3.4]{3.4}
+and from \hyperref[I.def1.2]{1.2}.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.6}\etiquette[3.6]{I.prop3.6}
+Let\pageoriginale $C$ be a $𝒰$-category, $𝒱$ a
+universe containing $𝒰$, and
+$\nobreak{i:\widehat{C}_{𝒰}\rightarrow
+\widehat{C}_{𝒱}}$ the natural injection
+functor of the corresponding categories of presheaves $(1.3)$. The
+functor $i$ commutes with inductive and projective limits. Moreover,
+for every object $F$ of $\widehat{C}_{𝒰}$, every
+subobject of $i(F)$ is isomorphic to the image under $i$ of a unique
+subobject of $F$ (so that one obtains a bijection of
+the set of subobjects of $F$ with the set of subobjects of
+$i(F)$).
+\end{enonce*}
+
+\section{Sieves}\etiquette[4]{I.sec4}
+
+\begin{enonce*}{Definition 4.1}\etiquette[4.1]{I.def4.1}
+Let $C$ be a category. One calls a sieve of the category $C$ a
+full subcategory $D$ of $C$ having the following property:
+every object of $C$ such that there exists a morphism from this object to an
+object of $D$ is in $D$. Let $X$ be an object of $C$; one calls (by
+abuse of language) sieves of $X$ the sieves of the category $C/X$.
+\end{enonce*}
+
+Let $𝒰$ be a universe such that $C$ is a
+$𝒰$-category. Let $\widehat{C}$ be the corresponding category
+of presheaves. To every sieve of $X$ one associates a
+subobject of $X$ in $\widehat{C}$ in the following
+way: to every object $Y$ of $C$, one assigns the set
+of morphisms $f:Y\rightarrow X$ such that the object $(Y,f)$
+belongs to the sieve.
+
+\begin{enonce*}{Proposition 4.2}\etiquette[4.2]{I.prop4.2}
+The map defined above establishes a
+bijection between the set of sieves of $X$ and the set of
+subobjects of $X$ in $\widehat{C}$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Let us only show what the inverse map is. To every
+subfunctor $R$ of $X$ one associates the category $C/R$ of objects of
+$C$ over $R$ (\hyperref[I.prop3.4]{3.4}). One verifies
+immediately that $C/R$ is a sieve of $X$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 4.2.1}\etiquette[4.2.1]{I.rem4.2.1}
+One\pageoriginale sees in the same way that the sieves of $C$ are in
+canonical one-to-one correspondence with the set of
+subfunctors of the ``final functor'' on $C$ (``final'' object of $\widehat{C}$).
+\end{enonce*}
+
+\setcounter{subsection}{2}
+\subsection{}\etiquette[4.3]{I.sec4.3}
+Let $C$ be a $𝒰$-category. By abuse of language we
+shall also call sieves of $X$ the subobjects of $X$ in the
+category $\widehat{C}$. This abuse of language allows us,
+for every presheaf $F$ and every sieve $R$ of $X$, to
+define $\Hom_{\widehat{C}}(R,F)$ as being
+the set of
+morphisms of the functor $R$ into $F$. Moreover, one has a canonical
+isomorphism functorial in $F$ (3.5):
+$$
+\Hom_{\widehat{C}}(R,F)\xrightarrow{\sim}\varprojlim_{C/R}
+F(.){\quoi},
+$$
+which makes it possible to give a direct definition of it\nde{More
+simply, $C/R$ is identified with $R$, so that one has the formula $
+\Hom_{\widehat{C}}(R,F)\xrightarrow{\sim}\varprojlim_{R}
+F{\quoi}, $ where $F$ abusively denotes the composite of $F$ and the
+tautological ``source'' functor $R\rightarrow C/X\rightarrow
+C$.}. Similarly, Proposition 4.2 allows us to transpose to
+sieves the usual operations on functors. Let us cite:
+
+\subsubsection{}\etiquette[4.3.1]{I.4.3.1}
+\emph{Base change.} Let $R$ be a sieve of $X$ and
+$f:Y\rightarrow X$ a morphism of objects of $C$. The fibered product
+$\fprod{R}{Y}{X}$ is a sieve of $Y$ which is called the \emph{sieve
+deduced
+  from $R$ by base change.} The corresponding subcategory
+of $C/Y$ is the inverse image of the subcategory of $C/X$ defined
+by $R$ under the canonical functor $C/Y\rightarrow C/X$ defined by
+$f$.
+
+\subsubsection{}\etiquette[4.3.2]{I.sec4.3.2}
+\emph{Order relation, intersection, union.} The inclusion
+relation on the subfunctors of $X$ is an order relation.
+One can define the union and the intersection of a family of
+sieves indexed by an arbitrary set as being the least upper
+bound and the greatest lower bound of the corresponding family of
+subpresheaves.
+
+\subsubsection{}\etiquette[4.3.3]{I.sec4.3.3}
+\emph{Image, generated sieve.}\pageoriginale Let
+$(F_\alpha)_{\alpha\in A}$ be a family of presheaves and, for
+each $\alpha\in A$, $f_\alpha:F_\alpha\rightarrow X$ a morphism,
+where $X$ is an object of $C$. One calls \emph{image} of this family
+of morphisms the union of the images of the $f_\alpha$. The image of this
+family is therefore a sieve of $X$. In particular, if all the
+$F_\alpha$ are objects of $C$, the image sieve will be called the
+sieve generated by the morphisms $f_\alpha$. The category $C/R$
+is the full subcategory of $C/X$ consisting of the objects
+$X'\rightarrow X$ over $X$ such that there exists an
+$X$-morphism from $X'$ to one of the $F_{\alpha}$.
+
+The reader may, as an exercise, translate in terms of the
+categories $C/R$ the relations and operations defined here on
+subfunctors. He will then observe that these relations and operations
+do not depend on the universe $𝒰$ such that $C$ is a
+$𝒰$-category, and that they are consequently defined for
+every category, without one being obliged to specify the universe
+to which the sets of morphisms belong; which one could
+moreover have foreseen \textit{a priori} thanks to 3.6.
+
+\section{Functoriality of the categories of presheaves}\etiquette[5]{I.sec5}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[5.0]{I.sec5.0}
+Let $C$, $C'$, $D$ be three categories and $u:C\rightarrow C'$ a
+functor. One will denote by $u^\ast$ the functor: $$u^\ast:\left\{\begin{array}{ccc}
+                      \Hhom({C'}^\circ,D) & \longrightarrow & \Hhom(C^\circ, D) \\
+                      G & \longmapsto & G\circ u{\quoi}
+                    \end{array}
+\right.$$ obtained by composing with the functor $u$. The functor
+$u^\ast$ commutes with inductive and projective limits.
+
+\begin{enonce*}{Proposition 5.1}\etiquette[5.1]{I.prop5.1}
+Suppose\pageoriginale that $C$ is small, and that, in $D$,
+$𝒰$-inductive (\resp  projective) limits are
+representable. The functor $u^\ast$ admits a left adjoint
+$u_{!}$ (\resp  a right adjoint $u_\ast$). One therefore has an isomorphism:
+\begin{gather*}
+\Hom_{\Hhom(C^\circ,D)}(F,u^\ast G)\xrightarrow{\sim}
+\Hom_{\Hhom({C'}^\circ,D)}(u_{!}F,G)\\
+(\mbox{\resp  } \Hom_{\Hhom(C^\circ,D)}(u^\ast G,F)\simeq
+\Hom_{\Hhom({C'}^\circ,D)}(G,u_\ast F){\quoi}).
+\end{gather*}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+We shall only indicate the proof of the existence of the left
+adjoint functor. The \resp  part of the proposition will then
+follow from it formally thanks to the isomorphisms:
+$$
+\Hhom(C^\circ,
+D)\xrightarrow{\sim}\Hhom(C,D^\circ)^\circ\xrightarrow{\sim}\Hhom((C^\circ)^\circ,D^\circ)^\circ{\quoi}.
+$$
+\end{enonce*}
+
+Let $Y$ be an object of $C'$. Let us denote by $I^Y_u$ the following
+category: The objects of $I^Y_u$ are the pairs $(X,m)$ where $X$ is
+an object of $C$ and $m$ a morphism $Y\rightarrow u(X)$. Let
+$(X,m)$ and $(X',m')$ be two objects of $I^Y_u$. A morphism from $(X,m)$
+to $(X',m')$ is a morphism $\xi:X\rightarrow X'$ such that
+$m'=u(\xi)m$. Composition of morphisms is defined in the
+obvious way.
+
+Let $f:Y\rightarrow Y'$ be a morphism of $C'$. The morphism $f$
+defines by composition a functor $I^f_u:I^Y_u\rightarrow
+I^{Y'}_u$.
+
+Moreover, one has a functor $\pr_Y:I^Y_u\rightarrow C$ which, to the object
+$(X,m)$, associates the object $X$. Note that then the diagram:
+\[\vcenter{
+\xymatrix@=1.5cm{
+       &I^Y_u \ar[r] \ar[rd]_{\pr_Y}& I^f_u\ar[r] & I^{Y'}_u \ar[ld]^{\pr_{Y'}}\\
+       & &   C   & \\
+}}\leqno{(*)}
+\]
+is commutative.
+
+Now\pageoriginale let $F$ be a presheaf on $C$ and let us set:
+$$
+\displaylines{\rlap{(5.1.1)}\hfill u_{!}
+  F(Y)=\varinjlim_{I^Y_u} F\circ\pr_Y(.){\quoi}.\hfill}
+$$
+The commutativity of the diagram ($^\ast$) and the functoriality of the
+inductive limit make $u_{!}F$ a presheaf on $C'$. Let us show
+that
+the functor $u_{!}$ is a left adjoint of the functor $u^\ast$.
+For this, let us show that for every presheaf $G$ on $C'$, there exists
+a functorial isomorphism
+$$
+\Hom(u_{!}F,G)\xrightarrow{\sim}\Hom(F,u^\ast G){\quoi}.
+$$
+Let $\xi\in \Hom(u_{!}F,G)$. For every object $X$ of $C$, one therefore has
+a morphism:
+$$
+\xi_X:u_{!}(u(X))\longrightarrow G(u(X)){\quoi}. % source misprint: u_{!}(u(X)) for u_{!}F(u(X))
+$$
+But $(u(X),\id_{u(X)})$ is an object of $I^{u(X)}_u$, and by % source misprint: (u(X),\id_{u(X)}) for (X,\id_{u(X)})
+definition of the inductive limit, one has a canonical morphism:
+$$
+F(X)\longrightarrow u_{!}F(u(X)){\quoi}.
+$$
+One deduces from this, for every object $X$ of $C$, a morphism:
+$$
+\eta_X:F(X)\longrightarrow G(u(X))
+$$
+which is visibly functorial in $X$. Hence a morphism
+$$
+\eta:F\longrightarrow u^\ast G{\quoi}.
+$$
+
+Conversely, let $\eta\in \Hom(F,u^\ast G)$. One deduces from it, for
+every object $Y$ of $C$, a morphism of functors: % source misprint: "object Y of C" for "of C'"
+$$
+\eta_Y:F\circ\pr_Y\longrightarrow (u^\ast G)\pr_Y{\quoi},
+$$
+whence, by composing with the obvious morphism from the functor $(u^\ast
+G)\pr_Y$ to the constant functor $G(Y)$, a morphism:
+$$
+\xi_Y:u_{!}F(Y)\longrightarrow G(Y)
+$$
+which is functorial in $Y$. Hence a morphism:
+$$
+\xi:u_{!}F\longrightarrow G{\quoi}.
+$$
+
+The\pageoriginale reader will verify that the two maps thus
+defined are inverse to each other, and will thus complete the
+proof.
+
+\begin{enonce*}{Proposition 5.2}\etiquette[5.2]{I.prop5.2}
+Suppose that in $D$, $𝒰$-inductive limits are
+representable, finite projective limits are representable,
+and filtered $𝒰$-inductive limits commute with
+finite projective limits. Suppose moreover that in $C$
+finite projective limits are representable and that the functor
+$u$ is left exact $(\hyperref[I.cor2.3.2]{2.3.2})$. Then finite
+projective limits are representable in $\Hhom(C^\circ, D)$ and
+in $\Hhom({C'}^\circ,D)$, and the functor $u_{!}$ is left
+exact.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The first assertion is trivial. Let us prove the second. By
+the proof of 5.1, for every presheaf $F$ on $C$ and every
+object $Y$ of $C'$ one has:
+$$
+u_{!}F(Y)\xrightarrow{\sim} \varinjlim_{I^Y_u}
+F\circ\pr_Y{\quoi}.
+$$
+ It therefore suffices to show that the category $(I^Y_u)^\circ$
+ satisfies axioms (PS 1) and (PS 2) (2.7) and that this category
+ is connected. The verification is left to the reader.
+\end{enonce*}
+
+\setcounter{subsection}{2}
+\subsection{}\etiquette[5.3]{I.sec5.3}
+Specializing these results to the case where $D$ is the category of
+$𝒰$-sets, one obtains a sequence of three functors:
+$$
+u_{!}, u^\ast, u_\ast {\quoi},
+$$
+which is a ``sequence of adjoint functors'' in the sense that,
+for two consecutive functors of the sequence, the one on the right is
+right adjoint to the other. Their\pageoriginale essential
+properties are summarized in the following:
+
+\begin{enonce*}{Proposition 5.4}\etiquette[5.4]{I.prop5.4}
+Let $C$ be a small category, $C'$ a $𝒰$-category, and
+$u:C\rightarrow C'$ a functor.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u^\ast:\widehat{C'}\rightarrow
+  \widehat{C}$ commutes with inductive and
+  projective limits.
+
+\item The functor $u_\ast:\widehat{C}\rightarrow
+  \widehat{C'}$ commutes with projective limits. For
+  every presheaf $F$ on $C$ and every object $Y$ of $C'$, one has:
+  $$
+  u_\ast F(Y)\xrightarrow{\sim}
+  \Hom_{\widehat{C}}(u^\ast(Y),F){\quoi}.
+  $$
+
+\item The functor $u_{!}:\widehat{C}\rightarrow
+  \widehat{C'}$ commutes with inductive limits. The
+  functor $u_{!}$ is defined only up to isomorphism, but one
+  can always choose it such that the diagram
+\[
+\xymatrix@C=2.75cm@R=1.5cm{
+  C \ar[r]^{u}\ar[d]_{h}& C' \ar[d]^{h^\prime}\\
+C{\widehat{\phantom{\;i}}}\ar[r]^{u_{!}}&C'{\widehat{\phantom{\;i}}}}
+\]
+($h$ and $h'$ are the canonical inclusion functors) is
+commutative.
+
+For every presheaf $F$ on $C$, one has:
+$$
+u_{!}F\xrightarrow{\sim} \varinjlim_{C/F} h'\circ u{\quoi}.
+$$
+
+\item If finite projective limits are representable in
+  $C$ and if $u$ is left exact $(2.3.2)$, the functor $u_{!}$
+  is left exact.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Assertion (1) is trivial. Assertion (2) follows from the fact that
+$u_\ast$ is a right adjoint functor, by (\hyperref[I.prop2.11]{2.11}) and
+(\hyperref[I.prop1.4]{1.4}). The same holds for assertion (3), but one
+applies in addition (\hyperref[I.prop3.4]{3.4}). Finally, assertion (4) is none
+other than (\hyperref[I.prop5.2]{5.2}), which one can apply thanks to
+(\hyperref[I.def2.7]{2.7}).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 5.5}\etiquette[5.5]{I.prop5.5}
+Let\pageoriginale $C$ and $C'$ be two small categories and
+$\xymatrix@C=1cm{
+ C \ar@<-2.5pt>[r]_{u} & C'\ar@<-2.5pt>[l]_{v}
+}$ a pair of functors, where $v$ is left adjoint to $u$. There
+then exist isomorphisms, compatible with the adjunction
+isomorphisms:
+\[
+\xymatrix@R=.75cm{
+v^{\ast} \ar[rr]^{\sim}&    & u_!      &\\
+v_{\ast} \ar[rr]^{\sim}&    & u^{\ast} & . }
+\]
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It suffices to exhibit an isomorphism $v^\ast\xrightarrow{\sim}
+u_{!}$; the other isomorphism will follow from it by adjunction. Let $F$
+be a presheaf on $C$ and $Y$ an object of $C'$. One then has:
+$$
+v^\ast F(Y)\xrightarrow{\sim} \Hom(v(Y),F){\quoi}.
+$$
+Then, using (\hyperref[I.prop3.4]{3.4}):
+$$
+\Hom(v(Y),F)\xrightarrow{\sim} \varinjlim_{C/F} \Hom(v(Y),.){\quoi}.
+$$
+But $v$ is left adjoint to $u$, and consequently:
+$$
+\varinjlim_{C/F}\Hom(v(Y),.)\xrightarrow{\sim}\varinjlim_{C/F}\Hom(Y,u(.)){\quoi}.
+$$
+Then using (\hyperref[I.prop5.4]{5.4}.3)), one gets:
+$$
+\varinjlim_{C/F}\Hom(Y,u(.))\xrightarrow{\sim}
+\Hom(Y,u_{!}F)\xrightarrow{\sim} u_{!}F(Y){\quoi}.
+$$
+One has therefore determined, for every object $Y$ of $C'$, an isomorphism
+$v^\ast F(Y)\xrightarrow{\sim} u_{!}F(Y)$ which is visibly
+functorial in $Y$ and in $F$, \cqfd
+\end{enonce*}
+
+\begin{enonce*}{Corollary 5.5.1}\etiquette[5.5.1]{I.cor5.5.1}
+Let $u:C\rightarrow C'$ be a functor which admits a left adjoint.
+The functor $u_{!}:\widehat{C}\rightarrow
+\widehat{C'}$ commutes with projective limits
+(recall that it commutes with inductive limits by $(1.4.3)$).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 5.5.2}\etiquette[5.5.2]{I.rem5.5.2}
+One\pageoriginale thus finds a ``sequence of \emph{four}
+adjoint functors'' (\cf 5.3):
+$$
+v_{!}, v^\ast=u_{!}, v_\ast = u^\ast, u_\ast{\quoi},
+$$
+of which the first three (\resp  last three) therefore commute with
+$\varinjlim$ (\resp  $\varprojlim$).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 5.6}\etiquette[5.6]{I.prop5.6}
+The hypotheses are those of $\hyperref[I.prop5.4]{5.4}$. The following
+conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u$ is fully faithful.
+
+\item The functor $u_{!}$ is fully faithful.
+
+\item The adjunction morphism
+  $\id_{\widehat{C}}\rightarrow u^\ast u_{!}$ is an
+  isomorphism.
+
+\item The functor $u_\ast$ is fully faithful.
+
+\item The adjunction morphism $u^\ast u_\ast\rightarrow
+  \id_{\widehat{C}}$ is an isomorphism.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+It is clear that ii) $\Leftrightarrow$ iii) and iv) $\Leftrightarrow$
+v) (general properties of adjoint functors) and that ii)
+$\Rightarrow$ i) (\hyperref[I.prop5.4]{5.4}.3)). Let us show that i) $\Rightarrow$
+iii). The functors $\id_{\widehat{C}}$, $u^\ast$ and
+$u_{!}$ commute with inductive limits. By (3.4), it therefore suffices
+to prove that $H\rightarrow u^\ast u_{!} H$ is an
+isomorphism when $H$ is representable, which is obvious.
+Let us show that
+iii) is equivalent to
+v). For every object $H$ (\resp  $K$) of $\widehat{C}$
+let us denote by $\Phi(H):H\rightarrow u^\ast u_{!} H$ (\resp  by
+$\Psi(K):u^\ast u_\ast\rightarrow K$) the adjunction morphism. One % source misprint: u^\ast u_\ast for u^\ast u_\ast K
+then has a commutative diagram:
+\[
+\xymatrix@C=3.5cm@L=6pt{
+\Hom_{\widehat{C}}(H,u^{\ast}u_{\ast}
+K)\ar@{-}[d]_{\wr}\ar[r]^{\quad \Hom(H,\Psi(K))}   & \Hom_{\widehat{C}}(H,K)\\
+\Hom_{\widehat{C}}(u_{!}H,u_{\ast}K)\ar@{-}[d]_{\wr} &  \\
+\Hom_{\widehat{C}}(u^{\ast}u_{!}H,K)\ar[uru]_{\quad
+   \Hom(\Phi(H),K)} & .
+}
+\]
+
+Consequently\pageoriginale $\Phi(H)$ is an isomorphism for every $H$
+if and only if $\Psi(𝒦)$ is an isomorphism for every % source misprint: \Psi(𝒦) for \Psi(K)
+$K$, \cqfd
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 5.7}\etiquette[5.7]{I.rem5.7}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The equivalences ii) $\Leftrightarrow$ iii)
+  $\Leftrightarrow$ iv) $\Leftrightarrow$ v) are general
+  results on adjoint functors.
+
+\item The explicit form of $u_{!}$ \resp  $u_\ast$ given in the
+  proof of 1.4 shows at once that, under the general
+  hypotheses of 1.1, if $u$ is fully faithful, then the
+  adjunction morphism $\id\rightarrow u^\ast u_{!}$ (\resp  $u^\ast
+  u_\ast\rightarrow \id$) is an isomorphism, \ie that $u_{!}$
+  (\resp  $u_\ast$) is fully faithful.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{8} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[5.8.0]{I.sec5.8.0}
+Let $\gamma$ be a species of algebraic structure defined by
+finite projective limits $𝒰$-$\gamma$-$\Ens$ the category
+of $\gamma$-objects of $𝒰$-$\Ens$, esj:
+$𝒰$-$\gamma$-$\Ens\rightarrow 𝒰$-$\Ens$ the underlying
+set functor (to simplify, we assume that the species of
+structure under consideration has a single base set). Let $C$ be a
+category. Composition with esj yields a functor denoted
+$$
+\mbox{esj}^{\widehat{\phantom{,}}}:\Hhom(C^\circ,
+𝒰\text{-}\gamma\text{-}\Ens)\longrightarrow
+\widehat{C}{\quoi}.
+$$
+Since in $\widehat{C}$ projective limits are
+computed argument by argument, the functor
+$\mbox{esj}^{\widehat{\phantom{,}}}$ factors into an
+equivalence.
+$$
+\displaylines{\rlap{(5.8.1)}\hfill \Hhom(C^\circ,
+  𝒰\text{-}\gamma\text{-}\Ens)\xrightarrow{\approx}
+  \widehat{C}_\gamma{\quoi},\hfill}
+$$
+where $\widehat{C}_\gamma$ is the category of
+$\gamma$-objects of $\widehat{C}$, and a functor
+again denoted
+$$
+\mbox{esj}^{\widehat{\phantom{,}}}:\widehat{C}_\gamma\longrightarrow
+\widehat{C}{\quoi},
+$$
+and called the ``\emph{underlying presheaf of
+  sets}'' functor.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[5.8.2]{I.sec5.8.2}
+Suppose\pageoriginale that the functor est: % source misprint: "est" for "esj"
+$𝒰$-$\gamma$-$\Ens\rightarrow 𝒰$-$\Ens$ admits a
+left adjoint $\Lib:𝒰$-$\Ens\rightarrow
+𝒰$-$\gamma$-$\Ens$ \footnote[1]{The functor $\Lib$ is the
+``generated free
+  $\gamma$-object'' functor. Example: free group, free commutative group,
+  free $A$-module, \etc} (one can in fact show that this
+condition is always satisfied). Composition with $\Lib$
+yields a functor
+$$
+\Lib^{\widehat{\phantom{,}}}:\widehat{C}\longrightarrow
+\Hhom(C^\circ, 𝒰\text{-}\gamma\text{-}\Ens)
+$$
+and, by composing with the equivalence (5.8.1), a functor again denoted
+$$
+\Lib^{\widehat{\phantom{,}}}:\widehat{C}\longrightarrow
+\widehat{C}_\gamma
+$$
+and called the ``generated presheaf of free $\gamma$-objects''
+functor. The functor $\Lib^{\widehat{\phantom{,}}}$ is left adjoint
+to the functor $\esj^{\widehat{\phantom{,}}}$.
+
+\begin{enonce*}{Proposition 5.8.3}\etiquette[5.8.3]{I.prop5.8.3}
+Let $\gamma$ be a species of algebraic structure defined by
+finite projective limits such that in the category of
+$\gamma$-objects of $𝒰$-$\Ens$, $𝒰$-inductive
+limits are representable\footnote[2]{One can show that
+this condition is
+  always satisfied.}, $C$ a category belonging to $𝒰$,
+$C'$ a $𝒰$-category, $u:C\rightarrow C'$ a functor.
+Let us denote by $\widehat{C}_\gamma$ (\resp
+$\widehat{C'}_\gamma$) the category of
+$\gamma$-objects of $\widehat{C}$ (\resp
+$\widehat{C'}$) and by ${u^\ast}^\gamma$ the functor
+on $\gamma$-objects deduced from the functor $u^\ast$. It follows from
+\hyperref[I.prop5.1]{5.1}  and from the equivalence 5.8.1 that there exists a
+functor left adjoint (\resp  right adjoint) to the functor
+${u^\ast}^\gamma$. This functor is denoted $u_{!_\gamma}$ (\resp
+$u_{\ast_\gamma}$).
+\begin{enumerate}
+\item The functor ${u^\ast}^\gamma$ commutes with inductive and
+  projective limits. The diagram
+\[\vcenter{
+\xymatrix@C=3cm@R=1.5cm{
+ \widehat{C'}_\gamma \ar[r]^{u^{\ast^{\gamma}}} \ar[d]_{\esj'\widehat{\phantom{a}}}&
+\widehat{C}_\gamma  \ar[d]_{\esj^{\widehat{\phantom{a}}}}\\
+ \widehat{C'} \ar[r]^{u_{\ast}}& \widehat{C} % source misprint: bottom arrow u_{\ast} for u^{\ast}
+}}\leqno{(*)}
+\]
+is\pageoriginale commutative (${\esj'}^{\widehat{\phantom{,}}}$ and
+$\esj^{\widehat{\phantom{,}}}$ denote the ``underlying
+set'' functors),
+
+\item The functor $u_{\ast_\gamma}$ commutes with projective limits. The
+  diagram
+\[\vcenter{
+\xymatrix@C=3cm@R=1.5cm{
+ \widehat{C}_\gamma \ar[r]^{u_{\ast_\gamma}} \ar[d]_{\esj\widehat{\phantom{a}}}&
+  \widehat{C'}_\gamma\ar[d]_{\esj'\widehat{\phantom{a}}}\\
+\widehat{C} \ar[r]^{u_{\ast}}&
+\widehat{C'} }}\leqno{({*}{*})}
+\]
+is commutative up to isomorphism.
+
+\item The functor $u_{!_\gamma}$ commutes with inductive limits. Suppose
+  that $\esj^{\widehat{\phantom{,}}}$
+  (\resp  ${\esj'}^{\widehat{\phantom{,}}}$) admits a left
+  adjoint $\Lib^{\widehat{\phantom{,}}}$
+  (\resp  ${\Lib'}^{\widehat{\phantom{,}}}$) $(5.8.2)$. The diagram
+\[\vcenter{
+\xymatrix@C=3.5cm@R=1.75cm{
+ \widehat{C} \ar[r]^{u_{!}} \ar[d]_{\Lib\widehat{\phantom{a}}}&
+  \widehat{C'} \ar[d]_{\Lib'\widehat{\phantom{a}}}\\
+\widehat{C}_{\gamma} \ar[r]^{u_{!\gamma}} &
+\widehat{C'}_{\gamma} }}\leqno{({*}{*}{*})}
+\]
+is commutative up to isomorphism.
+\end{enumerate}
+
+Suppose that $u_{!}$ commutes with finite projective limits
+(\hyperref[I.prop5.4]{5.4}) and (\hyperref[I.prop5.6]{5.6}). Then the diagram
+\[\vcenter{
+\xymatrix@C=3.5cm@R=1.5cm{
+ \widehat{C}_\gamma \ar[r]^{u_{!\gamma}} \ar[d]_{\esj\widehat{\phantom{a}}}&
+  \widehat{C'}_\gamma\ar[d]_{\esj'\widehat{\phantom{a}}}\\
+\widehat{C} \ar[r]^{u_{!}}& \widehat{C'}
+}}\leqno{({*}{*}{*}{*})}
+\]
+is commutative up to isomorphism, and $u_{!\gamma}$ commutes with
+finite projective limits.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Assertion (1) is obvious. So is assertion (2), since $u_\ast$ is
+a right adjoint and consequently (\hyperref[I.prop2.11]{2.11}) commutes with
+projective limits and, in particular, with finite projective limits; whence
+the commutativity of the diagram $({\ast}{\ast})$. The commutativity of the
+diagram $({\ast}{\ast}{\ast})$ follows from the uniqueness,
+up\pageoriginale to isomorphism, of the left adjoint functor, and
+finally the commutativity of the diagram $({\ast}{\ast}{\ast}{\ast})$
+follows immediately from the fact that $u_{!}$ commutes with finite
+projective limits.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Notation 5.9}\etiquette[5.9]{I.not5.9}
+By abuse of notation, the functors ${u^\ast}^\gamma$ and
+$u_{\ast\gamma}$ will often be denoted $u^\ast$ and $u_\ast$, which
+is not likely to cause confusion by virtue of the commutativity
+of the diagrams $(\ast)$ and $({\ast}{\ast})$. On the other hand, when
+$u_{!}$ does not commute with finite projective limits, the diagram
+$({\ast}{\ast}{\ast}{\ast})$ is not commutative up to
+isomorphism, and the notations $u_{!}$ and $u_{!\gamma}$ will have to be
+used to avoid confusion.
+\end{enonce*}
+
+\setcounter{subsection}{9}
+\subsection{}\etiquette[5.10]{I.sec5.10}
+Let $C$ be a small category. For every object $X$ of
+$\widehat{C}$, one denotes by $C/X$ the category of
+arrows with target $X$ and with source an object of $C$. The source functor
+defines a functor $j_X:C/X\rightarrow C$. Let $m:Y\rightarrow X$
+be a morphism of $\widehat{C}$. Composition of
+morphisms defines a functor $j_m:C/Y\rightarrow C/X$. The
+diagram:
+\[
+\xymatrix@=1.5cm{
+C/Y \ar[rr]^{j_m} \ar[rd]_{j_{Y}}&   & C/X\ar[ld]^{j_{X}}\\
+    & C &
+}
+\]
+is commutative. It follows from \hyperref[I.prop5.1]{5.1} that for every object $F$ of
+$(C/X)^{\widehat{\phantom{,}}}$ and every object $Y$ of $C$, one has:
+$$
+\displaylines{\rlap{(5.10.1)}\hfill j_{X!}F(Y)=\coprod_{u\in
+    \Hom_{\widehat{C}}(Y,X)} F(u){\quoi}.\hfill}
+$$
+Formula (5.10.1) makes it possible to define $j_{X!}$ when $C$ is a
+$𝒰$-category, and one verifies that the functor $j_{X!}$ thus
+defined is always right adjoint to\pageoriginale the functor % source misprint: "right adjoint" for "left adjoint"
+$j^\ast_X:\widehat{C}\rightarrow
+(C/X)^{\widehat{\phantom{,}}}$ (\hyperref[I.sec5.0]{5.0}).
+
+\begin{enonce*}{Proposition 5.11}\etiquette[5.11]{I.prop5.11}
+Let $C$ be a $𝒰$-category, $X$ a presheaf on $C$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor
+$$
+j_{X!}:(C/X)^{\widehat{\phantom{,}}}\longrightarrow
+\widehat{C}
+$$
+factors through the category $\widehat{C}/X$:
+$$
+(C/X)^{\widehat{\phantom{,}}}\xrightarrow{e_X}
+\widehat{C}/X\longrightarrow
+\widehat{C}{\quoi}.
+$$
+The functor $e_X$ is an equivalence of categories.
+
+\item The functor $e_{X}\circ j^\ast_X:\widehat{C}
+\to  \widehat{C}/X$ is canonically isomorphic to the
+functor
+  $H\mapsto (H\times X \xrightarrow{\pr_2} X)$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $f$ be the final object of $(C/X)^{\widehat{\phantom{,}}}$. One has
+  a canonical isomorphism $f\xrightarrow{\sim} \varinjlim_{Y\in
+  \ob C/X}$ $Y$ and consequently $j_{X!}(f)=\varinjlim_{Y\in
+  \ob C/X} j_X(Y)$ (5.4). Now $j_{X!}(f)\simeq X$; whence the
+  factorization. To show that $e_X$ is an equivalence we
+  shall content ourselves with exhibiting a quasi-inverse functor: To every object
+  $H\rightarrow X$ of $\widehat{C}/X$ one associates the
+  presheaf on $C/X$:
+$$
+(Y\rightarrow X)\longmapsto
+  \Hom_{\widehat{C}/X}((Y\rightarrow X), (H\rightarrow
+  X)){\quoi}.
+$$
+
+\item The functor $e_X\circ j^\ast_X$ is right adjoint to the
+  forgetful functor, and consequently the functor $e_X\circ j^\ast$ is % source misprint: j^\ast for j^\ast_X
+  canonically isomorphic to the functor $H\mapsto (H\times
+  H\xrightarrow{\pr_2}X)$. % source misprint: H\times H for H\times X
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{11}
+\subsection{}\etiquette[5.12]{I.sec5.12}
+Let $m:Y\rightarrow X$ be a morphism of $\widehat{C}$.
+By (5.11), the morphism $m$ is canonically isomorphic to
+the image under $e_X$ of an object of $(C/X)^{\widehat{\phantom{,}}}$ which
+we shall denote $[m]$. The functor $e_X$ defines, by restriction to the
+subcategories, an equivalence
+$$
+(C/X)/[m]\xrightarrow{e_m}C/Y{\quoi}.
+$$
+The\pageoriginale diagram
+\[
+\xymatrix{
+  (C/X)/[m]\ar[rr]^{e_m} \ar[rd]_{j_{[m]}} &       & C/Y \ar[ld]^{j_m}\\
+          & C/X   &
+}
+\]
+is commutative up to canonical isomorphism.
+

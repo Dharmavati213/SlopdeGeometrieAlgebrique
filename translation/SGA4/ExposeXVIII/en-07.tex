@@ -1,0 +1,841 @@
+% compile fix: \acorriger is defined in the body of chunk 1 (en-01.tex, as in 18.tex); this line is a no-op in the full build.
+\providecommand{\acorriger}[1]{\csname nde\endcsname{#1}}
+\subsection{An effacement theorem}\etiquette[1.6]{XVIII.subsec1.6}
+
+The present no., from \hyperref[XVIII.lem1.6.6]{1.6.6} (second
+proof) to the end,
+can be read independently of nos.\ 2 to 5.
+
+\begin{enonce*}{Lemma 1.6.1}\etiquette[1.6.1]{XVIII.lem1.6.1}
+Let $X$ be a scheme and $Y$ a closed subscheme of $X$ with complement
+$U$, defined by an ideal $\mathfrak{m}$.
+$$
+U\mathop{\hookrightarrow}^{j} X\mathop{\hookleftarrow}^{i} Y{\quoi}.
+$$
+Let $\GG_{m}(\mathfrak{m})$ be the \emph{fpqc} sheaf whose sections
+over an $X$-scheme $X_{1}$ are the sections of $\Oo^{\ast}_{X_{1}}$
+equal to $1$ on the inverse image of $Y$. For $n\geq 1$ invertible
+on $X$, the sequence
+$$
+0\rightarrow j_{!}𝛍_{n}\rightarrow
+\GG_{m}(\mathfrak{m})\xrightarrow{n} \GG_{m}(\mathfrak{m})\rightarrow
+0
+$$
+is an exact sequence of sheaves on the big étale site
+\emph{(\hyperrefext[XVII][XVII.subsec0.10]{0.10})} of $X$.
+\end{enonce*}
+
+Let\pageoriginale $i$ be the morphism of big étale sites
+$i:Y\rightarrow X$ induced by $i$:
+$$
+i^{\ast}(X_{1}/X)=\fprod{X_{1}}{Y}{X}{\quoi}.
+$$
+The functor $i_{\ast}$ is exact. In the diagram
+$$\vcenter{\etiquette[1.6.1.1]{XVIII.eq1.6.1.1}
+\xymatrix{
+             &    0  \ar[d]           &  0  \ar[d]                   &    0\ar[d]    \\
+0  \ar[r]    &j_!𝛍_n  \ar[r]\ar[d]  & \GG_m(\mathfrak{m})\ar[r]\ar[d]  &
+             \GG_m(\mathfrak{m}) \ar[r] \ar[d] &0\\
+0  \ar[r]     &𝛍_n  \ar[r]  \ar[d]  & \GG_m  \ar[r] \ar[d]  &
+  \GG_m  \ar[r] \ar[d]  & 0\\
+0  \ar[r]    & i_{\ast}𝛍_n  \ar[d] \ar[r] &
+  i_{\ast}\GG_m  \ar[r]\ar[d]  & i_{\ast}\GG_m   \ar[r]\ar[d] & 0\\
+             &    0             &  0                    &    0   \\
+}}\leqno{(1.6.1.1)}
+$$
+the columns are exact, as are the last two rows
+(\hyperrefext[IX][IX.Thr3.2]{3.2}). The first row is therefore exact.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[1.6.2]{XVIII.subsubsec1.6.2}
+Let $k$ be a field and
+$$
+G'_{1}\longrightarrow G'_{2}\longrightarrow G\longrightarrow
+G''_{2}\longrightarrow G''_{1}
+$$
+an exact sequence of abelian sheaves on the big fppf site of
+$\Spec (k)$. Recall that if $G'_{1}$ and $G'_{2}$ are
+representable of finite type, and $G''_{2}$ and $G''_{1}$ representable
+locally of finite type, then $G$ is representable and locally of
+finite type\acorriger{In the case where $G'_1=G'_2=0$, this is obvious. In the
+case where $G''_1=G''_2=0$, by using \SGA 3 V 10.1.1 (new edition),
+one can reduce to the case where $G'_1\to G'_2$ is a
+monomorphism, which is treated in (\SGA 3 VI${}_{\text{A}}$ 3.2).
+One is thus reduced to the case where $G'_1=G''_1=0$. One can then regard the
+sheaf $G$ as a torsor under $G'_2$ over the scheme $G''_2$. If
+one assumes that $G'_2$ is affine (a situation in which one finds oneself,
+by (\SGA 3 VI${}_{\text{B}}$ 11.17), if before making the reductions
+one has assumed $G'_1$ and $G'_2$ affine), then the representability of $G$
+follows at once from faithfully flat descent. This particular case is
+sufficient for the uses made in this paragraph. If $G'_2$ is
+quasi-projective, one can obtain the representability of $G$ by using
+(\SGA 1 VIII 7.7) and arguments similar to
+those of \cite[Lemma~3.3.1]{4bis}. In fact, every group scheme $G$
+of finite type over a field is quasi-projective: one may assume that $G$
+is connected; it is then \cite[Corollary~1.2]{0bis} if $G$ is smooth, and (M.
+Raynaud) the general case reduces to it because, by (\SGA 3
+VII${}_{\text{A}}$ 8.3), there exists
+a finite morphism from $G$ to a smooth group scheme.}.
+
+If $P$ is a commutative connected algebraic group of finite type over
+$k$, and $n$ an integer invertible in $k$, the sequence
+\begin{equation*}
+0\rightarrow {}_{n}P\rightarrow P\xrightarrow{n} P\rightarrow 0\tag{1.6.2.1}
+\end{equation*}\etiquette[1.6.2.1]{XVIII.eq1.6.2.1}%
+is exact. If $G$ is a finite étale commutative group over $k$, annihilated
+by $n$, the first group and the last arrow of the exact sequence
+$$
+\Hom(P,G)\rightarrow \Hom({}_{n}P,G)\xrightarrow{j}
+\Ext^{1}(P,G)\xrightarrow{n} \Ext^{1}(P,G)
+$$
+are zero, whence an isomorphism
+\begin{equation*}
+j:\Hom({}_{n}P,G)\xrightarrow{\sim} \Ext^{1}(P,G){\quoi}.\tag{1.6.2.2}
+\end{equation*}\etiquette[1.6.2.2]{XVIII.eq1.6.2.2}
+
+\subsubsection{}\etiquette[1.6.3]{XVIII.subsubsec1.6.3}
+Under\pageoriginale the hypotheses of \hyperref[XVIII.lem1.6.1]{1.6.1}, assume
+$X$ proper over the spectrum of a field $k$
+$$
+p:X\longrightarrow k{\quoi}.
+$$
+The exact sequence
+$$
+0\longrightarrow \GG_{m}(\mathfrak{m})\longrightarrow
+\GG_{m}\longrightarrow i_{\ast}\GG_{m}\longrightarrow 0
+$$
+defines an exact sequence of cohomology of fppf sheaves on $\Spec
+(k)$, which it is easy to interpret directly
+\begin{equation*}
+ 0\rightarrow p_{\ast}\GG_{m}(\mathfrak{m})\rightarrow
+p_{\ast}\GG_{m_{X}}\rightarrow
+(pi)_{\ast}\GG_{m_{Y}}\xrightarrow{j}\tag{1.6.3.1}
+ R^{1}p_{\ast}\GG_{m}(\mathfrak{m})\rightarrow
+\sheafPic_{X/k}\rightarrow \sheafPic_{Y/k}{\quoi}.
+\end{equation*}\etiquette[1.6.3.1]{XVIII.eq1.6.3.1}
+
+The sheaves $p_{\ast}\GG_{m_{X}}$ and
+$(pi)_{\ast}\GG_{m_{Y}}$ are representable by affine group
+schemes of finite type. The sheaves $\sheafPic_{X/k}$ and
+$\sheafPic_{Y/k}$ are representable by group schemes
+locally of finite type. By \hyperref[XVIII.subsubsec1.6.2]{1.6.2}, the sheaves
+$p_{\ast}\GG_{m}(\mathfrak{m})$ and
+$R^{1}p_{\ast}\GG_{m}(\mathfrak{m})$ are representable. By
+\eqhyperref[XVIII.par1.5.13.1]{1.5.13.1}, the first is representable by a connected
+group scheme (and of finite type); the second is locally of finite type.
+
+\begin{enonce*}{Definition 1.6.4}\etiquette[1.6.4]{XVIII.def1.6.4}
+Under the preceding hypotheses, one denotes by
+$\sheafPic_{\mathfrak{m},X/k}$ the group scheme which represents
+$R^{1}p_{\ast}\GG_{m}(\mathfrak{m})$. One denotes by
+$\sheafPic^{0}_{\mathfrak{m},X/k}$ its neutral component and by
+$\sheafPic^{\tau}_{\mathfrak{m},X/k}$ the inverse image in
+$\sheafPic_{\mathfrak{m},X/k}$ of the torsion subgroup of
+$\sheafPic_{\mathfrak{m},X/k}/\sheafPic^{0}_{\mathfrak{m},X/k}$.
+\end{enonce*}
+
+The scheme $\sheafPic_{\mathfrak{m},X/k}$ represents the fppf sheaf generated by
+the presheaf which associates to each scheme $S$ over $k$ the set
+of isomorphism classes of invertible modules on $\fprod{S}{X}{k}$,
+trivialized along $\fprod{S}{Y}{k}$ (\hyperref[XVIII.subsubsec1.5.8]{1.5.8}).
+
+The Kummer exact sequence \hyperref[XVIII.lem1.6.1]{1.6.1} provides, for $k$
+algebraically closed
+and $n$ invertible in $k$, an isomorphism
+\begin{equation*}
+H^{1}_{c}(U,𝛍_{n})\xrightarrow{\sim}
+{}_{n}\sheafPic^{\tau}_{\mathfrak{m},X/k}(k){\quoi}.\tag{1.6.4.1}
+\end{equation*}\etiquette[1.6.4.1]{XVIII.eq1.6.4.1}
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[1.6.5]{XVIII.subsubsec1.6.5}
+Let\pageoriginale $X$ be a smooth curve over an algebraically
+closed field $k$, $\bar{X}$ the smooth projective curve containing $X$ as a
+dense open subset, $Y$ a subscheme of $\bar{X}$ such that $X=\bar{X}-Y$,
+$\mathfrak{m}$ the ideal which defines $Y$, $n$ an integer invertible in $k$ and
+$G$ a finite abelian group killed by $n$.
+
+The group $\sheafPic_{\mathfrak{m},X/k}$ is non-canonically the product of the % source misprint: "X/k" presumably for "\bar{X}/k" (m is the ideal of Y in \bar{X}), as printed
+subgroup $\sheafPic^{0}_{\mathfrak{m},\bar{X}/k}$ and of a free abelian
+group. By \eqhyperref[XVIII.eq1.6.4.1]{1.6.4.1}, \eqhyperref[XVIII.eq1.6.2.2]{1.6.2.2}, and
+\hyperref[XVIII.prop1.5.14]{1.5.14}, one therefore has a canonical composite isomorphism
+\begin{gather*}
+\Hom(H^{1}_{c}(X,𝛍_{n}),G)\xleftarrow{\sim}
+\Hom({}_{n}\sheafPic^{\tau}_{\mathfrak{m},\bar{X}/k}(k),G)=\Hom({}_{n}\sheafPic^{0}_{\mathfrak{m},\bar{X}/k},G)\\
+\xrightarrow{\sim}
+\Ext^{1}(\sheafPic^{0}_{\mathfrak{m},\bar{X}/k},G)\xleftarrow{\sim}
+\Ext^{1}(\sheafPic_{\mathfrak{m},\bar{X}/k},G)\xrightarrow{\sim} H^{1}(X,G)
+\end{gather*}
+
+If $u:X\rightarrow Y$ is a finite morphism between smooth curves over
+$k$, one deduces from \hyperrefext[XVII][XVII.subsec6.3]{6.3}. and \eqhyperref[XVIII.eq1.5.15.2]{1.5.15.2} the commutativity of the % source misprint: stray period after "6.3", as printed
+diagram
+\begin{equation*}
+\vcenter{
+\xymatrix@C=2cm@R=1.5cm{
+\Hom(H^{1}_c(Y,𝛍_n),G)  \ar[r]^(.55){\sim} \ar[d]^{\Hom(\Tr_u,G)} &
+H^{1}(Y,G)               \ar[d]^{u^{\ast}}\\
+\Hom(H^1_c(X,𝛍_n),G)    \ar[r]^(.55){\sim} & H^{1}(X,G).
+}}\tag{1.6.5.1}
+\end{equation*}\etiquette[1.6.5.1]{XVIII.eq1.6.5.1}
+
+\begin{enonce*}{Lemma 1.6.6}\etiquette[1.6.6]{XVIII.lem1.6.6}
+Let $X$ be a smooth curve over an algebraically closed field $k$, $n$
+an integer invertible in $k$ and $u:X'\rightarrow X$ a tamely ramified
+étale covering. The morphism
+$$
+\Tr_{u}:H^{1}_{c}(X',\ZZ/n)\longrightarrow
+H^{1}_{c}(X,\ZZ/n)
+$$
+is then (non-canonically\nde{The isomorphism is canonical if one has
+chosen an isomorphism $𝛍_n\simeq \mathbf{Z}/n$.})
+isomorphic to the transpose of the morphism
+$$
+u^{\ast}:H^{1}(X,\ZZ/n)\longrightarrow
+H^{1}(X',\ZZ/n){\quoi}.
+$$
+\emph{First proof.} Since $𝛍_{n}$ is isomorphic to
+$\ZZ/n$, \hyperref[XVIII.lem1.6.6]{1.6.6} is a particular case of \eqhyperref[XVIII.eq1.6.5.1]{1.6.5.1} for
+$G=\ZZ/n$.
+\end{enonce*}
+
+\noindent
+\emph{Second proof.}
+If $k$ is the field $\CC$ of complex numbers, then, by the
+comparison theorems, the morphisms $\Tr_{u}$ and $u^{\ast}$
+are identified with the analogous morphisms, defined by the
+continuous map between topological spaces $u:X'(\CC)\rightarrow
+X(\CC)$:
+\begin{align*}
+\Tr_{u} &: H^{1}_{c}(X'(\CC),\ZZ/n) \longrightarrow
+H^{1}_{c}(X(\CC), \ZZ/n)\quad \text{and}\\
+u^{\ast} &: H^{1}(X(\CC),\ZZ/n)\longrightarrow H^{1}(X'(\CC),\ZZ/n){\quoi}.
+\end{align*}
+These\pageoriginale two homomorphisms are transposes of one another
+by Poincaré duality.
+
+By the Lefschetz principle, assertion \hyperref[XVIII.lem1.6.6]{1.6.6} is
+still true for $k$ of characteristic $0$ (the cohomology
+groups considered are indeed invariant under change of
+algebraically closed base field).
+
+If $k$ is of characteristic $p>0$, let $W(k)$ be the ring of
+Witt vectors over $k$. Let $\bar{X}$ be the smooth projective curve
+completing $X$. By (\SGA 1 III 7.4), the curve $\bar{X}$ lifts to a
+smooth projective curve $\bar{X}_{1}$ over $W(k)$. Since $\bar{X}$
+is smooth, each point $s_{i}\in S=\bar{X}-X$ lifts to a
+section $s'_{i}$ of $\bar{X}$ over $W(k)$; one sets % source misprint: "of $\bar{X}$" presumably for "of $\bar{X}_{1}$", as printed
+$S_{1}=⋃_{i}s'_{i}(\Spec(W(k)))$ and $X_{1}=\bar{X}_{1}-S_{1}$.
+
+Recall (\SGA 1 XIII 2.4)
+that the covering $X'$ of $X$ lifts to an
+étale covering $X'_{1}$ of $X_{1}$, and that $X'_{1}$ is deduced from a
+smooth projective curve $\bar{X}'_{1}$ over $W(k)$ by removing
+the union $S'_{1}$ of a finite number of disjoint sections.
+$$
+\xymatrix@=.5cm{
+                  &     X_1 \ar[ddddd]^{f_1}       &                 &
+                  X\ar[ll]\ar[ddddd]\\
+ & & &\\
+X'_1 \ar[ruu]_{u_1}\ar[rddd]_{f'_1}&                & X' \ar[ll]\ar[ruu]_{u} \ar[rddd] &   \\
+& & &\\
+& & &\\
+                  &    \Spec(W(k)) &                 &\Spec(k).\ar[ll]
+}
+$$
+
+The étale sheaves $R^{1}f_{1\ast}(\ZZ/n)$,
+$R^{1}f'_{1\ast}(\ZZ/n)$, $R^{1}f_{1!}(\ZZ/n)$ and
+$R^{1}f'_{1!}(\ZZ/n)$ are locally constant, of formation
+compatible with base changes,\pageoriginale as shown by
+the exact sequences relating the cohomologies of $\bar{X}_{1}$, $X_{1}$
+and $S_{1}$, or of $\bar{X}'_{1}$, $X'_{1}$ and $S'_{1}$.
+
+The special or generic geometric fibers of the morphisms
+$$
+\Tr_{u_{1}}:R^{1}f'_{1!}\ZZ/n\longrightarrow
+R^{1}f_{1!}\ZZ/n
+$$
+or
+$$
+u^{\ast}_{1}:R^{1}f_{1\ast}\ZZ/n\longrightarrow
+R^{1}f'_{1\ast}\ZZ/n
+$$
+are therefore isomorphic, and this reduces us to the case already treated where $k$
+is of characteristic zero.
+
+\begin{enonce*}{Lemma 1.6.7}\etiquette[1.6.7]{XVIII.lem1.6.7}
+Let $X$ be a connected smooth curve over an algebraically closed field
+$k$ of characteristic exponent $p$, and $n$ an integer prime to $p$. There
+exists a principal covering \emph{(= finite étale Galois
+(surjective))} $u:X'\rightarrow X$, of degree dividing a power of
+$n$, such that the trace morphism
+$$
+\Tr_{u}:H^{1}_{c}(X', \ZZ/n)\longrightarrow
+H^{1}_{c}(X,\ZZ/n)
+$$
+is zero.
+\end{enonce*}
+
+Recall that the group $H^{1}(X,\ZZ/n)$ is finite (\hyperrefext[IX][IX.thm4.6]{4.6} or
+\hyperrefext[XVI][XVI.thm5.2]{5.2}). Let $u:X'\rightarrow X$ be the largest connected abelian
+principal covering of $X$ with Galois group killed by $n$ (its Galois
+group is denoted $H_{1}(X,\ZZ/n)$). By construction,
+the homomorphism
+$$
+u^{\ast}:H^{1}(X,\ZZ/n)\longrightarrow H^{1}(X', \ZZ/n)
+$$
+is zero. By \hyperref[XVIII.lem1.6.6]{1.6.6}, the homomorphism
+$$
+\Tr_{u}:H^{1}_{c}(X',\ZZ/n)\longrightarrow
+H^{1}_{c}(X,\ZZ/n)
+$$
+is therefore zero.
+
+Recall the following lemma (\EGA IV 15.6.5):
+
+\begin{enonce*}{Lemma 1.6.8}\etiquette[1.6.8]{XVIII.lem1.6.8}
+Let $f:X\rightarrow S$ be a smooth morphism and $x$ a section of
+$f$. There then exists a Zariski open subset $U$ of $X$, containing $x$,
+and such that the geometric fibers of $f|U$ are connected.
+\end{enonce*}
+
+\begin{enonce*}{Fundamental lemma 1.6.9}\etiquette[1.6.9]{XVIII.lemfond1.6.9}
+Let\pageoriginale $f:X\rightarrow S$ be a smooth curve
+(\hyperref[XVIII.def1.1.2]{1.1.2}), compactifiable \emph{(\hyperrefext[XVII][XVII.subsec3.2]{3.2})},
+$x$ a geometric
+point of $X$, $s$ its image in $S$ and $n\geq 1$ an integer invertible on
+$S$. There exist an étale neighborhood $V$ of $s$ in $S$ and an étale
+neighborhood $U$ of $x$ in $f^{-1}(V)=\fprod{V}{X}{S}$
+\begin{equation*}
+\vcenter{
+\xymatrix@R=1.5cm@C=1cm{
+x \ar[r]\ar@{-}[d]& U\ar[rd]_{f'}\ar[r]^{u} & f^{-1}(V)\ar[r] \ar[d]^{f_v}& X\ar[d]^{f}\\
+s \ar[rr]&   & V\ar[r]         & S,
+}}\tag{1.6.9.1}
+\end{equation*}\etiquette[1.6.9.1]{XVIII.eq1.6.9.1}%
+such that one has $R^{0}f'_{!}\sheaf{\ZZ}/n=0$, that the arrow
+\emph{\hyperrefext[XVII][XVII.subsec6.2]{6.2}}
+$$
+\Tr_{u}:R^{1}f'_{!}\sheaf{\ZZ}/n\longrightarrow
+R^{1}f_{v!}\sheaf{\ZZ}/n
+$$
+is zero, and that the trace morphism
+$$
+\Tr_{f'}:R^{2}f'_{!}\sheaf{\ZZ}/n(1)\longrightarrow
+\sheaf{\ZZ}/n
+$$
+is an isomorphism.
+\end{enonce*}
+
+For $R^{0}f'_{!}\sheaf{\ZZ}/n=0$ to hold, it suffices that $f'$ be
+quasi-affine; for $\Tr_{f'}$ to be an isomorphism, it suffices that
+the geometric fibers of $f'$ be connected
+(\hyperref[XVIII.lem1.1.9]{1.1.9}); thanks to
+\hyperref[XVIII.lem1.6.8]{1.6.8}, these properties of $f'$ are easy to obtain,
+locally on
+$S$ for the étale topology. It remains to prove, for $X$ with connected
+geometric fibers, the existence of a diagram \eqhyperref[XVIII.eq1.6.9.1]{1.6.9.1} for
+which the arrow $\Tr_{u}$ considered is zero: it will suffice to
+shrink $U$ and $V$ for the two other required properties of
+$f'$ to be satisfied.
+
+The problem is local on $S$ in a neighborhood of $s$; by \hyperrefext[XVII][XVII.thm5.2.6]{5.2.6}
+(base change), one reduces at once to the case $S$ noetherian. By
+passage to the limit, and thanks to \hyperrefext[XVII][XVII.thm5.3.6]{5.3.6} (constructibility), one
+reduces to the case $S$ strictly local noetherian, with closed point the image
+of $s$.
+
+Let $t$ be a geometric point of $S$. By \hyperref[XVIII.lem1.6.7]{1.6.7}, there
+exists a principal covering $u:X^{1}_{t}\rightarrow X_{t}$ of degree prime to the
+characteristic exponent $p$
+of $k(s)$, such that the arrow
+$$
+\Tr_{u}:H^{1}_{c}(X^{1}_{t},\ZZ/n)\longrightarrow
+H^{1}_{c}(X_{t},\ZZ/n)
+$$
+is\pageoriginale zero. By the acyclicity theorem \hyperrefext[XV][XV.thm2.1]{2.1} (or
+\hyperrefext[XV][XV.lem2.6]{2.6}), there exists an étale neighborhood $v:U\rightarrow X$ of $x$ in
+$X$ such that $X^{1}_{t}$ splits over $U_{t}$, so that
+$v_{t}:U_{t}\rightarrow X_{t}$ factors through $X^{1}_{t}$. One therefore
+again has
+$$
+\Tr_{v_{t}}=0:H^{1}_{c}(U_{t},\ZZ/n)\longrightarrow
+H^{1}_{c}(X_{t},\ZZ/n){\quoi}.
+$$
+
+For every geometric point $t$ of $S$, there therefore exists an étale
+neighborhood of $x$ in $X$
+$$
+\xymatrix{
+U \ar[r]^{v} \ar[rd]_{f'}& X \ar[d]^{f}\\
+  & S
+}
+$$
+such that the fiber at $t$ of
+\begin{equation*}
+\Tr_{v}:R^{1}f'_{!}\ZZ/n\longrightarrow
+R^{1}f_{!}\ZZ/n\tag{1.6.9.2}
+\end{equation*}\etiquette[1.6.9.2]{XVIII.eq1.6.9.2}%
+is zero (\hyperrefext[XVII][XVII.thm5.2.6]{5.2.6}).
+
+For variable $U$, the images of the arrows \eqhyperref[XVIII.eq1.6.9.2]{1.6.9.2} form a
+decreasing filtered system of subsheaves of the constructible sheaf
+$R^{1}f_{!}\ZZ/n$, which becomes zero at any given geometric
+point of $S$. By noetherian induction, one checks that such a
+system is always stationary, with stationary value zero. There
+therefore exists $U$ such that \eqhyperref[XVIII.eq1.6.9.2]{1.6.9.2} is zero, and this completes the
+proof of \hyperref[XVIII.lemfond1.6.9]{1.6.9}.
+
+\section{The trace morphism}\etiquette[2]{XVIII.sec2}\pageoriginale
+
+The present \S is devoted to the proof of theorems
+\hyperref[XVIII.thm2.9]{2.9} and \hyperref[XVIII.prop2.12]{2.12}. The proof of
+\hyperref[XVIII.thm2.9]{2.9} uses only no.\ 1 of \S \hyperref[XVIII.sec1]{1}.
+
+\begin{enonce*}{Lemma 2.1}\etiquette[2.1]{XVIII.lem2.1}
+Let $f:X\rightarrow S$ be a compactifiable morphism
+\emph{(\hyperrefext[XVII][XVII.def3.2.1]{3.2.1})} of relative dimension $\leq d$ and
+$j:U\hookrightarrow X$ an open subscheme of finite type of $X$, whose
+complement is, fiber by fiber, of dimension $< d$ (for example: $U$
+dense fiber by fiber in $X$). If $F$ is a torsion sheaf on
+$X$, the canonical arrow
+$$
+R^{2d}(fj)_{!}j^{\ast}F\xrightarrow{\sim} R^{2d}f_{!}F
+$$
+is an isomorphism.
+\end{enonce*}
+
+Let $i$ be the inclusion of $Y=X-U$ in $X$. The exact sequence
+(XVII 5.1.16.2) provides us with an exact sequence
+$$
+R^{2d-1}(fi)_{!}i^{\ast}F\longrightarrow
+R^{2d}(fj)_{!}j^{\ast}F\longrightarrow R^{2d}f_{!}F\longrightarrow
+R^{2d}(fi)_{!}i^{\ast}F
+$$
+whose extreme terms are zero by virtue of (\hyperrefext[XVII][XVII.cor5.2.8.1]{5.2.8.1}).
+
+\begin{enonce*}{Lemma 2.2}\etiquette[2.2]{XVIII.lem2.2}
+Let $f:X\rightarrow S$ be a compactifiable morphism of relative
+dimension $\leq d$, and $u_{i}:X_{i}\rightarrow X$ a family of
+étale, separated morphisms of finite type; let
+$u_{ij}:X_{ij}=\fprod{X_{i}}{X_{j}}{X}\rightarrow X$. For every
+torsion sheaf $F$ on $X$, the sequence
+$$
+\bigoplus_{i,j} R^{2d}(fu_{ij})_{!}u^{\ast}_{ij}F\rightrightarrows
+\bigoplus_{i} R^{2d}(fu_{i})_{!}u^{\ast}_{i}F\rightarrow
+R^{2d}f_{!}F\rightarrow 0
+$$
+with arrows \emph{(XVII 6.2.7.2)} is exact.
+\end{enonce*}
+
+This follows at once from the right exactness of the functor $R^{2d}f_{!}$ and
+from \hyperrefext[XVII][XVII.prop6.2.9]{6.2.9}.
+
+\begin{enonce*}{Lemma 2.3}\etiquette[2.3]{XVIII.lem2.3}
+Let $f:X\rightarrow S$ be a flat morphism of finite
+presentation. The open subset of $X$ on which $f$ is Cohen-Macaulay \emph{(\EGA
+IV 6.8.1 and 12.2.1 (vii)}, is relatively of finite presentation and % source misprint: unclosed parenthesis after "12.2.1 (vii)", as printed
+dense fiber by fiber.
+\end{enonce*}
+
+The\pageoriginale question is local on $S$, which one reduces to
+assuming noetherian, whence the first assertion. The second is checked
+fiber by fiber, hence for $S$ the spectrum of a field. The local rings
+of $X$ at the maximal points of $X$ are artinian, hence
+Cohen-Macaulay, whence the assertion since ``Cohen-Macaulay'' is
+an ``open'' property.
+
+\begin{enonce*}{Lemma 2.4}\etiquette[2.4]{XVIII.lem2.4}
+Let $f:X\rightarrow S$ be a flat morphism of finite presentation and
+Cohen-Macaulay, with $S$ quasi-separated. Every point of $X$ has an
+open (Zariski) neighborhood $U$ such that there exists a
+quasi-finite and flat $S$-morphism of finite presentation from $U$ into the
+standard vector bundle $\EE^{d}_{S}$.
+\end{enonce*}
+
+This is a particular case of \EGA IV 15.4.3.
+
+\begin{enonce*}{Lemma 2.5}\etiquette[2.5]{XVIII.lem2.5}
+Let $\underline{u}=(u_{1},\ldots,u_{d})$ and $\underline{v}=(v_{1},\ldots,v_{d})$
+be two systems of parameters of a Cohen-Macaulay local ring $A$,
+of dimension $d$ and with maximal ideal $\mathfrak{m}$. There exists a sequence
+$\underline{w}_{0},\ldots,w_{n}$ of systems of parameters of $A$, such that
+$\underline{w}_{0}=\underline{u}$, $\underline{w}_{n}=\underline{v}$ and such that
+each $\underline{w}_{i+1}$ is
+deduced from $\underline{w}_{i}$ by modifying a single one of the parameters.
+\end{enonce*}
+
+One argues by induction on $d$, the assertion being empty for $d<2$;
+one therefore assumes $d\geq 2$. For an element $x\in \mathfrak{m}$ to be
+$A/u_{1}$-regular (\resp $A/v_{1}$-regular) it is necessary and
+sufficient that $x$ belong to no element of $\Ass(A/u_{1})$ (\resp
+$\Ass(A/v_{1})$); since no finite union of prime ideals $\neq \mathfrak{m}$
+is equal to $\mathfrak{m}$, there exists $x\in \mathfrak{m}$ which is $A/u_{1}$- and $A/v_{1}$-regular, hence also systems of parameters
+$\underline{a}=(u_{1},x,\ldots)$ and $\underline{b}=(v_{1},x,\ldots)$. One concludes by
+applying the induction hypothesis to $\underline{u}-\{u_{1}\}$ and
+$\underline{a}-\{u_{1}\}$ in $A/u_{1}$, to $\underline{a}-\{x\}$ and
+$\underline{b}-\{x\}$
+in $A/x$ and to $\underline{b}-\{v_{1}\}$ and $\underline{v}-\{v_{1}\}$ in $A/v_{1}$.
+
+\begin{enonce*}{Lemma 2.6}\etiquette[2.6]{XVIII.lem2.6}
+Let $X$ be a Cohen-Macaulay scheme of finite type over an
+algebraically closed field $k$ and $u$, $v:X\rightarrow \EE^{d}_{k}$
+two quasi-finite and flat morphisms from $X$ into a standard vector
+bundle. Every closed point $x$ of $X$ has an open (Zariski) neighborhood
+$U$ such that there exists a sequence\pageoriginale of morphisms
+$w_{0},\ldots,w_{n}:U\rightarrow \EE^{d}_{k}$ such that $w_{0}=u|U$,
+$w_{n}=v|U$ and $w_{i+1}$ differs from $w_{i}$ in only a single
+coordinate.
+\end{enonce*}
+
+Assume first that $u(x)=v(x)=0$. The germs at $x$ of
+quasi-finite flat morphisms from $X$ to $\AA^{d}_{k}$
+sending $x$ to $0$ are then identified with the systems of parameters of
+the local ring $\Oo_{X,x}$, and \hyperref[XVIII.lem2.6]{2.6} follows from
+\hyperref[XVIII.lem2.5]{2.5}. In the
+general case, one begins by joining $u$ and $u-u(x)$ (\resp $v$ and $v-v(x)$)
+by the chain of morphisms
+$$
+u-(u_{1}(x),\ldots,u_{i}(x),0,\ldots,0)(\text{\resp}
+v-(v_{1}(x),\ldots,v_{i}(x),0\ldots 0)){\quoi}.
+$$
+
+\setcounter{subsection}{6}
+\subsection{}\etiquette[2.7]{XVIII.subsec2.7}
+Let there be a pair of composable $S$-compactifiable morphisms
+$X\xrightarrow{g} Y\xrightarrow{f}S$. Assume that $f$ is of
+relative dimension $\leq d$ and $g$ of relative dimension $\leq
+e$. For every torsion sheaf $F$ on $X$, the composition spectral
+sequence
+\begin{equation*}
+R^{p}f_{!}R^{q}g_{!}F\Longrightarrow R^{p+q}(fg)!F\tag{2.7.1} % source misprint: "(fg)!F" for "(fg)_{!}F", as printed
+\end{equation*}\etiquette[2.7.1]{XVIII.eq2.7.1}%
+then provides us (maximal cycle argument) with an isomorphism
+\begin{equation*}
+R^{2d}f_{!}R^{2e}g_{!}F\simeq R^{2(d+e)}(fg)_{!}F{\quoi}.\tag{2.7.2}
+\end{equation*}\etiquette[2.7.2]{XVIII.eq2.7.2}
+
+\subsection{}\etiquette[2.8]{XVIII.subsec2.8}
+Let
+$$
+a^{d}:\EE^{d}_{S}\longrightarrow S
+$$
+be the standard vector bundle over a coherent (\ie quasi-compact,
+quasi-separated) scheme $S$. If $F$ is a torsion sheaf on $S$, prime
+to the residue characteristics of $S$, one defines as follows, by
+induction on $d$, a trace morphism
+\begin{equation*}
+\Tr_{a^d}:R^{2d}a^{d}_{!}F(d)\xrightarrow{\sim} F{\quoi}.\tag{2.8.1}
+\end{equation*}\etiquette[2.8.1]{XVIII.eq2.8.1}
+
+For $d=0$, $\Tr_{a^0}$ is the identity. For $d=1$, $\Tr_{a^1}$
+is the isomorphism (\hyperref[XVIII.prop1.1.6]{1.1.6}) (\cf
+\hyperref[XVIII.lem1.1.9]{1.1.9}). Finally, one has a canonical isomorphism
+$$
+\EE^{d+1}_{S}=\fprod{\EE^{1}_{S}}{\EE^{d}_{S}}{S}=\EE^{1}_{\EE_{S}^d}
+$$
+and\pageoriginale one defines $\Tr_{a^{d+1}}$ as the composite of the
+isomorphisms $\Tr_{a^{d}_{S}}$ and
+$Ra^{d}_{S!}(\Tr_{a^1_{\EE^d_S}})$
+(\cf the diagram Var 3 of \hyperref[XVIII.thm2.9]{2.9}).
+
+The source (and the target) of \eqhyperref[XVIII.eq2.8.1]{2.8.1} are of formation compatible with every
+base change. Every algebraic group over $S$ acting on
+$\EE^{d}_{S}$ therefore acts on these sheaves; a connected algebraic
+group necessarily acts trivially. The group of
+permutations of the coordinates, contained in the affine group, therefore acts
+trivially on the source (and the target) of \eqhyperref[XVIII.eq2.8.1]{2.8.1}.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[2.8.2]{XVIII.subsubsec2.8.2}
+The isomorphism \eqhyperref[XVIII.eq2.8.1]{2.8.1} is invariant under permutation of the
+coordinates.
+
+This point could also be checked by interpreting
+\eqhyperref[XVIII.eq2.8.1]{2.8.1} in terms
+of cup-products (XVII 5.4.2.2 and \hyperrefext[XVII][XVII.lem5.4.3.5]{5.4.3.5}).
+
+\begin{enonce*}{Theorem 2.9}\etiquette[2.9]{XVIII.thm2.9}
+Consider the triples $(f,d,F)$ formed by a compactifiable morphism
+\emph{(\hyperrefext[XVII][XVII.subsec6.3]{6.3})} $f:X\rightarrow Y$, an integer $d$ and
+a torsion sheaf
+$F$ on $Y$ prime to the residue characteristics of
+$Y$, the morphism $f$ satisfying the condition: $(\ast)_{d}$ There exists
+an open subset $U$ of $X$ such that the restriction of $f$ to $U$ is a
+flat morphism of finite presentation with fibers of dimension $\leq d$,
+and such that the fibers of $X-U$ are of dimension $< d$.
+
+There is one and only one way of associating to each
+triple $(f,d,F)$ as above a trace morphism
+$$
+\Tr_{f}:R^{2d}f_{!}f^{\ast}F(d)\longrightarrow F
+$$
+in such a way that the following conditions are satisfied:
+\begin{itemize}
+\item[(Var 1)] (Functoriality). The trace morphism is functorial in $F$.
+
+\item[(Var 2)] (Compatibility with base changes). For every
+cartesian square
+$$
+\xymatrix{
+X' \ar[r]_{g'}\ar[d]^{f'}& X\ar[d]^{f}\\
+Y' \ar[r]_{g} & Y
+}
+$$
+with\pageoriginale $Y'$ quasi-compact quasi-separated, the diagram
+$$
+\xymatrix@R=1.25cm{
+R^{2d}f'_!f'^{\ast}g^{\ast}F(d) \ar@{=}[r]\ar[d]^{Tr_{f'}}& R^{2d}f'_!
+g'^{\ast} f^{\ast} F(d) & g^{\ast}
+R^{2d}f_!f^{\ast} F(d) \ar[l]_{\sim} \ar[d]^{g^{\ast}(Tr_f)}\\
+g^{\ast}F \ar@{=}[rr]&            & g^{\ast F}
+}
+$$
+% source misprint: "g^{\ast F}" for "g^{\ast}F" in the lower right corner, and "Tr_{f'}", "Tr_f" without \Tr in the arrow labels, as printed
+in which the horizontal isomorphism is the base change
+arrow \emph{\eqhyperrefext[XVII][XVII.eq5.2.2.1]{5.2.2.1}}, is commutative.
+
+\item[(Var 3)] (Compatibility with composition). For every
+pair of composable $Z$-compactifiable morphisms
+$$
+X\xrightarrow{g}Y\xrightarrow{f}Z{\quoi},
+$$
+for all integers $d$ and $e$ such that $f$ satisfies $(\ast)_{d}$ and $g$
+satisfies $(\ast)_{e}$, and for every torsion sheaf $F$ on $Z$, the
+composite morphism $fg$ satisfies $(\ast)_{d+e}$ and the diagram
+$$
+\xymatrix@C=2.25cm{
+R^{2d}f_! R^{2e} g_! g^{\ast} f^{\ast}F(d)(e) \ar@{<->}[d]_{\text{\rotatebox{90}{$\backsim$}}} \ar[r]^(.6){R^{2d}f_!(\Tr_g)} & 
+R^{2d}f_! f^{\ast}F(d) \ar[d]^{\Tr_f}\\ 
+R^{2(d+e)} (fg)_! (fg)^{\ast} F(d+e) \ar[r]^(.65){\Tr_{fg}} & F
+}
+$$
+in which the vertical isomorphism is the arrow \eqhyperref[XVIII.eq2.7.2]{2.7.2}, is
+commutative.
+
+\item[(Var 4)] (Normalizations).
+\begin{itemize}
+\item[(I)] If $f$ is finite locally free of rank $n$ and if $d=0$,
+the composite morphism
+$$
+F\longrightarrow
+f_{\ast}f^{\ast}F=f_{!}f^{\ast}F\xrightarrow{\tr_{f}}F
+$$
+is multiplication by $n$.
+
+\item[(II)] If\pageoriginale $f$ is the standard affine line
+$f:\EE^{1}_{Y}\rightarrow Y$, and if $d=1$, the trace morphism
+$$
+\Tr_{f}: R^{2}f_{!}f^{\ast}F(1)\longrightarrow F
+$$
+is the isomorphism \eqhyperref[XVIII.eq2.8.1]{2.8.1}.
+\end{itemize}
+\end{itemize}
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For $d=0$, the condition $(\ast)_{d}$ is that $f$ be
+quasi-finite flat of finite presentation. By virtue of (\hyperrefext[XVII][XVII.thm6.2.3]{6.2.3}), for
+$d=0$, the trace morphism must coincide with the morphism constructed
+in \loccit
+
+When $f$ is the projection of the standard affine space
+$\AA^{d}_{S}$ onto $S$, it follows from (Var~4)~(II) and (Var~3) that
+$\Tr_{f}$ must be the isomorphism \eqhyperref[XVIII.eq2.8.1]{2.8.1}.
+
+\item Let $f:X\rightarrow Y$ be a compactifiable morphism satisfying the
+condition: $(\ast)_{d}$ There exists a quasi-finite and flat $Y$-morphism
+of finite presentation $u$ from $X$ into the standard vector bundle
+$a^{d}:\EE^{d}_{Y}\rightarrow Y$.
+
+Let $t(f,u)$ be the ``composite'' morphism of the trace morphisms
+\eqhyperref[XVIII.eq2.8.1]{2.8.1} and (\SGA \hyperrefext[XVII][XVII.thm6.2.3]{6.2.3}) (\cf (Var 3))
+$$
+t(f,u)=\Tr_{a^d}\circ R^{2d}a^{d}_{!}(\Tr_{u}){\quoi}.
+$$
+
+This morphism $t(f,u)$ satisfies (Var 1) and (Var 2). By base
+change, to check that $t(f,u)$ depends only on $f$ and on $d$, and
+not on $u$, it suffices to check it for $Y$ the spectrum of an
+algebraically closed field $k$. By \hyperref[XVIII.lem2.2]{2.2}, the question is
+local on $X$, 
+so that, by \hyperref[XVIII.lem2.6]{2.6}, it suffices to show that
+$t(f,u)=t(f,v)$ 
+when $u$ and $v$ differ in only a single coordinate which, by
+\hyperref[XVIII.subsubsec2.8.2]{2.8.2}, one may assume to be the first. Setting
+$E=\EE^{d-1}_{Y}$, one therefore has a commutative diagram
+$$
+\xymatrix{
+                              &    &\EE^1_{E} \ar[rdd]_(.3){a} &  &  \\
+X \ar[rrrr]_{v}\ar[rru]^{u} \ar[rdd]_{f} \ar[rrrd]_{x}&    &                 &
+                              &\EE^{1}_E \ar[ld]_{a}\\
+                              &    &                 &E \ar[lld]^w& \\
+                              & Y  &                 &  &
+}
+$$
+One\pageoriginale has by construction (\hyperref[XVIII.subsec2.8]{2.8})
+$$
+\Tr_{wa}=\Tr_{w}\circ R^{2(d-1)}w_!(\Tr_{a}){\quoi}\;;
+$$
+one deduces from this that $t(f,u)$ is the ``composite'' of $\Tr_{w}$ and of
+$t(x,u)$:
+\begin{align*}
+t(f,u) &= \Tr_{wa}\circ R^{2d}(wa)_{!}(\Tr_{u})\\
+       &= \Tr_{w}\circ R^{2(d-1)}w_{!}(\Tr_{a})\circ
+       R^{2d}(wa)_{!}(\Tr_{u})\\
+       &= \Tr_{w}\circ R^{2(d-1)}w_{!}(\Tr_{a}\circ
+       R^{2}a_{!}(\Tr_{u})){\quoi}.
+\end{align*}
+Moreover (\hyperref[XVIII.lem1.1.7]{1.1.7}), $t(x,u)$ is none other than the morphism
+$\Tr_{x}$ of \hyperref[XVIII.prop1.1.6]{1.1.6}; one therefore has $t(x,u)=t(x,v)=\Tr_{x}$
+and $t(f,u)=t(f,v)$. 
+
+One will denote by $\Tr_{f}$ the morphism $t(f,u)$ constructed
+above. By \hyperrefext[XVII][XVII.thm6.2.3]{6.2.3}, this trace morphism satisfies (Var 1), (Var 2),
+(Var 3) for $e=0$, and (Var 4). When it is defined, it
+necessarily coincides with the sought trace morphism, if the latter exists.
+
+\item Let $f:X\rightarrow Y$ be a compactifiable Cohen-Macaulay morphism,
+flat of finite presentation, purely of relative
+dimension $d$. Let $(U_{i})_{i\in I}$ be a covering of $X$ by
+quasi-compact open subsets such that there exists a quasi-finite
+and flat $Y$-morphism from $U_{i}$ into $\EE^{d}_{Y}$ (\hyperref[XVIII.lem2.4]{2.4}). By
+\hyperref[XVIII.lem2.2]{2.2} and b), there 
+then exists one and only one morphism $\Tr_{f}$ making the
+following diagram commutative, where the notation of \hyperref[XVIII.lem2.2]{2.2} is used:
+$$
+\xymatrix{
+\bigoplus_{i,j}
+R^{2d}(fu_{ij})_!(fu_{ij})^{\ast} F(d) \ar@<2pt>[r]
+\ar@<-2pt>[r]&\bigoplus_{i}
+R^{2d}(fu_i)_!(fu_i)^{\ast}F(d)
+\ar[rdd]_{\bigoplus_{i}\Tr_{fu_i}}\ar[r]
+& 
+R^{2d}f_!f^{\ast}F(d) \ar[dd]^{\Tr_f}\\
+& & \\
+& & F
+}
+$$
+
+This trace morphism does not depend on the open covering chosen
+(compare the two with the sum covering); it satisfies the conditions
+(Var 1), (Var 2), (Var 3) for $e=0$, (Var 4), as follows
+at once from b).
+
+\item Let $f:X\rightarrow Y$ be a compactifiable morphism satisfying
+$(\ast)_{d}$, and $j:U\hookrightarrow X$\pageoriginale the open subset promised
+by $(\ast)_{d}$. By \hyperref[XVIII.lem2.3]{2.3}, after replacing $U$
+by a smaller open subset, one may assume that $fj$ is Cohen-Macaulay, and
+purely of dimension $d$.
+
+\noindent
+By \hyperref[XVIII.lem2.1]{2.1}, the canonical morphism
+$$
+R^{2d}(fj)_{!}(fj)^{\ast}F(d)\xrightarrow{\sim}
+R^{2d}f_{!}f^{\ast}F(d)
+$$
+is an isomorphism, and one defines $\Tr_{f}$ as being the composite
+$$
+\Tr_{f}:R^{2d}f_{!}f^{\ast}F(d)\xleftarrow{\sim}
+R^{2d}(fj)_{!}(fj)^{\ast}F(d)\xrightarrow{\Tr_{fj}}F{\quoi}.
+$$
+It is immediate, thanks to (Var 3) for $e=0$ established in c), that
+$\Tr_{f}$ does not depend on the choice of $U$. The trace morphism satisfies
+(Var 1), (Var 2), (Var 3) for $e=0$, (Var 4), and is the only one
+able to satisfy the imposed conditions. It remains to prove that it
+satisfies (Var 3), and to do so one reduces, by the preceding
+arguments, to considering only pairs $(f,d)$, $(g,e)$ satisfying
+$(\ast)_{d}$ and $(\ast)_{e}$.
+
+The reader who would like to polish the arguments that follow will
+first verify the
+
+\begin{enonce*}{Lemma 2.9.1}\etiquette[2.9.1]{XVIII.lem2.9.1}
+Let $(f,g,h)$ be three composable $T$-compactifiable morphisms,
+satisfying $(\ast)_{k}$, $(\ast)_{\ell}$ and $(\ast)_{m}$.
+$$
+X\xrightarrow{h}Y\xrightarrow{g}Z\xrightarrow{f}T{\quoi}.
+$$
+If the pairs $(f,g)$ and $(g,h)$ satisfy {\rm (Var 3)}, then for
+$(f,gh)$ to satisfy {\rm (Var 3)}, it is necessary and sufficient that $(fg,h)$
+satisfy {\rm (Var 3)}.
+\end{enonce*}
+
+The condition considered in the conclusion also means that
+$\Tr_{fgh}$ is the ``composite'' of $\Tr_{f}$, $\Tr_{g}$ and $\Tr_{h}$.
+
+\item Let there be a commutative diagram:
+$$
+\xymatrix@R=1.25cm@C=1.5cm{
+X \ar[r]^{v} \ar[rd]_{g}& \EE^{e}_Y \ar[r]^{u'}\ar[d]^{c} & \EE_Z^{d+e}\ar[d]^{b} \\
+            &     Y   \ar[r]^{u} \ar[rd]_{f}                       & \EE_Z^{d}\ar[d]^{a}  \\
+            &                                  &     Z 
+}
+$$
+The\pageoriginale trace morphism relative to $fg$ is the
+``composite'' of the trace morphisms relative to $ab$ and $u'v$; it is also, by
+construction for $ab$, and by \hyperrefext[XVII][XVII.thm6.2.3]{6.2.3} for $u'v$, the ``composite'' of the trace morphisms relative to $a$, $b$, $u'$ and
+$v$. On the other hand, the ``composite'' of the trace morphisms relative to
+$f$ and $g$ is the ``composite'' of those relative to $a$, $u$, $c$ and
+$v$. It is therefore a matter of checking that, for every cartesian diagram
+\begin{equation*}
+\vcenter{
+\xymatrix@C=1.25cm@R=1cm{
+\EE^{e}_S  \ar[d]^{b'} \ar[r]^{u'}   & \EE^{e}_T \ar[d]^{b}\\
+    S      \ar[r]^{u}     &      T
+}}\tag{2.9.2}
+\end{equation*}\etiquette[2.9.2]{XVIII.eq2.9.2}%
+with $u$ quasi-finite and flat of finite presentation, the diagram of
+trace morphisms \eqhyperref[XVIII.eq2.8.1]{2.8.1} and \hyperrefext[XVII][XVII.subsec6.2]{6.2}.) % source misprint: unmatched ".)" after "6.2", as printed
+\begin{equation*}
+\vcenter{
+\xymatrix@C=2.25cm{
+R^{2e}b_!u'_! u'^{\ast}b {}^{\ast} F(e) \ar[r]^(.55){R^{2e}b_!
+  (\Tr_{u'})}\ar@{=}[d]& R^{2e}b_! b^{\ast} F(e)\ar[r]^{\Tr_b}
+&  F \ar@{=}[d]\\
+u_! R^{2e}b'_! b'^{\ast} u^{\ast} F(e)\ar[r]^(.55){u_!(\Tr_{b'})} & u_!
+u^{\ast} F \ar[r]^{\Tr_u}& F
+}}\tag{2.9.3}
+\end{equation*}\etiquette[2.9.3]{XVIII.eq2.9.3}%
+is commutative.
+\end{enumerate}
+
+By base change, it suffices to check this for $T$ the spectrum of an
+algebraically closed field $k$. If $S$ is a sum of schemes $S_{i}$, one
+reduces to checking the commutativity of \eqhyperref[XVIII.eq2.9.3]{2.9.3} only for the
+diagrams \eqhyperref[XVIII.eq2.9.2]{2.9.2} with base $u_{i}:S_{i}\rightarrow T$. This allows one to
+assume that $S$ is the spectrum of a local artinian $k$-algebra
+$A$, of finite degree $n=[A:k]$. If one then identifies the sheaves on
+$T$ (\resp on $\EE^{e}_{T}$) with the sheaves on $S$ (\resp
+on $\EE^{e}_{S}$) by the functor $u^{\ast}$ (\resp
+${u'}^{\ast}$) (VIII 1.1), the morphism $\Tr_{b}$ is identified with the
+morphism $\Tr_{b'}$ (compatibility of \eqhyperref[XVIII.eq2.8.1]{2.8.1} with base
+changes), while $\Tr_{u}$ and $\Tr_{u'}$ are identified with
+multiplication by $n$, whence the assertion\nde{It was also possible to
+reduce this compatibility to the case $e=1$, which is obtained by combining
+\hyperref[XVIII.lem1.1.7]{1.1.7} and \hyperref[XVIII.lem1.1.8]{1.1.8}. The arguments given here
+are moreover similar to those which had been passed over in silence in
+\hyperref[XVIII.lem1.1.8]{1.1.8}.}. This completes the proof
+of \hyperref[XVIII.thm2.9]{2.9}.
+
+One\pageoriginale has seen in the course of the proof that:
+
+\begin{enonce*}{Proposition 2.10}\etiquette[2.10]{XVIII.prop2.10}
+The trace morphisms \emph{\hyperrefext[XVII][XVII.thm6.2.3]{6.2.3},
+  XVIII~\hyperref[XVIII.prop1.1.6]{1.1.6}} and \eqhyperref[XVIII.eq2.8.1]{2.8.1} are particular
+  cases of the trace morphism \hyperref[XVIII.thm2.9]{2.9}.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 2.10.1}\etiquette[2.10.1]{XVIII.rem2.10.1}
+One can show without difficulty that the trace morphism of
+\hyperref[XVIII.thm2.9]{2.9} is an 
+isomorphism if and only if the geometric fibers of $f$ have
+exactly one irreducible component of dimension $d$, and the ``multiplicity'' of the latter is prime to $n$. We shall not give
+here the direct proof of this fact, which will follow
+immediately from the ``global duality theorem'' of \S \hyperref[XVIII.sec3]{3}.
+\end{enonce*}
+
+\setcounter{subsection}{10}

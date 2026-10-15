@@ -1,0 +1,622 @@
+\subsection*{Application 3. Trace of a torsor}
+
+\setcounter{subsubsection}{19}
+\subsubsection{}\etiquette[6.3.20]{XVII.subsubsec6.3.20}
+Let $G$ be a sheaf on the big fppf site of $S$ which satisfies
+(\hyperref[XVII.par6.3.13.1]{6.3.13.1}). Let $u:X\rightarrow Y$ be a finite locally free morphism
+of $S$-schemes and $K$ a $G_{X}$-torsor on $X$. Suppose that,
+locally fppf on $Y$, the torsor $K$ on $X$ is trivial. This is
+the case if $K$ is trivial locally for the étale topology.
+
+\begin{enonce*}{Proposition 6.3.21}\etiquette[6.3.21]{XVII.prop6.3.21}
+Under\pageoriginale the hypotheses \hyperref[XVII.subsubsec6.3.20]{6.3.20}, there exists, up to unique
+isomorphism, one and only one torsor $\Tr_{u}(K)$ under $G_{Y}$ on $Y$,
+endowed with a morphism $\Tr_{u}$ or $\Tr^{K}_{u}:u_{\ast}K\rightarrow
+\Tr_{u}(K)$, which, for $g$ a local section (in the fppf sense) of $G$ on
+$Y$ and $k$ a local section of $u_{\ast}K$, satisfies
+$$
+\Tr^{K}_{u}(gk)=\Tr_{u}(g)\cdot\Tr_{u}^K(k){\quoi}.
+$$
+\end{enonce*}
+
+The problem is local on $Y$; one can therefore assume $K$ trivial:
+$K=G_{X}$. A solution of the problem is to take $K=G_{Y}$ and as % source misprint: "$K=G_{Y}$", presumably $\Tr_{u}(K)=G_{Y}$ is meant
+trace morphism the morphism \eqhyperref[XVII.eq6.3.13.2]{6.3.13.2}. One verifies at once that it is
+the only one.
+
+The trace functor \hyperref[XVII.prop6.3.21]{6.3.21} is defined in particular
+when $G$ satisfies the following condition
+
+\setcounter{subsubsection}{21}
+\paragraph{For every $S$-scheme $X$, every torsor under $G_{X}$ on $X$
+is locally trivial for the étale topology}\etiquette[6.3.21.1]{XVII.par6.3.21.1}
+
+This condition is satisfied for $G$ a smooth group, for $G$ the inverse
+image of a sheaf on the small étale site of $S$, or for $G$
+defined by a quasi-coherent sheaf on $S$.
+
+One has by construction
+$$\etiquette[6.3.21.2]{XVII.eq6.3.21.2}
+\Tr_{u}(K)=u_{\ast}(K) \times_{u_{\ast}G_{X}}G_{Y}{\quoi}.\leqno(6.3.21.2)
+$$
+
+\subsubsection{}\etiquette[6.3.22]{XVII.subsubsec6.3.22}
+To define a trace functor under more general hypotheses, the
+key point is, for $f:X\rightarrow T$ a flat quasi-projective morphism
+of finite presentation of $S$-schemes, to define a
+reasonable functor $K\mapsto K_{n}$ from the $G_{X}$-torsors on $X$ to the
+$G_{Z}$-torsors on $Z=\Sym^{n}_{T}(X)$. One\pageoriginale has first
+of all, $f_{n}$ denoting the projection of $\Sym^{n}_{T}(X)$ onto $T$,
+the following lemma, which is proved like \hyperref[XVII.prop6.3.21]{6.3.21}:
+
+\begin{enonce*}{Lemma 6.3.22.1}\etiquette[6.3.22.1]{XVII.lem6.3.22.1}
+With the preceding notation and if, locally on $T$, the torsor
+$K$ is trivial, then there exists, up to unique isomorphism, one and only
+one torsor $K_{n}$ on $\Sym^{n}_{T}(X)$, endowed with a morphism
+$\alpha:f_{\ast}K\rightarrow f_{n{\ast}}(K_{n})$, which for $g$
+a local section \emph{(fppf)} of $f_{\ast}G_{X}$ and $k$ a local section
+of $f_{\ast}K$ satisfies $\alpha(gk)=g_{n}\cdot \alpha(k)$ (notation of
+\hyperref[XVII.subsubsec6.3.13]{6.3.13} for $g_{n}$; the definition of $g_{n}$ here uses
+the flatness hypothesis \etc).
+\end{enonce*}
+
+The general case will be treated by a somewhat convoluted descent. First
+of all:
+
+\begin{enonce*}{Proposition 6.3.23}\etiquette[6.3.23]{XVII.prop6.3.23}
+Let there be a commutative diagram
+$$\vcenter{\etiquette[6.3.23.1]{XVII.eq6.3.23.1}
+\xymatrix{
+X \ar[rr]^{u} \ar[rd]& & Y\ar[ld]\\
+  & T &
+}}\leqno{(6.3.23.1)}
+$$
+of $T$-schemes that are flat of finite presentation and quasi-projective, with
+$u$ étale surjective. Then the semi-simplicial system of the schemes
+$\Sym^{n}_{T}((X/Y)^{k+1})$ is a hypercovering for the étale
+topology of the scheme $\Sym^{n}_{T}(Y)$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One will have to use the auxiliary result.
+
+\setcounter{subsubsection}{23}\setcounter{paragraph}{1}
+\paragraph{}\etiquette[6.3.23.2]{XVII.par6.3.23.2}
+\emph{Let $(X,Y,T)$ be as above, $t\in T$, $Z$ a
+$T$-scheme that is a sum of a finite number of $T$-schemes $\Spec(k_{i})$, for
+$k_{i}$ a finite extension of $k_{t}$,\nde{here $k_t$ denotes the residue field of $T$ at $t$.} and\pageoriginale a commutative
+diagram of $T$-schemes}
+$$\vcenter{\etiquette[6.3.23.3]{XVII.eq6.3.23.3}
+\xymatrix{
+              & Z \ar@{^{(}->}[ld]_{x} \ar@{^{(}->}[rd]^{y}     \\
+X_t \ar[rr]^{u}&    & Y_t,
+}}\leqno{(6.3.23.3)}
+$$
+\emph{such that $x$ and $y$ are closed immersions. Let $z\in
+\Sym^{n}_{T}(Z)$, and let $x(z)$ and $y(z)$ be its images in
+$\Sym^{n}_{T}(X)$ and $\Sym^{n}_{T}(Y)$. Then $\Sym^{n}_{T}(u)$ is
+étale at $x(z)$.}
+
+The formation of the scheme $\Sym^{n}_{T}(X)$ is compatible with every
+base change $T'\rightarrow T$ (\hyperref[XVII.par5.5.2.7]{5.5.2.7}). By reduction to the
+noetherian case, one deduces from this that $\Sym^{n}_{T}(X)$ is of finite
+presentation over $T$; it is moreover flat over $T$ (\hyperref[XVII.par5.5.2.4]{5.5.2.4}). Thanks to the
+fiberwise flatness criterion, one reduces, to prove
+(\hyperref[XVII.par6.3.23.2]{6.3.23.2}), to the case $T$ the spectrum of a field. The completion of
+$\Sym^{n}_{T}(X)$ at $z$ then has as affine algebra the projective
+limit of the affine algebras, localized at $x(z)$, of the schemes
+$\Sym^{n}_{T}(Z_{k})$, for $Z_{k}$ an infinitesimal neighborhood of $Z$
+in $X$. By hypothesis, $u$ induces isomorphisms between the
+infinitesimal neighborhoods of $Z$ in $X$ and in $Y$. The completion of
+$\Sym^{n}_{T}(u)$ at $x(z)$ and $y(z)$ is therefore an isomorphism, and
+this proves (\hyperref[XVII.par6.3.23.2]{6.3.23.2}).
+
+One deduces from \hyperref[XVII.par6.3.23.2]{6.3.23.2} that the sum scheme, for $z\in
+\Sym^{n}_{T}(Z)$, of the henselizations at $y(z)$ of $\Sym^{n}_{T}(Y)$
+depends only on $Z$ and on the $T$-scheme $X^{h}_{Z}$, sum of the henselizations of
+$X$ at the various points of $Z$. This scheme will be denoted by the
+notation $\Sym^{h\,n}_{T}(X^{h}_{Z})$; it is functorial in
+$X^{h}_{Z}$.
+
+\item By\pageoriginale passage to the limit, to prove \hyperref[XVII.prop6.3.23]{6.3.23}, it
+suffices to show that for $y\in \Sym^{n}_{T}(Y)$, closed in its
+fiber, the inverse image on the henselization of $\Sym^{n}_{T}(Y)$ at y of the % source misprint: the point y is set in text, not math
+simplicial scheme $\Sym^{n}_{T}((X/Y)^{k+1})$ is a hypercovering
+for the étale topology. This problem is local on $T$ for the
+étale topology; one thereby reduces to the case where there exists a diagram
+\eqhyperref[XVII.eq6.3.23.3]{6.3.23.3} with $y=x(z)$ (by killing the residue extensions by a % source misprint: "$y=x(z)$", presumably $y=y(z)$
+separable extension of $k_{t}$). The semi-simplicial system considered
+is then deduced from the system
+$$
+\Sym^{h\,n}_{T}((X^{h}_{u^{-1}(Z)}/Y^{h}_{Z})^{k+1}),\quad\mbox{\rm
+augmented toward}\quad \Sym^{h\,n}_{T}(Y^{h}_{Z})
+$$
+by base change, so that it suffices to consider the
+latter. The semi-simplicial system of the
+$(X^{h}_{u^{-1}(Z)}/Y^{h}_{Z})^{k+1}$ is semi-simplicially
+homotopic to the constant system $Y^{h}_{Z}$, because
+$X^{h}_{u^{-1}(Z)}/Y^{h}_{Z}$ admits a section. The system
+$\Sym^{h\,n}_{T}((X^{h}_{u^{-1}(Z)}/Y^{h}_{Z})^{h+1})$ is therefore likewise % source misprint: exponent "h+1" for k+1
+homotopic to $\Sym^{h\, n}_{T} (Y^{h}_{Z})$, and in particular is a
+hypercovering of it. This proves \hyperref[XVII.prop6.3.23]{6.3.23}.
+\end{enumerate}
+\end{enonce*}
+
+\subsubsection{}\etiquette[6.3.24]{XVII.subsubsec6.3.24}
+Let $f:Y\rightarrow T$ be a flat quasi-projective morphism of
+finite presentation of $S$-schemes, and $K$ a $G_{Y}$-torsor on
+$Y$. Consider the following problem:
+
+\setcounter{paragraph}{-1}
+\paragraph{}\etiquette[6.3.24.0]{XVII.par6.3.24.0}
+To define, for every morphism $u:X\rightarrow Y$, with $X$
+quasi-projective flat of finite presentation over $T$, a torsor
+$(u^{\ast}K)_{n}$ on $\Sym^{n}_{T}(X)$, and for every $v:X'\rightarrow
+X$ an isomorphism $c_{v}:(v^{\ast}u^{\ast}K)_{n}\simeq
+\Sym^{n}_{T}(v)^{\ast}(u^K)_{n}$, in such a way that % source misprint: "(u^K)_n" in the corrected text, presumably (u^*K)_n
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item the\pageoriginale isomorphisms $c_{v}$ are compatible with
+  composition;
+
+\item for $u^{\ast}K$ locally trivial on $T$, one recovers the
+torsor of \hyperref[XVII.lem6.3.22.1]{6.3.22.1}, and its variance.
+\end{enumerate}
+
+By \hyperref[XVII.prop6.3.23]{6.3.23}, the question of existence and uniqueness of a solution to
+\hyperref[XVII.par6.3.24.0]{6.3.24.0}, for every torsor deduced from $K$ by an inverse image of the
+type considered in \hyperref[XVII.par6.3.24.0]{6.3.24.0}, is a local question for the étale
+topology on $Y$. In particular, if $G$ satisfies (\hyperref[XVII.par6.3.21.1]{6.3.21.1}), the problem
+\hyperref[XVII.par6.3.24.0]{6.3.24.0} admits one and only one solution.
+
+Suppose now that $G$ satisfies:
+
+\paragraph*{(6.3.24.1)}\label{XVII.par6.3.24.1}
+\emph{For every integer $n$ and for every diagram of affine
+$S$-schemes
+\[
+\xymatrix{
+X \ar[rr]^{u} \ar[rd]_{f}& & Y\ar[ld]^{g}\\
+  &T&,
+}
+\]
+with $f$ and $g$ flat of finite presentation and $u$ finite
+locally free surjective, the truncated semi-simplicial scheme
+$(\Sym^{n}_{T}((X/Y)^{k+1}))_{0\leq k\leq 2}$, augmented toward
+$\Sym^{n}_{T}(Y)$, is of descent \emph{(\textsc{Giraud} \cite{Gi})} for the
+category of $G$-torsors.}
+
+\paragraph*{6.3.24.1 bis}\etiquette[6.3.24.1 bis]{XVII.par6.3.24.1bis}
+One deduces in a standard way from \hyperref[XVII.prop6.3.23]{6.3.23} that
+condition (\ref{XVII.par6.3.24.1})
+implies the analogous condition, where one assumes only $f$ and $g$
+flat of finite presentation quasi-projective and $u$ flat
+surjective. Locally for the étale topology, $u$ indeed admits
+finite locally free quasi-sections, and one concludes by \hyperref[XVII.prop6.3.23]{6.3.23} and
+\textsc{Giraud} \cite{Gi} applied to a diagram forming a square of descent data.
+
+Given\pageoriginale a $G_{Y}$-torsor $K$ on a $T$-scheme $Y$
+quasi-projective flat of finite presentation, there exists by definition
+a faithfully flat morphism of finite presentation $u:X\rightarrow Y$
+such that $u^{\ast}K$ is trivial.\nde{one may assume $T$ affine. Then there exists $u$ as stated, which one may even assume affine so as to be able afterwards to apply the preceding paragraph.} If $u_{i}$ denotes the projection of
+$(X/Y)^{i+1}$ onto $Y$ $(i\geq 0)$, the torsors $(u^{\ast}_{i}K)_{n}$
+(\hyperref[XVII.lem6.3.22.1]{6.3.22.1}) on the schemes $\Sym^{n}_{T}((X/Y)^{i+1})$ form a
+descent datum $(i=0,1,2)$ on this semi-simplicial scheme augmented
+toward $\Sym^{n}_{T}(Y)$. Suppose that $G$ satisfies the condition:
+
+\paragraph*{(6.3.24.2)}\label{XVII.par6.3.24.2}
+\emph{The descent data constructed above are all
+effective} (\cf \ref{XVII.par6.3.24.1}).
+
+Then one will denote by $K_{n}$ the torsor on $\Sym^{n}_{T}(Y)$
+(determined up to unique isomorphism) defined by this descent
+datum.
+
+\subsubsection{}\etiquette[6.3.25]{XVII.subsubsec6.3.25}
+Suppose that $G$ satisfies (\hyperref[XVII.par6.3.21.1]{6.3.21.1}) or the conditions
+(\ref{XVII.par6.3.24.1}) (\ref{XVII.par6.3.24.2}). One leaves to the
+reader the task of giving a meaning to the following formulary and of verifying it:
+
+\paragraph{}\etiquette[6.3.25.1]{XVII.par6.3.25.1}
+\emph{Base change}. Let there be a commutative square
+\[
+\xymatrix{
+X' \ar[rr]^{g'} \ar[d]_{f'}& & X \ar[d]^{f}\\
+T' \ar[rr]_{g}& & T.
+}
+\]
+Denote by $g'_{n}$ the arrow from $\Sym^{n}_{T'}(X')$ to
+$\Sym^{n}_{T}(X)$. For $X$ a torsor under $G$ on $X$, one has % source misprint: "$X$ a torsor", presumably $K$
+\[
+{g'_n}^{\ast} K_{n}\simeq ({g'}^{\ast}K)_{n}{\quoi}.
+\]
+
+Let\pageoriginale now $f:X\rightarrow T$ be given, and $K$ a
+$G_{X}$-torsor on $X$.
+
+\paragraph{}\etiquette[6.3.25.2]{XVII.par6.3.25.2}
+\emph{Change of group.} Let $r:G_{1}\rightarrow G_{2}$ be a
+morphism between groups both satisfying (\hyperref[XVII.par6.3.21.1]{6.3.21.1})
+or (\ref{XVII.par6.3.24.1}), (\ref{XVII.par6.3.24.2}). One has
+\[
+r(K_{n})\simeq r(K)_{n}{\quoi}.
+\]
+
+\paragraph{}\etiquette[6.3.25.3]{XVII.par6.3.25.3}
+\emph{Additivity in $K$}. One has
+\[
+(K'+K'')_{n}\simeq K'_{n}+K''_{n}{\quoi}.
+\]
+
+\paragraph{}\etiquette[6.3.25.4]{XVII.par6.3.25.4}
+\emph{Additivity in $n$}. Let $n_{1}$ and $n_{2}$ be two integers,
+$n=n_{1}+n_{2}$ and
+\[
+\alpha:\fprod{\Sym_{T}{}^{n_{1}}(X)}{\Sym_{T}{}^{n_{2}}(X)}{T}\longrightarrow
+\Sym^{n}_{T}(X)
+\]
+the canonical arrow; one then has
+\[
+\alpha^{\ast}K_{n}\simeq \pr^{\ast}_{1}
+K_{n_{1}}+\pr^{\ast}_{2}K_{n_{2}}{\quoi}.
+\]
+
+\paragraph{}\etiquette[6.3.25.5]{XVII.par6.3.25.5}
+\emph{Multiplicativity in $n$.} Let $n$ and $m$ be two integers and
+$\alpha$ the canonical arrow from $\Sym^{n}_{T}(\Sym^{m}_{T}(X))$ to
+$\Sym^{nm}_{T}(X)$ (\cf \hyperref[XVII.lem6.3.3]{6.3.3}). One has
+\[
+\alpha^{\ast}(K_{nm})\simeq (K_{m})_{n}{\quoi}.
+\]
+
+\subsubsection{}\etiquette[6.3.26]{XVII.subsubsec6.3.26}
+Suppose that $G$ satisfies (\hyperref[XVII.par6.3.21.1]{6.3.21.1}) or
+(\ref{XVII.par6.3.24.1}),
+(\ref{XVII.par6.3.24.2}). If
+$f:X\rightarrow T$ is a finite locally free morphism of rank $n$
+between $S$-schemes, if $t$ is the section (6.3.4.3) of
+$\Sym^{n}_{T}(X)$, and if $K$ is a $G_{X}$-torsor on $X$, one
+defines a $G_{T}$-torsor $\Tr_{f}(K)$ on $T$ by the formula
+$$\etiquette[6.3.26.1]{XVII.eq6.3.26.1}
+\Tr_{f}(K)=t^{\ast}(K_{n}){\quoi}.\leqno(6.3.26.1)
+$$
+
+If\pageoriginale $f$ is locally free, one defines $\Tr_{f}(K)$,
+locally on $T$, by the same formula. This definition is, via a
+canonical and functorial isomorphism, equivalent to the definition
+\hyperref[XVII.prop6.3.21]{6.3.21} in their common domain of validity
+(the definition \hyperref[XVII.prop6.3.21]{6.3.21}
+providing a solution to the descent problem posed). One deduces
+at once from (\hyperref[XVII.par6.3.25.1]{6.3.25.1}), (\hyperref[XVII.par6.3.25.2]{6.3.25.2})
+and (\hyperref[XVII.par6.3.25.3]{6.3.25.3}) that the functor
+$\Tr_{f}$ is \emph{compatible with base changes $T'\rightarrow
+T$, compatible with changes of group $r:G_{1}\rightarrow G_{2}$,
+compatible with the addition of torsors.}
+
+The commutativity of the outer boundary of the diagram \eqhyperref[XVII.eq6.3.15.2]{6.3.15.2}, and
+(\hyperref[XVII.par6.3.25.1]{6.3.25.1}) (\hyperref[XVII.par6.3.25.4]{6.3.25.4}) provide
+a \emph{compatibility with the composition of morphisms}:
+$$
+\Tr_{fg}(K)\simeq \Tr_{f}(\Tr_{g}(K)){\quoi}.
+$$
+
+\subsubsection{}\etiquette[6.3.27]{XVII.subsubsec6.3.27}
+In the particular case of relative curves, one has moreover:
+
+\begin{enonce*}{Construction 6.3.27.1}\etiquette[6.3.27.1]{XVII.const6.3.27.1}
+\emph{If} $f:X\rightarrow S$ is a smooth and quasi-projective curve
+over $S$, $D_{1}$ and $D_{2}$ two relative divisors finite over $S$ and
+$K$ a $G$-torsor on $X$, one has, setting
+$\Tr_{D/S}(K)=\Tr_{D/S}(K|D)$, a canonical isomorphism
+$$
+\Tr_{D_{1}+D_{2}}(K)\simeq \Tr_{D_{1}}(K)+\Tr_{D_{2}}(K){\quoi}.
+$$
+\end{enonce*}
+
+This isomorphism follows at once from the isomorphism (\hyperref[XVII.par6.3.25.4]{6.3.25.4}) and from
+\hyperref[XVII.lem6.3.9.1]{6.3.9.1}. Finally the arguments of \hyperref[XVII.prop6.3.19]{6.3.19} also provide:
+
+\begin{enonce*}{Construction 6.3.27.2}\etiquette[6.3.27.2]{XVII.const6.3.27.2}
+Let there be a commutative diagram
+$$
+\xymatrix{
+X   \ar[rr]^{u} \ar[rd]_{p}&     &  Y \ar[ld]^{q}\\
+     &   S &,
+}
+$$
+in\pageoriginale which $X$ and $Y$ are smooth quasi-projective curves
+over $S$ and $u$ a quasi-finite morphism.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $D$ is a divisor on $X$ finite over $S$ and $K$ a torsor
+under $G$ on $Y$, one has \emph{(\cf note p.~\pageref{XVII.note192})}:
+$$
+\Tr_{D/S}(u^{\ast}K)\simeq \Tr_{(u_{\ast}D)/S}(K){\quoi}.
+$$
+
+\item If $E$ is a divisor on $Y$ finite over $S$, $K$ a torsor under
+$G$ on $X$ and if $u$ is finite, one has
+$$
+\Tr_{E/S}(\Tr_{X/Y}(K))\simeq \Tr_{u^{\ast}E/S}(K){\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.3.28}\etiquette[6.3.28]{XVII.prop6.3.28}
+Let $A$ and $B$ be two (commutative) $R$-algebras and $u:A\rightarrow
+B$ a homomorphism which makes $B$ a faithful locally free $A$-module of
+finite type. Then the co-semi-simplicial complex of algebras
+$(TS^{n}_{R}(\bigotimes\limits^{k+1}_{A}B))_{k\geq 0}$
+is, as a co-semi-simplicial differential $TS^{n}_{R}(A)$-module,
+a split resolution of $TS^{n}_{R}(A)$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The complex of modules associated with the co-semi-simplicial module
+$TS^{n}_{R}(\bigotimes\limits^{k+1}_{A}B)$ depends only
+on the $A$-module $B$, endowed with a homomorphism of modules $u:A\rightarrow
+B$. As an $A$-module, $B$ can be written $B=A\oplus L$, and this
+makes it possible to write down a homotopy operator explicitly.
+\end{enonce*}
+
+Let us recall that:
+
+\begin{enonce*}{Proposition 6.3.29}\etiquette[6.3.29]{XVII.prop6.3.29}
+Let $A$ be a ring, $B^{\ast}$ a co-semi-simplicial $A$-algebra,
+and $c:A\rightarrow B^{\ast}$ the structure morphism. For the
+inverse image functor of modules ($=$ extension of scalars)
+$\epsilon^{\ast}$ to be faithful (\resp fully faithful) it suffices that
+the sequence of $A$-modules
+$$
+0\longrightarrow A\longrightarrow B^{0}
+$$
+(\resp\pageoriginale $0\rightarrow A\rightarrow
+B^{0}\xrightarrow{j_{0}-j_{1}}B^{1}$)
+be exact, and remain so after tensoring with an arbitrary $A$-module.
+\end{enonce*}
+
+The proof is trivial and is left to the reader.
+
+One deduces in a standard way from (\hyperref[XVII.prop6.3.28]{6.3.28}) (\hyperref[XVII.prop6.3.29]{6.3.29}) the
+
+\begin{enonce*}{Corollary 6.3.30}\etiquette[6.3.30]{XVII.cor6.3.30}
+Condition (\ref{XVII.par6.3.24.1}) is satisfied by every affine group $G$.
+\end{enonce*}
+
+(Use that a torsor under $G$ is representable by a scheme
+affine over $T$.)
+
+It should not be difficult to extend \hyperref[XVII.cor6.3.30]{6.3.30} to every group $G$
+representable by an algebraic space \footnote[1]{\label{XVII.noteArtin2}Algebraic Spaces
+by M.~\textsc{Artin}. Yale University, Whittemore Lectures, May 1969.}. I
+conjecture that condition (\ref{XVII.par6.3.24.2}) is satisfied by every group
+representable by an algebraic space, and flat. One has the farcical
+statement:
+
+\begin{enonce*}{Proposition 6.3.31}\etiquette[6.3.31]{XVII.prop6.3.31}
+Let there be an exact sequence on $S$
+$$
+0\rightarrow G\xrightarrow{r}G'\xrightarrow{u}H\rightarrow 0{\quoi}.
+$$ Suppose that $G'$ and $H$, hence $G$, satisfy
+(\hyperref[XVII.par6.3.13.1]{6.3.13.1}), that $G'$ satisfies (\hyperref[XVII.par6.3.21.1]{6.3.21.1}) and
+that $G$ satisfies (\ref{XVII.par6.3.24.1}). Then $G$ satisfies
+(\ref{XVII.par6.3.24.2}).
+\end{enonce*}
+
+This applies for example to an affine group that is the kernel of an epimorphism
+of representable and smooth groups.
+
+\begin{enonce*}{Proof of 6.3.31}
+\emph{Let\pageoriginale $K$ be a $G$-torsor on
+$X$. By \hyperref[XVII.prop6.3.23]{6.3.23}, the question is local on $X$ for the étale
+topology; it therefore suffices to treat the case where $r(K)$ is trivial. The
+$G$-torsors $K$ such that $r(K)$ is trivial are identified with the
+trivial $G'$-torsors $K'$ endowed with an isomorphism
+$k:H\isomto u(K')$. Set $Z=\Sym^{n}_{T}(X)$. The morphism
+of trivial torsors $k$ induces $k_{n}:H_{Z}\isomto
+u(K'_{n})$, and the corresponding $G$-torsor on $\Sym^{n}_T(X)$
+represents the descent datum considered.}
+\end{enonce*}
+
+\section{Appendix}\etiquette[7]{XVII.sec7}\pageoriginale
+
+\setcounter{subsection}{-1}
+\subsection{Preliminaries}\etiquette[7.0]{XVII.subsec7.0}
+
+We shall use in this appendix the results of VBIS,
+whose notation we keep.
+
+\subsubsection{}\etiquette[7.0.1]{XVII.subsubsec7.0.1}
+Let $\Sch_{!}$ be the category whose objects are the quasi-compact
+and quasi-separated schemes, the morphisms being the morphisms
+of schemes that are separated and of finite type: one denotes by $\Ee$ the
+bifibered category over $\Sch_{!}$, whose fiber categories are
+categories opposite to topoi, defined by the étale sheaves on
+schemes (\hyperrefext[Vbis][Vbis.subsubsec4.3.0]{4.3.0}). One fixes once and for all an
+object $R$ of $\Sch_{!}$ and one denotes by $\Ee_{R}$ the
+bifibered category over $\Sch_{!R}$ deduced from
+$\Ee$. Finally, let $\mathcal{A}$ be a ring of the topos
+$\sheafGamma(\Ee^{\circ}_{R})$ which satisfies the following
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\mathcal{A}$ is a \emph{cocartesian} section of
+$\Ee^{\circ}_{R}$ over $\Sch^{\circ}_{!R}$.
+
+\item For every scheme $X$ of $\Sch_{!R}$, $\mathcal{A}_{X}$ is a
+\emph{torsion} sheaf.
+\end{enumerate}
+
+This being so, we shall work with the category
+$\sheaf{\Mod}(\sheafGamma(\Ee^{\circ}_{R}),\mathcal{A})$ (\refvb[VI B ]{Vbis.subsubsec1.3.5}).
+
+One proposes to define, for every morphism $f:X\rightarrow Y$ of
+$\Sch_{!R}$, a functor $Rf_{!}:D(X,\mathcal{A}_X)\rightarrow
+D(Y,\mathcal{A}_{Y})$, coinciding with the functor defined earlier
+when $f$ is compactifiable, and making the categories
+$D(X,\mathcal{A}_{X})$, for variable $X$, into a cofibered category
+over $\Sch_{!R}$.\nde{\label{XVII.ndeapp}Every morphism of $\Sch_{!}$ is compactifiable by Nagata's compactification theorem (see \nderef{XVII.ndeConrad}). This appendix shows how to avoid the use of the compactification theorem in the definition of $Rf_!$ by relying on Chow's lemma (\hyperref[XVII.lem7.0.6]{7.0.6}).}
+
+\subsubsection{}\etiquette[7.0.2]{XVII.subsubsec7.0.2}
+Although all the results of this appendix are stated in the
+framework made explicit in \hyperref[XVII.subsubsec7.0.1]{7.0.1}, one could transcribe them with
+obvious modifications into the following framework: one takes as section
+of $\sheafGamma(\Ee^{\circ}_{R})$ the constant section with
+value the constant sheaf $\ZZ$, and one restricts oneself, for every
+scheme $X$, to the derived category $D^{\ast}_{\tors}(X)$ defined by
+the complexes of sheaves of abelian groups whose cohomology sheaves
+are torsion sheaves (\refvb[VI B ]{Vbis.subsubsec4.3.1}).
+
+\begin{enonce*}{Lemma 7.0.3}\etiquette[7.0.3]{XVII.lem7.0.3}
+Let\pageoriginale there be a commutative diagram of schemes
+$$\vcenter{\etiquette[7.0.3.1]{XVII.eq7.0.3.1}
+\xymatrix{
+X' \ar[rr]^{j'} \ar[d]_{f'}& & X \ar[d]^{f}\\
+Y' \ar[rr]_{j}& & Y.
+}}\leqno{(7.0.3.1)}
+$$
+where $f$, $f'$ are proper and $j$, $j'$ are immersions. Then for
+every complex $K^{\bigdot}$ of $D^{+}_{\tors}(X')$, the canonical
+arrow\nde{the definition of this arrow is similar to that of \eqhyperref[XVII.eq5.1.5.2]{5.1.5.2} modulo an easy dévissage.}
+$$
+j_{!}\circ R^{+}f'_*(K^{\bigdot})\longrightarrow R^{+}f_*\circ
+j_{!}(K^{\bigdot})
+$$
+is an isomorphism.
+\end{enonce*}
+
+By virtue of the ``lemma on way-out functors'' (\cite{RD} I 7.1), it
+suffices to show that for every integer $i$ and for every torsion sheaf $F$,
+the arrow
+$$\etiquette[7.0.3.2]{XVII.eq7.0.3.2}
+j_{!}\circ R^{i}f'_*(F)\longrightarrow R^{i}f_*\circ j_{!}(F)\leqno(7.0.3.2)
+$$
+is an isomorphism.
+
+Taking the closed images of $j$ and $j'$, one is reduced to the case where
+$j$ and $j'$ are open immersions whose images are everywhere
+dense: the properness of $f$ and of $f'$ then implies that the diagram
+\eqhyperref[XVII.eq7.0.3.1]{7.0.3.1} is cartesian. Under these conditions, the
+base change theorem for a proper morphism, in the form \hyperrefext[XII][XII.cor5.2]{5.2},
+shows that, for every geometric point $\xi$ of $Y$, the arrow
+$(j_{!}\circ R^{i}f'_*(F))_{\xi}\rightarrow (R^{i}f_*\circ
+j_{!}(F))_{\xi}$ is an isomorphism.
+
+\begin{enonce*}{Construction 7.0.4}\etiquette[7.0.4]{XVII.const7.0.4}
+\emph{Let $D$ be a category, $X$ and $Y$ two $D$-objects of
+$\Sch_{!R}$ such that, for every arrow $\alpha\rightarrow \beta$ of
+$D$, the morphisms $X_{\beta}\rightarrow X_{\alpha}$ and
+$Y_{\beta}\rightarrow Y_{\alpha}$ are proper. Let $j:X\rightarrow
+Y$ be a morphism such that, for every object $\alpha$ of $D$,
+$j_{\alpha}:X_{\alpha}\rightarrow Y_{\alpha}$ is an immersion:
+the isomorphism \eqhyperref[XVII.eq7.0.3.2]{7.0.3.2} for $i=0$ satisfies the usual
+compatibility conditions and makes it possible to construct an
+\emph{exact} functor:}
+\[
+j_{!}:\Mod(\sheafGamma(\bar{X}),\mathcal{A})\longrightarrow
+\Mod(\sheafGamma(\bar{Y}),\mathcal{A})
+\]
+\emph{(\cf \refvb{Vbis.subsubsec1.2.5} for the notation)
+which\pageoriginale induces a triangulated functor, still denoted $j_{!}$:}
+\[
+j_{!}:D(\sheafGamma(\bar{X}),\mathcal{A})\longrightarrow
+D(\sheafGamma(\bar{Y},\mathcal{A})) % source misprint: misplaced parenthesis, presumably D(\sheafGamma(\bar{Y}),\mathcal{A})
+\]
+
+\emph{Then, for every object $\alpha$ of $D$, one has a commutative diagram,
+where $j_{\alpha !}$ denotes the usual ``extension by $0$''
+functor:}
+\[
+\xymatrix{
+D(\sheafGamma(\bar{X}), \Aa) \ar[rr]^{j_!} \ar[d]_{R e^{*}_{\alpha}}&
+&D(\sheafGamma(\bar{Y}),\Aa) \ar[d]^{R e^{*}_{\alpha}}\\
+D(X_{\alpha}, \Aa_{X_{\alpha}})  \ar[rr]_{j_{\alpha !}} & &
+  D(Y_{\alpha},\Aa_{Y_\alpha}).
+}
+\]
+\end{enonce*}
+
+\begin{enonce*}{Construction 7.0.5}\etiquette[7.0.5]{XVII.constru7.0.5}
+Let there be a commutative diagram in $\Sch_{!R}$
+$$\vcenter{\etiquette[7.0.5.1]{XVII.eq7.0.5.1}
+\xymatrix{
+X'   \ar[rr]^{i'} \ar[d]_{f'}&    & X \ar[d]^{f}\\
+Y'   \ar[rr]^{i} &    & Y
+}}\leqno{(7.0.5.1)}
+$$
+where $i$, $i'$ are immersions, $f$ a proper morphism and $f'$
+a \emph{surjective} proper morphism. It defines a commutative diagram
+of simplicial objects of $\Sch_{!R}$
+$$\vcenter{\etiquette[7.0.5.2]{XVII.eq7.0.5.2}
+\xymatrix{
+[X'|Y']      \ar[d]_{u_{f'}}  \ar[r]^{j} & [X|Y] \ar[d]^{u_f}\\
+C^{\Delta}_{Y'}  \ar[r]_{i} & C^{\Delta}_{Y}
+}}\leqno{(7.0.5.2)}
+$$
+where $j_{n}:[X'|Y']_{n}\rightarrow [X|Y]_{n}$ is an immersion
+for every $n$. With these notations, one has a canonical isomorphism
+\[
+i_{!}\isomto  R^{+}\bar{u}_{f*}\circ j_{!}\circ
+L^{+}\bar{u}_{f'}^*{\quoi}.
+\]
+\end{enonce*}
+
+Taking the closed images of $i$ and $i'$, one may assume that $i$
+and $i'$ are open immersions whose images are everywhere
+dense. The diagram \eqhyperref[XVII.eq7.0.5.1]{7.0.5.1} is then cartesian and $f$ is
+\emph{surjective}. Moreover, for every integer $n$, $j_{n}$ is
+an\pageoriginale open immersion and the diagram
+\[
+\xymatrix{
+[X'|Y']_n        \ar[r]^{j_n} \ar[d]& [X|Y]_n \ar[d]\\
+Y'  \ar[r]_{i} & Y
+}
+\]
+is cartesian.
+
+Consequently $L^{+}\bar{u}_{f}^{*}\circ i_{!}$ is isomorphic to $j_{!}\circ
+L^{+}\bar{u}_{f'}^{\ast}$: using the fact that $u_{f}$ is an
+augmentation of cohomological descent (\refvb{Vbis.prop4.3.2}), one
+finds a sequence of isomorphisms
+\[
+i_{!}\isomto R^{+}\bar{u}_{f*}\circ
+L^{+}(\bar{u}^{*}_{f})\circ i_{!}\isomto
+R^{+}\bar{u}_{f\ast}\circ j_{!}\circ L^{+}\bar{u}_{f'}^{\ast}
+\]
+whence the desired isomorphism.\nde{more directly, without assuming $f'$ surjective, one still has a sequence of canonical arrows
+\[i_!\to i_! R^+\bar{u}_{f'*}L^+\bar{u}^*_{f'}\isomto  R^+\bar{u}_{f*} j_! L^+u^*_{f'},\]
+of which the second is an isomorphism (\hyperref[XVII.lem7.0.3]{7.0.3}). When $f'$ is surjective, the first one is one as well, by cohomological descent, and the composite coincides with the isomorphism constructed in the text.
+}
+
+Finally, we shall use the following variant of Chow's lemma, whose
+proof will be found in \EGA II, second edition,\nde{See [C, 2.6], cited in \nderef{XVII.ndeConrad}.} and which is an
+improvement of (\hyperrefext[XII][XII.lem7.1]{7.1}):
+
+\begin{enonce*}{Lemma 7.0.6}\etiquette[7.0.6]{XVII.lem7.0.6}
+Let $S$ be a quasi-compact and quasi-separated scheme and $f:X\rightarrow
+S$ a separated morphism of finite type. Then there exists a commutative
+diagram
+\[
+\xymatrix{
+X' \ar[rr]^{p} \ar[d]_{f'}& & X \ar[lld]^{f}\\
+S                         & &
+}
+\]
+satisfying the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $p$ is proper and \emph{surjective}
+
+\item there exists a dense open $U$ of $X$ such that $p$ induces an
+isomorphism of $p^{-1}(U)$ onto $U$
+
+\item $f'$ is quasi-projective.
+\end{enumerate}
+\end{enonce*}

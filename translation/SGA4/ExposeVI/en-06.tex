@@ -1,0 +1,479 @@
+\subsection{Proof of 4.10}\etiquette[4.12]{VI.subsec4.12}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let us make explicit the condition equivalent to (i) obtained in \hyperref[VI.subsubsec4.9.3]{4.9.3},
+  namely that the full subcategory $E_0$ of $E$ is generating, \ie
+  that for every object $X = (X', X'', u : X''\to f(X'))$ of $E$, the
+  family of all morphisms
+$$
+v = (v', v'') : Y = (Y', Y'', v : Y''\to f(y')) \to X {\quoi}, % source misprint: $f(y')$ for $f(Y')$
+$$
+with $Y \in \Ob E_0$, \ie $Y'$, $Y''$ coherent, is epimorphic. Since
+the pair of functors $(i^{\ast}, j^{\ast})$ is conservative, this
+also means that the family of the corresponding morphisms $Y' \to
+X'$ is epimorphic in $E'$, and that the family of the corresponding
+morphisms $Y''\to X''$ is epimorphic in $E''$. Now this is clear
+for the first one, as one sees by taking $Y \in \Ob E_0$
+\emph{over} $U$, \ie such that $Y'' = ∅_{E''}$: one
+finds the family of all arrows in $E'$ with target $X'$ and
+coherent source, which is indeed epimorphic since $E'$ is coherent,
+hence the subcategory ${E'}_{\coh}$ is generating. It therefore remains to
+express that the family of the $Y''\to X''$ is epimorphic, whatever
+the given object $X$ of $E$ may be.
+
+\item Now suppose\pageoriginale condition (ii) satisfied for the object $X'$
+  considered here. It follows that one can find an
+  epimorphic family of morphisms $Y''_{\beta} \to X''$, whose
+  composites with $u : X''\to f(X')$ each lift to a morphism
+  $Y''_{\beta} \to f({Y'_{\alpha}})$ for suitable $\alpha = \phi(\beta)$;
+  since $E''_{\coh}$ is a generating subcategory
+  of $E''$, one can even assume the $Y''_{\beta}$ coherent. But
+  then the commutative diagrams
+\[
+\xymatrix@C=2.25cm@R=1.25cm{
+Y''_{\beta}  \ar[r] \ar[d]& f(Y'_{\varphi(\beta)}) \ar[d]\\
+X'' \ar[r] & f(X')
+}
+\]
+provide the sought family of morphisms in $E$, giving an
+epimorphic family $Y''_{\beta} \to X''$. Hence (ii) $\Rightarrow$ (i).
+
+Conversely, let us assume (i) and prove (ii). One applies the
+condition made explicit in a) to the case of the object
+$$
+X = j_{\ast}(X') = (X', f(X'), \id = f(X') \xrightarrow{\sim} f(X')){\quoi};
+$$
+since the $Y''\to X''\simeq f(X')$ form an epimorphic family,
+the same holds a fortiori for the family of the $f(v') : f(Y') \to
+f(X')$, whence the conclusion, since the $Y'$ are coherent by
+hypothesis. Hence
+$$
+{\rm(i)} \Leftrightarrow {\rm(ii)}{\quoi}.
+$$
+
+\item Let us note\pageoriginale now that condition (iv) also
+  means that for every object $X''$ of $F''$, the pro-representable functor % source misprint: $F''$ for $E''$
+$$
+g(X'') : X'\to \Hom (X'', f(X'))
+$$
+on $E'$ is pro-representable by a pro-object whose components
+are in ${E'}_{\coh}$, or, what amounts to the same, that there exists
+in the category $E'_{/g(X'')}$, formed of the pairs of an object $X'$
+of $E'$ and an element $u \in g(X'') (X') =\Hom(X'', f(X'))$, $u :
+X''\to f(X')$, a cofinal set of objects $(X'_{\alpha},
+u_{\alpha})$, $u_{\alpha} : X'' \to f(X'_{\alpha})$, with
+$X''_{\alpha} \in \Ob E'_{\coh}$. The cofinality condition, since % source misprint: $X''_{\alpha}$ for $X'_{\alpha}$
+the category $E'_{/g(X'')}$ is filtered, simply means that
+for every object $(X', u)$, $u : X''\to f(X')$ of $E'_{/g(X'')}$ there
+exists a morphism from some $({X'}_i, u_i)$ to the preceding object, \ie % source misprint: index $i$ for $\alpha$
+a morphism $v'_{\alpha} : X'_{\alpha} \to X'$ making
+commutative the triangle
+\[\vcenter{
+\xymatrix@C=2cm@R=1.5cm{
+                      &f(x'_{\alpha}) \ar[d]^{f'(v'_\alpha)}\\
+X''\ar@{-}[ru]^{u_{\alpha}} \ar[r]& f(X').
+}}\leqno{(*)} % source misprint: $f(x'_{\alpha})$ for $f(X'_{\alpha})$ and $f'(v'_\alpha)$ for $f(v'_\alpha)$
+\]
+Hence condition (iv) is equivalent to this:
+
+\begin{itemize}
+\item[(iv bis)] For every arrow $u : X''\to f(X')$, with $X'\in \Ob
+  E'$ and $X''\in \Ob E'_{\coh}$, there exists an arrow $v : Y'\to X'$ % source misprint: $E'_{\coh}$ for $E''_{\coh}$
+  in $E'$ such that $u$ factors through $f(v') : f(X') \to
+  f(X')$. % source misprint: $f(v') : f(X') \to f(X')$ for $f(v) : f(Y') \to f(X')$ (and $Y'$ coherent is not stated)
+
+Now it is clear that condition (iv bis) implies (ii),
+  since for fixed $X'$, the family of the $u : X''\to
+  f(X')$\pageoriginale with source a coherent object is epimorphic, so that a fortiori
+  the same holds for the family of all the $f(v'_{\alpha})$ in the
+  corresponding diagrams $(\ast)$. Hence
+$$
+{\rm(iv)} \Rightarrow {\rm(i)}{\quoi}.
+$$
+\end{itemize}
+
+\item Let us make condition (ii ter) explicit. Let $p$ be a point of $E''$;
+  then by definition $\pi(p)$ is the pro-object of $E'$ which
+  pro-represents the functor $h : X'\to f(X')_{p}$, or again the
+  pro-object defined by the canonical functor $E'_{/h} \to E'$, where
+  $E'_{/h}$ denotes the category of pairs $(X', u)$, with $X'\in
+  \Ob E'$ and $u \in h(X')$, \ie $u \in f(X')_p$. To say that this pro-object
+  is isomorphic to a pro-object coming from $\Pro(E'_{\coh})$ means
+  that the subcategory of $E'_{/h}$ formed of the $(X', u)$ with
+  $X'\in \Ob E'_{\coh}$ is cofinal in it, \ie that for every object $(X',
+  u)$, $u \in f(X')_p$, of $E'_{/h}$, there exists an object $(X'_0,
+  u_0)$ which dominates it, with $X'_0$ coherent, \ie that there exists a
+  morphism $X'_0 \to X'$ ($X'_0$ coherent) such that $u$ is
+  in $\text{Im}(f(X'_0) \to f(X'))$. To say that this is true for every
+  point $p$ means that for every object $X'$ of $E'$, the family of the
+$f(X'_{0})\to f(X')$, with $f(X'_0)_P \to f(X')_P$, is surjective. Since we shall see in % source misprint: sentence garbled as printed ("la famille des ... avec $f(X'_0)_P \to f(X')_P$ soit surjective"), presumably the family of the $f(X'_0)_p \to f(X')_p$ is surjective; $P$ for $p$
+  the appendix (10. ) that a coherent topos $E''$ has enough points, one
+  sees that the condition obtained also means that for every $X'\in \Ob
+  E$, the family of the $f(X'_0) \to f(X')$ is epimorphic. But this % source misprint: $\Ob E$ for $\Ob E'$
+  is nothing other than condition (ii), hence
+$$
+{\rm(ii)} \Leftrightarrow \text{(ii ter)}{\quoi}.
+$$
+
+\item The condition\pageoriginale that $f$ commute with filtered inductive
+  limits (condition (iii)) is equivalent, since the family of fiber functors
+  of $E''$ is conservative, to the condition that the composite functors $h :
+  X'\to f(X')_P$ do so. Let us prove that this means that the pro-object % source misprint: $f(X')_P$ for $f(X')_p$
+  $\pi(p)$ which pro-represents this functor is in the essential image
+  of $\Pro(E'_{PF})$: this will then prove the implications
+$$
+{\rm(iii)} \Leftrightarrow \text{(iii ter)} \Leftarrow \text{(ii ter)}
+\Rightarrow \text{(iii bis)}{\quoi}.
+$$
+We are therefore led to prove the following
+
+\begin{enonce*}{Lemma 4.12.1}\etiquette[4.12.1]{VI.lem4.12.1}
+Let $E'$ be a topos such that the subcategory $E'_{\coh}$ is
+generating in it, and $X' \in \Ob \Pro(E')$. For $X'$ to belong to
+the essential image of $\Pro(E'_{PF})$, it is necessary and sufficient that the
+functor $h : E'\to (\Ens)$ which it pro-represents commute with filtered
+inductive limits.
+\end{enonce*}
+
+Since a filtered inductive limit of functors commuting with
+filtered inductive limits has the same property, the sufficiency % source misprint: "suffisance" and "nécessité" are interchanged with respect to the statement of 4.12.1
+follows from the definition of $E'_{PF}$. For the necessity, one must
+prove that if the functor $h$ commutes with filtered inductive
+limits, then in the filtered category $E'_{/h}$ of pairs
+$(X', u)$ with $u \in h(X')$, the subcategory formed of the pairs
+$(X', u)$ with $X'\in \Ob E'_{PF}$ is cofinal, \ie for every
+$(X', u)$ in $E'_{/h}$, there exists a morphism $X'_{0} \to
+X'$, with $X'_{0} \in \Ob E'_{PF}$, such that $u \in \text{Im}
+(h(X'_0) \to h(X'))$.\pageoriginale Now one knows that $X'$ is a filtered
+inductive limit of objects $X'_i$ of $E'_{PF}$ (\hyperref[VI.cor1.24.2]{1.24.2} a)), hence $h(X')$
+is the filtered inductive limit of the $h(X'_i)$, whence the conclusion.
+
+\item It only remains to prove the implications
+$$
+\text{(ii bis)} \Rightarrow \text{(ii)\quad and\quad  (iii)} \Leftrightarrow \text{(iii bis)}{\quoi}.
+$$
+The first implication follows trivially from the fact that every object
+$X'$ of $E'$ is a filtered inductive limit of objects $X'_i$ of
+$E'_{PF}$. For the second, it suffices to note that the family of
+functors
+$$
+Y'' \longmapsto \Hom(X'', Y''){\quoi},
+$$
+for $X'' \in \Ob {E''}_{\coh}$, is conservative and formed of
+functors commuting with filtered inductive limits (\hyperref[VI.thm1.23]{1.23} (ii)),
+hence the functor $f : E'\to E''$ commutes with filtered inductive
+limits if and only if the same holds for the composite functors
+$X'\to \Hom(X', f(X')) = \Hom_{\Pro(E')}(g_0 (X''), X')$, which % source misprint: $\Hom(X', f(X'))$ for $\Hom(X'', f(X'))$
+is equivalent to the fact that the $g_0(X'')$ are in the essential image
+of $\Pro(X'_{PF})$, by virtue of \hyperref[VI.lem4.12.1]{4.12.1}. \cqfd % source misprint: $\Pro(X'_{PF})$ for $\Pro(E'_{PF})$
+\end{enumerate}
+
+\begin{enonce*}[remark]{Remark 4.13}\etiquette[4.13]{VI.rem4.13}
+It is appropriate to make precise, in sheaf-theoretic language, the meaning of
+condition \hyperref[VI.prop4.10]{4.10} (iv). Consider the commutative diagram of
+functors
+\[\vcenter{
+\xymatrix@C=2.5cm@R=1.5cm{
+\Pro(E'_{\coh})^{\circ}  \ar@{^{(}->}[r]^{\alpha}  \ar[d]^{\beta_0}&
+\Pro(E')^{\circ}_{\beta} \ar[d]^{\beta}\\
+\text{$\Ev{\coh}$} & \text{$\Ev{}$}\ar[l]^{\gamma} ,
+}}\leqno{(4.13.1)}
+\]\etiquette[4.13.1]{VI.eq4.13.1}
+where\pageoriginale the signs $\vee$ denote the categories of
+functors with values in $(\Ens)$, and the second horizontal arrow
+$\gamma$ is the restriction arrow of functors, all the
+other arrows denoting the well-known fully faithful functors. Note
+that the inclusion arrow $\alpha$ \emph{does not in general commute
+with projective limits}, even finite ones, hence in general a sheaf $F$ on a
+site $C$ (such as $E''$) defines a presheaf $\alpha \circ F$
+on this same site, with values in $\Pro(E'')^{0}$, which is not % source misprint: $\Pro(E'')^{0}$ for $\Pro(E')^{0}$
+necessarily a sheaf. Nevertheless, if a \emph{presheaf} $F$
+on $C$ with values in $\Pro(E'_{\coh})^{0}$ is such that the
+corresponding presheaf $\alpha F$ with values in $\Pro(E')^{0}$ is
+a sheaf, then $F$ is itself a sheaf. This comes indeed
+from the fact that the condition of being a sheaf is a left exactness
+property (II 6.2  1)), and that the functors $\beta$,
+$\beta_0$ and $\gamma$ commute with small projective limits.
+\end{enonce*}
+
+On the other hand, it follows from the characterization \hyperref[VI.subsubsec4.9.10]{4.9.10} of sheaves
+on $E''_{coh}$ with values in an arbitrary category $P$, that
+for every functor $\alpha : P \to Q$ such that $\alpha^{0} : P^0 \to
+Q^0$ commutes with \emph{finite sums} and with \pageoriginale
+\emph{passage to the quotient by equivalence relations}, the functor $g \mapsto \alpha
+\circ g'$ from $\Hom({E''}^0_{\coh}, P)$ to $\Hom({E''}^0_{\coh}, % source misprint: $g'$ for $g$
+Q)$ transforms sheaves into sheaves. On the other hand, we know that
+in $\Hom E'_{\coh}$ and in $E'$ finite sums and quotients % source misprint: stray $\Hom$ in $\Hom E'_{\coh}$
+by equivalence relations are representable, and that the
+inclusion functor $E'_{\coh} \to E'$ commutes with them (\hyperref[VI.cor1.15]{1.15} and
+\hyperref[VI.cor1.17.1]{1.17.1}). The same therefore holds for the categories
+$\Pro(E'_{\coh})$ and $\Pro(E')$ and the inclusion functor between these
+categories (I 8.9.5 b) and 8.9.7), which is none other than $\alpha^{0}$,
+where $\alpha$ is the functor occurring in
+\eqhyperref[VI.eq4.13.1]{4.13.1}. From this one
+concludes that if
+\begin{equation*}
+\varphi : {E'}^0_{\coh} \to \Pro (E'_{\coh})^0\tag{4.13.2} % source misprint: ${E'}^0_{\coh}$ for ${E''}^0_{\coh}$
+\end{equation*}\etiquette[4.13.2]{VI.eq4.13.2}
+is a functor, then $\varphi$ \emph{is a sheaf on
+$E''_{\coh}$ with values in $\Pro(E'_{\coh})^0$ if and only if
+$\alpha \circ \varphi$ is a sheaf on $E''_{\coh}$ with values
+in $\Pro(E')^{0}$. Hence the category of gluing functors
+$f : E'\to E''$} which satisfy condition \hyperref[VI.prop4.10]{4.10} (iv)
+is canonically equivalent to the category of sheaves $\varphi$
+on $E''_{\coh}$ with values in $\Pro(E'_{\coh})^0$. One concludes from this,
+taking \hyperref[VI.prop4.10]{4.10} into account, that such a sheaf $\varphi$
+canonically defines a gluing functor (up to unique
+isomorphism), and that the topos $E$ deduced from the latter is
+\emph{coherent}; moreover (\hyperref[VI.cor4.11]{4.11}) \emph{if $E'$ is
+perfect}, one thus obtains \emph{all} the \emph{coherent} topoi
+which can be deduced from the topoi $E'$, $E''$ by gluing.
+
+Let us note\pageoriginale on the other hand that $E'_{\coh}$ is equivalent to
+a small category and is stable under finite projective limits, so that
+(I 8.10.14) $\Pro(E'_{\coh})^0$ is equivalent, via the fully
+faithful functor $\beta_0$ of \eqhyperref[VI.eq4.13.1]{4.13.1}, to the
+full subcategory of
+$E'_{\coh} = \Hom(E'_{\coh}, (\Ens))$ formed of the functors which % source misprint: $E'_{\coh}$ for the category of functors $\Ev{\coh}$ of (4.13.1)
+are left exact. Hence the datum of a sheaf
+\eqhyperref[VI.eq4.13.2]{4.13.2} is equivalent to
+that of a functor
+\begin{equation*}
+F : {E''}_{\coh}^0 \times E'_{\coh} \to (\Ens)\tag{4.13.3}
+\end{equation*}\etiquette[4.13.3]{VI.eq4.13.3}
+which is a sheaf with respect to the first argument and which is left
+exact in the second argument; or again, to that of a functor
+\begin{equation*}
+f_0 : E'_{\coh} \to E''\tag{4.13.4}
+\end{equation*}\etiquette[4.13.4]{VI.eq4.13.4}
+which is left exact. If $f$ is the gluing functor
+satisfying condition \hyperref[VI.prop4.10]{4.10} (iv) associated with $\varphi$, one verifies
+immediately that $f_0$ is canonically isomorphic to the restriction
+of the functor $f : E'\to E''$. One therefore sees that \emph{under the
+  conditions considered $f_0$ determines $f$} (up to canonical isomorphism).
+Let us finally point out, to summarize the content of \hyperref[VI.cor4.11]{4.11}:
+
+
+\begin{enonce*}{Corollary 4.14}\etiquette[4.14]{VI.cor4.14}
+When $E'$ is a perfect topos, then the category of gluing
+functors $f : E'\to E''$ which give by gluing a coherent
+topos $E$ is equivalent via $f \mapsto f_0 = f / E'_{\coh}$ to
+the category of functors $f_0 : E'_{\coh} \to E''$ which are
+left exact, or again to the\pageoriginale category of sheaves
+$\varphi$ on the site $E''_{\coh}$ (or, what amounts to the same, on the topos
+$E''$) with values in the category $\Pro(E'_{\coh})^0$ \emph{(\cf \hyperref[VI.subsubsec4.9.10]{4.9.10})}.
+\end{enonce*}
+
+One will observe that the first assertion also follows from
+\hyperref[VI.prop4.10]{4.10} by noting that $E' \approxeq \Ind (E'_{\coh})$
+(\hyperref[VI.cor1.25]{1.25}), hence that the category of functors $f : E'\to
+P$ commuting with filtered inductive limits (where $P$ is a
+category in which small filtered inductive limits are
+representable) is equivalent, via the restriction functor, to the
+category of arbitrary functors $f : E'_{\coh} \to P$; it is
+immediate that under these conditions, if finite $\varinjlim$
+are representable in $P$, $f$ is left exact if and only % source misprint: finite $\varinjlim$ for finite $\varprojlim$
+if $f_0$ is.
+
+\begin{enonce*}[remark]{Remarks 4.15}\etiquette[4.15]{VI.rem4.15}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The proof given of \hyperref[VI.prop4.10]{4.10} shows that one obtains
+  conditions equivalent to (ii ter) \resp (iii ter) by replacing
+  the category $\Ppoint(E'')$ by a subcategory which defines a
+  \emph{conservative} family of fiber functors.
+
+\item Taking for $E''$ the punctual topos (IV 2.2), one sees at once
+  that conditions (ii ter) and (iii ter) are equivalent
+  \emph{only if} $E'_{\coh} = E'_{PF}$, \ie if $E'$ is
+  perfect. Hence the condition ``$E$ coherent'' is equivalent to the
+  condition ``$f$ commutes with filtered inductive limits'' only
+  if $E'$ is perfect. On the other hand, taking more generally for
+  $E''$ a coherent topos of the form $\widehat{C}$, one sees that
+  \emph{in this case condition} (i) \emph{is equivalent to} (iv) \emph{for every
+  $E'$}. In fact, the writer has not managed to construct, in the
+  general case, an example where $E$ is coherent without condition
+  (iv) being satisfied. It is shameful!
+\end{enumerate}
+\end{enonce*}
+
+\section{Commutation of the functors $H^i(X, -)$ with filtered inductive
+  limits}\etiquette[5]{VI.sec5}\pageoriginale
+
+\begin{enonce*}{Theorem 5.1}\etiquette[5.1]{VI.thm5.1}
+Let $E'$ be an algebraic topos (\hyperref[VI.def2.3]{2.3}), $E$ a locally
+coherent topos (\hyperref[VI.def2.3]{2.3}), $f : E' \to E$ a coherent morphism of topoi
+(\hyperref[VI.def3.1]{3.1}). Then, for every integer $q$, the functors $R^q f_{\ast}$ \emph{(V
+5.0)} commute with filtered inductive limits of abelian sheaves.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 5.2}\etiquette[5.2]{VI.cor5.2}
+Let $E'$ be a coherent topos (\hyperref[VI.def2.3]{2.3}). For every integer $q$, the functor
+$H^q(E', -)$ commutes with filtered inductive limits of abelian sheaves.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 5.3}\etiquette[5.3]{VI.cor5.3}
+Let $E$ be a topos (\resp an algebraic topos) (\hyperref[VI.def2.3]{2.3}), $X$ an object of
+$E$ which is algebraic and coherent (\resp coherent) (\hyperref[VI.def2.3]{2.3}). For every integer
+$q$, the functor $H^q (X, -)$ commutes with filtered inductive
+limits of abelian sheaves.
+\end{enonce*}
+
+Corollary \hyperref[VI.cor5.2]{5.2} is deduced from \hyperref[VI.thm5.1]{5.1} by taking for $E$ the punctual
+topos and for $f : E'\to E$ the unique morphism (IV 2.2). Let us show
+that \hyperref[VI.cor5.2]{5.2} implies \hyperref[VI.cor5.3]{5.3}. Let $j_X : E_{/X} \to E$ be the localization
+morphism. One has a canonical isomorphism, functorial in the
+abelian sheaf (V 2.2.1), $H^q (X, F) \simeq H^q(E_{/X}, j^{\ast}_X
+F)$. The functor $j^{\ast}_X$ commutes with inductive limits and the
+topos $E_{/X}$ is coherent (\hyperref[VI.subsubsec2.4.6]{2.4.6}), whence \hyperref[VI.cor5.3]{5.3}. Let us show that \hyperref[VI.cor5.3]{5.3}
+implies \hyperref[VI.thm5.1]{5.1}. Let $E_{\text{cohalg}}$ be the full subcategory of $E$
+defined by the algebraic and coherent objects of $E$. It is a
+generating category (\hyperref[VI.subsubsec2.4.5]{2.4.5}). For every abelian sheaf $F$, $R^q
+f_{\ast} F$ is the sheaf associated with the presheaf $X \mapsto
+H^q(f^{\ast} X, F)$ $(X \in \ob C)$ (\hyperrefext[V][V.prop5.1]{5.1}). Since $f$ is coherent, % source misprint: $C$ for $E_{\text{cohalg}}$
+$f^{\ast}X$ is coherent for every object $X$ of $C$ (\hyperref[VI.def3.1]{3.1}). By \hyperref[VI.cor5.3]{5.3}
+the presheaf $X \mapsto H^q (f^{\ast} X, F)$ commutes with
+filtered inductive limits in the argument $F$, whence \hyperref[VI.thm5.1]{5.1}, using
+the fact that the associated sheaf functor commutes with inductive
+limits. (One will note that only the following property
+of the morphism $f$ is used: There exists a generating family $S$ of $E$ such that
+for every $X$ of $S$, $f^{\ast}(X)$ is algebraic and
+coherent). It therefore remains to prove \hyperref[VI.cor5.2]{5.2}. One already knows that the functor
+$H^{\circ} (E', -)$ commutes with filtered inductive limits of
+abelian sheaves (1.2.3). By a classical result of \cite{7}, it
+suffices, in order to prove \hyperref[VI.cor5.2]{5.2}, to show that a filtered inductive
+limit of sheaves acyclic for the functor $H^{\circ}(E', -)$
+is acyclic for $H^{\circ} (E', -)$. This follows from the following lemma
+applied to the case where $C = E'_{\coh}$:
+
+\begin{enonce*}{Lemma 5.4}\etiquette[5.4]{VI.lem5.4}
+Let $E$\pageoriginale be a locally coherent topos (\hyperref[VI.def2.3]{2.3}), $C$ a
+full subcategory of $E$, generating and stable under fibered product, such that every
+object of $C$ is quasi-compact (\hyperref[VI.def1.1]{1.1}). A filtered inductive limit
+of $C$-acyclic sheaves \emph{(\hyperrefext[V][V.subsec4.2]{4.2})} is a $C$-acyclic sheaf.
+\end{enonce*}
+
+Let $(F_i)_{i \in I}$ be a filtered inductive system of
+$C$-acyclic sheaves and let us denote by $F$ its inductive limit. Every object $Y$ of
+$C$ is coherent (\hyperref[VI.prop2.1]{2.1}) and consequently $F(Y) =
+\displaystyle\mathop{\varinjlim}_i F_i (Y)$
+(1.2.3). To show that $F$ is $C$-acyclic, it suffices to show
+that $\check{H}^{q} (Y, F) = 0$ for every $q > 0$ and every $Y$ of $C$
+(\hyperrefext[V][V.prop4.3]{4.3}). Let $X$ be an object of $C$, $\Xx = (X_{\alpha} \to
+X)_{\alpha \in A}$ a finite covering family by objects of
+$C^{\bigdot}$. One has $H^{q} (\Xx, F) = H^q (C^{\bigdot}(\Xx, F))$ % source misprint: $C^{\bigdot}$ for $C$
+(\hyperrefext[V][V.subsubsec2.4.3]{2.4.3}). By what precedes, and using the fact that
+$C^{\bigdot}(\Xx, F)$ only involves finite products of
+groups (\hyperrefext[V][V.subsubsec2.3.3]{2.3.3}), one has $C^{\bigdot}(\Xx, F) =
+\varinjlim_i C^{\bigdot}(\Xx, F_i)$. Hence $H^q
+(\Xx, F) = H^q (C^{\bigdot}(\mathfrak{X}, F)) = H^q
+(\varinjlim_i C^{\bigdot}(\mathfrak{X}, F_i)) =
+\varinjlim_i C^{\bigdot}(\mathfrak{X}, F_i)) = 0$ for $q % source misprint: $\varinjlim_i C^{\bigdot}(\mathfrak{X}, F_i))$ for $\varinjlim_i H^q(C^{\bigdot}(\mathfrak{X}, F_i))$
+> 0$ (\hyperrefext[V][V.prop4.3]{4.3}). Consequently $\check{H}^q (X, F) =
+\varinjlim_{\mathfrak{X}}  H^q (\mathfrak{X}, F) =
+0$.
+
+\begin{enonce*}{Corollary 5.5}\etiquette[5.5]{VI.cor5.5}
+Let $E$ be a coherent topos (\hyperref[VI.def2.3]{2.3}), ${(X_i)_{i \in I}}$
+a filtered decreasing family of coherent subobjects of
+the final object. Let us denote by $\Phi$ the family of closed subtopoi of $E$ \emph{(IV
+9)} contained in the closed subtopos complementary to one of the $X_i$. The
+family $\Phi$ is a family of supports of $E$
+\emph{(\hyperrefext[V][V.def6.12]{6.12})} and for every integer $q$, the functors
+$H^q_{\Phi} (E, -)$ and $H^q_{\Phi}$ \emph{(\hyperrefext[V][V.subsec6.13]{6.13})} % source misprint: the second functor $H^q_{\Phi}$ is presumably $ℋ^q_{\Phi}$ (cf. the proof)
+commute with filtered inductive limits.
+\end{enonce*}
+
+Let $Z_i$ be the closed subtopos complementary to $X_i$. For every abelian
+sheaf $F$ one has an exact sequence (\hyperrefext[V][V.prop6.5]{6.5}):
+$$
+0 \to H^{0}_{Z_i} (E, F) \to H^{0} (E, F) \to H^{0} (X_i, F) \to
+H^{1}_{Z_i} (E, F) \to \ldots\quad {\quoi}.
+$$
+The functors $H^q(E, F)$ and $H^q(X_i, F)$ commute with inductive
+limits in the argument $F$ (\hyperref[VI.cor5.2]{5.2}, \hyperref[VI.cor5.3]{5.3}). Consequently
+$H^q_{Z_i} (E, F)$ commutes with filtered inductive limits
+in the argument $F$, whence the analogous property for the functors
+$H^q_{\Phi}(E, F)$, by passing to the inductive limit over the $Z_i$
+(\hyperrefext[V][V.subsec6.13]{6.13}). The assertion concerning the functors
+$ℋ^q_{\Phi}$ follows by localizing and by passing to the
+associated sheaf.
+
+\begin{enonce*}[remark]{Definition 5.6}\etiquette[5.6]{VI.def5.6}
+Let\pageoriginale $E$ be a ringed topos with ring $A$ and $q$ an integer. An
+$A$-Module $G$ is said to be of finite $q$-presentation if there exists a
+family $X_i$ of objects of $E$ covering the final object of $E$, such that
+for every $i$ one has an exact sequence of Modules on $E_{/X_i}$:
+\begin{equation*}
+L_q \to L_{q-1} \to \cdots L_1 \to L_0 \to G_{/X_i} \to 0\tag{5.5.1} % source misprint: tag (5.5.1) for (5.6.1)
+\end{equation*}\etiquette[5.5.1]{VI.eq5.5.1}
+where for every $p$, $L_p = A^{n_p}_{/X_i}$, $n_p$ an integer.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 5.7}\etiquette[5.7]{VI.prop5.7}
+Let $G$ be a sheaf of finite $q$-presentation. For every $i \leq
+q-1$, the functor $\Eext^i_A (G, -)$ commutes with filtered inductive
+limits of $A$-Modules.
+\end{enonce*}
+
+The problem is local on $E$ (\hyperrefext[V][V.prop6.1]{6.1}). One can therefore assume, after
+localizing to the $E_{/X_i}$, that one has an exact sequence of the type
+\eqhyperref[VI.eq5.5.1]{5.5.1}. Let us set $L. = L_q \to \cdots L_1 \to L_0$. One has $\Eext^{i}_A(G, F)
+: \Hh^{i} (\Hhom_A(L., F))$ and the functor $F \mapsto % source misprint: ':' for '\simeq'
+\Hhom_A (L., F)$ commutes with inductive limits, whence the proposition.
+
+\begin{enonce*}{Corollary 5.8}\etiquette[5.8]{VI.cor5.8}
+Let $(E, A)$ be a ringed topos, $G$ a sheaf of $A$-Modules of
+finite $q$-presentation, $X$ an algebraic and coherent object of
+$E$. The functors $F \mapsto \Ext^{i}_A (X; G, F)$, such that
+$\frac{i(i-1)}{2} \leq q-1$, commute with filtered inductive limits
+in the argument $F$.
+\end{enonce*}
+
+Follows from \hyperref[VI.prop5.7]{5.7}, and from \hyperref[VI.cor5.3]{5.3} by the spectral sequence (V 6.1.3).
+
+\setcounter{subsection}{8}
+\subsection{}\etiquette[5.9]{VI.subsec5.9}
+
+Let $(E, A)$ be a ringed topos, $\Phi$ a family of supports of $E$
+(\hyperrefext[V][V.def6.12]{6.12}), $G$ an $A$-module of finite $r$-presentation (\hyperref[VI.def5.6]{5.6}), $X$ an
+object of $E$ which is algebraic and coherent (\hyperref[VI.def2.3]{2.3}). By passing to the inductive
+limit over the closed subtopoi of $\Phi$ in the last spectral
+sequences of V 6.9.1 and V 6.9.2 respectively, one obtains two
+spectral sequences (\hyperrefext[V][V.subsec6.13]{6.13})
+\begin{equation*}
+\begin{cases}
+'E^{pq}_2 = \varinjlim_{Z \in \Phi} \Ext^p_A (X; G, H^q_Z F)
+\Rightarrow \Ext^{p+q}_{A, \Phi} (X; G, F){\quoi},\\
+''E^{pq}_2 = \varinjlim_{Z \in \Phi} \Eext^p_A (G, H^q_Z F)
+\Rightarrow \Eext^{p+q}_{A, \Phi} (G, F){\quoi}.
+\end{cases}\tag{5.9.1}
+\end{equation*}\etiquette[5.9.1]{VI.eq5.9.1}
+
+It follows from \hyperref[VI.prop5.7]{5.7} and from \hyperref[VI.cor5.8]{5.8} that one has
+canonical isomorphisms
+\begin{equation*}
+\begin{cases}
+'E^{pq}_2 \simeq \Ext^p_A (X; G, H^q_\Phi F)&\quav \frac{p(p-1)}{2} \leq r - 1{\quoi},\\
+''E^{pq}_2 \simeq \Eext^p_A (G, H^q_\Phi F) &\quav p \leq r-1{\quoi}.
+\end{cases}\tag{5.9.2}
+\end{equation*}\etiquette[5.9.2]{VI.eq5.9.2}
+
+\begin{enonce*}{Corollary 5.10}\etiquette[5.10]{VI.cor5.10}
+We use\pageoriginale the hypotheses and notation of \hyperref[VI.cor5.5]{5.5}.
+Let $A$ be a Ring of $E$ and $G$ an $A$-Module of finite $q$-presentation. For % source misprint: $q$ here, but $r$ in the condition below
+every integer $i$ such that $\dfrac{i(i - 1)}{2} \leq r - 1$, the
+functors $F \mapsto \Ext^i_{A, \Phi} (E; G, F)$ and $F \mapsto
+\Eext^i_{A, \Phi} (G, F)$ \emph{(\hyperrefext[V][V.subsec6.13]{6.13})} commute with filtered
+inductive limits.
+\end{enonce*}
+
+Follows from \hyperref[VI.cor5.5]{5.5} and \hyperref[VI.prop5.7]{5.7} by the first spectral sequences of V 6.9.1
+and V 6.9.2 respectively.
+
+\section{Inductive and projective limits of a fibered category}\etiquette[6]{VI.sec6}
+
+\setcounter{subsection}{-1}

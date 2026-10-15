@@ -1,0 +1,515 @@
+\chapter{Finiteness theorem for a proper morphism; cohomological dimension of affine algebraic schemes}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{144}
+
+\newcommand{\degtr}{{\rm deg.tr.\ }}
+
+This\pageoriginale exposé contains two important theorems which are
+proved using
+the base change theorem for a proper morphism.
+
+\section{Finiteness theorem for a proper morphism}\etiquette[1]{XIV.sec1}
+
+\begin{enonce*}{Theorem 1.1}\etiquette[1.1]{XIV.thm1.1}
+Let $f:X\rightarrow S$ be a proper morphism of finite
+presentation. Let $A$ be a left noetherian ring which is a
+$\ZZ/n$-algebra for suitable $n\in \NN$. Let $F$ be a
+\emph{constructible} sheaf of sets (\resp of groups, \resp of $A$-modules)
+on $X$. Then the sheaf $f_{\ast}F$ (\resp
+$R^1f_{\ast}F$, \resp $R^qf_{\ast}F$ for each $q\geq 0$)
+is also constructible.
+\end{enonce*}
+
+In particular, one has:
+
+\begin{enonce*}{Corollary 1.2}\etiquette[1.2]{XIV.cor1.2}
+Let $X$ be a scheme proper over the spectrum of a separably closed field
+$k$, and let $F$ be a constructible torsion abelian sheaf on
+$X$. Then the groups $H^q(X,F)$ are finite for each $q\geq 0$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 1.3}\etiquette[1.3]{XIV.rem1.3}
+The theorem is false for abelian sheaves if one omits the
+condition that $f$ be proper, as one sees by taking
+$F=\ZZ/p$, $p=\car k$, $X=\EE^1_k$, the affine space, and
+$f$ the inclusion of $X$ in $\PP^1_k$, or the structure
+morphism $X\rightarrow \Spec k$. However, one
+conjectures\nde{Ofer Gabber presented the following generalization of \ref{XIVthm1.1} at the conferences in honor of Luc Illusie and of Pierre Deligne in 2005. Let $f:X \to Y$ be a morphism of finite type of quasi-excellent noetherian schemes (\EGA IV 7.8), and let $F$ be a constructible sheaf of $\mathbf{Z}/n$-modules on $X_{\text{ét}}$ with $n$ invertible on $Y$. Then the sheaves $R^i f_\ast F$ on $Y_{\text{ét}}$ are constructible and zero except for finitely many $i$. There are analogous assertions for constructible sheaves of sets \resp of groups of order invertible on $Y$. \newline % source misprint: \ref{XIVthm1.1} (here and below) lacks the dot of the label XIV.thm1.1
+Before Gabber's result, theorem \ref{XIVthm1.1} was known in the following case. Let $S$ be a regular scheme of dimension $\leq1$ and let $f: X \to Y$ be a morphism of $S$-schemes of finite type and $F$ a sheaf of left $A$-modules on $X_{\text{ét}}$. Then the sheaves $R^i f_\ast F$ are constructible (\SGA 4 1/2 Finitude 1.1).}
+that it is
+true if $F$ is prime to the\pageoriginale residue characteristics
+of $S$ and $S$
+is ``excellent'' \EGA IV 7.8. One can prove it, when one
+has the theorem of resolution of singularities (for example in
+characteristic zero) for an excellent scheme $S$ of equal
+characteristics (\hyperrefext[XIX][XIX.thm5.1]{5.1}).
+\end{enonce*}
+
+\noindent
+\emph{Proof of} \hyperref[XIV.thm1.1]{1.1}. The assertion is local on
+$S$ and one can
+therefore take $S$ affine. Then $S$ is a limit of spectra of rings
+of finite type over $\ZZ$, and the data of the theorem are such
+that one can obtain them, by base change $S\rightarrow
+S_{0}$, from a proper morphism $f_{0}:X_{0}\rightarrow
+S_{0}$ with $S_{0}$ of finite type over $\ZZ$ and a
+constructible sheaf $F_{0}$ on $X_{0}$, \cf \EGA IV 8 and
+\hyperrefext[IX][IX.cor2.7.4]{2.7.4}. Now, since the inverse image of a constructible sheaf is
+again constructible (\hyperrefext[IX][IX.prop2.4]{2.4} (iii)), one is reduced, by applying
+\hyperrefext[XII][XII.thm5.1]{5.1} to the base change morphism $S_{0}\leftarrow S$, to
+proving the constructibility of $f_{0 , \ast} F_{0}$ (\resp of
+$R^{q}f_{0 , \ast} F_{0}$), whence the
+
+\begin{enonce*}{Lemma 1.4}\etiquette[1.4]{XIV.lem1.4}
+It suffices to verify \hyperref[XIV.thm1.1]{1.1} with $S$ of finite type over $\Spec \ZZ$.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 1.5}\etiquette[1.5]{XIV.lem1.5}
+The set-theoretic assertion of \hyperref[XIV.thm1.1]{1.1} is true, that is, $f_{\ast}F$
+is a constructible sheaf of sets if $F$ is.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. One can assume $S$ noetherian (\hyperref[XIV.lem1.4]{1.4}). Let
+$F\rightarrow G=\prod_i\pi_{i , \ast}(C_i)$ be an injection with
+$\pi_i:X_i\rightarrow X$ finite and $C_i$ constant and constructible on
+$X_i$ (\hyperrefext[IX][IX.prop2.14]{2.14}). One has $f_{\ast}F\subset f_{\ast}G$
+and consequently
+(\hyperrefext[IX][IX.prop2.9]{2.9} (ii)) it suffices to treat the case $F=G$. Now
+$f_{\ast}G=\prod_i
+(f\pi_i)_{\ast}G_i$, and a finite product of constructible sheaves % source misprint: G_i for C_i
+on $S$ is constructible (\hyperrefext[IX][IX.prop2.6]{2.6} (ibis)). Replacing $X$ by $X_i$,
+one is reduced to the case where $F=D_X$ is a constant
+constructible sheaf, with value $D$. Now by virtue of \hyperrefext[XII][XII.thm5.1]{5.1} (i), the fiber
+$f_{\ast}(F)_{\bar{s}}$ is isomorphic to $D^{C(s)}$, where
+$C(s)=\pi_0(X_{\bar{s}})$,\pageoriginale hence it is
+finite. By \hyperrefext[IX][IX.prop2.13]{2.13} (iii) it suffices to prove that the function
+``number of elements of the fiber of $f_{\ast}F$'' is
+constructible on $S$. Now this function is $\card(D^{C})$, where $C$
+is the function ``number of connected components in the geometric
+fiber'', and $C$ is constructible (\EGA IV 9.7.9), whence the
+result.
+
+\begin{enonce*}{Lemma 1.6}\etiquette[1.6]{XIV.lem1.6}
+Let $S$ be a noetherian scheme, $f:X\rightarrow S$ proper, $F$ a
+constructible sheaf of groups (\resp of $A$-modules) on $X$, $q$
+an integer equal to $0$ or $1$ (\resp an integer $\geq 0$). Let $S_i$
+$(1\leq i\leq n)$ be subschemes of $S$ such that $S=\cup_i S_i$ and
+let $F_i$, $f_i:X_i\rightarrow S_i$ be the ``restrictions'' of the
+data to the $S_i$. Then if for every $i$, $R^{q}f_{i , \ast}F_i$ is
+constructible, the same holds for $R^{q}f_{\ast}F$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. The restriction of $R^{q}f_{\ast}F$ to $S_i$ is
+isomorphic to $R^{q}f_{i , \ast}F_i$ by \hyperrefext[XII][XII.thm5.1]{5.1}, and the lemma follows
+from \hyperrefext[IX][IX.prop2.8]{2.8}.
+
+One now proceeds by arguments analogous to those of \hyperrefext[XII][XII.sec8]{8}:
+
+\begin{enonce*}{Lemma 1.7}\etiquette[1.7]{XIV.lem1.7}
+Let $S$ be noetherian,
+$$
+\xymatrix@=1.25cm{
+X        \ar[rd]_{f} &           &\bar{X} \ar[ll]_{\pi}
+ \ar[ld]^{\bar{f}}\\
+                 &    S      &
+}
+$$
+a commutative diagram of proper morphisms, and $j:U\rightarrow X$
+an open such that the open $\bar{U}=\fprod{U}{\bar{X}}{X}$ maps
+isomorphically onto $U$. Let $Y=X-U$ be the reduced closed scheme and
+let $f_{0}:Y\rightarrow S$ and $i:Y\rightarrow X$ be the canonical
+morphisms. Suppose theorem \hyperref[XIV.thm1.1]{1.1}
+true\nde{The hypothesis on $R^q \pi_\ast$ occurs only for $q=0$ in the
+proof. In this case, one already knows the constructibility by (\hyperref[XIV.lem1.5]{1.5}).}
+for $\bar{f}$, $f_{0}$ and $\pi$. Then it is also true for $f$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale Let us first treat the case of a
+sheaf of $A$-modules $F$ on $X$. One has the exact sequence
+$$
+0\longrightarrow j_{!}j^{\ast}F\longrightarrow F\longrightarrow
+i_{\ast}i^{\ast}F\longrightarrow 0{\quoi},
+$$
+and taking into account the corresponding cohomology exact sequence for
+the $R^{q}f_{\ast}$, and \hyperrefext[IX][IX.prop2.6]{2.6}, one sees that it suffices to
+verify the
+constructibility of the $R^{q}f_{\ast}$ for the extreme terms (note
+that $i_{\ast}i^{\ast}F$ is constructible by \hyperrefext[IX][IX.prop2.4]{2.4} (iii) and % source misprint: the parenthesis opened at "(note that" is never closed
+\hyperrefext[IX][IX.prop2.14]{2.14} (i), hence $j_{!}j^{\ast}F$ is too
+(\hyperrefext[IX][IX.prop2.6]{2.6}). Since $i$ is
+a closed immersion,
+$$
+(R^{q}f_{\ast})i_{\ast}(i^{\ast}F)\simeq
+(R^{q}f_{0 , \ast})(i^{\ast}F){\quoi},
+$$
+(\hyperrefext[VIII][VIII.cor5.6]{5.6}), whence the constructibility in this case by the hypothesis
+on $f_{0}$. Moreover, denoting by
+$\bar{j}:\bar{U}\rightarrow \bar{X}$ the inclusion morphism and
+$\bar{F}=\pi^{\ast}F$, one has
+\begin{equation*}
+j_{!}j^{\ast}F\simeq \pi_{\ast}\bar{j}_{!}\bar{j}^{\ast}\bar{F}{\quoi},\tag{$\ast$}
+\end{equation*}
+as one verifies by first defining an arrow $\rightarrow$, and
+proving that it is invertible fiber by fiber using \hyperrefext[XII][XII.thm5.1]{5.1}. At each geometric point $\bar{y}$ of $Y$, the restriction of
+$\bar{j}_{!}\bar{j}^{\ast}\bar{F}$ to the fiber $\bar{X}_{\bar{y}}$ of
+$\bar{X}$ over $X$ is zero, and consequently \hyperrefext[XII][XII.thm5.1]{5.1} the fiber of
+$(R^{q}\pi_{\ast})$ $(\bar{j}_{!}\bar{j}^{\ast}\bar{F})$ at $\bar{y}$
+is zero for each $q\geq 0$. Since on the other hand $\pi$ induces an
+isomorphism over $X-Y$, one has $(R^{q}\pi_{\ast})$
+$(\bar{j}_{!}\bar{j}^{\ast}\bar{F})=0$ if $q>0$. From the Leray
+spectral sequence
+$$
+E^{p,q}_2=(R^{p}f_{\ast})(R^{q}\pi_{\ast})(\bar{j}_{!}\bar{j}^{\ast}\bar{F})\Longrightarrow
+R^{n}\bar{f}_{\ast}(\bar{j}_{!}\bar{j}^{\ast}\bar{F})
+$$
+and $(\ast)$ one deduces isomorphisms
+$$
+(R^{q}\bar{f}_{\ast})(\bar{j}_{!}\bar{j}^{\ast}\bar{F})\simeq
+(R^{q}f_{\ast})(j_{!}j^{\ast}F)
+$$
+for $q\geq 0$. Since $\bar{j}_{!}\bar{j}^{\ast}\bar{F}$ is
+constructible (same argument as for
+$j_{!}j^{\ast} F$) the left-hand side
+ is too,
+whence the constructibility of
+$(R^{q}f_{\ast})(j_{!}j^{\ast}F)$\pageoriginale and hence of
+$R^{q}f_{\ast}F$.
+
+Suppose now that $F$ is a constructible sheaf of groups
+on $X$. Let us replace $\pi:\bar{X}\rightarrow X$ by $\pi\amalg i:
+(\bar{X}\amalg Y)\rightarrow X$.
+ It thus suffices to prove that if
+$\pi:\bar{X}\rightarrow X$ is \emph{surjective} and if 1.1 is true
+for $\pi$ and for $\bar{f}$, it is also true for $f$. First
+let $\bar{F}$ be a constructible sheaf of groups on
+$\bar{X}$. Then $\pi_{\ast}\bar{F}$ is constructible on $X$
+(\hyperref[XIV.lem1.5]{1.5})
+and one has an injection $(R^{1}f_{\ast})\pi_{\ast}\bar{F}\hookrightarrow
+(R^{1}\bar{f}_{\ast})\bar{F}$. The right-hand side is constructible
+by hypothesis, and consequently the left-hand side is too (\hyperrefext[IX][IX.prop2.9]{2.9}
+(ii)). Now, since $\pi$ is surjective, one has an injection
+$F\rightarrow \pi_{\ast}\pi^{\ast}F=G$. The sheaf
+$\bar{F}=\pi^{\ast}F$ is constructible, hence $G$ and $R^{1}f_{\ast}G$
+are also constructible, as one has seen above. One is thus
+reduced to the following lemma:
+
+\begin{enonce*}{Lemma 1.8}\etiquette[1.8]{XIV.lem1.8}
+Let $S$ be noetherian, $f:X\rightarrow S$ a proper morphism, and
+$\displaystyle{F\mathop{\hookrightarrow}^{u}G}$
+an injection of constructible sheaves of groups on $X$. If
+$R^{1}f_{\ast}G$ is constructible, $R^{1}f_{\ast}F$ is too.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Let $C=G/F$, which is a constructible sheaf
+of homogeneous spaces under $G$ (apply \hyperrefext[IX][IX.prop2.6]{2.6}). Consider the exact
+sequence
+\begin{equation*}
+f_{\ast}C\xrightarrow{\delta}R^{1}f_{\ast}F\xrightarrow{u^{1}}R^{1}f_{\ast}G{\quoi}.\tag{$\ast$}
+\end{equation*}
+To prove that $R^{1}f_{\ast}F$ is constructible, it suffices by
+noetherian induction and \hyperref[XIV.lem1.6]{1.6} to prove that if
+$S\neq ∅$, there
+exists a nonempty open of $S$ on which $R^{1}f_{\ast}(F)$ is
+constructible. One can therefore assume $R^{1}f_{\ast}G$ locally
+constant, hence, since constructibility is a local notion for
+the étale topology, one can assume that $S$ is irreducible and
+$R^{1}f_{\ast}G$ is constant (and constructible), with value
+$E=\{e_1,\ldots,e_n\}$. Let $D_i$ $(i=1,\ldots,n)$ be the
+subsheaf\pageoriginale of $R^{1}f_{\ast}F$ inverse image of the
+section $e_{i}$ by $u^{1}$. Since in a topos ``sums
+are universal'', one has $R^{1}f_{\ast}F=\amalg_i D_i$, and it
+therefore suffices to prove that each $D_i$ is constructible on a
+suitable nonempty $S'$ étale over $S$.
+
+Recall that $R^{1}f_{\ast}F$ is the sheaf associated to the presheaf
+$\Rr^{1}F$, where $\Rr^{1}F(S')=H^{1}(X \times_S S',F)$.
+Consequently
+one can assume (replacing $S$ by a nonempty $S'$ étale over
+$S$) that $D_i$ is the ``empty'' sheaf (hence constructible),
+\emph{or} that there exists an element $\alpha\in H^{1}$ $(X,F)$ which induces
+a section $\bar{\alpha}$ of $D_{i}$. In the latter case, let
+$$
+f_{\ast}C^{\alpha}\xrightarrow{\delta}R^{1}f_{\ast}F^{\alpha}\longrightarrow
+R^{1}f_{\ast}G^{\alpha}
+$$
+be the exact sequence deduced from $(\ast)$ ``by twisting by means of
+$\alpha$''. One has
+$$
+R^{1}f_{\ast}F^{\alpha}\simeq R^{1}f_{\ast}F\quav
+R^{1}f_{\ast}G^{\alpha}\simeq R^{1}f_{\ast}G{\quoi},
+$$
+and the section of $R^{1}f_{\ast}F^{\alpha}$ corresponding to
+$\bar{\alpha}$ is the unit section. Hence the subsheaf
+$D_{i}^{\alpha}$ of $R^{1}f_{\ast}F^{\alpha}$ corresponding to $D_i$
+is the inverse image of the unit section of $R^{1}f_{\ast}G^{\alpha}$,
+\ie, $D^{\alpha}_i$ is the image of $f_{\ast}G^{\alpha}$ under % source misprint: f_*G^alpha for f_*C^alpha (source of delta)
+$\delta$. Since $f_{\ast}G$ is constructible (\hyperref[XIV.lem1.5]{1.5}) the % source misprint: f_*G for f_*C^alpha
+same holds for $D^{\alpha}_i$, hence for $D_{i}$ (apply \hyperrefext[IX][IX.prop2.6]{2.6}), whence the
+lemma.
+
+\begin{enonce*}{Lemma 1.9}\etiquette[1.9]{XIV.lem1.9}
+Let $S$ be noetherian and
+$$
+\xymatrix@=1.25cm{
+X       \ar[rd]_{f}      &      &\bar{X} \ar[ll]_{\pi} \ar[ld]^{\bar{f}}\\
+              & S    &
+}
+$$
+a commutative diagram of proper morphisms. If theorem \hyperref[XIV.thm1.1]{1.1}
+is true for\pageoriginale $f$ and $\pi$, it is also true for $\bar{f}$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. In the case of a constructible sheaf $\bar{F}$ of
+$A$-modules, one uses the Leray spectral sequence
+$$
+E^{p,q}_2=(R^{p}f_{\ast})(R^{q}\pi_{\ast}) \bar{F}\Longrightarrow
+(R^{n}\bar{f}_{\ast})\bar{F}{\quoi}.
+$$
+By hypothesis, one finds that $E^{p,q}_2$ is constructible for each
+$p$, $q$, and consequently the abutment is too, as then follows
+from \hyperrefext[IX][IX.prop2.6]{2.6}.
+
+Let $\bar{F}$ be a constructible sheaf of groups. One has the exact
+sequence (\hyperrefext[XII][XII.prop3.2]{3.2})
+\begin{equation*}
+0\longrightarrow (R^{1}f_{\ast})\pi_{\ast}\bar{F}\longrightarrow
+(R^{1}\bar{f}_{\ast})\bar{F}\longrightarrow f_{\ast}(R^{1}\pi_{\ast})\bar{F}{\quoi},\tag{$\ast$}
+\end{equation*}
+where the extreme terms are constructible by the hypothesis and
+\hyperref[XIV.lem1.5]{1.5}. One proceeds as in the proof of \hyperref[XIV.lem1.8]{1.8}: It suffices by
+noetherian induction and \hyperref[XIV.lem1.6]{1.6} to assume $S\neq ∅$, and to
+prove the constructibility on a suitable nonempty open. One
+can therefore assume $f_{\ast}(R^{1}\pi_{\ast})\bar{F}$ locally
+constant, and (by étale localization) even constant and constructible
+(\hyperrefext[IX][IX.prop2.4]{2.4}~(i)) with value $E=\{e_1,\ldots,e_n\}$. Let $D_i$ be the subsheaf
+of $(R^{1}\bar{f}_{\ast})\bar{F}$ inverse image of $e_i$, so that
+$(R^{1}\bar{f}_{\ast})$ $\bar{F}=\coprod_{i}D_i$. It suffices to
+prove that each of the sheaves $D_i$ induces a constructible
+sheaf on a suitable connected nonempty étale $S'/S$. If
+$D_i$ is not the ``empty sheaf'', one reduces to the case where there
+exists an element $\alpha \in H^{1}$ $(\bar{X},\bar{F})$ which induces
+a section $\bar{\alpha}$ of $D_i$. Let
+$$
+0\longrightarrow (R^{1}f_{\ast})\pi_{\ast}\bar{F}^\alpha \longrightarrow
+(R^{1}\bar{f}_{\ast})\bar{F}^\alpha \longrightarrow
+f_{\ast}(R^{1}\pi_{\ast})\bar{F}^\alpha
+$$
+be the exact sequence deduced from $(\ast)$ by twisting $\bar{F}$ by means of
+$\alpha$. The section of $(R^{1}\bar{f}_{\ast})$ $\bar{F}^{\alpha}$
+corresponding to $\bar{\alpha}$ is the unit section, and consequently the
+subsheaf $D^{\alpha}_i$ of \hbox{$(R^{1}\bar{f}_{\ast})
+\bar{F}^{\alpha}$} corresponding to $D_i$ is the inverse image of the
+unit section of $f_{\ast}(R^{1}\pi_{\ast})$
+$\bar{F}^{\alpha}$,\pageoriginale whence $D^{\alpha}_i\simeq
+(R^{1}f_{\ast}) \pi_{\ast}\bar{F}^{\alpha}$,
+which is indeed a constructible sheaf, \cqfd
+
+\begin{enonce*}{Lemma 1.10}\etiquette[1.10]{XIV.lem1.10}
+It suffices to verify \hyperref[XIV.thm1.1]{1.1} in the case where $S$ is of finite type over
+$\Spec \ZZ$, and $f$ is projective and of relative dimension $\leq
+1$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Suppose first that $f$ is projective and
+let us proceed by induction on the relative dimension of $f$, which one can
+assume finite, at the cost of replacing $S$ by an affine open. If $f$
+is of relative dimension $\leq n$, with $n\geq 2$, one can find,
+locally on $S$, a finite morphism $\pi:X\rightarrow
+\PP^n_S$, and one reduces by \hyperref[XIV.lem1.9]{1.9} and \hyperrefext[IX][IX.prop2.14]{2.14} (i) to the case where $f$
+is the structure morphism of $\PP^n_S$. Consider the
+commutative diagram of morphisms
+$$
+\xymatrix@C=2cm{
+                   & \bar{X}\ar[ld]_{\pi} \ar[rd]^{a} \ar@{-}[dd]^{\bar{f}} &       \\
+\PP^{n}_S \ar[rd]_{f}  &                  &\PP^{1}_S \ar[ld]^{b}\\
+                   &  S                          &
+}
+$$
+already considered in the proof of \hyperrefext[XII][XII.lem8.3]{8.3}, where $\bar{X}$ is
+deduced from $\PP^n_S$ by blowing up the closed subscheme
+$Y\simeq \PP^{n-2}_S$. The relative dimension of $b$ is $\leq
+1$, that of $a$ is $\leq n-1$, and consequently the theorem is true for
+$a$ and $b$ by the induction hypothesis, hence for $\bar{f}$ by
+(\hyperref[XIV.lem1.9]{1.9}). Moreover, the dimension of $\pi$
+is $\leq 1$, that of
+$f_{0}:Y\rightarrow S$ is $\leq n-1$. It therefore follows from
+\hyperref[XIV.lem1.7]{1.7} that
+\hyperref[XIV.thm1.1]{1.1} is true for $f$, hence for every projective morphism.
+Now let $f$ be an arbitrary proper morphism, and let us proceed by
+noetherian induction on $X$: one can assume the theorem true for each
+closed subscheme distinct from $X$ and that $X\neq ∅$. Let
+$$
+\xymatrix@=1.5cm{
+X  \ar[rd]_{f}          &           &\bar{X} \ar[ll]_{\pi} \ar[ld]^{\bar{f}}\\
+                        &    S       &
+}
+$$
+be a\pageoriginale diagram of the type given by Chow's lemma
+\hyperrefext[XII][XII.lem7.1]{7.1}. Applying \hyperref[XIV.lem1.7]{1.7} to this diagram,
+one deduces \hyperref[XIV.thm1.1]{1.1} for $f$, whence the lemma.
+
+\setcounter{subsection}{10}
+\subsection{}\etiquette[1.11]{XIV.subsec1.11}
+We can now complete the proof of \hyperref[XIV.thm1.1]{1.1}. If $F$ is a
+constructible sheaf of groups, one can find an injection
+$F\hookrightarrow G=\prod_i\pi_{i , \ast}C_i$ with $\pi_{i}$ finite and
+$C_i$ constant and constructible (\hyperrefext[IX][IX.prop2.14]{2.14}), and it follows from \hyperref[XIV.lem1.8]{1.8} that one
+can assume $F$ constant. Likewise, if $F$ is a constructible sheaf of
+$A$-modules, one can, by applying \hyperrefext[IX][IX.prop2.14]{2.14}, find a
+resolution $F\rightarrow G^{\bigdot}$, $G^{\bigdot}=\{0\rightarrow
+G^{0}\rightarrow G^{1}\rightarrow G^{2}\rightarrow\ldots\}$,
+of $F$, such that each $G^{\nu}$ is of the form
+$G^{\nu}=\prod_i\pi_{i , \ast}C_i$,
+and one reduces by the spectral
+sequence of the resolution $G^{\bigdot}$,
+$$
+E^{p,q}_2=H^{p}((R^{q}f_{\ast})G^{\bigdot})\Longrightarrow
+(R^{n}f_{\ast})F{\quoi},
+$$
+to the case where $F$ is constant and constructible, with value $M$.
+
+Recall that $A$ is a $\ZZ/n$-algebra. Let $\ell$ be a
+prime number which divides $n$. One has the exact sequence
+$$
+0\longrightarrow \ell M\longrightarrow M\longrightarrow M/\ell
+M\longrightarrow 0{\quoi},
+$$
+and it again suffices to prove \hyperref[XIV.thm1.1]{1.1} for $\ell M$ and $M/\ell M$.
+
+One then reduces, by an easy induction, to the case where $A$ is a
+$\ZZ/\ell$-algebra, $\ell \in \PP$, and where $M$ is an
+$A$-module of finite type. Then $M$ is a vector space over
+$\ZZ/\ell$, and consequently the canonical morphism
+$$
+H^{q}(Y,\ZZ/\ell)\otimes_{\ZZ/\ell}M\longrightarrow
+H^{q}(Y,M)
+$$
+is bijective, for every quasi-compact and quasi-separated $Y$ (indeed,
+it is trivial if $M$ is of finite rank, and both sides
+commute with inductive limits\pageoriginale
+(\hyperrefext[VI][VI.thm5.1]{5.1} and \hyperrefext[VII][VII.prop3.3]{3.3})), hence
+$$
+[R^{q}f_{\ast}(\ZZ/\ell)]\otimes_{\ZZ/\ell}M\xrightarrow{\sim}
+R^{q}f_{\ast}(M){\quoi}.
+$$
+It therefore obviously suffices to prove that $R^{q}f_{\ast}(\ZZ/\ell)$
+is constructible as a
+$\ZZ/\ell$-Module, that is, one is reduced to the case
+$A=\ZZ/\ell$, which we assume from now on.
+
+Note that the case where $F$ is of relative dimension $\leq 0$ (\ie where % source misprint: F for f ("F est de dimension relative")
+$f$ is finite) and $F$ is arbitrary now follows from \hyperrefext[VIII][VIII.cor5.6]{5.6} and
+from \hyperref[XIV.lem1.5]{1.5}.
+
+Let us proceed by noetherian induction on $S$. By \hyperref[XIV.lem1.6]{1.6}, one can
+assume $S\neq ∅$, and allow oneself to replace $S$ by an arbitrary
+nonempty open. Moreover, one can assume $S$ integral, with generic
+point $s$. The fiber $X_s$ is an algebraic scheme of dimension
+$\leq 1$, and consequently there exists a radicial extension $K'$ of
+$k(s)=K$, such that the normalization $Y$ of $(X_s\otimes_K K')_{\text{\rm
+red}}$ is smooth over $\Spec K'$ \footnote[1]{\Cf \EGA IV
+17.15.14.}. Replacing $S$ by a nonempty open, one can
+assume that there exists a finite radicial surjective morphism
+$S'\rightarrow S$ such that $S'_s$ is $K$-isomorphic to $\Spec K'$, and
+a finite surjective morphism, a smooth and projective morphism % source misprint: "un morphisme fini surjectif," has no object (dangling)
+$\bar{X}'\rightarrow S'$ and a finite surjective $S'$-morphism
+$\pi:\bar{X}'\rightarrow X'=\fprod{X}{S'}{S}$
+which induces
+$Y\rightarrow X_s \otimes_K K'$ on the fibers at the generic point
+$s$ of $S$ (\EGA IV 9.6.1). Now, by \hyperrefext[VIII][VIII.thm1.1]{1.1}, it is harmless to
+make a radicial extension. One can therefore replace $S$ by $S'$ and
+$X$ by $X'$, that is, one can assume that $f$ fits into a
+diagram
+$$
+\xymatrix@=1.5cm{
+X   \ar[rd]_{f}& &\bar{X} \ar[ll]_{\pi} \ar[ld]^{\bar{f}}\\
+         &         S        &           ,
+}
+$$
+where\pageoriginale $\pi$ is surjective and finite, and $\bar{f}$ is
+smooth. Moreover, by the construction, one can assume that there exists
+a closed subscheme $Y$ of $X$ such that the generic fiber of $Y$ is
+finite, and such that $\pi$ induces an isomorphism over $X-Y$.
+Replacing $S$ again by a nonempty open, one reduces to the case
+where moreover $f_{0}:Y\rightarrow S$ is a finite morphism.
+
+Since $F$ is constant, $\pi^{\ast}F$ is also constant, and
+$F\rightarrow \pi_{\ast}\pi^{\ast}F$ is injective because $\pi$ is
+surjective. If $F$ is a sheaf of groups, it suffices to prove
+that $(R^{1}f_{\ast})(\pi_{\ast}\pi^{\ast}F)\simeq
+(R^{1}\bar{f}_{\ast})(\pi^{\ast}F)$ is constructible (\hyperref[XIV.lem1.8]{1.8}). If $F$
+is a sheaf of $\ZZ/\ell$-modules, one has an exact sequence
+$$
+0\longrightarrow F\longrightarrow \pi_{\ast}\pi^{\ast}F\longrightarrow
+C\longrightarrow 0{\quoi},
+$$
+where $C$ is concentrated on $Y$, because $\pi$ induces an isomorphism
+over $X-Y$. It follows that
+$R^{q}f_{\ast}C=R^{q}f_{0 , \ast}C$ is constructible (zero if
+$q>0$), and thus it again suffices to prove that $(R^{q}f_{\ast})$
+$(\pi_{\ast}\pi^{\ast}F)=(R^{q}\bar{f}_{\ast})$ $(\pi^{\ast}F)$ is
+constructible. Replacing $f$ by $\bar{f}$ and $F$ by
+$\pi^{\ast}F$, one is reduced to the case $F$ constant and constructible and
+$f$ smooth.
+
+Let us treat the case of a constant sheaf of groups, $F=G_X$. All the
+fibers of $(R^{1}f_{\ast})$ $G_X$ are finite; indeed, by applying
+\hyperrefext[XII][XII.cor5.2]{5.2} (ii) one is reduced, to prove it, to the case where $S$ is the
+spectrum of a separably closed field and where $X$ is smooth and of
+dimension $\leq 1$ over $S$. The result is known in this
+case (\SGA 1 X 2.6). It therefore suffices to prove that the
+specialization morphisms are injective (\hyperrefext[IX][IX.prop2.13]{2.13} (ii)). For this, one
+is reduced
+to the case $S$ strictly local, and by the base change theorem
+\hyperrefext[XII][XII.thm5.1]{5.1} (ii) one can even replace $S$ by the spectrum of a strictly local
+discrete valuation ring. Moreover, one can assume $X$
+connected. Since\pageoriginale $H^{1}(X,G)$ classifies the principal
+Galois coverings of $X$ with group $G$, it suffices to verify that
+if $X'\rightarrow X$ is a connected étale covering then the geometric
+fiber is also connected. This follows easily from the fact that
+$f$ is smooth and proper, with connected geometric fibers.
+
+Let us now treat the case $F=(\ZZ/\ell)_X$. For the values 0
+and 1 of $q$ the result is already known ((\hyperref[XIV.lem1.5]{1.5}) and
+above).
+By \hyperrefext[XII][XII.corbis5.3]{5.3 bis},
+there remains only the case
+$q=2$, and moreover, if
+$S$ is of characteristic $\ell$, one has
+$R^{2}f_{\ast}(\ZZ/\ell)=0$. Replacing $S$ by a suitable nonempty
+open, one is therefore reduced to the case where $\ell$ is
+invertible on $S$. Then, by \hyperrefext[XII][XII.cor5.2]{5.2} (iii)
+and \hyperrefext[X][X.cor5.2]{5.2}, the fiber of
+$R^{2}f_{\ast}(\ZZ/\ell)$ at a geometric point $\bar{s}$
+over $s \in S$ is isomorphic to $(\ZZ/\ell)^{c(s)}$, where
+$c(s)$ is the number of irreducible components of dimension 1 of
+the geometric fiber $X_{\bar{s}}$. Now $c$ is a constructible function
+on $S$ (\EGA IV 9.7.9), whence the result (\hyperrefext[IX][IX.prop2.13]{2.13}
+(iii)).
+
+\begin{enonce*}[remark]{Remark 1.11}\etiquette[1.11]{XIV.rem1.11}% source misprint: number 1.11 repeats paragraph 1.11 (1.12 meant)
+The proof of \hyperref[XIV.thm1.1]{1.1} is much simplified by using the
+formalism of cohomology with proper supports, which will be developed
+in \ref{XVII} as a direct consequence of the base change theorem
+for a proper morphism \hyperrefext[XII][XII.thm5.1]{5.1}. On the other hand, statement
+\hyperref[XIV.thm1.1]{1.1}
+generalizes to the case where one is given on $S$ an arbitrary sheaf
+of torsion rings $𝒜$, and where one takes on $X$ a complex
+$K^{\bigdot}$ of $f^{\ast}(𝒜)$-Modules satisfying a condition
+of ``constructibility'' which, in the special case \hyperref[XIV.thm1.1]{1.1},
+would be expressed simply by saying that the cohomology sheaves
+$\Hh^{i}(K^{\bigdot})$ of $K^{\bigdot}$ are constructible $A$-modules,
+zero for $i$ large enough.
+\end{enonce*}
+
+\section{A variant of dimension}\etiquette[2]{XIV.sec2}\pageoriginale

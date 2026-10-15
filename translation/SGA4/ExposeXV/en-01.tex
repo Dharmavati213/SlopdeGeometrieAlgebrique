@@ -1,0 +1,622 @@
+\chapter{Acyclic morphisms}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{167}
+
+\section*{Introduction}\pageoriginale
+
+Let $g:X\rightarrow Y$ be a morphism of schemes. In the first
+number, we study conditions for $g$ to be acyclic,
+that is, such that for every torsion sheaf $F$ on $Y$ one has
+$H^{q}(Y,F)\simeq H^{q}(X,g^{\ast}F)$, and that this remains true if one
+replaces $Y$ by a $Y'$ étale over $Y$. A natural necessary condition
+for acyclicity is that the geometric fibers be
+acyclic, that is, have trivial cohomology for constant
+torsion sheaves. We shall see that this condition, together with
+a local condition, called local acyclicity of $f$ (\hyperref[XV.def1.11]{1.11}), implies % source misprint: f for g (here and in the next line)
+that $f$ is acyclic.
+
+The fundamental theorem is that a smooth morphism is locally
+acyclic for torsion sheaves prime to the residue
+characteristics \hyperref[XV.thm2.1]{2.1}, which will imply the
+base change theorem
+for a smooth morphism \hyperrefext[XVI][XVI.thm1.1]{1.1}, which will be developed, with its first
+consequences, in the next exposé.
+
+The present exposé is independent of Exposés XI to XIV, and in particular
+of the ``base change theorem for a proper morphism''. The
+latter will again play an essential role, but in
+conjunction with the fundamental theorem of the present exposé, from
+the next exposé on.
+
+\section{Generalities on globally and locally
+  acyclic morphisms}\etiquette[1]{XV.sec1}\pageoriginale
+
+\begin{enonce*}{Proposition 1.1}\etiquette[1.1]{XV.prop1.1}
+Let $g:X\rightarrow Y$ be a morphism of schemes. The following assertions
+{\rm(i)} to {\rm(iii)} are equivalent:
+\begin{itemize}
+\item[(i)] For each étale $Y'\rightarrow Y$ (which one may take to be affine
+  over an affine open subset of $Y$) and each sheaf of sets
+  $F$ on $Y'$, the canonical morphism $F\rightarrow
+  g'_{\ast}{g'}^{\ast}F$ is injective (\resp bijective).
+
+\item[(ii)] For each étale $Y'\rightarrow Y$ (which one may take to be affine
+  over an affine open subset of $Y$) and each sheaf of sets
+  $F$ on $Y'$, the canonical morphism $H^{0}(Y',F)\rightarrow
+  H^{0}(X',{g'}^{\ast}F)$ is injective (\resp bijective).
+
+\item[(iii)] For each locally quasi-finite $Y'\rightarrow Y$ and
+  each sheaf of sets $F$ on $Y'$, the canonical morphism
+  $H^{0}(Y',F)\rightarrow H^{0}(X',{g'}^{\ast}F)$ is injective
+  (\resp bijective).
+
+\item[(ii bis)] (If $f$ is quasi-compact and quasi-separated.) As % source misprint: f for g
+  {\rm(ii)}, but taking for $F$ a constant sheaf of the form
+  $I_{Y'}$, where $I$ is a set given in advance, with $\card
+  I\geq 2$.
+\end{itemize}
+\end{enonce*}
+
+\noindent
+\emph{Proof}. The equivalence of (i) and (ii) is immediate
+from the definitions, and (iii) $\Rightarrow$ (ii) $\Rightarrow$ (ii
+bis) are trivial. One has (ii bis) $\Rightarrow$ (ii), since one may
+assume $Y$ affine, hence $X$ and $Y$ quasi-compact and quasi-separated,
+and one can then apply \hyperrefext[XII][XII.prop6.5]{6.5} (i). For the implication (i)
+$\Rightarrow$ (iii), let us first note the following lemma:
+
+\begin{enonce*}{Lemma 1.2}\etiquette[1.2]{XV.lem1.2}
+Let\pageoriginale $f:Y'\rightarrow Y$ be a locally
+quasi-finite morphism. Then $f$ is ``finite locally on $Y'$ for the
+étale topology'', that is, one has commutative diagrams
+$$\vcenter{
+\xymatrix@=1.75cm{
+Y'_i        \ar[r]^{a_i}   \ar[d]^{b_i}& Y'\ar[d]^{f}\\
+Y_i          \ar[r]^{c_i}              & Y
+}}\leqno{(*)}
+$$
+where the $a_i$, $c_i$ are étale, the $b_i$ are finite, and the $a_i$
+form a covering of $Y'$ \footnote[1]{\Cf \EGA IV 18.12.1.}.
+\end{enonce*}
+
+Indeed, let $y'$ be a point of $Y'$ and $y=f(y')$. It suffices to
+find a diagram $({\ast})$ such that $y'$ is in the image of
+$Y'_i$. Let $\widetilde{Y}$ be the spectrum of the henselization of
+$\Oo_{Y,y}$ \hyperrefext[VIII][VIII.subsec4.1]{4.1}
+and $Z$ the (ordinary) localization of
+$\widetilde{Y}'=\fprod{Y'}{\widetilde{Y}}{Y}$ at the unique point
+lying over $y'$ and over the closed point $\widetilde{y}$ of
+$\widetilde{Y}$. By \hyperrefext[VIII][VIII.subsec4.1]{4.1} (ii),
+$Z\rightarrow \widetilde{Y}$
+is finite, and $Z$ is an induced open subscheme of $\widetilde{Y}'$. Since
+$\widetilde{Y}$ is a limit of preschemes $Y_i$ étale over
+$Y$, one sees immediately \EGA IV 9 that for suitable $Y_i$ there
+exists an open subset $Z_i$ of $\fprod{Y'}{Y_i}{Y}$ such that
+$Z=\fprod{Z_i}{\widetilde{Y}}{Y_i}$, and in $({\ast})$ it will suffice to
+take $Y'_i=Z_i$, \cqfd
+
+
+Suppose now that (i) of \hyperref[XV.prop1.1]{1.1} is true. It is evident that
+assertion (iii) of \hyperref[XV.prop1.1]{1.1} is equivalent to the assertion deduced from (i) by
+replacing the étale morphism $Y'\rightarrow Y$ by a
+locally quasi-finite morphism. In this form, the assertion (for given $Y$, $Y'$)
+is local on $Y$ and $Y'$ for the étale topology, and one is
+therefore reduced by the lemma to the case of a \emph{finite} morphism $f:Y'\rightarrow Y$.\pageoriginale
+Let $f':X'\rightarrow X$ be the morphism
+deduced from $f$ by the base change $g$. Then the
+base change morphism $g^{\ast}f_{\ast}F\rightarrow
+{f'}_{\ast}{g'}^{\ast}F$ is bijective \hyperrefext[VIII][VIII.cor5.6]{5.6} % source misprint: no full stop after 5.6
+By (i),
+one has $f_{\ast}(F)\rightarrow g_{\ast}g^{\ast}f^{\ast}F$). % source misprint: corrected branch as printed: f^{\ast}F (for f_{\ast}F), stray ``)'', and ``is injective (resp. bijective)'' missing
+Hence the morphism $H^{0}(Y',F)\xrightarrow{\epsilon}
+H^{0}(Y',g'_{\ast}{g'}^{\ast}F)$ of (iii) is the composite
+$H^{0}(Y',F)=H^{0}(Y,f_{\ast}F)\xrightarrow{\epsilon'}H^{0}(Y,g_{\ast}g^{\ast}f_{\ast}F)=H^{0}(X,g^{\ast}f_{\ast}F)\simeq
+H^{0}(X,{f'}_{\ast}{g'}^{\ast}F)=H^{0}(X',{g'}^{\ast}F)$.
+Since $\epsilon'$ is injective (\resp bijective), so is
+$\epsilon$. This completes the proof of \hyperref[XV.prop1.1]{1.1}.
+
+\begin{enonce*}{Definition 1.3}\etiquette[1.3]{XV.def1.3}
+A morphism $g:X\rightarrow Y$ having one of the equivalent
+properties {\rm (i)} to {\rm (iii)} (\resp {\rm(i) to
+  (iii)} in their ``resp.'' form) of $1.1$ is called a
+\emph{$(-1)$-acyclic} (\resp \emph{$0$-acyclic}) morphism. The morphism is said to be
+\emph{universally} $(-1)$-acyclic (\resp $0$-acyclic) if for
+each base change morphism $Y'\rightarrow Y$, the morphism
+$g'=\fprod{g}{Y'}{Y}:\fprod{X}{Y'}{Y}\rightarrow Y'$ is
+$(-1)$-acyclic (\resp $0$-acyclic). Finally, a scheme $X$ is said to be
+$(-1)$-acyclic (\resp $0$-acyclic) if it is nonempty (\resp
+connected and nonempty).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 1.4}\etiquette[1.4]{XV.cor1.4}
+Let $g:X\rightarrow Y$ be a $0$-acyclic morphism. Then for each
+locally quasi-finite $Y'\rightarrow Y$ and each sheaf of groups
+$F$ on $Y'$, the canonical morphism
+$$
+H^{1}(Y',F)\longrightarrow H^{1}(X',{g'}^{\ast}F)
+$$
+is injective.
+\end{enonce*}
+
+This follows at once from \hyperrefext[XII][XII.prop6.5]{6.5} (i).
+
+\begin{enonce*}{Corollary 1.5}\etiquette[1.5]{XV.cor1.5}
+Let\pageoriginale $g:X\rightarrow Y$ be a morphism. If $g$ is
+surjective (\ie its fibers are nonempty, \ie its fibers are
+$(-1)$-acyclic) then $g$ is $(-1)$-acyclic. The converse is
+true if $g$ is quasi-compact and quasi-separated.
+\end{enonce*}
+
+The first assertion is evident in the form \hyperref[XV.prop1.1]{1.1} (ii) by
+considering the fibers of the sheaves in question. The second follows
+from the definition in the form \hyperref[XV.prop1.1]{1.1} (iii) and from the sorites of
+passage to the limit \hyperrefext[VII][VII.sec5]{5},
+taking into account that for every $y \in Y$, $y=\Spec k(y)$ is the
+projective limit of affine schemes locally quasi-finite over $Y$,
+namely the affine neighborhoods of $y$ in $\bar{\{y\}}$ (endowed with the
+induced reduced structure). -- Note that \hyperref[XV.cor1.5]{1.5} implies that when $g$
+is quasi-compact and quasi-separated, then $g$ $(-1)$-acyclic already
+implies $g$ \emph{universally} $(-1)$-acyclic.
+
+\begin{enonce*}{Proposition 1.6}\etiquette[1.6]{XV.prop1.6}
+Let $g:X\rightarrow Y$ be a morphism of schemes, $\LL\subset
+\PP$ a set of prime numbers, and $n \in \NN$ a
+natural number (\resp $n=1$). The following assertions {\rm (i)} to {\rm(iii)}
+(\resp the assertions {\rm(i)} to {\rm(iii)} in their ``resp.'' form) are
+equivalent. If moreover $g$ is quasi-compact and quasi-separated, then
+{\rm(i)} to {\rm(iii)} (\resp {\rm(i)} to {\rm(iii)} in their ``resp.'' form) are also
+equivalent to {\rm(iv)} (\resp {\rm(iv)} in its ``resp.'' form).
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For each étale $Y'\rightarrow Y$ and each abelian
+  $\LL$-torsion sheaf (\resp sheaf of $\text{\rm ind}$-$\LL$-groups)
+  \emph{\hyperrefext[IX][IX.def1.5]{1.5}} $F$ on $Y'$, one has
+$$
+\begin{cases}
+F\xrightarrow{\sim} {g'}_{\ast}{g'}^{\ast}F, &\\
+(R^{q}{g'}_{\ast}){g'}^{\ast}F=0 & \mbox{if}\quad 1\leq q\leq n\quad
+(\resp \mbox{if\; } q=1){\quoi}.
+\end{cases}
+$$
+
+\item For\pageoriginale each étale $Y'\rightarrow Y$ and each
+abelian $\LL$-torsion sheaf (\resp sheaf of
+ind-$\LL$-groups) $F$ on $Y'$, the
+canonical morphism
+$$
+H^{q}(Y',F)\longrightarrow H^{q}(X',{g'}^{\ast}F)
+$$
+is bijective if $q\leq n$ and injective if $q=n+1$ (\resp is bijective
+if $q\leq 1$).
+
+\item For each locally quasi-finite $Y'\rightarrow Y$ and each
+abelian $\LL$-torsion sheaf (\resp sheaf of
+ind-$\LL$-groups) $F$ on $Y'$, the morphism
+$$
+H^{q}(Y',F)\longrightarrow H^{q}(X', {g'}^{\ast}F)
+$$
+is bijective if $q\leq n$ and injective if $q=n+1$ (\resp is bijective
+if $q\leq 1$).
+
+\item The morphism $g$ is surjective, and for each locally
+quasi-finite $Y'\rightarrow Y$, each $\nu>0$, and each $\ell\in \LL$,
+the canonical morphism
+$$
+H^{q}(Y',Z/\ell^{\nu})\longrightarrow H^{q}(X', \ZZ/\ell^{\nu}) % source misprint: Z for \ZZ in H^{q}(Y',Z/\ell^{\nu})
+$$
+is \emph{surjective} for $0\leq q\leq n$ (\resp for each
+locally quasi-finite $Y'\rightarrow Y$ and each ordinary finite
+$\LL$-group $G$, the canonical morphism
+$$
+H^{i}(Y',G)\longrightarrow H^{i}(X', G)
+$$
+is \emph{surjective} for $i=0,1$).
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\emph{Proof of}\pageoriginale \hyperref[XV.prop1.6]{1.6}. The implications (ii)
+$\Leftarrow$ (iii)
+$\Rightarrow$ (iv) are trivial.
+Now $(R^{q}{g'}_{\ast}){g'}^{\ast}F$
+is the sheaf associated to the presheaf
+$R^{q}(Y'')=H^{q}(X'',{g''}^{\ast}F)$ ($Y''\rightarrow Y'$ étale). If
+(ii) is true, one has $H^{q}(Y'',F)\xrightarrow{\sim}
+H^{q}(X'',{g''}^{\ast}F)$, hence the associated sheaf is zero, \ie (ii) $\Rightarrow$ (i). The implication (i) $\Rightarrow$ (ii) follows from 1.1
+(i) (which corresponds to the case $n=0$) together with the Leray spectral sequence
+$$
+H^{p}(Y',(R^{q}{g'}_{\ast}){g'}^{\ast}F)\Longrightarrow
+H^{p+q}(X',{g'}^{\ast}F)
+$$
+in the abelian case, and with the exact sequence
+$$
+0\longrightarrow H^{1}(Y',{g'}_{\ast}{g'}^{\ast}F)\longrightarrow
+H^{1}(X',{g'}^{\ast}F)\longrightarrow
+H^{0}(Y',(R^{1}{g'}_{\ast}){g'}^{\ast}F){\quoi}.
+$$
+in the case of sheaves of groups.
+
+(i) $\Rightarrow$ (iii): Since (i) and (ii) are equivalent, it is
+clear that (iii) is equivalent to the statement deduced from (i) by replacing
+the word ``étale'' by the words ``locally quasi-finite''. In this form it is, for given $Y$, $Y'$, an assertion
+local on $Y'$ and on $Y$ for the étale topology, and one is therefore
+reduced by \hyperref[XV.lem1.2]{1.2} to the case where $f:Y'\rightarrow Y$ is a
+\emph{finite} morphism. Let $f':X'\rightarrow X$ be the morphism. % source misprint: corrected branch drops ``deduced from f by the base change g''
+By \hyperrefext[VIII][VIII.prop5.5]{5.5} (\resp \hyperrefext[VIII][VIII.rem5.8]{5.8}) (applied three times) one has
+$$
+f_{\ast}(R^{q}{g'}_{\ast}){g'}^{\ast}F\simeq
+R^{q}(fg')_{\ast}{g'}^{\ast}F\simeq
+R^{q}(gf')_{\ast}{g'}^{\ast}F\simeq
+(R^{q}g_{\ast}){f'}_{\ast}{g'}^{\ast}F\simeq
+(R^{q}g_{\ast})g^{\ast}(f_{\ast}F)
+$$
+and the latter is zero if (i) is true for the values of $q$
+under consideration, whence (i) $\Rightarrow$ (iii).
+
+It remains to prove (iv) $\Rightarrow$ (iii); now this follows
+at once from\pageoriginale \hyperrefext[XII][XII.prop6.5]{6.5}.
+
+\begin{enonce*}{Definition 1.7}\etiquette[1.7]{XV.def1.7}
+Let $n\in \NN$ and $\LL\subset \PP$. A
+morphism $g:X\rightarrow Y$ that satisfies one of the
+equivalent conditions {\rm(i)} to {\rm(iii)} (\resp {\rm(i)} to {\rm(iii)}
+in their ``resp.'' form) of \hyperref[XV.prop1.6]{1.6} is called an \emph{$n$-acyclic morphism}
+(\resp \emph{$1$-aspherical morphism}) for $\LL$. One says that $g$ is \emph{acyclic}
+for $\LL$ if it is $n$-acyclic for $\LL$ for each
+$n$. One says that $g$ is \emph{universally $n$-acyclic} (\resp
+\emph{universally $1$-aspherical}) for $\LL$ if for
+each $Y'\rightarrow Y$ the morphism $g'=\fprod{g}{Y'}{Y}$ is
+$n$-acyclic (\resp $1$-aspherical) for $\LL$. Finally, a
+prescheme $X$ is said to be $n$-\emph{acyclic} (\resp
+$1$-\emph{aspherical}) for $\LL$ if it is $0$-acyclic $1.3$
+and if for each $\ell \in \LL$ and each $1\leq q\leq n$ one has
+$H^{q}(X,\ZZ/\ell)=0$ (\resp and for each ordinary finite
+$\LL$-group $G$, one has $H^{1}(X,G)=0$).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remarks 1.8}\etiquette[1.8]{XV.rem1.8}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $g$ is quasi-compact and quasi-separated, it suffices, for
+$g$ to be universally $n$-acyclic, that $g'$ be $n$-acyclic
+whenever $Y'\rightarrow Y$ is locally of finite
+presentation. We do not need this fact and leave its
+proof, which is an exercise in passage to the limit, to the reader.
+
+\item We do not know whether a morphism that is $n$-acyclic for $\LL$
+is already universally $n$-acyclic for $\LL$. The same
+question arises for the local variants below \hyperref[XV.def1.11]{1.11}.
+
+\item When $n=0$, one recovers the notion of \hyperref[XV.def1.3]{1.3}. Of
+course, one could have written \hyperref[XV.prop1.6]{1.6}. and \hyperref[XV.def1.7]{1.7}. so % source misprint: stray full stops after 1.6 and 1.7
+as to include the case $n=-1$. The proposition that follows is
+also valid in this case.\pageoriginale
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.9}\etiquette[1.9]{XV.prop1.9}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $X\xrightarrow{g}Y\xrightarrow{h}Z$ be morphisms of
+schemes, $\LL\subset \PP$, and $n\in
+\NN$. Suppose that $g$ is $0$-acyclic (\resp
+$1$-aspherical for $\LL$, \resp $n$-acyclic for
+$\LL$). Let $f=hg$. Then for every sheaf of sets
+(\resp of ind $\LL$-groups, \resp abelian
+$\LL$-torsion sheaf) $F$ on $Z$, one has an isomorphism
+$f_{\ast}f^{\ast}F\xrightarrow{\sim} h_{\ast}h^{\ast}F$ (\resp
+isomorphisms $(R^{p}f_{\ast})f^{\ast}F\xrightarrow{\sim}
+(R^{p}h_{\ast})h^{\ast}F$ if $p\leq 1$, \resp if $p\leq n$). In
+particular, $h$ is $0$-acyclic (\resp $1$-aspherical for
+$\LL$, \resp $n$-acyclic for $\LL$) if and only
+if $f$ is.
+
+\item Let $\{g_{\alpha}:X_{\alpha}\rightarrow Y_{\alpha}\}$ be a
+projective system of morphisms of schemes such that the morphisms
+$X_{\alpha}\rightarrow X_{\beta}$ and $Y_{\alpha}\rightarrow Y_{\beta}$
+are affine and the $g_{\alpha}$ are quasi-compact and
+quasi-separated. Let $g:X\rightarrow Y$ be the projective limit of the $g$ % source misprint: $g$ for $g_{\alpha}$
+\hyperrefext[VII][VII.subsec5.1]{5.1}.
+Then if all the $g_{\alpha}$ are $0$-acyclic (\resp
+$1$-aspherical for $\LL$, \resp $n$-acyclic for
+$\LL$), so is $g$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\emph{Proof}. For (i), one has first
+$$
+h_{\ast}h^{\ast}F\xrightarrow{\sim}
+h_{\ast}(g_{\ast}g^{\ast})h^{\ast}F\simeq f_{\ast}f^{\ast}F{\quoi}.
+$$
+The second assertion of (i) is an immediate consequence of the Leray
+spectral sequence
+$$
+(R^{p}h_{\ast})(R^{q}g_{\ast})f^{\ast}F\Longrightarrow
+(R^{p+q}f_{\ast})f^{\ast}F{\quoi}.
+$$
+Finally the non-abelian assertion follows from the exact sequence \hyperrefext[XII][XII.prop3.2]{3.2}.
+Assertion\pageoriginale (ii) follows easily from the theory
+of passage to the limit \hyperrefext[VII][VII.sec5]{5} and VI.
+
+\begin{enonce*}{Corollary 1.9.1}\etiquette[1.9.1]{XV.cor1.9.1}
+Let $g:X\rightarrow Y$ be a quasi-compact and quasi-separated morphism, and
+$n\in \NN$, $\LL\subset \PP$. If $g$ is
+$n$-acyclic for $\LL$ (\resp $1$-aspherical for
+$\LL$), then for every geometric point $\bar{y}$ of $Y$,
+algebraic over a point $y$ of $Y$, the geometric fiber $X_{\bar{y}}$
+is $n$-acyclic for $\LL$ (\resp $1$-aspherical for $\LL$).
+\end{enonce*}
+
+Indeed, $\bar{y}$ is the projective limit of affine schemes $Y_i$ that
+are locally quasi-finite over $Y$, and since the
+$X_i=\fprod{X}{Y_i}{Y}\rightarrow Y_i$ are $n$-acyclic for
+$\LL$ (\resp\ldots), so is
+$X_{\bar{y}}\rightarrow \bar{y}$ by virtue of \hyperref[XV.prop1.9]{1.9} (ii), whence the
+announced conclusion.
+
+\begin{enonce*}{Proposition 1.10}\etiquette[1.10]{XV.prop1.10}
+Let $g:X\rightarrow Y$ be a morphism of schemes, $\LL\subset
+\PP$, and $n\in \NN$. Then the conditions {\rm(i)} to
+{\rm(iv)} below are equivalent.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $\bar{y}$ be a geometric point of $Y$ and $\bar{x}$ a geometric
+point of $X$ over $\bar{y}$. Let $\widetilde{X}$,
+$\widetilde{Y}$ be the strict localizations of $X$, $Y$ at the points
+$\bar{x}$, $\bar{y}$, and let $\widetilde{g}:\widetilde{X}\rightarrow
+\widetilde{Y}$ be the morphism induced by $g$. Then $\widetilde{g}$ is
+$0$-acyclic (\resp $1$-aspherical for $\LL$, \resp
+$n$-acyclic for $\LL$).
+
+\item For each diagram with cartesian squares
+$$
+\vcenter{
+\xymatrix@C=2cm@R=1.25cm{
+X   \ar[d]^{g}& X'\ar[l]_{j}  \ar[d]^{g'} & X'' \ar[l]_{j'} \ar[d]^{g''}\\
+Y    & Y'\ar[l]_{i} &   Y'' \ar[l]_{i'}
+}}\leqno{(\ast)}
+$$
+with\pageoriginale $i$ étale and $i'$ étale of finite presentation, and
+each sheaf of sets (\resp of ind-$\LL$-groups, \resp
+abelian $\LL$-torsion sheaf) $F$ on $Y''$, the
+base change morphism \hyperrefext[XII][XII.eq4.1]{4.1}, \hyperrefext[XII][XII.eq4.2]{4.2}
+$$
+{g'}^{\ast}i'_{\ast}F\longrightarrow {j'}_{\ast}{g''}^{\ast}F
+$$
+is bijective (\resp the morphisms
+$$
+{g'}^{\ast}(R^{q}i'_{\ast})F\longrightarrow
+(R^{q}j'_{\ast}){g''}^{\ast}F
+$$
+are bijective for $q=0$, $1$, \resp are bijective for $0\leq q\leq
+n$ and injective for $q=n+1$).
+
+\item Same statement as {\rm(ii)}, except that the morphism $i'$ is
+only assumed quasi-finite and quasi-separated.
+
+\item Same statement as {\rm(ii)}, but assuming $i$ only
+locally quasi-finite, and on the other hand $i'$ a quasi-compact
+open immersion.
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\emph{Proof}. The implication (iii) $\Rightarrow$ (ii) is
+trivial. Let us verify that (i) $\Rightarrow$ (iii). It suffices to look at
+the morphism of (iii) fiber by fiber. Let $\bar{y}$ be a
+geometric point of $Y'$ and $\bar{x}$ a geometric point of $X'$
+over $\bar{y}$. Let
+$$
+\xymatrix@=1.75cm{
+\widetilde{X}'   \ar[d]^{\widetilde{g}'}& \widetilde{X}''
+\ar[l]_{\widetilde{j}'} \ar[d]^{\widetilde{g}''}\\
+ \widetilde{Y}'           & \widetilde{Y}'' \ar[l]_{\widetilde{i}'}
+}
+$$
+be the cartesian diagram deduced from $({\ast})$, where $\widetilde{X}'$,
+$\widetilde{Y}'$ are the strict localizations of $X'$, $Y'$ at the points
+$\bar{x}$, $\bar{y}$ and where
+$\widetilde{Y}''=\fprod{Y''}{\widetilde{Y}'}{Y'}$,
+$\widetilde{X}''=\fprod{X''}{\widetilde{X}'}{X'}$.\pageoriginale One has
+\hyperrefext[VIII][VIII.thm5.2]{5.2} and \hyperrefext[VIII][VIII.rem5.3]{5.3}
+$$
+H^{q}(\widetilde{Y}'',\widetilde{F})\simeq
+(R^{q}i'{}_{\ast}F)_{\bar{y}}\simeq
+({g'}^{\ast}(R^{q}i'_{\ast})F)_{\bar{x}}{\quoi},
+$$
+where $\widetilde{F}$ is the inverse image of $F$ on $\widetilde{Y}''$,
+and
+$$
+H^{q}(\widetilde{X}'',{\widetilde{g}''}{}^{\ast}\widetilde{F})\simeq
+((R^{q}j'_{\ast}){g''}{}^{\ast}F)_{\bar{x}}{\quoi}.
+$$
+Since $\widetilde{i}'$ is quasi-finite, one can apply \hyperref[XV.prop1.1]{1.1} (iii)
+(\resp \hyperref[XV.cor1.5]{1.5} (iii)) to the morphism % source misprint: 1.5 (iii) presumably for 1.6 (iii)
+$$
+H^{q}(\widetilde{Y}',\widetilde{F})\longrightarrow
+H^{q}(\widetilde{X}',{\widetilde{g}''}{}^{\ast}\widetilde{F}) % source misprint: \widetilde{Y}', \widetilde{X}' presumably for \widetilde{Y}'', \widetilde{X}''
+$$
+for the values of $q$ under consideration, whence (i) $\Rightarrow$ (iii).
+
+(ii) $\Rightarrow$ (i). Suppose (ii) true and let us verify the
+acyclicity criterion \hyperref[XV.prop1.6]{1.6} (ii) for a morphism
+$\widetilde{g}:\widetilde{X}\rightarrow \widetilde{Y}$. Let
+$\widetilde{Y}'\rightarrow \widetilde{Y}$ be étale, with $\widetilde{Y}'$
+affine, and let $\widetilde{F}$ be a sheaf of sets (\resp abelian
+$\LL$-torsion sheaf, \resp sheaf of ind-$\LL$-groups) on
+$\widetilde{Y}'$. One must prove that
+$$
+H^{q}(\widetilde{Y}',\widetilde{F})\xrightarrow{\sim}
+H^{q}(\widetilde{X}', \widetilde{g}'{}^{\ast}\widetilde{F}){\quoi},
+$$
+where $\widetilde{g}':\widetilde{X}'\rightarrow \widetilde{Y}'$ is the
+morphism deduced from $\widetilde{g}$ by base change. Now let us
+write $\widetilde{Y}=\varprojlim Y_{\alpha}$ where the $Y_{\alpha}$
+are étale and affine over $Y$ (assuming $Y$ affine, which
+is permissible). One can ``descend'' the étale morphism
+$\widetilde{Y}'\rightarrow \widetilde{Y}$ to one of the $Y_{\alpha}$,
+say to $Y'_{0}\rightarrow Y_{0}$, and one has
+$\widetilde{Y}'=\varprojlim
+Y'_{\alpha}=\fprod{Y}{Y'_{0}}{Y_{0}}$. Now each sheaf % source misprint: \fprod{Y}{Y'_{0}}{Y_{0}} presumably for the product with \widetilde{Y}
+$\widetilde{F}$ on $\widetilde{Y}'$ is the inductive limit of the
+sheaves ${f'_{\alpha}}^{\ast}{f'_{\alpha}}_{\ast}\widetilde{F}$, where
+$f'_{\alpha}:\widetilde{Y}'_{\alpha}\rightarrow Y'_{\alpha}$ is the % source misprint: \widetilde{Y}'_{\alpha} presumably for \widetilde{Y}'
+canonical morphism. By \hyperrefext[IX][IX.prop1.2]{1.2} and \hyperrefext[IX][IX.prop1.6]{1.6} the sheaves
+$f'_{\alpha}{}_{\ast}F$ are sheaves of sets (\resp abelian % source misprint: F for \widetilde{F}
+$\LL$-torsion sheaves, \resp sheaves of
+ind-$\LL$-groups). Taking\pageoriginale into account \hyperrefext[VII][VII.prop3.3]{3.3},
+one therefore sees that it suffices to treat the case where $\widetilde{F}$ descends
+to one of the $Y'_{\alpha}$, say to an $F_{0}$ on $Y'_{0}$.
+Applying (ii) to the diagram
+$$
+\xymatrix@C=2.25cm@R=1.5cm{
+X \ar[d]_{g}& X_0 \ar[l] \ar[d]_{g_0}& X'_0 \ar[l]_{j'_0} \ar[d]_{g'_0}\\
+Y & Y_0 \ar[l]& Y'_0 \ar[l]_{i'_0},
+}
+$$
+one deduces that
+${g_{0}}^{\ast}(R^{q}{i'_0}_{\ast})F_{0}\xrightarrow{\sim}
+(R^{q}{j'_0}_{\ast}){g'_0}^{\ast}F_{0}$ for the
+applicable values of $q$. Now the geometric points $\bar{y}$,
+$\bar{x}$ lift canonically to geometric points of
+$Y_{0}$, $X_{0}$ (we denote them by the same symbols), and
+one has \hyperrefext[VIII][VIII.thm5.2]{5.2} and \hyperrefext[VIII][VIII.rem5.3]{5.3}
+$$
+H^{q}(\widetilde{Y}',\widetilde{F})=((R^{q}{i'_0}_{\ast})F_{0})_{\bar{y}}=({g_0}^{\ast}
+(R^{q}{i'_0}_{\ast})F_0)_{\bar{x}}
+$$
+and
+$$
+H^{q}(\widetilde{X}',{\widetilde{g}'}{}^{\ast}\widetilde{F})=((R^{q}j'_{0\ast}){g'_0}^{\ast}F_{0})_{\bar{x}}
+$$
+for the values of $q$ under consideration, whence the result.
+
+It remains to show that conditions (i) to (iii) are equivalent to
+(iv). Now, using the form (i), one sees that these conditions are
+stable under locally quasi-finite extension of the base $Y'\rightarrow Y$,
+from which it follows at once, in the form (ii), that they
+imply (iv). On the other hand, (iv) implies (iii), since to verify
+(iii) one sees immediately, using for example the Leray spectral sequence,
+or the descent result \hyperrefext[XII][XII.prop6.8]{6.8}, that one may assume
+$Y'$ and $Y''$ affine. But then by the ``Main Theorem'' \EGA IV
+8.12.8 $Y''\rightarrow Y'$ factors as
+$Y''\xrightarrow{i'_1}Y'_1\xrightarrow{i'_2}Y'$, with~$i'_1$
+an open immersion,\pageoriginale and~$i'_2$ a
+\emph{finite} morphism. Using \hyperrefext[VIII][VIII.prop5.5]{5.5}, \hyperrefext[VIII][VIII.rem5.8]{5.8} for~$i'_2$, one is reduced to
+verifying (ii) for~$i'_1$, which falls under (iv). This completes the
+proof of~\hyperref[XV.prop1.10]{1.10}.
+
+\begin{enonce*}{Definition 1.11}\etiquette[1.11]{XV.def1.11}
+A morphism $g:X\rightarrow Y$ of preschemes that satisfies one of the
+equivalent conditions {\rm(i)} to {\rm(iv)} of $1.10$ is called a
+\emph{locally $0$-acyclic} morphism (\resp \emph{locally
+$1$-aspherical} for $\LL$, \resp \emph{locally
+$n$-acyclic} for $\LL$). One defines in an obvious way
+(compare \hyperref[XV.def1.7]{1.7}) the notions of \emph{locally acyclic} morphism,
+and of \emph{universally locally $0$-acyclic} morphism
+(\resp\ldots) for~$\LL$.
+\end{enonce*}
+
+One can naturally vary the statements (i) to (iii) of \hyperref[XV.prop1.10]{1.10}. Thus,
+in (iii) and (iv) one may restrict oneself to a constant sheaf $F$ of
+the form $G_{I}$,
+ $G$ a finite set (\resp a finite $\LL$-group,
+\resp $G$ of the form $\ZZ/\ell^{\nu}\ZZ$, with
+$\ell\in\LL$, $\nu\in \NN$); this follows easily from
+\hyperrefext[VIII][VIII.thm5.2]{5.2}, \hyperrefext[VIII][VIII.rem5.3]{5.3} and from \hyperrefext[XII][XII.prop6.5]{6.5}.
+Let us also point out the following variant:
+
+\begin{enonce*}{Corollary 1.12}\etiquette[1.12]{XV.cor1.12}
+Suppose $g:X\rightarrow Y$ locally of finite type. To verify local
+$0$-acyclicity (\resp\ldots), it suffices to verify $1.10$
+{\rm(i)} in the case where the geometric point $\bar{x}$ is
+\emph{closed} in the geometric fiber $X_{\bar{y}}$.
+\end{enonce*}
+
+Indeed, in the proof of (i) $\Rightarrow$ (iii) of \hyperref[XV.prop1.10]{1.10}, one
+verified (iii) fiber by fiber, and it sufficed to do so for the
+fibers at the geometric points $\bar{x}$ that are closed in their
+geometric fiber,\pageoriginale since $g$ is locally of finite
+type \hyperrefext[VIII][VIII.rem3.13]{3.13} b).
+
+\begin{enonce*}{Proposition 1.13}\etiquette[1.13]{XV.prop1.13}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $X\xrightarrow{g}Y\xrightarrow{h}Z$ be morphisms of
+schemes, $\LL\subset \PP$, and $n\in \NN$, and
+suppose that $g$ is surjective, and locally $0$-acyclic (\resp
+locally $1$-aspherical for $\LL$, \resp locally
+$n$-acyclic for $\LL$). Then $h$ is locally
+$0$-acyclic (\resp\ldots) if and only if $f=hg$ is.
+
+\item Let $\{g_{\alpha}:X_{\alpha}\rightarrow Y_{\alpha}\}$ be a
+projective system of morphisms of preschemes such that the morphisms
+$X_{\alpha}\rightarrow X_{\beta}$ and $Y_{\alpha}\rightarrow Y_{\beta}$
+are affine. Let $g$ be the projective limit of the $\{g_{\alpha}\}$
+\hyperrefext[VII][VII.subsec5.1]{5.1}.
+Then if all the $g_{\alpha}$ are locally
+$0$-acyclic (\resp\ldots), so is $g$.
+\end{enumerate}
+\end{enonce*}
+
+This is a sorites analogous to \hyperref[XV.prop1.9]{1.9}.
+
+\begin{enonce*}[remark]{Remarks 1.14}\etiquette[1.14]{XV.rems1.14}
+To simplify his task, the writer has omitted in \hyperref[XV.prop1.10]{1.10}
+to \hyperref[XV.prop1.13]{1.13} to
+treat the case $n=-1$ as well, and he leaves it to the reader to
+convince himself that the statements, definitions and proofs
+apply essentially without change to this case. Thus, with the
+notation of \hyperref[XV.prop1.10]{1.10}, condition (i) is stated by saying that the
+induced local morphisms $\widetilde{X}\rightarrow \widetilde{Y}$
+are $(-1)$-acyclic i.e. \hyperref[XV.cor1.5]{1.5} \emph{surjective}, and conditions (ii)
+to (iv) are stated by saying that the base change morphism
+${g'}^{\ast}({i'}_{\ast}(F))\rightarrow {j'}_{\ast}({g''}^{\ast}(F))$
+is a \emph{monomorphism}. Under these conditions, one will therefore say that $g$
+is \emph{locally $(-1)$-acyclic}. This condition is therefore
+stable\pageoriginale under locally quasi-finite extension of the
+base. As an example, let us point out that a flat morphism is locally
+$(-1)$-acyclic, since for such a morphism the condition of
+surjectivity for the $\widetilde{X}\rightarrow \widetilde{Y}$ is a
+well-known consequence of the flatness of these morphisms. On the other
+hand, let us also point out that when $f$ is locally of finite % source misprint: f for g (here and in the next line)
+presentation, then $f$ is locally $(-1)$-acyclic if and only if it
+is \emph{universally open}, at least when $Y$ is locally
+noetherian: this indeed follows easily from \EGA IV 14.4.9,
+1.10.3. For such a morphism, local $(-1)$-acyclicity therefore implies
+\emph{universal} local $(-1)$-acyclicity. (It is
+moreover very probable \footnote[1]{This has indeed been verified
+by M. Raynaud. \Cf the new edition of \EGA IV 14!} that in these last
+statements, the locally noetherian hypothesis on $Y$ is unnecessary:
+this is in any case so if the set of irreducible components of
+$Y$ is locally finite \EGA IV 14.4.10.)
+\end{enonce*}
+
+\begin{enonce*}{Theorem 1.15}\etiquette[1.15]{XV.thm1.15}
+Let $g:X\rightarrow Y$ be a quasi-compact and quasi-separated morphism,
+$\LL\subset \PP$ a set of prime numbers, $n$ a
+natural number (\resp $n=1$). Assume that $g$ is $(n-1)$-acyclic
+for $\LL$ and locally $(n-1)$-acyclic for $\LL$
+$1.3$, $1.7$, $1.11$, $1.14$. Let $F$ be a sheaf on $Y$, which for
+$n\geq 1$ is assumed to be endowed with a structure of abelian
+$\LL$-torsion sheaf (\resp with a structure of sheaf of groups),
+and let $\xi$ be an element of $H^{n}(X,g^{\ast}(F))$. For $\xi$
+to come from an element of $H^{n}(Y,F)$ (which is then uniquely
+determined, thanks to the hypothesis of $(n-1)$-acyclicity on $g$), it is necessary
+and sufficient that for every geometric point $\bar{y}$ of $Y$,
+algebraic over a point $y$ of $Y$, the image $\xi_{\bar{y}}$ of $\xi$
+in $H^{n}(X_{\bar{y}},F|X_{\bar{y}})$ lie in the image of
+$H^{n}(\bar{y},F_{\bar{y}})$ (which, for $n\geq 1$,
+means\pageoriginale that one has $\xi_{\bar{y}}=0$).
+\end{enonce*}
+

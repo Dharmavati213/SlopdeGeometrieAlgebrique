@@ -1,0 +1,537 @@
+\subsection{Punctual or final topos, and empty or initial topos}\etiquette[2.2]{IV.subsec2.2}\pageoriginale
+
+When $X$ is a topological space reduced to a single point, the
+functor
+$$
+F\longrightarrow F(X):\Top(X)\longrightarrow 𝒰\mbox{-}\Ens
+$$
+is an equivalence of categories. This shows in particular
+that the \emph{category} $𝒰$-$\Ens$ is a
+$𝒰$-\emph{topos.} We have seen from examples in \Exp
+II that this $𝒰$-topos is typical from the point of view of
+exactness properties, in that the verification of many
+properties (notably exactness properties) of
+general topoi reduces to this particular topos.
+The interpretation of it that we give here in terms of the punctual
+topological space justifies the abuse of language consisting in
+calling \emph{punctual topos} a topos equivalent to the
+category $𝒰$-$\Ens$ (although, as a category,
+it is not at all equivalent to the punctual category!).
+This is the terminology which corresponds to the correct
+geometric intuition of the role played by these topoi. One
+sometimes calls, also by abuse of language, \emph{final topos} a
+punctual topos, \cf \hyperref[IV.subsec4.3]{4.3}; one will say ``\emph{the} final topos'' for the topos ($𝒰$-$\Ens$).
+
+When $X$ is reduced to the empty topological space, hence
+$\Ouv(X)$ to the punctual category, then a presheaf $F$
+on $\Ouv(X)$ is a sheaf if and only if its value at
+the unique object $\phi$ of $\Ouv(X)$ is a set reduced to one
+point. It follows that $\Top(∅)$ is isomorphic to the category
+of $𝒰$-sets reduced to one point, a category which
+is equivalent to the punctual category. From this one concludes
+in particular that the punctual category (as well as every
+$𝒰$-category equivalent to it) is a
+$𝒰$-topos. It is sometimes called, by abuse of\pageoriginale
+language, the \emph{empty topos} or \emph{initial topos} (\cf
+\hyperref[IV.subsec4.4]{4.4}); one should take care that it is not equivalent
+to the empty category.
+
+\subsection{Topos associated with a space with operators}\etiquette[2.3]{IV.subsec2.3}
+
+Let $X$ be a topological space, $G$ a discrete group operating
+on $X$ by homeomorphisms. One has then defined in [Toh]\nde{Here [Toh] indicates reference [4].} \hyperref[IV.subsec5.1]{5.1} the category of $G$-\emph{sheaves on} $X$,
+or as we shall also say, of sheaves on $(X,G)$; these are the
+sheaves (of sets) on $X$ \emph{endowed} with operations of $G$
+compatible with those of $G$ on $X$. One verifies at once, by
+means of Giraud's criterion \hyperref[IV.theo1.2]{1.2} iii), that this
+category is a topos (NB $𝒰$ is understood in all
+this), which will be denoted simply $\Top(X,G)$. When $G$ is reduced
+to the unit group, one recovers example \hyperref[IV.subsec2.1]{2.1}; when
+$X$ is reduced to the punctual space, one finds the topos of
+sets on which $G$ operates on the left (or
+$G$-\emph{sets}), also called the \emph{classifying topos of the
+discrete group} $G$, and denoted $B_G$. One easily verifies that the
+only subobject of the final object $e$ of the topos $B_G$ is $e$ or the
+empty sheaf $\phi$, in particular, if $G$ is not reduced to the
+unit group, the subobjects of the final object of the
+classifying topos $B_G$ do not form a generating family of
+$B_G$. Hence $B_G$ is then not equivalent to a topos of the type
+$\Top(X)$ considered in \hyperref[IV.subsec2.1]{2.1}.
+
+The notion of $G$-sheaf was introduced in \loccit in order to
+develop the cohomological theory of abelian $G$-sheaves.
+Interpreting the latter as the abelian sheaves
+of the topos $(X,G)$, the said theory turns out to be included in
+that of \Exp V, developed within the framework of general
+topoi.
+
+One\pageoriginale may propose, more generally, to attach
+an appropriate topos to a topological space $X$ endowed with a
+topological group $G$ (not necessarily discrete) of automorphisms, which
+would give rise to an adequate cohomological theory. Likewise
+in the context of differentiable manifolds, or of real or
+complex analytic manifolds, or of schemes. This is
+indeed possible, \cf \hyperref[IV.subsec2.5]{2.5} below.
+
+\subsection{Classifying topos of a Group}\etiquette[2.4]{IV.subsec2.4}
+
+Let $E$ be a topos, and $G$ a Group of $E$. Let $(E,G)$ be the
+category of objects of $E$ on which $G$ operates. One sees
+at once, thanks to Giraud's criterion, that it is a topos. It is
+called the \emph{classifying topos} of the Group $G$, and is denoted
+$B_G$. When $E$ is the punctual topos (\hyperref[IV.subsec2.2]{2.2}) \ie
+when $G$ is an ordinary group, one recovers the classifying
+topos of \hyperref[IV.subsec2.3]{2.3}.
+
+The terminology adopted here is justified by the fact that the topos
+$B_G$ plays a universal role for the classification of ``torsors'' (or homogeneous principal bundles) under $G$, or more
+generally under the $G_{E'}=f^{\ast}(G)$, where $E'$ is a
+topos ``over $E$'' \ie endowed with a morphism
+$f:E'\rightarrow E$ (\cf \hyperref[IV.def3.1]{3.1} below). This role,
+made explicit in [3 Chap V] or in \hyperref[IV.exer5.9]{5.9} below,
+shows that $B_G$ plays, in the context of topoi, the same role
+as the classical classifying spaces of topological groups in
+the homotopy theory of topological spaces. The latter may
+be regarded (\cf \hyperref[IV.subsec2.5]{2.5}) as a weakened
+version of the former, obtained by retaining from the classifying topos
+only the ``homotopy type'' of the said topos, in a
+suitable sense which there is no need to make precise here.
+
+\subsection{``Big site'' and ``big topos'' of a topological
+space. Classifying topos of a topological
+group}\footnote[1]{The introduction of these sites and topoi is
+due to Mr.~\textsc{Giraud}, who has also brought to light
+their advantages over the traditional ``small''
+site.}\etiquette[2.5]{IV.subsec2.5}\pageoriginale
+
+Let $U-\Esp$ or simply $(\Esp)$ be the category of topological
+spaces $\in 𝒰$. One knows that in $(\Esp)$ finite projective
+limits are representable. Consider on $(\Esp)$
+the pretopology (\ref{II.condef1.3}) for which $\Cov(X)$ is
+the set of surjective families of open immersions
+$u_i:X_i\rightarrow X$. We shall regard $(\Esp)$ as a site
+by means of the topology generated by the preceding
+pretopology. For every object $X$ of $(\Esp)$, consider the
+category
+$$
+(\Esp)_{/X}
+$$
+of objects of $(\Esp)$ over $X$, \ie of topological
+spaces over $X$, as a site, thanks to the topology
+induced by that of $(\Esp)$ via the forgetful functor
+$(\Esp)_{/X}\rightarrow (\Esp)$ (\hyperrefext[III][III.prop5.2]{5.2} 4)). This site is
+called the \emph{big site} associated with $X$. One should take care that it
+is not $\in 𝒰$; nor is it a $𝒰$-site
+in the sense of \hyperrefext[II][II.def3.0.2]{3.0.2}, hence precautions are necessary
+in order to apply the usual results to it. To remedy this
+inconvenience, one may choose a universe $𝒱$ such that
+$𝒰\in 𝒱$, so that $(\Esp)_{/X}$ becomes a
+$𝒱$-site, and one may work with the associated $𝒱$-topos
+$(\Esp)_{/X}$, which may be denoted $\TOP(X)$ and will be called % source misprint: the associated 𝒱-topos is written $(\Esp)_{/X}$, the notation of the site (a tilde, or "à", dropped)
+the \emph{big topos of} $X$. If one is reluctant to enlarge $𝒰$,
+one may choose a cardinal $c$ which is an upper bound for the cardinals of $X$ and of
+all the topological spaces one intends to bring into the
+arguments (most often,
+$\Sup(\card X, \card \mathbb{R})$
+will be sufficient!), and one replaces $(\Esp)_{/X}$ by the
+subcategory $(\Esp)'_{/X}$ formed by the $X'$ over $X$ such that
+$\card X'\leq c$, endowed with the induced topology, and one denotes by
+$\TOP(X)$ the topos of sheaves on this\pageoriginale site. To
+fix ideas, let us suppose that it is the first definition which
+has been adopted.
+
+The advantage of the big topos of $X$ over the small one is that the site which
+defines it contains $(\Esp)_{/X}$ as a full subcategory; as
+the topology of this site is manifestly coarser than the
+canonical one, one sees that the canonical functor from $(\Esp)_{/X}$ to
+$\TOP(X)$, associating with every space $X'$ over $X$ the sheaf it
+represents, is \emph{fully faithful.} Consequently, \emph{a space
+$X'$ over $X$ is known up to $X$-isomorphism when one knows the
+sheaf $(\in \Top(X))$ which it defines}; hence the notion of sheaf % source misprint: $\Top(X)$ for $\TOP(X)$ (the big topos)
+on (the big site of) $X$ may be considered as a
+\emph{generalization} of that of topological space over
+$X$, by means of which all the constructions of the theory of
+sheaves make sense for topological spaces over $X$.
+
+Thus, when $G$ is a group object of the category $(\Esp)_{/X}$
+of topological spaces over $X$, one can associate with it the
+classifying topos $B_G$ (\hyperref[IV.subsec2.4]{2.4}), whence classifying
+cohomology groups, classifying homotopy groups \etc
+(defined as the corresponding invariants of the $𝒱$-topos
+$B_G$). In particular, when $X$ is a punctual space, $G$
+is identified with an ordinary topological group. One can verify,
+under the usual local conditions ensuring that the
+singular cohomology of the cartesian products $G^n$ coincides with
+cohomology in the sense of sheaves (for constant
+coefficients, say), for example if $G$ is locally contractible,
+that the cohomology of the classifying topos of $G$ is canonically
+isomorphic to that of the classifying space of $G$ in the sense of
+topologists.
+
+The introduction\pageoriginale of classifying topoi (via the ``big sites'') has over classifying spaces the advantage of providing
+a richer theory, since they provide in particular useful
+cohomological invariants for coefficients more
+general than constant or locally constant coefficients.
+Moreover, the definition considered here adapts in an
+obvious way to the other usual contexts: differentiable
+manifolds, analytic manifolds or spaces (real or
+complex, as one chooses), schemes. This point of view makes it possible in particular to
+establish the link between the study of characteristic classes from the
+traditional point of view and from the ``arithmetic'' point of view,
+by regarding the ``classical groups'' as coming from
+schemes defined over the ring of integers; \cf [\hyperref[IV.sec7]{7}]
+for indications in this direction. Likewise, the general
+results of J. \textsc{Giraud} [\hyperref[IV.sec3]{3}] on the
+classification of extensions of Groups, developed in the
+very general and very flexible framework of topoi, can, thanks to the ``big topoi'', be specialized into results on the
+classification of extensions of topological groups, or of real or complex Lie
+groups, which seemed hardly known to
+topologists except in the case of extensions with abelian kernel
+[\hyperref[IV.sec11]{11}].
+
+\subsection{Topoi of the form $\widehat{C}$}\etiquette[2.6]{IV.subsec2.6}
+
+Let $C$ be a small category. Then the category $\widehat{C}$
+of $U$-presheaves on $C$ is obviously a
+$𝒰$-topos, since it is of the form
+$C^{\widetilde{\phantom{,}}}$, where one endows $C$ with the
+chaotic topology. We shall give below some details on the
+relations between $C$ and $\widehat{C}$. Let us only note here that a
+topos $E$ equivalent to a topos of the form $\widehat{C}$ is of a
+rather special nature, owing to the fact that \emph{it admits a small
+generating family $(X_i)$ formed of connected
+projective objects,} \ie of objects $X$ such that the functor $Y\mapsto
+\Hom(X,Y)$\pageoriginale transforms epimorphisms into
+epimorphisms and sums into sums: indeed it suffices to take
+in $\widehat{C}$ the generating family formed by the functors
+represented by the $X\in \ob C$. Let us note moreover that if in
+a topos $E$ one has a covering family $X_i\rightarrow X$, with
+$X_i$ which are projective and connected, then every other covering
+family of $X$ is bounded above (\hyperrefext[I][I.sec4.3.2]{4.3.2}, \hyperrefext[I][I.sec4.3.3]{4.3.3})
+by the preceding one. Consequently, in a topos $E$ of the form
+$\widehat{C}$ every object $X$ admits a covering family which is an upper bound for
+all the others. A topos of the form $\Top(X)$
+(\hyperref[IV.subsec2.1]{2.1}), with $X$ a topological space whose points
+are closed, has the preceding property only if $X$ is
+discrete.
+
+When the category $C$ has a single object, $C$ is identified with a
+monoid $G$. A presheaf on $C$ is then identified with a set
+on which $G$ operates \emph{on the right} (since it is a functor
+$G^{\circ}\rightarrow (\Ens)$), and $\widehat{C}$ is the topos of
+sets with a monoid of operators on the right, which may also be denoted
+$B_{G^{\circ}}$, taking \hyperref[IV.subsec2.3]{2.3} into account: it is the
+\emph{topos of sets with monoid of operators $G^{\circ}$ (the
+monoid opposite to $G$)}. When $G$ is a group, using
+the isomorphism $g\mapsto g^{-1}$ of $G$ onto $G^{\circ}$, one recovers
+the classifying topos $B_G$ of \hyperref[IV.subsec2.3]{2.3}.
+
+\subsection{Classifying topos of a pro-group}\etiquette[2.7]{IV.subsec2.7}
+
+\subsubsection{}\etiquette[2.7.1]{IV.subsubsec2.7.1}
+Let $𝒢=(G_i)_{i\in I}$ be a projective system of groups,
+with $G_i$, $I\in 𝒰$. One assumes the projective system
+\emph{strict}. \ie the transition morphisms $G_j\rightarrow G_i$ % source misprint: period for comma before "i.e."
+surjective. If $E$ is a set, one calls \emph{operation of
+$𝒢$ on $E$} (on the left, say) the following structure: a)
+a family $(E_i)_{i\in I}$ of subsets of $E$, with union $E$; b)
+for every $i\in I$, an operation of the group $G_i$ on the set
+$E_i$; one assumes moreover these data subject to\pageoriginale the
+following condition: for $j\geq i$, $E_i$ is the subset of
+$E_j$ formed by the elements fixed under the kernel group of
+$G_j\rightarrow G_i$. One also says that $𝒢$ \emph{operates on}
+$E$ (on the left) if one has been given an operation of $G$ on $E$ (on % source misprint: $G$ for $𝒢$
+the left). The sets $\in 𝒰$ endowed with an operation of
+$𝒢$ form a category in an obvious way. One verifies
+at once, thanks to Giraud's criterion, that this category is a
+$𝒰$-topos. It is denoted $B_{𝒢}$ and is called the
+\emph{classifying topos of} $𝒢$. When $I$ admits an initial
+object $i_{\circ}$, setting $G=G_{i_\circ}$, one recovers the classifying topos
+of \hyperref[IV.subsec2.3]{2.3}.
+
+\subsubsection{}\etiquette[2.7.2]{IV.subsubsec2.7.2}
+Another important example is that in which the groups $G_i$ are
+finite, so that
+$$
+G=\varprojlim G_i
+$$
+is a compact totally disconnected topological group, or
+\emph{profinite group.} An operation of $𝒢$ on $E$
+then amounts to an operation of $G$ on $E$ which is continuous,
+or what amounts to the same, such that the stabilizer of every
+point of $E$ is an open subgroup of $G$. The classifying topos
+$B_{𝒢}$ will also be denoted $B_{G}$, where, of course, $G$
+must be regarded as endowed with its profinite topology.
+
+\subsubsection{}\etiquette[2.7.3]{IV.subsubsec2.7.3}
+It is easy to verify, using the remarks of
+\hyperref[IV.subsec2.6]{2.6}, that the topos $B_{𝒢}$ defined by a
+strict projective system $𝒢=(G_i)_{i\in I}$ of groups
+is equivalent to a topos of the form $\widehat{C}$ only if this
+projective system is essentially constant; in the case of a
+profinite group, this means that this group is in fact finite.
+
+\subsubsection{}\etiquette[2.7.4]{IV.subsubsec2.7.4}
+The following geometric interpretation of the classifying topos
+$B_G$ of a discrete group $G$ is useful, in order to give a correct
+geometric intuition of these topoi. (\Cf also, in the same
+direction, \hyperref[IV.subsec4.5]{4.5}, \hyperref[IV.subsec5.8]{5.8}, \hyperref[IV.exer5.9]{5.9} and
+\hyperref[IV.subsec7.2]{7.2} below.) Let $X$ be a connected,
+locally connected and\pageoriginale locally simply
+connected topological space, $x$ a point of $X$, $G$ its fundamental group at $x$.
+(NB it is known that, up to isomorphism, every discrete group $G$
+can be obtained in this way.) Then the Galois theory of
+coverings of $X$ provides an equivalence between the category
+$B_G$ of $G$-sets, and the category of \emph{étale
+coverings} of $X$, \ie of spaces $X'$ over $X$ which are locally
+$X$-isomorphic to $X$-spaces of the form $X\times I$, where $I$
+is a discrete space. (compare \SGA 1 V 4,5). The latter
+can moreover be interpreted as the category of locally constant
+sheaves on $X$, \ie the category of locally constant objects
+(IX 2.0) of the topos $\Top(X)$.
+
+When $G$ is a profinite group, one has an analogous geometric
+interpretation of $B_G$, as the category of
+$X$-schemes which are sums of finite étale coverings of a
+connected scheme $X$, endowed with a geometric point $x$ and with an
+isomorphism $G\simeq \pi_1(X,x)$. It is also known that every
+profinite group can be obtained as the fundamental group of a suitable
+connected scheme (the spectrum of a field if one wishes). Finally, one
+also meets pro-groups (not necessarily profinite
+nor essentially constant) for the classification of the
+coverings of connected and locally connected spaces which are
+not locally simply connected, or the classification of
+étale coverings, not necessarily finite or ind-finite, of
+non-normal connected schemes. For this last case, \cf \SGA 3 X 6.
+
+\begin{enonce*}[remark]{Exercise 2.7.5}\etiquette[2.7.5]{IV.exer2.7.5}
+Define for a topos $E$ the notion of connectedness, of local
+connectedness~\footnote[1]{\cf \hyperref[IV.exer8.7]{8.7} l).}, of simple
+connectedness and of local simple connectedness. Define the notion
+of constant and locally constant object of $E$ (\cf IX 2.0). Let
+$f:E'\rightarrow E$\pageoriginale be a morphism of topoi
+(\hyperref[IV.def3.1]{3.1}), with $E'$ simply connected (for example $E'$ the
+punctual topos (\hyperref[IV.subsec2.2]{2.2})), and $E$ connected and locally
+connected. Define a strict pro-group $\pi_1(E,f)=(G_i)_{i\in
+I}=𝒢$ (called the \emph{fundamental pro-group of $E$ at $f$})
+and an equivalence of categories of $B_{𝒢}$ with the
+category of locally constant objects of $E$.\footnote[2]{One
+may take inspiration from \SGA 3 X 6.}. Show that when $E$ is
+locally simply connected, $\pi_1(E,f)$ is essentially
+constant and is therefore identified with an ordinary discrete group
+$\pi_1(E,f)$, which is called the \emph{fundamental group of $E$ at
+$f$}. Show that every strict pro-group $𝒢$ is isomorphic
+(as a pro-group) to the fundamental pro-group of a suitable connected and
+locally connected topos at a suitable $f$, with $E'$ the
+punctual topos (take $E=B_{𝒢}$, and $f:E'\rightarrow E$
+defined by the forgetful functor $f^{\ast}:E\rightarrow E'=(\Ens)$).
+When $𝒢$ is essentially constant, \ie isomorphic
+(as a pro-group) to an ordinary discrete group, prove that one
+can take $E$ above to be locally simply connected (take
+again $E=B_G$).
+\end{enonce*}
+
+\subsection{Example of a false topos}\etiquette[2.8]{IV.subsec2.8}
+
+Let $𝒢=(G_i)_{i\in I}$ be a strict pro-group, where $I$ is
+a filtered ordered set and where $i>j$ implies that $G_i\rightarrow G_j$
+is not an isomorphism. Suppose that one has $\card(I)\not\in
+𝒰$. Consider the category of sets $E\in
+𝒰$ on which $𝒢$ operates on the left
+(\hyperref[IV.subsubsec2.7.1]{2.7.1}). It is a $𝒰$-category, and one
+sees as in \hyperref[IV.subsubsec2.7.1]{2.7.1} that this category
+satisfies conditions a), b), c) of \hyperref[IV.subsubsec1.1.2]{1.1.2}.
+However it is not a $𝒰$-topos, for one sees that it
+does not admit a generating family which is $𝒰$-small.
+One sees likewise that it is not a $𝒱$-topos for any
+universe $𝒱$.
+
+\section{Morphisms of topoi}\etiquette[3]{IV.sec3}\pageoriginale
+
+\begin{enonce*}{Definition 3.1}\etiquette[3.1]{IV.def3.1}
+Let $E$ and $E'$ be two $𝒰$-topoi. One calls morphism\nde{Some authors
+speak of \emph{geometric morphism}.} from
+$E$ to $E'$, or sometimes (by abuse of language) continuous map
+from $E$ to $E'$, a triple $u=(u_{\ast}, u^{\ast},\varphi)$,
+formed of functors
+$$
+u_{\ast}:E\longrightarrow E'\quav u^{\ast}:E'\longrightarrow E
+$$
+and of an ``adjunction'' isomorphism $\varphi$ of bifunctors
+in $X'\in \Ob E'$, $Y\in \Ob E$:
+$$
+\varphi:\Hom_E (u^{\ast}(X'),Y)\xrightarrow{\sim} \Hom_{E'}(X',
+u_{\ast}(Y)){\quoi},
+$$
+the functor $u^{\ast}$ being moreover subject to the condition
+of being left exact, \ie of commuting with finite projective
+limits. The functor $u_{\ast}$ is called the direct image
+functor for the morphism of topoi $u$, the functor $u^{\ast}$ is
+called the inverse image functor for the morphism of topoi $u$,
+the isomorphism $\varphi$ is called the adjunction isomorphism,
+for $u$.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[3.1.1]{IV.subsubsec3.1.1}
+Unless expressly stated otherwise, we shall denote in what follows,
+for a morphism of topoi $u:E\rightarrow E'$, by $u_{\ast}$ and
+$u^{\ast}$ the corresponding direct image and inverse image
+functors \footnote[1]{It is sometimes appropriate to write also
+$u^{-1}$ instead of $u^{\ast}$, \cf \hyperref[IV.subsubsec13.2.3]{13.2.3}.}. One will note that, $u_{\ast}$
+being right adjoint to $u^{\ast}$ and $u^{\ast}$ being
+left adjoint to $u_{\ast}$ by the adjunction isomorphism
+$\varphi$, each of the two functors $u_{\ast}$, $u^{\ast}$
+determines the other up to unique isomorphism, by the
+well-known sorites of adjoint functors [\hyperref[IV.sec14]{14}]. In
+practice, depending on the case, it may be more convenient to define
+a morphism of topoi $u:E\rightarrow E'$ either by the datum of
+$u^{\ast}:E'\rightarrow E$, or by the datum of
+$u_{\ast}:E\rightarrow E'$; in the first case, one must simply
+verify that the given functor $u^{\ast}$ admits\pageoriginale
+a right adjoint, and that it is left exact. In the
+second, that the given functor $u_{\ast}$ admits a left adjoint
+which is left exact. In either case, one
+deduces from the partial datum, thanks to the \emph{choice} of an
+adjoint functor and of an adjunction isomorphism, a morphism of
+topoi $u:E\rightarrow E'$, and the latter will be ``unique up to
+unique isomorphism'' in terms of the datum $u^{\ast}$
+\resp $u_{\ast}$, in a rather clear sense, which moreover will be
+entirely made explicit below (3.2.1).
+
+\subsubsection{}\etiquette[3.1.2]{IV.subsubsec3.1.2}
+If $u:E\rightarrow E'$ is a morphism of topoi, it follows from the
+properties of adjoint functors (\hyperrefext[I][I.prop2.11]{2.11}) that the
+direct image functor $u_{\ast}:E\rightarrow E'$ commutes with
+projective limits, and the functor $u^{\ast}:E'\rightarrow E$
+commutes with inductive limits \footnote[2]{Moreover
+(\hyperref[IV.cor1.5]{1.5} and \hyperref[IV.rem1.8]{1.8}), for a given functor
+$u_{\ast}:E\rightarrow E'$ \resp $u^{\ast}:E'\rightarrow E$,
+this functor admits a left adjoint (\resp a right adjoint) if and
+only if it commutes with $𝒰$-projective limits (\resp
+with $𝒰$-inductive limits).}\label{sga4[1]}. As one
+assumes moreover that the latter is left exact \ie commutes with
+finite projective limits, one therefore sees in particular that
+$u^{\ast}$ \emph{is exact}. One can therefore say that \emph{it is the
+inverse image functor $u^{\ast}$}, in the pair $(u_{\ast},
+u^{\ast})$, \emph{which possesses the most remarkable exactness
+properties.} These properties ensure that for every species of
+algebraic structure $\Sigma$ whose data can be described in
+terms of data of arrows between the base sets and
+sets deduced from these by repeated application of operations of
+finite projective limits and of arbitrary inductive limits, and
+for every ``object of $ℰ'$ endowed with a structure of species
+$\Sigma$'' (a notion which makes sense thanks to the internal
+exactness properties of the topos $ℰ'$ (\hyperrefext[II][II.theo4.1]{4.1})), its image under
+$u^{\ast}$ is endowed with the same structures. Rather than entering into
+the unappealing task of giving a precise meaning to this statement and of
+justifying it\pageoriginale in a formal way, we advise the
+reader to make it explicit and to convince himself of its validity for
+species of structure such as that of group, of ring, of module
+over a ring, of comodule over a coring, of bialgebra over a ring,
+of torsor under a group. (In these examples, the first three
+species of structure are defined in terms of finite projective limits
+exclusively, while the other notions implicitly
+involve constructions also calling upon
+inductive limits.) Moreover, the functor $u^{\ast}$ ``\emph{commutes}'' with all the usual functorial operations
+made in terms of such structures, more precisely
+with all the operations which can be expressed in terms of
+$\varinjlim$, and of finite $\varprojlim$: constructions of
+free objects (free groups or modules, e.g.) generated by an object,
+tensor products (\cf \S 12 below) \etcn
+
+As for the direct image functor $u_{\ast}:E\rightarrow E'$, which
+commutes with projective limits, it consequently ``respects''
+every algebraic structure on an object (or a family of objects)
+of $E$ definable in terms of projective limits
+exclusively (such as the structures of group, of ring or of
+module over a ring, among the preceding examples). On the
+other hand, the functor $u_{\ast}$ is in general not right
+exact \ie it does not commute in general with finite inductive limits,
+and does not even in general transform epimorphism into
+epimorphism (it is moreover this lack of exactness of the
+functor $u_{\ast}$ which is the source of these cohomological
+properties, which will be studied (from the point of view of
+commutative homological algebra) in the next exposé).
+Consequently, it does not extend, in general, to a functor on
+objects of the type comodule,\pageoriginale or bialgebra, or torsor under
+a group, and does not commute in general with operations
+such as ``generated free module'', tensor product of
+modules, \etc
+
+\subsubsection{}\etiquette[3.1.3]{IV.subsubsec3.1.3}
+In practice, when one is in the presence of a functor
+$f:E\rightarrow F$ from one $𝒰$-topos to another, it is appropriate
+to make explicit all its exactness properties, including
+the possible existence of left or right adjoint
+functors (\cf the footnote on page \pageref{sga4[1]}), in order to arrive
+at an understanding of the ``geometric nature'' of
+$f$, an understanding which will generally be an indispensable
+guide for a correct geometric intuition of the
+situation. Thus, if it turns out that $f$ commutes with arbitrary inductive
+limits and with finite projective limits, it is
+appropriate to write $f$ in the form
+$$
+f=u^{\ast}{\quoi},
+$$
+where
+$$
+u:F\longrightarrow E
+$$
+is a morphism of topoi, \ie to interpret $f$ as an
+``inverse image'' functor by a ``continuous map'' of
+topoi. When $f$ commutes with arbitrary projective limits, hence
+admits a left adjoint, and if the latter (which a priori
+commutes with arbitrary inductive limits) commutes \emph{moreover}
+with finite projective limits, it is appropriate to write $f$ in the
+form
+$$
+f=v_{\ast}{\quoi},
+$$
+where
+$$
+v:E\longrightarrow F
+$$
+is a morphism of topoi. In certain cases, it may happen that
+$f$ satisfies\pageoriginale the one as well as the other of the
+two properties considered (\cf \hyperref[IV.subsec4.10]{4.10} for an
+example). In this case, it is appropriate to introduce simultaneously the
+morphisms of topoi
+$$
+u:F\longrightarrow E \quav v:E\longrightarrow F{\quoi},
+$$
+which give rise to a sequence of three adjoint functors
+(\hyperrefext[I][I.sec5.3]{5.3}):
+$$
+v^{\ast} \quav v_{\ast}=u^{\ast}=f\quav u_{\ast}{\quoi}.
+$$
+One must then carefully distinguish between the morphisms
+of topoi $u$ and $v$, on pain of losing the geometric intuition
+of the situation.
+
+One will note in this connection that when between two topoi $E$, $F$ one has
+a sequence of three adjoint functors
+$$
+e, f, g\; (e,g: F\rightrightarrows E, f:E\rightarrow F){\quoi},
+$$
+then $f$ commutes with arbitrary inductive limits and projective limits,
+hence it can always be put in the form
+$u^{\ast}$, where $u:F\rightarrow E$ is a morphism of topoi. Then
+$g$ is therefore written $g=u_{\ast}$. On the other hand, of course, $e$ can
+be written in the form $v^{\ast}$ (and then $f$ in the form
+$v_{\ast}$) only if it commutes moreover with finite projective limits.
+This will obviously be the case if it is itself the right adjoint
+of a fourth functor $d$. Without a condition of this nature, one
+will often write
+$$
+e=u_{!}
+$$
+for the left adjoint of an inverse image functor $f=u^{\ast}$,
+when such a left adjoint exists, this notation being
+suggested by the example of an open immersion $u:X\rightarrow
+Y$ of topological spaces. Likewise, if $e$ is of the form
+$v^{\ast}$, \ie $f$ of the form $v_{\ast}$, one sometimes denotes by
+$g=v^{!}$ the right adjoint of a direct image functor
+$v_{\ast}$, when this adjoint exists \footnote[1]{\Cf below \hyperref[IV.subsec14.4]{14.4},
+in the case of abelian sheaves.}.
+

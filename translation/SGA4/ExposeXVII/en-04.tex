@@ -1,0 +1,623 @@
+\section{Gluing of fibered or
+  cofibered categories}\etiquette[3]{XVII.sec3}\pageoriginale
+
+\subsection{Introduction}\etiquette[3.1]{XVII.subsec3.1}
+
+Let $f:Y\rightarrow X$ be a separated morphism of finite type from a scheme
+$Y$ to a scheme $X$, or a continuous map from a locally compact space
+to a locally compact space. One then knows how to
+define a functor ``direct image with proper support'', denoted
+$f_{!}$, from the category of abelian sheaves on $Y$ to the
+category of abelian sheaves on $X$ (\cf \hyperref[XVII.subsec6.1]{6.1} in the case of
+schemes, and \textsc{Verdier} \cite{V3} for the case of separated locally compact
+spaces). When $Y$ and $X$ are schemes of finite type over
+$\CC$, these two definitions are compatible in an
+obvious sense. Unfortunately, in the case of schemes, contrary to what
+happens in the case of locally compact spaces, the
+derived functors of the functor $f_{!}$ are pathological; one can
+however define a reasonable functor ``direct image with proper support'',
+directly from the category $D^{+}(Y)$ to
+$D^{+}(X)$. To define it, one factors the morphism $f$ into an open
+immersion and a proper morphism: $f=\bar{f}j$. The desired functor
+$Rf_{!}$ is then defined as the composite of the ``extension
+by $0$'' $j_{!}$ and of the functor $R\bar{f}_{\ast}$, derived functor of the
+direct image functor by $\bar{f}$.
+
+These functors $Rf_{!}$, ``direct image with proper support'', are
+usable only if one verifies for them a ``variance
+formalism'' including, for a composite $f=gh$, a formula
+\[
+Rf_{!}=Rg_{!} Rh_{!}
+\]
+which is best expressed in terms of cofibered categories. One has
+such a formalism separately for ``extensions by
+zero'' and for direct\pageoriginale images by a proper
+morphism, and the problem is to glue these formalisms together. To avoid
+being bogged down later by idiotic computations, one proposes
+in this \S to draw up the list of the elementary verifications required
+to carry out such a gluing. One will do so in a framework
+slightly more abstract than is indispensable, hoping that the
+result may be of use again.
+
+The construction sketched above of the functor $Rf_{!}$ requires that the
+morphism $f$ can be factored into an open immersion and a
+proper morphism. On the model of \textsc{Hartshorne} \cite[III 8 p.~189]{RD}, one
+introduces in no.\ \hyperref[XVII.sec2]{2} the adequate notion of compactifiable % source misprint: the link target XVII.sec2 is section 2 of this exposé; "no. 2" of \S 3, i.e. 3.2, is meant
+morphism.
+
+\subsection{Compactifiable morphisms}\etiquette[3.2]{XVII.subsec3.2}
+
+\begin{enonce*}{Definition 3.2.1}\etiquette[3.2.1]{XVII.def3.2.1}
+A morphism $f$ from an $S$-scheme $X$ to a quasi-compact, quasi-separated
+$S$-scheme $Y$ is said to be \emph{$S$-compactifiable} if there exist an
+$S$-scheme $P$ proper over $S$ and a factorization of $f$ into a
+separated quasi-finite morphism $j$ from $X$ to $\fprod{P}{Y}{S}$ followed by
+the projection of $\fprod{P}{Y}{S}$ onto $Y$
+\[
+\xymatrix{
+                                & &  &\fprod{P}{Y}{S} \ar[rd]\ar[ld]& \\
+X \ar[rr]^(.7){f} \ar[rrru]^{j}\ar[rrrd]& &Y \ar[rd]&                & P\ar[ld]\\
+                                & &  &       S        &.
+}
+\]
+\end{enonce*}
+
+When $S=Y$, one will speak simply of a compactifiable morphism.
+
+\begin{enonce*}{Proposition 3.2.2}\etiquette[3.2.2]{XVII.prop3.2.2}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item An\pageoriginale $S$-compactifiable morphism is separated of finite
+type.
+
+\item If $Y$ is quasi-compact, quasi-separated, a separated quasi-finite
+morphism with target $Y$ is $S$-compactifiable.
+
+\item The composite of two $S$-compactifiable morphisms is again
+$S$-compactifiable.
+
+\item Let there be given a diagram of quasi-compact quasi-separated $S$-schemes
+\[
+\xymatrix{
+\fprod{X}{Y'}{Y} \ar[d]_{f'} \ar[r] & X \ar[d]^{f}      \\
+Y' \ar[r]& Y\rlap{.}
+}
+\]
+If $f$ is $S$-compactifiable, then $f'$ is $S$-compactifiable.
+
+\item Let $g$ be an $S$-compactifiable morphism;\nde{it suffices to assume that $g$ is a quasi-compact quasi-separated morphism of $S$-schemes.} for a composite
+morphism $g\circ f$ to be $S$-compactifiable, it is necessary that $f$ be so.
+\end{enumerate}
+\end{enonce*}
+
+Assertions (i) (ii) and (iv) are trivial. To prove (iii) and
+(v), consider a composite $f=gh$, $g$ being $S$-compactifiable.
+
+Suppose $gh$ $S$-compactifiable, whence a diagram
+\[
+\xymatrix{
+                     & \fprod{P}{Y}{S} \ar[d] \ar[r]^{v} & \fprod{P}{Z}{S}\ar[d] \\  X  \ar[ru]^{u} \ar[r]^{h}   & Y                \ar[r]^{g} &    Z\rlap{.}
+}
+\]
+The composite $vu$ is quasi-finite; $u$ is therefore quasi-finite and (v) is
+proved.
+
+If $h$ is compactifiable, one has a diagram
+\[
+\xymatrix{
+  &&                & &\fprod{\fprod{Q}{P}{S}}{Z}{S} \ar[d]&\\
+  &&\fprod{Q}{Y}{S} \ar[d]\ar[rru]\ar[rdd]& & \fprod{P}{Z}{S} \ar[d]\ar[rdd] & \\
+X \ar[rrrdd]\ar[rru] \ar[rr]^{h}&& Y \ar[rru]|(.2)\hole \ar[rdd]\ar[rr]^g|(.25)\hole            & & Z\ar[ldd]                & \\
+  &&                &Q\ar[d]&                  &P\ar[lld] \\
+  &&                &S&                   &,
+}
+\]
+and\pageoriginale $f=fh$ factors through a separated quasi-finite % source misprint: "$f=fh$" for "$f=gh$"
+morphism into $\fprod{(\fprod{Q}{P}{S})}{Z}{S}$.
+
+Nagata asserts in \cite{Na} that every morphism of finite type between
+separated integral noetherian schemes is compactifiable.\nde{more generally, every separated morphism of schemes of finite type with quasi-compact quasi-separated target is compactifiable. See \nderef{XVII.ndeConrad}.} The writer confesses
+not to have understood the proof.
+
+Let us now fix a scheme $S$ and denote by $(S)$ the
+subcategory of the category of $S$-schemes whose objects are
+the quasi-compact, quasi-separated $S$-schemes and whose arrows are
+the $S$-compactifiable $S$-morphisms.\nde{Thanks to the compactification theorem, one can also work in the subcategory of the category of (absolute) schemes whose objects are the quasi-compact quasi-separated schemes and whose arrows are the separated morphisms of finite type (\ie compactifiable). Note that the stability of compactifiable morphisms under composition is equivalent to the general form of the compactification theorem.}
+
+\begin{enonce*}{Proposition 3.2.3}\etiquette[3.2.3]{XVII.prop3.2.3}
+In the category $(S)$:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The open immersions (\resp the proper morphisms)
+define a subcategory $(S,i)$ (\resp $(S,p)$) of $(S)$ having
+the same objects as $(S)$.
+
+\item Fibered products exist in $(S,p)$ and are fibered
+products in $(S)$.
+
+\item Every morphism $f$ is the composite $f=pj$ of a proper morphism
+$p$ and an open immersion.
+\end{enumerate}
+\end{enonce*}
+
+By\pageoriginale \hyperref[XVII.prop3.2.2]{3.2.2} (iii) (iv) and (v), fibered products
+exist in $(S)$ and are fibered products in the category of
+all schemes. Since the fibered product $X=\fprod{X_1}{X_2}{Y}$ of
+two schemes proper over $Y$ is again proper over $Y$, and since a
+scheme is proper over $X$ if and only if it is proper over $X_1$
+and $X_2$, condition (ii) is satisfied.
+
+If $f$ is a morphism of $(S)$, it admits by hypothesis, in $(S)$,
+a factorization $f=pj'$, where $p$ is proper and $j'$ quasi-finite
+separated. By \EGA IV 18.12.13, $j'$ admits a factorization
+$j'=qj$, where $q$ is finite and $j$ an open immersion; moreover,
+by \hyperref[XVII.prop3.2.2]{3.2.2} (ii), $q$ and $j$ are in $(S)$. One then has $f=(pq)j$,
+which proves (iii). Assertion (i) follows from \hyperref[XVII.prop3.2.2]{3.2.2} (iii).
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[3.2.4]{XVII.subsubsec3.2.4}
+In the rest of this \S, one assumes given a category $(S)$, endowed
+with two subcategories $(S,i)$ and $(S,p)$, such that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\Ob(S)=\Ob(S,i)=\Ob(S,p)$;
+
+\item fibered products exist in $(S,p)$ and are fibered
+products in $(S)$;
+
+\item $\forall f\in \Fl(S)$, $\exists p\in \Fl(S,p)$, $\exists
+j\in \Fl(S,i)$, $f=pj$.
+\end{enumerate}
+
+The arrows of $(S,i)$ (\resp of $(S,p)$) will be called the open
+immersions (\resp the proper morphisms).
+
+\begin{enonce*}{Definition 3.2.5}\etiquette[3.2.5]{XVII.def3.2.5}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item A \emph{compactification} of a morphism $f$ of $(S)$ (\resp
+of a pair $(f,g)$, \resp of a triple $(f,g,h)$ of composable
+morphisms) is a commutative diagram \eqhyperref[XVII.eq3.2.5.1]{3.2.5.1} (\resp
+\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}, \resp \eqhyperref[XVII.eq3.2.5.3]{3.2.5.3}) whose horizontal arrows are
+open immersions and whose oblique arrows are proper.
+
+\item \emph{A\pageoriginale morphism of compactifications} is a
+  morphism of
+diagrams \eqhyperref[XVII.eq3.2.5.1]{3.2.5.1} (\resp\ldots) which is the identity on the first
+vertical line and proper at all the vertices
+$$
+\etiquette[3.2.5.1]{XVII.eq3.2.5.1}
+\etiquette[3.2.5.2]{XVII.eq3.2.5.2}
+\etiquette[3.2.5.3]{XVII.eq3.2.5.3}
+\begin{gathered}[b]
+\xymatrix{
+Y        \ar[d]_{f} \ar@{^{(}->}[r]^{i}                & \bar{Y} \ar[ld]^{\bar{f}}\\
+X      & &}\\
+(3.2.5.1)
+\end{gathered}\qquad
+\begin{gathered}[b]
+\xymatrix{
+Z        \ar@{^{(}->}[r]^{j} \ar[d]_g& \bar{Z}\ar@{^{(}->}[r]^{j'}\ar[ld]^{\bar{g}}
+&\bar{\bar{Z}} \ar[ld]^{\bar{\bar{g}}}\\
+Y \ar[d]_{f}\ar@{^{(}->}[r]^{i} & {\bar{Y}} \ar[ld]^{\bar{f}}&\\
+X      & &}\\
+(3.2.5.2)
+\end{gathered}\qquad
+\begin{gathered}[b]
+\xymatrix@=3em{
+\bigdot \ar@{^{(}->}[r]_(.4){k} \ar[d]_{h}& \bigdot \ar@{^{(}->}[r]_(.4){k'}\ar[ld]^(.4){\bar{h}} & \bigdot
+\ar@{^{(}->}[r]_(.4){k''} \ar[ld]^(.4){\bar{\bar{h}}}&\bigdot \ar[ld]^(.4){\bar{\bar{\bar{h}}}}\\
+\bigdot \ar@{^{(}->}[r]_(.4){j}\ar[d]_{g} & \bigdot \ar@{^{(}->}[r]_(.4){j'}
+\ar[ld]^(.4){\bar{g}}& \bigdot \ar[ld]^(.4){\bar{\bar{g}}}\\
+\bigdot
+\ar@{^{(}->}[r]_(.4){i} \ar[d]_{f}&\bigdot \ar[ld]^(.4){\bar{f}}\\
+\bigdot}\\
+(3.2.5.3)
+\end{gathered}
+$$
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.2.6}\etiquette[3.2.6]{XVII.prop3.2.6}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Every morphism (\resp every pair $(f,g)$, \resp every triple
+$(f,g,h)$, of composable morphisms) admits a compactification.
+
+\item The category of compactifications of $f$ is left
+filtered.\nde{``left filtered'' means ``cofiltered'' (\hyperrefext[I][I.def2.7]{2.7}). For the axioms $L_1$ and $L_2$ in the proof of \hyperref[XVII.prop3.2.6]{3.2.6}, \cf \hyperrefext[V][V.par8.1.1.1]{8.1.1.1}.}
+
+\item If diagrams $\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_i$ $(i=1,2)$ are
+compactifications of $(f,g)$, there exist a compactification
+$\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_3$ of $(f,g)$ and morphisms of compactifications from
+$\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_3$ to the compactifications $\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_i$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The case of a morphism is none other than \hyperref[XVII.subsubsec3.2.4]{3.2.4}
+(iii). Let us treat the case of a triple; with the notation of \eqhyperref[XVII.eq3.2.5.3]{3.2.5.3},
+it suffices to construct successively compactifications of $f$,
+$g$ and $h$, of $i\bar{g}$ and $j\bar{h}$, and finally of
+$j'\bar{\bar{h}}$.
+
+\item Let\pageoriginale $\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_1$ and $\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_2$ be two
+compactifications of $f$. The projection $p$ of
+$\fprod{\bar{Y}_1}{\bar{Y}_2}{S}$ to $X$ is proper and $Y$ maps % source misprint: fibered product over $S$ where $X$ seems meant
+into it by $(i_1,i_2)$, which (\hyperref[XVII.subsubsec3.2.4]{3.2.4} (iii)) can be compactified as
+$(i_1,i_2)=qj$. The compactification $f=(p\circ q)j$ dominates
+$\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_1$ and $\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_2$.
+
+If $r$ and $s$ are two morphisms from $\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_1$ to
+$\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_2$, the kernel $K$ of the double arrow
+$\bar{Y}_{1} \overset{r}{\underset{s}\rightrightarrows} \bar{Y}_{2}$ maps by
+a proper morphism into $\bar{Y}_1$ and $i_1$ factors through $K$:
+say $i_1=ki$. If $i=pi_3$ is a compactification of $i$,
+the existence of the compactification $f=(\bar{f}_1kp)i_3$ shows that
+axiom $L_2$ is satisfied.
+
+\item Let us apply axiom $L_1$ of filtered categories to the
+compactifications of $f$ and of $g$ deduced from the $\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_i$
+$(i=1,2)$. One thus finds $\bar{Y}_3$ and $\bar{Z}_3$ giving rise to
+commutative diagrams $\eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}_i$ $(i=1,2)$
+\[
+\xymatrix{
+&         &\bar{Z}_i \ar[d] \ar@{^{(}->}[r]& \bar{\bar{Z}}_i\ar[d]\\
+\bar{Z}_3 \ar[rru] \ar[d]^{\bar{g}_3} &&Y   \ar@{^{(}->}[r]      & \bar{Y}_i\\
+Y \ar@{=}[rru]\ar[r]_{i_3} & \bar{Y}_3 \ar[rru]&&,
+}
+\]
+and it remains to find a compactification of $i_3\bar{g}_3$ by
+$\bar{\bar{Z}}_3$, such that $\bar{\bar{Z}}_3$ can be mapped by a
+proper morphism into $\bar{\bar{Z}}_i$, so as to give rise to
+a commutative cube $(i=1,2)$. If the target of a morphism between
+compactifications of $i_3\bar{g}_3$ has this property, the source
+has it too, and by (ii) it will suffice to deal separately with the cases
+$i=1$ and $i=2$. Let\pageoriginale $T$ be the fibered product of $\bar{Y}_3$
+and $\bar{\bar{Z}}_i$ over $\bar{Y}_i$: then $T$ appears in a commutative
+cube analogous to the one being sought, except that the arrow $k$ from
+$\bar{Z}_3$ to $T$ might not be an open
+immersion. Setting $k=pj$ ($p$ proper, $j$ open immersion) and
+replacing $T$ by the source $\bar{\bar{Z}}_3$ of $p$, one finds the
+desired cube.
+\end{enumerate}
+
+\begin{enonce*}{Remark 3.2.7}\etiquette[3.2.7]{XVII.rem3.2.7}
+Proposition \hyperref[XVII.prop3.2.3]{3.2.3} would still have been valid if, in definition
+\hyperref[XVII.def3.2.1]{3.2.1} of compactifiable morphisms, one had omitted to require that $Y$
+be quasi-compact quasi-separated and had asked in compensation that $j$
+be a quasi-compact open immersion and not merely a
+quasi-finite morphism.
+\end{enonce*}
+
+\subsection{Gluing}\etiquette[3.3]{XVII.subsec3.3}
+
+Let us recall that the hypotheses \hyperref[XVII.subsubsec3.2.4]{3.2.4} are satisfied.
+
+\subsubsection{}\etiquette[3.3.1]{XVII.subsubsec3.3.1}
+Suppose given:
+\begin{itemize}
+\item[$\alpha$)] for each $X\in \Ob (S)$, a category $F(X)$,
+
+\item[$\beta$)] a cofibered $(S,i)$-category $F_i$ and a cofibered $(S,p)$-category
+$F_{p}$,
+
+\item[$\gamma$)] for each $X\in \Ob(S)$, isomorphisms between
+$F(X)$, $(F_{i})_X$ and $(F_{p})_X$,
+
+\item[$\delta$)] a normalized splitting of $F_{i}$ and a normalized
+splitting of $F_{p}$.
+\end{itemize}
+
+By (\SGA 1 VI), it ``amounts to the same'' to give instead $\alpha$) and:
+\begin{itemize}
+\item[(i)] For every proper morphism $p:X\rightarrow Y$, a functor
+$p_{\ast}:F(X)\rightarrow F(Y)$,
+
+\item[(ii)] for every composable pair $(p,q)$ of proper morphisms,
+an\pageoriginale isomorphism of functors
+$c_{p,q}:p_{\ast}q_{\ast}\leftrightarrow (pq)_{\ast}$,
+
+\item[(i') and (ii'),] analogous data for $(S,i)$,
+\end{itemize}
+these data satisfying the following conditions:
+\begin{itemize}
+\item[(a)] if $p$ is an identity, then $p_{\ast}$, $c_{p,q}$ and
+$c_{q,p}$ are identities,
+
+\item[(b)] for every composable triple of proper morphisms, one has
+\[
+c_{p,qr}\circ (p_{\ast}\ast c_{q,r})=c_{pq,r}\circ (c_{p,q}\ast
+r_{\ast}){\quoi},
+\]
+
+\item[(a') and (b'),] analogous conditions for $(S,p)$. % source misprint: "(S,p)" where "(S,i)" seems meant
+\end{itemize}
+
+Suppose \emph{given} moreover,
+\begin{itemize}
+\item[(iii)] for every commutative diagram $D$
+\[
+\vcenter{
+\xymatrix{
+X \ar[r]^{j'} \ar[d]^{p'}& Y\ar[d]^{p} \\
+Z \ar[r]_{j}             &           T
+}}\quad j,j' \in \Fl(S,i)\text{; }
+  p,p' \in \Fl(S,p),
+\]
+an isomorphism of functors $d(D):p_{\ast}j'_{\ast}\leftrightarrow
+j_{\ast}p'_{\ast}$.
+\end{itemize}
+
+\begin{enonce*}{Proposition 3.3.2}\etiquette[3.3.2]{XVII.prop3.3.2}
+If data {\rm (i) (ii) ${\rm (i')}$ ${\rm (ii')}$ (iii)}
+satisfy the conditions {\rm (a) (b) ${\rm (a')}$ ${\rm (b')}$} as well
+as {\rm(c)} and ${\rm (c')}$ stated below, then there exists one
+and ``essentially'' only one category $F$ cofibered over $S$,
+endowed with isomorphisms $\fprod{F}{(S,i)}{S}=F_i$ and
+$\fprod{F}{(S,p)}{S}=F_p$, compatible with the datum \hyperref[XVII.subsubsec3.3.1]{3.3.1} $\gamma$)
+and such that the isomorphisms $d(D)$ of {\rm(iii)} are the
+composite isomorphisms
+$j_{\ast}p'_{\ast}=(jp')_{\ast}=(pj')_{\ast}=p_{\ast}j'_{\ast}$.
+\end{enonce*}
+
+\begin{itemize}
+\item[(c)] for every commutative diagram of the following type
+\[
+\xymatrix{
+X_1 \ar@{^{(}->}[r]^{i} \ar[d]^{p_1}& X_2 \ar@{^{(}->}[r]^{i'}
+\ar[d]^{p_2}& X_3 \ar[d]^{p_3}\\
+Y_1 \ar@{^{(}->}[r]^{j}& Y_2 \ar@{^{(}->}[r]^{j'}& Y_3,\\
+}
+\]
+whose\pageoriginale horizontal arrows are open immersions
+and whose vertical arrows are proper, the following
+triangle of isomorphisms $d$ of (iii) is commutative:
+\[
+\xymatrix@R=1cm{
+p_{3{\ast}} i'_{\ast} i_{\ast} \ar[rr] \ar@{-}[rd]&  & j'_{\ast}j_{\ast}p_{1{\ast}}\ar@{-}[ld]\\
+                               &j'_{\ast}p_{2{\ast}}
+                                i_{\ast}&.
+}
+\]
+
+\item[(c')] For every commutative diagram of the following type
+\[
+\xymatrix{
+X_1  \ar[r]^{p} \ar[d]^{i_1}& X_2  \ar[r]^{p'} \ar[d]^{i_2}& X_3 \ar[d]^{i_3}          \\
+Y_1         \ar[r]^{q} & Y_2  \ar[r]^{q'} & Y_3\rlap{,}
+}
+\]
+whose horizontal arrows are proper and whose vertical arrows
+are open immersions, the following triangle
+of isomorphisms $d$ of (iii) is commutative:
+\[
+\xymatrix{
+i_{3{\ast}} p'_{\ast} p_{\ast} \ar[rr] \ar@{-}[rd]&    &q'_{\ast} q_{\ast}
+i_{1{\ast}} \\
+&q'_{\ast} i_{2{\ast}} p_{\ast}  \ar@{-}[ru]&.
+}
+\]
+\end{itemize}
+
+\setcounter{subsubsection}{2}
+\paragraph{Definition of $f_{\ast}$}\etiquette[3.3.2.1]{XVII.par3.3.2.1}\pageoriginale
+Let $f$ be a morphism from $Y$ to $X$. Each compactification of $f$,
+with diagram \eqhyperref[XVII.eq3.2.5.1]{3.2.5.1}, defines a composite functor $\bar{f}_{\ast}i_{\ast}$ from $F(Y)$ to $F(X)$. A morphism of compactifications
+defines a commutative diagram
+$$\etiquette[3.3.2.2]{XVII.eq3.3.2.2}
+\vcenter{
+\xymatrix{
+Y  \ar@{^{(}->}[r]^{i_1} \ar@{=}[d]& \bar{Y}_1  \ar[d]^p\\
+Y  \ar@{^{(}->}[r]^{i_2} \ar[d]        & \bar{Y}_2 \ar[ld]^{\bar{f}_2}\\
+X                         &.
+}}\leqno{(3.3.2.2)}
+$$
+Datum (iii) therefore provides us with an isomorphism
+\[
+\bar{f}_{2{\ast}} i_{2{\ast}}=\bar{f}_{2\ast} \circ
+(i_{2\ast}\circ 1_{Y{\ast}})=\bar{f}_{2{\ast}}\circ
+(p_{\ast}\circ i_{1{\ast}})=\bar{f}_{1{\ast}}\circ
+i_{1{\ast}}{\quoi}.
+\]
+Axiom ${\rm(c')}$ moreover guarantees that the isomorphism associated with a
+composite of morphisms of compactification is the composite of the
+isomorphisms associated with each of them. The category of morphisms of
+compactification being filtered (\hyperref[XVII.prop3.2.6]{3.2.6} (ii)), one thus obtains a
+transitive system of isomorphisms between the functors associated with the
+various compactifications of $f$. Choosing one of them, one
+defines the functor $f_{\ast}$.
+
+\setcounter{paragraph}{2}
+\paragraph{Transitivity homomorphisms}\etiquette[3.3.2.3]{XVII.par3.3.2.3}
+
+Every compactification of a pair $(f,g)$ of composable morphisms
+(diagram \eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}) defines a compactification of $f$, one of $g$,
+one of $f\circ g=(\bar{f}\bar{\bar{g}})(j'j)$, and an isomorphism
+$c_{f,g}:(fg)_{\ast}\isomto f_{\ast}g_{\ast}$, composite of the
+isomorphisms
+\[
+(fg)_{\ast}=(\bar{g}\,\bar{\bar{g}})_{\ast}(j'j)_{\ast}=\bar{f}_{\ast}(\bar{\bar{g}}_{\ast}j'_{\ast})j_{\ast}=\bar{f}_{\ast}(i_{\ast}\bar{g}_{\ast})j_{\ast}=(\bar{f}_{\ast}i_{\ast})(\bar{g}_{\ast}j_{\ast})=f_{\ast}g_{\ast} % source misprint: "(\bar{g}\,\bar{\bar{g}})_{\ast}" for "(\bar{f}\bar{\bar{g}})_{\ast}"
+\]
+(where\pageoriginale the middle isomorphism comes from (iii)).
+
+Let us prove that this isomorphism does not depend on the chosen
+compactification of $(f,g)$. By \hyperref[XVII.prop3.2.6]{3.2.6} (iii), it will suffice to compare
+the isomorphisms $c_{f,g}$ obtained from two compactifications
+$\eqhyperref[XVII.eq3.2.5.2]{3.2.5.2}_i$ $(i=1,2)$ such that there exists a morphism of
+compactification from the first to the second. The arrows of these
+morphisms will be denoted by $p$.
+
+Consider the following diagram of isomorphisms of functors. To
+make it easier to read, one has omitted writing the ${\ast}$.
+\[
+\xymatrix{
+\bar{f}_2 \bar{\bar{g}}_2j'_2j_2\ar@{}[rrd]|{(1)} \ar@{-}[rr] \ar@{-}[ddd] \ar@{-}[rd]& &
+\bar{f}_2\bar{\bar{g}}_2pj'_1j_1
+\ar@{-}[rr] \ar@{-}[ld] \ar@{-}[rd]& &\bar{f}_1\bar{\bar{g}}_1j'_1j_1 \ar@{-}[ddd]\ar@{}[lld]|{(2)}\\
+ \ar@{}[ddr]|{(3)} & \bar{f}_2\bar{\bar{g}}_2j'_2pj_1\ar@{-}[ru] \ar@{-}[dd]& &
+\bar{f}_2p\bar{\bar{g}}_1j'_1j_1 \ar@{-}[dd]\ar@{-}[ru]& \ar@{}[ldd]|{(5)}\\
+ &  &  (4)  & &\\
+\bar{f}_2i_2\bar{g}_2j_2 \ar@{-}[r] & \bar{f}_2i_2\bar{g}_2pj_1 & &
+\bar{f}_2pi_1\bar{g}_1j_1 \ar@{-}[r]&  \bar{f}_1i_1\bar{g}_1j_1\\
+& &  \bar{f}_2i_21_Y\bar{g}_1j_1 \ar@{-}[ru]\ar@{-}[lu]& & .\\
+}
+\]
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The\pageoriginale composite isomorphism of the first row is the isomorphism
+\hyperref[XVII.par3.3.2.1]{3.3.2.1} between two definitions of $(fg)_{\ast}$.
+
+\item The composite isomorphism of the last row is the isomorphism
+\hyperref[XVII.par3.3.2.1]{3.3.2.1} between two definitions of $f_{\ast}g_{\ast}$.
+
+\item The extreme vertical isomorphisms are the isomorphisms
+$c_{f,g}$ between $(fg)_{\ast}$ and $f_{\ast}g_{\ast}$ deduced from one
+or the other compactification.
+\end{enumerate}
+The problem is therefore to prove that the
+outer boundary of the diagram is commutative. A commutative diagram of
+functors remains commutative when one composes each of them with one and the same
+functor. This recalled, the commutativity of (1) follows from (c)
+applied to the diagram
+\[
+\xymatrix{
+Z  \ar@{^{(}->}[r]^{j_1} \ar@{=}[d]& \bar{Z}_1  \ar@{^{(}->}[r]^{j'_1} \ar[d]& \bar{\bar{Z}}_1 \ar[d]\\
+Z  \ar@{^{(}->}[r]^{j_2} & \bar{Z}_2  \ar@{^{(}->}[r]^{j'_2} & \bar{\bar{Z}}_2\rlap{.}
+}
+\]
+The commutativity of (3) and (5) is trivial; that of (2), which
+essentially concerns proper morphisms, is trivial as well. It remains to
+consider the hexagon (4).
+
+Consider the following commutative cube
+\[
+\xymatrix{
+                              &**[r]\bar{Z}_2  \ar@{^{(}->}[rrr]^{ j'_2}
+                              \ar[dd]^(.35){\bar{g}_2}|\hole &    &   &
+                              **[r]\bar{\bar{Z}}_2 \ar[dd]^{\bar{\bar{g}}_2}\\
+  \bar{Z}_1\ar@{-->}[rd]  \ar@{^{(}->}[rrr]^(.65){ j'_1} \ar[ru] \ar[dd]^{\bar{g}_1}   &           &               &
+                              \bar{\bar{Z}}_1 \ar[ru]\ar@{-->}[rd] \ar[dd]^(.35){\bar{\bar{g}}_1}|\hole&\\
+& **[r] Y\ar[rrr]_{i_2}  \ar@{^{(}->}[rrr]  & && **[r]\bar{Y}_2 \\
+Y  \ar@{^{(}->}[rrr]_{i_1}   \ar@{=}[ru]  &           &               &
+                              \bar{Y}_1\ar[ru]  &.\\
+}
+\]
+
+There\pageoriginale are six ways of traversing the edges of this cube
+from $\bar{Z}_1$ to $\bar{Y}_2$, each one ``adjacent'' to two others;
+one has an isomorphism between the composite functors associated with
+two adjacent paths (\ie separated by a single face) and the
+commutativity of (4) will follow from the commutativity of the hexagon thus
+obtained.
+
+The moral of this kind of diagram is that an edge represents a
+functor, a face an isomorphism between composite functors and a
+volume a compatibility condition (between the faces that form its
+boundary). One will decompose the cube into two prisms with triangular base (by
+the ``plane'' $\bar{Z}_1 \bar{\bar{Z}}_1 Y \bar{Y}_2$) in order to
+reduce to the hypotheses ${\rm(c')}$.
+
+Precisely, one completes the hexagon to the following diagram
+of isomorphisms (to make it easier to read, the ${\ast}$
+have been omitted):
+\[
+\xymatrix{
+                   & & \bar{\bar{g}}_2 j'_2p      & &   \\
+i_2\bar{g}_2 p  \ar@{-}[rru] \ar@{-}[rd]\ar@{-}[dd] &   &   &&   \bar{\bar{g}}_2 p j'_1 \ar@{-}[ld]\ar[dd]\ar@{-}[llu]\\
+ & i_2(g_2p) \ar@{-}[rr]&      & (\bar{\bar{g}}_2p)j'_1 & \\
+i_21_{Y}\bar{g}_1 \ar@{-}[ru] \ar@{-}[rrd]&      &&   &
+  p\bar{\bar{g}}_1 j'_1 \ar@{-}[lu] \ar@{-}[lld]\\
+&  &  pi_1 \bar{g}_1  & &
+}
+\]
+The\pageoriginale triangles are trivially commutative and the
+pentagons are so by virtue of ${\rm(c')}$.
+
+\paragraph{Cocycle condition}\etiquette[3.3.2.4]{XVII.par3.3.2.4}
+
+Let us verify that the isomorphisms $c_{f,g}$ constructed in \hyperref[XVII.par3.3.2.3]{3.3.2.3}
+satisfy a cocycle condition for a triple $(f,g,h)$ of
+composable morphisms. Let us introduce a compactification of
+$(f,g,h)$, with diagram \eqhyperref[XVII.eq3.2.5.3]{3.2.5.3}, and consider the following diagram
+of isomorphisms of functors:
+\[
+\xymatrix{
+\bar{f} i \bar{g} j \bar{h} k \ar@{-}[rr]^{c_{f,g}*h_*} \ar@{-}[dd]_{f_**c_{g,h}}&&
+\bar{f}\bar{\bar{g}} j' j\bar{h} k \ar@{-}[dd]\ar@{-}[rddd]^{c_{fg,h}}\\
+&\\
+\bar{f} i \bar{g}\bar{\bar{h}}k' k \ar@{-}[rrrd]_{c_{f,gh}} \ar@{-}[rr] && \bar{f}\bar{\bar{g}}j' \bar{\bar{h}}
+k' k \ar@{-}[rd]\\
+& &   & \bar{f}\bar{\bar{g}}\bar{\bar{\bar{h}}}k'' k' k.
+}
+\]
+The commutativity of the square is trivial, that of the triangles follows from
+(c) and ${\rm(c')}$. The commutativity of the outer boundary being what was
+to be proved, this completes the proof of \hyperref[XVII.prop3.3.2]{3.3.2}.
+
+\subsubsection{}\etiquette[3.3.3]{XVII.subsubsec3.3.3}
+
+Suppose given on $(S,i)$ and $(S,p)$ respectively fibered
+categories endowed with a normalized splitting $F_i$ and $F_p$, and suppose
+that $F_i$ and $F_p$ have the same fiber $F(X)$ at every $X\in \Ob S$.
+
+By \SGA 1 VI, it ``amounts to the same'' to give instead:
+\begin{itemize}
+\item[(i bis)] for every proper morphism $p:X\rightarrow Y$, a
+functor $p^{\ast}:F(Y)\rightarrow F(X)$,
+
+\item[(ii bis)] for every composable pair $(p,q)$ of proper
+morphisms, an isomorphism of functors
+$c_{p,q}:q^{\ast}p^{\ast}\leftrightarrow (pq)^{\ast}$,
+
+\item[(${\rm i'}$ bis)] and\pageoriginale (${\rm ii'}$ bis) analogous data for
+$(S,i)$, these data satisfying the conditions (a bis) (b bis) (${\rm a'}$ bis)
+(${\rm b'}$ bis) dual to \hyperref[XVII.subsubsec3.3.1]{3.3.1} (a) (b) ${\rm (a')}$ ${\rm (b')}$.
+
+Suppose \emph{given} moreover,
+
+\item[(iii bis)] for every commutative diagram $D$
+\[
+\vcenter{
+\xymatrix{
+X \ar[r]^{j'} \ar[d]^{p'}&  Y\ar[d]^{p} \\
+Z \ar[r]^{j}& T
+}}\quad j,j' \in \Fl(S,i)\text{; }p, p' \in \Fl(S,p)
+\]
+an isomorphism of functors $d(D):{j'}^{\ast}p^{\ast}\leftrightarrow
+{p'}^{\ast}j^{\ast}$.
+\end{itemize}
+
+One leaves it to the reader to state the conditions (c bis) and (${\rm c'}$
+bis) dual to \hyperref[XVII.prop3.3.2]{3.3.2} (c) and ${\rm (c')}$.
+
+Arguments parallel to the preceding ones then prove the
+following proposition.
+
+\begin{enonce*}{Proposition 3.3.4}\etiquette[3.3.4]{XVII.prop3.3.4}
+If data {\rm (i bis) (ii bis) (${\rm i'}$ bis) (${\rm ii'}$
+bis) (iii bis)} satisfy the conditions {\rm (a bis) (b bis) (${\rm
+a'}$ bis) (${\rm b'}$ bis) (c bis) (${\rm c'}$ bis)}, there exists one and
+essentially one category $F$ cofibered over $S$ and endowed % source misprint: "cofibered" where "fibered" seems meant
+with isomorphisms $\fprod{F}{(S,i)}{S}=F_i$, $\fprod{F}{(S,p)}{S}=F_p$,
+these isomorphisms being compatible with the identifications
+$F_{iX}=F_{pX}$ $(X\in \Ob S)$ and such that the isomorphisms $d(D)$ of
+{\rm (iii bis)} become the composite isomorphisms
+${p'}^{\ast}j^{\ast}=(jp')^{\ast}=(pj')^{\ast}={j'}^{\ast}p^{\ast}$.
+\end{enonce*}
+
+One will note, however, that \hyperref[XVII.prop3.3.4]{3.3.4} is not dual to \hyperref[XVII.prop3.3.2]{3.3.2},
+since the hypotheses made on $(S,i)$ and $(S,p)$ are not self-dual.
+
+\section{Resolutions. Application to the base change
+arrow}\etiquette[4]{XVII.sec4}\pageoriginale
+

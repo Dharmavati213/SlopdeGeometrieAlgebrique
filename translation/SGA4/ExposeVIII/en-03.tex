@@ -1,0 +1,632 @@
+\subsection{}\etiquette[7.8]{VIII.subsec7.8}
+
+If $ℰ$ is a topos, let us recall (IV XXX reference)
+that one has called ``fiber functor'', or (by abuse of language) ``point'' of the topos $ℰ$, every
+morphism from the ``final topos'' $(\Ens)$ (isomorphic to the category of
+sheaves on a space reduced to a point!) into $ℰ$, \ie every
+functor
+$$
+\varphi = ℰ \to (\Ens) % source misprint: = for :
+$$
+which commutes with arbitrary inductive limits, and with finite projective
+limits. There is reason to consider the set of fiber functors of
+$ℰ$ as the set of objects of a full subcategory of
+$\Hhom(ℰ, (\Ens))$, called the \emph{category of fiber functors} of the
+  topos $E$, whose opposite is called the \emph{category of points of % source misprint: $E$ for $ℰ$ here, in $\sheaf{\Pt}(E)$ below and at the start of the next paragraph
+  $ℰ$}, and denoted $\sheaf{\Pt}(E)$, \cf (IV 6.1).
+
+When $E$ is of the form $\widetilde{X_{\text{ét}}}$ where $X$ is a
+scheme, we have\pageoriginale defined in \hyperref[VIII.def3.3]{3.3}
+and \hyperref[VIII.subsec7.7]{7.7} a functor
+\begin{equation*}
+\sheaf{\Pt} (X) \to \sheaf{\Pt} (\widetilde{X_{\text{ét}}}){\quoi},\tag{$\ast$}
+\end{equation*}
+where the left-hand side is defined in \hyperref[VIII.cor7.6]{7.6}. This
+being so, one has the following
+
+\begin{enonce*}{Theorem 7.9}\etiquette[7.9]{VIII.thm7.9}
+Let $X$ be a scheme. The preceding functor $(\ast)$ is an
+equivalence
+of the category of geometric points on $X$ (with
+as morphisms
+the specialization arrows) with the category of points of the étale
+topos $\widetilde{X_{\text{\rm ét}}}$ (\emph{opposite} of that of
+fiber functors on $\widetilde{X_{\text{\rm ét}}}$).
+\end{enonce*}
+
+As this theorem will not be used in the rest of the seminar, we
+confine ourselves here to a sketch of proof, in which we shall
+allow ourselves certain liberties with questions of universes.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item \emph{The functor under consideration is fully faithful}. For
+  every $X \in \Ob
+  X_{\text{ét}}$, let $\Xv : \widetilde{X_{\text{ét}}} \to
+  (\Ens)$ be defined by
+$$
+\Xv (F) = \Hom(X, F) = F(X){\quoi}.
+$$
+Let us note that the fiber functor
+$$
+\mathcal{E}_{\xi} : F \to F_{\xi}
+$$
+can be written
+$$
+\mathcal{E}_{\xi} \simeq \varinjlim_i X^{\vee}_i{\quoi},
+$$
+where the $X_i$ are affine schemes étale over $X$,
+indexed by a
+certain filtered category (\cf \hyperref[VIII.def4.3]{4.3} and
+\hyperref[VIII.subsec4.5]{4.5}). One therefore has, for every
+functor $\varphi : \widetilde{X_{\text{ét}}} \to (\Ens)$:
+$$
+\Hom(\mathcal{E}_{\xi}, \varphi) \simeq \varprojlim_{i}
+\Hom(X^{\vee}_i, \varphi){\quoi},
+$$
+on the other hand it is well known that one has a bifunctorial isomorphism
+$$
+\Hom(X^{\vee}_i, \varphi) \simeq \varphi (X_i){\quoi}.
+$$
+
+When\pageoriginale $\varphi$ is of the form $\Ee_{\xi}$, hence % source misprint: $\Ee_{\xi}$ for $\Ee_{\xi'}$
+$$
+\varphi \simeq \varinjlim_j {X'}_j^{\vee}{\quoi},
+$$
+one therefore has a natural bijection
+\begin{equation*}
+\Hom (\mathcal{E}_{\xi}, \mathcal{E}_{\xi'}) \simeq
+\varprojlim_{i} \varinjlim_{j} \Hom_X (X'_j, X_i){\quoi}.\tag{$\ast$}
+\end{equation*}
+On the other hand one has (in the category of schemes)
+$$
+\bar{X}(\xi) = \varprojlim_{i} X_i,\quad \bar{X} (\xi') =
+\varprojlim_{j} X'_j{\quoi},
+$$
+whence
+$$
+\Hom_{X} (\bar{X} (\xi'), \bar{X}(\xi)) \simeq \varprojlim_{i}
+\Hom_X (\bar{X} (\xi'), X_i){\quoi},
+$$
+on the other hand, since $X_i$ is locally of finite presentation over
+$X$, one has
+$$
+\Hom_X (\bar{X} (\xi'), X_i) \simeq \varinjlim_{j}
+\Hom_X (X_j, X_i){\quoi}, % source misprint: X_j for X'_j
+$$
+whence
+\begin{equation*}
+\Hom_X (\bar{X} (\xi'), \bar{X} (\xi) ) \simeq
+\varprojlim_{i} \varinjlim_{j} \Hom_X (X'_j,
+X_i){\quoi}.\tag{${\ast}{\ast}$}
+\end{equation*}
+The comparison of $(\ast)$ and $({\ast}{\ast})$ gives the desired conclusion
+(modulo a verification of compatibilities, left to the reader).
+
+\item \emph{The functor under consideration is essentially surjective}.
+\end{enumerate}
+
+\setcounter{subsection}{9}
+\subsubsection{}\etiquette[7.9.1]{VIII.subsubsec7.9.1}
+
+Let us first remark that if $C$ is a site in which finite $\varprojlim$
+are representable, and $\widetilde{C} = ℰ$ the
+corresponding topos, then every fiber functor $\varphi$ on $ℰ$
+can be represented as a ``filtered inductive limit'' of
+functors of the form
+$$
+\check{Y} (F) = F(Y) = \Hom(\widetilde{Y}, F), Y \in \Ob C{\quoi},
+$$
+(where $\widetilde{Y}$ is the sheaf associated with $Y$), in the
+following way\footnote{This is a special case of IV 6.8.3.}. One considers
+the category\pageoriginale $C_{/\varphi}$ of pairs $(Y, \xi)$, with
+$Y \in \Ob C$, $\xi \in \varphi (\widetilde{Y})$ (the morphisms being
+defined in the obvious way), and one notes that one has an
+obvious homomorphism
+\begin{equation*}
+\varinjlim_{(Y, \xi)\in C^0_{/\varphi}} \check{Y} \to
+\varphi\tag{$\ast$}
+\end{equation*}
+by remarking that
+$$
+\Hom (\varinjlim_{C_{\varphi}} \check{Y},) \simeq % source misprint: second argument \varphi missing in Hom( , ), and C_{\varphi} for C_{/\varphi}; \varphi(\check{Y}) for \varphi(\widetilde{Y}) at the end of the line below
+\varprojlim_{C_{/ \varphi}} \Hom(\check{Y}, \varphi) \simeq
+\varprojlim_{C_{/ \varphi}} \varphi (\check{Y}){\quoi}.
+$$
+Now one has a canonical element in $\varprojlim_{C_{/
+    \varphi}} \varphi(\widetilde{Y}),$ by associating with every $(Y, \xi)$
+the element $\xi$ of $\varphi (Y)$. Using the fact that
+finite $\varprojlim$ exist in $C$, and that the functor $Y
+\mapsto \varphi(\widetilde{Y})$ commutes with them, one sees that in
+$C_{/\varphi}$ finite $\varprojlim$ exist; a fortiori
+$C^0_{/\varphi}$ is filtered. Using that every sheaf $F$ is an
+inductive limit of sheaves of the form $\widetilde{Y}$, and using
+the fact that $\varphi$ commutes with inductive limits, one easily
+concludes that the homomorphism of functors $(\ast)$ is bijective, and
+therefore gives the announced representation.
+
+\subsubsection{}\etiquette[7.9.2]{VIII.subsubsec7.9.2}
+
+Let us also remark that if $ℰ$ is a topos, $Y$ an object of
+$ℰ$, whence a topos $ℰ_{/Y}$, then giving a
+fiber functor
+$\varphi$ for $ℰ_{/Y}$ is equivalent to giving a pair $(\varphi,
+\xi)$, where $\varphi$ is a fiber functor for $ℰ$, and $\xi \in
+(Y)$. With the fiber functor $\psi : ℰ_{/Y} \to (\Ens)$ one associates the % source misprint: $\xi \in (Y)$ for $\xi \in \varphi(Y)$; also the fiber functor for $ℰ_{/Y}$ is first called $\varphi$, then $\psi$
+pair $(\varphi, \xi)$, where $\varphi$ is the composite $Z \mapsto
+\varphi(Z) = \psi (Z \times Y)$, and where $\xi \in \varphi(Y) = \psi(Y
+\times Y)$ is the image of the unique element of $\psi(Y)$ under the
+diagonal morphism of $Y \times Y$.
+
+\subsubsection{}\etiquette[7.9.3]{VIII.subsubsec7.9.3}
+
+Let us now return to the case of the site $C = \widetilde{X_{\text{ét}}}$, and
+let $\varphi : \widetilde{X_{\text{ét}}} \to (\Ens)$ be a fiber functor
+on the étale topos of $X$. Considering\pageoriginale the restriction of
+$\varphi$ to the full subcategory of
+$\widetilde{X_{\text{ét}}}$ formed by the
+opens of this topos, or what amounts to the same
+(\hyperref[VIII.prop6.1]{6.1}) by the opens $U$
+of $X$, one finds a map
+$$
+\varphi_0 : \Uu (X) \to \{0, 1\}
+$$
+commuting with arbitrary sups and with finite infs. (One notes that for $u % source misprint: $u$ for $U$
+\in \Uu (X)$, $\varphi(U)$ is empty or reduced to a point, and
+one takes $\varphi_{0} (U) = 0$ or 1 according as one is in the one or
+the other case.)
+
+One sees easily, thanks to the fact that every irreducible
+closed subset of $X$ has
+one and only one generic point\footnote{\ie $X$ is \emph{sober} in
+  the terminology of IV 4.2.1. The assertion made is a special
+  case of IV 4.2.3.}, that $\varphi_0$ is defined by means of a
+unique $x \in X$, by the condition
+$$
+\varphi_0 (U) = 1\quad \mbox{iff}\quad x \in U {\quoi},
+$$
+\ie
+$$
+\varphi (U) = ∅ \Leftrightarrow  x \in U {\quoi}. % source misprint: = ∅ for \neq ∅
+$$
+Let $F\in \Ob \widetilde{X_{\text{ét}}}$; then the image of $F$ in the
+final sheaf $X$ is an open; and since
+$$
+\varphi (F) \to \varphi(U)
+$$
+is surjective, one sees that $\varphi(F) \neq ∅ \mbox{ iff }
+\varphi(U) \neq ∅$, \ie $\mbox{ iff } x \in U$. Let then
+$C_{/\varphi}$ be the category of pairs $(X', \xi)$ where $X'\in \Ob
+X_{\text{ét}}$, and $\xi \in \varphi (X')$. We pointed out in \hyperref[VIII.subsubsec7.9.1]{7.9.1} that
+$C^{0}_{/ \varphi}$ is filtered and connected. Moreover, thanks to \hyperref[VIII.subsubsec7.9.2]{7.9.2} and to
+what precedes applied to $X'$ instead of $X$, if $(X', \xi) \in \Ob
+X_{\text{ét}}$, there % source misprint: $\Ob X_{\text{ét}}$ for $\Ob C_{/\varphi}$
+ is associated with it a unique point $x' \in X'$, such that for
+an étale morphism $X'' \to X'$, $\xi$ is in the image of $\varphi
+(X'') \to \varphi(X') \mbox{ iff } x'$ is in that of $X''$. One
+concludes from this that the scheme $\varprojlim$ of the $X'$ along the
+category $C$ of the $(X', \xi)$ exists and is a strict localization $Z$ of
+$X$, therefore corresponding to a geometric point $\xi$ and a fiber functor
+$\mathcal{E}_{\xi}$. For\pageoriginale  every sheaf $F$, one then has
+$$
+\mathcal{E}_{\xi} (F) \simeq \varinjlim_{C_{\varphi}} (F) (X'){\quoi}. % source misprint: C_{\varphi} for C_{/\varphi}
+$$
+Taking \hyperref[VIII.subsubsec7.9.1]{7.9.1} into account, one concludes from this that $\varphi$
+is isomorphic to $\mathcal{E}_{\xi}$, which completes the proof
+of \hyperref[VIII.thm7.9]{7.9}.
+
+\section{Two spectral sequences for integral morphisms}\etiquette[8]{VIII.sec8}
+
+\begin{enonce*}{Proposition 8.1}\etiquette[8.1]{VIII.prop8.1}
+Let $f : X \to Y$ be a surjective integral morphism, $F$ an abelian
+sheaf on $Y$. For every integer $i$, let $\Hh^{i} (F)$ be the
+presheaf on $(\Sch)_{/Y}$ defined by
+$$
+\Hh^{i} (F) (Z) = H^i (Z, F_Z){\quoi},
+$$
+where $F_Z$ is the inverse image of $F$ on $Z$. Then there exists a
+spectral sequence (functorial in $F$)
+$$
+H^{\ast} (X, F) \Longleftarrow E^{pq}_2 = H^p (X /Y, \Hh^q (F)) % source misprint: H^{\ast}(X,F) for H^{\ast}(Y,F)
+$$
+(``descent spectral sequence'').
+\end{enonce*}
+
+Of course, the symbol $H^p (X / Y, G)$, for a presheaf $G$ on
+$(\Sch)_{/Y}$, denotes the $p$-th relative \v{C}ech cohomology group,
+defined by means of the complex of the $C^n(X / Y, G)
+= G(X^{n+1})$, where $X^m$ denotes the $m$-th power
+in $(\Sch)_{/Y}$. To establish \hyperref[VIII.prop8.1]{8.1}, let $p_n : X^{n+1} \to Y$ be the
+projection, and let us put
+$$
+A^n = p_{n\ast} (𝒵_{X^{n + 1}}){\quoi},
+$$
+where $𝒵_{X^{n + 1}}$ denotes the constant sheaf $𝒵$ on
+$X^{n+1}$. Then the $A^n$ are the components of a simplicial abelian
+sheaf on $Y$, hence of a complex of abelian sheaves
+$A^{\ast}$ on $Y$. Let us note that one has an obvious homomorphism
+\begin{equation*}
+𝒵_Y \to A^{0}{\quoi}.\tag{$\ast$}
+\end{equation*}
+This\pageoriginale being so, one has the following
+
+\begin{enonce*}{Lemma 8.2}\etiquette[8.2]{VIII.lem8.2}
+The complex $(A^{\ast})$ endowed with the homomorphism $(\ast)$ is a
+resolution of $𝒵_Y$. More generally, for every abelian sheaf
+$F$ on $Y$, $A^{\ast} \otimes_{𝒵}F$ is a resolution of $F$.
+\end{enonce*}
+
+\noindent
+Proof: One may assume $Y$ affine, hence $Y = \Spec A$, $X
+= \Spec B$, where $B$ is an integral $A$-algebra. One will have $B =
+\varinjlim_i B_i$, where $B_i$ runs through the subalgebras of finite type,
+hence finite, of $B$, whence $X=\varprojlim X_{i}$, where $X_{i}=\Spec
+B_{i}$. Using \hyperrefext[VII][VII.cor5.11]{5.11}, one sees that the augmented complex
+$A^{\ast}(X/Y)$ is then the inductive limit of the augmented complexes
+$A^{\ast}(X_{i}/Y)$. This reduces us to the case where $f$ is
+\emph{finite}. It suffices to prove that for every geometric point
+$\bar{y}$ of $Y$, the complex $A^{\ast}_{y}$ is a resolution of % source misprint: $A^{\ast}_{y}$ for $A^{\ast}_{\bar{y}}$
+$𝒵_{\bar{y}}$, and remains so after tensoring with an $F$.
+But if $X_{\bar{y}}$ is the fiber of $X$ at $\bar{y}$, it follows
+from \hyperref[VIII.prop5.5]{5.5} that the complex $A^{\ast}_{\bar{y}}$ is
+nothing but the analogous complex $A^{\ast}(X_{\bar{y}}/\bar{y})$. This
+reduces us to the case where $Y$ is the spectrum of a separably
+closed field $k$. Using \hyperref[VIII.exem1.3]{1.3} a) and b), one may even
+assume $k$ algebraically closed, and $X$ reduced, hence $X$ of the
+form $I_{Y}$, where $I$ is a finite set. But then the complex
+$A^{\ast}\otimes F$ is identified with the trivial cochain complex of
+the index set $I$ with coefficients in $F_{\bar{y}}$, hence
+it is indeed a resolution of $F_{\bar{y}}$.
+
+We therefore obtain, as a consequence of \hyperref[VIII.lem8.2]{8.2}, a spectral sequence
+$$
+H^{\ast}(Y,F)\Longleftarrow E^{pq}_{2}=H^{p}(H^{q}(Y,A^{\ast}\otimes
+F)){\quoi},
+$$
+and it remains to make the initial term explicit. Now one has a
+canonical\pageoriginale homomorphism
+$$
+A^{n}\otimes F\longrightarrow p_{n_{\ast}}p^{\ast}_{n}(F){\quoi},
+$$
+and the latter is an isomorphism, as one sees again by reduction
+to the case $f$ finite and passage to the fibers. Using \hyperref[VIII.prop5.5]{5.5}, one concludes
+$$
+H^{q}(Y,A^{n}\otimes F)\simeq
+H^{q}(X^{n+1},p^{\ast}_{n}(F))\Longrightarrow % source misprint: \Longrightarrow, presumably for =
+\Hh^{q}(F)(X^{n+1}){\quoi},
+$$
+which indeed gives the initial term announced in \hyperref[VIII.prop8.1]{8.1}.
+
+\begin{enonce*}[remark]{Remark 8.3}\etiquette[8.3]{VIII.rem8.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item When one is given a \emph{locally finite} covering of
+  $Y$ by closed sets $Y_{i}$, and one puts
+  $X=\coprod_{i}Y_{i}$, then the canonical morphism $f:X\rightarrow Y$
+  is finite, and the spectral sequence \hyperref[VIII.prop8.1]{8.1} has an initial term which
+  is made explicit as the cohomology of the complex defined by the
+  $H^{q}(Y_{i_{0}\ldots i_{p}},F|Y_{i_{0}\ldots i_{p}})$, where
+  $Y_{i_{0}\ldots i_{p}}=Y_{i_{0}}\cap\ldots\cap Y_{i_{p}}$. This is
+  therefore the analogue of the Leray spectral sequence for a
+  locally finite closed covering of an ordinary topological space
+  (TF Chapter II 5.2.4). This latter can moreover also be
+  generalized into a spectral sequence relative
+  to a
+  ``finite'' morphism, \ie proper with finite fibers, by proceeding as in
+  \hyperref[VIII.prop8.1]{8.1}.
+
+\item One will note the analogy of the spectral sequence of \hyperref[VIII.prop8.1]{8.1} with the Leray
+  spectral sequence of a covering $(X_{i})$ of $Y$ (in
+  this case by $X_{i}$ étale over $Y$); this latter
+  would be obtained formally by writing the spectral sequence \hyperref[VIII.prop8.1]{8.1} for
+  $X=\coprod_{i}X_{i}$. It is probable in fact that these two spectral
+  sequences admit a common generalization, which would be valid
+  whenever one has a family of morphisms
+  $(X_{i}\rightarrow Y)$ which is a ``universal effective descent
+  family'' for the fibered category of étale sheaves over
+  a\pageoriginale  variable base scheme (\cf ${\rm n^{\circ}}$ 9
+  below). The analogous question arises moreover in ordinary
+  topology, concerning a common generalization of the two kinds of
+  Leray spectral sequences of a covering, assumed either open,
+  or closed locally finite\footnote[1]{Since these
+  lines were written, P. Deligne has developed a general theory of ``descent
+  spectral sequences'', \cf \Exp V bis.}.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 8.4}\etiquette[8.4]{VIII.prop8.4}
+Let $Y$ be a scheme, $\pi$ a profinite group, $(\pi_{i})_{i}$ the
+projective system of finite discrete quotient groups of $\pi$,
+$(X_{i})_{i\in I}$ a projective system of principal coverings of
+$Y$, with groups the $\pi_{i}$, the transition homomorphisms
+$X_{j}\rightarrow X_{i}$ being compatible with the homomorphisms
+$\pi_{j}\rightarrow \pi_{i}$ on the groups of operators,
+$X=\varprojlim X_{i}$ \emph{(\cf \hyperrefext[VII][VII.subsec5.1]{5.1})}, so that the group
+$\pi$ acts on the $Y$-scheme $X$, $F$ an abelian sheaf on
+$Y$. Then one has a ``\emph{Hochschild-Serre}'' spectral
+sequence (functorial in $F$)
+$$
+H^{\ast}(Y,F)\Longleftarrow
+E^{pq}_{2}=H^{p}(\pi,\varinjlim_{i}H^{q}(X_{i},F_{X_{i}})){\quoi},
+$$
+where $F_{X_{i}}$ is the inverse image of $F$ on $X_{i}$, and
+$H^{p}(\pi,-)$ denotes Galois cohomology.
+\end{enonce*}
+
+The term $E^{pq}_{2}$ written here is also (by definition of
+$H^{p}(\pi,-)$ and transitivity of inductive limits) isomorphic to
+$$
+E^{pq}_{2}=\varinjlim_{i}
+H^{p}(\pi_{i},H^{q}(X_{i},F_{X_{i}})){\quoi},
+$$
+which shows us that it suffices to find an inductive system of
+spectral sequences (depending on the index $i$)
+$$
+H^{\ast}(Y,F)\Longleftarrow
+{}^{i}E^{pq}_{2}=H^{p}(\pi_{i},H^{q}(X_{i},F_{X_{i}})){\quoi}.
+$$
+This reduces us to defining the spectral sequence in the case where $\pi$ is
+finite. Then $f:X\rightarrow Y$ is a covering morphism in
+$Y_{\text{\rm ét}}$, hence one can write\pageoriginale
+the Leray spectral sequence
+of this morphism. Taking into account the canonical isomorphisms:
+$$
+X^{n}\simeq X\mathop×^{G}G^{n}{\quoi},
+$$
+a well-known computation then shows that for every presheaf $\Hh$
+on $X_{\text{\rm ét}}$ transforming sums into products,
+$C^{\ast}(X/Y,\Hh)$ is nothing but the complex of homogeneous
+cochains of $G$ with coefficients in $\Hh(X)$, whence the
+announced form of the initial term.
+
+A variant of this proof, avoiding all computation, consists in
+considering $E\mapsto \fprod{X}{E}{\pi}$ as a morphism from the site of
+finite $\pi$-sets into the étale site of $Y$, and in writing the Leray
+spectral sequence of this morphism. Finally, when $\pi$ is finite, one
+can also regard the Hochschild-Serre spectral sequence as
+being a special case of \hyperref[VIII.prop8.1]{8.1} relative to the morphism
+$f:X\rightarrow Y$.
+
+\begin{enonce*}{Corollary 8.5}\etiquette[8.5]{VIII.cor8.5}
+Suppose $Y$ quasi-compact and quasi-separated; then the spectral sequence
+of \hyperref[VIII.prop8.4]{8.4} can be written
+$$
+H^{\ast}(Y,F)\Longleftarrow E^{pq}_{2}=H^{p}(\pi,
+H^{q}(X,F_{X})){\quoi}.
+$$
+\end{enonce*}
+
+Indeed, by virtue of \hyperrefext[VII][VII.cor5.8]{5.8}, one then has canonical isomorphisms
+$$
+\varinjlim_{i} H^{q}(X_{i},F_{X_{i}})\simeq H^{q}(X,F_{X}){\quoi}.
+$$
+
+\begin{enonce*}{Corollary 8.6}\etiquette[8.6]{VIII.cor8.6}
+Let $Y$ be a henselian local scheme with closed point $y$, $F$ an
+abelian sheaf on $Y$, $F_{0}$ the induced sheaf on
+$Y_{0}=\Spec (k(y))$. Then the canonical homomorphisms
+$$
+H^{n}(Y,F)\longrightarrow H^{n}(Y_{0},F_{0})
+$$
+are\pageoriginale  isomorphisms.
+\end{enonce*}
+
+Indeed, let $\bar{y}$ be a geometric point over $y$, corresponding to
+a separable closure $k(y)=k(\bar{y})$ of $k(y)$; since $Y$ is % source misprint: $k(y)=k(\bar{y})$ for $\bar{k(y)}=k(\bar{y})$
+henselian, the strict localization $X$ of $Y$ at $\bar{y}$ is the projective
+limit of the connected Galois étale coverings
+$X_{i}$ pointed by $\bar{y}$, so that we are under the conditions
+of application of \hyperref[VIII.cor8.5]{8.5}. Since $H^{q}(X,F_{X})=0$ for $q>0$ by virtue of
+\hyperref[VIII.cor4.7]{4.7}, one deduces isomorphisms
+$$
+H^{n}(Y,F)\xleftarrow{\sim} H^{n}(\pi, F(X)){\quoi},
+$$
+where $\pi$ is the ``Galois group'' of $X$ over $Y$, isomorphic to
+that of $\bar{k(y)}$ over $k=k(y)$. One finds likewise (or by \hyperref[VIII.cor2.3]{2.3})
+$$
+H^{n}(Y_{0},F_{0})\xleftarrow{\sim} H^{n}(\pi,F_{0}(X_{0})){\quoi},
+$$
+where $X_{0}=\fprod{X}{Y}{Y_{0}}\simeq \Spec (k(\bar{y}))$. Now
+the restriction homomorphism $F(X)\rightarrow F_{0}(X_{0})$ is an
+isomorphism by virtue of \hyperref[VIII.cor4.8]{4.8}, whence the conclusion \hyperref[VIII.cor8.6]{8.6} follows at once.
+
+\section{Descent of étale sheaves}\etiquette[9]{VIII.sec9}
+
+The present number will not be used in the rest of this Seminar, and
+can be omitted on a first reading.
+
+\begin{enonce*}{Proposition 9.1}\etiquette[9.1]{VIII.prop9.1}
+Let\pageoriginale  $f:X'\rightarrow X$ be a surjective (\resp
+universally submersive \emph{(\SGA I IX 2.1)}) morphism of schemes. Then the
+functor $f^{\ast}:X_{\text{\rm ét}}\rightarrow X'_{\text{\rm ét}}$
+is faithful and ``conservative'' \emph{(\cf \hyperref[VIII.cor3.6]{3.6})}
+(\resp induces a
+\emph{fully faithful} functor from the category of sheaves on
+$X_{\text{\rm ét}}$ into the category of sheaves on $X'_{\text{\rm
+    ét}}$ endowed with a descent datum relative to
+$f:X'\rightarrow X$).
+\end{enonce*}
+
+The first point follows at once from the transitivity of fiber
+functors (\hyperref[VIII.subsec3.4]{3.4}) and from (\hyperref[VIII.cor3.7]{3.7}); the second
+(which can also be stated by saying
+that $f$ is a \emph{descent morphism} relative to the
+fibered category of étale sheaves over variable schemes)
+also means that for two sheaves $F$, $G$ on $Y$, the % source misprint: on $Y$ for on $X$
+natural diagram
+\begin{equation*}
+\Hom(F,G)\rightarrow \Hom (F',G')\rightrightarrows \Hom (F'',G'')\tag{$\ast$}
+\end{equation*}
+is exact, where $F'$ and $G'$ (\resp $F''$ and $G''$) are the inverse
+images of $F$ and $G$ on $X'$ (\resp on
+$X''=\fprod{X'}{X'}{X}$). Taking for $F$ the final sheaf, the statement
+gives the following
+
+\begin{enonce*}{Corollary 9.2}\etiquette[9.2]{VIII.cor9.2}
+Let $f:X'\rightarrow X$ be a universally submersive morphism. Then
+for every sheaf $F$ on $X$, the diagram
+$$
+\Gamma(X,F)\rightarrow \Gamma(X',F')\rightrightarrows \Gamma(X'',F'')
+$$
+is exact, where $X''=\fprod{X'}{X'}{X}$, and where $F'$, $F''$ are the
+inverse images of $F$ on $X'$, $X''$.
+\end{enonce*}
+
+We shall prove \hyperref[VIII.prop9.1]{9.1} by using the following
+
+\begin{enonce*}{Lemma 9.3}\etiquette[9.3]{VIII.lem9.3}
+Suppose $f$ universally submersive. Let $F$ be a sheaf on $X$;
+denote by $S(F)$ the set of subsheaves of $F$,\pageoriginale  and
+define analogously $S(F')$, $S(F'')$. Then the diagram
+of natural maps
+$$
+S(F)\rightarrow S(F')\rightrightarrows S(F'')
+$$
+is exact.
+\end{enonce*}
+
+\noindent
+Proof. The fact that $S(F)\rightarrow S(F')$ is injective
+follows at once from the fact that the functor $f^{\ast}$ is conservative;
+for if $F_{i}$ $(i=1,2)$ are two subsheaves of $F$ such that
+$f^{\ast}(F_{1})=f^{\ast}(F_{2})$, then the inclusions
+$F_{3}=F_{1}\cap F_{2}\rightarrow F_{i}$ $(i=1,2)$ are
+isomorphisms, since they become so after application of the
+functor $f^{\ast}$, hence $F_{1}=F_{2}$. It remains to prove that if
+$G'$ is a subsheaf of $F'$ such that
+$\pr^{\ast}_{1}(G')=\pr^{\ast}_{2}(G')$, then $G'$ is the inverse
+image of a subsheaf of $F$. Let us note that one can find an
+epimorphism $F_{1}\rightarrow F$ in $X_{\text{\rm ét}}$, where
+$F_{1}$ is \emph{representable} by a scheme étale over $X$.
+Let us introduce $F_{2}=\fprod{F_{1}}{F_{1}}{F}$, and likewise $F'_{1}$,
+$F''_{1}$, $F'_{2}$, $F''_{2}$, sheaves giving rise to a
+diagram of sets
+\[
+\xymatrix@R=.75cm{
+  S(F)  \ar[r] \ar[d]& S(F') \ar[r]\ar[d] & S(F'') \ar[d]\\
+S(F_1) \ar[r] \ar@<3pt>[d] \ar@<-3pt>[d]& S(F'_1) \ar@<3pt>[r]
+  \ar@<-3pt>[r] \ar@<3pt>[d] \ar@<-3pt>[d]& S(F''_{1})\ar@<3pt>[d] \ar@<-3pt>[d] \\
+S(F_2)  \ar[r] & S(F'_2)\ar@<3pt>[r]
+  \ar@<-3pt>[r] & S(F''_2),
+}
+\]
+in which the columns are exact, thanks to the exactness properties
+in the category of sheaves on $X$, $X'$, $X''$
+respectively. A standard diagram-chasing then shows that, to
+prove that the first row is exact, it suffices to prove it for
+rows 2 and 3. Now for row 2 this follows from the fact that $F_{1}$
+is representable, $X'\rightarrow X$ universally\pageoriginale
+submersive, and from \SGA 1 IX 2.3. On the other hand, $F_{2}$ is also
+representable, since it is a subsheaf of $\fprod{F_{1}}{F_{1}}{X}$
+which is representable, and one applies \hyperref[VIII.prop6.1]{6.1}. Hence row 3 is also
+exact, \cqfd
+
+Let us now prove \hyperref[VIII.prop9.1]{9.1}, \ie that every morphism
+$u':F'\rightarrow G'$, compatible with the descent data on
+$F'$, $G'$, $u'$ comes from a morphism $u:F\rightarrow G$. Let
+$H=F\times G$, hence $H'=F'\times G'$, $H''=F''\times G''$; then the
+\emph{graph} of $u'$ is a subsheaf $\Gamma'$ of $H'$, whose
+two inverse images are equal to the graph of one and the same morphism
+$u'':F''\rightarrow G''$. Hence by virtue of \hyperref[VIII.lem9.3]{9.3}. % source misprint: stray period after 9.3
+$\Gamma'$ comes from a subsheaf $\Gamma$ of $H$. I say that
+$\Gamma$ is the graph of a morphism $u:F\rightarrow G$, \ie that the
+morphism $p:\Gamma\rightarrow F$ induced by $\pr_{1}$ is an
+isomorphism: indeed, it becomes an isomorphism after the
+base change $X'\rightarrow X$, and one applies the already
+proved part of \hyperref[VIII.prop9.1]{9.1}. The morphism $u:F\rightarrow G$
+then answers the question, \cqfd
+
+\begin{enonce*}{Theorem 9.4}\etiquette[9.4]{VIII.thm9.4}
+Let $f:X'\rightarrow X$ be a surjective morphism of schemes. Suppose
+that one of the following hypotheses is satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $f$ is integral.
+
+\item $f$ is proper.
+
+\item $f$ is flat and locally of finite presentation\footnote[1]{It
+is probable that this second hypothesis is in fact superfluous.}.
+
+\item $X$ is discrete (e.g.\ the spectrum of a field).
+\end{enumerate}
+
+Then $f$ is an \emph{effective descent morphism} for the
+fibered category $\Ff$ over $(\Sch)$ of étale sheaves
+over variable schemes, \ie the functor $f^{\ast}$ induces an
+\emph{equivalence} of the category of\pageoriginale  sheaves on $X$
+with the category of sheaves on $X'$ endowed with a descent
+datum relative to $f:X'\rightarrow X$.
+\end{enonce*}
+
+\setcounter{subsection}{4}
+\setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[9.4.1]{VIII.subsubsec9.4.1}
+
+Let $F'$ be a sheaf on $X'$, endowed with a descent datum
+relative to $f:X'\rightarrow X$. One then defines a functor
+$$
+G:X^{0}_{\text{\rm ét}}\longrightarrow (\Ens)
+$$
+by the formula
+$$
+G(Y)=\Ker (F'(Y')\rightrightarrows F''(Y'')){\quoi}.
+$$
+One verifies at once that $G$ is a \emph{sheaf} for the étale
+topology; on the other hand one has a canonical injective homomorphism
+$G\rightarrow f_{\ast}(F')$, whence a homomorphism
+$f^{\ast}(G)\rightarrow F'$, and the latter is evidently compatible
+with the descent data. It remains to examine whether this homomorphism
+is an \emph{isomorphism}. Note that $G$ can also be defined by
+the exactness of
+$$
+G\rightarrow f_{\ast}(F')\rightrightarrows g_{\ast}(F''){\quoi},
+$$
+hence for every base change $Y\xrightarrow{h}X$ \emph{which
+  commutes with the formation of} $f_{\ast}(F')$ and $g_{\ast}(F'')$,
+$h^{\ast}(G)=G_{Y}$ is identified with the sheaf ``descended'' from
+$F'_{Y'}$ by $Y'\rightarrow Y$, and of course the homomorphism
+$f_{Y}{}^{\ast}(G_{Y})\rightarrow (F_{Y})'$ is the one deduced from
+$f^{\ast}(G)\rightarrow F'$ by base change. Now \emph{suppose
+  that the base change} $f:Y=X'\rightarrow X$ \emph{commutes with the
+  formation of} $f_{\ast}(F')$ and $g_{\ast}(F'')$, and note that, as
+$Y'=\fprod{X'}{X'}{X}$ has a section over $Y'=X'$, so that $Y'\rightarrow % source misprint: section over $Y'=X'$ for over $Y=X'$
+Y$ is an \emph{effective} descent morphism for every fibered
+category, in particular for $\mathcal{F}$, it follows that
+$f^{\ast}_{Y}(G_{Y})\rightarrow (F_{Y})'$ is an isomorphism, hence
+$f^{\ast}(G)\rightarrow F'$ becomes an isomorphism after base change
+$Y'=\fprod{X'}{X'}{X}\rightarrow X'$. Since the latter has a
+section, $f^{\ast}(G)\rightarrow F'$ is an isomorphism, hence the
+descent\pageoriginale  datum under consideration on $F'$ is effective.
+
+\subsubsection{}\etiquette[9.4.2]{VIII.subsubsec9.4.2}
+
+This proves Theorem \hyperref[VIII.thm9.4]{9.4} in case a), thanks to \hyperref[VIII.cor5.6]{5.6}. Case b)
+likewise follows from the fact that if $f$ is proper, then $f_{\ast}$
+commutes with \emph{every} base change $Y'\rightarrow Y$, (which will be
+proved in a later exposé (XII 5.1 (i))).
+
+\subsubsection{}\etiquette[9.4.3]{VIII.subsubsec9.4.3}
+
+In case c), the question being local on $X$, one may assume $X$
+affine, and that there exists an affine scheme $X'_{1}$, of finite
+presentation, quasi-finite and faithfully flat over $X$, and an $X$-morphism
+$X'_{1}\rightarrow X'$, which reduces us to the case where $f$ is
+quasi-finite. At the cost of localizing further on $X$, in the sense of the
+étale topology this time, one sees that there will exist an open $X'_{1}$ of $X'$
+such that $X'_{1}\rightarrow X$ is finite and surjective, which
+reduces us to the case where $f$ is finite and surjective, already treated in a).
+
+\subsubsection{}\etiquette[9.4.4]{VIII.subsubsec9.4.4}
+In case d), one may assume (by localizing on $X$) that $X$
+is reduced to a single point, and even, taking \hyperref[VIII.thm1.1]{1.1} into account, that it is
+the spectrum of a field $k$. Moreover, $f$ is universally open (\EGA
+IV 2.4.9), hence we are under the conditions of \hyperref[VIII.prop9.1]{9.1}, and the reasoning
+of \hyperref[VIII.subsubsec9.4.1]{9.4.1} still applies, taking a base change with
+$Y=\Spec k$, where $k=k(x)$, for an $x\in X$. But then it is still
+true that $f_{\ast}$ commutes with the base change $Y\rightarrow X$,
+as we shall see later (XVI 1.4 and 1.5).
+
+This completes the proof of \hyperref[VIII.thm9.4]{9.4}.

@@ -1,0 +1,593 @@
+\section{Glossary}\etiquette[10]{I.sec10}
+
+For the convenience of the reader, we collect here the definitions
+of some terms used in the preceding numbers. We
+denote by $C$ a category.
+
+\subsection{Cartesian, Cocartesian}\etiquette[10.1]{I.sec10.1}
+
+A diagram of $C$
+\[
+\xymatrix@C=3.25cm@R=1.5cm{
+A\ar[r] \ar[d]& B \ar[d]\\
+C\ar[r] & D }
+\]
+is said to be \emph{cartesian} if it is commutative and if the canonical
+morphism from $A$ to the fibered product $C\times_D B$ is an
+isomorphism. It is said to be \emph{cocartesian} if the corresponding
+diagram of the category opposite to $C$ is
+cartesian.
+
+\subsection{Epimorphism, strict
+  epimorphism}\etiquette[10.2]{I.sec10.2}
+
+\etc\pageoriginale \Cf \hyperref[I.sec10.3]{10.3}.
+
+\subsection{Epimorphic family, strict epimorphic
+  family}\etiquette[10.3]{I.sec10.3}
+
+\etc: A family
+$$
+f_i:A_i\longrightarrow B, i\in I{\quoi},
+$$
+of arrows with the same target in $C$ is said to be an
+\emph{epimorphic} family if for every object $C$ of $C$, the map
+induced by the $f_i$:
+\begin{equation}
+\Hom_{𝒜}(B,C)\longrightarrow \prod_i
+\Hom_{𝒜}(A_i,C)\tag{10.3.1} % source misprint: \Hom_{𝒜} for \Hom_C (the category is now called C)
+\end{equation}
+is injective.
+
+The family considered is said to be \emph{strict epimorphic} if
+the image of the map (10.3.1) consists of the families $(g_i)$
+such that for every object $R$ of $C$, every pair of indices $i$,
+$j\in I$ and every pair of arrows $u:R\rightarrow A_i$,
+$v:R\rightarrow A_j$ with $f_i u=f_j v$, one also has $g_i u=g_iv$. % source misprint: g_i v for g_j v
+When the fibered products $A_i\times_B A_j$ are representable
+for $i$, $j\in I$, it amounts to the same to say that the essential
+image of (10.3.1) consists of the $(g_i)$ such that for every
+pair of indices $i$, $j\in I$, one has $g_i \pr_1=g_i \pr_2$, where % source misprint: g_i \pr_2 for g_j \pr_2
+$\pr_1$, $\pr_2$ are the two projections of $A_i\times_B A_j$. The
+family $(f_i)_{i\in I}$ is said to be an \emph{effective epimorphic
+family} if the preceding condition is
+satisfied, \ie
+if it is strict epimorphic, and if the fibered products
+$A_i\times_A A_j$ are representable. % source misprint: A_i\times_A A_j for A_i\times_B A_j
+
+The family $(f_i)_{i\in I}$ is said to be a \emph{universal
+epimorphic,} (\resp\break \emph{universal effective
+epimorphic}) family if the morphisms $f_i$ are quarrable
+(\hyperref[I.sec10.3]{10.3}), and if for every arrow $B'\rightarrow B$, the % source misprint: reference 10.3 for 10.7 (quarrable)
+family of
+arrows $f'_i:A'_i\rightarrow A_i\times_B B'$, $i\in I$, deduced from % source misprint: f'_i:A'_i\rightarrow A_i\times_B B' for f'_i:A'_i=A_i\times_B B'\rightarrow B'
+the family $(f_i)_{i\in I}$ by the base change $B'\rightarrow
+B$, is epimorphic (\resp effective epimorphic).
+
+The\pageoriginale notion of \emph{universal strict epimorphic
+family} will be defined in (II 2.5, 2.6). Note that when the
+morphisms $f_i$ are quarrable (for example if in $C$
+fibered products are representable) this notion coincides with
+that of universal effective epimorphic family (use II
+2.4). In the general case, one has among the six variants considered
+of the notion of epimorphicity the logical implications:
+\[
+\xymatrix@C=-1cm@R=.5cm{
+  &   & \txt<3cm>{universal effective epimorphic} \ar@{=>}[lld]\ar@{=>}[rrd] &     & &\\
+\txt<3cm>{effective epimorphic} \ar@{=>}[rdd]       &   &    &     &  \txt<3cm>{universal strict epimorphic} \ar@{=>}[rd] \ar@{=>}[ld]&\\
+ &   &    &   \txt{strict\\ epimorphic}
+         \ar@{=>}[lld]&     & \txt{universal \\epimorphic} \ar@{=>}[llld]\\
+         & \txt{epimorphic}&    &     &      &
+}
+\]
+A morphism $f:A\rightarrow B$ of $𝒜$ is called an % source misprint: 𝒜 for C
+\emph{epimorphism (\resp a strict epimorphism, \resp an
+effective epimorphism, \resp a universal epimorphism, \resp a
+universal effective epimorphism, \resp a universal strict
+epimorphism)} if the family of morphisms reduced to the single element $f$
+is epimorphic (\resp\ldots).
+
+\subsection{Monomorphic family, strict monomorphic
+  family}\etiquette[10.4]{I.sec10.4}
+
+\etc A family of arrows $f_i:A_i\rightarrow B$ of $C$ is said to be % source misprint: f_i:A_i\rightarrow B for f_i:B\rightarrow A_i (a monomorphic family has a common source)
+\emph{monomorphic (\resp strict monomorphic,\ldots)} if, as a
+family of arrows of the opposite category $C^{\circ}$, it is
+epimorphic (\resp strict epimorphic,\ldots). An arrow
+$f:A\rightarrow B$ of $𝒜$ is called a \emph{monomorphism % source misprint: 𝒜 for C
+(\resp a strict monomorphism.\ldots)} if the family reduced to $f$ % source misprint: period for comma after "strict monomorphism"
+is monomorphic (\resp\pageoriginale strict
+monomorphic,\ldots), \ie if $f$, as an arrow of the
+opposite category $C^{\circ}$, is an epimorphism (\resp a strict
+epimorphism,\ldots).
+
+\subsection{Monomorphism, strict
+  monomorphism}\etiquette[10.5]{I.sec10.5}
+
+\etc \Cf \hyperref[I.sec10.4]{10.4}.
+
+\subsection{Projector, image of a projector, direct factor of an
+object}\etiquette[10.6]{I.sec10.6}
+
+Let $f:X\rightarrow X$ be an endomorphism of an object of $C$. One says
+that $f$ is a \emph{projector} if $f^2=f$. Then the pair
+$(f,\id_X)$ admits a representable cokernel $X'$ if and only if
+it admits a representable kernel $X''$, and when this is so, there
+exists a unique isomorphism $u:X'\rightarrow X''$ in $C$ such that
+$iup=f$, where $p:X\rightarrow X'$ and $i:X''\rightarrow X$ are the
+canonical morphisms.\nde{The representability of the kernel, or of the
+cokernel, is also equivalent to the existence of morphisms $i$, $p$ and
+of an isomorphism $u$ such that $iup=f$ and $pi=u^{-1}$. In particular,
+this property is stable under any functor.}
+One then generally identifies $X'$ and
+$X''$, and calls it the \emph{image of the projector} $f$; one says that
+the projector $f$ \emph{admits an image} if $\Ker(f,\id_X)$ is
+representable \ie $\Coker(f,\id_X)$ is representable. A subobject
+(\resp a quotient) $Y$ of $X$ is called a \emph{direct factor}
+of $X$ if one can find a projector $f$ in $X$ factoring
+through $Y$, and admitting $Y$ as image as a subobject (\resp
+as a quotient) of $X$. One sometimes says, by abuse of language,
+that an object of $C$ is a \emph{direct factor of} $X$ if it is
+isomorphic to the image of a projector in $X$.
+
+\subsection{Quarrable}\etiquette[10.7]{I.sec10.7}
+
+An arrow $f:A\rightarrow B$ of $C$ is said to be \emph{quarrable} if
+for every arrow $B'\rightarrow B$ of $C$, the fibered product
+$A\times_B B'$ is representable in $C$.
+
+\subsection{Quotient, strict quotient}\etiquette[10.8]{I.sec10.8}
+
+\etc\pageoriginale
+
+Let $A$ be an object of $C$. Two epimorphisms $f:A\rightarrow B$,
+$f':A\rightarrow B'$ with source $A$ are said to be \emph{equivalent} if there
+exists an isomorphism $u:B\xrightarrow{\sim}B'$ such that $uf=f'$. One
+thus obtains an equivalence relation on the set of
+epimorphisms with source $A$, whose classes are called the
+\emph{quotients, or quotient objects,} of $A$. For every quotient of
+$A$, one generally assumes chosen an element of this class, say
+$f:A\rightarrow B$, and one often speaks (by abuse of language) of the
+quotient $B$ of $A$ (or of the quotient $f:A\rightarrow B$ of $A$). One
+says that $B$ is a \emph{strict quotient} (\resp an \emph{effective
+quotient, \resp a universal quotient,}\ldots) if the morphism
+$f:A\rightarrow B$ is a strict epimorphism (\resp an effective
+epimorphism, \resp a universal epimorphism,\ldots) (\hyperref[I.sec10.3]{10.3}).
+
+\subsection{Equivalence relations}\etiquette[10.9]{I.sec10.9}
+
+Let $F$, $G$ be two presheaves of sets on $C$. A diagram
+$p_1$, $p_2:F\rightrightarrows G$ is called an \emph{equivalence
+relation on} $G$ if for every object $A$ of $C$, the map
+$$
+(p_1(A),p_2(A)):F(A)\longrightarrow G(A)\times G(A)
+$$
+induces a bijection of $F(A)$ onto the graph of an equivalence
+relation on the set $G(A)$.
+
+A diagram $p_1$, $p_2:B\rightrightarrows C$ in $C$ is called
+an equivalence relation on $C$ if the corresponding diagram of
+presheaves is an equivalence relation. When in $C$ finite
+products and fibered products are representable, a functor
+$\Phi:C\rightarrow C'$ commuting with finite products and fibered
+products transforms equivalence relations on $C$ into equivalence
+relations on $\Phi (C)$.
+
+Let\pageoriginale $\Pi:C\rightarrow D$ be a morphism of $𝒜$ % source misprint: 𝒜 for C
+such that the fibered product $C\times_D C$ is representable. Then the
+diagram $\pr_1$, $\pr_2:C\times_D C\rightrightarrows C$ is an
+equivalence relation on~$C$.
+
+\subsection{Effective, universal effective equivalence relation}\etiquette[10.10]{I.sec10.10}
+
+An equivalence relation $p_1$, $p_2:R\rightrightarrows A$ on an
+object $A$ of $C$ is said to be an \emph{effective equivalence relation}
+if there exists a morphism $\Pi:A\rightarrow B$ such that the square % source misprint: \Pi for \pi
+\[
+\xymatrix@C=3.75cm@R=1.5cm{
+R\ar[r]^{p_2} \ar[d]_{p_1}& A \ar[d]^{\pi}\\
+A\ar[r] & B }
+\]
+is cartesian and cocartesian. (The morphism $\pi$ is the cokernel of the
+pair $(p_1,p_2)$, and is therefore determined up to unique
+isomorphism). The morphism $\pi$ is then an effective epimorphism; if
+it is a universal effective epimorphism (\hyperref[I.sec10.3]{10.3}) one says that the
+\emph{equivalence relation} is \emph{universal effective.}
+
+\subsection{Subobject, strict subobject}\etiquette[10.11]{I.sec10.11}
+
+\etc These are the notions dual to those of quotient, strict
+quotient \etc (\hyperref[I.sec10.8]{10.8}).
+
+\begin{thebibliography}{1}
+\bibitem[1]{I.1} \textsc{B. Mitchell}, ``Theory of categories'', Academie % source misprint: Academie for Academic
+Press (1965).
+\end{thebibliography}
+
+
+\newpage
+
+\footnotetext[1]{We reproduce here, with his consent, some
+secret papers of N. \textsc{Bourbaki}. The references of this text
+refer to his learned treatise.}
+\section*{II. Appendix: Universes (by
+  N. \textsc{Bourbaki}($^*$))}\pageoriginale
+
+\setcounter{section}{0}
+\section{Definition and first properties of universes}
+
+\begin{enonce*}{DEFINITION 1}
+A set $U$ is called a universe if it satisfies the conditions:
+\begin{itemize}
+\item[(U.I)] if $x\in U$ and if $y\in x$, then $y\in U$;
+
+\item[(U.II)] if $x$, $y\in U$, then $\{x,y\}\in U$;
+
+\item[(U.III)] if $x\in U$, then $\mathcal{P}(x)\in U$;
+
+\item[(U.IV)] if $(x_{\alpha})_{\alpha\in I}$ is a family
+of elements of $U$, and if $I\in U$, then the union
+$\bigcup_{\alpha\in I}x_{\alpha}$ belongs to $U$;
+
+\item[(U.?)] if $x$, $y\in U$, then the pair $(x,y)\in U$.
+\end{itemize}
+\end{enonce*}
+\noindent N.B. As has been, I believe, decided for the next
+editions, one defines the pair à la Kuratowski
+by $(x,y)=\{\{x,y\}, \{x\}\}$; condition (U.?) is useless since
+it follows from (U.II).
+
+\begin{enonce*}[remark]{Examples}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The \emph{empty} set is a universe denoted $U_\circ$.
+
+\item Consider the finite nonempty words formed with the four
+symbols $''\{'',''\}'','',''$ and $''∅''$ (\cf Alg. I).
+Let us define, by induction\pageoriginale on the length $n$ of
+such a word, the notion of \emph{significant} word:
+\begin{enumerate}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item For $n=1$, only the word $∅$ is significant;
+
+\item for a word $A$ of length $n$ to be significant, it is necessary and
+sufficient that there exist $p$ distinct significant words
+$A_1,\ldots,A_p$ $(p\geq 1)$ of lengths $<n$ such that
+$$
+A=\{A_1,A_2,\ldots,A_p\}{\quoi}.
+$$
+\end{enumerate}
+\end{enumerate}
+\end{enonce*}
+\noindent For example $∅$, $\{∅\}$,
+$\{\{∅\},\{\{∅\}\},\{∅,\{∅\}\}\}$
+are significant words. It is clear, by induction on the
+length, that every significant word denotes a term of the Theory
+of Sets; for example, if $A=\{A_1,A_2,\ldots,A_p\}$, A
+denotes the set whose elements are $A_1$, $A_2,\ldots,$ and
+$A_p$; these terms are obviously \emph{finite sets.} Let
+$U_1$ be the set of the sets thus obtained. One easily verifies
+that $U_1$ satisfies conditions (U.I), (U.II), (U.III) and (U.IV)
+of def. 1 (but not that idiotic (U.?), which is not serious
+if one is willing to straighten out the pair). Hence $U_1$ is a
+\emph{universe}. Note that the elements of $U_1$ are finite, and
+that $U_1$ is countable.
+
+In the statements that follow, $U$ \emph{denotes a universe.}
+
+\begin{enonce*}{PROPOSITION 1}
+If $X\in U$ and if $y\subset x$, then $y\in U$. % source misprint: X\in U for x\in U
+\end{enonce*}
+Indeed, one has $\mathcal{P}(x)\in U$ by (U.III), whence $y\in
+\mathcal{P}(x)$ and $y\in U$ by (U.I).
+
+\begin{enonce*}{COROLLARY}
+If $x\in U$, every quotient set $y$ of $x$ is an element of $U$.
+\end{enonce*}
+Indeed $y$ is a subset of $\mathcal{P}(x)$. Whence $y\in U$ by
+(U.III) and prop. 1.
+
+\begin{enonce*}{PROPOSITION 2}
+If\pageoriginale $x\in U$, one has $\{x\}\in U$.
+\end{enonce*}
+This follows from (U.II) applied with $y=x$.
+
+\begin{enonce*}{PROPOSITION 3}
+Every pair, every triple, every quadruple of elements of $U$ is an
+element of $U$.
+\end{enonce*}
+This is true for pairs by the N.B. or (U.?). One deduces from it
+the case of triples since $(x,y,z)=((x,y),z)$, then that of
+quadruples since $(x,y,z,t)=((x,y,z),t)$.
+
+\begin{enonce*}{PROPOSITION 4}
+If $X$, $Y\in U$, then $X\times Y\in U$.
+\end{enonce*}
+Indeed, for $x\in X$, $\{x\}\times Y$ is the union of the
+family $\{(x,y)\}_{y\in Y}$; since one has $\{(x,y)\}\in U$ by
+(U.I), (U.II) and prop.3, one has $\{x\}\times Y\in U$ by
+(U.IV). Finally $X\times Y$ is the union of the family $(\{x\}\times
+Y)_{x\in X}$; it is therefore an element of $U$ by (U.IV) again.
+
+\begin{enonce*}{COROLLARY 1}
+If $X$, $Y$, $Z,\ldots$ are elements of $U$, all the sets
+of the scale constructed on $X$, $Y$, $Z,\ldots$ are elements
+of $U$ {\rm(\cf chap.IV, \S)}. % source misprint: section number missing after \S
+\end{enonce*}
+
+Indeed, this follows from successive applications of prop. 4 and
+of (U.III).
+
+\begin{enonce*}{COROLLARY 2}
+If $(x_{\alpha})_{\alpha \in I}$ is a family of elements of $U$
+and if $I\in U$, the sum set $\Sigma_{\alpha \in I} x_{\alpha}$
+is an element of $U$.
+\end{enonce*}
+Indeed, this sum set is a subset of the product
+$(\bigcup_{\alpha\in I} x_{\alpha})\times I$ (chap. II), a product
+whose two factors are elements of $U$ (by (U.IV) and
+the hypothesis). One then applies prop. \hyperref[I.sec4]{4} and 1.
+
+\begin{enonce*}{PROPOSITION 5}
+If\pageoriginale $X$ and $Y$ are elements of $U$, every
+correspondence between $X$ and $Y$ (in particular every map of
+$X$ into $Y$) is an element of $U$.
+\end{enonce*}
+Indeed, such a correspondence $C$ is a triple $(X,Y,\Gamma)$
+where $\Gamma$ is a subset of $X\times Y$ (the graph of $C$) (chap.
+II, \S). One has $\Gamma\in U$ by prop. 4 and 1. Whence $C\in U$ % source misprint: section number missing after \S
+by prop. 3.
+
+\begin{enonce*}{PROPOSITION 6}
+If $X$, $Y\in U$, every set $Z$ of correspondences between $X$ and
+$Y$ (in particular of maps of $X$ into $Y$) is an element of
+$U$.
+\end{enonce*}
+Indeed, $Z$ is a subset of $\{X\}\times \{Y\}\times
+\mathcal{P}(X\times Y)$. Now this product is an element of $U$
+by
+prop.2 and the cor. to prop.\hyperref[I.sec4]{4}. One therefore has $Z\in
+U$ by prop. 1.
+
+\begin{enonce*}{COROLLARY}
+If $(x_{\alpha})_{\alpha \in I}$ is a family of elements of $U$,
+and if $I\in U$, one has $\Pi_{\alpha\in I}x_{\alpha} \in U$.
+\end{enonce*}
+Indeed, this product is a set of maps of $I$ into
+$\bigcup_{\alpha\in I}x_{\alpha}$, and this union is an element of
+$U$ by (U.IV).
+
+\begin{enonce*}{PROPOSITION 7}
+If $X$ is a subset of $U$ whose cardinal is at most that of an
+element of $U$, then $X$ is an element of $U$.
+\end{enonce*}
+Let $I$ be an element of $U$ such that $\card(X)\leq \card(I)$. One has a
+surjection $i\mapsto x_i$ of a subset $I'$ of $I$ onto $X$. Then
+$X$ is the union of the family $(\{x_i\})_{i\in I'}$; now this
+union is an element of $U$ by prop. 1, prop. 2 and (U.IV).
+
+\begin{enonce*}{COROLLARY}
+If\pageoriginale $U$ is nonempty, every finite subset of $U$ is an
+element of $U$, and $U$ has elements of arbitrary finite cardinal.
+\end{enonce*}
+On the other hand, if $U=∅$, $∅$ is a finite subset
+of $∅$ but not an element of $∅$.
+
+Indeed, if $U$ is nonempty, prop. 2 shows that a set
+$x_{\circ}$ with one element belongs to $U$. By induction on $n$,
+set $x_{n+1}=\mathcal{P}(x_n)$. One
+has $x_n\in U$ by (U.III), and $\card(x_{n+1})=2^{\card(x_n)}$, so
+that $U$ has elements of arbitrarily large finite cardinal.
+
+\begin{enonce*}[remark]{Remark}
+It follows from prop. 2 and from the cor. to prop. 7 that every
+nonempty universe $U$ contains the universe $U_1$ of ex. 2; indeed one has
+$∅\in U$ by prop. 1. Thus $U_1$ is the
+intersection of all nonempty universes. More generally:
+\end{enonce*}
+
+\begin{enonce*}{PROPOSITION 8}
+If $(U_{\lambda})_{\lambda\in L}$ is a nonempty family
+of universes, then $U=\bigcap_{\lambda\in L}U_{\lambda}$ is a
+universe.
+\end{enonce*}
+This follows immediately from def. 1.
+
+\section{Universes and species of structures}
+
+Let $\mathcal{E}$ be a species of structure; suppose, to fix
+ideas and to lighten the exposition, that each structure of species
+$\mathcal{E}$ is defined on one base set. Let $(X,S)$ be a
+structure of species $\mathcal{E}$ ($X$ being the base set, and
+$S$ the structure), and let $U$ be a \emph{universe.} If $X\in U$, then
+all the constituent objects of the structure $S$ on $X$ are
+elements of $U$ (by cor. 1 of prop. 4, no.~1 and
+by (U.I)) so that the structure $(X,S)$ is an element of $U$.
+
+Suppose\pageoriginale now that $\mathcal{E}$ is a species
+of structure with \emph{morphisms}. $X$ and $X'$ are elements % source misprint: "Si" (If) missing before "X and X'"
+of $U$ endowed with structures of species $\mathcal{E}$, then the set
+of morphisms from $X$ to $X'$ is again an element of $U$ (no.~1, prop. 6).
+
+Consider then the \emph{category} $(U\text{-}\mathcal{E})$
+defined in \S 1, no.~2, ex. c). Since the objects and
+the arrows of $(U\text{-}\mathcal{E})$ are elements of $U$,
+$(U\text{-}\mathcal{E})$ is a \emph{pair of subsets} of $U$,
+endowed with a quadruple of maps; it is not, in general, an
+element of $U$. The notation $X\in (U\text{-}\mathcal{E})$ will
+mean that $X$ is an element of $U$ endowed with a structure of species
+$\mathcal{E}$.
+
+The category $(U\text{-}\mathcal{E})$ is \emph{stable} under
+numerous operations:
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $X\in(U\text{-}\mathcal{E})$, and if $X'$ is a subset of $X$ which
+admits an \emph{induced structure}, then $X'\in
+(U\text{-}\mathcal{E})$. This follows from prop. 1, no.~1.
+
+\item If $X\in (U\text{-}\mathcal{E})$, and if $X''$ is a quotient set of
+$X$ which admits a \emph{quotient structure}, then $X''\in
+(U\text{-}\mathcal{E})$ (cor. of prop. 1, no.~1).
+
+\item If $X$, $Y\in (U\text{-}\mathcal{E})$, and if $X\times Y$ admits a
+\emph{product structure}, then $X\times Y\in
+(U\text{-}\mathcal{E})$ (prop. 4, no.~1). More
+generally, if $(X_i)_{i\in I}$ is a family of elements of
+$(U\text{-}\mathcal{E})$, \emph{if one has} $I\in U$, and if $\Pi_{i\in
+I}X_i$ admits a \emph{product structure}, then $\Pi_{i\in I}X_i
+\in (U\text{-}\mathcal{E})$ (cor. of prop. 6). Analogous
+assertions for \emph{sum structures} (cor. 2 of prop. 4).
+
+\item Let $I$ be a preordered set, and $(X_i, f_{ij})_{i,j\in
+I}$ a \emph{projective} (\resp \emph{inductive}) \emph{system} of sets
+endowed with structures of species $\mathcal{E}$ and with morphisms; let
+$L$ be the limit of this system, in the sense of chap. III. If $X_i\in U$
+for all $i$, if $I\in U$, and if $L$ admits a projective
+(\resp inductive) limit structure, then one has $L\in
+(U\text{-}\mathcal{E})$: indeed $L$ is a\pageoriginale subset
+of $\Pi_{i\in I}X_i$ (\resp a quotient set of $\Sigma_{i\in
+I}X_i$), and is therefore an element of $U$ by no.~1.
+\end{enumerate}
+
+Let us give a few more particular examples:
+\begin{itemize}
+\item[* 1)] Let $X$, $Y\in (U\text{-}\Top)$ be two \emph{locally
+compact} spaces. Then the set $\mathscr{C}(X,Y)$ of continuous
+maps of $X$ into $Y$, endowed with the topology of compact
+convergence (Top. Géné. $X$), is an element of $(U\text{-}\Top)$.
+Indeed one has $\mathscr{C}(X,Y)\in U$ by prop. 6 of no.~1.${}_{\mbox{*}}$
+
+\item[* 2)] Let $X$, $Y\in (U\text{-}\Ab)$. Then the group
+$\Hom_{\ZZ}(X,Y)$ is an element of $(U\text{-}\Ab)$ by prop. 6
+of no.~1. If one assumes moreover that $\ZZ\in U$, the
+tensor product $X\otimes_{\ZZ}Y$ is an element of
+$(U\text{-}\Ab)$; indeed this tensor product is a quotient of
+$\ZZ^{X\times Y}$, which is a subset of $\ZZ^{X\times Y}$, which % source misprint: the first \ZZ^{X\times Y} should be \ZZ^{(X\times Y)}
+itself is an element of $U$ by prop. 4 and 6 of no.~1.${}_{\mbox{*}}$
+
+\item[* 3)] Let $X\in (U\text{-}\Unif)$ be a uniform space. Then its
+\emph{completion} $\widehat{X}$ is an element of $(U\text{-}\Unif)$.
+Indeed $\widehat{X}$ is a set of equivalence classes of
+Cauchy filters on $X$; now a filter on $X$ is an element of
+$\mathcal{P}(\mathcal{P}(X))$, hence an equivalence class of
+filters is an element of
+$\mathcal{P}(\mathcal{P}(\mathcal{P}(X)))$, so that
+$\widehat{X}$ is an element of
+$\mathcal{P}(\mathcal{P}(\mathcal{P}(\mathcal{P}(X))))$, hence an
+element of $U$ by (U.III) and (U.I).${}_{\mbox{*}}$
+\end{itemize}
+
+N.B. Moral: Bourbaki will have to take care to ``canonify'' his
+constructions properly. For example, in those where one adjoins an element
+$\infty$ (Alexandroff compactification, projective field), it will be
+advantageous to take $\infty =∅$\pageoriginale (since
+$∅$ is an element of every nonempty universe) and to form
+the sum set of $\{∅\}$ and of the given set. Of
+course one should also ``canonify'' the two-element set
+used to construct sum sets; thus
+$\{∅, \{∅\}\}$ seems to me a good candidate since it
+belongs to every nonempty universe.
+
+\section{Universes and categories}
+
+Let $U$ be a universe and $C$ a category. We write $C\in U$
+if one has $\Ob(C)\in U$ and $\mathrm{F}{}l\, (C)\in U$. This notation is
+justified by the fact that
+$C$ is the sextuple formed by $\Ob(C)$, by
+$\mathrm{F}{}l\,(C)$ and by the four structural maps; hence
+if $\Ob(C)\in U$ and
+$\mathrm{F}{}l\,(C)\in U$, these four maps are elements of
+$U$ (no.~1, cor. 1 of prop. 4), hence so is the
+sextuple $C$ (no.~1, prop. 3, \textit{cum grano
+salis}). This is moreover a special case of no.~2, if one considers the species of structure ``$\cat$'' of category.
+With the notation of no.~2, the relation $C\in U$
+is also written $C\in (U\text{-}\cat)$.
+
+Note that a category such as $(U\text{-}\Ens)$,
+$(U\text{-}\Ord)$, $(U\text{-}\Top)$ or $(U\text{-}\Gr)$ is
+\emph{not}, in general, an element of $U$.
+
+Let $C$, $D$ be two categories and $U$ a universe such that $C$,
+$D\in U$. If $C'$ is a \emph{subcategory} of $C$, one has $C'\in
+U$; the \emph{product category} $C\times D$, the sum category of
+$C$ and $D$, the opposite categories $C^{\circ}$ and $D^{\circ}$ are
+also elements of $U$ (\cf no.~2). The \emph{functor
+category} $E=\Hhom(C,D)$ is also an element of $U$: indeed
+$\Ob(E)$ is a set of pairs of maps
+$\Ob(C)\rightarrow \Ob(D)$, $F\ell\, (C)\rightarrow F\ell\, (D)$,
+hence $\Ob(E)\in U$ by no.~1;\pageoriginale as for
+$F\ell\, (E)$, it is a set of functorial morphisms,
+that is, of maps $\Ob(C)\rightarrow F\ell\, (D)$, whence $
+F\ell\, (E)\in U$ by prop. 6 of no.~1.
+
+\begin{enonce*}{PROPOSITION 9}
+Let $\mathcal{E}$ be a species of structure with morphisms, and
+$U$, $U'$ two universes such that $U'\subset U$. Then
+$(U'\text{-}\mathcal{E})$ is a full subcategory of
+$(U\text{-}\mathcal{E})$.
+\end{enonce*}
+
+Indeed, if $x$ and $y$ are objects of
+$(U'\text{-}\mathcal{E})$, they are by definition objects of
+$(U\text{-}\mathcal{E})$. As for $\Hom(x,y)$, it is the same
+set in the two categories (\cf. \S 1, no.~2, % source misprint: \cf followed by a period (prints "cf..")
+ex. c)).
+
+N.B. Note that the hypothesis that $U$ and $U'$ are universes
+is useless, so that prop. \hyperref[I.sec9]{9} would advantageously move back to
+\S 1, no.~4. But the Tribe asked that it be here.
+
+\begin{enonce*}[remark]{Remark}
+It happens that the axioms of the species of structure $\mathcal{E}$
+imply that the \emph{cardinals} of the sets endowed with
+structures of species $\mathcal{E}$ are \emph{bounded} by a
+fixed cardinal, say $\sheaf{\sheaf{c}}$ (* for example the species of
+structure of finite group, of group of finite type, of module of finite
+type over a fixed ring $A$, or of algebra of finite type over $A$
+${}_{\mbox{*}}$). Suppose then that there exists an element $z$ of
+$U'$ such that $\sheaf{\sheaf{c}}\leq \card(z)$. Then, for every
+set $x$ endowed with a structure of species $\mathcal{E}$, there exists
+an element $x'$ of $U'$ equipotent to $x$, for example a subset of
+$z$; let us endow $x'$ with the structure deduced from that of $x$ by
+transport of structure; one thus obtains an element of
+$(U'\text{-}\mathcal{E})$. It follows that \emph{the inclusion
+functor of $(U'\text{-}\mathcal{E})$ into
+$(U\text{-}\mathcal{E})$ is then essentially surjective {\rm
+(\S 4, no.~2, def. 2)} and is therefore an equivalence of
+categories} (\S 4, no.~3, th. 1).
+\end{enonce*}
+
+\section{The axiom of universes}\pageoriginale
+
+The very pleasant stability results of no.~2
+are of interest only if one can apply them to something other than the
+two small universes $U_{\circ}$ and $U_1$ described in no.~1. We shall therefore add to the axioms of the Theory of
+Sets the following axiom:
+
+(A.6) \emph{For every set $x$, there exists a universe $U$ such that
+$x\in U$.}
+
+This axiom implies that, if $(x_{\alpha})_{\alpha\in I}$ is a
+\emph{family} of sets, there exists a universe $U$ such that
+$x_{\alpha}\in U$ for all $\alpha\in I$: it suffices, indeed,
+to apply (A.6) to $x=\bigcup_{\alpha\in I}x_{\alpha}$ and
+to apply prop. 1 of no.~1.
+
+In particular, given a \emph{category} $C$, there exists a
+universe $U$ such that $C\in U$ in the sense of no.~3: one
+applies the foregoing to the family $(\Ob(C), F\ell\, (C))$. This
+applies to the categories of the form $(V\text{-}\mathcal{E})$ where
+$\mathcal{E}$ is a species of structure with morphisms and $V$ a
+set, a universe for example; in general one has $V\neq U$.
+
+For example, if $V$ is a universe, one has $\Ob(V\text{-}\Ens)=V$ and
+$F\ell\, (V\text{-}\Ens)\subset V$ (no.~1, prop. 5).
+The universes $U$ such that $(V\text{-}\Ens)\in U$ are therefore those such
+that $V\in U$. Now the relation $V\in V$ is impossible for a
+universe: indeed, for every subset $A$ of $V$, one would have $A\in V$
+(no.~1, prop. 1), whence $\card(\mathcal{P}(V))\leq
+\card(V)$, which is impossible.

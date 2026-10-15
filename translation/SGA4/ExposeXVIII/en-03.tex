@@ -1,0 +1,695 @@
+\subsection{Integration of torsors}\etiquette[1.3]{XVIII.subsec1.3}
+
+\subsubsection{}\etiquette[1.3.1]{XVIII.subsubsec1.3.1}
+Let $S$ be a scheme and $G$ an abelian sheaf on the big fppf site
+of $S$, satisfying the following 3 conditions.
+
+\paragraph{}\etiquette[1.3.1.1]{XVIII.par1.3.1.1}
+\begin{itemize}
+\item[(i)] \emph{For\pageoriginale every projective space
+$p:\PP^r_{S}\rightarrow S$, with $r\geq 1$, one has, in the big} fppf
+\emph{site of} $S$ (\hyperrefext[XVII][XVII.subsec0.10]{0.10})
+\begin{gather*}
+G\xrightarrow{\sim} p_{\ast}p^{\ast}G\quad\mbox{and}\\
+\Hhom(\GG_{m},G)\xrightarrow{\sim} R^{1}p_{\ast}p^{\ast}G
+\end{gather*}
+
+\item[(ii)] \emph{For every $n$ and every smooth affine $S$-morphism
+  $f:X\rightarrow
+T$, if $K_{1}$ and $K_{2}$ are two $G$-torsors on
+$\Sym^{n}_{T}(X)$, the set $\Hom(K_{1},K_{2})$ is identified with
+the set of symmetric morphisms from the inverse image of $K_{1}$
+on $(X/T)^{n}$ to the inverse image of $K_{2}$ on $(X/T)^{n}$.}
+
+This condition is equivalent to the conjunction of:
+
+\item[${\rm (ii')}$]
+$\Hom_{S}(\Sym^{n}_{T}(X),G)\xrightarrow{\sim}\Hom_{S}((X/T)^{n},
+G)^{\sigma_n}$, and
+
+\item[${\rm (ii'')}$] If the inverse image on $(X/T)^{n}$ of a
+torsor $K$ on $\Sym^{n}_{T}(X)$ admits a symmetric section, then
+$K$ is trivial.
+
+\item[(iii)] $G$ \emph{satisfies either condition} (\hyperrefext[XVII][XVII.par6.3.21.1]{6.3.21.1}),
+\emph{or conditions} (\ref{XVII.par6.3.24.1}) \emph{and} (\ref{XVII.par6.3.24.2}).
+\end{itemize}
+
+The conclusion of \hyperref[XVIII.thm1.2.2]{1.2.2} therefore holds (\cf
+\hyperref[XVIII.par1.2.2.1]{1.2.2.1}), as does the formulary \hyperrefext[XVII][XVII.subsubsec6.3.26]{6.3.26}.
+
+Condition (i) is discussed in \hyperref[XVIII.thm1.2.2]{1.2.2} and
+\hyperref[XVIII.var1.2.15]{1.2.15}. Condition (ii)
+is satisfied as soon as $G$ is representable of finite presentation, or
+the inverse image of a sheaf on the small étale site of $S$, or flat
+quasi-coherent. Condition \hyperref[XVIII.par1.3.1.1]{1.3.1.1} is therefore satisfied
+in each of the following cases.
+
+\paragraph{}\etiquette[1.3.1.2]{XVIII.par1.3.1.2}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $G$ is smooth of finite presentation (\hyperref[XVIII.thm1.2.2]{1.2.2} and
+  \hyperrefext[XVII][XVII.par6.3.21.1]{6.3.21.1}).
+
+\item $G$ is the inverse image of a torsion sheaf on the small
+étale site of $S$ (\hyperref[XVIII.var1.2.15]{1.2.15} (ii) and \hyperrefext[XVII][XVII.par6.3.21.1]{6.3.21.1}).
+
+\item $G$ is affine, and the kernel of an epimorphism of smooth groups
+(\hyperref[XVIII.thm1.2.2]{1.2.2} and XVII 6.3.3.1).
+
+\item $G$ is defined by a flat quasi-coherent sheaf on $S$
+(\hyperref[XVIII.var1.2.15]{1.2.15} (i) and \hyperrefext[XVII][XVII.par6.3.21.1]{6.3.21.1}).
+\end{enumerate}
+
+\subsubsection{}\etiquette[1.3.2]{XVIII.subsubsec1.3.2}
+Let\pageoriginale $f:X\rightarrow S$ be a smooth projective curve
+over a scheme
+$S$, with nonempty connected geometric fibers. Let $\Ll$
+be an invertible sheaf on $X$ that is ``sufficiently'' relatively
+ample in the following sense.
+
+\paragraph{}\etiquette[1.3.2.1]{XVIII.par1.3.2.1}
+For every geometric point $s$ of $S$, if $X_{s}$ is of genus $g$,
+then
+\begin{gather*}
+\deg_{X_{s}}(\Ll)>2g-2,\\
+\deg_{X_{s}}(\Ll)\geq 1\quad\mbox{\rm if}\quad g=0,\quaet
+\deg_{X_{s}}(\Ll)\geq 2\quad\mbox{\rm if}\quad g=1
+\end{gather*}
+
+One then has $R^{1}f_{\ast}\Ll=0$, and $f_{\ast}\Ll$ is
+locally free, of formation compatible with every base change, and
+everywhere of rank $\geq 2$. If a section $s$ of $f_{\ast}\Ll$
+vanishes at no point, the scheme $D_{s}$ of zeros of $s$,
+regarded as a section of $\Ll$ on $X$, is a relative
+divisor (\EGA IV 21.15.2), finite locally free over $S$ since $X/S$
+is of relative dimension 1. One has canonically
+$$
+s:\Oo(D_{s})\xrightarrow{\sim}\Ll{\quoi}.
+$$
+The divisor $D_{s}$ depends on $s$ only up to multiplication by a
+section of $\Oo^{\ast}_{S}$. The preceding
+construction therefore provides us with a relative divisor $Z_{\Ll}$ on
+the scheme deduced from $X$ by the base change
+$$
+p:\PP(f_{\ast}(\Ll)^{\vee})\longrightarrow S{\quoi}.
+$$
+
+Let $K$ be a torsor under $G_{X}$, and let $K|Z_{\Ll}$ be its
+inverse image on $Z_{\Ll}$. The trace of this torsor
+(\hyperrefext[XVII][XVII.subsubsec6.3.26]{6.3.26}), from $Z_{\Ll}$ to
+$\PP(f_{\ast}(\Ll)^{\vee})$ is a torsor
+$K_{\Ll}$ on $\PP(f_{\ast}(\Ll)^{\vee})$:
+$$
+K_{\Ll}=\Tr_{Z_{\Ll}/\PP}(K|Z_{\Ll}){\quoi}.
+$$
+
+By virtue of \hyperref[XVIII.thm1.2.2]{1.2.2}, there exists a triple, unique up to
+unique isomorphism, consisting of a $G$-torsor $\langle \Ll$, $K$] on $S$, a
+morphism $\varphi_{\Ll,K}:\GG_{m}\rightarrow G$ and
+an isomorphism
+$$
+K_{\Ll}\simeq
+p^{\ast}\langle \Ll,K]+\varphi_{\Ll,K}\Oo(1){\quoi}.
+$$
+
+\subsubsection{}\etiquette[1.3.3]{XVIII.subsubsec1.3.3}
+If\pageoriginale one writes the composition of torsors additively, one
+has canonically
+\begin{align*}
+& \langle \Ll,K_{1}+K_{2}] \simeq
+\langle \Ll,K_{1}]+\langle \Ll,K_{2}]\tag{1.3.3.1}\\
+& \varphi_{\Ll, K_{1}+K_{2}}=\varphi_{\Ll,K_{1}}+\varphi_{\Ll,K_{2}}{\quoi}.\tag{1.3.3.2}
+\end{align*}\etiquette[1.3.3.1]{XVIII.eq1.3.3.1}
+\etiquette[1.3.3.2]{XVIII.eq1.3.3.2}
+
+Let $\Ll_{1}$ and $\Ll_{2}$ be two invertible
+sheaves on $X$ satisfying (\hyperref[XVIII.par1.3.2.1]{1.3.2.1}), and
+$\Ll=\Ll_{1}\otimes \Ll_{2}$. The tensor
+product of sections defines a morphism
+$$
+\xymatrix@R=1.5cm@C=.5cm{
+ & **[r] \PP
+  (f_{\ast}(\Ll_1)^{\vee}) \ar[ld]^{\pr_1}& \times_S \ar[dd]^{p_{12}}& **[l]\PP
+  (f_{\ast}(\Ll_2)^{\vee})\ar[rr]^{\pi}\ar[rd]^{\pr_2} &     &
+ \PP(f_{\ast}(\Ll)^{\vee}) \ar@{-}[dd]^{p}\\
+**[r]\PP(f_*(\Ll_1)^{\vee})\ar[rrd]_{p_1}&          &                &                 &  **[l]\PP(f_{\ast}(\Ll_2)^{\vee}) \ar[lld]^{p_2}  &\\
+ &          &  S     \ar@{=}[rrr]        &                 &      & S.
+}
+$$
+One has $\pi^{\ast}Z_{\Ll}\simeq Z_{\Ll_{1}}+Z_{\Ll_{2}}$, whence an
+isomorphism (\hyperrefext[XVII][XVII.const6.3.27.1]{6.3.27.1})
+\begin{equation*}
+\pi^{\ast}K_{\Ll}=\pr^{\ast}_{1}K_{\Ll_{1}}+\pr^{\ast}_{2}K_{\Ll_{2}}{\quoi}.\tag{1.3.3.3}
+\end{equation*}\etiquette[1.3.3.3]{XVIII.eq1.3.3.3}
+
+One has a canonical isomorphism
+$$
+\pi^{\ast}\Oo(1)\simeq \pr^{\ast}_{1}\Oo(1)\otimes
+\pr^{\ast}_{2}\Oo(1){\quoi},
+$$
+so that \eqhyperref[XVIII.eq1.3.3.3]{1.3.3.3} can be rewritten
+\begin{gather*}
+\pi^{\ast}(p^{\ast}\langle \Ll,K]+\varphi_{\Ll,K}\Oo(1))=
+p^{\ast}_{12}\langle \Ll,K]+\pr^{\ast}_{1}\varphi_{\Ll,K}\Oo(1)+\pr^{\ast}_{2}\varphi_{\Ll,K}\Oo(1) \\
+= p^{\ast}_{12}\langle \Ll_{1},K]+p^{\ast}_{12}\langle \Ll_{2},K]+\pr^{\ast}_{1}\varphi_{\Ll_{1},K}\Oo(1)+\pr^{\ast}_{2}\varphi_{\Ll_{2}.K}\Oo(1){\quoi}. % source misprint: "\Ll_{2}.K" (period for comma) in the last subscript
+\end{gather*}
+
+One deduces from this, by a double application of \hyperref[XVIII.thm1.2.2]{1.2.2}, a
+canonical isomorphism
+\begin{gather*}
+\langle \Ll_{1}\otimes \Ll_{2}, K]=\langle \Ll_{1},K]+\langle \Ll_{2},K]\tag{1.3.3.4}
+\end{gather*}\etiquette[1.3.3.4]{XVIII.eq1.3.3.4}
+and\pageoriginale an identity
+$$
+\varphi_{\Ll_{1}}\otimes_{\Ll_{2},K}=\varphi_{\Ll_{1},K}=\varphi_{\Ll_{2},K}{\quoi}. % source misprint: left side printed "\varphi_{\Ll_{1}}\otimes_{\Ll_{2},K}" for \varphi_{\Ll_1\otimes\Ll_2,K}
+$$
+
+One therefore sees that $\varphi_{\Ll,K}$ depends only on $K$, and one
+sets
+\begin{equation*}
+\deg(K)=\varphi_{\Ll,K}{\quoi}.\tag{1.3.3.5}
+\end{equation*}\etiquette[1.3.3.5]{XVIII.eq1.3.3.5}%
+One therefore has
+\begin{align*}
+& K_{\Ll}\simeq
+p^{\ast}\langle \Ll,K]+\deg(K)\Oo(1){\quoi}.\tag{1.3.3.6}\\
+& \deg(K_{1}+K_{2})=\deg(K_{1})+\deg(K_{2}){\quoi}.\tag{1.3.3.7}
+\end{align*}\etiquette[1.3.3.6]{XVIII.eq1.3.3.6}
+\etiquette[1.3.3.7]{XVIII.eq1.3.3.7}
+
+
+Let $\mathcal{U}$ be an invertible sheaf locally a direct factor of
+$f_{\ast}\Ll$, defining a section $u$ of
+$\PP((f_{\ast}\Ll)^{\vee})$. Let $D_{u}$ be the relative
+divisor defined by the invertible local sections of $\mathcal{U}$.
+$$
+u^{\ast}\Oo(1)\simeq \mathcal{U}^{\vee}
+$$
+and one therefore deduces from \eqhyperref[XVIII.eq1.3.3.6]{1.3.3.6} that
+\begin{equation*}
+u^{\ast}K_{\Ll}=\Tr_{D_u/S}(K)\simeq
+\langle \Ll,K]-\deg(K)\mathcal{U}{\quoi}\nde{The notation $\Tr_{D_u/S}(K)$
+is introduced below in \eqhyperref[XVIII.eq1.3.5.0]{1.3.5.0}.}.\tag{1.3.3.8}
+\end{equation*}\etiquette[1.3.3.8]{XVIII.eq1.3.3.8}
+
+One leaves it to the reader to verify the compatibility:
+
+\begin{enonce*}{Proposition 1.3.4}\etiquette[1.3.4]{XVIII.prop1.3.4}
+The following diagram of isomorphisms \eqhyperref[XVIII.eq1.3.3.1]{1.3.3.1} and \eqhyperref[XVIII.eq1.3.3.4]{1.3.3.4} is
+commutative
+$$
+\xymatrix@C=.1cm@R=.1cm{
+\langle \Ll_{1}\otimes \Ll_{2}, K_{1}+K_{2}] & \simeq & \langle
+\Ll_{1}\otimes \Ll_{2}, K_{1}]+\langle \Ll_{1} \otimes \Ll_{2}, K_{2}]\\
+ & & \rotatebox{90}{$\simeq$} \\
+\rotatebox{90}{$\simeq$} & & \langle \Ll_{1}, K_{1}]+\langle\Ll_{2}, K_{1}]+\langle
+    \Ll_{1}, K_{2}]+\langle \Ll_{2}, K_{2}]\\
+ & & \rotatebox{-50}{$\Vert$}\\
+\langle\Ll_{1}, K_{1}+K_{2}]+\langle\Ll_{2},K_{1}+K_{2}] & \simeq  &
+    \langle\Ll_{1}, K_{1}]+\langle \Ll_{1},K_{2}]+\langle\Ll_{2},K_{1}]+\langle\Ll_{2},K_{2}].
+}
+$$
+
+\end{enonce*}
+
+Moreover, the isomorphisms \eqhyperref[XVIII.eq1.3.3.1]{1.3.3.1} and \eqhyperref[XVIII.eq1.3.3.4]{1.3.3.4} are
+compatible with the
+associativity and commutativity isomorphisms in a sense that one
+leaves it to the reader to make explicit. Formula \eqhyperref[XVIII.eq1.3.3.4]{1.3.3.4} then
+makes it possible to extend by ``linearity'' the definition of
+$\langle \Ll,K]$ when $\Ll$ no\pageoriginale longer
+necessarily satisfies condition (\hyperref[XVIII.par1.3.2.1]{1.3.2.1}).
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[1.3.5]{XVIII.subsubsec1.3.5}
+For every effective relative divisor $D$ on $X$, one sets
+\begin{equation*}
+\Tr_{D/S}(K)=\Tr_{D/S}(K|D){\quoi}.\tag{1.3.5.0}
+\end{equation*}\etiquette[1.3.5.0]{XVIII.eq1.3.5.0}
+
+If $\Oo(D)$ satisfies (\hyperref[XVIII.par1.3.2.1]{1.3.2.1}), the section
+\hyperref[XVIII.sec1]{1} of $\Oo(D)$ is a % source misprint: the canonical section 1 of O(D) is hyperlinked to section 1 of the exposé
+section of $f_{\ast}\Oo(D)$, and as such generates an
+invertible sheaf locally a direct factor of $f_{\ast}\Oo(D)$,
+of which it defines a trivialization. The isomorphism \eqhyperref[XVIII.eq1.3.3.8]{1.3.3.8}
+therefore provides us with an isomorphism 
+\begin{equation*}
+\langle \Oo(D),K]\simeq \Tr_{D/S}(K){\quoi}.\tag{1.3.5.1}
+\end{equation*}\etiquette[1.3.5.1]{XVIII.eq1.3.5.1}
+
+One verifies immediately that the diagrams
+$$\vcenter{
+\xymatrix{
+  \langle \Oo(D) , K_1 + K_2] \ar[r]^{\sim} \ar@{-}[d]_{\text{\rotatebox{90}{$\sim$}}}& \Tr_{D/S}(K_1 + K_2)\ar@{-}[d]^{\text{\rotatebox{90}{$\sim$}}}\\
+\langle \Oo(D),K_1] + \langle \Oo(D) ,K_2] \ar[r]^{\sim}& \Tr_{D/S}(K_1) + \Tr_{D/S}(K_2)
+}}\leqno{(1.3.5.2)}
+$$\etiquette[1.3.5.2]{XVIII.eq1.3.5.2}%
+and
+$$\vcenter{
+\xymatrix{
+\langle \Oo(D_1 + D_2),K] \ar[r]^{\sim}
+\ar@{-}[d]^{\text{\rotatebox{90}{$\sim$}}}& \Tr_{D_1 +
+  D_{2}/S}(K)\ar@{-}[d]^{\text{\rotatebox{90}{$\sim$}}\quad (XVII\
+  6.3.27.1)}\\ 
+\langle \Oo(D_1),K] + \langle \Oo(D_2),K] \ar[r]^{\sim}& \Tr_{D_1 /S}(K) +
+    \Tr_{D_{2} /S} (K)
+}}\leqno{(1.3.5.3)}
+$$\etiquette[1.3.5.3]{XVIII.eq1.3.5.3}%
+are commutative. This makes it possible, by linearity, to define
+the isomorphism \eqhyperref[XVIII.eq1.3.5.1]{1.3.5.1} for every relative divisor.
+
+\subsubsection{}\etiquette[1.3.6]{XVIII.subsubsec1.3.6}
+Let $D$ and $E$ be two effective relative Cartier divisors, and let
+$f$ be a rational function such that
+$$
+\text{\rm div\,}(f)=D-E{\quoi},
+$$
+\ie an isomorphism between $\Oo(D)$ and $\Oo(E)$. The isomorphism $f$
+between $\Oo(D)$ and $\Oo(E)$ defines, by \eqhyperref[XVIII.eq1.3.5.1]{1.3.5.1}, an isomorphism
+\begin{equation*}
+\langle f,K]:\Tr_{D/S}(K)\xrightarrow{\sim} \Tr_{E/S}(K){\quoi}.\tag{1.3.6.1}
+\end{equation*}\etiquette[1.3.6.1]{XVIII.eq1.3.6.1}%
+One\pageoriginale has, by \eqhyperref[XVIII.eq1.3.5.2]{1.3.5.2} for the second formula:
+\begin{align*}
+& \langle fg,K]=\langle f,K].\langle g,K]\\
+& \langle f,K_{1}+K_{2}]=\langle f,K_{1}]+\langle f,K_{2}]{\quoi}.
+\end{align*}
+
+If $\lambda$ is a section of $\Oo^{\ast}_{S}$, then, for every
+invertible sheaf $\Ll$ on $X$, multiplication by
+$\lambda$ is an automorphism of $\Ll$. By transport of
+structure, this automorphism induces on the two sides of \eqhyperref[XVIII.eq1.3.3.8]{1.3.3.8}
+automorphisms which are deduced from one another via the isomorphism
+\eqhyperref[XVIII.eq1.3.3.8]{1.3.3.8}. One deduces from this that
+$$
+\langle \lambda, K]=\deg (K)(\lambda){\quoi}\;;
+$$
+if $\deg(K)\neq 0$, the isomorphism $\langle f,K]$ between $\Tr_{D/S}(K)$ and
+$\Tr_{E/S}(K)$ therefore depends on the choice of $f$.
+
+Let $\lambda\in \Gamma(S,\Oo^{\ast}_{S})$, $g\in \Gamma(S,G)$,
+$\Ll$ an invertible sheaf on $X$ and $K$ a $G$-torsor on
+$X$. If $\langle \lambda,g]$ is the automorphism of $\langle \Ll,K]$ deduced
+by transport of structure from the automorphisms $\lambda$ of
+$\Ll$ and $g$ of $K$, then $\langle \lambda,g]$, identified with a
+section of $G$, is given by
+$\langle \lambda,g]=\langle \lambda,K]+\langle \Ll,g]$; since
+$\langle \Oo(D),g]=\Tr_{D/S}(g)$, one draws from the preceding formula that
+\begin{equation*}
+\langle \lambda,g]=\deg(K)(\lambda)+\deg(\Ll).g{\quoi}.\tag{1.3.6.2}
+\end{equation*}\etiquette[1.3.6.2]{XVIII.eq1.3.6.2}
+
+\subsubsection{}\etiquette[1.3.7]{XVIII.subsubsec1.3.7}
+Let $f:X\rightarrow S$ be a smooth projective curve over $S$ and $G$
+a group over $S$ satisfying \hyperref[XVIII.par1.3.1.1]{1.3.1.1}. If
+$X\xrightarrow{f_{0}}T\xrightarrow{\pi}S$ is the Stein factorization
+of $f$, then $\pi$ is an étale covering of $S$ and the
+sheaf $f_{\ast}G_{m}$ is the torus % source misprint: "G_{m}" for \GG_{m}
+$\prod_{T/S}\GG_{m}$. Locally on $S$ (for the étale
+topology), $X$ is the sum of a family of curves $(X_{i})_{i\in I}$ over
+$S$ with nonempty connected geometric fibers. If $K$ is a torsor
+under $G$ and $\Ll$ an invertible sheaf on $X$, one then
+sets
+$$
+\langle \Ll,K]=\sum_{i}\langle \Ll|X_{i},K|X_{i}]
+$$
+and one defines the degree of
+$K:f_{\ast}\GG_{m}=\GG^{I}_{m}\rightarrow G$ as having
+the coordinates $\deg(K|X_{i}):\GG_{m}\rightarrow G$. The
+local constructions globalize and provide\pageoriginale 
+functors and morphisms
+\begin{align*}
+& \langle \Ll,K]_{X/S}=\Tr_{T/S}(\langle \Ll,K]_{X/T})\tag{1.3.7.1}\\
+& \deg(K):f_{\ast}\GG_{m}=\prod_{T/S}\GG_{m}\longrightarrow G:\deg_{X/S}(K)=\prod_{T/S}\deg_{X/T}(K){\quoi}.\tag{1.3.7.2}
+\end{align*}\etiquette[1.3.7.1]{XVIII.eq1.3.7.1}
+\etiquette[1.3.7.2]{XVIII.eq1.3.7.2}
+
+For $\lambda$ an automorphism of $\Ll$, defined by an
+element $\lambda_{0}$ of $\Gamma(T,\Oo^{\ast}_{T})$, one has
+\begin{equation*}
+\langle \lambda,K]=\deg(K)(\lambda){\quoi}.\tag{1.3.7.3}
+\end{equation*}\etiquette[1.3.7.3]{XVIII.eq1.3.7.3}
+
+One defines the total degree of $K$ as the composite
+$$
+\deg \tot(K):\GG_{m}\longrightarrow
+f_{\ast}\GG_{m}\xrightarrow{\deg(K)}G{\quoi}.
+$$
+The preceding results provide:
+
+\begin{enonce*}[remark]{Formulary 1.3.8}\etiquette[1.3.8]{XVIII.for1.3.8}
+For every smooth projective curve $f:X\rightarrow S$, one has
+a functor $\langle~,~]$, of formation compatible with every base
+change, which to an invertible sheaf $\Ll$ on $X$ and a
+torsor $K$ under $f^{\ast}G$ associates a torsor $\langle \Ll,K]$ under
+$G$ on $S$. This functor is endowed with the following additional
+structures and satisfies the following conditions:
+\end{enonce*}
+
+\setcounter{subsubsection}{8}
+\paragraph{}\etiquette[1.3.8.1]{XVIII.par1.3.8.1}
+$\langle \Ll,K]$ is biadditive in $\Ll$ and $K$; the
+biadditivity isomorphisms are compatible with the associativity and
+commutativity isomorphisms, with base changes,
+satisfy the compatibility (\hyperref[XVIII.prop1.3.4]{1.3.4}) and are compatible with the
+isomorphisms (\hyperref[XVIII.par1.3.8.2]{1.3.8.2}) below (via
+\hyperrefext[XVII][XVII.par6.3.25.3]{6.3.25.3} and \hyperrefext[XVII][XVII.const6.3.27.1]{6.3.27.1}).
+
+\paragraph{}\etiquette[1.3.8.2]{XVIII.par1.3.8.2}
+One has, for every effective relative divisor $E$ on $X/S$, a
+canonical isomorphism
+$$
+\langle \Oo(E),K]\simeq \Tr_{E/S}(K|E){\quoi}.
+$$
+
+\paragraph{}\etiquette[1.3.8.3]{XVIII.par1.3.8.3}
+The degree \eqhyperref[XVIII.eq1.3.7.2]{1.3.7.2} satisfies, for $\lambda\in f_{\ast}\GG_{m}$
+an automorphism of $\Ll$,
+$$
+\langle \lambda,K]=\deg(K)(\lambda){\quoi}.
+$$
+For $\lambda\in \GG_{m}(S)$, the total degree satisfies
+$$
+\langle \lambda,K]=\deg\tot(K)(\lambda){\quoi}.
+$$
+Likewise\pageoriginale, for $g\in G(S)$ one has
+$\langle \Ll,g]=\deg(\Ll).g$.
+
+One deduces from this a canonical isomorphism:
+\begin{equation*}
+\langle f^{\ast}\Ll,K]\simeq \deg\tot(K)(\Ll){\quoi}.\tag{1.3.8.4}
+\end{equation*}\etiquette[1.3.8.4]{XVIII.eq1.3.8.4}
+
+It follows immediately from the definitions that for every homomorphism
+$\varphi:G\rightarrow G'$, one has a canonical isomorphism,
+compatible with the preceding data:
+\begin{equation*}
+\langle \Ll,\varphi(K)]\simeq \varphi(\langle \Ll,K]){\quoi}.\tag{1.3.8.5}
+\end{equation*}\etiquette[1.3.8.5]{XVIII.eq1.3.8.5}
+
+\setcounter{paragraph}{5}
+\paragraph{}\etiquette[1.3.8.6]{XVIII.par1.3.8.6}
+Let $u:X\rightarrow Y$ be a flat morphism between smooth projective
+curves over $S$. One then has isomorphisms compatible with
+biadditivity and with base changes:
+\begin{itemize}
+\item[--] For $\Ll$ an invertible sheaf on $X$ and $K$ a
+$G_{Y}$-torsor on $Y$, one has
+$$
+\langle \Ll, u^{\ast}K]\xrightarrow{\sim}\langle N_{X/Y}(\Ll),K]{\quoi}.
+$$
+
+\item[--] For $\Ll$ an invertible sheaf on $X$ and $K$ a % source misprint: "on $X$" for $\Ll$ (here $\Ll$ lives on $Y$, since u^*\Ll is formed)
+$G_{X}$-torsor on $X$, one has
+$$
+\langle u^{\ast}\Ll,K]\xrightarrow{\sim}
+\langle \Ll,\Tr_{X/Y}K]{\quoi}.
+$$
+\end{itemize}
+Moreover, these isomorphisms satisfy an evident compatibility for
+a composite $uv$ of morphisms of curves; for $\Ll=\Oo(E)$,
+they are identified with the isomorphisms (\hyperrefext[XVII][XVII.const6.3.27.2]{6.3.27.2})
+\begin{align*}
+\Tr_{E/S}(u^{\ast}K) &\xrightarrow{\sim} \Tr_{u_{\ast}E/S}(K)\\
+\Tr_{u^{\ast}E/S}(K) &\xrightarrow{\sim} \Tr_{E/S}\Tr_{X/Y}K{\quoi}.
+\end{align*}
+It remains to prove \hyperref[XVIII.par1.3.8.6]{1.3.8.6}. One reduces to the case of $X$ and $Y$ with nonempty
+connected geometric fibers and one notes that the explicit formulas
+above provide, for each section $s$ of $\Ll$
+which does not vanish as a section of the direct image of
+$\Ll$, an isomorphism $\Psi_{s}$ of the desired type, homogeneous in
+$s$, and hence independent of $s$ for $\Ll$ satisfying
+(\hyperref[XVIII.par1.3.2.1]{1.3.2.1}). The general case follows.
+
+
+\subsubsection{}\etiquette[1.3.9]{XVIII.subsubsec1.3.9}
+Under the hypotheses \hyperref[XVIII.subsubsec1.3.7]{1.3.7}, 
+one has seen (\hyperref[XVIII.for1.3.8]{1.3.8}) that every $G$-torsor $K$
+on $X$ defines a functor $\langle \ast,K]$, denoted below by
+$F(\ast)$, 
+endowed\pageoriginale with the following additional data and satisfying
+the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $F$ is a morphism of fppf stacks over $S$
+  (\hyperrefext[XVII][XVII.subsec0.10]{0.10} and \textsc{Giraud} 
+\cite{1})
+\begin{itemize}
+\item[--] with source the stack whose $T$-objects, for $T$ an
+$S$-scheme, are the invertible sheaves on $X_{T}$
+
+\item[--] with target the stack of $G$-torsors.
+\end{itemize}
+
+\item The functor $F$ is endowed with additivity isomorphisms
+$F(\Ll_{1}\otimes \Ll_{2})\xrightarrow{\sim}F(\Ll_{1})+F(\Ll_{2})$,
+which are functorial, compatible with the associativity and
+commutativity isomorphisms, and compatible with base changes.
+\end{enumerate}
+
+\begin{enonce*}{Theorem 1.3.10}\etiquette[1.3.10]{XVIII.thm1.3.10}
+Under the hypotheses of \hyperref[XVIII.subsubsec1.3.7]{1.3.7}, the functor
+$\Phi:K\mapsto \langle \ast,K]$ is 
+an equivalence between the category of $G$-torsors on $X$ and the
+category of morphisms of stacks considered in
+(\hyperref[XVIII.subsubsec1.3.9]{1.3.9}). 
+\end{enonce*}
+
+One easily reduces to the case where $X$ has nonempty connected fibers.
+
+Let $F$ satisfy \hyperref[XVIII.subsubsec1.3.9]{1.3.9} (i) and (ii). For every
+$S$-scheme $T$ and every section $t$ of $X_{T}/T$, let us again denote by $t$ the
+relative divisor $t(T)$. $F(\Oo(t))$ is then a $G_{T}$-torsor on $T$. One
+will denote by $\Psi(F)$ the torsor thus obtained on $X$, for $t$ the
+``universal point'' of $X$, with values in $X$, defined by
+the identity map from $X$ to $X$. For every section $t$ as
+above, one has
+\begin{equation*}
+F(\Oo(t))\simeq t^{\ast}\Psi(F){\quoi}.\tag{1.3.10.1}
+\end{equation*}\etiquette[1.3.10.1]{XVIII.eq1.3.10.1}
+
+The isomorphism \hyperref[XVIII.par1.3.8.2]{1.3.8.2} provides an isomorphism of functors
+$\Psi\circ\Phi \simeq \Id$. Let us construct an isomorphism
+$\Phi\circ\Psi\simeq \Id$.
+
+For each section $t$ of $X_{T}$ over $T$, the isomorphism \eqhyperref[XVIII.eq1.3.10.1]{1.3.10.1}
+is an isomorphism
+$$
+F(\Oo(t))\xrightarrow[\alpha]{\sim}\langle \Oo(t),\Psi(F)]{\quoi}.
+$$
+
+By addition, each family $t_{1},\ldots, t_{n}$ of sections of
+$X_{T}$ over $T$ defines an isomorphism
+$$
+F(\Oo(\sum t_{i}))\xrightarrow[\alpha]{\sim}\langle \Oo(\sum
+t_{i}),\Psi(F)]{\quoi},
+$$
+and by \hyperref[XVIII.subsubsec1.3.9]{1.3.9} (ii), this isomorphism does not
+depend on the order of the $t_{i}$.
+
+Let us take\pageoriginale $T=(X/S)^{n}$ and for $t_{1}\ldots t_{n}$ the
+universal $n^{\text{\rm tuple}}$ of sections. If $T'=\Sym^{n}_{S}(X)$,
+one then has on $X_{T'}$ a divisor $\sum t_{i}$, of which the
+divisor $\sum t_{i}$ on $X_{T}$ is the inverse image. On $T$,
+$\alpha$ is a symmetric isomorphism
+$$
+\alpha:F(\Oo(\sum t_{i}))\xrightarrow{\sim} \langle \Oo(\sum
+t_{i}),\Psi(F)]
+$$
+between torsors that are inverse images of torsors on $T'$. By hypothesis
+(\hyperref[XVIII.par1.3.1.1]{1.3.1.1}) (ii), this isomorphism comes from one and only one
+isomorphism on $T'$
+$$
+\alpha:F(\Oo(\sum t_{i}))\xrightarrow{\sim} \langle \Oo (\sum
+t_{i}),\Psi (F)]\qquad (\text{\rm over  } T'){\quoi}.
+$$
+
+By \hyperrefext[XVII][XVII.prop6.3.9]{6.3.9}, one thus has, for every relative divisor $D$ on
+$X$, an isomorphism
+\begin{equation*}
+\alpha_{D}:F(\Oo(D))\xrightarrow{\sim}
+\langle \Oo(D),\Psi(F)]{\quoi},\tag{1.3.10.2}
+\end{equation*}\etiquette[1.3.10.2]{XVIII.eq1.3.10.2}%
+additive in $D$, and of formation compatible with every base change.
+
+Let $\Ll$ be an invertible sheaf on $X$ that is sufficiently ample
+in the sense \hyperref[XVIII.par1.3.2.1]{1.3.2.1}. Each everywhere nonzero section $s$ of
+$f_{\ast}\Ll$ defines, with the notation of \hyperref[XVIII.subsubsec1.3.2]{1.3.2}, an
+isomorphism
+$$
+s:\Oo(D_{s})\xrightarrow{\sim}\Ll{\quoi},
+$$
+whence, by \eqhyperref[XVIII.eq1.3.10.2]{1.3.10.2}, an isomorphism
+\begin{equation*}
+\alpha_{s}:F(\Ll)\xrightarrow{\sim}\langle \Ll,\Psi(F)]{\quoi}.\tag{1.3.10.3}
+\end{equation*}\etiquette[1.3.10.3]{XVIII.eq1.3.10.3}
+
+Let us prove that this isomorphism does not depend on $s$. Indeed:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The formation of $\alpha_{s}$ is compatible with every base
+change
+
+\item There exists a homomorphism $\varphi:\GG_{m}\rightarrow G$ such that
+$$
+\alpha_{\lambda s}=\varphi(\lambda).\alpha_{s}
+$$
+(by the functoriality of the two sides of \eqhyperref[XVIII.eq1.3.10.3]{1.3.10.3}).
+\end{enumerate}
+
+One necessarily has $\varphi=0$, otherwise the torsor on
+$\PP((f_{\ast}\Ll)^{\vee})$ which is the inverse image of
+$F(\Ll)-\langle \Ll,\Psi(F)]$ would be of degree $\neq 0$. The
+$\alpha_{s}$ therefore define a morphism from
+$\PP((f_{\ast}\Ll)^{\vee})$ to $G$, and the latter is
+constant by hypothesis\pageoriginale (\hyperref[XVIII.par1.3.1.1]{1.3.1.1}) (i). 
+One can therefore set $\alpha_{\Ll}=\alpha_{s}$.
+
+The isomorphisms $\alpha_{\Ll}$ therefore form an isomorphism
+of functors between the restrictions of the functors $F$ and $\langle x,\Psi(F)]$ % source misprint: "x" for \ast in \langle x,\Psi(F)]
+to the sufficiently ample sheaves. This isomorphism is compatible with the
+additivity isomorphisms, which makes it possible to extend it by
+linearity to all invertible sheaves and completes the construction
+of
+$$
+\alpha:\Phi\circ\Psi\simeq \Id{\quoi}.
+$$
+
+\begin{enonce*}[remark]{Example 1.3.11}\etiquette[1.3.11]{XVIII.exem1.3.11}
+$G=\GG_{m}$. Under the hypotheses \hyperref[XVIII.subsubsec1.3.7]{1.3.7}, and in the
+particular case where $G=\GG_{m}$, one will write $\langle~,~\rangle $ rather than
+$\langle~,~]$; if $\Ll$ and $\Mm$ are two invertible sheaves
+on $X$, then $\langle \Ll$, $\Mm\rangle $ is an invertible
+sheaf on $S$. One moreover has isomorphisms (\hyperref[XVIII.par1.3.8.2]{1.3.8.2})
+$$
+\langle \Oo(D),\Mm\rangle \simeq N_{D/S}(\Mm){\quoi}.
+$$
+
+If $D$ and $E$ are disjoint effective relative divisors, then
+$\Oo(E)|D$ is canonically isomorphic to $\Oo$, whence an isomorphism
+\begin{equation}
+\sigma_{D,E}:\langle \Oo(D),\Oo(E)\rangle \simeq N_{D/S}(\Oo(E))\simeq
+N_{D/S}(\Oo)\simeq \Oo{\quoi}.\tag{1.3.11.1}
+\end{equation}\etiquette[1.3.11.1]{XVIII.eq1.3.11.1}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.3.12}\etiquette[1.3.12]{XVIII.prop1.3.12}
+Let $(D_{i})_{i=1,2}$ and $E$ be effective relative divisors, with
+$D_{i}$ disjoint from $E$ $(i=1,2)$. Let $f$ be a rational function
+satisfying $\text{\rm div\,}(f)=D_{1}-D_{2}$, \ie an isomorphism
+$f:\Oo(D_{1})\xrightarrow{\sim}\Oo(D_{2})$. The following diagrams
+of isomorphisms are commutative
+\begin{equation*}
+\vcenter{
+\xymatrix@C=2.5cm@R=1.25cm{
+\langle \Oo(D_1), \Oo(E)\rangle   \ar[d]^{\langle f,\Oo(E)\rangle } \ar[r]^(.65){\sigma_{D_{1},E}} & \Oo\ar[d]^{N_{E/S}(f)}\\
+\langle \Oo(D_2),\Oo(E)\rangle    \ar[r]^(.65){\sigma_{D_{2},E}} & \Oo
+}}\tag{1.3.12.1}
+\end{equation*}\etiquette[1.3.12.1]{XVIII.eq1.3.12.1}
+\begin{equation*}
+\vcenter{
+\xymatrix@C=2.5cm@R=1.25cm{
+\langle \Oo(E), \Oo(D_1)\rangle   \ar[d]^{\langle \Oo(E),f\rangle } \ar[r]^(.65){\sigma_{E,D_{1}}} & \Oo\ar[d]^{N_{E/S}(f)}\\
+\langle \Oo(E),\Oo(D_2)\rangle    \ar[r]^(.65){\sigma_{E,D_{2}}} & \Oo
+}}\tag{1.3.12.2}
+\end{equation*}\etiquette[1.3.12.2]{XVIII.eq1.3.12.2}
+\end{enonce*}
+
+The\pageoriginale formula \eqhyperref[XVIII.eq1.3.12.2]{1.3.12.2} simply expresses the
+commutativity of the diagram
+$$
+\xymatrix@C=2.5cm@R=1.25cm{
+N_{E/S}(\Oo(D_1))  \ar[r]^(.55){\sim} \ar[d]^{N_{E/S}(f)} & \Oo \ar[d]^{N_{E/S}(f)} \\         
+N_{E/S}(\Oo(D_2))  \ar[r]^(.55){\sim} & \Oo.
+}
+$$
+
+For every $S$-scheme $T$ and every invertible sheaf $\Ll$ on
+$X_{T}$, let us set $F(\Ll)=N_{E_{T}/T}(\Ll)$. The
+hypotheses of \hyperref[XVIII.thm1.3.10]{1.3.10} are satisfied by this functor, so
+that there exists a unique invertible sheaf $\Mm$ endowed with an
+isomorphism of functors compatible with biadditivity:
+$$
+N_{E_{T}/T}(\Ll)\xrightarrow{\sim}\langle \Ll,\Mm\rangle {\quoi}.
+$$
+
+Moreover, if $d:T\rightarrow X_{T}$ is a section of $X$ over $T$, one
+has canonically
+$$
+d^{\ast}\Mm\xrightarrow{\sim} N_{E_{T}/T}(\Oo(d)){\quoi}.
+$$
+Taking for $d$ the universal section, of $X$, $\Delta:X\rightarrow
+X_{X}$, one finds 
+$$
+\Mm\xrightarrow{\sim} N_{E_{X}/X}(\Oo(\Delta)){\quoi}.
+$$
+
+Locally on $S$, $E$ is a sum of sections $E=\sum t_{i}$
+(\hyperrefext[XVII][XVII.subsec6.3]{6.3}); for such an $E$, one has
+$$
+N_{E_{X}/X}(\Oo(\Delta))=\otimes
+t^{\ast}_{i}\Oo(\Delta)=\sum\Oo(t_{i})=\Oo(E){\quoi},
+$$
+and this isomorphism, being independent of the order of the $t_{i}$, defines
+a canonical isomorphism\nde{The argument seems to assume that, locally,
+the $t_i$ are well defined up to permutation, which is not true,
+as one can see in the case where $S=\Spec k[\epsilon]$ is the
+spectrum of the algebra of dual numbers, $X=\PP^1_S$ and $E$ is the
+closed subscheme of $\AA^1_S=\Spec \Oo_S[T]\subset X$ defined by
+the equation $(T-\varepsilon)(T+\varepsilon)=T^2$. It seems that one should
+rather apply the ``convoluted descent'' condition
+\hyperref[XVIII.par1.3.1.1]{1.3.1.1}~(ii) to obtain the result in the situation of the
+universal divisor on $X$ after base change
+by $\Sym^n_S X\to S$ before deducing it for the divisor $E$.}
+\begin{equation*}
+N_{E_{X}/X}(\Oo(\Delta))\sim \Oo(E){\quoi},\tag{1.3.12.3}
+\end{equation*}\etiquette[1.3.12.3]{XVIII.eq1.3.12.3}%
+so that
+\begin{equation*}
+N_{E_{T}/T}(\Ll)\xrightarrow{\sim}\langle \Ll,\Oo(E)\rangle{\quoi}.%
+\tag{1.3.12.4}
+\end{equation*}\etiquette[1.3.12.4]{XVIII.eq1.3.12.4}
+
+The isomorphism \eqhyperref[XVIII.eq1.3.12.3]{1.3.12.3} is compatible with biadditivity, with
+base changes, and is characterized by the fact that, moreover, for
+every\pageoriginale section $d$ of $X_{T}$ over $T$, the isomorphism
+$$
+N_{E/T}(\Oo(d))\xrightarrow{\sim}\langle \Oo(d),\Oo(E)\rangle
+\xrightarrow{\sim} d^{\ast}\Oo(E)
+$$
+is the inverse image of the universal isomorphism \eqhyperref[XVIII.eq1.3.12.3]{1.3.12.3}. In
+particular, for $d$ disjoint from $E$, the diagram
+$$
+\xymatrix{
+N_{E/T}(\Oo(d))  \ar[r]^{\sim} \ar@{=}[d]& \langle \Oo(d), \Oo(E)\rangle 
+\ar[r]^{\sim} & d^\ast\Oo(E) \ar@{=}[d]\\
+\Oo              \ar@{=}[rr] &          & \Oo  
+}
+$$
+is commutative. By addition\nde{The same objection raised above applies
+here too. One can argue in the same way by considering ``the universal
+divisor disjoint from $E$'' defined after base change by
+$\Sym^n_S (X-E)\to S$.},
+one deduces from this that for $D$ disjoint from
+$E$, the diagram
+\begin{equation*}
+\vcenter{
+\xymatrix{
+N_{E/T}(\Oo(D))  \ar[r]^{\sim} \ar@{=}[d]& \langle \Oo(D), \Oo(E)\rangle 
+\ar[r]^{\sim} & N_{D/T}(\Oo(E)) \ar@{=}[d]\\
+\Oo              \ar@{=}[rr] &          & \Oo  
+}}\tag{1.3.12.5}
+\end{equation*}\etiquette[1.3.12.5]{XVIII.eq1.3.12.5}%
+is commutative. The arrow $\sigma_{E,D}$ is therefore the composite of
+the inverse of \hyperref[XVIII.eq1.3.12.4]{1.3.12.4} and of an evident arrow
+$$
+\langle \Oo(D),\Oo(E)\rangle \xleftarrow{\sim} N_{E/S}(\Oo(D))\longrightarrow
+\Oo
+$$
+and \eqhyperref[XVIII.eq1.3.12.1]{1.3.12.1} follows immediately, since
+\hyperref[XVIII.eq1.3.12.4]{1.3.12.4} is functorial.
+

@@ -1,0 +1,813 @@
+\subsection{}\etiquette[6.0]{VI.subsec6.0}
+
+We assume that the reader is familiar with the theory of
+fibered categories \cite{5}. The purpose of this number is essentially to fix
+the terminology and the notation concerning fibered
+categories. All the categories considered in this number
+will belong, unless otherwise stated, to a fixed universe
+$\Uu$.
+
+Let $\Ff$, $\Gg$, $\Ee$ be three categories,
+$\pi : \Ff \to \Ee$ and ${\pi}' : \Gg \to
+\Ee$ two functors. One denotes by
+$\Hhom_{\Ee}(\Ff, \Gg)$ the category whose
+  objects are the functors $u : \Ff \to \Gg$ such that
+  the diagram
+\[
+\xymatrix@=1.75cm{
+\Ff \ar@{-}[rr]^{u} \ar[rd]_{\pi}&             &\Gg \ar[ld]^{\pi'}\\
+           & \Ee &
+}\]
+is commutative, and whose morphisms are the
+$\Ee$-morphisms of functors, \ie the morphisms of functors
+transformed by $\pi'$ into identity morphisms.
+
+Let $\xi$ be an object of $\Ee$. The objects $X$ of
+$\Ff$ such that $\pi (X) = \xi$ are called \emph{the objects
+  of $\Ff$ over} $\xi$. Let $f : \xi \to n$ be a % source misprint: $n$ for $\eta$ in "$f : \xi \to n$"
+morphism of $\Ee$. The morphisms $m$ of $\Ff$ such
+that $\pi(m) = f$ are called the morphisms of $\Ff$
+\emph{over}\pageoriginale $f$. Let $f : \xi \to \eta$ be a
+morphism of $\Ee$ and $X$ an object of $\Ff$ over $\xi$, $Y$
+an object of $\Ff$ over $\eta$; one denotes by
+$\Hom_f(X, Y)$ the set of morphisms from $X$ to $Y$ over $f$.
+
+\begin{enonce*}{Definition 6.1}\etiquette[6.1]{VI.def6.1}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item A morphism $m : X \to Y$ of $\Ff$ is said to be \emph{cartesian} if
+  for every morphism $p : Z \to Y$ over $\pi (m)$, there exists
+  a unique morphism $q : Z \to X$ over the identity of $\pi
+  (X)$ such that $m q = p$.
+
+\item The category $\Ff$ is said to be \emph{prefibered} by $\pi$
+  over $\Ee$ if for every morphism $f : \xi \to \eta$
+  of $\Ee$ every object of $\Ff$ over $\eta$
+  is the target of a cartesian morphism over $f$.
+
+\item The category $\Ff$ is said to be \emph{fibered} by $\pi$ over
+  $\Ee$ if it is prefibered and if the composite of two
+  composable cartesian morphisms of $\Ff$ is a cartesian
+  morphism.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[6.1.1]{VI.subsubsec6.1.1}
+
+Let $\xi$ be an object of $\Ee$. One calls \emph{fiber
+  category} of $\Ff$ at $\xi$, and one denotes by
+  $\Ff_{\xi}$, the subcategory of $\Ff$ whose
+  objects are the objects of $\Ff$ over $\xi$ and whose
+  morphisms are the morphisms of $\Ff$ over
+  $\id_{\xi}$. Given two objects $X$ and $Y$ of $F_{\xi}$, one denotes % source misprint: $F_{\xi}$ for $\Ff_{\xi}$
+  by $\Hom_{\xi} (X, Y)$ the set of morphisms from $X$ to $Y$
+  in $\Ff_{\xi}$.
+
+\subsubsection{}\etiquette[6.1.2]{VI.subsubsec6.1.2}
+
+Let $f : \xi \to \eta$ be a morphism of $\Ee$. An object of $Y$ % source misprint: "Un objet de $Y$" for "Un objet $Y$ de $\Ff$"
+over $\eta$ is the target of a cartesian morphism over $f$
+if and only if the functor defined on the fiber $\Ff_{\xi}$
+with values in sets
+$$
+Z \mapsto \Hom_f(Z, Y)\quad Z \in \ob (\Ff_{\xi}){\quoi},
+$$
+is representable. When the category $\Ff$ is prefibered,
+the functor
+$$
+Y \mapsto \Hom_f(., Y)\quad Y \in \ob (\Ff_{\eta}){\quoi},
+$$
+with values in the category of presheaves of sets on
+$\Ff_{\xi}$, in fact takes its values in the category of
+representable functors on $\Ff_{\xi}$, and therefore defines, up
+to unique isomorphism, a functor $f^{\ast} : \Ff_{\eta} \to
+\Ff_{\xi}$, which is called the \emph{inverse\pageoriginale image
+   functor for} $f$. Suppose that the category $\Ff$
+is prefibered and choose for every morphism $f$ of $\Ee$ a base
+change functor $f^{\ast}$. The category $\Ff$ is then
+fibered over $\Ee$ if and only if for every pair
+$f$ and $g$ of composable morphisms of $\Ee$ the composite
+functor $f^{\ast}g^{\ast}$ is an inverse image functor. Let
+then
+\begin{equation*}
+C_{f, g} : f^{\ast} g^{\ast} \to (gf)^{\ast}\tag{6.1.2.1}
+\end{equation*}\etiquette[6.1.2.1]{VI.eq6.1.2.1}
+be the canonical isomorphism. The isomorphisms $C_{f,g}$ satisfy a
+cocycle condition, coming from the associativity of the composition
+of morphisms in $\Ee$:
+\begin{equation*}
+C_{f, hg}(f^{\ast} \circ C_{g, h}) = C_{gh, f}(C_{f, g} \circ h^{\ast})\tag{6.1.2.2}
+\end{equation*}\etiquette[6.1.2.2]{VI.eq6.1.2.2} % source misprint: $C_{gh, f}$ for $C_{gf, h}$ in 6.1.2.2
+
+\subsubsection{}\etiquette[6.1.3]{VI.subsubsec6.1.3}
+
+Conversely, when one is given for every object $\xi$ of
+$\Ee$ a category $\Ff_{\xi}$, for every morphism
+$f : \xi \to \eta$ a functor $f^{\ast} : \Ff_\eta \to
+\Ff_{\xi}$, and for every pair $(f, g)$ of morphisms of
+$\Ee$ an isomorphism of functors $C_{f, g} : f^{\ast}
+g^{\ast} \to (fg)^{\ast}$, such that the $C_{f, g}$ satisfy % source misprint: $(fg)^{\ast}$ for $(gf)^{\ast}$ (\cf 6.1.2.1)
+condition \eqhyperref[VI.eq6.1.2.2]{6.1.2.2}, one can construct in an essentially
+unique way a category $\Ff$ fibered over $\Ee$
+whose fibers ``are'' the categories $\Ff_{\xi}$ and whose
+base change functors can be chosen ``equal'' to the
+functors given in advance \cite{5}.
+
+\subsubsection{}\etiquette[6.1.4]{VI.subsubsec6.1.4}
+Let $\Ff$ and $\Gg$ be two categories over
+$\Ee$. One denotes by
+$$
+\Hhom_{\cart/\Ee} (\Ff, \Gg)
+$$
+the full subcategory of $\Hhom_{\Ee} (\Ff,
+\Gg)$ defined by the functors which transform the
+cartesian morphisms of $\Ff$ into cartesian morphisms of
+$\Gg$. The objects of \\ $\Hhom_{\cart/\Ee} (\Ff,
+\Gg)$ are called \emph{cartesian functors}.
+
+Let $C$ and $C'$ be two categories and $S$ a set of morphisms of
+the category $C$. One denotes by $\Hom_{S^{-1}} (C, C')$ the set of
+functors from $C$ to $C'$ which transform the morphisms of $S$ into
+isomorphisms.
+
+Let us denote by (Cat) the category whose objects are the categories
+belonging to the universe and whose morphisms are the functors
+between these categories (the category (Cat) does not belong to the universe).
+
+Let $\Ff$ be a category over $\Ee$ and $S$
+the set of cartesian morphisms of $\Ff$. The category
+$\Ff$ defines two functors on (Cat) with values in the
+category\pageoriginale of sets belonging to the universe:
+$$
+C \mapsto \Hom_{S^{-1}} (\Ff, C)\quad C \in \ob (\Cat)
+$$
+
+$C \mapsto \Hom_{\Cart /\Ee} (\Ff, C  \times
+\Ee) =$ \{Cartesian functors from $\Ff$ to $C \times
+  \Ee$\}
+
+(the category $C\times \Ee$ is regarded as a category
+over $\Ee$ by the second projection functor).
+
+\begin{enonce*}{Proposition 6.2}\etiquette[6.2]{VI.prop6.2}
+The functors $(\Cat) \to (\Ens):$
+\begin{align*}
+C &\mapsto \Hom_{S^{-1}} (\Ff, C)\\
+C &\mapsto \Hom_{\Cart/\Ee} (\Ff, C \times \Ee)
+\end{align*}
+are canonically isomorphic. They are representable.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+To prove the first assertion, it
+suffices to remark that the cartesian morphisms of $C \times
+\Ee$ are the morphisms of the form $m \times f$, where $m$ is
+an isomorphism of $C$. To prove the second assertion, it suffices
+to prove that the functor $\Hom_{S^{-1}} (\Ff, .)$ is
+representable. This follows from \cite{1}. Let us merely indicate the idea of the
+proof. One formally adjoins to the morphisms of $\Ff$
+the inverses of the morphisms of $S$. One considers the free category
+generated by the objects of $\Ff$, the morphisms of
+$\Ff$ and the formal inverses of the morphisms of $S$ (category of paths). One passes to the quotient
+by the relations coming from the relations between morphisms of
+$\Ff$ and the relations of the type:
+$$
+s^{-1} s = \id\quav \text{ss}^{-1} = \id\quad  s \in S{\quoi}.
+$$
+The category thus obtained is denoted $\Ff(S^{-1})$; endowed with the
+canonical functor $Q = \Ff \to \Ff(S^{-1})$, it represents the functor
+$\Hom_{S^{-1}} (\Ff, .)$.
+\end{enonce*}
+
+\begin{enonce*}{Definition 6.3}\etiquette[6.3]{VI.def6.3}
+When $\Ff$ is fibered over $\Ee$ the
+functor $\Hom_{S^{-1}} (\Ff, .)$ is denoted
+$\varinjlim_{\mathcal{E}^{\circ}} \Ff$
+and is called the inductive limit functor of $\Ff$ over
+$\mathcal{E}^{\circ}$. The category which represents it is also
+denoted $\varinjlim_{\mathcal{E}^{\circ}}
+\Ff$ and is called the inductive limit category of
+$\Ff$ over $\Ee^{\circ}$.
+\end{enonce*}
+
+\setcounter{subsection}{4}
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[6.4.0]{VI.subsubsec6.4.0}
+
+Suppose $\Ff$ fibered over $\Ee$; choose
+for every morphism $f$ of $\Ee$ a base change functor
+over $f$ and let
+$$
+Q :\Ff \to \varinjlim_{\mathcal{E}^{\circ}} \Ff
+$$
+be\pageoriginale the canonical functor. The inclusion functors of the fibers of
+$\Ff$ into $\Ff$ composed with the functor $Q$
+provide, for every object $\xi$ of $\Ee$, a functor
+$$
+u_{\xi} : \Ff_{\xi} \to \varinjlim_{\mathcal{E}} \Ff
+$$
+and for every morphism $f : \xi \to \eta$ of $\Ee$ a
+diagram commutative up to canonical isomorphism:
+\[
+\xymatrix@R=1cm@C=3cm{
+\Ff_{\eta} \ar[rd]^{u_{\eta}} \ar[dd]_{f^\ast}&\\
+                   &\displaystyle\mathop{\varinjlim}_{\Ee^{0}}\Ff\\
+\Ff_{\xi} \ar[ru]_{u_{\xi}} &
+}
+\]
+The category $\varinjlim_{\mathcal{E}^{\circ}} \Ff$ then appears
+as the inductive limit \emph{in the sense of pseudo-functors}
+\cite{5} of the pseudo-functor $\Ee^{\circ} \to \Cat$ which associates to
+every $\xi \in \ob$, $\Ff_{\xi}$ and to every $f : \xi \to \eta$, the % source misprint: $\xi \in \ob$ for $\xi \in \ob(\Ee)$
+functor $f^{\ast} : \Ff_{\eta} \to \Ff_{\xi}$. Note however
+that even when $\xi \mapsto \Ff_{\xi}$ is a genuine functor,
+the category $\varinjlim_{\mathcal{E}^{\circ}} \Ff$ is not in
+general the inductive limit in the sense of I 2 of the functor $\xi \mapsto
+\Ff_{\xi}$ (\cf \hyperref[VI.exe6.8]{6.8}).
+
+\begin{enonce*}{Proposition 6.4}\etiquette[6.4]{VI.prop6.4}
+Let $\Ff$ be a category fibered over $\Ee$. One
+assumes that the category $\Ee$ has the following
+properties:
+\begin{itemize}
+\item[L1)] Every diagram
+\[
+\xymatrix@C=1.5cm@R=.65cm{
+\bigdot \ar[rd]& \\
+        & \bigdot\\
+\bigdot \ar[ru]&
+}
+\]
+can be embedded in a commutative diagram:
+\[
+\xymatrix@C=1.25cm@R=1cm{
+        & \bigdot \ar[rd]&\\
+\bigdot \ar[ru]\ar[rd]&         & \bigdot\\
+        & \bigdot \ar[ru]&
+}
+\]
+
+\item [L2)] For\pageoriginale every pair of morphisms $u, v : \cdot
+  \rightrightarrows \cdot$ such that there exists a morphism $t$ satisfying
+  the relation $tu = tv$, there exists a morphism $w$ satisfying the
+  relation $uw = vw$.
+
+(Note that if the category $\Ee^{\circ}$ is pseudo-filtered
+\emph{(I 2.7)}, it has the properties \emph{L1)} and
+\emph{L2)}). The set $S$ of
+cartesian morphisms of $\Ff$ then has the properties:
+
+\item[Fr1)] The set $S$ is stable under composition. The
+  isomorphisms belong to~$S$.
+
+\item[Fr2)] Every diagram
+\[
+\xymatrix@C=1.5cm@R=.65cm{
+\bigdot \ar[rd]& \\
+        & \bigdot\\
+\bigdot \ar[ru]^{s}&,
+}
+\]
+where $s$ belongs to $S$, can be completed to a commutative diagram
+\[
+\xymatrix@C=1.25cm@R=1cm{
+        & \bigdot \ar[rd]&\\
+\bigdot \ar[ru]^{t}\ar[rd]&         & \bigdot\\
+        & \bigdot \ar[ru]^{s}&
+}
+\]
+where $t$ belongs to $S$.
+
+\item[Fr3)] For every pair of morphisms $u, v : \cdot
+  \rightrightarrows \cdot$ such that there exists a morphism $s \in S$
+  satisfying the relation $su = sv$, there exists a morphism $t \in S$
+  such that $ut = vt$.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Left to the reader as an exercise.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.5}\etiquette[6.5]{VI.prop6.5}
+Let $\Ff$\pageoriginale be a category, $S$ a set of
+morphisms of $\Ff$ having the properties \emph{Fr1), Fr2)} and \emph{Fr3)
+  (\hyperref[VI.prop6.4]{6.4})}. For every object $X$ of $\Ff$, let us denote by $S(X)$ the category of
+morphisms of $S$ with target $X$. The category $S(X)$ is cofiltered \emph{(I
+2.7)}. The category $\Ff(S^{-1})$ (which represents the functor
+$\Hom_{S^{-1}} (\Ff, \cdot)$) can then be described as follows:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The objects of $\Ff (S^{-1})$ are the objects of
+  $\Ff$.
+
+\item Let $X$ and $Y$ be two objects of $\Ff(S^{-1})$. One has
+$$
+\Hom_{\Ff(S^{-1})} (X, Y)= \varinjlim_{S(X)}
+\Hom_{\Ff} (., Y){\quoi}.
+$$
+
+\item Let $f : X \to Y$ and $g : Y \to Z$ be two morphisms of
+  $\Ff(S^{-1})$.
+Let
+\[
+\xymatrix{
+\bigdot  \ar[d]_{t} \ar[rrd]^{f'}&\\
+X        & &Y & & t\in S
+}
+\]
+(resp.
+\[
+\xymatrix{
+\bigdot \ar[d]_{t'} \ar[rrd]^{g'}&\\
+Y                          & & Z & & t\in S) % source misprint: $t\in S$ for $t'\in S$
+}
+\]
+be a diagram in $\Ff$ whose image is $f$ (\resp $g$). Let
+\[
+\xymatrix@C=2.5cm@R=1cm{
+\bigdot \ar[rd]^{f''} \ar[d]_{t''}& \\
+\bigdot \ar[rd]^{f'}        & \bigdot \ar[d]^{t'}\\
+                            & Y      & t''\in S
+}
+\]
+be a commutative diagram whose existence is ensured by
+Fr2). The image in $\Hom_{\Ff(S^{-1})} (X, Z)$ of the diagram
+\[
+\xymatrix@C=2cm{
+\bigdot \ar[d]_{tt''} \ar[rd]^{g'f''}& \\
+X       & Z
+}
+\]
+is the composite morphism $gf$.
+
+Let\pageoriginale
+$$
+Q : \Ff \to \Ff (S^{-1})
+$$
+be the canonical functor.
+
+\item The functor $Q^{\ast} : \Ff(S^{-1})^{\widehat{\phantom{,}}} \to
+  \Ff^{\widehat{\phantom{,}}}$ ($F \mapsto F \circ Q$ \emph{I
+  5.0}) is fully
+  faithful and injective on objects.
+
+\item The functor $Q_{!} : \Ff^{\widehat{\phantom{,}}} \to
+  \Ff(S^{-1})^{\widehat{\phantom{,}}}$ (left adjoint to the functor % source misprint: the parenthesis opened here is not closed
+  $Q^{\ast}$ \emph{(I 5.1)} is left exact. (Hence the same holds for the
+  functor $Q$ when finite projective limits are representable
+  in $\Ff$).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+For the proof we refer to [1].
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 6.6}\etiquette[6.6]{VI.exe6.6}
+Let $\Ff$ be a category, $S$ a set of morphisms of
+$\Ff$ having the properties Fr1), Fr2) and Fr3). For every
+object $X$ of $\Ff$, one denotes by $S(X)$ the category of morphisms
+with target $X$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The category $S(X)$ is cofiltered (I 2)
+
+\item For every object $X$ of $\Ff$, let us denote by $J_S(X)$
+  the set of sieves of $X$ which contain a sieve generated by
+  a morphism of $S$. The $J_S(X)$ define on $\Ff$ a
+  topology $T$.
+
+\item For the topology $T$, the morphisms of $S$ are bicovering
+  (II \hyperref[VI.cor5.2]{5.2}).
+
+\item For every object $X$ of $\Ff$, let us denote by $𝒥^2(X)$ the
+  category of bicovering morphisms with target $X$. The category $S(X)$
+  is cofinal in $𝒥^2(X)$ (I 8).
+
+\item Let $G$ be a presheaf of sets on $\Ff$. Let
+  $\sheaf{a}$ be the associated functor for the topology $T$. For every object $X$ of
+  $\Ff$, one has a canonical isomorphism
+$$
+\sheaf{a} G(X) \xrightarrow{\sim} \frac{\lim}{S(X)} G( \cdot ){\quoi}.
+$$
+A presheaf is a sheaf if and only if it transforms every
+morphism of $S$ into an isomorphism.
+
+\item One chooses the associated sheaf functor so that its
+  restriction to $\Ff$ is injective on
+  objects. Let us denote by $\underrightarrow{\Ff}$ the full
+  subcategory of the category of sheaves of sets on $\Ff$
+  defined by the sheaves associated to the represented
+  presheaves. \pageoriginale The category $\underrightarrow{\Ff}$
+   is isomorphic to the category $\Ff(S^{-1})$ described in \hyperref[VI.prop6.5]{6.5}. The objects of
+  $\underrightarrow{\Ff}$ form a family of generators of the
+  topos $\Ff^{\sim}$ of sheaves of sets on
+  $\Ff$. The topology induced on $\underrightarrow{\Ff}$
+  by the canonical topology of $\Ff^{\sim}$ is the coarse
+  topology (II 1.1.4).
+
+\item Let $Q : \Ff \to \underrightarrow{\Ff}$ be the canonical
+  functor. The functor $Q$ is a morphism from the site
+  $\underrightarrow{\Ff}$ (coarse topology) to the site
+  $\Ff$ (topology $T$ of b)) (IV 5.9) and induces an
+  isomorphism on the corresponding topoi.
+
+\item Let $u : \Ff \to C$ be a functor. The functor $u$ is
+  continuous if and only if it transforms the morphisms of $S$ into
+  isomorphisms (III 1.1)
+
+\item Let $u : \Ff \to C$ be a functor transforming the
+  morphisms of $S$ into isomorphisms. The functor $u$ factors
+  in a unique way as
+\[
+\xymatrix@=1.5cm{
+  \Ff\ar[rr]^{u} \ar[rd]_{Q}&  & C\\
+            & \underrightarrow{\Ff}{} \ar[ru]_{v}&
+}
+\]
+(One will use III 1.4).
+
+\item Let $\Pro_S \Ff$ be the full subcategory of
+  $\Pro \Ff$ (I 8) defined by the pro-objects whose
+  transition morphisms are in $S$. Show that the functor $Q$
+  factors as
+\[
+\xymatrix@M=.25cm@C=2cm{
+\Ff\ar@{^{(}->}[r]^{i}& \Pro_S\Ff\ar[r]^{j}&
+\Ff_{S^{-1}}
+}
+\]
+where $j$ is the restriction to $\Pro_S \Ff$ of $\Pro Q$. Show that the
+functor $j$ admits a fully faithful left adjoint
+$$
+A : \Ff_{S^{-1}} \to \Pro_S \Ff{\quoi}.
+$$
+Show that for every object $X$ of $\Ff$, $AQ(X)$ is the
+pro-object
+$$
+Y \to X \in S(X) \mapsto Y{\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.7}\etiquette[6.7]{VI.prop6.7}
+Let\pageoriginale $\Ee$ be a cofiltered category (I 8.7)
+and $\Ff \to \Ee$ a fibered category \emph{(\hyperref[VI.subsubsec6.1.3]{6.1.3})}.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $\xi$ be an object of $\Ee$ and $\Ff/\xi$ the
+  fibered category over $\Ee/\xi$ obtained by the base
+  change $\Ee/\xi \to \Ee$. The canonical functor
+  $\varinjlim_{\Ee/\xi} \Ff /
+  \xi \to \varinjlim_{\Ee}
+  \Ff $ is an equivalence of categories.
+
+\item More generally, let $\Ee' \to \Ee$ be a
+  cofinal functor \emph{(I 8)}. Let $\Ff'\to \Ee'$ be the
+  fibered category deduced from $\Ff \to \Ee$ by the
+  base change $\Ee'\hookrightarrow \Ee$. The
+  canonical functor:
+$$
+\varinjlim_{\Ee'} \Ff' \to \varinjlim_{\Ee} \Ff
+$$
+is an equivalence of categories.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Exercise.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 6.8}\etiquette[6.8]{VI.exe6.8}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $g : {\Ee}^{\circ} \to \Cat$ be a functor and
+  $\Gg \to \Ee$ the corresponding fibered category
+  \cite{5}. Show that there exists a canonical functor
+  $\varinjlim_{\Ee^{\circ}} \Gg \to
+  \varinjlim_{\Ee^{\circ}} g$. Show that this functor
+  is not necessarily an equivalence of categories. (One may
+  take for $g$ the constant functor whose value is the final
+  object of Cat and for $\Ee$ the category associated to a group).
+
+\item Suppose that the category $\Ee^{\circ}$ is
+  pseudo-filtered. Show that the canonical functor
+  $\varinjlim_{\Ee^{\circ}} \Gg \to
+  \varinjlim_{\Ee^{\circ}} g$ is then an equivalence of
+  categories.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.9}\etiquette[6.9]{VI.prop6.9}
+Let $\Ff \to \Ee$ be a fibered category (\hyperref[VI.def6.1]{6.1}). The
+functor $(\Cat) \to (\Ens)$:
+$$
+C \mapsto \Hom_{\Cart/\Ee} (C \times \Ee, \Ff)
+$$
+is representable by the category $\Hhom_{\Cart/\Ee}
+(\Ee, \Ff)$.
+\end{enonce*}
+
+Let $C$ be a category, $F : C \times \Ee \to \Ff$
+a cartesian $\Ee$-functor (\hyperref[VI.subsubsec6.1.4]{6.1.4}), $X$ an object of $C$. The
+functor $\xi \mapsto F((X, \xi))$ is a cartesian functor denoted
+$F'(X)$ from $\Ee$ to $\Ff$ which depends
+functorially on $X$. Hence a map $F \mapsto F'$ from
+$\Hom_{\Cart/\Ee} (C \Ee, \Ff)$ to $\Hom(C, % source misprint: $C \Ee$ for $C \times \Ee$
+\Hhom_{\Cart/\Ee} (\Ee, \Ff))$ functorial in
+$C$, which one verifies immediately to be a bijection.
+
+\setcounter{subsection}{9}
+\subsection{}\etiquette[6.10]{VI.subsec6.10}
+
+The category\pageoriginale $\Hhom_{\Cart/} (\Ee, \Ff)$ % source misprint: $\Hhom_{\Cart/}$ for $\Hhom_{\Cart/\Ee}$
+is called the category of \emph{cartesian sections} of the fibered category
+$\Ff$. It is also sometimes called the \emph{projective limit}
+category of $\Ff$ along
+$\Ee^{\circ}$. It is then denoted
+$\varprojlim_{\Ee^{\circ}} \Ff$ \cite{2}.
+
+\subsection{}\etiquette[6.11]{VI.subsec6.11}
+
+Let us choose a splitting of the fibered category $\Ff \to
+\Ee$, \ie let us choose for every arrow $f : \xi \to \eta$ of
+$\Ee$ a base change functor $f^{\ast} :
+\Ff_{\eta} \to \Ff_{\xi}$. For every object $\xi$ of
+$\Ee$, let us denote by
+$$
+v_{\xi} : \varprojlim_{\Ee^{\circ}} \Ff \to \Ff_{\xi}
+$$
+the evaluation functor at $\xi$. For every morphism $f : \xi \to
+\eta$, one has a diagram of functors commutative up to canonical
+isomorphism:
+\[
+\xymatrix@C=2.25cm@R=1.25cm{
+\displaystyle\mathop{\varprojlim}_{\Ee^{\circ}} \Ff
+\ar@{-}[r]^{v_{\xi}} \ar[rd]^{v_\eta}& \Ff_{\xi} \ar[d]^{f^\ast}\\
+                                 & \Ff_\eta.
+}
+\] % source misprint: $f^{\ast}$ in the diagram goes from $\Ff_{\xi}$ to $\Ff_{\eta}$, against $f^{\ast} : \Ff_{\eta} \to \Ff_{\xi}$ (the indices $\xi$, $\eta$ are swapped)
+The category $\varprojlim_{\Ee^{\circ}}
+\Ff$ thus appears as the projective limit \emph{in the sense
+  of pseudo-functors} of $\xi \to \Ff_{\xi}$. Even when
+$\xi \mapsto \Ff_{\xi}$ is a genuine functor (\ie even
+when the chosen splitting is a cleavage \cite{5}) the categories
+$\varprojlim_{\Ee^{\circ}}\Ff$
+(\hyperref[VI.subsec6.10]{6.10}) and
+$\varprojlim_{\Ee^{\circ}}\Ff_{\xi}$
+(I 2) are not, in general, equivalent.
+
+\section{Fibered topoi and sites}\etiquette[7]{VI.sec7}
+
+\subsection{Fibered topoi}\etiquette[7.1]{VI.subsec7.1}
+
+\begin{enonce*}{Definition 7.1.1}\etiquette[7.1.1]{VI.def7.1.1}
+Let $𝒰$ be a universe. A fibered $𝒰$-topos over a
+category $I$ is a category fibered over $I$ (\hyperref[VI.def6.1]{6.1}):
+$$
+p : F \to I
+$$
+whose fibers are $𝒰$-topoi, and whose inverse image
+functors\footnote{for the fibered structure (\hyperref[VI.subsubsec6.1.2]{6.1.2}).} relative to the
+morphisms $f : i \to j$ of $I$ are functors $f^{\ast} : F_j \to
+F_i$ which are inverse images of morphisms of topoi $f\bigdot : F_i \to F_j$
+\emph{(IV 3.1.2)}.
+\end{enonce*}
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[7.1.2]{VI.subsubsec7.1.2}
+
+It amounts to the same to say that a fibered $𝒰$-topos over a
+category $I$ is a fibered category $p : F \to I$ whose fibers
+are $𝒰$-topoi and whose inverse image\pageoriginale
+functors are exact and commute with inductive limits (IV
+1.6).
+
+
+\subsubsection{}\etiquette[7.1.3]{VI.subsubsec7.1.3}
+
+Let us choose for every morphism $f : i \to j$ of $I$ an inverse image
+functor $f^{\ast} : F_j \to F_i$. One then has, for every pair
+$i \xrightarrow{f} j \xrightarrow{g} k$ of composable morphisms of
+$I$, a canonical isomorphism $c_{f, g} : f^{\ast} g^{\ast} \to
+(gf)^{\ast}$ \eqhyperref[VI.eq6.1.2.1]{6.1.2.1} and the $c_{f, g}$ have the
+cocycle property \eqhyperref[VI.eq6.1.2.2]{6.1.2.2}. Let us moreover choose, for every
+$f : i \to j$, a functor $f_{\ast} : F_{i} \to
+F_j$ right adjoint to the functor $f^{\ast} : F_j \to F_i$. The functor $f_{\ast} :
+F_i \to F_j$ is defined up to canonical isomorphism by its
+property of being right adjoint to $f^{\ast}$. One deduces from this, by
+the general results on adjoint functors, canonical
+isomorphisms;
+\begin{equation*}
+{c'}_{g, f} : g_{\ast} f_{\ast} \to (gf)_{\ast}\tag{7.1.3.1}{\quoi}.
+\end{equation*}\etiquette[7.1.3.1]{VI.eq7.1.3.1}
+which have a cocycle property analogous to property
+6.2.2.2 % source misprint: 6.2.2.2 for 6.1.2.2
+and whose explicit statement is left to the reader. By then applying
+the results of \hyperref[VI.subsubsec6.1.3]{6.1.3}, one obtains a fibered category over
+$I^{\circ}$:
+\begin{equation*}
+p': F'\to I^{\circ}{\quoi}.\tag{7.1.3.2}
+\end{equation*}\etiquette[7.1.3.2]{VI.eq7.1.3.2}
+One easily verifies that the fibered category $p': F'\to I^{\circ}$ does not
+depend, up to unique $I^{\circ}$-isomorphism, on the various choices
+used to construct it\footnote{\etiquette[112]{page112}The writer apologizes
+  for the non-intrinsic character of this construction.}. The fiber
+at every object $i$ of $I^{\circ}$ of the fibered category $p': F'\to
+I^{\circ}$ is canonically isomorphic to the $𝒰$-topos $F_i$ and is
+identified with the latter. The inverse image functors of the
+fibered category $p': F'\to I^{\circ}$ are \emph{direct image}
+functors under morphisms of topoi.
+
+\subsubsection{}\etiquette[7.1.4]{VI.subsubsec7.1.4}
+
+Let $p : F \to I$ be a fibered $𝒰$-topos. Let us choose for
+each $f : i \to j$ a morphism of topoi (IV 3.1.2) $f\bigdot :
+F_i \to F_j$ such that the inverse image functor $f^{\ast}$ (under
+$f\bigdot$) is the inverse image for the fibered structure
+(\hyperref[VI.def6.1]{6.1}). One then obtains cocycles $c_{f, g}$ relating
+these morphisms of topoi \eqhyperref[VI.eq7.1.3.1]{7.1.3.1} and \eqhyperref[VI.eq7.1.3.2]{7.1.3.2}. The
+collection of the morphisms $f.$, $f \in \text{Fl}(I)$, and of the
+cocycles $c_{f, g}$ is called a \emph{bisplitting} of the fibered topos
+$F \to I$. The choice of a bisplitting makes it possible to associate to the fibered topos
+$F \to I$ a pseudo-functor $i \mapsto F_i$ from the category $I$
+to the 2-category of\pageoriginale $𝒰$-topoi. One can
+then associate to it in an essentially unique way (\cf \cite{5})
+a fibered $𝒰$-topos $F \to I$ endowed with a bisplitting such that the
+corresponding pseudo-functor is canonically isomorphic to $i
+\mapsto F_i$. In practice one will most often denote a
+fibered $𝒰$-topos $F \to I$ by the notation $(F_i)_{i \in I}$,
+implicitly assuming that a bisplitting has been chosen. Note
+however that the constructions one performs on fibered topoi
+(such as the associated total topos (\hyperref[VI.subsec7.4]{7.4}), the projective
+limit (\hyperref[VI.subsec8.1]{8.1})) depend only on the fibered topoi
+and not on the bisplittings that may have been chosen.
+
+\begin{enonce*}{Definition 7.1.5}\etiquette[7.1.5]{VI.def7.1.5}
+Let $p : F \to I$ and $q : G \to I$ be two fibered $𝒰$-topoi over
+$I$. A morphism $m$ of fibered topoi from $(F, p)$ to $(G, q)$
+consists of the datum of an $I$-functor $m^{\ast} : G \to F$ \emph{(\hyperref[VI.subsubsec6.1.4]{6.1.4})}
+and of the datum, for every object $i$ of $I$, of a right adjoint
+$m_{i\ast} : F_i \to G_i$ to the functor $m^{\ast}_i : G_i \to F_i$
+obtained by restricting the functor $m^{\ast}$ to the fibers at $i$. This
+datum must moreover be subject to the following condition: For every
+object $i$ of $I$ the pair of adjoint functors $(m^{\ast}_i,
+m_{i\ast})$ is a morphism from the topos $F_i$ to the topos $G_i$.
+\end{enonce*}
+
+\setcounter{subsubsection}{5}
+\subsubsection{}\etiquette[7.1.6]{VI.subsubsec7.1.6}
+
+Let $m : (F, p) \to (G, q)$ be a morphism of fibered $𝒰$-topoi
+over $I$ and $p': F' \to I^{\circ}$, $q' : G'\to I^{\circ}$ the
+fibered categories associated by the procedure \hyperref[VI.subsubsec7.1.3]{7.1.3}
+to the fibered topoi $(F, p)$ and $(G, q)$ respectively. Let us choose
+bisplittings of $F$ and $G$ (\hyperref[VI.subsubsec7.1.4]{7.1.4}), denoted in
+both cases $(f : i \to j) \mapsto f. : (f^{\ast}, f_{\ast})$, from
+$F_i$ to $F_j$ and from $G_i$ to $G_j$ respectively. Since
+$f^{\ast} : G \to F$ is an $I$-functor, one has, for every morphism % source misprint: $f^{\ast} : G \to F$ for $m^{\ast} : G \to F$
+$f : i \to j$, a morphism of functors (transition morphism)
+\begin{equation*}
+b_f : f^{\ast}m^{\ast}_j \to m^{\ast}_i f^{\ast}\tag{7.1.6.1}{\quoi},
+\end{equation*}\etiquette[7.1.6.1]{VI.eq7.1.6.1}
+and for every pair $i \xrightarrow{f} j \xrightarrow{g} k$ of
+composable morphisms, one has
+\begin{equation*}
+m^{\ast}_i (c_{f, g}) b^{\ast}_f f^{\ast} (b_g) = b_{gf} c_{f, g}\tag{7.1.6.2}{\quoi}.
+\end{equation*}\etiquette[7.1.6.2]{VI.eq7.1.6.2}
+Passing to the adjoint functors, one obtains morphisms
+\begin{equation*}
+b'_f : f_{\ast}m_{i \ast} \to m_{j\ast} f_{\ast}\tag{7.1.6.3}
+\end{equation*}\etiquette[7.1.6.3]{VI.eq7.1.6.3}
+which satisfy relations analogous to the relations \eqhyperref[VI.eq7.1.6.2]{7.1.6.2}. Since
+the functors $f_{\ast}$ are\pageoriginale inverse image functors of the
+fibered categories $(F', p')$ and $(G', q')$ (\hyperref[VI.subsubsec7.1.3]{7.1.3}), one can
+construct an $I^{\circ}$-functor:
+\begin{equation*}
+m_{\ast} : F'\to G'\tag{7.1.6.4}{\quoi},
+\end{equation*}\etiquette[7.1.6.4]{VI.eq7.1.6.4}
+whose restrictions to the fibers are the functors $m_{i\ast}$ and
+whose transition isomorphisms are the $b'_f$. One verifies
+with a little patience that the functor $m_{\ast}$ thus constructed does not
+depend on the choice of the morphisms of topoi $f$.\footnote{see the footnote at
+  the bottom of page \pagehyperref[page112]{112}}.
+
+\subsubsection{}\etiquette[7.1.7]{VI.subsubsec7.1.7}
+
+One denotes by $\Homtop_I (F, G)$ the set of morphisms of fibered topoi
+between the fibered topos $(F, p)$ and the fibered topos $(G, q)$. The set
+$\Homtop_I(F, G)$ is the set of objects of a category denoted
+$\Hhomtop_I(F, G)$: If $m$ and $n$ are two morphisms of fibered
+topoi, a morphism from $m$ to $n$ is an $I$-morphism from the
+functor $n^{\ast}$ to the functor $m^{\ast}$. One moreover deduces
+from it by adjunction an $I^{\circ}$-morphism from the functor
+$m_{\ast}$ to the functor $n_{\ast}$ (\hyperref[VI.subsubsec7.1.6]{7.1.6}). One
+thus finally has two functors
+\begin{align*}
+\Hhomtop_I (F, G) & \to \Hhom_I (G, F)^{\circ}\tag{7.1.7.1}\\
+\Hhomtop_I (F, G) &\to \Hhom_{I^{\circ}} (F', G')\tag{7.1.7.2}
+\end{align*}
+which associate to every morphism $(m^{\ast}, (m_{i\ast})_{i \in \Ob I})$,
+on the one hand the functor $m^{\ast} \in \Hom_I(G, F)$, and on the other hand the
+functor $m_{\ast} \in \Hom_{I^\circ} (F', G')$ obtained by gluing the
+$m_{i\ast}$ as in (\hyperref[VI.subsubsec7.1.6]{7.1.6}). The functor
+$m^{\ast} : G \to F$ (7.1.7.1) is called the \emph{inverse image
+  functor} under the morphism of fibered topoi $m : F \to G$; the functor
+$m_{\ast} : F'\to G'$ (7.1.7.2) is called the \emph{direct image
+  functor} under the morphism of fibered topoi $m : F \to G$. It follows
+immediately from the definitions that the functors $m \mapsto m^{\ast}$
+and $m \mapsto m_{\ast}$ are \emph{fully faithful} and that their
+essential images are, on the one hand, the set of $I$-functors from
+$G$ to $F$ which, fiber by fiber, are exact and commute with
+inductive limits and, on the other hand, the set of $I^0$-functors from % source misprint: the clause "et, d'autre part, ... commutent aux limites inductives" is printed twice
+$F'$ to $G'$ which, fiber by fiber, are exact and commute with
+inductive limits and, on the other hand, the set of $I^0$-functors from
+$F'$ to $G'$ which, fiber by fiber, have an exact left adjoint
+functor. This justifies the abuses of language consisting in defining
+a morphism of fibered topoi by its direct image or its inverse
+image. In fact such a morphism of fibered\pageoriginale topoi is
+then defined only up to unique isomorphism.
+
+One denotes by $\Hhomtop_{\Cart /I}(F, G)$ the full subcategory of
+$\Hhomtop_I(F, G)$ generated by the morphisms $m$ such that
+$m_{\ast}$ (or, what is equivalent, $m^{\ast}$) is a cartesian
+functor (\hyperref[VI.subsubsec6.1.4]{6.1.4}). Such morphisms are called
+\emph{cartesian morphisms}. One thus has fully faithful
+functors, induced by (7.1.7.1) and (7.1.7.2)
+\begin{align*}
+\Hhomtop_{\Cart/I} (F, G) & \to \Hhom_{\cart /I} (G,
+  F)^{\circ}{\quoi},\tag{7.1.7.3}\\
+\Hhomtop_{\Cart/I} (F, G) &\to \Hhom_{\cart /I^{\circ}} (F',
+  G'){\quoi}.\tag{7.1.7.4}
+\end{align*}
+
+\subsubsection{}\etiquette[7.1.8]{VI.subsubsec7.1.8}
+
+Let $p : F \to I$, $q : G \to I$, $r : H \to I$ be three fibered $𝒰$-topoi
+over $I$ and $m : F \to G$, $n : G \to H$ two morphisms of
+fibered $𝒰$-topoi. One defines as in IV 3.3 the composite of the two
+morphisms $m$ and $n$, which one denotes $nm : F \to H$, and if $𝒱$ is a
+universe such that $𝒰 \in 𝒱$,
+one defines a category ($𝒱$-$𝒰$-$\Top_{/I}$)
+whose objects are the fibered $𝒰$-topoi over $I$ with fiber categories
+elements of $𝒱$, and whose morphisms are the morphisms of
+fibered $𝒰$-topoi over $I$. Moreover, as in IV 3.3.2, the
+composition map
+$$
+\Homtop_{/I} (F, G) \times \Homtop_{/I} (G, F) \to \Homtop_{/I} (F, H) % source misprint: $\Homtop_{/I} (G, F)$ for $\Homtop_{/I} (G, H)$
+$$
+is the map induced on objects by a ``composition of
+morphisms functor'':
+$$
+\Hhomtop_{/I} (F, G) \Hhomtop_{/I} (G, H) \to \Hhomtop_{/I} (F, H)
+$$
+and the considerations of IV 3.3 and IV 3.4 extend without change
+to the case of fibered $U$-topoi. The reader will moreover have noticed that % source misprint: $U$ for $𝒰$
+when $I$ is a punctual category (one object, one identity
+morphism) a fibered $𝒰$-topos over $I$ ``is nothing but'' a % source misprint: "morphisme de $𝒰$-topos" where "$𝒰$-topos" is meant
+morphism of $𝒰$-topoi, and a morphism of fibered $𝒰$-topoi
+``is nothing but'' a morphism of $𝒰$-topoi, and the constructions
+above reduce to those of IV 3.
+
+\subsubsection{}\etiquette[7.1.9]{VI.subsubsec7.1.9}
+
+Let $p : F \to I$ be a fibered $𝒰$-topos and $\phi : J \to I$
+a functor. The fibered category $p_J : F_J \to J$ deduced from $(F,
+p)$ by the base change $\phi : J \to I$ is a
+fibered $𝒰$-topos over $J$. Let $p': F'\to I^{\circ}$ and
+$(p_J)': (F_J)'\to J^{\circ}$ be the fibered categories deduced
+respectively from $(F, p)$ and $(F_J, p_J)$ by the construction of
+\hyperref[VI.subsubsec7.1.3]{7.1.3}. One verifies immediately that the category
+$((F_J)', (p_J)')$ is canonically isomorphic to the category
+$(p')_J : (F')_J \to J^{\circ}$ deduced\pageoriginale from $p': F'\to
+I^{\circ}$ by the base change $\phi : J^{\circ} \to
+I^{\circ}$. These two fibered categories over $J^{\circ}$ will
+henceforth be identified and denoted $p'_j : F'_j \to J^{\circ}$. % source misprint: $p'_j$, $F'_j$ for $p'_J$, $F'_J$
+The base change operation is functorial, and even
+2-functorial, with respect to its argument: for every pair $p : F
+\to I$ and $G \to I$ of fibered $𝒰$-topoi over $I$, one has two
+commutative diagrams of categories and functors:
+\[\vcenter{
+\xymatrix{
+\Hhomtop_I(F,G) \ar[r] \ar[d]& \Hhom_I(G,F)^{\circ} \ar[d]\\
+\Hhomtop_J(F_J,G_J) \ar[r]& \Hhom_J(G_J,F_J)^{\circ},
+}}\leqno(7.1.9.1)
+\]\etiquette[7.1.9.1]{VI.eq7.1.9.1}
+\[\vcenter{
+\xymatrix{
+\Hhomtop_I(F,G) \ar[r] \ar[d]& \Hhom_{I^{\circ}}(F',G') \ar[d]\\
+\Hhomtop_J(F_J,G_J) \ar[r]&
+\Hhom_{J^{\circ}}(F'_{J^{\circ}},G_{J^{\circ}}), % source misprint: $G_{J^{\circ}}$ for $G'_{J^{\circ}}$
+}}\leqno{(7.1.9.2)}
+\]\etiquette[7.1.9.2]{VI.eq7.1.9.2}
+where the vertical functors are base change functors
+and where the
+horizontal functors are respectively, in \eqhyperref[VI.eq7.1.9.1]{7.1.9.1},
+the functors
+``morphism $\mapsto$ inverse image'' (7.1.7.1), and,
+in \eqhyperref[VI.eq7.1.9.2]{7.1.9.2},
+the functors ``morphism $\to$ direct image'' (7.1.7.2).

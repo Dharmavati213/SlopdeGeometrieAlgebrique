@@ -20,6 +20,7 @@ e-print from arXiv into `source/SGA<n>/SGA<n>_orig/`:
 | --- | --- | --- |
 | SGA 1 | `math/0206203v2` | `smf_doc-math_3_01.tex` |
 | SGA 2 | `math/0511279` | `smf_doc-math_4_01.tex` |
+| SGA 4 | not on arXiv: F. Orgogozo's git, commit `71766d9` (`translation/SGA4/tools/fetch_source.sh`) | `01/01.tex` … `19/19.tex` |
 
 Translate the **corrected** branch: in `\ifthenelse{\boolean{orig}}{A}{B}`
 (and SGA 2's `\sisi{A}{B}`) keep `B`. A misprint that survives in the
@@ -71,6 +72,9 @@ fresh clone has to rebuild them.
   (`\begin{proposition}{1.5.1}`). The October 2024 PDFs already include the
   errata lists; do not apply them again. Status: complete drafts, no
   independent sentence-level review yet.
+- SGA 4 (sga4-en, 2026-10-15): complete drafts from F. Orgogozo's TeX
+  recomposition; every chunk checked structurally and compared with the
+  French sentence by sentence by a second agent. See "SGA 4" below.
 
 ## SGA 3 PDF pitfalls (2026-10-05)
 
@@ -90,3 +94,37 @@ The per-exposé READMEs under `translation/SGA1/` also carry the table
 "Found during the Lean formalization": places where SGA 1 is wrong or needs
 an extra hypothesis, with the Lean declaration that proves the corrected
 form. When a Lean agent finds one, it goes there.
+
+## SGA 4 (sga4-en, 2026-10-15)
+
+- Source: F. Orgogozo's TeX recomposition, a gitweb snapshot of commit
+  `71766d9` (the version printed in `source/SGA4.pdf`); `git clone` over http
+  is refused, the gitweb `a=snapshot` URL works. Same `\sisi{orig}{corr}` and
+  `\nde` conventions as SGA 2. The tools are tracked this time, with relative
+  paths: `translation/SGA4/tools/` (fetch, split, check, compile, wrappers,
+  READMEs, coverage, status, term census). This settles item 2 of
+  [`priorities.md`](priorities.md) for SGA 4.
+- LuaLaTeX with `unicode-math`: the source has Unicode math letters (𝒰, 𝛍).
+  `sga4-en.sty` keeps every French macro name, so fragments copy the
+  mathematics verbatim. Latin Modern replaces the source's Libertine/XITS,
+  which are not installed here.
+- 109 chunks of about 30 kB, cut only before a `\section`/`\subsection` at
+  brace depth 0. Count braces with a tokenizer, not string replacement:
+  `\\{` is a line break followed by a brace.
+- Pipeline per chunk: translator (checker + standalone compile), then an
+  independent reviewer; a second reviewer only if the first found three or
+  more meaning-level problems. Result: 107 of 109 reviews clean, 2 with one
+  fix each, no second review triggered. Agents writing a 30 kB fragment
+  took about 20 minutes; a review about 10.
+- Harness traps: TeX wraps log lines at 79 characters, which split a
+  `file:line: error` and hid it (set `max_print_line`); word tags
+  (`\tag*{si}` → `\tag*{if}`) are not numbering; macros that the French
+  defines in one chunk's body (`\Ysheaf`, `\degtr`) are missing when a later
+  chunk compiles alone.
+- `xr-hyper` imports amsbook's `\newlabel{tocindent<n>}` entries from the
+  other exposés' `.aux` and breaks the next `\section*`; `\SGAexternaldocument`
+  in `sga4-en.sty` discards them. polyglossia resets `\chaptername` at
+  `\begin{document}`.
+- Translators reported about 1400 "misprints of the source". The READMEs list
+  the reviewers' versions, unverified; `.claude/scratch/sga4-final.js` (local)
+  is a ready per-chunk pass that classifies them confirmed/plausible/rejected.

@@ -1,0 +1,845 @@
+\chapter{Cohomology with proper supports}
+\begin{center}
+P. Deligne
+\end{center}
+
+
+\setcounter{pageoriginal}{251}
+
+\footnotetext[1]{The present exposé and the following one, written in 1968 and
+  1969, take up and complete the oral exposés of A.~\textsc{Grothendieck}
+  (of spring 1964). The writer, who did not attend the oral
+  seminar, drew in part on the notes of A.~\textsc{Grothendieck}.}
+
+
+\section*{Introduction}\pageoriginale
+
+In this exposé the formalism of cohomology with proper
+supports is developed. The questions of variance have been treated with fair
+care, whereas they had only been made plausible in the
+oral seminar. This explains the length of the exposé, whose
+paragraphs \hyperref[XVII.sec1]{1} to \hyperref[XVII.sec4]{4} are devoted to categories and to general
+topology. The reader is very strongly advised to
+read only paragraphs \hyperref[XVII.sec5]{5} and \hyperref[XVII.sec6]{6}, where the
+geometric substance of the exposé is concentrated (\S \hyperref[XVII.sec5]{5}:
+construction and variance of cohomology with proper supports, base change,
+finiteness, finite \tTor-dimension and
+comparison theorems; \S \hyperref[XVII.sec6]{6}: theory of the trace morphism for a
+quasi-finite and flat morphism).
+
+In paragraphs \hyperref[XVII.sec1]{1} and \hyperref[XVII.sec2]{2}, one ``recalls'' some results on derived categories. \S \hyperref[XVII.sec1]{1}
+no.~1 is devoted to the formalism of signs. In \S
+\hyperref[XVII.sec3]{3}, one deals with the problem of gluing two formalisms of
+variance. In \S \hyperref[XVII.sec4]{4}, one introduces flat resolutions and one
+studies the special properties of the flasque resolutions of
+\textsc{Godement}.
+
+In\pageoriginale this exposé, the functors $R^{q}f_{!}$, higher direct
+images with proper supports, and the functor $Rf_{!}$ which
+gives rise to them, are defined only for $f$ a
+compactifiable morphism (\hyperref[XVII.def3.2.1]{3.2.1}). In the appendix, written by
+\textsc{B. Saint-Donat}, it is shown how to extend the definition to
+separated morphisms of finite type with quasi-compact quasi-separated target.\nde{\label{XVII.ndeConrad}Nagata's compactification theorem ensures that every separated morphism of finite type with quasi-compact quasi-separated target is compactifiable. See B.~Conrad, ``Deligne's notes on Nagata compactifications'', \emph{J. Ramanujan Math.\ Soc.} \textbf{22} (2007), 205--257, cited as [C] in what follows, 4.1, as well as ``Erratum for `Deligne's notes on Nagata compactifications'\,'', \emph{J. Ramanujan Math.\ Soc.} \textbf{24} (2009), 427--428.}
+
+\S \hyperref[XVII.sec5]{5} no.~\hyperref[XVII.sec5]{5} (cohomology
+of a symmetric product) will no longer be used in this seminar. It will be
+used in \SGA 5 to refine the rationality theorem for
+$L$-functions.\nde{see \SGA 4$\frac{1}{2}$, Fonctions $L$ modulo $\ell^n$ et modulo $p$.}
+
+\S \hyperref[XVII.sec6]{6} no.~\hyperref[XVII.sec3]{3} (theory of the
+trace for \emph{continuous} coefficients) will be used in exposé
+XVIII only in the relatively easy case of smooth groups; the
+reader interested in the Poincaré duality theorem (global
+duality), and prepared to accept a transcendental argument, may even
+dispense completely with reading this \S \hyperref[XVII.sec6]{6} no.~\hyperref[XVII.sec3]{3}, as well as the greater part of \S \refnoexpose{XVIII.sec1}
+of XVIII.
+
+\setcounter{section}{-1}
+\section{Terminological preliminaries}\etiquette[0]{XVII.sec0}
+
+\subsection{}\etiquette[0.1]{XVII.subsec0.1}
+The sign $=$ placed between two groups of symbols denoting objects
+of a category will sometimes mean (by abuse of notation) that these
+objects are canonically isomorphic. The category and the canonical
+isomorphism should in principle have been defined beforehand. In a
+diagram, the sign $=$ will then denote the isomorphism itself.
+
+\setcounter{subsection}{2}
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[0.2.0]{XVII.subsubsec0.2.0}
+Let $f:S\rightarrow S'$ be a morphism of sites (\hyperrefext[IV][IV.subsubsec4.9.3]{4.9.3}). If $U$ and
+$U'$ are objects of $S$ and $S'$, an $f$-morphism from $U$ to $U'$
+will be by definition a morphism from $U$ to $f^{\ast}U'$. For the
+étale sites of schemes, one recovers the usual notion.
+
+\subsubsection{}\etiquette[0.2.1]{XVII.subsubsec0.2.1}
+If\pageoriginale $\mathcal{F}$ and $\mathcal{F}'$ are sheaves
+on $S$ and $S'$, an $f$-morphism from $\mathcal{F}$ to
+$\mathcal{F}'$ will be, indifferently,
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item a morphism from $f^{\ast}\mathcal{F}'$ to $\mathcal{F}$
+
+\item a morphism from $\mathcal{F}'$ to $f_{\ast}\mathcal{F}$
+
+\item a function which, to each $f$-morphism $\varphi$ from an object
+  $U$ of $S$ to an object $U'$ of $S'$, associates a function from
+  $\mathcal{F}'(U')$ to $\mathcal{F}(U)$, and this in a manner
+  compatible with the composition of $\varphi$ with an arrow of $S$
+  or $S'$ \footnote{These terminologies are not compatible with
+  the identification of the objects of $S$ with the associated sheaves.}.
+\end{enumerate}
+
+One sees from (i), (ii) and (iii) that sheaves of sets form
+a fibered and cofibered category over the category of sites.
+
+Likewise for sheaves of left modules on ringed
+sites. Likewise for étale sheaves on schemes; this is not
+immediately a special case of the preceding, because sites
+in fact form a 2-category and ``étale site of $X$'' is
+only a pseudo-functor in $X$ (\hyperrefext[VII][VII.subsec1.4]{1.4}).
+
+The preceding definition makes sheaves of sets (\resp\ldots)
+on variable sites into a fibered category over that of sites, having
+as fiber categories the \emph{categories opposite} to the usual
+categories of sheaves of sets (\resp\ldots).
+
+\subsection{}\etiquette[0.3]{XVII.subsec0.3}
+Let $I$ be a finite set, $\epsilon$ a function on $I$ with values
+in $\{+1,-1\}$, $(\Aa_i)_{i\in I}$ a family of additive
+categories graded by translation functors $T_i$ (\cite{CD} I 1.1.0)
+and $F$ a multiadditive multifunctor from the categories $\Aa_i$
+to an additive category $\Aa$ graded by the translation
+functor $T$. One assumes $F$ covariant (\resp contravariant) in the
+$i$ such that $\epsilon_i=1$ (\resp $\epsilon_i = -1$). Modifying and
+completing\pageoriginale (\cite{CD} II 2.1.1), one will say that $F$ is a
+\emph{graded functor} if one has been given a family
+$(\varphi_i)_{i\in I}$ of isomorphisms of functors between $T\circ F$
+and $F\circ T_i^{\varepsilon_{i}}$, such that the following diagrams are
+anticommutative, for $i\neq j$ in $I$,
+\[
+\xymatrix{
+F \circ (T_i^{\varepsilon_i}, T_j^{\varepsilon_j})  \ar[rr]^{\varphi_j
+  \ast T_i^{\varepsilon_i}} \ar[dd]^{\varphi_i\ast T_j^{\varepsilon_j}}& &T\circ F \circ T_i^{\varepsilon_i} \ar[dd]^{T\ast
+  \varphi_i}\\
+ & - & \\
+ T\circ F \circ T_j^{\varepsilon_j}  \ar[rr]^{T\ast \varphi_j} & &T\circ T
+  \circ F.
+}
+\]
+It is left to the reader to define the composite of two graded
+functors and to verify that it is again a graded functor.
+
+\subsection{}\etiquette[0.4]{XVII.subsec0.4}
+Let $\Aa$ be an additive category and $I$ a
+finite set. For $i\in I$, one denotes by $1_i$ the $i$-th
+basis vector of $\ZZ^{I}$. An $I$-fold \emph{complex} (\resp \emph{a naive} $I$-fold \emph{complex}) of
+$\Aa$ consists of
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item a family $(K^{k})_{k\in \ZZ^{I}}$ of objects of
+  $\Aa$;
+
+\item for each $i\in I$ and each $k\in \ZZ^{I}$, an arrow
+  $d^{k}_i:K^{k}\rightarrow K^{k+1_i}$, these arrows satisfying
+  $d^{k+1_i}_i d^{k}_i=0$ and, for $i\neq j$,
+  $d^{k+1_j}_i d^{k}_j+d^{k+1_i}_j d^{k}_i=0$ (\resp
+  $d^{k+1_j}_i d^{k}_j=d^{k+1_i}_j d^{k}_i$).
+\end{enumerate}
+
+\subsection{}\etiquette[0.5]{XVII.subsec0.5}
+One\pageoriginale will call \emph{\ppro-object} of a category $\Cc$ a
+functor from $\Cc$
+to $(\Ens)$ which is a filtered inductive limit (along a small
+filtered category) of representable functors (\cf \hyperrefext[I][I.sec8.10]{8.10}). Every
+\ppro-object is an inductive limit along a small filtered ordered
+set of representable functors. If $X_{i}$ is a projective
+system of objects of $\Cc$, indexed by a small filtered category,
+one denotes by $\quotprojlim X_{i}$ the \ppro-object $\varinjlim
+h^{X_i}$.
+
+\subsection{}\etiquette[0.6]{XVII.subsec0.6}
+The reader will dualize \hyperref[XVII.subsec0.5]{0.5} to the case of \iind-objects (\Cf \hyperrefext[I][I.sec8.2]{8.2}).
+
+\subsection{}\etiquette[0.7]{XVII.subsec0.7}
+In accordance with the new terminology, one calls \emph{scheme} what
+was formerly called prescheme, and one calls \emph{separated scheme}
+what was formerly called scheme.
+
+\subsection{}\etiquette[0.8]{XVII.subsec0.8}
+The category of \emph{ringed schemes} is the category whose
+objects are the schemes whose étale site is endowed with a sheaf
+of rings, an arrow from $(S,\Aa)$ to $(T,\Bb)$
+being a pair formed by a morphism of schemes $f$ from $S$ to $T$,
+and a homomorphism $\varphi$ of sheaves of rings from
+$f^{\ast}\Bb$ to $\Aa$. The morphism of schemes $f$
+is said to be \emph{induced by} $(f,\varphi)$.
+
+\subsection{}\etiquette[0.9]{XVII.subsec0.9}
+If $X$ is a scheme over $Y$, one denotes by $(X/Y)^n$ the $n$-fold
+fibered product of $X$ over $Y$.
+
+\subsection{}\etiquette[0.10]{XVII.subsec0.10}
+Let $S$ be a scheme. One will call \emph{big étale site} (\resp
+\emph{big} fppf \emph{site}, \resp \emph{big} fpqc \emph{site}) of $S$ the site
+$\Sch/{S}$, endowed with the étale (\resp fppf, \resp fpqc) topology
+(\SGA 3 IV 6.3). One should take care that it is not a $\Uu$-site ($\Uu$
+being the fixed universe, $\Sch/{S}$ consisting of the schemes $\in
+\Uu$).
+
+One\pageoriginale calls \emph{small} fpqc \emph{site} (\resp \emph{small}
+  fppf \emph{site}) of $S$ the site of schemes flat over $S$ (\resp flat and of
+  finite presentation) endowed with the fpqc (\resp
+  fppf) topology. When it is necessary to avoid a confusion, one will call
+  \emph{small étale site} of $S$ the site $S_{\et}$ (\hyperrefext[VII][VII.subsec1.2]{1.2}).
+
+\subsection{}\etiquette[0.11]{XVII.subsec0.11}
+In many cases, the writer has allowed himself to speak of commutative
+diagrams of morphisms of sites where one ought to have spoken of
+essentially commutative diagrams, \ie commutative up to
+isomorphism (\cf IV 3.2.2). The reader will be able to verify that the arguments that
+we give apply also to the general situation.
+
+\subsection{}\etiquette[0.12]{XVII.subsec0.12}
+The terminology ``\emph{coherent scheme}'' for ``quasi-compact
+quasi-separated scheme'' was surreptitiously introduced in
+places by A.~Grothendieck.
+
+\subsection{}\etiquette[0.13]{XVII.subsec0.13}
+A torsion sheaf $F$ on a scheme $S$ will be said to be \emph{prime
+  to the residue characteristics of} $S$ if it is the inductive limit
+  of its subsheaves annihilated by integers $n$ invertible on
+  $S$.
+
+\section{Derived categories}\etiquette[1]{XVII.sec1}
+
+\subsection{Exact functors (the sign rules)}\etiquette[1.1]{XVII.subsec1.1}
+
+\subsubsection{}\etiquette[1.1.1]{XVII.subsubsec1.1.1}
+For the fundamental theorems relating to derived categories, I
+refer to \textsc{Verdier} \cite{CD} and \cite{V2}. In this no., quite
+special attention has been given to problems of signs.
+
+Recall that if $f:X\rightarrow Y$ is a morphism of complexes
+(in an additive category, understood in what follows), its
+\emph{cone} $C(f)$\pageoriginale is defined by
+$$\etiquette[1.1.1.1]{XVII.eq1.1.1.1}
+C(f)^{n}=X^{n+1}\oplus Y^{n}\quad d^{n}=-d^{n+1}_X+f^{n+1}+d^{n}_Y{\quoi}.\leqno(1.1.1.1)
+$$
+When $X=0$ (\resp $Y=0$), one has $C(f)=Y$ (\resp $C(f)=X[1]$), so
+that the commutative diagram
+\[
+\xymatrix{
+0        \ar@{=}[r] \ar[d]&   0   \ar[r] \ar[d]&  X
+\ar@{=}[r]\ar[d]^{f}  & X \ar[d]\\
+X        \ar[r]^{f}   &  Y    \ar@{=}[r] & Y     \ar[r]        & 0
+}
+\]
+defines a ``triangle''
+\[
+X\xrightarrow{f}Y\rightarrow C(f)\xrightarrow{j}X[1]{\quoi}.
+\]
+
+In the category of complexes up to homotopy, one calls
+\emph{distinguished} a triangle isomorphic to a triangle of this type, and
+\emph{antidistinguished} a triangle which becomes distinguished when one changes
+the sign of its arrows. One verifies that the triangle defined by an
+exact sequence of complexes split in each degree (\cite{CD} p.~10, \cf the
+proof of \hyperref[XVII.lem1.1.5.4]{1.1.5.4}) is antidistinguished and that, up to
+isomorphism, every antidistinguished triangle is obtained in this way.
+
+\subsubsection*{${}^{\ast}$1.1.2.}\etiquette[*1.1.2]{XVII.subsubsec*1.1.2}
+Sign computations are carried out most easily with the help of the following ``formal rules''. One writes an element of $C(f)^{n}$
+in the form $1\otimes x+y$ $(x\in X^{n+1}, y\in Y^{n})$, $1$ being a
+``cell'' of dimension $1$, and one sets $d(1)\otimes x=f(x)$. One
+thus has
+\[
+d(1\otimes x+y)=d1\otimes x-1\otimes dx+dy=-1\otimes
+dx+f(x)+dy{\quoi}._{\ast}
+\]
+
+\begin{enonce*}{Definition 1.1.3}\etiquette[1.1.3]{XVII.def1.1.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item A\pageoriginale graded functor (\hyperref[XVII.subsec0.3]{0.3}) from a
+  triangulated category $\Aa$ to a triangulated category $\Bb$ is
+  said to be exact if it transforms distinguished triangles into distinguished
+  triangles.
+
+\item A contravariant graded functor from a triangulated category
+  $\Aa$ to a triangulated category $\Bb$ is said to be
+  \emph{exact} if for every distinguished triangle $(X,Y,Z,u,v,w)$ of
+  $\Aa$ the triangle $(F(Z),F(Y), F(X), F(v),F(u),TF(w))$ is
+  distinguished (in this definition, one identifies $FX$ with $TFTX$ by means of
+  the grading of $F$).
+
+\item Let $(\Aa_i)_{i\in I}$ be a finite family of
+  triangulated categories, $\epsilon$ a function from $I$ to
+  $\{+1,-1\}$ and $\Aa$ a triangulated category. A
+  graded functor $F$ from the product of the $\Aa_i$ to $\Aa$,
+  covariant in the $i$ such that $\epsilon(i)=1$ and contravariant in
+  the $i$ such that $\epsilon(i)=-1$, is said to be \emph{exact} if for
+  every $i\in I$, the functors from $\Aa_i$ to $\Aa$
+  deduced from $F$ by fixing all the variables except the $i$-th are exact functors.
+\end{enumerate}
+\end{enonce*}
+
+A composite of exact functors is again an exact functor.
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[1.1.4]{XVII.subsubsec1.1.4}
+If $(K^{n_1\ldots n_p}, d_1,\ldots,d_p)$ is a multiple complex
+(\hyperref[XVII.subsec0.4]{0.4}), the associated simple complex is defined by
+$$\etiquette[1.1.4.0]{XVII.eq1.1.4.0}
+K^{n}=\prod_{\sum n_i=n}K^{(n_i)}\quav d=\sum d_i{\quoi}.\leqno(1.1.4.0)
+$$
+
+When, exceptionally, it is defined by a sum rather than by
+a product, this fact will be pointed out explicitly.
+
+Let $I$ be a finite set. One proposes, following \textsc{Cartan-Eilenberg} and
+\textsc{J.P. Serre}, to explain how to every naive $I$-fold complex $K$ there is canonically\pageoriginale associated an
+$I$-fold complex (\hyperref[XVII.subsec0.4]{0.4}).
+
+For every total order $<$ on $I$, let $K(<)$ be the following
+$I$-fold complex:
+$$\etiquette[1.1.4.1]{XVII.eq1.1.4.1}
+\begin{cases}
+K(<)^{\sheafk }=K^{\sheafk }\\
+d(<)_i^{\sheafk }=(-1)^{\sum\limits_{j<i} k_j} d_i{\quoi}.
+\end{cases}\leqno{(1.1.4.1)}
+$$
+
+If $<_1$ and $<_2$ are two total orders on $I$, \emph{the canonical
+  isomorphism $\tau$ between $K(<_1)$ and $K(<_2)$} is by definition
+  the one given by
+$$\etiquette[1.1.4.2]{XVII.eq1.1.4.2}
+\tau^{\sheafk }=(-1)^{\epsilon(<_1,<_2)},\quad\mbox{\rm where}\quad
+\epsilon(<_1,<_2)=\sum_{\substack{i<_1j\\ j<_2 i}}k_ik_j{\quoi}.\leqno{(1.1.4.2)}
+$$
+
+\subsubsection*{1.1.4.2.1}\etiquette[1.1.4.2.1]{XVII.par1.1.4.2.1}
+One verifies that these canonical isomorphisms establish a
+transitive system of isomorphisms between the $K(<)$ for $<$ a total order on
+$I$; these $K(<)$ therefore form an $I$-fold complex unique
+up to unique isomorphism, which will be denoted in this no.\
+by the notation $K(\ast)$ and which is called the \emph{associated
+\emph{$I$-fold} complex or naive} $I$-fold \emph{complex} % source misprint: "associé ou complexe naïf" ("or"), presumably for "associé au complexe naïf" ("associated with the naive complex")
+$K$. One should take care that $K(\ast)^{\sheafk}$ \emph{is not
+canonically isomorphic to $K^{\sheafk}$: only the choice of a total
+order on $I$ makes it possible to identify these two objects.}
+
+If $K$ is a naive $I$-fold complex, and if $i\in I$, one
+denotes by $K[1_i]$ the following naive complex, with differentials
+denoted $d_j[1_i]$:
+$$\etiquette[1.1.4.3]{XVII.eq1.1.4.3}
+\begin{cases}
+K[1_i]^{\sheafk } = K^{\sheafk +1_i}\\
+d_j[1_i]^{\sheafk } = d_j^{\sheafk +1_{i}}\quad{\mbox{\rm if }} i\neq
+j\\
+d_i[1_i]^{\sheafk }= -d_i^{\sheafk +1_i}{\quoi}.
+\end{cases}\leqno{(1.1.4.3)}
+$$
+
+If\pageoriginale $K$ is an $I$-fold complex, one sets
+$$\etiquette[1.1.4.4]{XVII.eq1.1.4.4}
+\begin{cases}
+K[1_i]^{\sheafk } = K^{\sheafk +1_i}\\
+d_j[1_i]^{\sheafk } = -d_j[1_i]^{\sheafk +1_i}. % source misprint: right-hand side $-d_j[1_i]^{\sheafk +1_i}$, presumably for $-d_j^{\sheafk +1_i}$
+\end{cases}\leqno{(1.1.4.4)}
+$$
+
+If $K$ is a naive $I$-fold complex and $<$ a total
+order on $I$, so that $K(\ast)$ is given by \eqhyperref[XVII.eq1.1.4.1]{1.1.4.1}, one
+defines an isomorphism $\sigma$ between $K[1_i](\ast)$ and
+$K(\ast)[1_i]$ by the formula
+$$\etiquette[1.1.4.5]{XVII.eq1.1.4.5}
+\sigma^{\sheafk }=(-1)^{\sum\limits_{j<i}k_j} \id_{K^{\sheafk +1}i}{\quoi}.\leqno{(1.1.4.5)} % source misprint: subscript $K^{\sheafk +1}i$, presumably for $K^{\sheafk +1_i}$
+$$
+
+\setcounter{subsubsection}{4}
+\setcounter{paragraph}{5}
+\paragraph{}\etiquette[1.1.4.6]{XVII.par1.1.4.6}
+One verifies that this isomorphism does not depend on the choice of the
+total order $<$; it therefore defines an \emph{isomorphism}, called
+\emph{canonical, between} $K[1_i](\ast)$ and $K(\ast)[1_i]$.
+
+\paragraph{}\etiquette[1.1.4.7]{XVII.par1.1.4.7}
+Whatever $i$, $j$ in $I$, if $K$ is an $I$-fold complex or naive
+complex, one identifies in the obvious way
+$K[1_i][1_j]$ and $K[1_j][1_i]$.
+
+For $i\neq j$ in $I$, the following diagram of canonical
+isomorphisms of type \hyperref[XVII.par1.1.4.6]{1.1.4.6} or \hyperref[XVII.par1.1.4.7]{1.1.4.7} is then \emph{anticommutative}:
+$$\etiquette[1.1.4.7.1]{XVII.eq1.1.4.7.1}
+\vcenter{
+\xymatrix{
+K[1_i][1_j](\ast) \ar@{=}[r] \ar@{<->}[d]& K[1_j][1_i](\ast)
+\ar@{<->}[r] & K[1_j](\ast)[1_i]\ar@{<->}[d] \\
+K[1_i](\ast)[1_j] \ar@{<->}[r] & K(\ast)[1_i][1_j]  \ar@{=}[r]& K(\ast)[1_j][1_i]\rlap{.}
+}}\leqno{(1.1.4.7.1)}
+$$
+
+
+\subsubsection{}\etiquette[1.1.5]{XVII.subsubsec1.1.5}
+Let\pageoriginale $F:\Aa\rightarrow \Bb$ be an additive contravariant
+functor between additive categories. One defines as follows
+the \emph{extension of $F$ to complexes:} $F:C(\Aa)\rightarrow
+C(\Bb)$. If $K$ is a complex of $\Aa$, one sets
+$$\etiquette[1.1.5.1]{XVII.eq1.1.5.1}
+\begin{cases}
+F(K)^{k}=F(K^{-k})\\
+d^{k}_{F(K)}=(-1)^{k+1}F(d^{-k-1}).
+\end{cases}\leqno(1.1.5.1)
+$$
+
+The \emph{canonical isomorphism $\sigma$ between $F(K)[1]$ and $F(K[-1])$}
+is defined by
+$$\etiquette[1.1.5.2]{XVII.eq1.1.5.2}
+\sigma^{k}=(-1)^{k+1}\id_{F(K^{-k-1})}{\quoi}.\leqno(1.1.5.2)
+$$
+
+If $F:\Aa\rightarrow \Bb$ and $G:\Bb\rightarrow
+\Cc$ are two additive contravariant functors, one defines
+the canonical isomorphism $\rho$ between $G{\circ}F(K)$ \emph{and}
+$G(F(K))$ by
+$$\etiquette[1.1.5.3]{XVII.eq1.1.5.3}
+\rho^{k}=(-1)^{k}\id_{G\circ F(K^k)}{\quoi}.\leqno(1.1.5.3)
+$$
+
+\begin{enonce*}{Lemma 1.1.5.4}\etiquette[1.1.5.4]{XVII.lem1.1.5.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every additive contravariant functor
+  $F:\Aa\rightarrow \Bb$, the formulas \eqhyperref[XVII.eq1.1.5.1]{1.1.5.1},
+  \eqhyperref[XVII.eq1.1.5.2]{1.1.5.2} define an exact contravariant functor from
+  $K(\Aa)$ to $K(\Bb)$.
+
+\item For every pair $(G,F)$ of composable additive contravariant
+  functors, the formula \eqhyperref[XVII.eq1.1.5.3]{1.1.5.3} defines an isomorphism of
+  graded functors between the extension to complexes of $GF$ and the
+  composite of the extensions to complexes of $G$ and $F$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+A\pageoriginale morphism of degree $i:f:K\rightarrow L$ is, as one prefers,
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item a morphism from $K$ to $L[i]$
+
+\item a morphism from $K[-i]$ to $L$
+
+\item a family $f^{n}:K^{n}\rightarrow L^{n+i}$ which commutes or
+  anticommutes with the differentials according to the parity of $i$.
+\end{enumerate}
+\end{enonce*}
+
+If $f:K\rightarrow L[i]$ is a morphism of degree $i$, then
+$F(f):F(L)[-i]\rightarrow K$ is again a morphism of degree $i$; % source misprint: target $K$, presumably for $F(K)$
+for $i=1$, one has
+$$\etiquette[1.1.5.5]{XVII.eq1.1.5.5}
+F(f)^{n}=(-1)^{n+1}F(f^{-n-1}){\quoi}.\leqno(1.1.5.5)
+$$
+
+If $0\rightarrow K\xrightarrow{u} L\xrightarrow{v} M\rightarrow 0$ is
+an exact sequence of complexes split degree by degree, the choice of a
+splitting makes it possible to write the differential of $L$ in the form
+\[
+d_L=d_K+d_M+f{\quoi},
+\]
+where $f$ is a morphism of degree one from $M$ to $K$. Likewise, the dual
+exact sequence
+\[
+0\longrightarrow F(M)\longrightarrow F(L)\longrightarrow
+F(K)\longrightarrow 0
+\]
+defines a morphism of degree one $f^{\ast}$ from $F(K)$ to $F(M)$. One
+has $f^{\ast}=F(f)$. It follows that the image under $F$ of a triangle
+$(K,L,M,u,v,f)$ defined by a short exact sequence of complexes is
+again a triangle of the same type and, by \hyperref[XVII.subsubsec1.1.1]{1.1.1}, this proves (i).
+
+Under the hypotheses of (ii), for $f$ of degree one, one has
+$G(F(f))^{n}=(-1)^{n+1}(-1)^{-n}G\circ F(f)^{n}=-G\circ F(f)^{n}$; in
+particular, the grading isomorphism $G(F(K[1]))\simeq
+G(F(K))[1]$ is the isomorphism having components $-1$.
+
+The\pageoriginale diagram
+\[
+\xymatrix{
+G\circ F(K)[1]  \ar@{<->}[r]^{\rho[1]} \ar@{=}[d] & G(F(K))[1] \ar@{<->}[d]\\
+G\circ F(K[1])  \ar@{<->}[r]^{\rho} & G(F(K[1]))
+}
+\]
+is therefore commutative, which proves (ii).
+
+\subsubsection{}\etiquette[1.1.6]{XVII.subsubsec1.1.6}
+Let $s=+$, or $s=-$; let $I$ be a finite set,
+$\epsilon:I\rightarrow \{+,-\}$ a function, $(\Aa_i)_{i\in
+  I}$ and $\Aa$ additive categories, and $F$ a
+multiadditive multifunctor from the categories $\Aa_i$ to
+$\Aa$, covariant in the arguments of index $i$ such that
+$\epsilon(i)=+$ and contravariant in the others. One proposes to
+define the extension $K^{s}(F)$ (or simply $F$) of $F$ to
+complexes as an exact multifunctor from the categories
+$K^{s\epsilon(i)}(\Aa_i)$ ($s\epsilon(i)=\pm$, according to the rule
+of signs) to $K^{s}(\Aa)$, \footnote[1]{The construction
+  also furnishes an extension of $F$ to a multifunctor from the
+  categories $C^{s\epsilon(i)}(\Aa_i)$ to
+  $C^{s}(\Aa)$.} having the same variance as $F$. It will
+then be explained in what sense this construction is compatible with the
+composition of functors. Other conventions of \emph{degrees} are
+possible, and will be used; this point is independent of the questions
+of \emph{sign} considered here.
+
+\paragraph{}\etiquette[1.1.6.1]{XVII.par1.1.6.1}
+If $F$ is contravariant in one variable, one defines $K^{s}(F)$ by the
+formulas (\hyperref[XVII.subsubsec1.1.5]{1.1.5}).
+
+\paragraph{}\etiquette[1.1.6.2]{XVII.par1.1.6.2}
+If $F$ is covariant, one defines the functor $K^{s}(F)$ by passage to the
+quotient starting from the composite of the obvious functor from the product of the
+categories $C^{s}(\Aa_i)$ to the category of naive
+$I$-fold complexes, of the functor (\hyperref[XVII.subsubsec1.1.4]{1.1.4})
+from the category of naive $I$-fold complexes to that
+of\pageoriginale $I$-fold complexes (\hyperref[XVII.par1.1.4.2.1]{1.1.4.2.1}), and of the
+associated simple complex functor \eqhyperref[XVII.eq1.1.4.0]{1.1.4.0}:
+\[
+K^{s}(F)=C^{s}(F)(\ast)_{s.a}{\quoi}.
+\]
+
+Let complexes $K_j\in K^{s}(\Aa_j)$ be given, and $i\in I$; one
+sets $K_j[1_i]=K_j$ for $j\neq i$, and $K_i[1_i]=K_{i}[1]$. One then has
+obvious isomorphisms:
+\[
+C^{s}(F)(K_{j}[1_i])\simeq C^{s}(F)(K_j)[1_i]{\quoi},
+\]
+and
+\[
+C^{s}(F)(K_j)(\ast)[1_i]_{s.a}\simeq
+C^{s}(F)(K_j)(\ast)_{s.a}[1]{\quoi},
+\]
+whence, via \eqhyperref[XVII.eq1.1.4.5]{1.1.4.5}, a \emph{canonical isomorphism} $\sigma$ between
+$K^{s}(F)(K_{j}[1_i])$ and $K^{s}(F)(K_{j})[1]$. It follows from \hyperref[XVII.par1.1.4.7]{1.1.4.7}
+that these isomorphisms define a grading of $K^{s}(F)$.
+
+\paragraph{}\etiquette[1.1.6.3]{XVII.par1.1.6.3}
+In the general case, $F$ is the product of canonical contravariant
+functors $\Aa_i\rightarrow \Aa^{\circ}_i$ (for
+$\epsilon(i)=-$) and of a covariant functor $F^{+}$; one defines the
+functor $K^{s}(F)$ by composition starting from \hyperref[XVII.par1.1.6.1]{1.1.6.1}
+and \hyperref[XVII.par1.1.6.2]{1.1.6.2}.
+
+\begin{enonce*}{Proposition 1.1.7}\etiquette[1.1.7]{XVII.prop1.1.7}
+Under the preceding hypotheses, the functor $K^{s}(F)$ is an exact
+multiadditive functor.
+\end{enonce*}
+
+It suffices to verify \hyperref[XVII.prop1.1.7]{1.1.7} under the hypotheses of
+\hyperref[XVII.par1.1.6.1]{1.1.6.1} (where the proposition is \hyperref[XVII.lem1.1.5.4]{1.1.5.4} (i)) or of
+\hyperref[XVII.par1.1.6.2]{1.1.6.2}. To verify that the functors deduced from $K^{s}(F)$ by
+fixing all the variables except the $i$-th are
+exact, one can make $K^{s}(F)$ explicit in terms of an order on $I$ for
+which $i$ is the smallest element; a standard\pageoriginale distinguished
+triangle \eqhyperref[XVII.eq1.1.1.1]{1.1.1.1} is then transformed into a standard
+distinguished triangle.
+
+\setcounter{subsubsection}{7}
+\subsubsection{}\etiquette[1.1.8]{XVII.subsubsec1.1.8}
+Let $I$ and $J$ be two finite sets, $\Psi:I\rightarrow J$ a
+surjective map, $\epsilon_{I}:I\rightarrow \{+,-\}$ and
+$\epsilon_{J}:J\rightarrow \{+,-\}$ functions, and
+multiadditive multifunctors, covariant in the arguments for which
+$\epsilon =+$ and contravariant in the others:
+\begin{align*}
+G_j&: \prod_{\Psi(i)=j}\Aa_i\longrightarrow
+\Bb_j\qquad (j\in J)\\
+F&:  \prod_{j\in J} \Bb_j\longrightarrow \Cc.
+\end{align*}
+
+Let us choose total orders on $I$ and $J$, in such a way that
+$\Psi$ is an increasing map. One then defines
+the \emph{canonical isomorphism $\rho$ between the extension to complexes
+  of $F\circ (G_j)$ and the composite of the extensions to complexes of $F$
+  and of the $G_j$} by the formula
+$$\etiquette[1.1.8.1]{XVII.eq1.1.8.1}
+\rho^{\sheafk }=(-1)^{A(\sheafk )}:\; \mbox{\rm automorphism of }
+F\circ (G_j)(K_{i}^{k_i\epsilon_I(i)\epsilon_J(\Psi(i))}){\quoi}.\leqno(1.1.8.1)
+$$%
+with \[
+A(\sheafk )=\sum_{\epsilon_I(i)=\epsilon_J(\Psi(i))=-} k_i + \sum_{\epsilon_J(j)=-} \sum_{\substack{\Psi(a)=\Psi(b)=j\\a<b}} k_a k_b.
+\]
+
+This formula generalizes \eqhyperref[XVII.eq1.1.5.3]{1.1.5.3}; one verifies that $\rho$ does not depend
+on the orders chosen on $I$ and $J$, and is an isomorphism of
+graded functors (\cf \hyperref[XVII.lem1.1.5.4]{1.1.5.4} (ii)).
+
+These isomorphisms $\rho$ satisfy the obvious cocycle condition
+for a triple composite.
+
+\subsubsection{}\etiquette[1.1.9]{XVII.subsubsec1.1.9}
+Let\pageoriginale $I$ be a finite set, $i$ and $j$ two distinct elements
+of $I$, $I'=I\backslash\{i,j\}$, $(\Aa_i)_{i\in I}$ and
+$\Aa$ additive categories and $F:(\Aa_i)_{i\in
+  I}\rightarrow \Aa$ and $G:(\Aa_i)_{i\in
+  I'}\rightarrow \Aa$ multiadditive multifunctors. One
+assumes that $\Aa_i=\Aa_j$ and that $F$ is contravariant
+in the $i$-th variable and covariant in the $j$-th. For $X$, $Y\in \Ob \Aa_i$, one will denote by
+$F_{X,Y}$ the multifunctor from the $(\Aa_i)_{i\in I'}$ to
+$\Aa$ obtained by fixing the $i$-th and $j$-th
+arguments:
+\[
+F_{X,Y}(\ldots)=F(\ldots, X,\ldots,Y,\ldots){\quoi}.
+\]
+One calls \emph{contraction morphism} $c:F\rightarrow G$ the
+giving, for every $X\in \Aa$, of a morphism of functors % source misprint: $X\in \Aa$, presumably for $X\in \Aa_i$
+\[
+c_{X}:F_{X,X}\longrightarrow G{\quoi},
+\]
+such that for every arrow $f:X\rightarrow Y$ of $\Aa_i$, the
+diagram
+\[
+\xymatrix{
+F_{Y,X} \ar[d] \ar[r] & F_{X,X} \ar[d]^{c_X}\\
+F_{Y,Y}  \ar[r]_{c_Y}     & G
+}
+\]
+is commutative.
+
+The conventions \hyperref[XVII.subsubsec1.1.6]{1.1.6} are motivated by the
+
+\begin{enonce*}{Lemma 1.1.9.1}\etiquette[1.1.9.1]{XVII.lem1.1.9.1}
+Let $c:F\rightarrow G$ be a contraction morphism and
+$(K_{\ell})_{\ell \in I}$ complexes in the $\Aa_{\ell}$, with
+$K_{i}=K_{j}$. Let $<$ be a total order on $I$ for which $i$ is the
+predecessor of $j$. Let, with the notation of
+\hyperref[XVII.subsubsec1.1.6]{1.1.6}, for $k\in \ZZ$,
+\[
+c^{k}:K^{s}(F)(K_{\ell})^{k}\longrightarrow K^{s}(G)(K_{\ell})^{k}
+\]
+be\pageoriginale the morphism whose restriction to $F(\ldots
+K_{i}^{k_i}K_{j}^{k_j}\ldots)$ is $0$ if $k_i\neq k_j$, and is
+$c_{K_i^{k_i}}$ if $k_{i}=k_{j}$. Then $(c^{k})_{k\in \ZZ}$
+is a morphism of complexes.
+\end{enonce*}
+
+It is left to the reader to verify this lemma, and the fact that the
+\emph{contraction morphism} $(c^{k})$ does not depend on the order
+chosen on $I$.
+
+The standard example of a contraction morphism is that of the composition
+law
+\[
+\Hom(Y,Z)\otimes \Hom(X,Y)\longrightarrow \Hom(X,Z).
+\]
+
+\begin{enonce*}[remark]{Examples 1.1.10}\etiquette[1.1.10]{XVII.exem1.1.10}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If one applies the definitions of \hyperref[XVII.subsubsec1.1.6]{1.1.6} to the
+  \emph{tensor product} functor, one recovers the usual notion of tensor
+  product of two complexes, the differential being given by
+\[
+d(x\otimes y)=dx\otimes y+(-1)^{\deg x}x\otimes dy{\quoi}.
+\]
+
+\item If one applies the definitions of \hyperref[XVII.subsubsec1.1.6]{1.1.6} to the
+  functor $\Hom(X,Y)$, \emph{regarding $Y$ as the first
+  variable and $X$ as the second variable}, a convention that will always
+  be followed, this convention makes it possible to identify, for two complexes
+  $X$, $Y$, the $k$-th component of the complex $\Hom(X,Y)$ defined in
+  \hyperref[XVII.subsubsec1.1.6]{1.1.6} with $\prod_n\Hom(X^{n},Y^{n+k})$, and one recovers the
+  usual differential: for $f\in \Hom(X^{n},Y^{n+k})$, one has
+\[
+df=d\circ f-(-1)^{k}f\circ d{\quoi}.
+\]
+
+\item The preceding conventions have the virtue that the following systems of
+  arrows are morphisms of complexes, without one having to
+  perturb\pageoriginale them by any sign (\hyperref[XVII.subsubsec1.1.9]{1.1.9}):
+\begin{align*}
+& \Hom^{\bigdot}(L,M)\otimes \Hom^{\bigdot}(K,L)\longrightarrow
+  \Hom^{\bigdot}(K,M):f\otimes g\mapsto f\circ g\\
+& \Hom^{\bigdot}(L,M)\otimes L\longrightarrow M: f\otimes x\mapsto f(x){\quoi}.
+\end{align*}
+\end{enumerate}
+\end{enonce*}
+
+\subsubsection*{${}^{\ast}$1.1.10.1}\etiquette[*1.1.10.1]{XVII.par1.1.10.1}
+The convention \eqhyperref[XVII.eq1.1.4.5]{1.1.4.5}--(\hyperref[XVII.par1.1.6.2]{1.1.6.2}) is justified as follows, for
+$F=\otimes$: an element of $((K\otimes L)[1])^{n}$ is written in the
+form (\hyperref[XVII.subsubsec*1.1.2]{*1.1.2}) (remembering that $(K\otimes L)[1]=C(K\otimes
+L\rightarrow 0)$ \eqhyperref[XVII.eq1.1.1.1]{1.1.1.1}) $\sum 1\otimes(x^{p}\otimes y^{q})$, an
+element of $(K[1]\otimes L)^{n}$ in the form $\sum (1\otimes
+x^{p})\otimes y^{q}$ and an element of $(K\otimes L[1])^{n}$ in the
+form $\sum x^{p}\otimes (1\otimes y^{q})$; the sign appears when
+one interchanges $x^{p}$ and $1$. For $F=$ dual, the convention \eqhyperref[XVII.eq1.1.5.2]{1.1.5.2}
+is justified thus: an element of $K^{\ast}[1]$ is written $1\otimes
+\omega$; its value on an element $1'\otimes x$ of $K[-1]$ ($1'$
+a cell of dimension $-1$) is $<1\otimes \omega, 1'\otimes
+x>=(-1)^{\deg\omega}<1, 1'><\omega,x>=(-1)^{\deg\omega}<\omega,x>$;
+this is the convention adopted.${}_{\ast}$
+
+\begin{enonce*}[remark]{Remark 1.1.11}\etiquette[1.1.11]{XVII.rem1.1.11}
+``Let us recall'' that a \emph{subadditive category} is a
+category whose sets of arrows $\Hom(X,Y)$ are endowed with
+abelian group laws, the composition of morphisms being
+biadditive. An \emph{additive functor} $F$ between subadditive
+categories and a functor which satisfies the formula % source misprint: "et" (and) for "est" (is)
+\[
+F(f+g)=F(f)+F(g)
+\]
+for $f$, $g\in \Hom(X,Y)$. The additive functors from a subadditive
+category $\Aa$ to another one $\Bb$ form a
+category, denoted $\Hhom_{\text{\rm add}}(\Aa,\Bb)$.
+\end{enonce*}
+
+Let\pageoriginale $(D)$ be the unique subadditive category, with set of objects
+indexed by $\ZZ$, $(X^n)_{n\in \ZZ}$, with
+$$\etiquette[1.1.11.1]{XVII.eq1.1.11.1}
+\begin{cases}
+\Hom(X^{n},X^{n})=\ZZ,\;\mbox{\rm generated by the identity}\\
+\Hom(X^{n},X^{n+1})=\ZZ,\;\mbox{\rm generated by an arrow
+  denoted $d_n$}\\
+\Hom(X^{i},X^{j})=0\;\mbox{if } j-i\neq 0\;\mbox{\rm or } 1{\quoi}.
+\end{cases}\leqno(1.1.11.1)
+$$
+
+Let $D$ be the complex of $(D)$ defined by $D^{n}=X^{n}$ and
+$d^{n}=d^{n}$.
+
+For every subadditive category $\Aa$, the functor
+$G\mapsto G(D)$ from $\Hhom_{\text{\rm add}}((D),\Aa)$
+to $C(\Aa)$ is an isomorphism.
+
+The construction \hyperref[XVII.subsubsec1.1.6]{1.1.6} extends to the case of a multiadditive functor from
+subadditive categories $\Aa_i$ to an additive category
+$\Aa$.
+
+Let
+\[
+F^{\bigdot}=(F^{n},d^{n})_{n\in \ZZ}
+\]
+be a complex of multiadditive functors from additive categories
+$\Aa_i$ to an additive category $\Aa$. One can
+regard $F^{\bigdot}$ as a functor from $(D)$ to a category
+of multifunctors, or else as a multiadditive functor
+\[
+F_1:\prod\Aa_i\times (D)\longrightarrow \Aa{\quoi}.
+\]
+One defines the \emph{extension of $F^{\bigdot}$ to complexes} by the formula
+$$\etiquette[1.1.11.2]{XVII.eq1.1.11.2}
+F^{\bigdot}(K_{1}\ldots K_{n})=F_{1}(K_{1}\ldots K_{n},D){\quoi}.\leqno(1.1.11.2)
+$$
+
+\setcounter{subsubsection}{11}
+\subsubsection{}\etiquette[1.1.12]{XVII.subsubsec1.1.12}
+Let $\Aa$ and $\Bb$ be two additive categories and
+\[
+F^{\bigdot}=(F^{n},d^{n})_{n\in \ZZ}
+\]
+a complex of additive functors from $\Aa$ to
+$\Bb$. Suppose that the functors\pageoriginale $F_{i}$
+admit right adjoints $F_{i}$; and % source misprint: "les foncteurs $F_{i}$" presumably for $F^{i}$, and "et" (and) presumably for "si" (if)
+$\leftexp{t}{d}^{i}:F_{i+1}\rightarrow F_i$ is the transpose of $d^{i}$, let
+$F$. be the complex of additive functors from $\Bb$ to % source misprint: "$F$." presumably for $F_{\bigdot}$
+$\Aa$, with components the $F_{i}$, and with differential operator
+\[
+(d_\bigdot)^{i}=(-1)^{i+1}\,\leftexp{t}{d}^{-i-1}:F_{-i}\longrightarrow
+F_{-i-1}{\quoi}.
+\]
+Let ${}^{t}$ be the \emph{contravariant} functor from $(D)$ to $(D)$
+given by
+\[
+\leftexp{t}{X}^{n}=X^{-n}\quav \leftexp{t}{d}^{n}=d^{-n-1}{\quoi}.
+\]
+The following diagram is commutative up to canonical isomorphism
+$$\etiquette[1.1.12.1]{XVII.eq1.1.12.1}
+\vcenter{
+\xymatrix@C=6em{
+\mathcal{A} \times (D) \times \mathcal{B}  \ar[d]^{(\Id,{}^t,\Id)}\ar[r]^(.55){(F^{n}(A), \Id)} &
+\mathcal{B}\times \mathcal{B}  \ar[r]^{\Hom_{\mathcal{B}}}&
+(\Ab)\ar@{=}[d] \\
+\mathcal{A} \times (D) \times \mathcal{B}
+\ar[r]^(.6){(\Id,(F_{\bigdot})^n(B))} & \mathcal{A} \times \mathcal{A}
+\ar[r]^{\Hom_{\mathcal{A}}} & (\Ab) \rlap{.}
+}}\leqno{(1.1.12.1)}
+$$
+This expresses the adjunction formula
+\begin{equation*}
+\Hom(F^{n}(A),B)\overset{\sim}{\longleftrightarrow}\Hom(A,F_{n}(B)){\quoi}.
+\end{equation*}
+The general conventions \hyperref[XVII.def1.1.3]{1.1.3} therefore furnish an isomorphism
+\begin{equation*}
+\Hom^{\bigdot}(F^{\bigdot}(K),L)\overset{\sim}{\longleftrightarrow}\Hom^\bigdot(K,F_{\bigdot}(L)){\quoi}.
+\end{equation*}
+
+\begin{enonce*}{Definition 1.1.13}\etiquette[1.1.13]{XVII.def1.1.13}
+If $K$ is a complex of an abelian category $\Aa$, one
+calls \emph{right (\resp left) truncation} of $K$ in dimension
+$n$, and one denotes by $\tau_{\leq n}(K)$ \emph{(\resp $\tau_{\geq
+    n}(K)$)}, the following complexes
+\begin{align*}
+\tau_{\leq n}(K) &: \ldots K^{n-2}\longrightarrow
+K^{n-1}\longrightarrow \Ker(d^n)\longrightarrow 0\\
+\tau_{\geq n}(K) &: 0\longrightarrow \coker (d^{n-1})\longrightarrow
+K^{n+1}\longrightarrow K^{n+2}\ldots.
+\end{align*}
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.1.14}\etiquette[1.1.14]{XVII.prop1.1.14}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $H^{i}(\tau_{\leq n}(K))=0$\pageoriginale for $i>n$ and $H^{i}(\tau_{\geq
+n}(K))=0$ for $i<n$.
+
+\item The canonical morphism $\tau_{\leq n}(K)\rightarrow K$ (\resp
+$K\rightarrow \tau_{\geq n}K$) induces isomorphisms on the
+$H^{i}$ for $i\leq n$ (\resp $i\geq n$).
+\end{enumerate}
+\end{enonce*}
+
+The functor $\tau_{\leq n}$ (\resp $\tau_{\geq n}$) transforms
+homotopic morphisms into homotopic morphisms. Consequently, it follows from
+\hyperref[XVII.prop1.1.14]{1.1.14} that the functor \hyperref[XVII.def1.1.13]{1.1.13} still makes
+sense in the derived category.
+
+\setcounter{subsubsection}{14}
+\subsubsection{}\etiquette[1.1.15]{XVII.subsubsec1.1.15}
+If $K$ is a double complex, with first (\resp second)
+differential $d'$ (\resp $d''$), one denotes by $\tau''_{\leq n}(K)$
+the double subcomplex of $K$ such that
+\begin{equation*}
+\tau''_{\leq n}(K)^{pq}=
+\begin{cases}
+K^{pq}&\mbox{\rm if } q<n\\
+\Ker(d'') &\mbox{\rm if } q=n\\
+0 &\mbox{\rm if } q>n
+\end{cases}
+\end{equation*}
+one defines likewise $\tau''_{\geq n}(K)$, $\tau'_{\leq n}(K)$ and $\tau'_{\geq n}(K)$.
+
+\subsubsection{}\etiquette[1.1.16]{XVII.subsubsec1.1.16}
+One will also have to consider the ``stupid truncations'' of a complex
+$K$, defined by
+\begin{xalignat*}{2}
+\sigma_{\leq n}(K)^{i}=
+\begin{cases}
+K^{i} &\mbox{\rm if } i\leq n\\
+0 &\mbox{\rm if } i>n
+\end{cases}
+&&
+\sigma_{\geq n}(K)^{i}=
+\begin{cases}
+K^{i} &\mbox{\rm if } i\geq n\\
+0 &\mbox{\rm if } i<n{\quoi}.
+\end{cases}
+\end{xalignat*}
+

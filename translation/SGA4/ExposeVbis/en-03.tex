@@ -1,0 +1,621 @@
+\subsection{Relative cohomological
+  descent}\etiquette[2.4]{Vbis.subsec2.4}\pageoriginale
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[2.4.0]{Vbis.subsubsec2.4.0}
+Let $\Ee \to B$ be a category bifibered in duals of topoi and $\mathcal{O}$
+a ring of $\Ysheaf{\Gamma}(\Ee^{\circ})$.
+
+These data canonically define a category fibered and cofibered in
+abelian categories, denoted $\Ysheaf{\Mod}(\Ee^{\circ}, \mathcal{O})$,
+over $B^{\circ}$ (\cf (\hyperref[Vbis.rem1.3.3]{1.3.3}) and
+(\hyperref[Vbis.subsubsec1.3.4]{1.3.4})): in all that follows, the ``direct
+image'' and ``inverse image'' functors will always be taken with respect to the
+fibrant and cofibrant functor: $\Ysheaf{\Mod}(\mathcal{E}^{\circ},
+\mathcal{O}) \to B^{\circ}$.
+
+\begin{enonce*}{Definition 2.4.0.1}\etiquette[2.4.0.1]{Vbis.def2.4.0.1}
+We shall say that a morphism $f : T \to S$ in $B$ is \emph{flat}
+(relative to $(\mathcal{E}, \mathcal{O})$) if $f_{\ast} :
+\Mod(\mathcal{E}^{\circ}_S, \mathcal{O}_S) \to
+\Mod(\mathcal{E}^{\circ}_T, \mathcal{O}_T)$ is an exact functor\nde{
+This notation may lead to confusion: one should doubtless write $(f^\circ)_\star$, which formally coincides with $(f^\star)^\circ$, where $f^\star$ is the fibrant functor associated with $\Ee\rightarrow B$. For example, in the case of the category of sheaves on topological spaces fibered over the category of topological spaces (cf. \hyperref[Vbis.subsec4.1]{4.1}), one has $(f^\circ)_\star(S,F)=(T,f^{-1}F)=(f^\star)^\circ(S,F)$, where $f:\ T\rightarrow S$ is a continuous map of topological spaces, $F$ a sheaf on $S$ and $f^{-1}$ is the usual inverse image. One then recognizes the usual flatness conditions.
+}.
+\end{enonce*}
+
+\subsubsection{}\etiquette[2.4.1]{Vbis.subsubsec2.4.1}
+Let $G$ be a fibered and cofibered subcategory of
+$\Ysheaf{\Mod}(\mathcal{E}^{\circ}, \mathcal{O})$ such that, for every object
+$S$ of $B$, $G_S$ is a \emph{thick} subcategory (\cf Tôhoku (1.11))
+of $(\Ysheaf{\Mod}(\mathcal{E}^{\circ}, \mathcal{O}))_S$ - The reader
+will find in paragraph 4 examples of such situations.
+
+If $S$ is an object of $B$, we shall denote by $D^+(S)$ the
+derived category of $\Mod(\mathcal{E}^{\circ}_S, \mathcal{O}_S)$: one
+introduces, following [\cite{7} (I \S\ 4)], the category $D^+_{G_S}(S)$, which
+is identified with the full subcategory of $D^+ (S)$ formed by the
+objects $X^{\bigdot}$ such that $H^n(X^{\bigdot}) \in G_S$ for all $n$.
+
+\emph{We shall assume that the following condition is always satisfied.}
+
+\paragraph{}\etiquette[2.4.1.1]{Vbis.par2.4.1.1}
+\emph{For every morphism $h : T \to S$ in $B$, the functor
+$Rh^{\ast} : D^+ (T) \to D^+(S)$ is such that
+$Rh^{\ast}(F) \in D^{+}_{G_S}(S)$ if $F \in G_T$}\nde{As before, it would be more correct to write $R(h^\circ)^{\ast}=R(h_\ast)^\circ$ rather than $Rh^\ast$, which would make the notation more consistent with the usual geometric intuition. One could just as well have taken the fibrant and cofibrant functors with respect to $\Mod(\mathcal{E},\mathcal{O})\rightarrow B$ and not to the opposite categories. But the fibers would then have been only duals of topoi.}.
+
+By [\cite{7} (I. (7.3). (ii))], this condition implies that
+$Rh^{\ast} (D^{+}_{G_T} (T)) \subset D^+_{G_S}(S)$.
+
+\subsubsection{}\etiquette[2.4.2]{Vbis.susubsec2.4.2}
+Let\pageoriginale $D$ be a $\Uu$-small category: \emph{we
+  shall assume
+  in all that follows that one has been given a complex $Z^{\bigdot}$
+  of $\Add(D)$ satisfying the conditions of} (\hyperref[Vbis.prop2.3.5]{2.3.5}) (in the
+  applications, one will in fact have $D = \Delta$ or $D = \Delta
+  \times \Delta$).
+
+If $X : D^{\circ} \to B$ is a $D$-object of $B$, one denotes by
+$\Mod_G(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$ the full subcategory of
+$\Mod(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$ formed by the objects $F$ such
+that $e^{\ast}_i (F) \in G_i$ $( = G_{X_i})$ for every object $i$ of $D:
+\Mod_G(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$ is a thick subcategory
+of $\Mod(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$. We shall denote by
+$K_G^+(\Ysheaf{\Gamma}(\bar{X}), \Oo)$ (\resp
+$D^+_G(\Ysheaf{\Gamma}(\bar{X}), \Oo)$) the full subcategory of $K^+
+(\Ysheaf{\Gamma}(\bar{X}), \Oo)$ (\resp $D^+ (\Ysheaf{\Gamma}(\bar{X}),
+\Oo)$) formed by the objects $X^{\bigdot}$ such that $H^n(X^{\bigdot}) \in
+\Mod_G(\Ysheaf{\Gamma}(\bar{X}), \Oo)$ for all $n$.
+
+\subsubsection{}\etiquette[2.4.3]{Vbis.subsubsec2.4.3}
+Let $X$ and $X'$ be two $D$-objects of $B$ and $\alpha : X \to X'$ a
+functorial morphism. Recall (\cf (\hyperref[Vbis.subsubsec1.3.4]{1.3.4})) that we also denote by
+$\alpha : (\bar{X}, \mathcal{O}) \to (\bar{X}', \mathcal{O})$ the
+corresponding morphism of ringed $D$-topoi.
+
+\begin{enonce*}{Definition 2.4.3.1}\etiquette[2.4.3.1]{Vbis.def2.4.3.1}
+We shall say that $\alpha : X \to X'$ is \emph{flat} if the corresponding
+morphism of ringed $D$-topoi is flat in the sense of (\hyperref[Vbis.par1.3.6.1]{1.3.6.1}).
+\end{enonce*}
+
+One then has the obvious lemma:
+
+\begin{enonce*}{Lemma 2.4.3.2}\etiquette[2.4.3.2]{Vbis.lem2.4.3.2}
+For $\alpha : X \to X'$ to be flat, it is necessary and sufficient that, for
+every object $i$ of $D$, $\alpha_i : X_i \to X'_i$ be a flat
+morphism \emph{(\cf (\hyperref[Vbis.def2.4.0.1]{2.4.0.1}))}.
+\end{enonce*}
+
+\subsubsection{}\etiquette[2.4.4]{Vbis.subsubsec2.4.4}
+Let $\alpha : X \to X'$ be a morphism; it defines a functor
+\begin{equation*}
+K^+(\Gamma(\alpha_*)) : K^+ (\Ysheaf{\Gamma}(\bar{X}), \Oo)
+\longrightarrow K^+ (\Ysheaf{\Gamma}(\bar{X}'), \Oo){\quoi}.\tag{2.4.4.1}
+\end{equation*}\etiquette[2.4.4.1]{Vbis.eq2.4.4.1}
+
+\begin{enonce*}{Lemma 2.4.4.2}\etiquette[2.4.4.2]{Vbis.lem2.4.4.2}
+The functor
+$$
+K^+(\Gamma(\alpha_*))|_{K^+_G(\Ysheaf{\Gamma}(\bar{X}), \Oo)} :
+K^+_G(\Ysheaf{\Gamma}(\bar{X}), \Oo) \longrightarrow
+K^+(\Ysheaf{\Gamma}(\bar{X}'), \Oo)
+$$
+has a right derived functor, denoted $R_G
+\Gamma(\alpha_{\ast})$, and the canonical morphism
+$$
+R_G \Gamma(\alpha_{\ast}) \longrightarrow R
+\Gamma(\alpha_{\ast})|_{D^+_G (\Ysheaf{\Gamma}(\bar{X}), \Oo)}
+$$
+is\pageoriginale a morphism. % source misprint: "est un morphisme", presumably for "est un isomorphisme"
+
+Moreover $R_G (D^+_G(\Ysheaf{\Gamma}(\bar{X}), \Oo)) \subset
+(D^+_G(\Ysheaf{\Gamma}(\bar{X}'), \Oo))$. % source misprint: $R_G$ applied without $\Gamma(\alpha_{\ast})$, presumably for $R_G\Gamma(\alpha_{\ast})$
+\end{enonce*}
+
+The first part follows from (\hyperref[Vbis.prop1.3.10]{1.3.10}) and from [\cite{7} -
+(I.(5.2))]. To verify the last assertion, it suffices to show, by
+virtue of [\cite{7} -(I. (7.3). (ii))], that $R
+\Gamma(\alpha_{\ast})(F) \in D_G^+(\Ysheaf{\Gamma}(\bar{X}'), \Oo)$, when
+$F\in \Mod_{G}(\Ysheaf{\Gamma}(\bar{X}),\Oo)$, which follows from the
+explicit computation of $R \Gamma(\alpha_\ast)$ given by (1.3.1.1) and from
+hypothesis (\hyperref[Vbis.par2.4.1.1]{2.4.1.1}).
+
+\subsubsection{}\etiquette[2.4.5]{Vbis.subsubsec2.4.5}
+Let $S$ be an object of $B$: the ringed $D$-topos $(\bar{C^D_S}, \mathcal{O})$
+(\cf (\hyperref[Vbis.subsubsec1.2.6]{1.2.6})) is identified with the constant ringed $D$-topos
+$(\mathcal{E}^{\circ}_S\times D, \mathcal{O}_{S})$ and one has the following lemma, which
+follows from [\cite{7} (I. (7.3). (ii))]:
+
+\begin{enonce*}{Lemma 2.4.5.1}\etiquette[2.4.5.1]{Vbis.lem2.4.5.1}
+The functor $R \varepsilon_{Z^{\bigdot} \ast} |_{
+D^+_G(\Ysheaf{\Gamma}(\bar{C^D_S}), \mathcal{O})}$, denoted $R_G
+\varepsilon_{Z^{\bigdot} \ast}$, takes values in $D^+_{G_S}(S)$ and
+is identified with a right derived functor of the functor
+$$
+K^+(\varepsilon_{\ast}) |_{K^+_G(\Ysheaf{\Gamma}(\bar{C^D_S}), \mathcal{O})} :
+K^+_G(\Ysheaf{\Gamma}(\bar{C^D_S}), \mathcal{O}) \longrightarrow K^+ (S){\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.4.6}\etiquette[2.4.6]{Vbis.prop2.4.6}
+Let $\theta : X \to C^D_S$ be an augmented $D$-object of $B$: the functor $K^+
+(\bar{\theta}_{\ast}) |_{K^+_G(\Ysheaf{\Gamma})(\bar{X}), \mathcal{O}}$, % source misprint: parentheses misplaced, for K^+_G(\Gamma(\bar{X}), \mathcal{O})
+has a right derived functor, denoted $R_G\bar\theta_{\ast}$, which takes its
+values in $D^+_{G_S}(S)$. Moreover, there
+exists a canonical isomorphism
+$$
+R_G \bar{\theta}_{\ast} \xrightarrow{\sim} R_G
+\varepsilon_{Z^{\bigdot}\ast} \circ R_G \Gamma(\theta_{\ast}){\quoi}.
+$$
+\end{enonce*}
+
+Proof left to the reader on the basis of what precedes.
+
+We are now in a position to give the definitions relating to
+cohomological descent.
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[2.4.7]{Vbis.subsubsec2.4.7}
+Let\pageoriginale $\theta : X \to C^D_S$ be an augmented $D$-object of $B$.
+Suppose that $\theta$ is flat, so that the restriction to $D^+_{G_S}
+(S)$ of the functor $\bar{\theta}^{\ast}$ takes its values in
+$D^+_G(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$: we shall denote by $\bar\theta_{G}^{\ast}$
+this restriction. With these notations:
+
+\begin{enonce*}{Lemma 2.4.7.1}\etiquette[2.4.7.1]{Vbis.lem2.4.7.1}
+There exist two functorial morphisms $\alpha : \id_{D^{+}_{G_S}(S)} \to
+R_G \bar{\theta}_{\ast} \circ \bar\theta_{G}^{\ast}$ and
+$\beta : \bar\theta_{G}^{\ast} \circ R_G
+\bar{\theta}_{\ast} \to \id_{D^{+}_G (\Ysheaf{\Gamma}(\bar{X}),
+  \mathcal{O})}$ making these two functors adjoint.
+\end{enonce*}
+
+This follows immediately from (\hyperref[Vbis.lem2.2.3.1]{2.2.3.1}) and (\hyperref[Vbis.prop2.4.6]{2.4.6}).
+
+\begin{enonce*}{Definition 2.4.8}\etiquette[2.4.8]{Vbis.def2.4.8}
+One says that $\theta$ is an augmentation of cohomological $1$-descent
+relative to $G$ if
+\begin{enumerate}
+\renewcommand{\theenumi}{\arabic{enumi}}
+\renewcommand{\labelenumi}{\theenumi$^{\circ}$)}
+\item $\theta$ is flat.
+
+\item The functor $\bar\theta_G^{\star}$ is fully faithful.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Remark 2.4.9}\etiquette[2.4.9]{Vbis.rem2.4.9}
+Condition $2^{\circ})$ of the preceding definition can also be
+expressed by saying that the morphism $\alpha$ in (\hyperref[Vbis.lem2.4.7.1]{2.4.7.1}) is an
+isomorphism.
+\end{enonce*}
+
+\begin{enonce*}{Definition 2.4.10}\etiquette[2.4.10]{Vbis.def2.4.10}
+Let $\theta : X \to C^D_S$ be an augmented $D$-object of $B$. One says that
+$\theta$ is an \emph{augmentation of effective descent relative to} $G$
+if the functor
+$$
+\Gamma(\theta^{\ast}) \circ \varepsilon^{\ast} : G_S \longrightarrow
+\Ysheaf{\Gamma}^{\Cocart} (D, G)
+$$
+is an equivalence of categories.
+\end{enonce*}
+
+\begin{enonce*}{Definition 2.4.11}\etiquette[2.4.11]{Vbis.def2.4.11}
+One says that $\theta$ is an \emph{augmentation of cohomological 2-descent}
+(or of \emph{effective cohomological descent}) \emph{relative to} $G$ if
+$\theta$ is both an augmentation of cohomological $1$-descent and
+of effective descent relative to $G$.
+\end{enonce*}
+
+One then deduces from the proof of (\hyperref[Vbis.prop2.2.7]{2.2.7}) the following result:
+
+\begin{enonce*}{Theorem 2.4.12}\etiquette[2.4.12]{Vbis.thm2.4.12}
+Let \pageoriginale $\theta : X \to C^D_S$ be an augmentation of cohomological $2$-descent
+relative to $G$. Then the essential image of $\bar{\theta}_G^{\ast}$ is the full subcategory of
+$D^+_G(\Ysheaf{\Gamma}(\bar{X}), \mathcal{O})$ formed by the complexes
+$F^{\bigdot}$ such that for every $n$, $H^n(F^{\bigdot})$ is a
+cocartesian section of $G$.
+\end{enonce*}
+
+The following proposition, whose verification is left to the reader,
+makes it possible to transcribe definition (\hyperref[Vbis.def2.4.10]{2.4.10}) into the language of
+(\cite{4}. 6):
+
+\begin{enonce*}{Proposition 2.4.13}\etiquette[2.4.13]{Vbis.prop2.4.13}
+For $\theta : X \to C^D_S$ to be an augmentation of effective
+descent relative to $G$, it is necessary and sufficient that the functor
+$D^{\circ} \to B/S$ over $B$, defined by $\theta$, induce an
+equivalence between the category of cartesian sections of
+$G^{\circ}$ over $B/S$ and the category of cartesian
+sections of $G^{\circ}$ over $D^{\circ}$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.4.14}\etiquette[2.4.14]{Vbis.cor2.4.14}
+Suppose that finite fibered products are representable in $B$
+and let $f : R \to S$ be a morphism: for the augmented semi-simplicial
+object $[R |_f S]$ \emph{(\cf (\hyperref[Vbis.subsubsec1.2.7]{1.2.7}))} to be of effective descent
+relative to $G$, it is necessary and sufficient that $f$ be a morphism of
+effective descent for the fibered category $G^{\circ}$ over
+$B$.
+\end{enonce*}
+
+This follows from (2.4.13) and from (\cite{4}-9).
+
+\begin{enonce*}{Definition 2.4.15}\etiquette[2.4.15]{Vbis.def2.4.15}
+Suppose that finite fibered products are representable in
+$B$ and let $f : R \to S$ be a morphism. We shall say that $f$ is a
+morphism of cohomological $i$-descent relative to $G$ $(i = 1,
+2)$ if the augmented semi-simplicial object $[R |_f S]$ is of
+cohomological $i$-descent relative to $G$.
+\end{enonce*}
+
+\begin{enonce*}{Definition 2.4.16}\etiquette[2.4.16]{Vbis.def2.4.16}
+Suppose that finite fibered products are representable in $B$
+and let $\theta : X \to C^D_S$ be an augmentation: we shall say that
+$\theta$ is an \emph{augmentation of universal cohomological $i$-descent
+$(i = 1, 2)$ relative to $G$} if, for every morphism $T
+\to S$, the augmentation $X_T \xrightarrow{\theta_T} C^D_T$ obtained by
+base\pageoriginale change is an augmentation of cohomological
+$i$-descent relative to $G$.
+\end{enonce*}
+
+The notion of \emph{morphism of universal cohomological $i$-descent
+relative to} $G$ is deduced immediately from the two preceding
+definitions.
+
+We shall often use the terminology ``augmentation of
+cohomological $G$-$i$-descent'' instead of ``augmentation of
+cohomological $i$-descent relative to $G$''.
+
+\subsection{The descent spectral sequence}\etiquette[2.5]{Vbis.subsec2.5}
+
+\subsubsection{}\etiquette[2.5.1]{Vbis.subsubsec2.5.1}
+Let $A$ be an abelian category. One denotes by $F(A)$ the category
+whose objects are the objects of $A$ endowed with a discrete
+and codiscrete filtration, and whose morphisms are the filtered morphisms of
+$A$: the category $F(A)$ is an additive (but not
+abelian) category.
+
+The category $K(F(A))$ of filtered complexes of $A$, with filtration
+discrete and codiscrete degree by degree, is a triangulated category
+and the canonical functors
+\begin{equation*}
+\Gr_n : K(F(A)) \longrightarrow K(A)\tag{2.5.1.1}
+\end{equation*}\etiquette[2.5.1.1]{Vbis.eq2.5.1.1}
+are triangulated. The set $\Sigma$ of morphisms $f$ of $K(F(A))$
+such that $\Gr_n(f)$ is a quasi-isomorphism for all $n$ is therefore
+a saturated multiplicative system [\cf \cite{9}. \S~2. no.~1].
+
+By inverting the arrows of this system, one obtains a new
+triangulated category denoted $D F(A)$ and the functors $\Gr_n$
+extend to functors
+\begin{equation*}
+\Gr_n : D F(A) \longrightarrow D(A){\quoi}.\tag{2.5.1.2}
+\end{equation*}\etiquette[2.5.1.2]{Vbis.eq2.5.1.2}
+
+We shall consider, in what follows, only complexes bounded
+below: one naturally introduces the notations $K^+(F(A))$ and
+$D^+ F(A)$.
+
+\subsubsection{}\etiquette[2.5.2]{Vbis.subsubsec2.5.2}
+Let\pageoriginale $B$ be a thick subcategory of $A$ and let us denote by
+$K^+_B(F(A))$ the full subcategory of $K^+(F(A))$ whose objects
+are the complexes $X^{\bigdot}$ such that $H^{i}(\Gr_j(X^{\bigdot})) \in B$
+for every pair of integers $(i, j) : K_B^+(F(A))$ is a
+\emph{localizing triangulated subcategory} of $K(F(A))$ [\cf
+  \cite{7}. (I. \S\ 5)]. We shall denote by $D_B^+ F(A)$ the full
+subcategory of $D F(A)$ whose objects are the complexes bounded
+below $X^{\bigdot}$ such that $H^j(
+\Gr_j(X^{\bigdot})) \in B$ for every pair $(i, j)$: by (\loccit), % source misprint: $H^j$ for $H^i$
+$D^+_B F(A)$ is identified with the category of fractions
+$K^+_B(F(A))_{\Sigma \cap K^{+}_{B} (F(A))}$.
+
+The ``forgetting the filtrations'' functor:
+$$
+\iota : K^+(F(A)) \longrightarrow K^+(A)
+$$
+is triangulated. Moreover, it follows from [\cite{5}. I. (4.7)] that $\iota(f)$
+is a quasi-isomorphism if $f \in \Sigma$ and that $\iota(K^+_B (F(A))
+\subset K^+_B (A)$. The functor $\iota$ thus extends to a % source misprint: unbalanced parenthesis in $\iota(K^+_B (F(A))$
+triangulated functor
+\begin{equation*}
+\iota : D^+ F(A) \longrightarrow D^+ (A) \tag{2.5.2.1}
+\end{equation*}\etiquette[2.5.2.1]{Vbis.eq2.5.2.1}
+such that $\iota (D^+_B F(A)) \subset D^+_B (A)$.
+
+Let us note finally that there exists a canonical \emph{spectral functor} $D^+_B
+F(A) \to B$, abutting to $H^n \circ \iota$, and whose $E_1$ term
+is given by $H^{p+q} \circ \Gr_{p}$  [\cf \cite{5} I. (4.2)].
+
+\emph{We now return to the notations of} (2.3) \emph{assuming} $D
+= \Delta$: $Z^{\bigdot}$ will denote the complex of $\Add(\Delta)$
+defined by \eqhyperref[Vbis.eq2.3.9.1]{2.3.9.1}.
+
+\begin{enonce*}{Proposition 2.5.3}\etiquette[2.5.3]{Ii.prop2.5.3}
+Let $(S, \mathcal{O}_S)$ be a ringed topos. The functor $$R
+\varepsilon_{Z^{\bigdot} \ast} : D^{+} (\Ysheaf{\Gamma} (S \times D),
+\mathcal{O}_S) \to D^{+} (S, \mathcal{O}_S)$$ has a canonical
+factorization
+$$
+D^{+} (\Gamma (S \times D), \mathcal{O}_S) \xrightarrow{F^{R % source misprint: arrow label garbled, for {}_F R\varepsilon_{Z^{\bigdot}\ast}
+\varepsilon} Z^{\bigdot}\ast} D^{+} F(S, \mathcal{O}_S)
+\xrightarrow{\iota} D^{+} (S, \mathcal{O}_S){\quoi}.
+$$
+Moreover, for every integer $i$, the following diagram is commutative:
+\[
+\xymatrix@=2.5cm{
+D^{+}(\Ysheaf{\Gamma}(S\times D),\Oo_S)
+\ar[r]^(.55){Re^{\ast}_i} \ar[d]_{F^{R\epsilon_{Z^{\bigdot}\ast}}}& D^{+}(S,\Oo_S)\\% source misprint: label F^{R\epsilon_{Z\ast}} for {}_F R\epsilon_{Z\ast}
+D^{+}F(S,\Oo_S) \ar[ru]_{\Gr_i}& .
+}
+\]
+\end{enonce*}
+
+Consider\pageoriginale the functor $C^+ (C^+(S, \mathcal{O}_S))
+\xrightarrow{(\quad)_s} C^+(S, \mathcal{O}_S)$: if $X^{\cdot\cdot}$ is
+an object of $C^+ (C^+(S, \mathcal{O}_S))$, one endows
+$(X^{\cdot\cdot})_s$ with its second canonical filtration [\cf
+  \cite{5}. I.4.8]; one thus obtains a factorization:
+\begin{equation*}
+(\quad)_s : C^+ (C^+(S, \mathcal{O}_S)) \longrightarrow C^+ (F(S,
+  \mathcal{O}_S)) \xrightarrow{\iota} C^+(S, \mathcal{O}_S)\tag{2.5.3.1}
+\end{equation*}\etiquette[2.5.3.1]{Vbis.eq2.5.3.1}
+which passes to the categories $K^+$:
+\begin{equation*}
+(\quad)_s : K^+ (C^+(S, \mathcal{O}_S)) \longrightarrow K^+ (F(S,
+  \mathcal{O}_S)) \xrightarrow{\iota} K^+(S, \mathcal{O}_S)\tag{2.5.3.2}
+\end{equation*}\etiquette[2.5.3.2]{Vbis.eq2.5.3.2}
+since a homotopy of $C^+ (C^+(S, \mathcal{O}_S))$ induces a
+filtered homotopy.
+
+One then has a diagram:
+\[\vcenter{
+\xymatrix{
+D^{+}(\Ysheaf{\Gamma}(S\times\Delta),\Oo_S) \ar[rr]^{R\epsilon_{Z^{\bigdot}}\ast} \ar@{-->}[rd]&                   &D^{+}(S,\Oo_S)\\
+                                              & D^{+}F(S,\Oo_S)
+\ar[ru]_{\imath}&\\
+                                  & K^{+}(F(S,\Oo_S))
+\ar[u] \ar[rd]^{\imath}&\\
+K^{+}(\Ysheaf{\Gamma}(S\times \Delta),\Oo_S) \ar[uuu]
+\ar[rr]_{(\;)_s\circ K^{+}(\epsilon_{Z^{\bigdot}}\ast)} \ar[ru]& & K^{+}(S,\Oo_S)\ar[uuu]
+}}\leqno{(2.5.3.3)}
+\]\etiquette[2.5.3.3]{Vbis.eq2.5.3.3}
+and one verifies that there exists a functor
+$$
+{}_F R \epsilon_{Z^{\bigdot} \ast} : D^{+}(\Ysheaf{\Gamma}(S \times
+\Delta), \mathcal{O}_S) \longrightarrow D^{+}F(S, \mathcal{O}_S)
+$$
+and\pageoriginale only one making \eqhyperref[Vbis.eq2.5.3.3]{2.5.3.3} commutative.
+
+The rest of the proposition is obvious.
+
+\begin{enonce*}{Proposition 2.5.4}\etiquette[2.5.4]{Vbis.prop2.5.4}
+Let $(E, A)$ be a ringed semi-simplicial topos and
+$$\theta : (E, A) \to (S \times \Delta,
+\mathcal{O}_S)$$ an augmentation: for every integer $i$, one denotes
+by $$\theta_i : (E_i, A_i) \to (S, \mathcal{O}_S)$$ the morphism of
+ringed topoi induced by $\theta$ over $i$.
+
+The functor $R \bar{\theta}_\ast : D^+ (\Ysheaf{\Gamma}(E), A)
+\to D^+ (S, \mathcal{O}_S)$ has a canonical factorization
+$$
+D^+ (\Ysheaf{\Gamma}(E), A) \xrightarrow{{}_FR \bar{\theta}_{\ast}}
+D^{+} F(S, \mathcal{O}_S) \xrightarrow{\iota} D^+ (S, \mathcal{O}_S)
+$$
+such that for every integer $i$, the canonical diagram
+\[
+\xymatrix@C=2.5cm@R=1.75cm{
+D^{+}(\Ysheaf{\Gamma}(E),A)  \ar[r]^{Re_i^{\ast}}
+\ar[d]_{{}_F R
+\bar{\theta}_\ast}&
+D^{+}(E_i,A_i) \ar[d]^{R\theta_{i\ast}}\\
+D^{+}F(S,\Oo_S)  \ar[r]_{\Gr_i} & D^{+}(S,\Oo_S)\\
+}
+\]
+is essentially commutative.
+\end{enonce*}
+
+Follows from what precedes and from (1.3.1.2).
+
+\begin{enonce*}{Proposition 2.5.5}\etiquette[2.5.5]{Vbis.prop2.5.5}
+Let $(E, A)$ be a ringed semi-simplicial topos and $$\theta : (E, A)
+\to (S \times \Delta, \mathcal{O}_S)$$ an augmentation of
+cohomological $1$-descent. Let $$H : (S, \mathcal{O}_S) \to (R,
+\mathcal{O}_R)$$ be a morphism of ringed topoi. Then there exists a
+spectral functor from $D^+(S, \mathcal{O}_S)$ to $\Mod(R,
+\mathcal{O}_R)$:
+$$
+E^{pq}_1 = R^q(H \circ \theta_p)_{\ast} \circ
+\theta^{\ast}_p \longrightarrow R^{p+q}H_{\ast}
+$$
+called\pageoriginale the \emph{descent spectral functor}.
+\end{enonce*}
+
+Let $H \circ \theta : (E, A) \to (R \times \Delta, \mathcal{O}_R)$
+be the augmentation deduced canonically from $\theta$ by composition with
+$H$; one has
+\begin{equation*}
+\bar{(H \circ \theta)}_{\ast} = H_{\ast} \circ \bar{\theta}_{\ast}\tag{2.5.5.1}
+\end{equation*}\etiquette[2.5.5.1]{Vbis.eq2.5.5.1}
+so that the diagram
+\[\vcenter{
+\xymatrix@C=2.25cm@R=2.2cm{
+D^{+}(S,\Oo_S) \ar[r]^{\bar{\theta}^{\ast}} \ar[rd]_{RH_{\ast}} &
+D^{+}(\Ysheaf{\Gamma}(E),A)
+\ar[d]^{R(\overline{H\circ
+\theta})_\ast}\\
+                  & D^{+}(R,\Oo_R)
+}}\leqno{(2.5.5.2)}
+\]\etiquette[2.5.5.2]{Vbis.eq2.5.5.2}
+is essentially commutative since
+$$
+R \bar{(H \circ \theta)}_{\ast} \xrightarrow{\sim} R
+H_\ast \circ R \bar{\theta}_{\ast} \mbox{ and } \id_{D^{+}(S,
+  \mathcal{O}_S)} \xrightarrow{\sim} R \bar{\theta}_\ast \circ
+\bar{\theta}_\ast{\quoi}. % source misprint: second factor printed \bar{\theta}_\ast, presumably for \bar{\theta}^\ast
+$$
+By (\hyperref[Vbis.prop2.5.4]{2.5.4}), one has, for every $i$, an
+essentially commutative diagram:
+\[\vcenter{
+\xymatrix@C=2.25cm@R=1.75cm{
+D^{+}(S,\Oo_S) \ar[r]^{\bar{\theta}^{\ast}} \ar[rdd]_{RH_{\ast}}&
+D^{+}(\Ysheaf{\Gamma}(E),A)
+\ar[r]^{Re^{\ast}_i} \ar[d]_{{}_FR(\bar{H\circ\theta})_\ast}&
+D^{+}(E_i,A_i) \ar[d]^{R(H\circ\theta_{i})_{\ast}}\\
+                  & D^{+}F(R,\Oo_R)   \ar[d]_{\imath}\ar[r]_{\Gr_i}      & D^{+}F(R,\Oo_R)\\% source misprint: target of \Gr_i printed D^{+}F(R,\Oo_R), presumably for D^{+}(R,\Oo_R)
+                  & D^{+}(R,\Oo_R)          &   .
+}}\leqno{(2.5.5.3)}
+\]\etiquette[2.5.5.3]{Vbis.eq2.5.5.3}
+The\pageoriginale announced spectral functor is obtained by considering
+the canonical spectral
+functor on $D^+ F(R, \mathcal{O}_R)$, which one composes with
+${}_F R(\bar{H \circ \theta})_{\ast} \circ\bar{\theta}^{\ast}$.
+
+One leaves it to the reader to verify the following proposition:
+
+\begin{enonce*}{Proposition 2.5.6}\etiquette[2.5.6]{Vbis.prop2.5.6}
+With the preceding notations, the term $E^{pq}_2$ of the preceding
+spectral functor can be written:
+$$
+\check{H}^p \circ R^q \Gamma ((H \circ \theta)_{\ast}) \circ
+\bar{\theta}^\ast
+$$
+where $\check{H}^p : \Mod(\Ysheaf{\Gamma}(R \times \Delta), \mathcal{O}_R) \to
+\Mod(R, \mathcal{O}_R)$ is the functor which associates with every functor $\Delta
+\xrightarrow{F} \Mod(R, \mathcal{O}_R)$ the homology object in degree $p$ of the
+associated complex (denoted $\varepsilon_{Z^{\bigdot}\ast} (F)^{\bigdot}$ in
+(\hyperref[Vbis.subsubsec2.3.3]{2.3.3})).
+\end{enonce*}
+
+We now return to the terminology introduced in
+(\hyperref[Vbis.subsec2.4]{2.4}): thanks to the sorites (\hyperref[Vbis.subsubsec2.5.2]{2.5.2}),
+all the preceding considerations will carry over word for
+word by placing the letter $G$ as a subscript everywhere this makes sense.
+The details are left to the reader; one obtains in
+particular:
+
+\begin{enonce*}{Proposition 2.5.7}\etiquette[2.5.7]{Vbis.prop2.5.7}
+Let \pageoriginale $\mathcal{O} : X \to C^D_S$ be an augmentation of % source misprint: $\mathcal{O}$ for $\theta$
+cohomological $1$-descent relative to $G$ and let $h : S \to R$ be a
+morphism of $B$; there exists a spectral functor from $D^+_{G_S}(S)$
+to $G_R$:
+$$
+E^{pq}_1 = R^q_G(h \circ \theta)_\ast \circ \theta_{p,G}^\ast
+\to R^{p + q}_G h_{\ast}
+$$
+with $E^{pq}_2 = \check{H}^p \circ R^q_G \Gamma((h \circ \theta)_\ast)
+\circ \bar\theta_G^{\star}$.
+\end{enonce*}
+
+\section{Descent criteria}\etiquette[3]{Vbis.sec3}
+
+\setcounter{subsection}{-1}
+\subsection{Notations}\etiquette[3.0]{Vbis.subsec3.0}
+
+In all that follows, we shall keep the notations of (\hyperref[Vbis.subsec2.4]{2.4}). We
+shall always assume \emph{that finite fibered products are
+  representable in} $B$.
+
+We shall moreover assume that $B$ satisfies the following condition
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[3.0.0]{Vbis.subsubsec3.0.0}
+\emph{Direct sums exist in $B$, are disjoint, universal
+and are families of effective $\mathcal{E}$-descent and effective
+$G^{\circ}$-descent} [\cf \cite{4} (9.23) (9.25) and (9.27)].
+
+\subsubsection{}\etiquette[3.0.1]{Vbis.subsubsec3.0.1}
+Let us now recall some classical notations on the semi-simplicial
+objects of a category [\cf (\cite{3} Chap II) and
+  (V. appendix)].
+
+Let $E$ be a category \emph{having finite projective limits};
+$\Delta^{\circ} E$ denotes the category of semi-simplicial objects
+of $E$ (\cf (\hyperref[Vbis.subsubsec1.2.6]{1.2.6})).
+
+Let $n$ be an integer: one denotes by $\displaystyle\mathop{\Delta}_n$
+(\resp $\displaystyle{\mathop{\Delta}_n}^+$,
+$\displaystyle{\mathop{\Delta}_n}^-$) the
+full subcategory of $\Delta$ (\resp $\Delta^+$, $\Delta^-$)
+formed by the objects $[p]$ such that $p \leq n$.
+
+The restriction functor
+\begin{equation*}
+i_n^{\ast} : \Delta^{\circ} E \longrightarrow
+{\mathop{\Delta}_n}^{\circ} E\tag{3.0.1.1}
+\end{equation*}\etiquette[3.0.1.1]{Vbis.eq3.0.1.1}
+has a right adjoint $i_{n\ast}$, since finite projective
+limits exist in \pageoriginale $E$ (\cf (\hyperref[Vbis.lem1.2.10]{1.2.10})). One
+denotes by $\cosk_n$ and calls \emph{coskeleton functor of order} $n$
+the functor $i_{n\ast} \circ i^\ast_n$; by abuse of notation, we
+shall also use the notation $\cosk_n$ for the functor
+$i_{n_\ast}$.
+
+For every integer $p$, let us denote by
+$\displaystyle\mathop{\Delta}_{n[p]}$ (\resp
+$\displaystyle{\mathop{\Delta}_{n[p]}}^+$) the full subcategory of
+$\Delta_{[p]}$ (\resp $\Delta_{[p]}^+$) of objects of $\Delta$
+(\resp $\Delta^{+}$) over $[p]$, defined by the objects
+$[q]$ over $[p]$ such that $q \leq n$; one leaves it to the reader to
+verify that one has:
+\begin{equation*}
+(\cosk_n(X))_p = \varprojlim_{\mathop{\Delta}_{n[p]}} X_q
+  \xrightarrow{\sim} \varprojlim_{\mathop{\Delta}_{n[p]}^{+}} X_q{\quoi}.\tag{3.0.1.2}
+\end{equation*}\etiquette[3.0.1.2]{Vbis.eq3.0.1.2}
+
+\subsubsection{}\etiquette[3.0.2]{Vbis.subsubsec3.0.2}
+Let $X$ and $X'$ be two objects of $\Delta^{\circ} E$ and $f$, $g : X
+\rightrightarrows X'$ two morphisms. A \emph{homotopy from $f$ to}
+$g$ consists of the data, for every $n$, of a map $h_n :
+\Hom_{\Delta}([n], [1]) \to \Hom_E(X_n, X'_n)$ satisfying the following two
+conditions:
+\begin{equation*}
+h_n(\partial^1) = f_n \mbox{ and } h_n(\partial^\circ) = g_n \mbox{
+  for all } n{\quoi}.\tag{3.0.2.1}
+\end{equation*}\etiquette[3.0.2.1]{Vbis.eq3.0.2.1}
+
+\setcounter{paragraph}{1}
+\paragraph{}\etiquette[3.0.2.2]{Vbis.par3.0.2.2}
+for every arrow $[n] \to [p]$ in $\Delta$, one has a commutative
+diagram:
+\[
+\xymatrix@C=2.25cm{
+\Hom_{\Delta}\big([p],[1]\big) \ar[r] \ar[dd]      &
+\Hom_E(X_p,X'_p) \ar[rd]&\\
+                                                  &     & \Hom_E(X_p,X'_p)\\% source misprint: common target printed \Hom_E(X_p,X'_p), presumably for \Hom_E(X_p,X'_n)
+\Hom_{\Delta}\big([n],[1]\big)    \ar[r]           &  \Hom_E(X_n,X'_n)
+\ar[ru]&.
+}
+\]
+N.B.: The relation thus introduced on the set of morphisms from
+$X$ to $X'$ is not an equivalence relation; one can remedy
+this drawback by introducing the notion of \emph{composite homotopy}
+[\cf \cite{3} chap III]: we shall not use this latter notion.
+
+\begin{enonce*}{Lemma 3.0.2.3}\etiquette[3.0.2.3]{Vbis.lem3.0.2.3}
+Let\pageoriginale $X$ and $X'$ be two objects of $\Delta^{\circ} E$,
+$f$, $g : X \rightrightarrows X'$ two morphisms and $F : E \to C$
+a functor where $C$ is an abelian category. A simplicial
+homotopy from $f$ to $g$ induces a homotopy on the morphisms
+of cochain complexes canonically associated with $F(f)$ and $F(g)$.
+\end{enonce*}
+
+One is reduced to the case where $C$ is the category of modules over a ring
+and one applies [\cite{5} I. (3.7.1)].
+
+\begin{enonce*}{Lemma 3.0.2.4}\etiquette[3.0.2.4]{Vbis.lem3.0.2.4}
+Let $n$ be an integer, $X$ and $X'$ two objects of
+$\Delta^{\circ}E$. Let $f$ and $g$ be two morphisms from $X$ to
+$X'$ such that $f_p = g_p$ for $p < n$: then there exists a simplicial
+homotopy from $\cosk_n(f)$ to $\cosk_n(g)$.
+\end{enonce*}
+
+One defines $$h_p : \Hom_{\Delta} ([p], [1]) \to \Hom(X_p, {X'}_p)$$
+by the constant map with value $f_p = g_p$ for $p < n$, then
+$h_n : \Hom_{\Delta}([n], [1]) \to \Hom(X_n, X'_n)$ by sending
+all the elements of $\Hom_{\Delta}([n], [1])$, except
+$\partial^{\circ}$, to $f_n$, and $\partial^{\circ}$ to $g_n$. One
+next observes that $$\Hom_{\Delta}([k], [1]) =
+\varprojlim_{\substack{[q] \to [k]\\ q \geq n}} % source misprint: q \geq n, presumably for q \leq n (cf. (3.0.1.2))
+\Hom([q], [1])$$ for $k > n$, which makes it possible to define
+$h_k$ canonically.

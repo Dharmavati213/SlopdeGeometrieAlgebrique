@@ -1,0 +1,892 @@
+\section{Universes and strongly inaccessible cardinals}\pageoriginale
+
+Let $U$ be a universe. By condition (U.I) of def. 1 every
+element $x$ of $U$ is a subset of $U$; hence $\card(x)\leq
+\card(U)$. Since the cardinals of the subsets of $U$ form a
+well-ordered set, the cardinal
+\begin{equation}
+\sheaf{\sheaf{c}}(U)={\sup}_{x\in U}\card(x)\tag{1}
+\end{equation}
+exists. Note that, for every cardinal
+$\sheaf{\sheaf{c}}<\sheaf{\sheaf{c}}(U)$, there exists an element $x$
+of $U$ such that $\card(x)=\sheaf{\sheaf{c}}$; indeed, by
+definition there exists $y\in U$ such that $\sheaf{\sheaf{c}}\leq \card(y)\leq
+\sheaf{\sheaf{c}}(U)$, and one takes for $x$ a suitable subset
+of $y$. Conversely, if $x\in U$, then
+$\card(x)<\sheaf{\sheaf{c}}(U)$; indeed $\mathcal{P}(x)\in U$
+by (U.III), whence $2^{\card(x)}\leq \sheaf{\sheaf{c}}(U)$. The
+cardinal $\sheaf{\sheaf{c}}(U)$ therefore has the following properties:
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $\sheaf{\sheaf{c}}$ is a cardinal $<\sheaf{\sheaf{c}}(U)$, then
+$2^{\sheaf{\sheaf{c}}}<\sheaf{\sheaf{c}}(U)$; indeed, if $x$ is
+an element of $U$ of cardinality $\sheaf{\sheaf{c}}$, then
+$\mathcal{P}(x)\in U$ by application of (U.III), whence
+$2^{\sheaf{\sheaf{c}}}<\sheaf{\sheaf{c}}(U)$.
+
+\item If $(\sheaf{\sheaf{c}}_{\lambda})_{\lambda\in I}$ is a family of
+cardinals such that
+$\sheaf{\sheaf{c}}_{\lambda}<\sheaf{\sheaf{c}}(U)$ for all
+$\lambda\in I$ and such that $\card(I)<\sheaf{\sheaf{c}}(U)$, then the
+sum cardinal $\Sigma_{\lambda \in I} \sheaf{\sheaf{c}}_{\lambda}$
+is $<\sheaf{\sheaf{c}}(U)$. Indeed let $x_{\lambda}\in U$ be such
+that $\card(x_{\lambda})=\sheaf{\sheaf{c}}_{\lambda}$; replacing,
+if necessary, $I$ by an equipotent index set, one may assume
+that $I\in U$; then the sum set of the $x_{\lambda}$ is an
+element of $U$ (cor. 2 of prop. 4 of no.~1), which
+proves our assertion.
+\end{enumerate}
+
+Let us make the following definition:
+
+\begin{enonce*}{DEFINITION 2}
+A\pageoriginale cardinal $\sheaf{\sheaf{d}}$ is said to be strongly
+inaccessible if:
+\begin{itemize}
+\item[(FI.1)] If $\sheaf{\sheaf{c}}$ is a cardinal such that
+$\sheaf{\sheaf{c}}<\sheaf{\sheaf{d}}$, then
+$2^{\sheaf{\sheaf{c}}}<\sheaf{\sheaf{d}}$.
+
+\item[(FI.2)] If $(\sheaf{\sheaf{c}}_{\lambda})_{\lambda\in I}$ is a
+family of cardinals such that
+$\sheaf{\sheaf{c}}_{\lambda}<\sheaf{\sheaf{d}}$ for all $\lambda
+\in I$ and if $\card(I)<d$, then $\Sigma_{\lambda\in % source misprint: d for \sheaf{\sheaf{d}} in card(I)<d
+I}\sheaf{\sheaf{c}}_{\lambda}<\sheaf{\sheaf{d}}$.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Examples}
+The cardinal 0 and the countably infinite cardinal are strongly
+inaccessible. No nonzero finite cardinal is strongly
+inaccessible. Thus we have just proved that the axiom (A.6) of
+universes implies the relation:
+\begin{itemize}
+\item[${\rm (A'.6)}$] \emph{Every cardinal is strictly bounded above by
+a strongly inaccessible cardinal.}
+\end{itemize}
+Conversely:
+\end{enonce*}
+
+\begin{enonce*}{THEOREM 1} The relation $(A'.6)$ implies the axiom (A.6) of universes.
+\end{enonce*}
+Indeed let $A$ be a set. We have to construct a universe
+$U$ of which $A$ is an element. Let us define by induction a sequence
+$(A_n)_{n\geq 0}$ of sets by means of:
+\begin{itemize}
+\item[(2)] $A_0=A$, $A_{n+1}=$ union of the elements of $A_n=$
+set of the elements of $A_n$. % source misprint: "set of the elements of A_n" for "set of the elements of the elements of A_n"
+\end{itemize}
+\noindent Put $B=\bigcup^\infty_{n=0} A_n$. By $(A'.6)$, let
+$\sheaf{\sheaf{c}}$ be a strongly inaccessible cardinal such that
+$\card(B)<\sheaf{\sheaf{c}}$.
+
+There exists a \emph{well-ordered} set $I$ such that
+$\card(I)=\sheaf{\sheaf{c}}$. Replacing, if necessary, $I$ by its smallest
+segment of cardinality $\sheaf{\sheaf{c}}$, one may assume that
+\emph{every segment of $I$ distinct from $I$ has a cardinality
+$<\sheaf{\sheaf{c}}$.} We\pageoriginale shall denote by $\mathcal{E}$ the
+\emph{smallest element of $I$}. It follows from the hypothesis on the
+segments that $I$ has no largest element (otherwise one would
+remove it), hence that every element of $I$ has a successor;
+for $\alpha \in I$, we shall denote by $s(\alpha)$ the \emph{successor}
+of $\alpha$
+
+This being so, let us define, by \emph{transfinite induction,} a
+family $(B_{\alpha})_{\alpha\in I}$ of sets by means of:
+\begin{equation}
+\begin{cases}
+& B_{\mathcal{E}}=B\\
+& B_{s(\alpha)}=B_{\alpha}\cup \mathcal{P}(B_{\alpha})\\
+& B_{\alpha}={\displaystyle{\bigcup_{\beta<\alpha}}}B_{\beta}\mbox{
+if $\alpha$ has no predecessor.}
+\end{cases}\tag{3}
+\end{equation}
+Put $U=\bigcup_{\alpha\in I}B_{\alpha}$. We shall show that
+$U$ is the required universe.
+
+First, $A\in U$, since $A=A_{\circ}$ is a subset of
+$B=B_{\mathcal{E}}$, hence an element of
+$\mathcal{P}(B_{\mathcal{E}})\subset B_{s(\mathcal{E})}$.
+
+Next note that, for every $\alpha \in I$, one has:
+\begin{equation}
+\card(B_{\alpha})<\sheaf{\sheaf{c}}{\quoi}.\tag{4}
+\end{equation}
+Indeed, let us proceed by transfinite induction on $\alpha$. It is
+true for $\alpha=\mathcal{E}$ by hypothesis. From (4) one deduces
+$\card(B_{s(\alpha)})\leq
+\card(B_{\alpha})+2^{\card(B_{\alpha})}<\sheaf{\sheaf{c}}+\sheaf{\sheaf{c}}$
+(by (FI.1)) = $\sheaf{\sheaf{c}}$ (since $\sheaf{\sheaf{c}}$ is
+infinite). Finally, if $\alpha$ has no predecessor, the set $I'$
+of the $\beta<\alpha$ has a cardinality $<\sheaf{\sheaf{c}}$ by
+construction; whence (if $\card(B_{\beta})<\sheaf{\sheaf{c}}$ for
+all $\beta<\alpha$), $\card(B_{\alpha})=\card(\bigcup_{\beta\in I'}
+B_{\beta})\leq \Sigma_{\beta\in
+I'}\card(B_{\beta})<\sheaf{\sheaf{c}}$ (by (FI.2)). This proves
+(4).
+
+Let\pageoriginale us now show that one has
+\begin{equation}
+\card(x)<\sheaf{\sheaf{c}}\mbox{ for all } x\in U{\quoi}.\tag{5}
+\end{equation}
+Indeed, it suffices to show that, for every $\alpha\in I$, one has
+``$\card(x)<\sheaf{\sheaf{c}}$ for all $x\in B_{\alpha}$''.
+Again let us proceed by transfinite induction on $\alpha$. It is true
+for $\alpha=\mathcal{E}$, since, if $x\in B_{\mathcal{E}}=B$, there
+exists $n\geq 0$ such that $x\in A_n$; whence $X\subset A_{n+1}$ by % source misprint: X for x
+(2), $x\subset B$ and $\card(x)\leq \card(B)<\sheaf{\sheaf{c}}$. The
+case where $\alpha$ has no predecessor is obvious. Finally, if $x\in
+B_{\alpha}$ and if $\alpha=s(\beta)$, then either $x\in B_{\beta}$ and
+the assertion ``$\card(x)<\sheaf{\sheaf{c}}$'' is true by
+induction, or $x\in\mathcal{P}(B_{\beta})$, whence $x\subset
+B_{\beta}$ and the assertion ``$\card(x)<\sheaf{\sheaf{c}}$'' is
+true by (4).
+
+We are now in a position to prove that $U$ is indeed a
+\emph{universe}:
+
+\begin{itemize}
+\item[(U.I)] Let $x\in U$ and $y\in x$. We have to show
+that $y\in U$. In other words we have to show that, for every
+$\alpha\in I$, one has the relation:
+$$
+\textrm{``}x\in B_{\alpha}\mbox{ and } y\in x\Longrightarrow y\in
+B_{\alpha}\textrm{''\,}{\quoi}.
+$$
+Again one proceeds by transfinite induction on $\alpha$. It is true
+for $\alpha =\mathcal{E}$ since $x\in B_{\mathcal{E}}=B$ implies
+$x\in A_n$ for some $n$; hence, if $y\in x$, then $y\in
+A_{n+1}$, whence $y\in B=B_{\mathcal{E}}$. The passage to an element
+$\alpha$ without predecessor is obvious. Finally let us pass from $\alpha$ to
+$s(\alpha)$: if $x\in B_{s(\alpha)}$ and if $y\in x$, then either
+$x\in B_{\alpha}$, whence $y\in B_{\alpha}\subset B_{s(\alpha)}$ by
+induction, or $x\in \mathcal{P}(B_{\alpha})$, whence again
+$y\in B_{\alpha}\subset B_{s(\alpha)}$.
+
+\item[(U.II)] Let $x$, $y\in U$. Since the family
+$(B_{\alpha})_{\alpha\in I}$ is increasing by (3), there exists
+$\alpha\in I$ such that $x$, $y\in B_{\alpha}$. Then
+$\{x,y\}\in\mathcal{P}(B_{\alpha})\subset B_{s(\alpha)}\subset U$.
+
+\item[(U.III)] Let\pageoriginale $x\in U$. There then exists $\alpha\in I$ such that
+$x\in B_{\alpha}$. It therefore suffices to show that, for every
+$\alpha\in I$, one has the relation:
+$$
+\textrm{``}x\in B_{\alpha}\Longrightarrow \mathcal{P}(x)\in
+B_{s(s(\alpha))}\textrm{''\,}{\quoi}.
+$$
+Again one proceeds by transfinite induction on $\alpha$. If
+$\alpha=\mathcal{E}$, then $x\in A_n$ for some $n$, whence
+$y\subset A_{n+1}\subset B=B_{\mathcal{E}}$ for every subset $y$ of
+$x$; thus $y\in \mathcal{P}(B_{\mathcal{E}})\subset
+B_{s(\mathcal{E})}$ for all $y\in \mathcal{P}(x)$, whence
+$\mathcal{P}(x)\subset B_{s(\mathcal{E})}$ and $\mathcal{P}(x)\in
+\mathcal{P}(B_{s(\mathcal{E})})\subset B_{s(s(\mathcal{E}))}$, so
+that our assertion is true for $\alpha= \mathcal{E}$.
+The passage to an element $\alpha$ without predecessor is immediate, since
+$\beta<\alpha$ then implies $s(s(\beta))<\alpha$. Finally let us pass from
+$\alpha$ to $s(\alpha)$; let $x\in B_{s(\alpha)}$; if $x\in
+B_{\alpha}$, then $\mathcal{P}(x)\in B_{s(s(\alpha))}\subset
+B_{s(s(s(\alpha)))}$ by induction; if $x\in
+\mathcal{P}(B_{\alpha})$, then $x\subset B_{\alpha}$, whence
+$\mathcal{P}(x)\subset \mathcal{P}(B_{\alpha})$ and
+$\mathcal{P}(x)\in \mathcal{P}(\mathcal{P}(B_{\alpha}))\in
+B_{s(s(s(\alpha)))}$.
+
+\item[(U.IV)] Let $(x_{\lambda})_{\lambda\in K}$ be a family
+of elements of $U$ such that $K\in U$. We have to show that the
+union $x=\bigcup_{\lambda\in K}x_{\lambda}$ is an element of $U$.
+For each $\lambda\in K$, let us choose an $\alpha(\lambda)\in I$ such
+that $x_{\lambda}\in B_{\alpha(\lambda)}$. Let us show that the set
+$\alpha(K)$ of the $\alpha(\lambda)$ is \emph{bounded above} in $I$: indeed,
+if it were not, one would have:
+$$
+I=\bigcup_{\lambda
+\in K}[\mathcal{E}, \alpha(\lambda)]{\quoi},
+$$
+which would contradict (FI.2) since $\card(K)<\sheaf{\sheaf{c}}$ and
+$\card([\mathcal{E},\alpha(\lambda)]<\sheaf{\sheaf{c}}$ for all % source misprint: missing closing parenthesis after [\mathcal{E},\alpha(\lambda)]
+$\lambda\in K$. So let $\beta$ be an upper bound of $\alpha(K)$; then
+$x_{\lambda}\in B_{\beta}$ for all $\lambda\in K$ since the family
+$(B_{\alpha})_{\alpha \in I}$ is increasing. Hence
+$x_{\lambda}\in B_{\beta}$ by what we saw in the % source misprint: x_\lambda\in B_\beta for x_\lambda\subset B_\beta
+proof of (U.I), whence $x=\bigcup_{\lambda\in
+K}x_{\lambda}\subset B_{\beta}$. By (3) it follows that $x\in
+B_{s(\beta)}$, whence $x\in U$. \cqfd
+\end{itemize}
+
+\begin{enonce*}{DEFINITION 3}
+Let\pageoriginale $x$, $y$ be two sets and $n$ an integer $\geq
+0$. One says that $y$ is a component of order $n$ of $x$ if there exists
+a sequence $(x_j)_{j=0,\ldots,n}$ such that $x_0=x$, $x_n=y$, and
+$x_{j+1}\in x_j$ for $j=0,\ldots,n-1$.
+\end{enonce*}
+
+Thus $x$ is the only component of order 0 of $x$. The components
+of order 1 (\resp 2) of $x$ are the elements of $x$ (\resp the
+elements of the elements of $x$). One says that $y$ is a
+\emph{component} of $x$ if there exists $n\geq 0$ such that $y$ is a
+component of order $n$ of $x$. The relation ``$y$ is a component
+of $x$'' is a \emph{preorder relation.} By the scheme
+of selection and union (chap. II, \ldots) the relation ``$y$ is a
+component of $x$'' is collectivizing in $y$, so
+that the components of $x$ form a \emph{set}.
+
+\begin{enonce*}{DEFINITION 4}
+Let $\sheaf{\sheaf{c}}$ be a cardinal. One says that a set $x$ is
+of type $\sheaf{\sheaf{c}}$ (\resp of strict type
+$\sheaf{\sheaf{c}}$, of finite type) if all the components of $x$ have
+cardinalities $\leq \sheaf{\sheaf{c}}$ (\resp $<\sheaf{\sheaf{c}}$,
+finite).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Examples}
+The elements of the universe $U_1$ (no.~1, ex. 2) are
+all of finite type. If $\sheaf{\sheaf{c}}$ is a cardinal, and if $x$
+is of type $\sheaf{\sheaf{c}}$ (\resp strict type
+$\sheaf{\sheaf{c}}$, finite type), then every component of $x$ and
+every subset of $x$ are of type $\sheaf{\sheaf{c}}$ (\resp strict
+type $\sheaf{\sheaf{c}}$, finite type); likewise $\mathcal{P}(x)$ is
+of type $2^{\sheaf{\sheaf{c}}}$ (\resp of strict type
+$2^{\sheaf{\sheaf{c}}}$, of finite type). If $x$ is of type
+$\sheaf{\sheaf{c}}$ and if $\sheaf{\sheaf{c}}\leq
+\sheaf{\sheaf{c}}'$, then $x$ is of type $\sheaf{\sheaf{c}}'$.
+\end{enonce*}
+
+\begin{enonce*}{LEMMA}
+Let\pageoriginale $\sheaf{\sheaf{c}}$ be an uncountable strongly
+inaccessible cardinal, and $X$ a set of strict type
+$\sheaf{\sheaf{c}}$. Then there exists a cardinal
+$\sheaf{\sheaf{d}}<\sheaf{\sheaf{c}}$ such that $X$ is of type
+$\sheaf{\sheaf{d}}$.
+\end{enonce*}
+
+Indeed, for every integer $n$, let us denote by $\sheaf{\sheaf{d}}_n$ the
+cardinality of the set $X_n$ of components of order $n$ of $X$. One has
+$\sheaf{\sheaf{d}}_0=1$,
+$\sheaf{\sheaf{d}}_1=\card(X)<\sheaf{\sheaf{c}}$, and, since
+$X_n=\bigcup_{y\in X_{n-1}} y$, one deduces from this, by induction on $n$
+and use of (FI.2), that $\sheaf{\sheaf{d}}_n<\sheaf{\sheaf{c}}$
+for all $n$. Then the $\sheaf{\sheaf{d}}_n$ are bounded above by the
+cardinal $\sheaf{\sheaf{d}}=\Sigma_{j\geq 0}\sheaf{\sheaf{d}}_j$,
+which is $<\sheaf{\sheaf{c}}$ by (FI.2) and the hypothesis that
+$\sheaf{\sheaf{c}}$ is uncountable. Then, if $Y$ is a
+component of order $n$ of $X$, one has $\card(Y)\leq \card(X_{n+1})\leq
+\sheaf{\sheaf{d}}$. \cqfd
+
+\begin{enonce*}{PROPOSITION 10}
+Let $U$ be a universe and $\sheaf{\sheaf{c}}$ a strongly
+inaccessible cardinal. Then the set $U'$ of the $x\in U$ which are of
+strict type $\sheaf{\sheaf{c}}$ is a universe.
+\end{enonce*}
+Indeed, if $x$, $y\in U'$ and if $z\in x$, then obviously $z\in
+U'$ and $\{x,y\}\in U'$. If $x\in U'$, then
+$\card(x)<\sheaf{\sheaf{c}}$, whence
+$\card(\mathcal{P}(x))<\sheaf{\sheaf{c}}$ by (FI.1); since a
+component of $\mathcal{P}(x)$ is either $\mathcal{P}(x)$, or
+a subset of $x$, or a component of $x$, one has
+$\mathcal{P}(x)\in U'$. Finally if $(x_{\alpha})_{\alpha\in I}$ is
+a family of elements of $U'$ such that $I\in U'$, then
+$\card(\bigcup_{\alpha}x_{\alpha})<\sheaf{\sheaf{c}}$ by (FI.2);
+since every component of order $>0$ of $\bigcup_{\alpha}x_{\alpha}$
+is a component of some $x_{\alpha}$, one indeed has
+$\bigcup_{\alpha}x_{\alpha}\in U'$ \cqfd
+
+\medskip
+\noindent \emph{Remark on the cardinal} $\sheaf{\sheaf{c}}(U)$.
+Let $U$ be a universe and $\sheaf{\sheaf{c}}(U)$ the cardinal defined
+by (1). \ie
+$$
+\sheaf{\sheaf{c}}(U)={\sup}_{x\in U}\card(x){\quoi}.
+$$
+One\pageoriginale obviously has $\sheaf{\sheaf{c}}(U)\leq \card(U)$,
+since, let us recall, $x\in U$ implies $x\subset U$. But the equality
+$\sheaf{\sheaf{c}}(U)=\card(U)$ is not always true. For
+example let $(x_{\alpha})_{\alpha\in I}$ be an \emph{uncountable}
+family of symbols with the axioms:
+$$
+\text{``} x_{\alpha}=\{x_{\alpha}\}\mbox{ for all } \alpha\in I
+\text{''} \quav \text{``} x_{\alpha}\neq x_{\beta}\mbox{ if }
+\alpha\neq \beta \text{''}
+$$
+(in other words $x_{\alpha}$ is a set with a single element, namely
+itself). Let us form, as in ex. 2 of no.~1, the ``significant words''
+formed with the symbols
+$∅$, $x_{\alpha}$, $\{,\}$
+etc. Each one denotes a \emph{finite} set. Let $U$ be the set of
+these. One easily checks that the conditions of def. 1 are
+satisfied, so that $U$ is a \emph{universe}. Since the significant
+words are finite sequences of elements of a set of
+cardinality $\card(I)+4=\card(I)$; one has $\card(U)=\card(I)$ (chap. III;
+in fact $\card(U)\geq \card(I)$ suffices, and it is obvious). On the other
+hand, $\sheaf{\sheaf{c}}(U)$ is the countable cardinal, whence
+$\sheaf{\sheaf{c}}(U)<\card(U)$.
+
+The strict inequality $\sheaf{\sheaf{c}}(U)<\card(U)$ is due to the fact that
+we have introduced here sets $x_{\alpha}$ such that $x_{\alpha}\in
+x_{\alpha}$. If one forbids horrors of this kind, one obtains
+$\card(U)=\sheaf{\sheaf{c}}(U)$ for every universe $U$, as well as
+other very pretty results ``which cannot be of any use''.
+This is what we shall do in the next number.
+
+\section{Artinian sets and universes}
+
+\begin{enonce*}{DEFINITION 5}
+One says that a set $x$ is artinian if there exists no infinite
+sequence $(x_n)_{n\geq 0}$ such that $x_{\circ}=x$ and such that $x_{n+1}\in
+x_n$ for all $n\geq 0$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Examples}
+The sets $∅$, $\{∅\}$,
+$\{∅,\{∅\}\}$, more generally the elements of
+the universe $U_1$ of no.~1, are artinian.
+\end{enonce*}
+
+In\pageoriginale figurative terms, if $x$ is artinian, and if one takes
+an element $x_1$ of $x$, then an element $x_2$ of $x_1$, \etc, the
+process must stop, and one arrives at a component $x_n$ of $x$
+which is \emph{empty}. In other words artinian sets are
+``built from $∅$''; this will be made precise
+later (\cf (*) in the proof of th. 2).
+
+Artinian sets obviously enjoy the following
+properties:
+\begin{itemize}
+\item[(AR.I)] If $x$ is artinian, every subset of $x$ and every
+component of $x$ are artinian. For $x$ to be artinian, it is necessary
+and sufficient that every element of $x$ be artinian.
+
+\item[(AR.II)] If $x$ and $y$ are artinian, then $\{x,y\}$ is
+artinian.
+
+\item[(AR.III)] If $x$ is artinian, $\mathcal{P}(x)$ is artinian.
+
+\item[(AR.IV)] Every union of artinian sets is an artinian
+set.
+\end{itemize}
+
+These properties show at once that one has the
+
+\begin{enonce*}{PROPOSITION 11}
+If $U$ is a universe, the set of artinian elements of $U$ is
+a universe, necessarily artinian.
+\end{enonce*}
+
+\begin{enonce*}{COROLLARY}
+If $x$ is an artinian set, there exists an artinian universe $U$
+such that $x\in U$.
+\end{enonce*}
+
+Indeed, by axiom (A.6), $x$ is an element of a universe $V$; one
+takes for $U$ the set of artinian elements of $V$.
+
+The following proposition is even less useful than the rest of
+this no.:
+
+\begin{enonce*}{PROPOSITION 12}
+Let\pageoriginale $A$ be an artinian set. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every $x\in A$, one has $x\not\in x$;
+
+\item If $x$, $y\in A$, one cannot have both $x\in y$ and $y\in
+x$;
+
+\item For every $x\in A$, the relation ``$y$ is a component of $z$'' between components $y$, $z$ of $x$ is an order relation;
+
+\item For every nonempty element $x$ of $A$, there exists $y\in x$
+such that $x\cap y=∅$.
+\end{enumerate}
+\end{enonce*}
+Indeed the negation of a) (\resp of b)) entails the existence of an
+infinite sequence $(x_n)_{n\geq 0}$ contradicting def. 5, namely
+$(x,x,x,\ldots)$ (\resp $(x,y,x,y,x,y,\ldots)$). The negation of c)
+means that there exist $x\in A$, distinct components $y$, $z$ of $x$,
+and sequences of memberships:
+$$
+y\in y_1\in\ldots \in y_q\in z\quav z\in z_1\in\ldots\in z_r\in
+y{\quoi};
+$$
+whence, as in b), an infinite sequence $(x_n)_{n\geq 0}$
+contradicting def. 5. Finally, if d) is false, there exists a
+nonempty element $x$ of $A$ such that $x\cap y\neq ∅$ for
+all $y\in x$; one puts $x_\circ=x$, and one takes for $x_1$ an
+element of $x$; since $x\cap x_1\neq ∅$, one takes for
+$x_2$ an element of $x\cap x_1$ and so on; more formally one
+defines by induction an infinite sequence $(x_n)_{n\geq 1}$
+of elements of $x$ by means of $x_1\in x$, $x_{n+1}\in x_n\cap x$
+for $n\geq 1$; then the sequence $(x_n)_{n\geq 0}$ contradicts def.
+5.
+
+\begin{enonce*}[remark]{Remark}
+Let $B$ be a set. For $B$ to be artinian, it is necessary and
+sufficient that every set $A$ of sets of components of $B$
+satisfy condition d) of prop. 12. Indeed the necessity
+follows from (AR.I) and\pageoriginale from prop. 12. Conversely,
+if $B$ is not artinian, there exists an infinite sequence $(x_n)_{n\geq
+0}$ with $x_{\circ}=B$ and $x_{n+1}\in x_n$ for all $n\geq 0$; one
+then takes for $A$ the subset reduced to the set $X$ of the $x_n$;
+thus $A$ contains a nonempty element $X$ such that, for every
+element $y$ of $X$, one has $y\cap X\neq ∅$ (indeed $y$
+is of the form $x_n$, and $x_{n+1}\in y\cap X$).
+\end{enonce*}
+
+\begin{enonce*}{THEOREM 2}
+Let $\sheaf{\sheaf{c}}$ be an infinite cardinal. Then:
+\begin{itemize}
+\item[a)] The relation ``$x$ is an artinian set of type $\sheaf{\sheaf{c}}$
+(\resp of strict type $\sheaf{\sheaf{c}}$)''
+is collectivizing in $x$; the set
+$A_{\sheaf{\sheaf{c}}}$ of artinian sets of type
+$\sheaf{\sheaf{c}}$ has cardinality $2^{\sheaf{\sheaf{c}}}$.
+
+\item[b)] If $\sheaf{\sheaf{c}}$ is strongly inaccessible, the set
+$U_{\sheaf{\sheaf{c}}}$ of artinian sets of strict type
+$\sheaf{\sheaf{c}}$ is a universe of cardinality $\sheaf{\sheaf{c}}$;
+the cardinal $\sheaf{\sheaf{c}}(U_{\sheaf{\sheaf{c}}})=\sup_{x\in
+U_{\sheaf{\sheaf{c}}}}\card(x)$ is $\sheaf{\sheaf{c}}$.
+
+\item[c)] If a universe $U$ has an element of cardinality $\sheaf{\sheaf{c}}$,
+every artinian set of type $\sheaf{\sheaf{c}}$ belongs to $U$
+(in other words $A_{\sheaf{\sheaf{c}}}\subset U$).
+
+\item[${\rm c')}$] If a universe $U$ is nonempty, every artinian
+set of finite type is an element of $U$.
+\end{itemize}
+\end{enonce*}
+Before proving th. 2, let us deduce from it some illuminating
+corollaries:
+
+\begin{enonce*}{COROLLARY 1}
+If a universe $U$ is artinian, then $\card(U)$ is strongly
+inaccessible, and $U$ is the set of artinian sets of strict
+type $\card(U)$.
+\end{enonce*}
+
+Indeed,\pageoriginale let us put $\sheaf{\sheaf{c}}(U)=\sup_{x\in
+U}\card(x)$. It is a strongly inaccessible cardinal (beginning of
+no.~5). Let us first suppose it uncountable; then,
+for every infinite cardinal $\sheaf{\sheaf{c}}<\sheaf{\sheaf{c}}(U)$,
+every artinian set of type $\sheaf{\sheaf{c}}$ is an element of
+$U$ by c); hence every artinian set of strict type
+$\sheaf{\sheaf{c}}(U)$ is an element of $U$ by the lemma of
+no.~5. This last assertion remains valid if
+$\sheaf{\sheaf{c}}(U)$ is countable by ${\rm c'}$). Conversely,
+by (U.I), every set of $U$ is of strict type
+$\sheaf{\sheaf{c}}(U)$. Hence $U$ is the universe
+$U_{\sheaf{\sheaf{c}}(U)}$ of b), whence
+$\sheaf{\sheaf{c}}(U)=\card(U)$ by b).
+
+It follows from cor. l that an artinian universe is \emph{determined} % source misprint: "cor. l" (letter l) for "cor. 1"
+uniquely by its cardinality (which is moreover strongly inaccessible).
+One therefore has a ``one-to-one correspondence'' between artinian
+universes and strongly inaccessible cardinals. In particular:
+
+\begin{enonce*}{COROLLARY 2}
+The inclusion relation $U\subset U'$ between artinian universes is
+a well-ordering relation.
+\end{enonce*}
+
+Indeed the relation $\sheaf{\sheaf{c}}\leq \sheaf{\sheaf{c}}'$
+between cardinals is a well-ordering relation (chap. III) and, with
+the notation of b) of th. 2, the relations $\sheaf{\sheaf{c}}\leq
+\sheaf{\sheaf{c}}'$ and $U_{\sheaf{\sheaf{c}}}\subset
+U_{\sheaf{\sheaf{c}}'}$ are equivalent.
+
+Note that th. 2, b) gives a second proof of th. 1
+(no.~5).
+
+Let us pass to the proof of th. 2. Given a set $A$,
+we shall call a \emph{chain} of $A$ any finite sequence
+$(x_j)_{j=0,\ldots,n}$ such that $x_0=A$ and such that $x_{j+1}\in x_j$
+for $j=0,\ldots,n-1$. The chains of $A$ form a\pageoriginale
+\emph{set}, by the scheme of selection and union; let us denote it
+$G(A)$. Given a chain $X=(x_j)_{j=0,\ldots,n}$, the
+chains of the form $(x_i)_{i=0,\ldots,q}$ with $q\leq n$ will be
+said to be smaller than $X$; one thus obtains, on $G(A)$, a
+structure of \emph{ordered set}. For $A$ to be artinian, it
+is necessary and sufficient that $G(A)$ be a
+``\emph{noetherian}'' ordered set (i.e. satisfying the
+equivalent conditions of chap. III, \S 6, no.~5).
+
+We shall show that:
+
+\noindent (*) \emph{If $A$ is artinian, it is uniquely
+determined by the isomorphism class of the ordered set $G(A)$.}
+
+Indeed, given an ordered set $G$ and an element $g\in
+G$, we shall denote by $S(g)$ the set of the $g'\in G$ such that $g<g'$ and
+such that $g\leq h\leq g'$ implies $h=g$ or $h=g'$ (in other words
+the set of the ``immediate successors'' of $g$). Let us consider
+the map $\theta$ which, to every chain $X=(x_0,\ldots,x_n)$ of
+$G(A)$, assigns the set $x_n$; one then has, for every
+$X\in G(A)$:
+$$
+\theta(X)=\{\theta(X')| X'\in S(X)\}{\quoi}.
+$$
+Since $A$ is the image under $\theta$ of the smallest element $X_0=(A)$
+of $G(A)$, it will suffice for us to show that $\theta$ is uniquely
+determined by the isomorphism class of the ordered set
+$G(A)$. Now this follows from the following lemma:
+
+\begin{enonce*}{LEMMA 1}
+Let\pageoriginale $G$ be a noetherian ordered set and $\varphi$
+a map of $G$ such that, for every $g\in G$, one has:
+\begin{equation}
+\varphi(g)=\{\varphi(g')| g'\in S(g)\}{\quoi}.\tag{1}
+\end{equation}
+Then $\varphi$ is uniquely determined. Moreover, if $U$ is
+a universe containing an element equipotent to $G$, $\varphi$ takes
+its values in $U$.
+\end{enonce*}
+
+The hypothesis implies that $\varphi(g)=∅$ if $g$ is a
+maximal element of $G$.
+
+Indeed, let $\varphi$ and $\varphi'$ be two maps such
+that (1) holds; if $\varphi\neq \varphi'$, the set of the $g\in
+G$ such that $\varphi(g)\neq \varphi'(g)$ is nonempty, hence has a
+\emph{maximal} element $h$ since $G$ is noetherian; one then has
+$\varphi(g)=\varphi'(g)$ for all $g>h$, in particular for every
+``successor'' $g\in S(h)$; whence $\varphi(h)=\varphi'(h)$ by
+(1), which is a contradiction; hence one indeed has
+$\varphi=\varphi'$. Now let $U$ be a universe containing an
+element $x$ equipotent to $G$; let us show that $\varphi$ takes its
+values in $U$; otherwise let $h$ be a maximal element among the $g\in
+G$ such that $\varphi(g)\not\in U$; one has $\varphi(g')\in U$ for all
+$g'\in S(g)$ so that % source misprint: S(g) for S(h)
+$$
+\varphi(h)=\{\varphi(g')| g'\in S(h)\}
+$$
+is a subset of $U$; now, since its cardinality is at most
+$\card(G)$, hence at most the cardinality of an element of $U$, one has $\varphi(h)\in
+U$ (no.~1, prop. 7); this contradiction shows that
+$\varphi$ takes its values in $U$.
+
+This\pageoriginale
+being so, let us prove a) of th. 2. One may restrict oneself to the
+non-resp. assertion, since the other follows from it at once. Let
+$\sheaf{\sheaf{c}}$ be an \emph{infinite} cardinal. If $A$ is a
+set of type $\sheaf{\sheaf{c}}$ one has:
+\begin{equation}
+\card(G(A))\leq \sheaf{\sheaf{c}}{\quoi}%
+\ .\tag{2}
+\end{equation}
+Indeed, if one denotes by $A_n$ the set of components of order $n$ of
+$A$, one has $\card(A_1)\leq \sheaf{\sheaf{c}}$ and $\card(A_{n+1})\leq
+\sheaf{\sheaf{c}}\cdot \card(A_n)$, whence $\card(A_n)\leq
+\sheaf{\sheaf{c}}^n$ by induction; now
+$\sheaf{\sheaf{c}}^n=\sheaf{\sheaf{c}}$ since $\sheaf{\sheaf{c}}$ is
+infinite (chap. III); whence $\card(\bigcup^\infty_{n=0} A_n)\leq
+\card(\NN)\cdot \sheaf{\sheaf{c}}=\sheaf{\sheaf{c}}$ (chap. III); now
+$G(A)$ is a set of \emph{finite} sequences of elements of
+$\bigcup_n A_n$, so that one indeed has the inequality (2) (chap. III).
+This being so, if $E$ is a set of cardinality $\sheaf{\sheaf{c}}$,
+giving an order structure on a subset $E'$ of $E$
+is equivalent to giving the subset of $E\times E$ consisting of the $(x,y)$
+such that $x\in E'$, $y\in E'$ and $x\leq y$. Hence, by virtue of (2),
+the isomorphism classes of the ordered sets $G(A)$ (where $A$ is
+of type $\sheaf{\sheaf{c}}$) form a set
+$\mathfrak{F}_{\sheaf{\sheaf{c}}}$, and one has
+$\card(\mathfrak{F}_{\sheaf{\sheaf{c}}})\leq
+\card(\mathcal{P}(E\times E))=2^{\sheaf{\sheaf{c}}}$. Let
+$\mathfrak{F}'_{\sheaf{\sheaf{c}}}$ be the subset of
+$\mathfrak{F}_{\sheaf{\sheaf{c}}}$ consisting of the classes of noetherian
+ordered sets having a smallest element; if, to every $G\in
+\mathfrak{F}'_{\sheaf{\sheaf{c}}}$, one assigns the value
+of the function $\varphi$ of lemma 2 at the smallest element of $G$, one % source misprint: "lemma 2" for "lemma 1"
+obtains a map $\theta$ of
+$\mathfrak{F}'_{\sheaf{\sheaf{c}}}$ whose image contains
+\emph{all} the artinian sets of type $\sheaf{\sheaf{c}}$. The
+latter therefore indeed form a set $A_{\sheaf{\sheaf{c}}}$, and
+one has $\card(A_{\sheaf{\sheaf{c}}})\leq
+\card(\mathfrak{F}'_{\sheaf{\sheaf{c}}})\leq
+\card(\mathfrak{F}_{\sheaf{\sheaf{c}}})\leq 2^{\sheaf{\sheaf{c}}}$.
+
+It remains\pageoriginale to see that
+$\card(A_{\sheaf{\sheaf{c}}})=2^{\sheaf{\sheaf{c}}}$. For this it
+suffices to see that there exists an artinian set $B$ of type
+$\sheaf{\sheaf{c}}$ and of cardinality $\sheaf{\sheaf{c}}$, since the
+subsets of $B$ will then be elements of $A_{\sheaf{\sheaf{c}}}$.
+This existence follows from the following lemma:
+
+\begin{enonce*}{LEMMA 2}
+For every cardinal $\sheaf{\sheaf{c}}$, there exists an artinian
+set $B$ of type $\sheaf{\sheaf{c}}$ and of cardinality
+$\sheaf{\sheaf{c}}$.
+\end{enonce*}
+
+One proceeds by transfinite induction on $\sheaf{\sheaf{c}}$. For
+$\sheaf{\sheaf{c}}=0$ one has no choice, and one takes
+$B=∅$. If $\sheaf{\sheaf{c}}$ has a predecessor
+$\sheaf{\sheaf{c}}'$, let $B'$ be an artinian set of type
+$\sheaf{\sheaf{c}}'$ and of cardinality $\sheaf{\sheaf{c}}'$; one then has
+$\sheaf{\sheaf{c}}\leq 2^{\sheaf{\sheaf{c}}'}$, so that there
+exists a subset $B$ of $\mathcal{P}(B')$ of cardinality
+$\sheaf{\sheaf{c}}$; the elements of $B$ are subsets of $B'$ and
+therefore have cardinalities $\leq \sheaf{\sheaf{c}}' \leq
+\sheaf{\sheaf{c}}$; the components of higher order of $B$ are
+components of $B'$, and therefore also have cardinalities $\leq
+\sheaf{\sheaf{c}}' \leq \sheaf{\sheaf{c}}$. Finally, if
+$\sheaf{\sheaf{c}}$ has no predecessor, one chooses, for every
+cardinal $\sheaf{\sheaf{c}}_{\lambda}<\sheaf{\sheaf{c}}$, an
+artinian set $B_{\lambda}$ of type
+$\sheaf{\sheaf{c}}_{\lambda}$ and of cardinality
+$\sheaf{\sheaf{c}}_{\lambda}$; then $B=\bigcup _{\lambda}
+B_{\lambda}$ answers the question. This proves lemma 2, and
+completes the proof of part a).
+
+Let us pass to b). Let $\sheaf{\sheaf{c}}$ be a strongly
+inaccessible cardinal. We already know, by a), that the artinian sets of
+strict type $\sheaf{\sheaf{c}}$ form a set
+$U_{\sheaf{\sheaf{c}}}$. The fact that $U_{\sheaf{\sheaf{c}}}$ is a
+universe follows at once from the properties (AR.I) to (AR.IV) of
+artinian sets (beginning of this no.), and\pageoriginale
+from upper bounds of cardinals analogous to those of prop. 10 of
+no.~5. The relation $\sup_{x\in U_{\sheaf{\sheaf{c}}}}
+\card(x)=\sheaf{\sheaf{c}}$ follows from lemma 2, applied to the
+cardinals $<\sheaf{\sheaf{c}}$. Finally, to show
+that $\card(U_{\sheaf{\sheaf{c}}})=\sheaf{\sheaf{c}}$, let us first suppose
+$\sheaf{\sheaf{c}}$ \emph{uncountable}; by
+the lemma of no.~5,
+$U_{\sheaf{\sheaf{c}}}$ is the union
+$\bigcup_{\sheaf{\sheaf{d}}<\sheaf{\sheaf{c}}}
+A_{\sheaf{\sheaf{d}}}$, where $A_{\sheaf{\sheaf{d}}}$ denotes
+the set of artinian sets of type $\sheaf{\sheaf{d}}$; now
+one has
+$\card(A_{\sheaf{\sheaf{d}}})=2^{\sheaf{\sheaf{d}}}<\sheaf{\sheaf{c}}$
+(by a)); on the other hand the set of cardinals
+$\sheaf{\sheaf{d}}<\sheaf{\sheaf{c}}$ has a cardinality $\leq
+\sheaf{\sheaf{c}}$ (chap. III); whence
+$\card(U_{\sheaf{\sheaf{c}}})\leq \sheaf{\sheaf{c}} \cdot
+\sheaf{\sheaf{c}}=\sheaf{\sheaf{c}}$, and also
+$\card(U_{\sheaf{\sheaf{c}}})\geq \sheaf{\sheaf{c}}$ since
+$\card(U_{\sheaf{\sheaf{c}}})\geq
+\card(A_{\sheaf{\sheaf{d}}})=2^{\sheaf{\sheaf{d}}}$ for all
+$\sheaf{\sheaf{d}}<\sheaf{\sheaf{c}}$.
+
+
+The case $\sheaf{\sheaf{c}}=0$ being trivial, there remains the case where
+$\sheaf{\sheaf{c}}$ is the \emph{countably infinite cardinal.} In
+this case $U_{\sheaf{\sheaf{c}}}$ is the set of artinian sets
+of finite type (\ie finite as well as all their components),
+and one uses a pretty result of a combinatorial nature.
+
+\begin{enonce*}{LEMMA 3}
+{\rm (D. K\"onig?)}. Consider two infinite sequences $(E_n)_{n\geq
+1}$, $(f_n)_{n \geq 1}$ of finite sets $E_n$ and of maps
+$f_n:E_{n+1}\rightarrow E_n$. If there exists no infinite sequence
+$(x_n)_{n
+\geq 1}$ such that $x_n\in E_n$ and such that $f_n(x_{n+1})=x_n$ for all
+$n$, then $E_n$ is empty for $n$ large enough.
+\end{enonce*}
+
+In other words, if all the sequences $(x_n)$ such that
+$f_n(x_{n+1})=x_n$ are \emph{finite}, their lengths are
+\emph{bounded}. This can be expressed in terms of projective
+limits: a projective limit of nonempty finite sets is
+nonempty (\cf Top. Géné., Chap. I, 2nd ed. \S 9, no.~6,
+prop. 8, $2^{\circ}$)).
+
+Let\pageoriginale us argue, indeed, by contradiction. If there exist
+nonempty $E_n$ for $n$ arbitrarily large, no $E_n$ is
+empty (since $E_n=∅$ entails $E_{n+1}=∅$ in view of
+the existence of $f_n:E_{n+1}\rightarrow E_n$). Let us call
+``coherent'' the finite sequences $(x_j)_{1\leq j\leq n}$ such that
+$f_j(x_{j+1})=x_j$ for $j=1,\ldots,n-1$. Let us prove, by induction
+on $n$, the existence of a coherent sequence $(a_1,\ldots,a_n)$
+$(a_i\in E_i)$ which, for every $q\geq n$, can be extended to a
+coherent sequence $(a_1,\ldots,a_n,x_{n+1},\ldots,x_q)$ of length
+$q$. It is obvious for $n=0$, since no $E_q$ is empty. Let us pass
+from $n$ to $n+1$. If, for every $x\in f^{-1}_n(\{a_n\})\subset
+E_{n+1}$, all the coherent sequences extending
+$(a_1,\ldots,a_n,x)$ had lengths bounded by an integer
+$q(x)$, then all the coherent sequences extending
+$(a_1,\ldots,a_n)$ would be of bounded lengths (by $\sup_x q(x)$)
+since $E_{n+1}$ is finite; hence there exists $a_{n+1}\in
+f^{-1}_n(\{a_n\})$ such that the coherent sequence
+$(a_1,\ldots,a_n,a_{n+1})$ admits extensions of
+arbitrary length. This being so one has an infinite sequence $(a_n)_{n
+\geq 1}$ which contradicts the hypothesis.
+
+It follows from lemma 3 that if $A$ is an artinian set of
+finite type, then the ordered set $G(A)$ of its chains is
+\emph{finite}: one takes, indeed, for $E_n$ the set of chains
+$(x_n\in x_{n-1}\in\ldots \in x_1\in A)$ with $n+1$ terms (which is
+finite since the components of $A$ of order $\leq n+1$ are finite in
+number and are all finite), and for $f_n$ the map $(x_{n+1}\in % source misprint: x_n\in x_{n+1} for x_n\in x_{n-1}
+x_n\in x_{n+1}\ldots)\mapsto (x_n\in x_{n-1}\in\ldots)$. Now
+the set of isomorphism classes\pageoriginale of finite ordered
+sets is \emph{countable}: indeed, giving an order
+structure on a finite subset of $\NN$ is equivalent to giving its
+graph, which is a finite subset of $\NN\times\NN$; on the other hand
+the set of finite subsets of a countable set is
+countable (chap. III). It follows from (*) and from lemma 1 that
+the set $\mathfrak{a}$ of artinian sets of finite type is
+countable. It is infinite by lemma 2 (or, more simply, by
+use of the sequence $(z_n)_{n\geq 0} $ defined by means of
+$z_=∅$, $z_{n+1}=\{z_n\}$). This finishes the proof % source misprint: z_ for z_0
+of b).
+
+\begin{enonce*}[remark]{Remark}
+We have just proved that, if $A$ is an artinian set of finite
+type, it has only a finite number of components. Hence there exists an
+integer $n$ such that $A$ is of type $n$.
+\end{enonce*}
+Let us pass to the proof of c). Let $\sheaf{\sheaf{c}}$ be an
+infinite cardinal, $U$ a universe having an element of cardinality
+$\sheaf{\sheaf{c}}$, and $A$ an artinian set of type
+$\sheaf{\sheaf{c}}$. Then the ordered set $G(A)$ has a cardinality
+$\leq \sheaf{\sheaf{c}}$ (formula (2) above). The second
+assertion of lemma 1, applied to $G(A)$, shows that the map
+$(x_0,\ldots, x_n)\rightsquigarrow x_n$ of $G(A)$ takes its values
+in $U$. In other words all the components of $A$ are elements of
+$U$. This proves c). The proof of ${\rm c'}$) is analogous:
+if $A$ is an artinian set of finite type, we have just seen that
+$G(A)$ is finite; since $U$ is nonempty, it contains an element
+equipotent to $G(A)$ by the cor. to prop. 7 (no.~1).
+\cqfd
+
+\section{Woolly metamathematical remarks}\pageoriginale
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The axiom ``\emph{every set is artinian}'' is
+\emph{harmless}. Indeed, if one has a model $M$ of Set
+Theory, the set $M'$ of artinian elements of $M$ is also
+a model (\cf prop. 11).
+
+\item The axiom (A.6) of universes (and the equivalent axiom $(A'.6)$
+of strongly inaccessible cardinals) is \emph{independent} of the
+rest of Set Theory. Indeed let $\sheaf{\sheaf{c}}$
+be the first uncountable strongly inaccessible cardinal.
+The universe $U_{\sheaf{\sheaf{c}}}$ of artinian sets of strict
+type $\sheaf{\sheaf{c}}$ (th. 2, b)) is a model of Set
+Theory without (A.6): one calls ``sets'' the elements
+of $U_{\sheaf{\sheaf{c}}}$, the ``membership relation'' is
+the restriction to $U_{\sheaf{\sheaf{c}}}$ of the ordinary one, \etc The
+``universes'' of the model are therefore the ordinary universes which are
+elements of $U_{\sheaf{\sheaf{c}}}$. Now we have seen that the only
+universes which are elements of $U_{\sheaf{\sheaf{c}}}$ are the two
+peque${\rm\widetilde{n}}$os $U_0=∅$ and $U_1$. Thus $U_1$
+is a ``set'' which is an element of no ``universe''.
+One therefore has a model of Set Theory in which (A.6) is false.
+
+\item Bourbaki was too cautious in contenting himself with
+``presuming'' that the \emph{axiom of infinity} (A.5) is
+\emph{independent} of the preceding axioms and schemes. It is
+indeed so, since the countable universe $U_1$ of artinian sets
+of finite type is a model in which (A.5) is false, and in which the
+preceding axioms and schemes are true.
+
+\item It would be very interesting to prove that the axiom (A.6)
+of universes is harmless. That seems difficult and it is even
+unprovable, says Paul Cohen.
+\end{enumerate}
+
+The\pageoriginale adjective ``woolly'' in the title means
+that one has not taken the trouble, in constructing models, to
+doctor the symbol $\tau$ so that it does not lead out of them. The
+key to this, if one considers a model $M$, is to replace the
+ordinary $\tau_x(ℛ(x))$ by:
+$$
+\tau_x(ℛ(x)\mbox{ and } x\in M){\quoi}.
+$$
+One must still check that this indeed transforms the ordinary
+quantifiers into the quantifiers formerly called ``typical'':
+$$
+(\forall x \in M)\quav (\exists x \in M){\quoi}.
+$$
+
+\begin{enonce*}[remark]{Exercises}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $n$ be an integer $\geq 1$. Show that the set of artinian
+sets of type $n$ is infinite (the sets $z_0=∅$,
+$z_1=\{∅\}$, $z_{q+1}=\{z_q\}$ are of type 1).
+
+\item Let us call the \emph{height} of a set $A$ the least upper bound
+(finite or infinite) of the integers $n$ such that there exists a sequence
+$x_n\in x_{n-1}\in \ldots \in x_0=$. Show that the sets of % source misprint: "x_0=" for "x_0=A"
+height $\leq n$ are finite and form a finite set, whose
+cardinality $p_n$ is computed by means of $p_0=1$, $p_{n+1}=2^{p_n}$
+(proceed by induction on $n$, noting that the elements of a
+set $A$ of height $\leq n$ are sets of height $\leq
+n-1$).
+
+\item Let $G$ be a noetherian ordered set having a smallest
+element $g_0$ and such that for every $h\in G$, the set of
+$g\leq h$ is finite and totally ordered.
+\begin{enumerate}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\theenumii)}
+\item Show\pageoriginale that every element $h\neq g_0$ of $G$
+has one and only one predecessor.
+
+\item Let $\varphi$ be the map of $G$ defined in lemma 1
+(\ie $\varphi(g)$ is the set of the $\varphi(g')$ where $g'$ runs through
+the set of successors of $g$). One puts $A=\varphi(g_0)$.
+Show that $A$ is an artinian set. For $g\in G$, let
+$g_0<g_1<\ldots<g_n=g$ be the sequence of elements $\leq g$; let us put
+$f(g)=(\varphi(g_0),\varphi(g_1),\ldots,\varphi(g_n))$; show that
+$f$ is an increasing and surjective map of $G$ onto
+the ordered set $G(A)$ of the text. Show that, if $f$ is
+\emph{injective}, it is an \emph{isomorphism} of $G$ onto $G(A)$.
+
+\item For $g\in G$, let $M_g$ be the set of upper bounds of $g$. One
+supposes that, for every pair of distinct elements $g$, $g'$ having
+the same predecessor $p$, the ordered sets $M_g$ and
+$M_{g'}$ are
+non-isomorphic. Show that the map $f$ of b) is then an
+\emph{isomorphism} of $G$ onto $G(A)$. [If $f(g)=f(g')$ with $g\neq
+g'$ and if $g_0<g_1<\ldots<g_n=g$ and $g'_0<g'_1<\ldots <g'_{n'}=g'$
+are the sequence of elements $\leq g$ and that of the
+elements $\leq
+g'$, show that $n=n'$, and that one may assume that $g$ and $g'$ have
+the same predecessor $p$; then consider the set
+of the $p\in G$
+such that there exist two distinct successors $g$, $g'$ of $p$ such
+that $f(g)=f(g')$, a maximal element $q$ of this set, and two
+distinct successors $h$, $h'$ of $q$ such that $f(h)=f(h')$; note
+that the restrictions of $f$ to $M_h$ and to $M_{h'}$ are injective,
+hence (by b)) are isomorphisms of $M_h$ onto $G(\varphi(h))$ and
+of $M_{h'}$ onto $G(\varphi(h'))$; deduce from the hypothesis of
+non-isomorphism of $M_h$ and $M_{h'}$ that $\varphi(h)\neq
+\varphi(h')$. which contradicts $f(h)=f(h')$].
+\end{enumerate}
+N.B.\pageoriginale Exercise 3) gives very precise information
+on the way in which artinian sets are ``manufactured''.
+One already knew that such a set $A$ is
+determined by
+the isomorphism class of the ordered set $G(A)$ (lemma 1). One
+now knows how to \emph{characterize} the ordered sets $G$
+isomorphic to some $G(A)$:
+\begin{itemize}
+\item[$\alpha)$] $G$ is noetherian and has a smallest
+element;
+
+\item[$\beta)$] For every $g\in G$, the set of the $h\leq g$ is
+totally ordered and finite (whence the existence and uniqueness of the
+predecessor of $g$);
+
+\item[$\gamma)$] If $g$, $g'$ are distinct elements having
+the same predecessor, the set $M_g$ of upper bounds of $g$ and the set
+$M_{g'}$ of upper bounds of $g$ are not isomorphic. % source misprint: "upper bounds of g" for "upper bounds of g'" (second occurrence)
+\end{itemize}
+
+\item Let $(A_n)_{n\geq 0}$ be the sequence of finite \emph{ordinals},
+defined by $A_0=∅$, $A_{n+1}=A_n\cup \{A_n\}$. Show
+that the ordered set $G(A_n)$ has $2^n$ elements, and that the number
+of its elements of height $q$ (in the sense of exercise 2)) is
+$\binom{n}{q}$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{thebibliography}{10}
+\bibitem[1]{I.2} B. \textsc{Mitchell}, \textit{Theory of categories},
+Academic Press, 1965.
+\end{thebibliography}

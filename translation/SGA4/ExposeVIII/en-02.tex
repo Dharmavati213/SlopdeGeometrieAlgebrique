@@ -1,0 +1,631 @@
+\subsection{}\etiquette[4.4]{VIII.subsec4.4}
+
+The description\pageoriginale $({\ast}{\ast})$ shows that the strict
+local ring of $X$
+at $\xi$ depends essentially only on the usual local ring $A =
+\Oo_{X, x}$ $(x = u(\xi))$, and on the extension $\Omega$ of $k =
+k(A)$. It is also called the \emph{strict henselization} of $A$
+(relative to the separably closed extension $\omega$ of % source misprint: $\omega$ for $\Omega$
+$k$ under consideration) and will be denoted $A^{hs}$. We refer to \EGA IV 18.8 for the
+general properties of $A^{hs}$.
+Let us simply point out that the
+construction given also shows that $A^{hs}$ is flat over $A$, and
+that it is noetherian if $A$ is. On the other hand, one shows easily
+(\loccit) that the local homomorphism
+$$
+A \to A^{hs}
+$$
+equipped with the $k$-homomorphism
+$$
+k(A^{hs}) \to \Omega
+$$
+is the solution of the universal problem, relative to the data of $A$ and of
+the extension $\Omega$ of $k$, corresponding to the search for
+local homomorphisms
+$$
+A \to A'{\quoi},
+$$
+with $A'$ \emph{strictly local}, equipped with a $k$-homomorphism
+$$
+k(A') \to \Omega{\quoi}.
+$$
+In particular, $A^{hs}$ \emph{is indeed a strictly local ring} (which
+justifies the terminology \hyperref[VIII.def4.3]{4.3}).
+
+\subsection{}\etiquette[4.5]{VIII.subsec4.5}
+
+Let us keep the notation of \hyperref[VIII.def4.3]{4.3} and choose an affine open
+neighborhood $U$ of $x$. Note that in \hyperref[VIII.prop3.9]{3.9}
+one can obviously restrict oneself
+to the $X'$ that are affine over $U$. These then form
+a pseudo-filtered projective system of affine schemes, so that
+we are\pageoriginale in the general situation of \hyperrefext[VII][VII.sec5]{5}
+(\cf  VI 5.12 b).
+By virtue of the expression $(\ast)$ for $O_{X, \xi}$, one will have an
+$X$-isomorphism
+\begin{equation*}
+\varprojlim_{\substack{X' \mbox{\rm étale}\\ \mbox{affine over } U,\\
+X'_{\xi}\mbox{\rm - pointed}}} X'\simeq \Spec O_{X, \xi}\tag{${\ast}{\ast}{\ast}$}
+\end{equation*}
+which makes precise the intuitive geometric meaning of
+$\Spec(\Oo_{X, \xi})$ as ``\emph{limit of the étale neighborhoods
+of $\xi$}''.
+
+\begin{enonce*}{Proposition 4.6}\etiquette[4.6]{VIII.prop4.6}
+Let $X$ be a strictly local scheme, $x$ its closed point, which is
+therefore a geometric point of $X$. Then the functor $F \mapsto
+\Gamma (X, F): \widetilde{X_{\text{\rm ét}}} \to (\Ens)$ is
+canonically isomorphic to the fiber functor $f \mapsto F_x$, and % source misprint: $f \mapsto F_x$ for $F \mapsto F_x$
+consequently commutes with arbitrary $\varinjlim$ \footnote{not
+necessarily filtered!}.
+\end{enonce*}
+
+Indeed, by def.\ \hyperref[VIII.def4.2]{4.2} (ii), the final object $X$ of the category
+of étale $x$-pointed $X'$ over $X$ considered in \hyperref[VIII.prop3.9]{3.9}
+dominates all
+the other objects, hence $\varinjlim F(X')$ is canonically isomorphic
+to $F(X)$, \cqfd.
+
+In particular, the functor induced by $\Gamma$ on the category of
+abelian sheaves is exact, hence one concludes
+
+\begin{enonce*}{Corollary 4.7}\etiquette[4.7]{VIII.cor4.7}
+Under the conditions of \hyperref[VIII.prop4.6]{4.6}
+one has, for every abelian sheaf $F$ on
+$X$:
+$$
+H^q (X, F) = 0\quad \mbox{\rm for}\quad q \neq 0{\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.8}\etiquette[4.8]{VIII.cor4.8}
+Let $X$ be a scheme, $\xi$ a geometric point of $X$, $\bar{X} =
+\Spec O_{X, x}$ the corresponding strictly localized scheme, $F$ a % source misprint: $O_{X, x}$ for $O_{X, \xi}$
+variable sheaf on $X$, $\bar{F}$ its inverse image on
+$\bar{X}$; then one has a functorial isomorphism
+$$
+F_{\xi} \simeq \Gamma (\bar{X}, \bar{F}){\quoi}.
+$$
+\end{enonce*}
+
+\noindent
+Indeed,\pageoriginale $\xi$ can be considered as a geometric point of
+$\bar{X}$ as well, and it suffices to apply \hyperref[VIII.prop4.6]{4.6}
+and the transitivity
+of fibers (\hyperref[VIII.subsec3.4]{3.4}).
+
+\section{Application to the computation of the fibers of the $R^{q}
+  f_{*}$}\etiquette[5]{VIII.sec5}
+
+\subsection{}\etiquette[5.1]{VIII.subsec5.1}
+
+Let
+$$
+f : X \to Y
+$$
+be a morphism of schemes, $F$ an abelian sheaf on $X$; we
+propose to determine the $R^q f_{\ast} (F)$. By virtue of
+\hyperref[VIII.thm3.5]{3.5}, it amounts to the same thing, more or less, to
+know the geometric fibers $R^q f_{\ast} (F)_{\bar{y}}$, for
+$y \in Y$. Now (\hyperrefext[V][V.prop5.1]{5.1}) $R^q f_{\ast}(F)$ is the sheaf
+associated to the presheaf
+$$
+\Hh^q : Y' \mapsto H^q (\fprod{X}{Y'}{Y}, F)
+$$
+on $Y$, and consequently (\hyperref[VIII.prop3.9]{3.9})
+$$
+R^q f_{\ast} (F)_{\bar{y}} = \varinjlim_{Y'} \Hh^q (Y'){\quoi},
+$$
+where the inductive limit is taken over the filtered category
+opposite to the category of the $Y'$ étale over $Y$ pointed by
+$\bar{y}$. Choosing an affine open neighborhood $U$ of $y$, one can
+restrict, in the limit on the right-hand side, to the cofinal category
+of the $Y'$ which are affine and over $U$. One thus obtains
+\begin{equation*}
+R^q f_{\ast} (F)_{\bar{y}} \simeq \varinjlim H^q (\fprod{X}{Y'}{Y},
+F){\quoi},\tag{5.1.1}
+\end{equation*}\etiquette[5.1.1]{VIII.eq5.1.1}
+where $Y'$ varies in the preceding category.
+
+Let us introduce
+$$
+\bar{Y} = \Spec (\Oo_{Y, \bar{y}}) = \varinjlim Y'
+$$
+(\cf \hyperref[VIII.subsec4.5]{4.5}), and
+$$
+\bar{X} = \fprod{X}{\bar{Y}}{Y}{\quoi}.
+$$
+Note that\pageoriginale in the projective system of the
+$\fprod{X}{Y'}{Y}$ (deduced
+from that of the $Y'$ by the base change $X \to Y$) the transition
+morphisms are affine; one is therefore in the general conditions of
+\hyperrefext[VII][VII.subsec5.1]{5.1}, and one sees at once, by the construction of $\varprojlim$ in
+\loccit, that one has a canonical isomorphism
+$$
+\bar{X} = \varprojlim \fprod{X}{Y'}{Y}{\quoi}.
+$$
+Let $\bar{F}$ denote the sheaf on $\bar{X}$ that is the inverse image of
+$F$; then one obtains a canonical homomorphism
+$$
+\varinjlim_{Y'} H^q (\fprod{X}{Y'}{Y}, F) \to H^q (\bar{X}, \bar{F})
+$$
+whence, comparing with \eqhyperref[VIII.eq5.1.1]{5.1.1}, a canonical homomorphism
+\begin{equation*}
+R^q f_{\ast} (F)_{\bar{y}} \to H^q (\bar{X}, \bar{F})\tag{5.1.2}{\quoi},
+\end{equation*}\etiquette[5.1.2]{VIII.eq5.1.2}
+obviously functorial in $F$.
+
+Suppose now $f : X \to Y$ quasi-compact and quasi-separated;
+then the same holds for $\fprod{X'}{Y'}{Y} \to Y'$, and as $Y'$ % source misprint: $X'$ for $X$ in $\fprod{X'}{Y'}{Y}$
+is affine, the $\fprod{X}{Y'}{Y}$ are quasi-compact and
+quasi-separated. Using \eqhyperref[VIII.eq5.1.1]{5.1.1} and the passage to the limit theorem
+\hyperrefext[VII][VII.cor5.8]{5.8}, one then obtains:
+
+\begin{enonce*}{Theorem 5.2}\etiquette[5.2]{VIII.thm5.2}
+Let $f : X \to Y$ be a quasi-compact and quasi-separated morphism of
+schemes, $F$ an abelian sheaf on $X$, $y$ a point of $Y$,
+$\bar{y}$ the geometric point over $y$ relative
+to a separable closure $k(\bar{y})$ of $k(y)$, $\bar{Y} = \Spec
+(\Oo_{Y,\bar{y}})$ the corresponding strictly localized scheme, $\bar{X} =
+  \fprod{X}{\bar{Y}}{Y}$, $\bar{F}$ the inverse image of $F$ on
+  $\bar{X}$. Then the canonical homomorphism \eqhyperref[VIII.eq5.1.2]{5.1.2} is an
+  isomorphism:
+$$
+R^q f_{\ast}(F)_{\bar{y}} \simeq H^q (\bar{X}, \bar{F}){\quoi}.
+$$
+\end{enonce*}
+
+This statement reduces in practice the determination of the fibers of a
+sheaf\pageoriginale $R^q f_{\ast}(F)$ to the determination of the
+cohomology
+of a prescheme over a strictly local
+scheme, and will be used constantly in what
+follows. Technically, it is \hyperref[VIII.thm5.2]{5.2} that explains the important role of
+henselian rings and of strictly local rings in the study of
+étale cohomology.
+
+\begin{enonce*}[remark]{Remark 5.3}\etiquette[5.3]{VIII.rem5.3}
+The statement remains valid for $R^{0} f_{\ast} (F) = f_{\ast} (F)$, for
+an arbitrary sheaf of sets. On the other hand, \hyperref[VIII.thm5.2]{5.2} also remains
+valid for $R^{1} f_{\ast} (F)$, when $F$ is a sheaf of
+groups (not necessarily commutative), taking the usual
+definition of $R^1 f_{\ast} (F)$ (\cf Giraud's thesis).
+\end{enonce*}
+
+\setcounter{subsection}{3}
+\subsection{}\etiquette[5.4]{VIII.subsec5.4}
+
+Suppose now that $f$ is a \emph{finite} morphism. Then
+$\bar{f} : \bar{X} \to \bar{Y}$ is a finite morphism, and as
+$\bar{Y}$ is strictly local, it follows that $\bar{X}$ is a
+finite sum of strictly local schemes $\bar{X}_i$. Consequently,
+using \hyperref[VIII.cor4.7]{4.7} one finds
+\begin{equation*}
+H^q (\bar{X}, \bar{F}) = 0\quad \mbox{for}\quad q \neq 0{\quoi}.\tag{5.4.1}
+\end{equation*}\etiquette[5.4.1]{VIII.eq5.4.1}
+On the other hand, let us note that the components $\bar{X}_i$ of $\bar{X}$
+correspond to the points $\bar{x}_i$ of $\bar{X}$ over the closed
+point $\bar{y}$ of $\bar{Y}$, \ie to the points of $\bar{X}_{\bar{y}} =
+X_{y} \otimes_{k(y),} k(\bar{y}),$. Moreover, these points can % source misprint: stray commas in $X_{y} \otimes_{k(y),} k(\bar{y}),$
+be considered as geometric points of $X$, and $\bar{X}_i$
+is then nothing but the strictly localized scheme of $X$ at
+$\bar{x}_i$. One therefore has (\hyperref[VIII.cor4.8]{4.8})
+$$
+H^0 (\bar{X}_i, \bar{F}) \simeq F_{\bar{x}_i}{\quoi},
+$$
+whence
+\begin{equation*}
+H^0 (\bar{X}, \bar{F}) = \mathop{\prod}_i F_{\bar{x}_i}{\quoi},\tag{5.4.2}
+\end{equation*}\etiquette[5.4.2]{VIII.eq5.4.2}
+which is\pageoriginale an isomorphism functorial in the sheaf of sets $F$
+(no need here to restrict to abelian sheaves). Taking into account
+\hyperref[VIII.thm5.2]{5.2} and \hyperref[VIII.rem5.3]{5.3}, the preceding formulas \eqhyperref[VIII.eq5.4.1]{5.4.1} and \eqhyperref[VIII.eq5.4.2]{5.4.2} give:
+
+\begin{enonce*}{Proposition 5.5}\etiquette[5.5]{VIII.prop5.5}
+Let $f : X \to Y$ be a finite morphism of preschemes, y a point of % source misprint: y outside math mode
+$Y$. Then for every sheaf $F$ on $X$, one has an isomorphism
+(functorial in $F$)
+$$
+f_{\ast} (F)_{\bar{y}} \simeq \prod_{\bar{x} \in X_{y}\otimes_{k(y)}
+(\bar{y})} F_{\bar{x}}{\quoi},
+$$% source misprint: (\bar{y}) for k(\bar{y}) in the index
+(consequently the formation of $f_{\ast} (F)$ commutes with every
+base change $y'\to Y$), and if $F$ is an abelian sheaf, one has % source misprint: $y'\to Y$ for $Y'\to Y$
+$$
+R^q f_{\ast} (F) = 0 \mbox{ if } q > 0{\quoi}.
+$$
+\end{enonce*}
+
+One will note that the first formula \hyperref[VIII.prop5.5]{5.5} is in fact
+independent of \hyperref[VIII.thm5.2]{5.2}. and of the general passage to the % source misprint: stray period after 5.2
+limit theorem \hyperrefext[VII][VII.thm5.7]{5.7}, and that it implies (thanks to
+\hyperref[VIII.thm3.5]{3.5}) that $F \mapsto f_{\ast} (F)$ is an
+\emph{exact functor} on the category of abelian sheaves, whence
+again $R^q f_{\ast} (F) = 0$ for $q \neq 0$. Here is a slight
+variant of \hyperref[VIII.prop5.5]{5.5}:
+
+\begin{enonce*}{Corollary 5.6}\etiquette[5.6]{VIII.cor5.6}
+Let $f : X \to Y$ be an integral morphism. Then for every abelian
+sheaf $F$ on $X$, one has
+$$
+R^q f_{\ast} (F) = 0\quad \mbox{for}\quad q \neq 0{\quoi}.
+$$
+Moreover, the functor $f_{\ast}$ on sheaves of sets commutes
+with every base change $Y'\to Y$.
+\end{enonce*}
+
+Indeed, one is reduced, thanks to \hyperref[VIII.thm5.2]{5.2}, to proving that when $Y$ is
+strictly local, one has $H^q(X, F) = 0$ for every abelian sheaf on
+$X$. Now one will have $Y = \Spec A$, $X = \Spec B$, $B$ being an
+integral algebra, and writing\pageoriginale $B = \varinjlim B_i$, where
+$B_i$ runs through the
+subalgebras of finite type of $B$ (which are even finite over $A$), one
+will have $X = \varprojlim_{i} X_i$, where $X_i = \Spec B_i$. By virtue
+of \hyperrefext[VII][VII.cor5.13]{5.13}, one is reduced to proving that $R^{q} f_{\ast} (F_i) = 0$
+for $q \neq 0$, $F_i$ an abelian sheaf on $X_i$, which follows
+from \hyperref[VIII.prop5.5]{5.5}. The last assertion of \hyperref[VIII.cor5.6]{5.6} is
+proved by the same method of
+reduction to \hyperref[VIII.prop5.5]{5.5}.
+
+\begin{enonce*}{Corollary 5.7}\etiquette[5.7]{VIII.cor5.7}
+Let $f : X \to Y$ be an immersion morphism. Then for every sheaf
+$F$ on $X$, the canonical morphism
+$$
+f^{\ast} f_{\ast} (F) \to F
+$$
+is an isomorphism.
+\end{enonce*}
+
+As $f$ factors as the product of an open immersion and
+a closed immersion, and as \hyperref[VIII.cor5.7]{5.7} is trivial in the
+case of an open immersion (IV no.~3), one is reduced
+to the case where $f$ is a closed immersion. One is reduced to proving that
+for every $x \in X$, the corresponding homomorphism
+$$
+(f^{\ast} f_{\ast}(F))_{\bar{x}} \to F_{\bar{x}}
+$$
+is bijective; now by transitivity of fibers (\hyperref[VIII.subsec3.4]{3.4})
+the left-hand side
+is nothing but the fiber $f_{\ast} (F)_{\bar{x}}$, so one must
+verify that the canonical homomorphism
+$$
+f_{\ast} (F)_{\bar{x}} \to F_{\bar{x}}
+$$
+is bijective, which follows at once from \hyperref[VIII.prop5.5]{5.5}.
+
+\begin{enonce*}[remark]{Remark 5.8}\etiquette[5.8]{VIII.rem5.8}
+Using \hyperref[VIII.prop5.5]{5.5} and proceeding again as in
+\hyperref[VIII.cor5.6]{5.6}, one proves easily that if $f : X \to Y$ is an
+integral morphism, $F$ a sheaf of groups on $X$ (not
+necessarily commutative), then $R^1 f_{\ast} (F)$ is the final
+sheaf on $Y$ (compare remark \hyperref[VIII.rem5.3]{5.3}).
+\end{enonce*}
+
+\section{Supports}\pageoriginale\etiquette[6]{VIII.sec6}
+
+Let $U$ be a Zariski open set of the scheme $X$. Then $I \in \Ob
+X_{\text{\rm ét}}$, % source misprint: $I$ for $U$
+and in fact $U$ is a subobject of the final object $X$ of $X_{\text{\rm
+    ét}}$,
+hence defines a subobject $\widetilde{U}$ of the final object of
+$\widetilde{X_{\text{\rm ét}}}$, \ie an ``open'' of the étale
+topos $X_{\text{\rm ét}}$
+of $X$ (IV 8.3).
+
+\begin{enonce*}{Proposition 6.1}\etiquette[6.1]{VIII.prop6.1}
+The preceding map $U \mapsto \overset{\sim}{U}$ is an
+isomorphism from the ordered set of open sets (in the Zariski sense) of
+$X$ onto the set of opens of the étale topos
+$\widetilde{X_{\text{\rm ét}}}$.
+\end{enonce*}
+
+As $X_{\text{\rm ét}} \to \widetilde{X_{\text{\rm ét}}}$ is
+fully faithful, one
+sees at once that the map $U \mapsto \widetilde{U}$ preserves
+the order structures, \ie $(U \subset V) \Leftrightarrow
+(\widetilde{U} \subset \widetilde{V})$; in particular
+the preceding map is injective. To prove that it is
+surjective, let us consider a subsheaf $F$ of the final sheaf
+$\widetilde{X}$, and let us consider the objects of $X_{\text{ét}/ F}$, \ie
+the étale schemes $X'$ over $X$ such that $F(X') \neq ∅$. As
+$X' \to X$ is étale, it is an open map (\EGA IV 2.4.6); in
+particular its image (in the set-theoretic sense) $\text{Im}(X')$ is
+open. Let $U$ be the open set that is the union of the $\text{Im}(X')$ $(X'\in \Ob
+X_{\text{ét} /  F})$. As the family of the $X'\to U$ $(X'\in \Ob
+X_{\text{ét}/F})$ is
+surjective, hence covering, one concludes that $U \in \Ob X_{\text{ét}/F}$, hence
+$ X_{\text{ét}/F'} =  X_{\text{ét}/U}$, hence $F = U$, \cqfd. % source misprint: $F'$ for $F$ in $X_{\text{ét}/F'}$
+
+In view of \hyperref[VIII.prop6.1]{6.1}, we can therefore speak without
+ambiguity of an ``open set'' of $X$, without specifying whether we
+mean this notion in the usual Zariski sense or in the sense of the
+étale topology.
+
+\begin{enonce*}{Corollary 6.2}\etiquette[6.2]{VIII.cor6.2}
+Let $U$ be an open set of $X$, $j : U \to X$ the canonical immersion;
+then the functor
+$$
+j^{\ast} :  \widetilde{X_{\text{\rm ét}}} \to \widetilde{U_{\text{\rm ét}}}
+$$
+induces\pageoriginale an equivalence of categories
+$$
+\widetilde{X_{\text{\rm ét}}} / \widetilde{U} \to
+\widetilde{U_{\text{\rm ét}}}{\quoi}.
+$$
+\end{enonce*}
+
+Indeed, one verifies at once that for every site $C$ in which finite
+$\varprojlim$ exist, and for every subobject $U$ of the final
+object $e$ of $C$, considering the functor $j : C \to C_{/U}$ defined
+by $j(S) = S \times U$, $j$ is a morphism of sites and $j^{\ast} :
+\widetilde{C} \to \widetilde{C/U}$ induces an equivalence
+$\widetilde{C}/\widetilde{U} \to \widetilde{C / U}$. It
+  then suffices to combine this general fact with the fact that $U_{\text{ét}}$ is
+  canonically isomorphic to $X_{\text{ét}/U}$.
+
+Figuratively, one can express \hyperref[VIII.cor6.2]{6.2} by saying that the operations
+of ``inducing on an open set'', in the usual sense of schemes on the one
+hand, and in the sense of topoi on the other, are compatible. Here is an
+analogous compatibility for the operations of ``restriction to a
+closed set'':
+
+\begin{enonce*}{Theorem 6.3}\etiquette[6.3]{VIII.thm6.3}
+Let $X$ be a scheme, $Y$ a closed subscheme of $X$, $U
+= X - Y$ equipped with the induced structure, $i : Y \to X$ and $j : U \to X$
+the canonical immersions. Then the functor
+$$
+i_{\ast} : \widetilde{Y_{\text{\rm ét}}} \to \widetilde{X_{\text{\rm ét}}}
+$$
+is fully faithful, and if $F \in \Ob \widetilde{X_{\text{\rm ét}}}$, $F$
+is isomorphic to a sheaf of the form $i_{\ast} (G) \text{\;\rm iff } j^{\ast}(F)$
+is isomorphic to the final sheaf $\widetilde{U}$ on  $U$.
+\end{enonce*}
+
+Proof. As $i_{\ast}$ and $i^{\ast}$ are adjoint to each
+other, the fact that $i_{\ast}$ is fully faithful is
+also equivalent to the fact that the functorial homomorphism
+$$
+i^{\ast} (i_{\ast}(G)) \to G
+$$
+is an\pageoriginale isomorphism, which is nothing but
+\hyperref[VIII.cor5.7]{5.7}. On the other hand, if $G \in \Ob
+\widetilde{Y_{\text{ét}}}$, then one verifies trivially thanks to
+\hyperref[VIII.cor6.2]{6.2} that $j^{\ast} (i_{\ast}(G))$ is the final sheaf
+on $U$. Conversely, if $F \in \Ob \widetilde{X_{\text{ét}}}$ is
+such that $j^{\ast}(F)$ is the final sheaf, let us prove that $F$ is
+isomorphic to a sheaf of the form $i_{\ast}(G)$, or what amounts
+to the same, that the canonical homomorphism
+$$
+G \to i_{\ast} i^{\ast} G % source misprint: $G$ for $F$ here and in the rest of this proof
+$$
+is an isomorphism. Now it again suffices to verify that for every $x
+\in X$, the homomorphism induced on the geometric fibers at
+$\bar{x}$ is an isomorphism. When $x \in U$, this is nothing but
+the hypothesis made on $G$. When $x \in Y$, by transitivity of
+fibers one is reduced to verifying that the homomorphism on the fibers at
+$\bar{x}$ induced by
+$$
+i^{\ast} (G) \to i^{\ast} (i_{\ast} i^{\ast} (G))
+$$
+is an isomorphism; now the preceding homomorphism is an isomorphism
+by \hyperref[VIII.cor5.7]{5.7} applied to $F = i^{\ast} G$ and to $i$. This completes the
+proof of \hyperref[VIII.thm6.3]{6.3}.
+
+\begin{enonce*}{Corollary 6.4}\etiquette[6.4]{VIII.cor6.4}
+The functor $i_{\ast}$ induces an equivalence of the category of
+abelian sheaves on $Y$ with the category of abelian sheaves
+on $X$ whose restriction to $U = X - Y$ is zero.
+\end{enonce*}
+
+In accordance with current usage, we shall therefore often identify an
+abelian sheaf on $Y$ with an abelian sheaf on $X$ zero on $U$.
+
+\setcounter{subsection}{4}
+\subsection{}\etiquette[6.5]{VIII.subsec6.5}
+
+By virtue of \hyperref[VIII.prop6.1]{6.1} we therefore know (if $X$ is a
+scheme) how to interpret the ``opens'' of the topos $ℰ =
+\widetilde{X_{\text{ét}}}$ as open sets $U$ of $X$ in the usual
+sense, and by virtue of \hyperref[VIII.thm6.3]{6.3}, with this identification,
+the ``residual topos''\pageoriginale $ℰ_\complement U$ of
+IV 3 is canonically equivalent to the topos
+$\widetilde{Y_{\text{ét}}}$, where $Y = X - U$ is equipped with an arbitrary
+induced structure making $Y$ a scheme. We can consequently
+apply to this situation the results of IV 3., notably the
+description IV \hyperref[VIII.def3.3]{3.3} of the sheaves $F$ on $X$ in terms % source misprint: link target VIII.def3.3 for IV 3.3
+of the triples $(F', F'', u)$ where $F'$ is a sheaf on $Y$, $F''$
+a sheaf on $U$ and $u$ a homomorphism from $F'$ to $i^{\ast}
+j_{\ast} (F')$. We shall freely use in what follows the % source misprint: $i^{\ast} j_{\ast} (F')$ for $i^{\ast} j_{\ast} (F'')$
+notations $i^{!}, j_{!}$ of IV.3, which denote functors
+\begin{align*}
+j_{!} : \widetilde{(U_{\text{ét}})}_{\ab} &\to
+\widetilde{(X_{\text{ét}})}_{\ab}{\quoi},\\
+i^{!} : \widetilde{(X_{\text{ét}})}_{\ab} &\to
+\widetilde{(Y_{\text{ét}})}_{\ab}{\quoi},
+\end{align*}
+where the index ``$\ab$'' denotes the category of abelian
+sheaves. These
+functors give rise to the two exact sequences IV 3.7.
+
+\subsection{}\etiquette[6.6]{VIII.subsec6.6}
+
+Taking into account the preceding developments and the general terminology
+introduced in IV 8.5, there is reason to introduce, for an
+abelian sheaf $F$ on $X$, or a section $\varphi$ of such a
+sheaf, the notion of \emph{support of} $F$ \resp of $\varphi$, as
+being the closed set (in the usual sense, \ie Zariski's) complementary to the
+largest open set on which the object in question vanishes.
+
+In the present situation, it is also appropriate to replace the
+general notations \hyperrefext[V][V.prop4.3]{4.3} $H^q (ℰ_{\complement U} F)$, % source misprint: missing comma in $H^q (ℰ_{\complement U} F)$
+$ℋ^q_{\complement U} (F)$ by the notations $H^{q}_Y (X, F)$,
+$ℋ^{q}_Y (F)$, the first denoting an abelian group, the second
+an abelian sheaf on $Y$ (or again an abelian sheaf on $X$,
+zero on $U$). Thus, one has $ℋ^{q}_Y  = R^{q_{y}!}$ \etc % source misprint: $R^{q_{y}!}$, presumably for $R^q i^{!}$
+
+I refer to \hyperrefext[V][V.sec6]{6} for the general properties of the preceding
+functors.
+
+\section{Specialization morphisms of fiber
+  functors}\pageoriginale
+\etiquette[7]{VIII.sec7}
+
+\subsection{}\etiquette[7.1]{VIII.subsec7.1}
+
+We have seen in no.~4 how one associates,
+to every geometric
+point $\xi$ of the scheme $X$, a strictly local $x$-scheme % source misprint: probably $x$-scheme for $X$-scheme
+$$
+\bar{X}(\xi) = \Spec \Oo_{X, \xi}{\quoi},
+$$
+depending in fact only on the geometric point over the image
+$x$ of $\xi$ defined by the separable closure $\bar{k(x)}$ of $k(x)$
+in $\Omega = k(\xi)$. We shall often restrict ourselves in what follows
+to geometric points $\xi = \Spec \Omega$ that are \emph{separable
+  algebraic} over $X$, \ie such that $\Omega$ is a separable
+closure of $k(x)$, \ie $\xi = \bar{x}$. Let us call an
+$X$-scheme $Z$ a \emph{strict localization of} $X$ if it is $X$-isomorphic
+to a scheme of the form $\Spec \Oo_{X, \bar{x}}$; one thus sees
+that
+$$
+\xi \mapsto \Spec \sheaf{\Oo}_{X, \xi} = \bar{X}(\xi)
+$$
+is an equivalence of the category of \emph{separable algebraic}
+geometric points over $X$ with the category of
+$X$-schemes that are strict localizations of $X$, when one takes
+as morphisms in both categories only the
+isomorphisms.
+
+This last statement is no longer correct when one takes as morphisms
+all $X$-morphisms, because in the second category there may be
+$X$-morphisms that are not isomorphisms. One then lays down the following
+
+\begin{enonce*}{Definition 7.2}\etiquette[7.2]{VIII.def7.2}
+Let $\xi$, $\xi'$ be two geometric points of the scheme $X$; one
+calls specialization arrow from $\xi'$ to $\xi$ any $X$-morphism
+between the corresponding strict localizations
+$$
+\bar{X} (\xi') \to \bar{X} (\xi).
+$$
+One\pageoriginale says that $\xi$ is a specialization of $\xi'$, or
+that $\xi'$ is a generization of $\xi$, if there exists a specialization
+arrow from $\xi'$ to $\xi$.
+\end{enonce*}
+
+One will note that the specialization arrows compose in an obvious
+way, so that, taking as morphisms the
+specialization arrows, \emph{the geometric points of $X$ form a
+  category}, equivalent (as is the full subcategory formed
+by the geometric points algebraic and separable over $X$) to the
+full subcategory of $(\Sch)_{/X}$ formed by the strict localizations of
+$X$.
+
+\begin{enonce*}{Lemma 7.3}\etiquette[7.3]{VIII.lem7.3}
+Let $X$ be a scheme, $Z$ an $X$-scheme which is isomorphic to a
+pseudo-filtered projective limit of étale $X$-schemes $X_{i}$,
+with affine transition morphisms
+\emph{(\hyperrefext[VII][VII.subsec5.1]{5.1})}, $\xi'$ a geometric point of $X$,
+$Z' = \bar{X} (\xi')$ the corresponding strict localization. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The restriction map
+$$
+\Hom_X (Z', Z) \to \Hom_X(\xi', Z)
+$$
+is bijective.
+
+\item For both sides to be nonempty, it is necessary and sufficient
+  that the image $x'$ of $\xi'$ in $X$ be in that of $Z$.
+
+\item Let $T$ be a $Z$-scheme; for $T$ to be a strict localization of
+  $Z$, it is necessary and sufficient that it be a strict localization of $X$.
+\end{enumerate}
+\end{enonce*}
+
+Proof.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item one is reduced at once to the case where $Z$ is one of the $X_i$, \ie where
+  $Z$ is étale over $X$, and by the base change $Z'\to X$ one
+  can suppose that $Z'\xrightarrow{\sim} X$, whence the conclusion by
+  \hyperref[VIII.def4.2]{4.2} (ii).
+
+\item One notes that if $x'$ is the image of a point $z$ of $Z$, then
+  $k(z)$ is necessarily a separable algebraic extension of
+  $k(x')$, hence there exists a $k(x')$-homomorphism of the latter
+  into $k(\xi')$, whence the conclusion.
+
+\item The proof\pageoriginale is an easy exercise
+  left to the reader.
+\end{enumerate}
+
+One concludes from \hyperref[VIII.def7.2]{7.2} and \hyperref[VIII.lem7.3]{7.3}:
+
+\begin{enonce*}{Proposition 7.4}\etiquette[7.4]{VIII.prop7.4}
+Let $\xi$, $\xi'$ be two geometric points of the scheme $X$. Then
+the restriction map defines a bijection from the set
+$\Hom_{X} (\bar{X}(\xi'), \bar{X}(\xi))$ of specialization arrows
+from $\xi'$ to $\xi$ onto the set of $X$-morphisms from $\xi'$
+to $\bar{X}(\xi)$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 7.5}\etiquette[7.5]{VIII.cor7.5}
+For $\xi$ to be a specialization of $\xi'$, it is necessary and
+sufficient that the same hold for the images $x$, $x'$ of $\xi$,
+$\xi'$ in $X$, \ie that $x$ belong to the closure of $\{x'\}$.
+\end{enonce*}
+
+As $\Spec \Oo_{X, \xi} \to \Spec \Oo_{X, x}$ is
+faithfully flat (\hyperref[VIII.subsec4.4]{4.4}) it is surjective,
+and it therefore suffices to apply
+the second assertion of \hyperref[VIII.lem7.3]{7.3}.
+
+\begin{enonce*}{Corollary 7.6}\etiquette[7.6]{VIII.cor7.6}
+For every scheme $X$, let $\sheaf{\Pt}(X)$ be the category of
+geometric points over $X$ (or again, of separable algebraic geometric
+points over $X$), the morphisms being the specialization
+arrows. Let then $\xi$ be a geometric point of a scheme
+$X$, $\bar{X}(\xi)$ the corresponding strict localization; one then has an
+equivalence of categories
+$$
+\sheaf{\Pt}(\bar{X}(\xi)) \xrightarrow{\sim} \sheaf{\Pt}(X)_{/\xi}{\quoi},
+$$
+obtained by associating, to every geometric point $\xi'$ of
+$\bar{X}(\xi)$, the corresponding geometric point on $X$, with the
+specialization morphism into $\xi$ deduced from the structure morphism
+$\xi' \to \bar{X}(\xi)$ thanks to \hyperref[VIII.prop7.4]{7.4}.
+\end{enonce*}
+
+In other words, \emph{giving a generization $\xi'$ of the geometric
+point $\xi$ is essentially equivalent to giving a geometric
+point of $\bar{X}(\xi)$}. Let us note moreover that, by
+virtue of \hyperref[VIII.lem7.3]{7.3} c), the corresponding homomorphism\pageoriginale $\bar{X}(\xi') \to
+\bar{X}(\xi)$ makes $\bar{X}(\xi')$ the strict localization of
+$\bar{X}(\xi)$, relative to $\xi'$.
+
+\setcounter{subsection}{6}
+\subsection{}\etiquette[7.7]{VIII.subsec7.7}
+
+Let us now interpret, for every geometric point
+$\xi$ of $X$ and
+every sheaf $F$ on $X$, the fiber $F_{\xi}$ as being $\Gamma
+(\bar{X} (\xi), \bar{F}(\xi))$, where $\bar{F}(\xi)$ is the inverse image
+of $F$ on $\bar{X}(\xi)$ (\hyperref[VIII.cor4.8]{4.8}). Then one sees that every
+specialization arrow
+$$
+u : \xi'\to \xi
+$$
+induces a homomorphism, functorial in $F$:
+$$
+u^{\ast} : F_{\xi} \to F_{\xi'}{\quoi},
+$$
+called the \emph{specialization homomorphism} associated with the
+specialization arrow $u$. It is obvious, from the transitivity of
+inverse images of sheaves, that one has, for a composite specialization
+arrow:
+$$
+(wu)^{\ast} = u^{\ast} w^{\ast}{\quoi}.
+$$
+

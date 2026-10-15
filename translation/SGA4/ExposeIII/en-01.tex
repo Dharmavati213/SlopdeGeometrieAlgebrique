@@ -1,0 +1,734 @@
+\chapter{Functoriality of categories of sheaves}
+\begin{center}
+J.-L. Verdier
+\end{center}
+
+
+In\pageoriginale \hyperrefext[I][I.sec5]{5}, one studied the behavior of categories of
+presheaves with respect to functors between the categories of
+arguments. In this exposé, one extends this study to the case of sites
+and of categories of sheaves (nos.~1 and 2). After
+having introduced the induced topology (no.~3), one
+takes up in no.~4 the comparison lemma, which will play an
+important role in Exp. IV. In number 5, one studies, for the
+patient reader, certain commutative diagrams connected with localized
+categories (of the type $C/X$). In theorem \hyperrefext[I][I.prop5.1]{5.1} one makes
+smallness hypotheses on the categories considered. These
+hypotheses are not, in general, satisfied by the sites
+met in practice ($𝒰$-sites). This forces
+some contortions (\hyperref[III.subsec4.2]{4.2}, \hyperref[III.subsec4.3]{4.3},
+\hyperref[III.subsec4.4]{4.4}).
+
+\section{Continuous functors}\etiquette[1]{III.sec1}
+
+\begin{enonce*}{Definition 1.1}\etiquette[1.1]{III.def1.1}
+Let $C$ and $C'$ be two $𝒰$-sites and $u:C\rightarrow C'$ a
+functor between the underlying categories. One says that $u$ is
+continuous if for every sheaf of sets $F$ on $C'$, the
+presheaf $X\mapsto F\circ u(X)$ on $C$ is a sheaf.
+\end{enonce*}
+
+This notion of continuity depends a priori on the universe
+$𝒰$ for which the two sites are $𝒰$-sites.
+Proposition \hyperref[III.prop1.5]{1.5} shows that it does not depend on it.
+
+\setcounter{subsection}{10}
+\subsection{}\etiquette[1.11]{III.subsec1.11}% source misprint: paragraph numbered 1.11 (for 1.1.1), as in the original
+Let\pageoriginale us denote by $i:C^{\sim}\rightarrow
+C^{\widehat{\phantom{,}}}$ (\resp $i':{C'}^{\sim}\rightarrow
+{C'}^{\widehat{\phantom{,}}}$) the canonical inclusion functor of
+sheaves into presheaves. By definition
+\hyperref[III.def1.1]{1.1}, the functor $u$ is continuous if and only if there
+exists a functor $u_s:{C'}^{\sim}\rightarrow C^{\sim}$ such that
+one has the equality $iu_s=u^\ast i'$ (with $u^\ast F=F\circ
+u$ (\hyperrefext[I][I.sec5.0]{5.0})).
+
+\begin{enonce*}{Proposition 1.2}\etiquette[1.2]{III.prop1.2}
+Let $C$ be a small site, $C'$ a $𝒰$-site and
+$u:C\rightarrow C'$ a functor between the underlying
+categories. The following properties are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u$ is continuous.
+
+\item For every object $X$ of $C$ and every sieve $R\hookrightarrow X$
+  covering $X$, the morphism $u_{!}R\hookrightarrow u(X)$ is
+  bicovering in ${C'}^{\widehat{\phantom{,}}}$ {\rm(\hyperrefext[II][II.def5.2]{5.2}
+  and \hyperrefext[I][I.prop5.1]{5.1}).} \footnote[1]{``Covering'' instead of ``bicovering''
+  would not necessarily suffice, \cf example \hyperref[III.exem1.9.3]{1.9.3} below.}
+
+\item For every bicovering family $H_i\rightarrow K$, $i\in I$, of
+  $C^{\widehat{\phantom{,}}}$, the family of the $u_{!}H_i\rightarrow
+  u_{!}K$, $i\in I$, is bicovering in
+  ${C'}^{\widehat{\phantom{,}}}$.
+
+\item There exists a functor
+  $u^s:C^{\sim}\rightarrow
+  {C'}^{\sim}$, commuting with inductive limits and
+  ``extending $u$'', \ie such that the diagram of canonical
+  functors
+\[
+\xymatrix@C=3cm@R=1.25cm{
+  C \ar[r]^{u} \ar[d]_{\epsilon_C} & C' \ar[d]^{\epsilon_{C'}}\\
+C{\widetilde{\phantom{A}}} \ar[r]^{u^s}&
+  C'{\widetilde{\phantom{A}}},
+}
+\]
+is commutative up to isomorphism.
+\end{enumerate}
+
+Moreover, when $C$ is no longer necessarily a small site,
+but a $𝒰$-site, one still has {\rm i) $\Leftrightarrow$
+iv)} and the functor $u^s$ of {\rm iv)} is necessarily a
+left adjoint of the functor $u_s:\widetilde{C}'\rightarrow
+\widetilde{C}$, and is consequently determined up to unique
+isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The\pageoriginale proof of i) $\Leftrightarrow$ iv)
+when $C$ is a $𝒰$-site will be given in
+\hyperref[III.subsec4.2]{4.2}. Suppose $C$ small. It is clear that iii)
+$\Rightarrow$ ii).
+\begin{itemize}
+\item[i) $\Rightarrow$ iii):] Let $H_i\rightarrow K$, $i\in I$, be a
+  bicovering family of $C^{\widehat{\phantom{,}}}$. For every
+  sheaf $F$ on $C'$, the presheaf $u^\ast F$ (\hyperrefext[I][I.sec5.0]{5.0}) is a
+  sheaf on $C$. Hence (\hyperrefext[II][II.prop5.3]{5.3}) the canonical map
+$$
+\Hom(K, u^\ast F)\longrightarrow \prod_i \Hom(H_i, u^\ast F){\quoi},
+$$
+is bijective. By adjunction (\hyperrefext[I][I.prop5.1]{5.1}), one deduces that
+the canonical map
+$$
+\Hom(u_{!}K,F)\longrightarrow \prod_i \Hom(u_{!}H_i, F)
+$$
+is bijective. Consequently (\hyperrefext[II][II.prop5.3]{5.3}) the family
+$u_{!}H_i\rightarrow u_{!}K$, $i\in I$, is bicovering.
+
+\item[ii) $\Rightarrow$ i):] Let $X$ be an object of $C$,
+  $R\hookrightarrow X$ a covering sieve, $F$ a sheaf on
+  $C'$. By (\hyperrefext[II][II.prop5.3]{5.3}), the map
+$$
+\Hom(u_{!}X,F)\longrightarrow \Hom(u_{!}R,F)
+$$
+is bijective. By adjunction (\hyperrefext[I][I.prop5.1]{5.1}), one deduces that
+the map
+$$
+\Hom(X,u^\ast F)\longrightarrow \Hom(R, u^\ast F)
+$$
+is bijective. Consequently $u^\ast F$ is a sheaf.
+
+\item[i) $\Rightarrow$ iv):] Let us use the usual notations
+  $\underline{a}$ and $i$ (\resp $\underline{a}'$ and $i'$) for the functors
+  ``associated sheaf'' and ``inclusion into presheaves''. For every sheaf $G$ on $C$, set $u^sG=\underline{a}'u_{!}i
+  G$. For every sheaf $F$ on $C'$, one has the sequence of natural
+  isomorphisms:
+\begin{align*}
+\Hom(G,u_sF) &\simeq \Hom(iG, iu_s F)\simeq \Hom(iG, u^\ast i'F)\\
+             &\simeq \Hom(u_{!}iG, i'F)\simeq \Hom(\underline{a}'u_{!} iG,
+             F){\quoi}.
+\end{align*}
+(The\pageoriginale first isomorphism comes from the fact that $i$ is
+fully faithful; the second isomorphism comes from the
+definition of $u_s$; the third and fourth isomorphisms
+are obtained by adjunction). Consequently $u^s$ is left adjoint to
+$u_s$. In particular $u^s$ commutes with inductive limits. For
+every presheaf $K$ on $C$ and every sheaf $F$ on $C'$, one has the
+sequence of natural isomorphisms: $\Hom(u^s\underline{a}K,F)\simeq
+\Hom(\underline{a}K, u_s F)\simeq \Hom(K,iu_sF)\simeq \Hom(K,u^\ast
+i'F)\simeq \Hom(u_{!}K, i'F)\simeq \Hom(\underline{a}'u_{!}K,F)$ (the
+third isomorphism comes from the definition of $u_s$; the
+others are obtained by adjunction); whence a functorial isomorphism
+$u^s\underline{a}K\simeq \underline{a}' u_{!}K$. In particular,
+using this isomorphism when $K$ is representable, one
+obtains, taking into account \hyperrefext[I][I.prop5.4]{5.4} 3), a diagram commutative
+up to isomorphism:
+\[
+\xymatrix@C=2.75cm@R=1.25cm{
+C \ar[d]_{\epsilon_C} \ar[r]^{u}& C'\ar[d]^{\epsilon_{C'}}\\
+\widetilde{C} \ar[r]^{u^{S}}& \widetilde{C'} }% source misprint: u^{S} for u^{s}
+\]
+
+\item[iv) $\Rightarrow$ ii):] Let $h:C\rightarrow
+  C^{\widehat{\phantom{,}}}$ (\resp $h':C'\rightarrow
+  {C'}^{\widehat{\phantom{,}}}$) be the functor which associates with an object
+  the presheaf it represents. Consider the diagram:
+\[
+\xymatrix@C=2.5cm@R=1cm{
+C \ar[r]^{u}\ar[d]_{h}             &   C' \ar[d]^{h'}\\
+C{\widehat{\phantom{i}}} \ar[d]_{\underline{a}} \ar[r]^{u_!}&
+C'{\widehat{\phantom{i}}} \ar[d]^{\underline{a}'}\\
+C{\widetilde{\phantom{A}}} \ar[r]^{u^{S}}&% source misprint: u^{S} for u^{s}
+C'{\widetilde{\phantom{A}}}. }
+\]
+The\pageoriginale upper square is commutative (\hyperref[III.rem1.4]{1.4}
+3)) and one has $\underline{a}h=\epsilon_C$, $\underline{a}'h'=\epsilon_{C'}$. % source misprint: reference "1.4 3)" (Remark 1.4 has no item 3); probably I 5.4 3)
+For every object $K$ of $C^{\widehat{\phantom{,}}}$, one has a
+canonical isomorphism (I 3.4):
+$$
+\varinjlim_{(h(X)\rightarrow K)\in \ob (C/K)} h(X)\xrightarrow{\sim}
+K{\quoi}.
+$$
+Since the functors $u_{!}$, $u^s$, $\underline{a}$ and $\underline{a}'$
+commute with inductive limits, one deduces
+isomorphisms:
+\begin{gather*}
+\varinjlim_{(h(X)\rightarrow K)\in \ob (C/K)}
+u^s\underline{a}h(X)\xrightarrow{\sim} u^s \underline{a}K{\quoi},\\
+\varinjlim_{(h(X)\rightarrow K)\in \ob (C/K)}
+\underline{a}'u_{!}h(X)\xrightarrow{\sim} \underline{a}'u_{!}K{\quoi}.
+\end{gather*}
+One has $u_{!}h=h'u$ and, by hypothesis, one has an isomorphism
+$\underline{a}'h'u\simeq u^s \underline{a}h$, whence an isomorphism:
+$$
+u^s\underline{a}K\simeq \underline{a}'u_{!}K{\quoi},
+$$
+which one verifies immediately to be functorial in $K$.
+The diagram
+\[
+\xymatrix@C=2.5cm@R=1.35cm{
+C\widehat{\phantom{a}} \ar[r]^{u_!} \ar[d]_{\underline{a}}&  C'\widehat{\phantom{a}}\ar[d]^{\underline{a}'}\\
+C \widetilde{\phantom{A}} \ar[r]^{u^{S}}&  C',& }% source misprint: u^{S} for u^{s}; bottom right "C'," for C'~
+\]
+is therefore commutative up to isomorphism. Since $\underline{a}i$ is
+isomorphic to the identity functor, one has an isomorphism $u^s\simeq
+\underline{a}'u_{!}i$, whence the uniqueness of $u^s$. Let $v:H\rightarrow
+K$ be a bicovering morphism of $C^{\widehat{\phantom{,}}}$. Then
+$\underline{a}(v)$ is an isomorphism (\hyperrefext[II][II.prop5.3]{5.3}) and consequently
+$\underline{a}'u_{!}(v)$ (isomorphic to $u^s\underline{a}(V)$) is an % source misprint: (V) for (v)
+isomorphism. Hence $u_{!}(v)$ is transformed by $\underline{a}'$ into an
+isomorphism, and consequently $u_{!}(v)$ is bicovering
+(\hyperrefext[II][II.prop5.3]{5.3}), whence ii).
+\end{itemize}
+\end{enonce*}
+
+The\pageoriginale additional assertion, in the case $C$ small,
+was proved in the course of the proof, \cqfd
+
+\setcounter{subsection}{2} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[1.2.1]{III.subsubsec1.2.1}
+
+The functor $u^s:C^{\sim}\rightarrow {C'}^{\sim}$ of
+\hyperref[III.prop2.2]{2.2} iv) can often be interpreted as an % source misprint: 2.2 iv) for 1.2 iv)
+``inverse image'' functor under a ``morphism of topoi'' ${C'}^{\sim}\rightarrow C^{\sim}$, \cf \hyperrefext[IV][IV.subsec4.9]{4.9}. Its
+properties are summarized in the following
+proposition:
+
+\begin{enonce*}{Proposition 1.3}\etiquette[1.3]{III.prop1.3}
+Let $u:C\rightarrow C'$ be a continuous functor between a small site $C$
+and a $U$-site $C'$. % source misprint: $U$-site for $𝒰$-site
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u^s$ is left adjoint to the functor $u_s$.
+
+\item One has a canonical isomorphism $u^s\simeq \underline{a}'u_{!}i$.
+
+\item One has a canonical isomorphism $u^s\underline{a}\simeq
+  \underline{a}'u_{!}$
+
+\item The functor $u^s$ commutes with inductive limits.
+
+\item When the functor $u_{!}$ is left exact (\cf \hyperrefext[I][I.prop5.4]{5.4} 4)),
+  the functor $u^s$ is so as well. More generally the functor
+  $u^s$ commutes with the types of finite projective limits with which the
+  functor $u_{!}$ commutes.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Assertions 1), 2), 3), 4) were proved in the course
+of the proof of \hyperref[III.prop1.2]{1.2}. Assertion 5)
+follows from the isomorphism 2), taking into account the fact that $i$ commutes
+with projective limits and that $\underline{a}'$ commutes with
+finite projective limits (\hyperrefext[II][II.theo4.1]{4.1}).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 1.4}\etiquette[1.4]{III.rem1.4}
+By combining \hyperrefext[I][I.prop5.4]{5.4} 3) and \hyperref[III.prop1.3]{1.3} 3) one obtains
+a diagram:
+\[
+\xymatrix@C=3.5cm@R=1cm{
+C \ar[r]^{u} \ar[d]_{h}& C'\ar[d]_{h'}\\
+C\widehat{\phantom{a}} \ar[r]^{u_!} \ar[d]_{\underline{a}}&
+C'\widehat{\phantom{a}} \ar[d]_{\underline{a}'}\\
+C\widetilde{\phantom{a}} \ar[r]& C'\widetilde{\phantom{a}}, }
+\]
+where\pageoriginale the upper square is commutative and the
+lower square commutative up to isomorphism. But the
+functors $\underline{a}$, $\underline{a}'$, $u_{!}$, $u^s$ are only
+defined up to isomorphism. The reader can
+verify that one can choose the functors $\underline{a}$,
+$\underline{a}'$ and $u^s$ in such a way that:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The composite functors $\underline{a}h$ and $\underline{a}'h'$ are
+  injective on the sets of objects;
+
+\item the diagram
+\[
+\xymatrix@C=2cm@R=1.25cm{
+C \ar[r]^{u} \ar[d]_{\underline{a}h}& C' \ar[d]_{\underline{a}'h'}\\
+C{\widetilde{\phantom{a}}} \ar[r]^{u^{s}}&
+C'{\widetilde{\phantom{a}}} }
+\]
+is commutative.
+\end{enumerate}
+
+More precisely, one can choose the functors $\underline{a}$
+and $\underline{a}'$ so as to fulfill condition 1). The
+functors $\underline{a}$ and $\underline{a}'$ having been chosen, one can
+choose the functor $u^s$ so as to fulfill condition 2).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.5}\etiquette[1.5]{III.prop1.5}
+Let $𝒰\subset 𝒱$ be two universes, $C$ and $C'$ two
+$𝒰$-sites, $u:C\rightarrow C'$ a functor between the
+underlying categories. Then $u$ is continuous relative to
+$𝒰$ if and only if it is continuous relative to
+$𝒱$. Moreover, when $u$ is continuous, let us denote by
+$u^s_{𝒰}$ (\resp $u^s_{𝒱}$) the functor between
+categories of $𝒰$-sheaves (\resp
+$𝒱$-sheaves) introduced in $\hyperref[III.prop1.2]{1.2}$ {\rm iv)}.
+Then the diagram
+\[\vcenter{
+\xymatrix@C=3cm@R=1.5cm{ \widetilde{C}_{𝒰}
+\ar[r]^{u_{\underline{U}}^s} \ar[d]&
+\widetilde{C'}_{\underline{U}} \ar[d]\\
+ C\widetilde{\phantom{a}}_{\underline{V}} \ar[r]^{u_{\underline{V}}^s}
+ &  C'\widetilde{\phantom{a}}_{\underline{V}} ,
+}}\leqno{(1.5.1)}
+\]\etiquette[1.5.1]{III.eq1.5.1}
+where\pageoriginale the vertical functors are the canonical inclusion
+functors, is commutative up to canonical isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+We shall give the proof only in the case where $C$ is
+$𝒰$-small. The general case will be proved in
+\hyperref[III.subsec4.3]{4.3}. It is clear that if the functor $u^\ast$
+transforms every $𝒱$-sheaf on $C'$ into a
+$𝒱$-sheaf on $C$, it transforms every
+$𝒰$-sheaf on $C'$ into a $𝒰$-sheaf on $C$.
+Suppose that $u^\ast$ transforms every $𝒰$-sheaf on $C'$
+into a $𝒰$-sheaf on $C$. Let us denote by
+$C^{\widehat{\phantom{,}}}_{𝒰}\hookrightarrow
+C^{\widehat{\phantom{,}}}_{𝒱}$ (\resp
+${C'}^{\widehat{\phantom{,}}}_{𝒰}\hookrightarrow
+{C'}_{𝒱}^{\widehat{\phantom{,}}}$) the categories of
+$𝒰$-presheaves and of $𝒱$-presheaves, and by
+$u_{𝒰!}$ and $u_{𝒱!}$ the ``inverse
+image'' functors for $𝒰$-presheaves and for
+$𝒱$-presheaves respectively. One has a commutative
+diagram (\cf the explicit construction of $u_{!}$ in
+\hyperrefext[I][I.prop5.1]{5.1}):
+\[\vcenter{
+  \xymatrix@C=3cm@R=1.25cm@M=.2cm{
+C\widehat{\phantom{a}}_{\underline{U}} \ar[r]^{u_{{\underline{U}}!}}
+\ar @{_{(}->}[d]&
+C'\widehat{\phantom{a}}_{\underline{V}} \ar @{_{(}->}[d]\\% source misprint: top right subscript \underline{V} for \underline{U}
+C\widehat{\phantom{a}}_{\underline{V}}
+\ar[r]^{u_{{\underline{V}}!}}&
+C'\widehat{\phantom{a}}_{\underline{V}}. }}\leqno{(*)}
+\]
+The inclusion functors of $𝒰$-presheaves into
+$𝒱$-presheaves are fully faithful and commute
+with projective limits. It then follows from (\hyperrefext[II][II.prop5.1]{5.1}
+i)) that a bicovering morphism of $𝒰$-presheaves is
+a bicovering morphism of $𝒱$-presheaves. Let then
+$R\hookrightarrow X$ be a sieve covering an object $X$ of $C$.
+By \hyperref[III.prop1.2]{1.2} ii), the morphism $u_{𝒰!}
+R\rightarrow u_{𝒰!}X$ is bicovering. Using the
+commutativity of $(\ast)$ and what precedes, one
+deduces that the morphism $u_{𝒱!}R\rightarrow
+u_{𝒱!}X$ is bicovering. Consequently (\hyperref[III.prop1.2]{1.2}), the
+functor $u^\ast$ transforms $𝒱$-sheaves on $C'$ into
+$𝒱$-sheaves on $C$. The commutativity of
+\eqhyperref[III.eq1.5.1]{1.5.1} then follows from the commutativity of
+$(\ast)$, from \hyperrefext[II][II.prop3.6]{3.6} and from \hyperref[III.prop1.3]{1.3} 2).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.6}\etiquette[1.6]{III.prop1.6}
+Let\pageoriginale $C$ and $C'$ be two $𝒰$-sites,
+$u:C\rightarrow C'$ a functor between the underlying
+categories. Consider the conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $u$ is continuous {\rm(\cf \hyperref[III.def1.1]{1.1} and \hyperref[III.prop1.2]{1.2}).}
+
+\item For every covering family $(X_i\rightarrow X)$, $i\in I$ of
+  $C$, the family $(uX_i\rightarrow uX)$, $i\in I$, of $C'$, is
+  covering.
+
+One has the implication {\rm i) $\Rightarrow$ ii).}
+
+Suppose that the topology of $C$ can be defined by a
+pretopology {\rm $T$ (\hyperrefext[II][II.def1.3]{1.3})} and that the functor $u$
+commutes with fibered products.\footnote[1]{In fact, it suffices that $n$ % source misprint: $n$ for $u$
+commute with the
+  fibered products occurring in the base changes for
+  morphisms coming from covering families for $T$.} Then the
+conditions {\rm i)} and {\rm ii)} are equivalent and are
+equivalent to the following condition:
+
+\item The functor $u$ transforms the covering families of $T$ into
+  covering families of $C'$.
+\end{enumerate}
+
+In particular, suppose that in $C$ fibered products
+are representable and that the functor $u$ commutes with
+fibered products. Then the conditions {\rm i)} and {\rm ii)} are
+equivalent.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Let us show that i) $\Rightarrow$ ii). Let $X_i\rightarrow X$, $i\in
+I$, be a covering family of $C$. For every sheaf $F$ on $C'$,
+$u^\ast F$ is a sheaf. Consequently, the map
+$$
+\Hom(X,u^\ast F)\longrightarrow \prod_i\Hom(X_i,u^\ast F)
+$$
+is injective (\hyperrefext[II][II.prop5.1]{5.1}). Whence an injective map
+$$
+\Hom(u_{!}X,F)\longrightarrow \prod_i \Hom(u_{!}X_i, F){\quoi}.
+$$
+Hence the family $u_{!}X_i\rightarrow u_{!}X$, $i\in I$, is
+covering in $C'$ (\hyperrefext[II][II.prop5.1]{5.1}).
+
+Every covering family of the pretopology $T$ is a covering
+family of $C$, whence ii) $\Rightarrow$ iii). Let us show that iii)
+$\Rightarrow$ i). Let $X$ be an object\pageoriginale of $C$ and
+$X_i\rightarrow X$, $i\in I$, a covering family of $\Cov(X)$ (II
+1.3). The morphisms $X_i\rightarrow X$ are quarrable and the
+functor $u$ commutes with fibered products. Consequently, the
+fibered products $u(X_i)\times_{u(X)} u(X_j)$ are
+representable and canonically isomorphic to $u(X_i\times_X
+X_j)$. Let $F$ be a sheaf on $C'$. Then the diagram
+of sets:
+$$
+F(u(X)\rightarrow \prod_i F(u(X_i))\rightrightarrows % source misprint: closing parenthesis missing in F(u(X)
+\prod_{i,j}F(u(X_i\times_X X_j) % source misprint: closing parenthesis missing
+$$
+is exact (\hyperrefext[II][II.def2.1]{2.1}, \hyperrefext[I][I.cor3.5]{3.5} and \hyperrefext[I][I.prop2.12]{2.12}). Consequently
+the diagram of sets
+$$
+u^\ast F(X)\rightarrow \prod_i u^\ast F(X_i)\rightrightarrows
+\prod_{i,j}u^\ast F(X_i\times_X X_J) % source misprint: X_J for X_j
+$$
+is exact. Hence $u^\ast F$ is a sheaf (\hyperrefext[II][II.cor2.4]{2.4}), whence
+i). The last assertion of \hyperref[III.prop1.6]{1.6} follows from what
+precedes and from the fact that, when fibered products
+are representable in $C$, all the covering families of
+$C$ \footnote[1]{indexed by the
+  sets belonging to a suitable universe.} define on
+$C$ a pretopology whose associated topology is the
+topology of $C$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.7}\etiquette[1.7]{III.prop1.7}
+Let $C$ be a small site, $C'$ a $𝒰$-site and
+$u:C\rightarrow C'$ a continuous functor. Let $\gamma$ be an algebraic
+structure defined by finite projective limits, such that
+in the category of $\gamma$-objects of $𝒰-\Ens$ the
+$𝒰$-inductive limits are representable
+\footnote[2]{One can show in fact that this condition is
+always
+  satisfied.}. One uses the notations of proposition {\rm II
+  6.4.} The functor $u_s$ commutes with projective limits and consequently
+defines a functor $u^{\gamma}_s:C^{\sim}_{\gamma}\rightarrow
+{C'}^{\sim}_{\gamma}$. The functor $u^{\gamma}_s$ admits a left
+adjoint $u^s_{\gamma}$ which has the following
+properties:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One\pageoriginale has a canonical isomorphism
+  $u^s_{\gamma}\xrightarrow{\sim}\underline{a}'_{\gamma}u_{\gamma !}
+  i_{\gamma}$, and $u^s_{\gamma}$ commutes with the finite projective
+  limits with which $u_{\gamma !}$ commutes.
+
+\item One has a canonical isomorphism
+  $u^s_{\gamma}\underline{a}_{\gamma}\xrightarrow{\sim}
+  \underline{a}'_{\gamma} u'_{\gamma !}$. % source misprint: u'_{\gamma !} for u_{\gamma !}
+
+\item The functor $u^s_{\gamma}$ commutes with inductive limits.
+
+\item If $u^s$ is left exact, the diagram {\rm(notation of II
+  6.3.0)}
+\[
+\xymatrix@C=3.5cm@R=1.25cm{ C^{\widetilde{\phantom{a}}_\gamma}
+\ar[r]^{u_{Y}^{s}}% source misprint: u_{Y}^{s} for u_{\gamma}^{s}
+\ar[d]_{\esj^{\widetilde{\phantom{a}}}}& C'\widetilde{\phantom{a}}_\gamma \ar[d]_{{\esj'}^{\widetilde{\phantom{a}}}}\\
+C^{\widetilde{\phantom{a}}} \ar[r]^{u^{s}}  &
+{C'}\widetilde{\phantom{a}} }
+\]
+is commutative up to isomorphism and the functor $u^s_{\gamma}$
+is exact.
+
+\item Suppose that the functor $\esj^{\sim}$
+  (\resp $\esj^{\sim}$) has a left % source misprint: second \esj^{\sim} for {\esj'}^{\sim}
+  adjoint $\Lib^{\sim}$ (\resp
+  ${\Lib'}^{\sim}$) {\rm (\hyperrefext[II][II.prop6.5]{6.5})}. One has a
+  canonical isomorphism:
+  $u^s_{\gamma}\Lib^{\sim}\xrightarrow{\sim}
+  {\Lib'}^{\sim} u^s$.
+\end{enumerate}
+
+Moreover, when $C$ is not necessarily a small site but
+a $𝒰$-site, the functor $u^{\gamma}_s$ admits a left
+adjoint $u^s_{\gamma}$. Finally if $V$ is a universe containing % source misprint: $V$ for $𝒱$
+$𝒰$ and if $u^s_{\gamma𝒰}$ (\resp
+$u^s_{\gamma𝒱}$) denotes the left adjoint of $u_s$
+relative to the universe $𝒰$ (\resp $𝒱$), the
+following diagram, analogous to diagram \eqhyperref[III.eq1.5.1]{1.5.1}:
+
+\[\vcenter{
+\xymatrix@C=3.5cm@R=1.25cm{ C^{\widetilde{\phantom{a}}}_{\gamma
+\underline{U}} \ar[r]^{u_{\gamma \underline{U}}^{s}}
+\ar@{_{(}->}[d]&
+\widetilde{C}'_{\gamma \underline{U}} \ar@{_{(}->}[d]\\
+C^{\widetilde{\phantom{a}}}_{\gamma \underline{V}}
+\ar[r]^{u^s_{r\underline{V}}}  &  \widetilde{C}'_{\gamma% source misprint: u^s_{r\underline{V}} for u^s_{\gamma\underline{V}}
+\underline{V}} }}\leqno{(1.7.1)}
+\]
+is commutative up to canonical isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+The proof, in the case where $C$ is a small site, is
+left to the reader. It will be completed in
+\hyperref[III.subsec4.3]{4.3} in the case where $C$ is a $𝒰$-site.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Notation 1.8}\etiquette[1.8]{III.not1.8}
+We\pageoriginale shall henceforth use the notation $u_s$ to
+denote the functor $u^{\gamma}_s$. This notation is not likely
+to cause confusion, for the functor $u_s$ (defined on
+sheaves of sets) commutes with finite projective limits.
+\end{enonce*}
+
+Likewise, when $u^s$ is left exact, we shall use the
+notation $u^s$ to denote the functor $u^s_{\gamma}$. This
+abuse of notation is justified by \hyperref[III.prop1.7]{1.7} 4).
+
+\begin{enonce*}[remark]{Example 1.9.1}\etiquette[1.9.1]{III.exem1.9.1}
+Let $X$ be a small topological space. Let us denote by $\Ouv(X)$ the
+category of open sets of $X$ (the objects of $\Ouv(X)$ are the
+open subsets of $X$, the morphisms of $\Ouv(X)$ are the
+inclusions) endowed with the canonical topology. A family
+$(U_i\subset U)$, $i\in I$, is covering if and only if the
+open sets $U_i$ cover $U$ (\hyperrefext[II][II.prop2.6]{2.6}). The sheaves
+of sets on $\Ouv(X)$ are therefore the sheaves of sets in the
+sense of [TF]. Let $f:X\rightarrow Y$ be a continuous map. One
+deduces from it a functor $f^{-1}:\Ouv(Y)\rightarrow \Ouv(X)$: for
+every open set $U$ of $Y$, $f^{-1}(U)$ is the inverse image of
+$U$ under the map $f$. The functor $f^{-1}$ is a
+continuous functor (\hyperref[III.prop1.6]{1.6}). The functor
+$f^{-1}_s:\Ouv(X)^{\sim}\rightarrow \Ouv(Y)^{\sim}$ is the
+direct image functor for sheaves, in the sense of [TF]. The functor
+$(f^{-1})^s:\Ouv(Y)^{\sim}\rightarrow \Ouv(X)^{\sim}$ is the
+inverse image functor for sheaves in the sense of [TF]. The
+functor $(f^{-1})^s$ commutes with finite projective limits,
+thanks to \hyperref[III.prop1.3]{1.3} 5).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 1.9.2}\etiquette[1.9.2]{III.exem1.9.2}
+Let $X$ be a topological space and $Y\hookrightarrow X$ an open set
+of $X$. Every open set of $Y$ is an open set of $X$, whence a functor
+$\Phi:\Ouv(Y)\rightarrow \Ouv(X)$. The functor $\Phi$ is continuous
+(\hyperref[III.prop1.6]{1.6}). The functor $\Phi_s:\Ouv(X)^{\sim}\rightarrow
+\Ouv(Y)^{\sim}$ is the\pageoriginale ``restriction to
+$Y$'' functor. The functor $\Phi^s_{\ab}:\Ouv(Y)^{\sim}_{\ab}\rightarrow
+\Ouv(X)^{\sim}_{\ab}$ (\hyperrefext[II][II.subsubsec6.3.3]{6.3.3}, I 1.7) is the
+``extension by zero outside $Y$'' functor
+introduced in [TF]. The functor $\Phi^s:\Ouv(Y)^{\sim}\rightarrow
+\Ouv(X)^{\sim}$ (\hyperref[III.prop1.3]{1.3}) is analogous to the ``extension by zero'' functor: for every sheaf $H$ on $Y$ and
+every point $y\in Y$, the fiber at $y$ of $\Phi^sH$ is canonically
+isomorphic to the fiber at $y$ of $H$; for every point $x\in X$,
+$x\not\in Y$, the fiber at $x$ of $\Phi^sH$ is empty. The functor
+$\Phi^s$ is called the ``extension by the empty set
+outside $Y$'' functor. The functor $\Phi^s$ commutes with fibered
+products and with finite products over a nonempty index set,
+but it does not transform the final object of $\Ouv(Y)^{\sim}$ into
+the final object of $\Ouv(X)^{\sim}$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 1.9.3}\etiquette[1.9.3]{III.exem1.9.3}
+Let $C$ and $C'$ be two small sites, $u:C\rightarrow C'$ a
+functor between the underlying categories which transforms every
+covering family of $C$ into a covering family of $C'$. The functor
+$u$ is not continuous in general (\cf however
+\hyperref[III.prop1.6]{1.6}). Here is a counterexample. Let $S$ be a set of
+infinite cardinality of the universe $𝒰$, and $C$ the
+full subcategory of the category of sets whose
+objects are the finite, nonempty subsets of $S$. One
+endows $C$ with the canonical topology. One will note that the covering
+families of $C$ are the surjective families of maps and
+that the covering families are not empty. One will note moreover
+that there are, up to isomorphism, only two constant sheaves
+on $C$: the sheaf with value the empty set and the sheaf with
+value the one-element set. Set $C=C'$ and let
+$u:C\rightarrow C'$ be a constant functor. The functor $u$ transforms
+the covering families of $C$ into covering families of $C'$. The
+functor $u$ is not continuous. Indeed, since the representable
+presheaves of $C'$ are sheaves, for every object $X$
+of $C'$, there exists a sheaf\pageoriginale $F$ on $C'$ such that the
+cardinality of the set $F(X)$ is $\geq 2$, and consequently the
+presheaf $u^\ast F$ is not a sheaf.
+\end{enonce*}
+
+\section{Cocontinuous functors}\etiquette[2]{III.sec2}
+
+\begin{enonce*}{Definition 2.1}\etiquette[2.1]{III.def2.1}
+Let $C$ and $C'$ be two $𝒰$-sites and $u:C\rightarrow C'$ a
+functor between the underlying categories. One says that $u$ is
+cocontinuous if it has the following property:
+
+$(COC)$ For every object $Y$ of $C$ and for every covering sieve
+$R\hookrightarrow u(Y)$, the sieve of $Y$ generated by the
+arrows $Z\rightarrow Y$ such that $u(Z)\rightarrow u(Y)$
+factors through $R$ covers~$Y$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.2}\etiquette[2.2]{III.prop2.2}
+Let $C$ be a small site, $C'$ a $𝒰$-site and
+$u:C\rightarrow C'$ a functor between the underlying categories.
+Let us denote by $\widehat{u}_{\ast}:C^{\widehat{\phantom{,}}}\rightarrow
+{C'}^{\widehat{\phantom{,}}}$ the functor right adjoint to the
+functor $F\mapsto F\circ u=\widehat{u}^{\ast}F$ {\rm
+(\hyperrefext[I][I.prop5.1]{5.1}).} The functor $u$ is cocontinuous if and only if
+for every sheaf $G$ on $C$, $\widehat{u}_{\ast}G$ is a
+sheaf on $C'$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\emph{The condition is sufficient.} Suppose that for every sheaf
+$G$ on $C$, the presheaf $\widehat{u}_{\ast}G$ is a sheaf.
+Let $Y$ be an object of $C$ and $R\hookrightarrow u(Y)$ a covering
+sieve. One has an isomorphism $\Hom(u(Y),
+u_{\ast}G)\xrightarrow{\sim}\Hom(R,u_{\ast}G)$, whence by
+adjunction (\hyperrefext[I][I.prop5.1]{5.1}) an isomorphism
+$\Hom(\widehat{u}^{\ast}\circ
+u(Y),G)\xrightarrow{\sim}\Hom(\widehat{u}^{\ast}R,G)$. One deduces from this
+(\hyperrefext[II][II.prop5.3]{5.3}) that the morphism $\widehat{u}^{\ast}R\rightarrow
+\widehat{u}^{\ast}u(Y)$ is bicovering. But the functor
+$\widehat{u}^{\ast}$ commutes with projective limits and consequently the
+morphism $\widehat{u}^{\ast}R\rightarrow \widehat{u}^{\ast}u(Y)$
+is a monomorphism. It is therefore a covering monomorphism. On the other
+hand one has a canonical morphism
+$Y\xrightarrow{p}\widehat{u}^{\ast}u(Y)$ deduced from the adjunction
+morphism $\id_C\rightarrow
+\widehat{u}^{\ast}u_{!}$\pageoriginale (\hyperrefext[I][I.prop5.4]{5.4} 3)). Let us
+then make the base change
+$Y\xrightarrow{p}\widehat{u}^{\ast}u(Y)$. One obtains a sieve
+covering $Y$:
+$$
+\widehat{u}^{\ast}R\times_{\widehat{u}^{\ast}u(Y)}Y\longrightarrow
+Y{\quoi},
+$$
+and when one looks for the arrows $Z\rightarrow Y$ which
+factor through this sieve, one obtains the sieve described by
+property (COC).
+\end{enonce*}
+
+\emph{The condition is necessary}: Let $S$ be an object of $C'$
+and $R\hookrightarrow S$ a sieve covering $S$. One must
+prove that for every sheaf $G$ on $C$ one has an
+isomorphism
+$$
+\Hom(S,u_{\ast}G)\xrightarrow{\sim} \Hom(R,u_{\ast}G){\quoi}.
+$$
+
+Using then proposition \hyperrefext[II][II.prop5.3]{5.3} and the adjunction
+isomorphisms, one sees that it suffices to prove that the monomorphism
+$\widehat{u}^{\ast}R\rightarrow \widehat{u}^{\ast}S$ is covering.
+For this, it suffices to prove (\hyperrefext[II][II.prop5.1]{5.1}) that for every
+base change $Y\rightarrow \widehat{u}^{\ast}S$ the sieve
+$\widehat{u}^{\ast}R\times_{\widehat{u}^{\ast}S}Y$ is covering,
+($Y$ an object of $C$). But, by the properties of adjoint
+functors and \hyperrefext[I][I.prop5.4]{5.4} 3), the morphism $Y\rightarrow
+\widehat{u}^{\ast}S$ factors as
+$Y\xrightarrow{P}\widehat{u}^{\ast}u(Y)\rightarrow % source misprint: \xrightarrow{P} for \xrightarrow{p}
+\widehat{u}^{\ast}S$, and consequently the sieve
+$\widehat{u}^{\ast}R\times_{\widehat{u}^{\ast}S}Y\hookrightarrow Y$
+is the transform, under the base change
+$Y\xrightarrow{p}\widehat{u}^{\ast}u(Y)$, of the monomorphism
+$\xymatrix@1@M=.15cm{
+\fprod{\hat{u}^{\ast}R}{\hat{u}^{\ast}u(Y)}{\hat{u}^{\ast}S}
+\ar@{^{(}->}@<-1pt>[r]^(.6){q}&\hat{u}^{\ast}u(Y)}$.
+ Now the functor $\widehat{u}^{\ast}$ commutes with projective limits,
+and consequently the monomorphism $q$ is the transform under
+$\widehat{u}^{\ast}$ of the sieve $R\times_S u(Y)\hookrightarrow u(Y)$,
+which is covering. Hypothesis (COC) then allows us to say that
+the sieve
+$\widehat{u}^{\ast}R\times_{\widehat{u}^{\ast}S}Y\hookrightarrow Y$
+is covering, \cqfd
+
+\begin{enonce*}{Proposition 2.3}\etiquette[2.3]{III.prop2.3}
+Let $C$ and $C'$ be two $𝒰$-sites and $u:C\rightarrow C'$ a
+cocontinuous functor. Let us denote by $u^{\ast}:\widehat{C}'\rightarrow % source misprint: \widehat (presheaves) for \widetilde (sheaves), twice
+\widehat{C}$ the functor $u^{\ast}=\underline{a}\widehat{u}^{\ast}i'$,
+where a denotes the ``associated sheaf'' functor for % source misprint: plain "a" for $\underline{a}$
+$C^{\widehat{\phantom{,}}}$, $\widehat{u}^{\ast}$ the functor
+$F\mapsto F\circ u$, $i'$ the\pageoriginale inclusion functor
+$\widetilde{C}'\rightarrow {C'}^{\widehat{\phantom{,}}}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $u^{\ast}$ commutes with inductive limits and is
+  exact.
+
+\item One has a canonical isomorphism $u^{\ast}\underline{a}'\simeq
+  \underline{a}\widehat{u}^{\ast}$, where $\underline{a}'$ denotes
+  the ``associated sheaf'' functor for
+  ${C'}^{\widehat{\phantom{,}}}$.
+
+\item The functor $u^\ast$ admits a right adjoint
+  $u_{\ast}:\widetilde{C}\rightarrow \widetilde{C}'$. When $C$ is
+  small, the diagram
+\[\vcenter{
+\xymatrix@C=3.25cm@R=1.25cm@M=.25cm{
+C\widetilde{\phantom{a}}\ar[r]^{u_\ast} \ar@{_{(}->}[d]_{i}&
+\widetilde{C}' \ar@{_{(}->}[d]^{i'}\\
+C\widehat{\phantom{a}} \ar[r]^{\widehat{u}_{\ast}}  &
+C'\widehat{\phantom{a}}, }}\leqno{(2.3.1)}
+\]\etiquette[2.3.1]{III.eq2.3.1}
+where the bottom functor is right adjoint to the functor
+$\widehat{u}^{\ast}$ (\hyperrefext[I][I.prop5.1]{5.1}), is commutative up to
+canonical isomorphism.
+
+\item Let $𝒱\supset 𝒰$ be a universe. Let us denote by
+  $u_{\ast_{𝒰}}:
+  C^{\sim}_{𝒰}\rightarrow
+  \widetilde{C}'_{𝒰}$ (\resp
+  $u_{\ast_{𝒱}}:C^{\sim}_{𝒱}\rightarrow
+  \widetilde{C}'_{𝒱}$ the right adjoint functor relative % source misprint: closing parenthesis of the resp. clause missing
+  to the universe $𝒰$ (\resp $𝒱$) whose existence is
+  asserted in $3$). The diagram
+\[\vcenter{
+\xymatrix@C=3.25cm@R=1.25cm@M=.2cm{
+C\widetilde{\phantom{a}}_{\underline{U}}
+\ar[r]^{u_{\ast_{\underline{U}}}} \ar@{_{(}->}[d]&
+\widetilde{C}'_{\underline{U}} \ar@{_{(}->}[d]\\
+C\widetilde{\phantom{a}}_{\underline{V}}
+\ar[r]^{u_{\ast_{\underline{V}}}}& \widetilde{C}'_{\underline{V}}
+}}\leqno{(2.3.2)}
+\]\etiquette[2.3.2]{III.eq2.3.2}
+is commutative up to isomorphism.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+Assertions 1) and 2) follow immediately from \hyperrefext[II][II.theo3.4]{3.4}.
+Assertion 3), when $C$ is small, follows from \hyperref[III.prop2.2]{2.2}.
+When $C$ is a $𝒰$-site, it will be proved in
+\hyperref[III.subsec4.4]{4.4}. Assertion 4), when $C$ is small, follows
+from the analogous commutativity assertion when the topologies on
+$C$ and $C'$ are chaotic and from \hyperrefext[I][I.cor3.5]{3.5}. When the
+topologies on $C$ and $C'$ are chaotic,\pageoriginale the
+commutativity of \eqhyperref[III.eq2.3.2]{2.3.2} is seen immediately from the
+explicit description of $u_{\ast}$ (\hyperrefext[I][I.prop5.1]{5.1}).
+\end{enonce*}
+
+\setcounter{subsection}{3}

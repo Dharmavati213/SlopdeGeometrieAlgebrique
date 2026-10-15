@@ -1,0 +1,381 @@
+\section{Affine morphisms --- end of the proof}\etiquette[7]{XIX.sec7}
+
+Recall that, to finish the proof of \hyperref[XIX.thm6.1]{6.1} in characteristic
+$p>0$ (still under the resolution hypothesis), one had reduced by
+\hyperref[XIX.lem6.6]{6.6} to proving the following assertion for $d\geq 2$:
+
+\begin{enonce*}{Lemma 7.1}\etiquette[7.1]{XIX.lem7.1}
+Let $B$ be a complete, normal local ring of equal characteristics, with
+separably closed residue field, and of dimension $d$. Let $U\subset
+\Spec B$ be an affine open subset such that there exists $x\in \rad B$ which is
+invertible on $U$. Then
+$$
+H^{q}(U,\ZZ/\ell)=0\quad\text{\rm if}\quad q>d{\quoi}.
+$$
+
+Moreover,\pageoriginale by the induction hypothesis, one may assume
+that $6.1$ is true for the values $\delta<d$, and that $7.1$ is already proved
+in the special case $6.7$ {\rm (ii)}.
+\end{enonce*}
+
+Let us note first that the condition that $B$ be normal is not
+important. Indeed, let $B$ be arbitrary, $\pi:\bar{B}\rightarrow
+B$ the normalization of $B$, and $\bar{U}\subset\Spec \bar{B}$ the inverse
+image of $U$. One has an exact sequence
+$$
+0\longrightarrow (\ZZ/\ell)_{U}\longrightarrow
+\pi_{\ast}(\ZZ/\ell)_{\bar{U}}\longrightarrow C\longrightarrow
+0{\quoi},
+$$
+where the dimension of the support of $C$ is $<d$, hence $H^{q}(U,C)=0$ if
+$q>d-1$. Since $H^{q}(U,pi_{\ast}\bigdot)\simeq
+H^{q}(\bar{U},\bigdot)$ (VIII 5.6), one sees that % source misprint: $pi_{\ast}$ (no backslash) for $\pi_{\ast}$
+\begin{equation*}
+\begin{split}
+& H^{q}(U,\ZZ/\ell)=0\quad \text{\rm if}\quad q>d\quad
+\text{\rm is equivalent to}\\
+& H^{q}(\bar{U},\ZZ/\ell)=0\quad\text{\rm if}\quad q>d{\quoi}.
+\end{split}\tag{7.2}
+\end{equation*}\etiquette[7.2]{XIX.eq7.2}
+
+\setcounter{subsection}{3}
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[7.3.0]{XIX.subsubsec7.3.0}
+We shall recall briefly and without proof the properties of the
+notion of formal separability that we need. The reader
+may consult (\EGA IV 18.11.10, 18.11.11): Let $A$ be a complete noetherian
+local $k$-algebra whose residue field is a
+finite extension of $k$, and denote by $A'$ the completion of the local ring
+$A\otimes_{k}k'$ (where $k'=k^{1/p}$). Then the extension $A\rightarrow
+A'$ is \emph{radicial} (possibly infinite), as one easily
+sees --- this is the well-known example of Nagata. It is therefore
+harmless, for the computation of étale cohomology, to replace $A$ by
+$A'$ (VIII 1).
+
+Now the condition on an equidimensional algebra $A$ of
+dimension\pageoriginale $d$ to be formally \emph{separable},
+that is, to be a finite generically étale extension of
+$k[[x_{1},\ldots, x_{d}]]$, is expressed in terms of the module
+$\widehat{\Omega}^{1}_{A/k}$ (\EGA IV 18.11.10), or of the Jacobian
+criterion (\EGA $0_{IV}$ 22.6, IV 7.1)\footnote[1]{The co-writer of this
+seminar has not managed to elucidate the meaning of this
+reference to a situation which seems to him quite different, nor the
+justification of the assertion that follows. A. G.}, and one sees that if $A$
+is not analytically separable, then the $k'$-algebra $A'$ is
+not reduced. One can for example reduce, for the proof, to the
+case where $A$ is given by an equation $f=0$, $f\in k[[x_{1},\ldots,
+x_{d+1}]]$, and apply the Jacobian criterion and the following lemma, whose
+pleasant proof we leave to the reader:
+
+\begin{enonce*}{Lemma 7.3}\etiquette[7.3]{XIX.lem7.3}
+Let $f(x_{1},\ldots,x_{n})\in k[[x_{1},\ldots,x_{n}]]$ be a formal
+series. Suppose that for each $i=1,\ldots,n$ there exists an
+invertible element $u_{i}\in k[[x_{1},\ldots,x_{n}]]$ such that $u_{i}f$
+is a series in $x_{i}^{p}$ and in the
+$x_{1},\ldots,x_{i-1},x_{i+1},\ldots,x_{n}$. Then there exists an
+invertible element $v\in k[[x_{1},\ldots,x_{n}]]$ such that
+$$
+vf\in k[[x_{1}^{p},\ldots,x_{n}^{p}]]{\quoi}.
+$$
+\end{enonce*}
+
+It follows easily that, by applying a finite number of times the
+procedure of replacing $(A,k)$ by $(\bar{A},k')$, where $\bar{A}'$ is the % source misprint: $(\bar{A},k')$ for $(\bar{A}',k')$
+normalization of $A'$, one reduces to the situation where $A$ is indeed
+formally separable. Likewise, one can prove that for a given $x\in
+\rad A$, the ring $(A/(x))_{\text{\rm red}}$ will become a
+formally separable algebra by the same procedure, applied to the
+algebra $A$.
+
+Applying VIII 1.1 and 7.2, one finds
+
+\begin{enonce*}{Corollary 7.4}\etiquette[7.4]{XIX.cor7.4}
+It suffices to prove $(7.1)$ under the additional condition that
+$B$ contains a field $k$ over which $B/\rad B$ is finite, and
+such that the $k$-algebra $(B/(x))_{\text{\rm red}}$ is formally
+separable.\pageoriginale
+\end{enonce*}
+
+The proof of \hyperref[XIX.lem7.1]{7.1} in this case consists of a
+reduction to the
+special case dealt with in \hyperref[XIX.lem6.7]{6.7}  (ii):
+
+With the notation of \hyperref[XIX.lem7.1]{7.1}, \hyperref[XIX.cor7.4]{7.4}, let
+$$
+D(x)=\sum_{i}r_{i}X_{i}
+$$
+be the divisor of $x$, so that each $X_{i}$ is a closed
+irreducible subscheme of $\Spec B$ of codimension 1 which is formally
+separable over $k$ (that is, such that
+$B/\mathfrak{J}(X_{i})$ is a formally separable $k$-algebra,
+$\infty$ which is moreover equivalent to the assertion that $(B/(x))_{\text{\rm
+red}}$ is formally separable). Choose $y\in\rad B$ such that % source misprint: $\infty$ for "ce" in "ce qui équivaut" (line above)
+one has
+$$
+D(y)=\sum_{i}(r_{i}-1)X_{i}+\Gamma
+$$
+where $\Gamma$ contains no $X_{i}$, and consider the blowing-up
+$$
+f:Z\longrightarrow \Spec B
+$$
+of the ideal $(x,y)$. The spectra of the rings $B[y/x]$ and $B[x/y]$
+form an affine open covering of $Z$.
+
+Let $B_{1}$ be the strict localization of $B[x/y]$ at the maximal ideal
+generated by $(\rad B,x/y)$. For each closed point $Q$ of the closed
+fiber of $\Spec B[y/x]\rightarrow \Spec B$, denote by $A_{Q}$ the
+strict localization of $B[y/x]$ at $Q$, and by $U_{Q}$ the affine open subset of
+$\Spec A_{Q}$ that is the inverse image of $U$.
+
+\begin{enonce*}{Lemma 7.5}\etiquette[7.5]{XIX.lem7.5}
+To\pageoriginale prove $7.1$ for the ring $B$, it suffices to
+prove that for $q>d(\geq 2)$ one has
+\begin{equation*}
+H^{q}(\Spec B_{1}[y/x],\ZZ/\ell)=0\tag{i}
+\end{equation*}
+and
+\begin{equation*}
+H^{q}(U_{Q},\ZZ/\ell)=0\quad\text{for each $Q$}{\quoi}.\tag{ii}
+\end{equation*}
+\end{enonce*}
+
+\medskip
+\noindent
+\emph{Proof.} One has open immersions
+$$
+U\hookrightarrow \Spec B[1/x]\hookrightarrow \Spec B[y/x]{\quoi},
+$$
+hence a diagram
+$$
+\xymatrix{
+U \ar[rr]^{i} \ar[rd]_{k}&         & \Spec B[y/x] \ar[ld]^j\\
+                        &   Z     &      .
+}
+$$
+If $Q$ is a closed point of the closed fiber of $\Spec
+B[y/x]\rightarrow \Spec B$, one has
+$(R^{q}i_{\ast}\ZZ/\ell)_{Q}=0$ if $q>d$, by hypothesis. For
+each point $P$ of $\Spec B[y/x]$ which is not closed in the closed
+fiber of $\Spec B[y/x]\rightarrow \Spec B$, one has $\delta(F,i,P)<d$,
+where $F=(\ZZ/\ell)_{U}$ (notation of \eqhyperref[XIX.eq6.0]{6.0}). Hence, applying
+the induction hypothesis and 6.1 to the morphism $i$, one finds that for
+the morphism $\Spec B[y/x]\rightarrow \Spec B$ one has
+$$
+(R^{q}i_{\ast}\ZZ/\ell)\leq d-q{\quoi}.
+$$
+% source misprint: the display above lacks the \delta: $\delta(R^{q}i_{\ast}\ZZ/\ell)\leq d-q$
+Consequently, the induction hypothesis in the form \hyperref[XIX.thm6.1]{6.1} bis,
+applied to this last morphism, implies that
+$$
+H^{p}(\Spec B[y/x],R^{q}i_{\ast}\ZZ/\ell)=0
+$$
+if\pageoriginale $q>0$ and $p>d-q$. With the Leray spectral sequence
+$$
+E^{pq}_{2}=H^{p}(\Spec
+B[y/x],R^{q}i_{\ast}\ZZ/\ell)\Longrightarrow
+H^{p+q}(U,\ZZ / \ell){\quoi}.
+$$
+one reduces, for the proof of \hyperref[XIX.lem7.1]{7.1}, to proving that
+$$
+H^{p}(\Spec B[y/x],i_{\ast}\ZZ/\ell)=0\quad\text{\rm if}\quad
+p>d{\quoi}.
+$$
+
+One has an exact sequence
+\begin{equation*}
+0\longrightarrow \ZZ/\ell\longrightarrow
+i_{\ast}(\ZZ/\ell)_{U}\longrightarrow C\longrightarrow 0\tag{7.6}
+\end{equation*}\etiquette[7.6]{XIX.eq7.6}
+where $\delta(C)<d$. It therefore suffices (again by induction) to prove
+that
+\begin{equation*}
+H^{p}(\Spec B[y/x],\ZZ/\ell)=0\quad\text{\rm if}\quad
+p>d{\quoi}.\tag{7.7}
+\end{equation*}\etiquette[7.7]{XIX.eq7.7}
+
+Now the open immersion $\Spec B[y/x]\xrightarrow{j}Z$ is obtained by
+removing from $Z$ the closed subset $C$ ``at infinity'', and
+is identified, in the other open subset $\Spec B[x/y]$ of $Z$, with the open subset % source misprint: "l'ouvert" (open subset) although $C=V(x/y)$ is closed (the closed subset, or its open complement, is meant)
+$C=V(x/y)$. The $R^{q}j_{\ast}\ZZ/\ell$ are concentrated on
+$C$, and the morphism $C\rightarrow \Spec B$ is a closed
+immersion. Consequently, one has $H^{p}(Z,R^{q}j_{\ast}\ZZ/\ell)=0$
+if $p$ and $q>0$. Since the closed fiber of $Z\rightarrow \Spec B$ is
+of dimension 1 and this morphism is proper, \hyperrefext[XII][XII.cor5.3]{5.3} bis implies
+that $H^{p}(Z,j_{\ast}\ZZ/\ell)=0$ if $p>2$. The spectral sequence
+$$
+E^{pq}_{2}=H^{p}(Z,R^{q}j_{\ast}\ZZ/\ell)\Longrightarrow
+H^{p+q}(\Spec B[y/x],\ZZ\ell)
+$$
+% source misprint: $\ZZ\ell$ (slash missing) for $\ZZ/\ell$ in the display above
+therefore gives isomorphisms
+$$
+H^{q}(\Spec B[y/x],\ZZ/\ell)\simeq
+H^{0}(Z,R^{q}j_{\ast}\ZZ/\ell)\simeq
+(R^{q}j_{\ast}\ZZ/\ell)_{P}
+$$
+if\pageoriginale $q>2$, where $P$ is the point ``at infinity'' of
+$Z$. These fibers are none other (VIII 5) than
+$$
+(R^{q}j_{\ast}\ZZ/\ell)_{P}\simeq H^{q}(\Spec
+B_{1}[y/x],j_{\ast}\ZZ/\ell){\quoi}.
+$$
+
+By \eqhyperref[XIX.eq7.7]{7.7}, it therefore suffices to prove that these last groups are
+zero if $q>d$ $(\geq 2)$. There is an exact sequence analogous to \eqhyperref[XIX.eq7.6]{7.6} which,
+together with the induction hypothesis, shows that it suffices that
+$$
+H^{q}(\Spec B_{1}[y/x],\ZZ/\ell)=0\quad\mbox{\rm if}\quad
+q>d{\quoi},
+$$
+whence the lemma.
+
+\medskip
+\noindent
+\emph{Proof of} \hyperref[XIX.lem7.5]{7.5} (i).
+
+Consider the closed set $C=V(x/y)$ of $\Spec B[x/y]$, with the
+induced reduced structure. One sees immediately that the closed
+immersion of $C$ into $\Spec B$ induced by the morphism $Z\rightarrow
+\Spec B$ identifies $C$ with the closed subscheme $X=\bigcup X_{i}$ of
+$\Spec B$. Since
+\begin{align*}
+D(x) &= \sum r_{i}X_{i}\\
+D(y) &= \sum (r_{i}-1)X_{i}+\Gamma{\quoi},
+\end{align*}
+the element $x/y$ generates the ideal $\mathfrak{J}(X_{i})$ locally at the
+generic point of $X_{i}$, where the local ring is a discrete
+valuation ring because $B$ is normal. Consequently, the
+morphism $\Spec B[x/y]\rightarrow \Spec B$ is an isomorphism in a
+neighborhood of such a point, and the element $x/y$ vanishes to order 1
+on each of the irreducible\pageoriginale components $C_{i}$
+(corresponding to $X_{i}$) of $C$.
+
+Since the closed set $C$ lifts to $\Spec B_{1}$, this remains
+true if one replaces the ring $B[x/y]$ by $B_{1}$, hence
+$B_{1}/(x/y)$ is a \emph{complete} ring which is a formally separable
+$k$-algebra.
+
+To prove \hyperref[XIX.lem7.5]{7.5} (i), one can first apply \hyperref[XIX.cor4.3]{4.3},
+which allows one to
+replace $B_{1}$ by its completion $\hat{B}_{1}$, which does not affect
+the ring $B_{1}/(x/y)$. By \eqhyperref[XIX.eq7.2]{7.2}, one can moreover replace
+$\hat{B}_{1}$ by its normalization $\bar{B}_{1}$. Since $B_{1}$ (hence
+$\hat{B}_{1}$) is already regular at the generic points of the $C_{i}$, the
+morphism $\Spec \bar{B}_{1}\rightarrow \Spec \hat{B}_{1}$ is an
+isomorphism at these points, hence $\bar{B}_{1}/(x/y)$ is still a
+formally separable $k$-algebra. One is thus reduced to the special
+case \hyperref[XIX.lem6.7]{6.7} (ii), whence the result.
+
+\medskip
+\noindent
+\emph{Proof of} \hyperref[XIX.lem7.5]{7.5} (ii).
+
+Choose the point $Q$ of the closed fiber of $\Spec
+B[y/x]\rightarrow \Spec B$. The strict localization $A_{Q}$ can be written as a
+limit
+$$
+A_{Q}=\varinjlim A
+$$
+where $A$ runs through a filtered category of rings étale and of finite
+type over $B[y/x]$. Let $U_{A}$ be the affine open subset of $\Spec A$,
+the inverse image of $U$. Since $x$ is invertible on $U_{A}$, the
+morphism $U_{A}\rightarrow \Spec B$ is étale, and $U_{A}$ is
+normal. Consequently, if one denotes by $C$ the normalization of $B$
+in the field $R(A)$ of rational functions on $A$, one has an
+open immersion
+$$
+U_{A}\longrightarrow \Spec C{\quoi}.
+$$
+It\pageoriginale suffices (VII 5.7) to prove that for each $A$,
+the image of $H^{q}(U_{A},\ZZ/\ell)$ in
+$H^{q}(U_{Q},\ZZ/\ell)$ is zero if $q>d$. Since $x$ is
+invertible on $U_{Q}$, the morphism $U_{Q}\rightarrow \Spec A$
+factors through $\Spec A[1/f]$, if $f\in B$ is an arbitrary element
+such that $f$ is divisible by $x$ in $B[y/x]$ and
+$f/x$ does not vanish at the point $Q$. It thus suffices to prove that
+for such a suitable $f$, one has
+$$
+H^{q}(U_{A,f},\ZZ/\ell)=0\quad\text{\rm if}\quad a>d{\quoi},
+$$
+% source misprint: $a>d$ for $q>d$ in the display above
+where $U_{A,f}=U_{A}-V(f)$ is the affine open subset of $\Spec A[1/f]$, which is
+also an affine open subset of $\Spec C$.
+
+Let $c\in k$ be an element such that $y/x+c$ does not vanish at $Q$, and
+let $J$ be the ideal in $B$ of the closed set $\Gamma\cap X$. Then if
+\begin{equation*}
+f\equiv y+cx(\text{\rm mod }J^{N})\quad N>0{\quoi},\tag{7.8}
+\end{equation*}\etiquette[7.8]{XIX.eq7.8}
+the element $f$ satisfies the condition above: Indeed, one sees
+immediately that in $\Spec B[y/x]$ one has $V(J)=V(x)$. Hence \eqhyperref[XIX.eq7.8]{7.8}
+does imply that $f$ is divisible by $x$, whence
+$$
+f/x\equiv y/x+c(\text{\rm mod }J){\quoi}.
+$$
+Since $J$ vanishes at $Q$, and $y/x+c$ is not zero at $Q$, this
+proves our assertion.
+
+Now $\Gamma\cap X$ is a closed subset of $\Spec B$ of codimension
+2. Consequently, one can choose an $f$ satisfying \eqhyperref[XIX.eq7.8]{7.8},
+call it $z$, such that $V(z)\cap V(y)$ is also of
+codimension\pageoriginale 2. Choose also elements
+$x_{3},\ldots,x_{d}$ such that $y$, $z$, $x_{3},\ldots,x_{d}$ is a
+system of parameters of the ring $B$. Then $B$, hence $C$ also, is
+a finite $k[[y,z,x_{3},\ldots,x_{d}]]$-algebra.
+
+Let $C^{0}$ be the normalization of $k[[y,z,x_{3},\ldots,x_{d}]]$ in the
+separable closure of $k$ $((y,z,x))$ in the field of rational
+functions $R(C)$, so that $C$ is a radicial extension of
+$C^{0}$, and $C^{0}$ is a generically étale extension of $k$
+$((y,z,x))$ (where $x=x_{3},\ldots,x_{d}$).
+
+Choose a linear combination
+$$
+f=az+by\quad (a,b\in k){\quoi},
+$$
+such that the morphism
+$$
+\Spec C^{0}\longrightarrow \Spec k[[z,y,x]]
+$$
+is étale over the generic point of $V(f)$, and such that $f/x$ does not
+vanish at $Q$ in $\Spec B[y/x]$. It suffices to prove that
+$$
+H^{q}(U_{A,f},\ZZ/\ell)=0\quad\text{\rm if}\quad q>d{\quoi},
+$$
+hence (VIII 1.1) to prove that
+$$
+H^{q}(U^{0}_{A,f},\ZZ/\ell)=0\quad\text{\rm if}\quad
+q>d{\quoi},
+$$
+where $U^{0}_{A,f}$ is the open subset of $\Spec C^{0}$ corresponding to
+the open subset $U_{A,f}$ of $\Spec C$, which is an affine open subset, as one
+sees by descent (\EGA IV 2.7.1 (xiii)). But by construction,
+the element $f$ of $C^{0}$ is invertible on $U^{0}_{A,f}$, and
+$C^{0}/(f)$ is a formally separable $k$-algebra. One is therefore
+in the situation of \hyperref[XIX.lem6.7]{6.7} (ii), which completes
+the proof of \hyperref[XIX.lem7.5]{7.5} (ii), hence of \hyperref[XIX.thm6.1]{6.1}.
+
+\begin{thebibliography}{99}
+\bibitem{1} \textsc{Abhyankar}, S.\pageoriginale Local uniformization on
+algebraic surfaces over ground fields of characteristic $p\neq
+0$. Annals of Math. vol. 63 (1963), and Resolution of singularities of % source misprint: (1963) for (1956)
+embedded algebraic surfaces, Academic Press (1966).
+
+\bibitem{2} \textsc{Abhyankar}, S. Resolution of singularities of
+arithmetical surfaces. Arithmetical Algebraic Geometry, New York
+(1966).
+
+\bibitem{3} \textsc{Artin}, M. Etale coverings of schemes over hensel
+rings, Amer, Journal Math. vol 88 no.~4 p 915-934 % source misprint: "Amer," for "Amer."
+(1966).
+
+\bibitem{4} \textsc{Hironaka}, H. Resolution of singularities of an
+algebraic variety over a field of characteristic zero I, II. Annals of
+Math. vol. 79, no.~1, 2 (1964).
+
+\bibitem{5} \textsc{Weierstrass}, K. Einige auf die analytischen
+Functionen mehrerer Veränderlichen sich beziehende
+Sätze. Mathematische Werke von K. Weierstrass, Bd 2, Berlin (1895).
+
+\bibitem{6} \textsc{Bourbaki}, N. Algèbre commutative, Chap. 3.
+\end{thebibliography}

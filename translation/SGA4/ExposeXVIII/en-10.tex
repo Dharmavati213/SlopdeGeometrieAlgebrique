@@ -1,0 +1,301 @@
+\subsection{Poincaré duality}\etiquette[3.2]{XVIII.subsec3.2}
+
+\subsubsection{}\etiquette[3.2.1]{XVIII.subsubsec3.2.1}
+Let $f$ be a flat compactifiable morphism purely of relative
+dimension $d$ (or, more generally, satisfying condition
+$(\ast)_{d}$ of \hyperref[XVIII.thm2.9]{2.9}):
+$$
+\xymatrix@C=2cm@R=1.5cm@M=.2cm{
+X \ar@{^{(}->}[r]^{j} \ar[d]_{f}& \bar{X}\ar[ld]_{\bar{f}} &\\
+S &.
+}
+$$
+Let $n$ be an integer $\geq 1$ invertible on $S$ and suppose $S$ ringed
+by a sheaf of rings $\mathcal{A}$ such that
+$n\mathcal{A}=0$. By \hyperref[XVIII.exem3.1.18]{3.1.18}, the functor
+$Rf^{!}:D^{+}(S,\mathcal{A})\rightarrow D^{+}(X,\mathcal{A})$ can be
+computed by the procedure of \hyperref[XVIII.subsubsec3.1.16]{3.1.16}, for $K$ given
+by \eqhyperref[XVIII.eq3.1.18.1]{3.1.18.1}.
+
+Let $K'$ be the functor of type (\hyperref[XVIII.par3.1.19.1]{3.1.19.1}) which associates with
+$(U,V,\varphi)\in \Ob \Gamma(f)$ the complex of sheaves
+$\ZZ/n(-d)[-2d]$
+on $V$, reduced to $\ZZ/n(-d)$ placed in degree $2d$, and let $K''$ be
+the corresponding object of type (\hyperref[XVIII.par3.1.16.1]{3.1.16.1})
+\eqhyperref[XVIII.eq3.1.19.2]{3.1.19.2}, relative to $f:\Gamma(f)\rightarrow S$.
+
+One can regard $K$ and $K''$ as objects
+\hyperref[XVIII.par3.1.16.1]{3.1.16.1} relative to
+$\Gamma(f)\rightarrow S$. Moreover, for every $(U,V,\varphi)\in \Ob
+\Gamma(f)$, the trace morphism \hyperref[XVIII.thm2.9]{2.9} defines a morphism
+of sheaves on $V$
+$$
+\Tr:R^{2d}\varphi_{!}\ZZ/n\longrightarrow
+\ZZ/n(-d){\quoi},
+$$
+whence, denoting by $j$ the morphism from $V$ to $S$, a morphism of
+functors
+\begin{gather*}
+K(U)=\bar{f}_{\ast}\tau_{\leq
+2d}C^{\ast}_{\ell}\ZZ/n_{U}\longrightarrow
+ℋ^{2d}(K(U))[-2d]\simeq\tag{3.2.1.1}\\
+R^{2d}f_{!}(\ZZ/n)_{U}\simeq j_{!}R^{2d}\varphi ! \ZZ/n % source misprint: "\varphi !" for \varphi_{!}
+\xrightarrow{\Tr_{\varphi}} j_{!}
+\ZZ/N(-d)=K''(U,V,\varphi)){\quoi}. % source misprint: \ZZ/N for \ZZ/n, and an unmatched closing parenthesis
+\end{gather*}\etiquette[3.2.1.1]{XVIII.eq3.2.1.1}
+
+A\pageoriginale twisted form of \hyperref[XVIII.exem3.1.20]{3.1.20} shows that
+$$
+{RK''}^{!}=Rf^{\ast}(d)[2d]{\quoi}.
+$$
+By \hyperref[XVIII.subsubsec3.1.16]{3.1.16}, one therefore has a composite morphism
+\begin{equation*}
+t_{f}:Rf^{\ast}(d)[2d]\simeq {RK''}^{!}\longrightarrow Rk^{!}\simeq % source misprint: Rk^{!}, presumably for RK^{!}
+Rf^{!}{\quoi}.\tag{3.2.1.2}
+\end{equation*}\etiquette[3.2.1.2]{XVIII.eq3.2.1.2}
+
+\begin{enonce*}[remark]{Remark 3.2.2}\etiquette[3.2.2]{XVIII.rem3.2.2}
+If the functor $Rf^{!}$ is of finite cohomological dimension, then
+$t_f$ is still defined as a morphism between functors from
+$D(S,\mathcal{A})$ to $D(X,f^{\ast}\mathcal{A})$, (definition in
+\hyperref[XVIII.rem3.1.5]{3.1.5}).
+\end{enonce*}
+
+There is another method for constructing an arrow \eqhyperref[XVIII.eq3.2.1.2]{3.2.1.2},
+by adjunction starting from \eqhyperref[XVIII.eq2.13.2]{2.13.2}
+$$
+\Tr:Rf_{!}(f^{\ast}L(d)[2d])\longrightarrow L{\quoi}.
+$$
+These two arrows coincide:
+
+\begin{enonce*}{Lemma 3.2.3}\etiquette[3.2.3]{XVIII.lem3.2.3}
+For $L\in \Ob D^{+}(S,\mathcal{A})$ (\resp $D(S,\mathcal{A})$ \emph{if
+the functor $Rf^{!}$ is of finite cohomological dimension}), the
+diagram
+$$
+\xymatrix@C=2.5cm@R=1.75cm{
+Rf_!(f^{\ast}L(d)[2d]) \ar[d]^{\Tr_f} \ar[r]^{Rf_!(t_f)}  & Rf_!
+Rf^{!}L \ar[d]^{\txt{\rm adjunction}}\\
+L                              \ar@{=}[r] & L
+}
+$$
+is commutative.
+\end{enonce*}
+
+Let us first give a variant of the definition of $t_f$, in terms
+of the functor $f^!_\bigdot$ \eqhyperref[XVIII.eq3.1.4.10]{3.1.4.10}.
+Let $U\in \Ob X_{\text{\rm et}}$,
+$V\in \Ob S_{\text{\rm et}}$ and $\varphi\in \Hom_{f}(U,V)$. By
+definition,
+$$
+f^{!}_{\bigdot}(L)(U)=\Hom(f^{\bigdot}_{!}\mathcal{A}_{U},L){\quoi}\;;
+$$
+the trace morphism defines a morphism
+$$
+\Tr_{f}:f^{\bigdot}_{!}\mathcal{A}_{U}\longrightarrow
+\mathcal{A}_{V}(-d)[-2d]
+$$
+which transposes to
+$$
+t_{\varphi}:f^{!}_{\bigdot}(L)(U)\longleftarrow L(d)[2d](V){\quoi}.
+$$
+The\pageoriginale morphisms $t_{\varphi}$ define a morphism
+$$
+t_{f}:f^{\ast}L(d)[2d]\longrightarrow f^{!}_{\bigdot}L
+$$
+and we leave to the reader the task of verifying that, in the derived
+category, it coincides with \eqhyperref[XVIII.eq3.2.1.2]{3.2.1.2}. This description shows that the following
+diagrams are commutative at the level of complexes, for $L$ a
+complex of Modules:
+$$
+\xymatrix@R=1.25cm{
+\Hom^{\bigdot}(\Aa_V,L) \ar[r] \ar[d]^{\Tr_f}& \Hom^{\bigdot}(f^{\ast}\Aa_V(d) [2d], f^{\ast}
+L(d) [2d])\ar[d]^{t_f}\\
+\Hom(f^{\bigdot}_!f^{\ast}\Aa_V(d)[2d],L) \ar@{-}[r]^{\sim}& \Hom^{\bigdot}(f^{\ast}\Aa_V(d)[2d], f^{!}_{\bigdot}L).
+}
+$$
+By functoriality of the arrows of this diagram in $\mathcal{A}_{V}$, one
+deduces that for every sheaf, or every complex of sheaves $K$, the
+following diagram is commutative:
+$$
+\xymatrix{
+\Hom^{\bigdot}(K,L) \ar[r] \ar[d]^{\Tr_f}& \Hom^{\bigdot}(f^{\ast}K(d)[2d],
+f^{\ast}L(d)[2d]) \ar[d]\\
+\Hom^{\bigdot}(f^{\bigdot}_!f^{\ast}K(d)[2d],L) \ar@{<->}[r]^{\sim} &\Hom^{\bigdot}(f^{\ast}K(d)[2d], f^{!}_{\bigdot}L).
+}
+$$
+Taking $K=L$ and $\Id:L\rightarrow L$, one finds \hyperref[XVIII.lem3.2.3]{3.2.3}
+at the level of complexes.
+
+I would be grateful to anyone who has understood this
+proof to explain it to me.
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[3.2.4]{XVIII.subsubsec3.2.4}
+One deduces immediately from this lemma and from the definition
+(\hyperref[XVIII.subsubsec3.1.13]{3.1.13}) of the
+composition isomorphisms by adjunction that if $f$ is the composite
+of two flat compactifiable morphisms of finite presentation,
+purely of relative dimension $d_{1}$ and $d_{2}:f=gh$, and if
+$d=d_{1}+d_{2}$, then the diagram
+$$
+\xymatrix{
+h^{\ast}(g^{\ast}L(d_2)[2d_2])(d_1)[2d_1]) % source misprint: unbalanced parentheses
+\ar@{-}[r]^(.6){\sim}
+\ar[d]^{t_h\ast t_g}&(gh)^{\ast}L(d)[2d] \ar[d]^{t_{gh}}\\
+Rh^{!} \; Rg^{!} \; L  \ar@{-}[r]^{\sim}&  R(gh)^{!}L
+}
+$$
+is\pageoriginale commutative.
+
+\begin{enonce*}{Theorem 3.2.5}[Poincaré duality]%
+\etiquette[3.2.5]{XVIII.thm3.2.5}
+Let $f:X\rightarrow S$ be a smooth compactifiable
+morphism \emph{($S$ is therefore quasi-compact
+quasi-separated (sic))}, $d$ the locally constant function on $X$
+``relative dimension of $f$'', $n\geq 1$ an integer invertible on
+$S$, and $\mathcal{A}$ a sheaf of rings on $S$ satisfying
+$n\mathcal{A}=0$. Then the functor
+$$
+Rf_{!}:D(X,f^{\ast}\mathcal{A})\longrightarrow D(S,\mathcal{A})
+$$
+admits as right adjoint the functor from $D(S,\mathcal{A})$ to
+$D(X,f^{\ast}\mathcal{A})$:
+$$
+K\longmapsto f^{\ast}K(d)[2d]
+$$
+with the morphism \eqhyperref[XVIII.eq2.13.2]{2.13.2}
+$$
+\Tr_{f}:Rf_{!}f^{\ast}K(d)[2d]\longrightarrow K
+$$
+as adjunction arrow:
+$$
+\Hom(K,f^{\ast}L(d)[2d])\xrightarrow{\sim} \Hom(Rf_{!}K,L){\quoi}.
+$$
+\end{enonce*}
+
+\noindent
+\emph{Proof}. One reduces to the case $d$ constant. By the
+description \hyperref[XVIII.subsubsec3.2.1]{3.2.1} of the arrow $t_{f}$
+\eqhyperref[XVIII.eq3.2.1.2]{3.2.1.2}, theorem \hyperref[XVIII.thm2.14]{2.14},
+together with criterion \hyperref[XVIII.prop3.1.17]{3.1.17} (iii), implies that the arrow $t_{f}$ is an
+isomorphism (for $L\in D^{+}(S,\mathcal{A})$)
+$$
+t_{f}:f^{\ast}L(d)[2d]\xrightarrow{\sim} Rf^{!}L{\quoi}.
+$$
+
+In particular, the functor $Rf^{!}$ is of finite cohomological
+dimension, hence is defined on the whole derived category. The morphism
+$t_{f}$ remains an isomorphism for $L\in D(S,\mathcal{A})$\nde{More
+precisely, the fact
+that $Rf^!$ is of finite cohomological dimension makes it possible to show that one
+can define the functor $Rf^!$ on the whole derived category
+in such a way
+that, for a complex $I^\bigdot$ of injective sheaves, $Rf^!I^\bigdot$
+is the simple complex associated with the double complex $f^!_\bigdot I^\bigdot$.
+Consequently, for every $n\in\ZZ$, the morphism induced at the level of the
+$n$-th cohomology sheaf by $t_f$ evaluated on $I^\bigdot$
+is identified with the same morphism for a stupid truncation $I^{\geq k}$ for
+$k$ small enough, which makes it possible to conclude.}.
+
+By\pageoriginale definition, $Rf^{!}$ is the right adjoint of the
+functor $Rf_{!}$; by \hyperref[XVIII.lem3.2.3]{3.2.3}, the adjunction
+arrow from $Rf_{!}Rf^{!}K$ to $K$ is identified,
+via $t_{f}$, with $\Tr_{f}$, and this
+completes the proof of \hyperref[XVIII.thm3.2.5]{3.2.5}.
+
+Henceforth one will identify, by means of $t_{f}$, the functors
+$f^{\ast}L(d)[2d]$ and $Rf^{!}L$.
+
+\setcounter{subsubsection}{5}
+\subsubsection{}\etiquette[3.2.6]{XVIII.subsubsec3.2.6}
+Let $S$ be the spectrum of an algebraically closed field, $k$, $X$ a
+scheme compactifiable and smooth over $k$ purely of relative dimension
+$d$, $n$ an integer invertible in $k$ and $F$ a locally constant
+constructible sheaf of $\ZZ/n$-modules, \ie a ``coefficient system'' killed by $n$. Denoting by
+${}^\vee$ a $\ZZ/n$-dual, one has
+$$
+R\Hhom(F,\ZZ/n)=F^{\vee}\quad\text{\rm (in degree 0)}{\quoi}.
+$$
+This formula follows from the fact that $\ZZ/n$ is an
+injective $\ZZ/n$-module. The isomorphism 3.2.5.1, or rather % source misprint: 3.2.5.1 is not a numbered formula (the adjunction isomorphism of 3.2.5 is meant)
+the isomorphism deduced from it
+$$
+R\Gamma\;R\Hhom(F,\ZZ/n(d)[2d])\xrightarrow{\sim}
+R\Hom(R\Gamma_{c}(F),\ZZ/n){\quoi},
+$$
+is therefore written here
+\begin{equation*}
+R\Gamma (F^{\vee}(d)[2d])\xrightarrow{\sim} R\Hom
+(R\Gamma_{c}(F),\ZZ/n){\quoi}.\tag{3.2.6.1}
+\end{equation*}\etiquette[3.2.6.1]{XVIII.eq3.2.6.1}%
+Passing to cohomology groups, and using again that
+$\ZZ/n$ is an injective $\ZZ/n$-module, this gives
+\begin{equation*}
+H^{2d-i}(X,F^{\vee}(d))\xrightarrow{\sim}H^{i}_{c}(X,F)^{\vee}{\quoi},\tag{3.2.6.2}
+\end{equation*}\etiquette[3.2.6.2]{XVIII.eq3.2.6.2}%
+which is the usual form of Poincaré duality.
+
+\begin{thebibliography}{99}\pageoriginale%
+
+\bibitem{0} J. \textsc{Ayoub}, Les six opérations de Grothendieck et le
+formalisme des cycles évanescents dans le monde motivique. I,
+Astérisque 314 (2007).
+
+\bibitem{0bis} B. \textsc{Conrad}, A modern proof of Chevalley's theorem on
+algebraic groups, Journal of the Ramanujan Mathematical Society 17 (2002),
+p.~1--18.
+
+\bibitem{0ter} D. \textsc{Ferrand}, On the non additivity of the trace
+in derived categories, \url{http://arxiv.org/abs/math/0506589}
+
+\bibitem{1} J. \textsc{Giraud}, Cohomologie non abélienne. Columbia
+  university.
+
+\bibitem{2} A. \textsc{Grothendieck}, Le groupe de Brauer
+  III. in: dix exposés sur
+la cohomologie des schémas. North Holl. Publ. Co.
+
+\bibitem{2bis} A. \textsc{Grothendieck}, Technique de descente et théorème
+d'existence en géométrie algébrique. VI. Les schémas de Picard : propriétés
+générales, Séminaire Bourbaki 1961-1962, exposé no.~236,
+pages 221-243.
+
+\bibitem{3} L. \textsc{Illusie}, Complexe cotangent et déformations II.
+Lecture notes in math. 283. Springer Verlag.
+
+\bibitem{3bis} F. \textsc{Knudsen}, D. \textsc{Mumford}, The
+projectivity of the moduli space of stable curves. I: Preliminaries on
+``det'' and ``Div'', Mathematica Scandinavica 39 (1976), p.~19--55.
+
+\bibitem{3ter} U. \textsc{Köpf},
+Über eigentliche Familien algebraischer Varietäten
+über affinoiden Räumen, Schriftenreihe des Mathematischen Instituts
+der Universität Münster. 2. Serie, Heft 7 (1974).
+
+\bibitem{4} D. \textsc{Mumford}, Geometric invariant
+  theory. Springer-Verlag 1965.
+
+\bibitem{4bis} F. \textsc{Orgogozo}, Isomotifs de dimension inférieure ou
+égale à un, Manuscripta Mathematica 115 (2004), p.~339--360.
+
+\bibitem{5} M. \textsc{Raynaud}, Faisceaux amples sur les schémas
+  en groupes et les espaces homogènes. Lecture notes in math. 119. Springer Verlag.
+
+\bibitem{5bis} M. \textsc{Raynaud}, Géométrie analytique rigide d'après
+Tate, Kiehl. Mémoires de la Société Mathématique de France, vol.~39--40
+(1974), p.~319--327.
+
+\bibitem{6} J.P. \textsc{Serre}, Groupes algébriques et corps de
+classe. Publ. Inst. Math. Nancago. Hermann 1959.
+
+\bibitem{7} J.L. \textsc{Verdier}, Dualité dans la cohomologie des espaces
+localement compacts. Sém. Bourbaki 300. Nov. 1965.
+
+\bibitem{8} J.L. \textsc{Verdier}, A duality theorem in the etale
+  cohomology of schemes. Woods-hole seminar on alg. geometry. July 1964.
+
+\bibitem{9} Catégories dérivées, by J.L. \textsc{Verdier}. Notes
+mimeographed by the IHÉS.
+
+\end{thebibliography}

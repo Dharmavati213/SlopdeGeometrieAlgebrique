@@ -1,0 +1,571 @@
+\subsection{}\etiquette[6.6]{IV.subsec6.6}
+Let
+$$
+f:E\longrightarrow E'
+$$
+be a morphism of $𝒰$-topoi; one deduces from it a
+canonical functor
+$$
+\Ppoint(f)=(p\longmapsto f\circ p):\Ppoint(E)\longrightarrow
+\Point(E'){\quoi}. % source misprint: \Point(E') (plain) for \Ppoint(E') (bold), as printed
+$$
+When one has two composable morphisms of topoi
+$$
+E\xrightarrow{f} E'\xrightarrow{g} E'{\quoi}, % source misprint: target of g printed E' for E''
+$$
+one\pageoriginale verifies trivially that one has
+$$
+\Ppoint(gf)=\Ppoint(g)\circ\Ppoint(f):\Ppoint(E)\longrightarrow
+\Ppoint(E')\longrightarrow \Ppoint(E''){\quoi}.
+$$
+This therefore makes precise the functorial dependence (without abuse of language
+for once) of $\Ppoint(E)$ on the topos $E$: if
+$𝒱$ is a universe such that $𝒰\in𝒱$, one
+finds a (genuine!) functor
+$$
+\Ppoint:(𝒱\text{-}𝒰\text{-}\text{top})\longrightarrow
+(𝒱\text{-}\cat)
+$$
+from the category of $𝒰$-topoi which are elements of
+$𝒱$ into the category of categories which are elements of
+$𝒱$.
+
+\subsection{}\etiquette[6.7]{IV.subsec6.7}
+Let $E$ be a $𝒰$-topos. Then every object $F$ of $E$ defines
+a contravariant functor
+$$
+p\longmapsto F_p=p^{*}(F):\Ppoint(E)^{\circ}\longrightarrow
+(𝒰\text{-}\Ens){\quoi},
+$$
+whence, for variable $F$, a canonical functor
+\begin{equation*}
+E\longrightarrow
+\Ppoint(E)^{\widehat{\phantom{,}}}=\Hhom(\Ppoint(E)^{\circ},
+(𝒰\text{-}\Ens)){\quoi},\tag{6.7.1}
+\end{equation*}\etiquette[6.7.1]{IV.eq6.7.1}
+which by definition (\hyperref[IV.prop6.5]{6.5}) is faithful if and only if
+$E$ has enough points. (The functor \eqhyperref[IV.eq6.7.1]{6.7.1} has
+a certain formal analogy with a
+Fourier transform\ldots)
+
+Let $X$ be an object of $E$, which therefore defines a presheaf
+$\widehat{X}$ on
+$$
+C=\Ppoint(E){\quoi}.
+$$
+We can therefore define the category
+$$
+C_{/\widehat{X}}=\Ppoint(E)_{/\widehat{X}}
+$$
+of morphisms $p\rightarrow \widehat{X}$ in the category
+$\widehat{C}$ of presheaves on $C$, \ie the category of pairs
+$(p,\xi)$, where $p$ is a point of $E$ and $\xi$ an element of
+$\widehat{X}(p)=X_p$, the fiber of $X$ at $p$. This being so, I say
+that \emph{one has a canonical equivalence of categories}
+\begin{equation*}
+C'=\Ppoint(E_{/X})\xrightarrow{\approx}C_{/\widehat{X}}\quav \mbox{
+where }\quad C=\Ppoint(E){\quoi},\tag{6.7.2}
+\end{equation*}\etiquette[6.7.2]{IV.eq6.7.2}
+whose\pageoriginale composite with the inclusion functor
+$C_{/\widehat{X}}\rightarrow C$ is none other than the functor
+$$
+\Ppoint(j_X):C'=\Ppoint(E_{/X})\longrightarrow C=\Ppoint(E)
+$$
+deduced by functoriality (\hyperref[IV.subsec6.6]{6.6}) from the
+localization morphism \eqhyperref[IV.eq5.2.1]{5.2.1}
+$$
+j_X:E_{/X}\longrightarrow E{\quoi}.
+$$
+This is simply the special case of \hyperref[IV.prop5.12]{5.12} obtained by
+taking $E'=P=(Ens)$.
+
+\begin{enonce*}{Corollary 6.7.3}\etiquette[6.7.3]{IV.cor6.7.3}
+Let $E$ be a topos. If $E$ has enough points, the same is
+true of every induced topos $E_{/X}$ $(X\in \ob E)$. Conversely. if % source misprint: period for comma after "Inversement", as printed
+$(X_i)_{i\in I}$ is a family of objects of $E$ which covers the
+final object, such that for every $i\in I$, $E_{/X_i}$ has enough
+points, then $E$ has enough points.
+\end{enonce*}
+
+For the first assertion, let $f:X'\rightarrow X''$ be a morphism
+in $E_{/X}$ which is not an isomorphism; let us prove that there exists
+a point $q$ of $E_{/X}$ such that $f_q$ is not an isomorphism.
+As $E$ has enough points, there exists a point $p$ of $E$ such that
+$f_p:X'_p\rightarrow X''_p$ is not an isomorphism. This
+implies that there exists a $q\in X_p$ such that the morphism induced by
+$f_p$ on the fibers $X'_q$, $X''_q$ of $X'_p$, $X''_p$ over $X_p$
+at $q$ is not an isomorphism. But by virtue of the equivalence
+\eqhyperref[IV.eq6.7.2]{6.7.2}, $q$ can be identified with a point of $E_{/X}$, and
+the map $X'_q\rightarrow X''_q$ that we have just considered is none
+other than the map on the fibers at $q$ induced by
+$f:X'\rightarrow X''$, whence the conclusion.
+
+Conversely, suppose that the $X_i$ cover the final object of $E$,
+and that the $E_{/X_i}$ have enough points; let us prove that the same
+is true of $E$. Let\pageoriginale $f:X'\rightarrow X''$ be a
+morphism in $E$ which is not an isomorphism. There therefore exists an
+$i\in I$ such that $f_i:X'_i\rightarrow X''_i$ is not an
+isomorphism, where the index $i$ indicates the restriction to $X_i$. There
+therefore exists a point $p_i$ of $E_{/X_i}$ such that
+$f_{ip_i}:X'_{ip_i}\rightarrow X''_{ip_i}$ is not an
+isomorphism. Denoting by $p$ the image of $p_i$ in $E$ under the
+localization morphism $E_{/X_i}\rightarrow E$, this means that
+$X'_p\rightarrow X''_p$ is not an isomorphism, which proves that
+$E$ has enough points.
+
+\begin{enonce*}[remark]{Remark 6.7.4}\etiquette[6.7.4]{IV.rem6.7.4}
+The preceding argument shows that if $(p_{\alpha})$ is a
+conservative family of points of $E$, then the family of points of
+$E_{/X}$ which lie over one of the $p_{\alpha}$ (a family indexed
+by the sum set of the $E_{p_{\alpha}}$) is conservative. Likewise, % source misprint: $E_{p_{\alpha}}$ for $X_{p_{\alpha}}$
+if the $X_i$ cover the final object of $E$, and if for every
+$i\in I$, $P_i$ is a conservative set of points of $E_{/X_i}$,
+then the set of points of $E$ which are \emph{images} of the $p\in P_i$ under
+the localization morphisms $E_{/X_i}\rightarrow E$ ($(i\in I$ and % source misprint: doubled opening parenthesis "($(", as printed
+$p$ variable) is conservative.
+\end{enonce*}
+
+\setcounter{subsection}{7}
+\subsection{}\etiquette[6.8]{IV.subsec6.8}
+Let $E$ be a topos, $p$ a point of $E$. One calls \emph{neighborhood
+of the point $p$ of the topos $E$} a pair $(X,u)$, where $X\in \ob E$ and
+$u\in X_p$. By virtue of \eqhyperref[IV.eq6.7.2]{6.7.2}, one can also interpret $u$
+as a lifting of $p$ to a point of the induced topos $E_{/X}$.
+Introducing the fiber functor $\varphi_p$ associated with the point $p$, one
+can also interpret a neighborhood of the point $p$ as an object of
+the category $E_{/\varphi_p}$ (the full subcategory of
+$(E^\circ)^{\widehat{\phantom{,}}}_{/\varphi_p}$ formed by the objects
+whose source is in $E\subset \widehat{E}$). This last
+category, \ie the category of pairs $(X,u)$ as above,
+will fittingly be called the \emph{category of neighborhoods} of the
+point $p$ of the topos $E$; one also denotes it $\Vvois(p)$. As
+$\varphi_p$\pageoriginale is left exact and finite projective
+limits are representable in $E$, finite projective
+limits are representable in the category
+$\Vvois(p)$, and the canonical functor $\Vvois(p)\rightarrow E$
+commutes with them (\ref{I.subsubsec8.10.10}). A fortiori, the opposite category
+$\Vvois(p)^{\circ}$ is filtered. Moreover, it is clear
+(\hyperrefext[I][I.prop3.4]{3.4}) that one has a canonical isomorphism, functorial in
+$F\in \ob E$
+\begin{equation*}
+\varphi_p(F)=F_p\simeq
+\varinjlim_{\Vvois(p)^{\circ}}F(X){\quoi}.\tag{6.8.1}
+\end{equation*}\etiquette[6.8.1]{IV.eq6.8.1}
+In other words \emph{the ``fiber at the
+point $p$'' functor $\varphi_p$ is isomorphic to the filtered inductive limit of the
+functors represented in the topos $E$ by the neighborhoods of the point
+$p$ of $E$.} One even sees that \emph{the fiber functor is
+ind-representable} (\hyperrefext[I][I.sec8]{8}), which also means that it is
+representable by a pro-object $(X_i)_{i\in I}$ of $E$, where $I$ is
+a filtered ordered set such that $I\in𝒰$. Indeed, by
+virtue of \loccit, it amounts to the same thing to say that the category
+$\Vvois(p)$ admits a small cofinal full subcategory. Now let
+$C$ be a small generating full subcategory of $E$; I say that
+the full subcategory $C_{/\varphi_{p}}$ of
+$\Vvois(p)=E_{/\varphi_p}$, formed by the neighborhoods $(X,u)$ of $p$
+such that $X\in \ob C$ (a category which is obviously small), is
+cofinal in $\Vvois(p)$. Indeed, let $(X,u)$ be a neighborhood of
+$p$; one must find a neighborhood $(X',u')$ of $p$ over
+$(X,u)$, with $X'\in \ob C$. Now there exists a covering family
+$X'_i\rightarrow X$, with the $X'_i$ in $C$, from which it follows that the
+$X'_{ip}$ cover $X_p$, so there exist an $X'=X'_{i_{\circ}}$ and
+a $u'\in X'_p$ such that $(X',u')$ is over $(X,p)$, which % source misprint: $(X,p)$ for $(X,u)$
+is what we had asserted.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[6.8.2]{IV.subsubsec6.8.2}
+Let\pageoriginale $C$ be a $𝒰$-site, and $p$ a point of
+$C$, \ie a point of the topos $C^{\sim}$. Let us again denote, by abuse of
+notation, by $\varphi_p$ the ``restriction'' of the fiber functor
+$\varphi_p$ to $C$, \ie the composite $\varphi_p\circ \epsilon$; we
+shall also often write, for an object $X$ of $C$
+$$
+X_p=\varphi_p(X)=\epsilon(X)_p{\quoi}.
+$$
+One calls \emph{neighborhood of the point $p$ in the site $C$} a pair
+$(X,u)$, where $X\in \ob C$ and $u\in X_p=\varphi_p(X)$. These neighborhoods
+again form a category $C_{/\varphi_p}$, which one may denote
+$\Vvois_C(p)$. Let us show that \emph{the category $\Vvois_C(p)^{\circ}$
+is again filtered, that it admits a $𝒰$-small cofinal full
+subcategory, and that one has an isomorphism functorial
+in the sheaf $F$ on $C$:}
+\begin{equation*}
+F_p\simeq \varinjlim_{\Vvois_C(p)^{\circ}} F(X){\quoi}.\tag{6.8.3}
+\end{equation*}\etiquette[6.8.3]{IV.eq6.8.3}
+One first notes, taking up again the argument of \eqhyperref[IV.eq6.8.1]{6.8.1}, that if
+$C'$ is a full subcategory of $C$ which is topologically
+generating (II 3.0.1), then $\Vvois_{C'}(p)^{\circ}$ is cofinal
+in $\Vvois_C(p)^{\circ}$. Taking $C'\in 𝒰$-small, one is
+therefore reduced, in order to establish the assertion, to the case where $C\in𝒰$.
+In this case $\widehat{C}$ is a $𝒰$-topos, and one has an
+associated sheaf functor $\underline{a}:\widehat{C}\rightarrow
+C^{\sim}$, which makes it possible to construct on $\widehat{C}$ the composite
+fiber functor $\varphi_p\underline{a}$. Applying \eqhyperref[IV.eq6.8.1]{6.8.1} to the
+topos $\widehat{C}$ and to the generating
+full subcategory $C$ of
+the latter, one finds that the category
+$C_{/\varphi_p\underline{a}}^{\circ},$ which is manifestly isomorphic to
+$\Vvois_C(p)^{\circ}$, is filtered, and that one has an isomorphism
+functorial in the presheaf $P$ on $C$:
+$$
+\varphi_p\underline{a}(P)\simeq \varinjlim_X P(X){\quoi}.
+$$
+If $F$ is a sheaf on $C$, one has $F=\underline{a}F$, and applying
+the preceding isomorphism\pageoriginale to $F$ regarded as a
+presheaf, one obtains \eqhyperref[IV.eq6.8.3]{6.8.3}. At the same time,
+this argument
+establishes the more general formula
+\begin{equation*}
+(\underline{a}P)_p\simeq \varinjlim_{\Vvois_C(p)^{\circ}}
+P(X){\quoi},\tag{6.8.4}
+\end{equation*}\etiquette[6.8.4]{IV.eq6.8.4}
+an isomorphism functorial in the arbitrary presheaf $P$ on $C$, at
+least when $C$ is small. The general case follows from it, by
+introducing a universe $𝒱$ such that $C\in𝒱$, by
+regarding $\varphi_p$ on $C$ as a fiber functor with values
+in $(𝒱\text{-}\Ens)$, and using the compatibility of the
+formation of the associated presheaf with the enlargement of universes % source misprint: "préfaisceau associé" for "faisceau associé" (II 3.6 is about the associated sheaf)
+(\hyperrefext[II][II.prop3.6]{3.6}).
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[6.8.5]{IV.subsubsec6.8.5}
+We have associated with every point $p$ of the topos $C^{\sim}$ a pro-object of the
+$𝒰$-site $C$, defined by the canonical functor
+$\Vvois_C(p)\rightarrow C$, taking into account the fact that the category of
+neighborhoods of $p$ in $C$ is cofiltered and admits a small
+cofinal full subcategory. One verifies at once that for variable $p$,
+one thus obtains a functor
+\begin{equation*}
+\Ppoint(C^{\sim})\longrightarrow \Pro(C){\quoi}.\tag{6.8.5.1}
+\end{equation*}\etiquette[6.8.5.1]{IV.eq6.8.5.1}
+This functor is \emph{fully faithful.} Indeed, via the associated
+fiber functors, it is interpreted as a functor
+$\Fib(C)\rightarrow \Fib(C^{\sim})\rightarrow \Pro(C)^{\circ}$. The
+first functor is an equivalence by virtue of \hyperref[IV.prop4.9.4]{4.9.4}
+(recalled for fiber functors in \hyperref[IV.subsec6.3]{6.3}), and the
+second is fully faithful by the general sorites
+(\hyperrefext[I][I.sec8]{8}) of pro-objects.
+
+\subsubsection{}\etiquette[6.8.6]{IV.subsubsec6.8.6}
+Let us take the special case where $C$ is $𝒰$-small and endowed with
+the chaotic topology, so that $C=\widehat{C}$. I say that % source misprint: $C=\widehat{C}$ for $C^{\sim}=\widehat{C}$
+in this case the preceding functor is even an equivalence of
+categories
+\begin{equation*}
+\Ppoint(\widehat{C})\xrightarrow{\approx}\Pro(C){\quoi}.\tag{6.8.6.1}
+\end{equation*}\etiquette[6.8.6.1]{IV.eq6.8.6.1}
+Indeed,\pageoriginale it remains to prove that this functor is
+essentially surjective, which follows from the fact that the functors
+of the form $P\mapsto P(X)$ on $\widehat{C}$ are fiber
+functors, and from the obvious fact that every filtered inductive limit of
+fiber functors on a topos is again a fiber functor.
+
+Identifying $C$ with a full subcategory of $\Pro(C)$
+(\hyperrefext[I][I.sec8]{8}), the functor
+$$
+C\longrightarrow \Ppoint(\widehat{C})
+$$
+induced by a quasi-inverse functor of \eqhyperref[IV.eq6.8.6.1]{6.8.6.1} is manifestly
+isomorphic to the canonical functor already considered in
+\eqhyperref[IV.eq4.6.2.2]{4.6.2.2},
+of which the quasi-inverse under consideration can be regarded as the
+canonical extension (\hyperrefext[I][I.sec8]{8}), taking into account the fact that
+$\Ppoint(\widehat{C})$ is stable under small projective limits.
+
+\subsubsection{}\etiquette[6.8.7]{IV.subsubsec6.8.7}
+In general, let $(X_i)_{i\in I}$ be a pro-object of the
+$𝒰$-site $C$, whence on $C^{\sim}$ a functor
+\begin{equation*}
+\varphi(F)=\varinjlim_I F(X_i){\quoi},\tag{6.8.7.1}
+\end{equation*}\etiquette[6.8.7.1]{IV.eq6.8.7.1}
+and it is natural to ask, in view of (\hyperref[IV.subsubsec6.8.5]{6.8.5}),
+when this functor is a fiber functor. One finds that the
+following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The preceding functor $\varphi$ is a fiber functor on
+$C^{\sim}$.
+
+\item The ``restriction'' of $\varphi$ to $C$ is a fiber functor
+on the site $C$ (\hyperref[IV.subsec6.3]{6.3}).
+
+\item For every covering family $Y_{\alpha}\rightarrow Y$ of an
+object $Y$ of $C$, every $i_{\circ}\in I$ and every morphism
+$X_{i_{\circ}}\rightarrow Y$, there exist an $i\geq i_{\circ}$, an
+$\alpha$ and a morphism $X_i\rightarrow Y_{\alpha}$ making
+the following diagram commutative
+\[
+\xymatrix@C=2cm@R=1.25cm{
+X_i \ar[d] \ar[r]& Y_{\alpha} \ar[d]\\
+X_{{i}_{o}} \ar[r]     &  Y \quad . }
+\]
+
+In\pageoriginale fact, condition (iii) simply expresses the fact
+that $\varphi| C$ transforms covering families into covering
+families. The implications (i) $\Rightarrow$ (ii) $\Rightarrow$
+(iii) are trivial, and it remains to prove (iii) $\Rightarrow$ (i).
+As the functor $\varphi$ is manifestly left exact, it
+remains to prove (\hyperref[IV.prop4.9.4]{4.9.4}) that it transforms covering
+families $F_{\alpha}\rightarrow F$ in $C^{\sim}$ into covering
+families, \ie that for every $i_{\circ}$ and every $x_{\circ}\in
+F(X_{i_{\circ}})$, there exist an $i\geq i_{\circ}$, an $\alpha$ and a
+$y\in F_{\alpha}(X_i)$, such that $x_{\circ}$ and $y$ have the same image
+in $F(X_i)$. Now as $F_{\alpha}\rightarrow F$ is covering, there
+exists a covering family $Z_{\gamma}\rightarrow X_{i_{\circ}}$
+of $X_{i_{\circ}}$, such that for every $\gamma$ the inverse image of
+$x_{\circ}$ in $F(Z_{\gamma})$ lifts to an element of some
+$F_{\alpha}(Z_{\gamma})$. By hypothesis (iii), there exist an $i\geq
+i_{\circ}$ and an $X_{i_{\circ}}$-morphism $X_i\rightarrow
+Z_{\gamma}$. Then the image of $x_{\circ}$ in $F(X_i)$ therefore lifts
+to an element $y$ of some $F_{\alpha}(X_i)$, \cqfd
+\end{enumerate}
+
+\begin{enonce*}[remark]{Exercise 6.9}\etiquette[6.9]{IV.exer6.9}
+Let $C$ be a site $\in 𝒰$, $\varphi$ a fiber functor on
+$C$, pro-represented by an object $(X_i)_{i\in I}$ of $\Pro(C)$. For
+every index $i\in I$, every object $Y$ of $C$, every morphism
+$u:X_i\rightarrow Y$ and every covering sieve $R$ of $Y$, let us choose
+an index $j\geq i$ such that the composite $X_j\rightarrow
+X_i\xrightarrow{u}Y$ factors through $R$. For fixed $i$, let
+$J(i)$ be the set formed by $i$ and by the $j$ obtained for variable $Y$, $u$,
+$R$; for a subset $I'$ of $I$, let likewise $J(I')$ be the
+union of the $J(i)$ for $i\in I'$. On the other hand, if $I'$ is a
+finite subset of $I$, let $m(I')\in I$ be an upper bound of $I'$, and for
+an arbitrary subset $I'$ of $I$, let $M(I')$ be the union of the
+$M(I'')$, where $I''$ runs through the set of finite subsets % source misprint: $M(I'')$ for $m(I'')$
+of\pageoriginale $I'$. We suppose that the function
+$I'\rightarrow m(I')$ is chosen in such a way that for $I'$ reduced to one element
+$i$, one has $m(I')=i$, which implies that for every subset $I'$ of
+$I$, one has $I'\subset M(I')$. Let us consider the iterates $(MJ)^n$ of
+the map $MJ$ from the set of subsets of $I$ into itself,
+and let, for every subset $I'$ of $I$, $P(I')$ be the union of the
+$(MJ)^n(I')$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that for every subset $I'$ of $I$, $P(I')$ is a
+filtered subset of $I$ for the induced order, and that $I$ is the increasing
+filtered union of the $P(I')$, as $I'$ runs through the set
+of \emph{finite} subsets of $I$.
+
+\item Show that there exists a cardinal $c\in 𝒰$, depending
+only on the cardinal $\card \text{fl}(C)=a$, such that for every
+finite subset $I'$ of $I$, one has $\card(P(I'))\leq c$. (If $a$ is infinite,
+one can take $c=2^{a}$).
+
+\item Show, using \hyperref[IV.subsubsec6.8.7]{6.8.7}, that for every subset $I'$ of $I$
+the functor $\varphi_{I'}$ on $C$ pro-represented by the pro-object
+$(X_i)_{i\in I'}$ is a fiber functor on $C$, and that the fiber
+functor $\varphi$ is the filtered inductive limit of the functors
+$\varphi_{I'}$, as $I'$ runs through the set of finite subsets
+of $I$.
+
+\item Conclude from this that there exists a small full subcategory $\Phi$
+of $\Ffib(C)\approxeq \Ffib(C)$, such that every object of $\Ffib(C)$ % source misprint: $\Ffib(C)\approxeq \Ffib(C)$, one side presumably $\Ppoint(C)^{\circ}$
+is a filtered inductive limit of objects of $\Phi$. (If $a$ is
+infinite, one can take $\Phi$ of cardinality $\leq 2^{2^{a}}$; if $a$
+is finite, one can of course take $\Phi=C$).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 6.10}\etiquette[6.10]{IV.exer6.10}
+Let $C$ be a $\mathcal{U}$-site, $D$ a
+$\sheaf{\mathcal{U}}$-category in which small filtered $\varinjlim$
+are representable, $\Fais(C,D)$ the category of
+sheaves on $C$ with values in $F$ (\hyperrefext[II][II.def6.1]{6.1}). Define, by % source misprint: "with values in $F$" for "with values in $D$"
+extending \eqhyperref[IV.eq6.8.3]{6.8.3}, a ``fiber functor''
+\begin{equation*}
+F\longrightarrow F_p:\Fais(C,D)\longrightarrow D{\quoi}.\tag{6.10.1}
+\end{equation*}\etiquette[6.10.1]{IV.eq6.10.1}
+If in $D$ the finite $\varprojlim$ are representable, and
+commute with the filtered $\varinjlim$, then the preceding functor
+is left exact.
+\end{enonce*}
+
+\section{Examples of fiber functors and of points of topoi}\etiquette[7]{IV.sec7}\pageoriginale
+
+\subsection{The case of $\Top(X)$ for a topological space
+  $X$}\etiquette[7.1]{IV.subsec7.1}
+
+Let $x$ be a point of $X$. Let us regard the one-point set $\{x\}$
+as a topological space, and consider the inclusion
+$$
+i_x:\{x\}\longrightarrow X{\quoi}.
+$$
+By virtue of \hyperref[IV.subsubsec4.1.1]{4.1.1} it defines a morphism of topoi
+(defined up to unique isomorphism)
+\begin{equation*}
+\Top(i_x):\Top(\{x\})\longrightarrow \Top(X){\quoi}.\tag{7.1.1}
+\end{equation*}\etiquette[7.1.1]{IV.eq7.1.1}
+On the other hand, one can identify $P$ with $\Top(\{x\})$
+(\hyperref[IV.subsec2.2]{2.2}), and one thus finds a point $p_x$ of
+$\Top(X)$:
+\begin{equation*}
+p_x:P\longrightarrow \Top(X){\quoi},\tag{7.1.2}
+\end{equation*}\etiquette[7.1.2]{IV.eq7.1.2}
+defined by $x$ up to unique isomorphism. The associated fiber functor
+is given by the well-known formula $[TF]$, which moreover follows
+immediately from \hyperrefext[I][I.prop5.1]{5.1}:
+\begin{equation*}
+p^{\ast}_x(F)=F_x=F_{p_x}=\varinjlim_{U\ni x}F(U){\quoi},\tag{7.1.3}
+\end{equation*}\etiquette[7.1.3]{IV.eq7.1.3}
+the limit being taken over the open neighborhoods $U$ of $x$ in
+$X$.
+
+As one knows that $\Top(X)$ is isomorphic to $\Top(X_{\sob})$
+(\hyperref[IV.subsubsec4.2.1]{4.2.1}), one sees more generally that every point
+of $X_{\sob}$, \ie every irreducible closed subset $Z$ of $X$,
+defines a point of $\Top(X)$, or again a fiber functor on
+$\Top(X)$, which will again be denoted $F\mapsto F_Z$. Going back to its
+definition by formula \eqhyperref[IV.eq7.1.3]{7.1.3} on $X_{\sob}$, one finds
+\begin{equation*}
+F_Z=\varinjlim_{U\cap Z\neq \phi} F(U){\quoi},\tag{7.1.4}
+\end{equation*}\etiquette[7.1.4]{IV.eq7.1.4}
+the\pageoriginale inductive limit being taken over the open sets
+$U$ of $X$ which meet $Z$.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[7.1.5]{IV.subsubsec7.1.5}
+It is well known that the fiber functors $F\mapsto F_x(x\in X)$
+already form a conservative family. This is particularly
+evident in the interpretation of sheaves on $X$ in terms
+of étalé spaces, the fiber of $F$ at $x$ then being none other than its
+fiber in the sense of fiber spaces over $X$. Note that the index
+set of the conservative family of fiber functors considered
+is $X$, hence is $𝒰$-small.
+
+\subsubsection{}\etiquette[7.1.6]{IV.subsubsec7.1.6}
+By virtue of \hyperref[IV.subsubsec4.2.3]{4.2.3}, the category $\Ppoint(\Top(X))$
+is equivalent to the category associated with the set $X_{\sob}$
+ordered by the specialization relation. In other words: every
+fiber functor on $\Top(X)$ is isomorphic to a fiber functor
+$F\mapsto F_Z$, where $Z$ is a uniquely determined element of
+$X_{\sob}$, \ie a uniquely
+determined irreducible closed subset
+of $X$; on the other hand, if $Z$, $Z'\in X_{\sob}$, then the set
+$\Hom(F_Z,F_{Z'})$ is empty or reduced to one point, the latter case
+occurring if and only if $Z$ is a specialization of $Z'$
+in $X_{\sob}$, \ie if and only if $Z\subset Z'$ as subsets
+of $X$. When $X$ itself is sober, one can in these statements
+replace $X_{\sob}$ by $X$ itself.
+
+Note that the group of automorphisms of a fiber functor of
+$\Top(X)$ (opposite to the group of automorphisms of the
+corresponding point of $\Top(X)$) is always reduced to the unit group
+(more generally, \hyperref[IV.subsubsec4.2.3]{4.2.3} tells us the same
+thing for the group of automorphisms of every morphism of topoi
+associated with topological spaces). This is a phenomenon very
+special to the particular case considered: see example
+\hyperref[IV.subsec7.2]{7.2}, as\pageoriginale well as VIII 7. In the case of
+topoi associated with ``moduli problems'' (\cf for example
+[10]), the automorphism groups of the fiber functors moreover have
+a remarkable interpretation, as the automorphism
+groups of the algebraic structures (over algebraically
+closed fields) that one proposes to classify.
+
+\subsubsection{}\etiquette[7.1.7]{IV.subsubsec7.1.7}
+We have just seen how one can reconstruct a sober space $X$
+(or the sober space $X_{\sob}$ associated with an arbitrary topological space),
+at least as a set ordered by the specialization relation, by means of the topos $\Top(X)$ (which it even suffices to
+know up to equivalence), as the set of isomorphism classes
+of ``points'' of $\Top(X)$. By what was
+said in \hyperref[IV.subsec2.1]{2.1}, one likewise reconstructs the topology
+of $X$, \ie the family of its open sets, in the following way: for
+every subobject $U$ of the final object $e_E$ of $E$, let $\Pt(U)$
+be the set of $x\in X$ such that $U_x\neq\phi$ (which moreover
+is identified, by virtue of \eqhyperref[IV.eq6.7.2]{6.7.2}, with the set of isomorphism
+classes of points of the induced topos $E_{/U}$). Then $U\mapsto
+\Pt(U)$ is an isomorphism of ordered sets from the set of
+subobjects of $e_E$ onto the set of open sets of $X$.
+
+\subsubsection{}\etiquette[7.1.8]{IV.subsubsec7.1.8}
+The determination \hyperref[IV.subsubsec7.1.6]{7.1.6} of the category of points
+of the topos $\Top(X)$ defined by a topological space $X$ leads one to
+adopt the following terminology for points $p$, $p'$ of an arbitrary
+topos $E$: one says that $p$ is a \emph{specialization}
+of $p'$, or that $p'$ is a \emph{generization} of $p$, when there
+exists a morphism from $p'$ to $p$ (in the sense of the category
+$\Ppoint(E)$ of \hyperref[IV.def6.1]{6.1}). These relations are again
+transitive, but one easily finds thanks to
+\hyperref[IV.subsubsec6.8.6]{6.8.6} examples where $p$ and $p'$ are each a
+specialization of\pageoriginale the other, without $p$ and $p'$ being
+isomorphic (nor a fortiori equal). The category of
+generizations
+of a point $p$ of the topos $E$, by which one means the category
+$\Ppoint(E)_{/p}$, plays in certain respects a role analogous to that
+of passing to the localization of a scheme at a point. This role will be
+made precise
+in \hyperrefext[VI][VI.subsec8.4]{8.4} with the construction of the localized topos of $E$ at the
+point $p$, whose category of points is canonically
+equivalent to the category of generizations of $p$.
+
+\begin{enonce*}[remark]{Exercise 7.1.9}\etiquette[7.1.9]{IV.exer7.1.9}
+Let $E$ be a $𝒰$-topos. Prove that $E$ is equivalent to a
+topos of the form $\Top(X)$, where $X$ is a topological space $\in
+𝒰$, if and only if it satisfies the following two
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The family of subobjects of the final object $e_E$ is
+generating for the topos $E$.
+
+\item $E$ has enough points (\hyperref[IV.prop6.5]{6.5}). (This condition is not
+superfluous: \cf \hyperref[IV.subsec7.4]{7.4}.)
+\end{enumerate}
+
+Compare with \hyperref[IV.exer7.8]{7.8} c).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 7.1.10}\etiquette[7.1.10]{IV.exer7.1.10}
+Let $X$ be a topological space endowed with a group of operators $G$
+$(X,G\in𝒰)$ and let $E=\Top(X,G)$ (\hyperref[IV.subsec2.3]{2.3}).
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that for every object $(X',G)$ of $E$, the induced topos
+$E_{/(X',G)}$ is canonically equivalent to the topos $\Top(X',G)$
+(compare \hyperref[IV.subsec5.7]{5.7}).
+
+\item When $G$ acts properly and freely on $X'$ (Bourbaki,
+Top. Gen. Chap. \hyperrefext[III][III.sec4]{4}), show that the morphism of spaces with
+operators $(X',G)\rightarrow (X'/G,e)$ induces
+(\hyperref[IV.subsubsec4.1.2]{4.1.2}) an equivalence of topoi
+$$
+\Top(X',G)\longrightarrow \Top(X'/G){\quoi}.
+$$
+
+\item Conclude\pageoriginale from b) that there exists an object $Z$ of $E$
+such that the induced topos $E_{/Z}$ is equivalent to $\Top(X)$, the
+localization functor $E\rightarrow E_{/Z}$ being isomorphic to the
+functor ``forgetting the operations of $G$''. (Model the
+argument on that of \hyperref[IV.subsubsec5.8.3]{5.8.3})
+
+\item Conclude from c) that every fiber functor on $E$ is induced, via
+the functor ``forgetting the operations of $G$'', by a fiber
+functor on $\Top(X)$, hence definable by a point of $X_{\sob}$.
+
+\item Determine the structure of the category $\Ppoint(E)$ (up to
+equivalence) in terms of the space with operators $(X_{\sob},G)$.
+Conclude in particular that two points of $X_{\sob}$ define
+isomorphic fiber functors on $E$ if and only if they are
+conjugate under the action of $G$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 7.1.11}\etiquette[7.1.11]{IV.exer7.1.11}
+Let $X\in 𝒰$ be a topological space. Prove that the
+$V$-topos $\TOP(X)$ (\hyperref[IV.subsec2.5]{2.5}) has enough points. % source misprint: $V$-topos for $𝒱$-topos
+More precisely, for every object $X'$ of $\TOP(X)$, and every $x'\in
+X'$, define a fiber functor $F\mapsto F_{X',x'}$ on $\TOP(X)$,
+depending only on the ``germ'' of space $(X',x')$ over
+$X$, and prove that this family of fiber functors is
+conservative (and indexed by a $𝒱$-small
+index set). Show, using a suitable filtered projective
+system $(X'_i,x'_i)_{i\in I}$, with $I$ not
+$𝒰$-small, that one does not obtain in this way all the
+fiber functors of the $𝒱$-topos $\TOP(X)$. Show that
+the set of isomorphism classes of such fiber functors does
+not have cardinality $\in 𝒱$.
+\end{enonce*}

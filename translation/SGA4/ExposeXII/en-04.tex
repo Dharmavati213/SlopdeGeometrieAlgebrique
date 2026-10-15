@@ -1,0 +1,241 @@
+\section{A variant of Chow's Lemma ${}^{(*)}$.}\etiquette[7]{XII.sec7}
+
+We shall need the following variant of (\EGA II 5.6.1),
+freed of all noetherian or irreducibility hypotheses.
+
+\begin{enonce*}{Lemma 7.1}\etiquette[7.1]{XII.lem7.1}
+Let $S$ be a quasi-compact and quasi-separated scheme, and $f:X\rightarrow
+S$ a separated morphism of finite type, with $X$ nonempty. There exists a
+commutative diagram
+$$
+\xymatrix@=1.25cm{
+X \ar[rd]_{f}&    &\bar{X}\ar[ll]_{\pi}\ar[ld]^{\bar{f}}\\
+  &  S &
+}
+$$
+with\pageoriginale $\pi$ projective and $\bar{f}$ quasi-projective, and a
+nonempty open $U$ of $X$, such that $\pi$ induces an isomorphism of
+$\bar{U}=\fprod{U}{\bar{X}}{X}=\Pi^{-1}(U)$ onto $U$. % source misprint: $\Pi^{-1}(U)$ for $\pi^{-1}(U)$
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Let us first note: Let $i:X'\rightarrow X$ be a
+closed subscheme of $X/S$ and $V\subset X'$ a subscheme open in
+$X$ and dense in $X'$. If the lemma is true for $X'$, it is true for
+$X$. Indeed, let
+$$
+\xymatrix@=1.25cm{
+X' \ar[rd]_{f'}&    &\bar{X}'\ar[ll]_{\pi'}\ar[ld]^{\bar{f}'}\\
+  &  S &
+}
+$$
+be a diagram as in the statement, and $U'\neq \phi$ an open of $X'$
+such that $\pi'$ induces an isomorphism
+$\bar{U}'={\pi'}^{-1}(U)'\rightarrow U'$. Since $V$ is dense in % source misprint: ${\pi'}^{-1}(U)'$ for ${\pi'}^{-1}(U')$
+$X'$, $U'\cap V\neq \phi$ and one can therefore replace $U'$ by this
+open. Then $U'$ is an open of $X$, and one sets $\pi=i \pi'$,
+$\bar{f}=\bar{f}'$, $U=U'$.
+
+Now there exists a finite covering of $X$ by nonempty affine
+opens $U_k$, $k=1,\ldots,n$; from the hypothesis on $S$ it follows that each
+$U_k\rightarrow S$ is quasi-affine, and a fortiori
+quasi-compact. Let us prove the theorem for every $X$, by induction
+on $n$: If the intersection $U$ of the $U_k$ is dense in $X$, one can
+copy the proof of (\EGA II 5.6, B, C, D), taking into account the
+changes of notation. If the intersection is nonempty, one
+reduces to the case where it is dense by replacing $X$ by the closure
+$X'$ of $U$ (\cf above), and $U_k$ by $U'_k=U_k\cap X'$. Suppose
+finally that $U$ is empty and choose $r$, $1\leq r\leq n$, such that
+$V=\cap^n_{k=1}U_k\neq \phi$ but $V\cap U_{r+1}=\phi$ - this is % source misprint: $\cap^n_{k=1}$ for $\cap^r_{k=1}$
+obviously possible since $U_1\neq \phi$. We can now
+replace $X$ by the closure $X'$ of $V$ and the $U$ by the nonempty
+$U_k\cap V$. Since then $U_{r+1}\cap V$ is empty, one obtains the
+result by the induction hypothesis.
+
+\section{Final reductions}\etiquette[8]{XII.sec8}\pageoriginale
+
+\begin{enonce*}{Lemma 8.1}\etiquette[8.1]{XII.lem8.1}
+To prove one of the statements {\rm \hyperref[XII.thm5.1]{5.1} (i) (ii) (iii)}, it suffices to
+do so when one assumes $f$ \emph{projective} and $S$ noetherian.
+\end{enonce*}
+
+First suppose \hyperref[XII.thm5.1]{5.1} proved for $f$ projective; let us show how one
+deduces from it the same statement for every $f$. Using \hyperref[XII.lem6.1]{6.1}, one is reduced
+to the case of \hyperref[XII.cor5.5]{5.5}, with $S$ strictly local. Let us now apply \hyperref[XII.cor6.10]{6.10}
+taking $Y=X_{\circ}$. Given $(\xi, X')$ as stated in
+\hyperref[XII.cor6.10]{6.10}, we apply Chow's lemma \hyperref[XII.lem7.1]{7.1} to find an
+$S$-morphism $p:\bar{X}\rightarrow X'$, with $\bar{X}$ projective over
+$S$, such that $p(\bar{X})$ contains a nonempty open of $X'$
+(condition $1^{\circ}$) of \hyperref[XII.cor6.10]{6.10}). Since $p$ is projective, by
+hypothesis the base change homomorphisms for $(p,h)$ are
+isomorphisms (condition $2^{\circ}$) of \hyperref[XII.cor6.10]{6.10}). Finally, since $X$ % source misprint: $X$ for $\bar{X}$
+is projective over $S$, by hypothesis the inclusion morphism
+$\bar{Y}=\bar{X}_{\circ}\rightarrow \bar{X}$ induces an isomorphism
+for the cohomology groups $H^{i}(\bar{X},\bar{F})\rightarrow
+H^{i}(\bar{X}_{\circ},\bar{h}^{\ast}(\bar{F}))$, (condition
+$3^{\circ}$) of \hyperref[XII.cor6.10]{6.10}). Hence the conditions of \hyperref[XII.cor6.10]{6.10} are indeed
+satisfied, whence the conclusion.
+
+Let us now show that to verify one of the three statements \hyperref[XII.thm5.1]{5.1} for
+every situation $(f,F,g)$, with $f$ projective, one may assume
+moreover that $S$ is noetherian. For this, one notes that one may assume
+thanks to \hyperref[XII.lem6.1]{6.1} that $S$ is strictly local and that $S'\rightarrow S$ is
+the inclusion of the closed point, and one is reduced to verifying statement \hyperref[XII.cor5.5]{5.5}
+with $S$ strictly local. Moreover, since $X$ embeds in the
+standard projective scheme $\PP^r_S$, one can (thanks to the compatibility \hyperref[XII.prop4.4]{4.4}
+(ii)) replace $X$ by $\PP^r_S$, $F$ by its image in $\PP^r_S$,
+which reduces us to the case where $X=\PP^r_S$. Note that $A$ is a filtered
+inductive limit of noetherian henselian local subrings\pageoriginale
+$A_i$ such that the inclusion homomorphism $A_i\rightarrow
+A$ is local: take the strict henselizations of the sub-$\ZZ$-algebras
+of finite type of $A$ at the prime ideals induced by the maximal ideal
+of $A$. Under these conditions, the residue field $k$ of $A$ is
+also the inductive limit of the fields $k$ of the $A_i$ (\EGA IV % source misprint: "the fields $k$" for "the fields $k_i$"
+5.13.1). Let $S=\Spec (A_i)$, $X_i=\PP^r_{S_i}$, and suppose % source misprint: $S=\Spec (A_i)$ for $S_i=\Spec (A_i)$
+given an inductive system $(F_i)$ of sheaves of sets
+(\resp\ldots) on the $X_i$ as in VII 5.7, and let $F$ be the
+sheaf it defines on $X$. Let $F_{i\circ}$ (\resp $F_{\circ}$)
+be the sheaf induced by $F_i$ on the fiber $X_{i\circ}$ of the closed point
+$s_i$ of $S_i$ (\resp on the fiber $X_{\circ}$ of the closed point $s$ of
+$S$). Then one has a commutative diagram
+$$
+\xymatrix{
+\displaystyle\mathop{\varinjlim}_{i} H^{n}(X_i,F_i) \ar[r] \ar[d]&
+H^{n}(X,F)\ar[d]\\ 
+\displaystyle\mathop{\varinjlim}_{i} H^{n}(X_{i0},F_{i0}) \ar[r] &
+H^{n}(X_0,F_0),
+}
+$$
+whose two horizontal arrows are isomorphisms, by virtue of
+VII 5.7. Consequently, to prove that the second vertical arrow is
+an isomorphism, it suffices to prove it for the first, so it suffices
+to prove that the homomorphisms $H^n(X_i,F_i)\rightarrow
+H^n(X_{i\circ},F_{i\circ})$ are isomorphisms. On the other hand, every
+sheaf of sets (\resp\ldots) $F$ on $X$ is isomorphic to the
+limit of an inductive system as above, by taking for example
+$F_i=u_{i^{\ast}}(F)$, $u_i:X\rightarrow X_i$ being the % source misprint: $u_{i^{\ast}}$ for $u_{i\ast}$
+canonical morphism, by virtue of (\hyperref[XII.cor5.2]{5.2}) and (\hyperrefext[IX][IX.prop1.6]{1.6}
+(iii)). This completes the
+proof of \hyperref[XII.lem8.1]{8.1}.
+
+\begin{enonce*}{Corollary 8.2}\etiquette[8.2]{XII.cor8.2}
+Theorem {\rm 5.1 (i)} is true.
+\end{enonce*}
+
+Indeed, it suffices to combine \hyperref[XII.lem8.1]{8.1}, the criterion \hyperref[XII.prop6.5]{6.5} (i) ${\rm b''}$), and \hyperref[XII.lem5.8]{5.8}.
+
+\begin{enonce*}{Lemma 8.3}\etiquette[8.3]{XII.lem8.3}
+To\pageoriginale prove one of the statements {\rm \hyperref[XII.thm5.1]{5.1} (i) (ii) (iii)},
+it suffices to do so when one assumes $f$ projective of relative
+dimension $\leq 1$, and $S$ noetherian.
+\end{enonce*}
+
+Indeed, we already know by \hyperref[XII.lem8.1]{8.1} that one may restrict oneself to the case $f$
+projective, $S$ noetherian, and an argument already pointed out allows us to
+assume moreover that $X=\PP^r_S$. We then proceed by
+induction on $r$, noting that the theorem is true by hypothesis
+for $r=1$. One may therefore assume $r\geq 2$, and the theorem proved
+for $\PP^{r-1}_S\rightarrow S$ (any base $S$). Consider
+$Z=\PP^{r-2}_S$ as embedded in $X=\PP^r_S$ in the
+usual way, and let $p:\bar{X}\rightarrow X$ be obtained by blowing up
+$Z$ in $X$. An immediate computation (\cf \EGA V) shows that one has a
+natural morphism $p_1:\bar{X}\rightarrow X_1=\PP^1_S$, which makes
+$\bar{X}$ an $X_1$-scheme locally isomorphic to $\PP^{r-1}_{X_1}$
+(it is the projective bundle over $X_1$ associated with a suitable locally
+free sheaf of rank $r$ on $X_1$). On the other hand, the fibers of
+$p$ are of dimension $\leq 1$, as are those of
+$f_1:X_1\rightarrow X$. We can therefore apply the hypothesis, and % source misprint: $f_1:X_1\rightarrow X$ for $f_1:X_1\rightarrow S$
+the induction hypothesis, to the three morphisms $p$, $p_1$, $f_1$ in
+the commutative diagram
+$$
+\xymatrix{
+   & \bar{X} \ar[ld]_{p} \ar[rd]^{p_1} &          \\
+ X \ar[rd]_{f}&           & X_1\ar[ld]^{f_1}\\
+   &    S      &
+}$$
+Since $p$ is surjective, lemma \hyperref[XII.prop6.8]{6.8} reduces us to proving \hyperref[XII.thm5.1]{5.1} for
+the composite $\bar{f}=fp=f_1p_1$. Now we can already apply \hyperref[XII.thm5.1]{5.1} to the
+two morphisms $f_1$ and $p_1$. Taking \hyperref[XII.prop6.11]{6.11} into account, one concludes that
+\hyperref[XII.thm5.1]{5.1} is also true for their composite $f_1p_1$. This completes the
+proof of \hyperref[XII.lem8.3]{8.3}.
+
+\begin{enonce*}{Lemma 8.4}\etiquette[8.4]{XII.lem8.4}
+To\pageoriginale prove {\rm \hyperref[XII.thm5.1]{5.1} (ii)}, it suffices to
+prove the
+``specialization theorem for the fundamental group'' {\rm
+\hyperref[XII.thmbis5.9]{5.9 bis} bis}, in the case where $f$ is projective of % source misprint: "5.9 bis bis" (doubled "bis")
+relative dimension $\leq
+  1$, and where $S$ is strictly local noetherian.
+\end{enonce*}
+
+This follows indeed immediately from \hyperref[XII.lem8.3]{8.3}, \hyperref[XII.lem6.1]{6.1}
+and \hyperref[XII.prop6.5]{6.5} (ii) (criterion b)).
+
+The specialization theorem will be proved directly, in the case
+\hyperref[XII.lem8.4]{8.4}, in the next exposé (\hyperrefext[XIII][XIII.sec2]{2}).
+
+\begin{enonce*}{Lemma 8.5}\etiquette[8.5]{XII.lem8.5}
+To prove {\rm \hyperref[XII.thm5.1]{5.1} (iii)}, it suffices to prove
+{\rm \hyperref[XII.thm5.1]{5.1} (ii)}
+and, moreover, the following proposition (which will be proved in the next
+exposé {\rm (\hyperrefext[XIII][XIII.sec3]{3})} or {\rm(\EGA IV 21.9.12)}):
+\end{enonce*}
+
+\begin{enonce*}{Proposition 8.6}\etiquette[8.6]{XII.prop8.6}
+Let $S$ be henselian and noetherian, $f:X\rightarrow S$ projective of
+relative dimension $\leq 1$, and $X_{\circ}$ the closed fiber of
+$X/S$. For every scheme $Z$, let $\Pic Z=H^1(Z,(G_m)_Z)$ be the
+Picard group of $Z$. The restriction morphism
+$$
+\Pic X\longrightarrow \Pic X_{\circ}
+$$
+is surjective.
+\end{enonce*}
+
+\noindent
+\emph{Proof of} \hyperref[XII.lem8.5]{8.5}. By \hyperref[XII.prop6.5]{6.5}
+(iii) and \hyperref[XII.cor8.2]{8.2}, it suffices to prove that
+$$
+\varphi^q:H^q(X,\ZZ/\ell^\nu \ZZ)\longrightarrow
+H^q(X_{\circ},\ZZ/\ell^{\nu}\ZZ)
+$$
+is surjective for every $q\geq 1$, and every prime number 1. Now one % source misprint: "prime number 1" for "prime number $\ell$"
+knows the surjectivity if $q=1$, by \hyperref[XII.thm5.1]{5.1} (ii).
+Moreover, since
+$X_{\circ}$ is a projective scheme of dimension $\leq 1$ over a
+separably closed field $k$, one has
+$$
+H^q(X_{\circ},\ZZ/\ell^{\nu}\ZZ)=0
+$$
+if $q>2$ in the case $\ell\neq \car. k$ (\hyperrefext[X][X.cor4.3]{4.3}), and if $q>1$ in the
+case $\ell=\car. k$ (\hyperrefext[X][X.cor5.2]{5.2}). The surjectivity is therefore trivial for these
+values of $q$!
+
+It\pageoriginale remains to treat the case $q=2$ and $\ell\neq
+\car.k$. Set $n=\ell^{\nu}$. Since the sheaf of
+$n$-th roots of unity $(𝛍_n)_S$ is locally
+isomorphic to $(\ZZ/n)_S$, and since $S$ is strictly local, there
+exists a (non-canonical) isomorphism
+$(𝛍_n)_S\simeq (\ZZ/n\ZZ)_S$, whence
+$(𝛍_n)_X\simeq (\ZZ/n\ZZ)_X$.
+
+By Kummer theory \hyperrefext[IX][IX.Thr3.2]{3.2} applied to $X$ and $X_{\circ}$, one has a
+morphism of exact sequences % source misprint: in the diagram $H^{2}(X, {\phantom{a}}_n)$ and $H^2(X_0, {\phantom{a}}_n)$, the $\mu$ of $\mu_n$ is missing
+$$
+\xymatrix@R=1.5cm{
+\Pic X \ar[r] \ar[d]^{\epsilon}& H^{2}(X, {\phantom{a}}_n) \ar[d]^{\varphi^2}\ar[r]& H^{2}(X,G_m)\ar[d]\\
+\Pic X_0 \ar[r]& H^2(X_0, {\phantom{a}}_n) \ar[r]& H^2(X_0,G_m).
+}
+$$
+Now $H^2(X_{\circ},G_m)=0$ by \hyperrefext[IX][IX.thm4.6]{4.6}. Hence the surjectivity of
+$\epsilon$ implies that of $\varphi^2$, whence the lemma.
+
+\begin{thebibliography}{99}
+\bibitem{1} \textsc{Giraud} J., Cohomologie non-abélienne, thesis (to
+appear), and two notes in the C.R. t.260, p.2392 and 2656 (1965).
+
+\bibitem{2} \textsc{Godement} R., Théorie des faisceaux, Paris (1958).
+
+\bibitem{3} \textsc{Verdier} J.L., Catégories dérivées, Institut des
+Hautes Études Scientifiques (1964).
+\end{thebibliography}

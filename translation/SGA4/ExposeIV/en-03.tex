@@ -1,0 +1,688 @@
+\subsection{}\etiquette[3.2]{IV.subsec3.2}
+Let\pageoriginale $E$, $E'$ be two $𝒰$-topoi, and
+$$
+u=(u_{\ast},u^{\ast},\varphi)\quav
+v=(v_{\ast},v^{\ast},\Psi):E\rightrightarrows E'
+$$
+two morphisms of topoi from $E$ to $E'$. One calls
+\emph{morphism from $u$ to $v$} any morphism from $u_{\ast}$ to
+$v_{\ast}$ (in the sense of the category $\Hhom(E,E')$ of functors from
+$E$ to $E'$). Morphisms of morphisms of topoi compose
+in the obvious way, and in this way one defines a category,
+which is in fact a $\sheaf{\mathcal{U}}$-\emph{category}
+(\hyperrefext[I][I.prop7.8]{7.8}) denoted
+$$
+\Hhomtop(E,E'){\quoi},
+$$
+called the \emph{category of morphisms} (or \emph{of
+continuous maps}) \emph{from $E$ to $E'$}. One then defines
+in the obvious way a functor
+$$
+u\longmapsto u_{\ast}:\Hhomtop(E,E')\longrightarrow
+\Hhom(E,E'){\quoi},
+$$
+a functor which is fully faithful by definition of the arrows
+in the left-hand side (but which is not injective on objects).
+
+\subsubsection{}
+One should note that, if $u$ and $v$ are given as above, the
+theory of adjoint functors provides a canonical bijection
+$$
+\Hom(u_{\ast},v_{\ast})\xrightarrow{\sim}\Hom(v^{\ast},
+u^{\ast}){\quoi};
+$$
+in particular, one obtains a \emph{contravariant functor} on
+$\Hhomtop(E,E')$:
+$$
+u\longmapsto u^{\ast}:\Hhomtop(E,E')^{\circ}\longrightarrow
+\Hhom(E,E'){\quoi}.
+$$
+In accordance with geometric intuition, according to which the
+direct image functor $u_{\ast}$ ``goes in the same direction''
+as the continuous map which gives rise to it, it is therefore appropriate
+to define the direction of the arrows for morphisms between
+morphisms of topoi \emph{in terms of the direct image functors,}
+and not in terms of the inverse image functors (although it is
+the latter which, as we have seen, possess the exactness
+properties characteristic of the notion of morphism of topoi).
+
+\subsubsection{}\etiquette[3.2.2]{IV.subsubsec3.2.2}
+Having\pageoriginale defined the category $\Hhomtop(E,E')$ of
+morphisms from the topos $E$ to the topos $E'$, the notion
+of \emph{isomorphism} between two morphisms $u$, $v$ from $E$ to $E'$
+is also defined. In practice, there is no need to
+distinguish essentially between two isomorphic morphisms of topoi,
+at least when one has a
+\emph{canonical} isomorphism between the two (just as there is
+often no need to distinguish between two elements of a category,
+when one is given a canonical isomorphism between them). Let us point out
+in this connection that most often, when one deals with diagrams of
+morphisms of topoi and with questions of commutativity of such
+diagrams (a notion which makes sense thanks to (3.3)), it is
+only a matter of commutativity up to (``canonical'') isomorphism;
+by abuse of language, one then treats these diagrams as
+actually commutative diagrams.
+
+One may think of justifying this abuse of language by introducing
+the set \\ $\Homtop(E,E')/\Isom$ of morphisms from $E$ to $E'$ up
+to isomorphism, and by calling a morphism such an isomorphism
+class, instead of following definition \hyperref[IV.subsec3.2]{3.2}.
+But this runs into the very serious drawbacks which arise
+every time one tries to identify two isomorphic objects of a
+category without having a canonical isomorphism between them.
+Experience proves that such a point of view is impracticable, and
+that one must keep the ``fine'' version \hyperref[IV.def3.1]{3.1} of the
+notion of morphism between morphisms of topoi, even if this means being obliged,
+at times, to struggle with compatibilities between canonical
+isomorphisms\footnote[1]{For examples of such battles
+(victorious, it seems) we refer the reader to the book of
+Mme M. \textsc{Hakim} on relative schemes [9].}.
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[3.3.1]{IV.subsubsec3.3.1}
+Let\pageoriginale $E$, $E'$, $E''$ be three $𝒰$-topoi, and
+consider morphisms of topoi
+$$
+u:E\longrightarrow E'\quav v:E'\longrightarrow E''{\quoi}.
+$$
+The theory of adjoint functors then gives us an adjunction isomorphism
+between the composite functors $v_{\ast}u_{\ast}$ and
+$u^{\ast}v^{\ast}$, in terms of the adjunction isomorphisms for
+the pairs $(u_{\ast}, u^{\ast})$ and $(v_{\ast}, v^{\ast})$.
+On the other hand, the functor $u^{\ast}v^{\ast}$ is left exact, as % source misprint: verb "est" missing in "le foncteur u^*v^* exact à gauche" (no trace in the English)
+the composite of two left exact functors. Consequently, one finds
+a morphism from $E$ to $E''$, which is called the \emph{composite of the
+morphisms $u$ and} $v$, and which is denoted $vu$:
+$$
+vu:E\longrightarrow E''{\quoi}.
+$$
+One then verifies trivially that composition of morphisms
+is associative, and that for every $𝒰$-topos $E$, there is a
+morphism from $E$ to itself which is a two-sided unit for
+composition: it is the morphism $(\id_E, \id_E, \varphi)$, where
+$\varphi$ is the obvious adjunction isomorphism of $\id_E$ with
+itself. Let then $𝒱$ be a universe such that $𝒰\in
+𝒱$. One defines a category
+$$
+(𝒱\text{-}𝒰\text{-}\Top){\quoi},
+$$
+whose objects are the $𝒰$-topoi which are $\in 𝒱$,
+whose arrows are the morphisms between such $𝒰$-topoi,
+and the composition of arrows being the one which has just
+been made explicit.
+
+\subsubsection{}\etiquette[3.3.2]{IV.subsubsec3.3.2}
+In fact, the composition map
+$$
+\Homtop(E, E')\times \Homtop(E',E'')\longrightarrow \Homtop(E,E'')
+$$
+is the map induced on objects by a ``composition of
+morphisms functor'':
+$$
+\Hhomtop(E,E')\times \Hhomtop(E',E'')\longrightarrow
+\Hhomtop(E,E''){\quoi},
+$$
+whose\pageoriginale effect on arrows is the usual ``convolution product'' operation for morphisms between
+functors (here direct image functors). These composition
+functors satisfy a (strict) associativity
+property, for four topoi $E$, $E'$, $E''$, $E'''$, making precise
+the associativity of the composition of morphisms of topoi. One can
+also say, in a language which is beginning to become familiar [2],
+[9], that the $𝒰$-topoi are the objects (or 0-arrows)
+of a 2-\emph{category}, whose 1-arrows are the morphisms
+of topoi, and whose 2-arrows are the morphisms of morphisms of
+topoi.
+
+It is the fact that the $𝒰$-topoi (elements of a universe
+$𝒱$) form a 2-category, and no longer merely an
+ordinary category like ordinary topological spaces, which
+constitutes, from the technical point of view, the most
+important difference between the theory of topoi and that of topological
+spaces. This fact is the source of certain technical
+complications to which allusion has already been made, but also of
+essentially new facts compared with traditional
+topology.
+
+\subsection{}\etiquette[3.4]{IV.subsec3.4}
+The fact that the $𝒰$-topoi (elements of a universe
+$𝒱$) form a 2-category (\hyperref[IV.subsubsec3.3.2]{3.3.2})
+makes it possible in particular to define the notion of \emph{equivalence of
+two $𝒰$-topoi $E$, $E'$}: one says that $E$ and $E'$ are
+\emph{equivalent} if there exist morphisms of topoi
+$u:E\rightarrow E'$ and $v:E'\rightarrow E$ such that the composites
+$uv$ and vu are isomorphic respectively to the identity morphism % source misprint: "vu" not in math mode; and "respectively ... of E and of E'" with the order reversed (uv is an endomorphism of E')
+of $E$ and of $E'$; one then says that the morphisms $u$ and $v$ are\pageoriginale
+\emph{equivalences quasi-inverse to each other.}
+
+One sees at once that for the morphism of topoi
+$u:E\rightarrow E'$ to be an equivalence, it is necessary and sufficient that
+$u_{\ast}$ be an equivalence, or, what amounts to the same, that
+$u^{\ast}$ be an equivalence. (Use the fact that a functor
+$f:E\rightarrow E'$ between two topoi which is an equivalence is
+at the same time of the form $u_{\ast}$ and of the form $v^{\ast}$, with
+$u$ and $v$ morphisms of topoi); and for $E$ and $E'$ to be
+equivalent in the sense of the preceding paragraph, it is necessary and
+sufficient that they be equivalent as categories (\ie
+as objects of the 2-category $(𝒱\text{-}\cat)$). As
+is only proper, this shows that the notions of equivalence introduced do not
+depend on the choice of the universe $𝒱$ of
+\hyperref[IV.subsubsec3.3.1]{3.3.1}.
+
+\subsubsection{}\etiquette[3.4.1]{IV.subsubsec3.4.1}
+In practice, there is most often no need to distinguish
+essentially between equivalent $𝒰$-topoi, just as there
+is often no need to distinguish essentially between two
+equivalent categories, --- provided however that one
+has an explicit equivalence from one to the other, or at
+least an equivalence defined up to unique isomorphism.
+It is the notion of equivalence of topoi which here replaces the
+traditional notion of homeomorphism between two topological spaces.
+See example \hyperref[IV.subsec4.2]{4.2} below for the precise
+relations between these two notions.
+
+\section{Examples of morphisms of topoi}\etiquette[4]{IV.sec4}
+
+We take up here the examples of 2, using the notion of
+morphism of topoi. The comments of \hyperref[IV.subsec2.0]{2.0}
+apply equally to the present number. The universe
+$𝒰$ will generally be understood.
+
+\subsection{The topos $\Top(X)$ for a variable topological space
+$X$}\etiquette[4.1]{IV.subsec4.1}\pageoriginale
+
+\subsubsection{}\etiquette[4.1.1]{IV.subsubsec4.1.1}
+Given a continuous map
+$$
+f:X\longrightarrow Y
+$$
+of topological spaces, we shall associate canonically with it a
+morphism of topoi
+$$
+\Top(f)\mbox{ or } f:\Top(X)\rightarrow \Top(Y){\quoi},
+$$
+with the notation of \hyperref[IV.subsec2.1]{2.1}. When one defines
+$\Top(X)$ as $\Ouv(X)^{\widetilde{\phantom{,}}}$, the most convenient
+description of $\Top(f)$ is by the direct image functor of
+sheaves
+$$
+f_{\ast}:\Top(X)\longrightarrow \Top(Y){\quoi},
+$$
+defined by the formula
+$$
+f_{\ast}(F)=F\circ f^{-1}{\quoi},
+$$
+where
+$$
+f^{-1}:\Ouv(Y)\longrightarrow \Ouv(X)
+$$
+is the obvious functor $U\rightarrow f^{-1}(U)$. One has already noted that
+this functor is continuous and left exact, hence indeed defines a % source misprint: "dont définit" for "donc définit"
+functor $f_{\ast}$ above, admitting a right adjoint % source misprint: "right adjoint" for "left adjoint" (f^* is left adjoint to f_*)
+$f^{\ast}$ which is left exact (\hyperrefext[III][III.exem1.9.1]{1.9.1}). Of
+course, strictly speaking, the morphism of topoi $\Top(f)$ depends on the
+choice of the right adjoint $f^{\ast}$ of $f_{\ast}$, hence is % source misprint: "right adjoint" for "left adjoint"
+defined only up to canonical isomorphism. We shall dispense in
+what follows with pointing out explicitly phenomena of this kind.
+
+When one adopts the ``étalé spaces'' point of view to
+define $\Top(X)$, it is the inverse image functor
+$$
+f^{\ast}:\Top(Y)\longrightarrow \Top(X)
+$$
+which\pageoriginale is the most convenient for defining the morphism of
+topoi $\Top(f)$, by simply setting
+$$
+f^{\ast}(Y')=\fprod{X}{Y'}{Y}
+$$
+for every étalé space $Y'$ over $Y$; it is evident that the
+fibered product is indeed an étalé space over $X$, and that the % source misprint: "espace étale" for "espace étalé"
+functor $f^{\ast}$ thus obtained is left exact and commutes with
+arbitrary $\varinjlim$, and consequently defines a morphism of
+topoi $\Top(f)$. For the compatibility of the two definitions
+obtained, we refer to [TF].
+
+When one has two composable continuous maps
+$$
+X\xrightarrow{f}Y\xrightarrow{g}Z{\quoi},
+$$
+of morphisms of topoi. These \emph{transitivity isomorphisms}, % source misprint: text missing between the display and "de morphismes de topos" (presumably a canonical isomorphism Top(gf) = Top(g)Top(f))
+for three composable continuous maps $f$, $g$, $h$,
+satisfy a compatibility relation which we dispense
+with writing here, and which is none other than the one considered
+in \SGA 1 VI 7.4 B) (for $\epsilon = (\Esp)^{\circ}$). One can
+express it by saying that for $X$ variable in the category
+$(\Esp)$,
+$$
+X\longmapsto \Top(X)
+$$
+is a ``pseudo-functor''
+\begin{equation*}
+(𝒰\text{-}\esp)\longrightarrow
+(𝒱\text{-}𝒰\text{-}\top){\quoi},\tag{4.1.1.1} % source misprint: \top (the symbol) for \Top
+\end{equation*}\etiquette[4.1.1.1]{IV.eq4.1.1.1}
+or also, in the terminology of 2-categories, that one has a
+\emph{non-strict} functor of 2-categories [9]. In practice, one will
+most often allow oneself the abuse of language consisting in
+identifying $\Top(gf)$ and $\Top(g)\Top(f)$, that is to say in
+reasoning as if \eqhyperref[IV.eq4.1.1.1]{4.1.1.1} were a true functor of ordinary
+categories\pageoriginale. We shall allow ourselves analogous abuses of
+language in the other examples which will be treated
+below.
+
+\subsubsection{}\etiquette[4.1.2]{IV.subsubsec4.1.2}
+The preceding considerations extend immediately to the
+case of the topoi associated with topological spaces with groups
+of operators (\hyperref[IV.subsec2.3]{2.3}). If $f=(f^{\es},f^{\gr})$,
+$$
+f:(X,G)\longrightarrow (Y,H)
+$$
+is a morphism of spaces with operators (where
+$$
+f^{\es}:X\longrightarrow Y\quav f^{\gr}:G\longrightarrow H
+$$
+are respectively a continuous map and a morphism of
+groups, compatible in an evident sense), one associates with it a
+morphism of topoi
+$$
+\Top(f)\mbox{ or } f:\Top(X,G)\longrightarrow \Top(Y,H){\quoi},
+$$
+whose definition is left to the reader. When the groups
+$G$ and $H$ are the unit groups, one recovers the definition of
+\hyperref[IV.subsubsec4.1.1]{4.1.1}; when on the other hand it is the spaces $X$
+and $Y$ which are reduced to a point, one finds as inverse image
+functor $f^{\ast}$ the ``restriction of the group
+of operators'' functor
+$$
+f^{\ast}:B_H\longrightarrow B_G{\quoi},
+$$
+associating with every $H$-set the $G$-set which it defines
+by means of $f:G\rightarrow H$. We shall meet this example again in
+still other forms in \hyperref[IV.subsec4.5]{4.5} and
+\hyperref[IV.subsubsec4.6.1]{4.6.1}.
+
+\subsubsection{}\etiquette[4.1.3]{IV.subsubsec4.1.3}
+Given a continuous map $f:X\rightarrow Y$ of topological
+spaces, one also associates with it a morphism on the corresponding ``big
+topoi'' (\hyperref[IV.subsec2.5]{2.5})
+$$
+\TOP(f)\mbox{ or } f:\TOP(X)\longrightarrow \TOP(Y){\quoi},
+$$
+defined\pageoriginale most conveniently by the inverse image
+functor
+$$
+f^{\ast}:\TOP(Y)\longrightarrow \TOP(X){\quoi},
+$$
+which is none other than the \emph{restriction functor}. This morphism
+$\TOP(f)$ is a special case of the so-called
+``inclusion'' morphism for an induced topos, which will be studied in 5. One thus sees
+that, with the same reservations as in \hyperref[IV.subsubsec4.1.1]{4.1.1},
+the topos $\TOP(X)$ can be considered as a functor in
+$X$, for $X$ variable in $(\Esp)$.
+
+\subsection{Faithfulness properties of $X\mapsto \Top(X)$}\etiquette[4.2]{IV.subsec4.2}
+
+We propose to make precise to what extent a topological space
+$X$ can be reconstructed in terms of the topos $\Top(X)$,
+and for this purpose it is appropriate to describe, for two spaces $X$ and $Y$,
+the category of morphisms from $\Top(X)$ to $\Top(Y)$
+(\hyperref[IV.subsec3.2]{3.2}), so as to be able to make precise the faithfulness
+properties of the ``functor'' $X\mapsto \Top(X)$. We
+confine ourselves to stating the results one arrives at, referring
+the reader to [9] for details. The reader who wishes to do
+the verification exercise himself may consult Exercise
+\hyperref[IV.exer7.8]{7.8}.
+
+\subsubsection{}\etiquette[4.2.1]{IV.subsubsec4.2.1}
+Recall that a topological space $X$ is said to be \emph{sober} if every
+irreducible closed subset of $X$ has exactly one generic
+point. Let us point out that almost all spaces used in
+practice are sober; this is the case in particular for a
+Hausdorff space, more generally for a space all of whose points
+are closed, or for the space underlying a scheme. If $X$
+is a topological space, one associates with it (\loccit or \EGA
+$0_I$, new edition) a sober topological space $X_{\sob}$
+and a continuous map\pageoriginale
+\begin{equation*}
+\varphi: X\longrightarrow X_{\sob}\tag{4.2.1.1}
+\end{equation*}\etiquette[4.2.1.1]{IV.eq4.2.1.1}
+which is \emph{universal} for continuous maps from $X$
+to sober spaces; in other words, one constructs a
+functor $X\mapsto X_{\sob}$ left adjoint to the
+inclusion functor $(\Espsob)\rightarrow (\Esp)$ of the category of
+sober spaces into that of ``arbitrary'' topological spaces
+(the quotation marks being a reminder that there is a universe!). The
+explicit construction is done by taking as points of $X_{\sob}$
+the irreducible closed subsets of $X$, and as open sets the
+sets of the form $U'$, where $U$ is an open set of $X$ and where % source misprint: "en ouvert" for "un ouvert"
+$U'\subset X_{\sob}$ denotes the set of irreducible closed
+subsets of $X$ which meet $U$. The map
+\eqhyperref[IV.eq4.2.1.1]{4.2.1.1} is obtained by associating with every $x\in X$
+the closure of $\{x\}$. The space $X$ is sober if and only if
+the preceding map is bijective, hence a
+homeomorphism.
+
+One observes that the functor
+$$
+\varphi^{-1}:\Ouv(X_{\sob})\longrightarrow \Ouv(X)
+$$
+induced by $\varphi$ is an isomorphism, which implies that the
+morphism of topoi
+$$
+\Top(\varphi):\Top(X)\longrightarrow \Top(X_{\sob})
+$$
+defined by $\varphi$ is also an isomorphism. This explains
+a priori why $X_{\sob}$ must necessarily come into the
+question of reconstructing $X$ from $\Top(X)$: since the latter
+depends only on $X_{\sob}$ up to isomorphism, the question can
+have an affirmative answer only if $X$ is sober. We
+shall make precise below (\hyperref[IV.subsec7.1]{7.1}) how $X_{\sob}$ can
+actually be\pageoriginale reconstructed in terms of $\Top(X)$,
+by interpreting its points as ``points'' of the topos
+$\Top(X)$ (or again as fiber functors).
+
+\subsubsection{}\etiquette[4.2.2]{IV.subsubsec4.2.2}
+On every topological space, it is appropriate to introduce the order relation
+$\leq$ for which one has
+$$
+x\leq y\Longleftrightarrow \bar{\{x\}}\subset \bar{\{y\}}\mbox{ \ie
+} x\in \bar{\{y\}}
+$$
+(which one also expresses by saying that $x$ is a
+\emph{specialization} of $y$, or that $y$ is a
+\emph{generization} of $x$). For a space of the form
+$X_{\sob}$, this is none other than the inclusion relation between irreducible
+closed subsets of $X$.
+
+This being so, it is appropriate to introduce, on the set of
+maps from a space $X$ to another $Y$, the so-called ``specialization''
+order relation, deduced from that of $Y$, namely
+$$
+f\leq g\Longleftrightarrow f(x)\leq g(x)\mbox{ for all } x\in
+X{\quoi}.
+$$
+With these conventions, one has the following result:
+
+\subsubsection{}\etiquette[4.2.3]{IV.subsubsec4.2.3}
+\emph{Let $X$, $Y$ be two topological spaces, with $Y$ sober, and
+let $f$ and $g$ be two continuous maps from $X$ to $Y$. Then
+there is at most one morphism from $\Top(f)$ to $\Top(g)$, and for
+there to be one, it is necessary and sufficient that $g$ be a
+specialization of $f$. Finally, every morphism of topoi
+$\Top(X)\rightarrow \Top(Y)$ is isomorphic to a morphism of the
+form $\Top(f)$, where $f:X\rightarrow Y$ is a continuous map
+(uniquely determined thanks to the first assertion).}
+
+If\pageoriginale one defines the category $\cat(I)$ associated with
+an ordered set I by declaring that for $i\geq j$, there is % source misprint: "I" not in math mode
+exactly one arrow from $i$ to $j$, one can summarize the
+preceding result by saying that one has a canonical equivalence of
+categories
+$$
+\cat(\Hom_{(\esp)}(X,Y))\xrightarrow{\approx}\Hhomtop(\Top(X),\Top(Y))
+$$
+(where the right-hand side is defined in \hyperref[IV.subsec3.2]{3.2}).
+
+One concludes formally from these results:
+
+\begin{enonce*}{Corollary 4.2.4}\etiquette[4.2.4]{IV.cor4.2.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $f:X\rightarrow Y$ be a continuous map. Then
+$\Top(f):\Top(X)\rightarrow \Top(Y)$ is an equivalence of topoi
+if and only if $f_{\sob}:X_{\sob}\rightarrow Y_{\sob}$ is a
+homeomorphism (hence, when $X$ and $Y$ are sober, if and
+only if $f$ is a homeomorphism).
+
+\item Let $X$ and $Y$ be topological spaces. For $\Top(X)$
+and $\Top(Y)$ to be equivalent, it is necessary and sufficient that
+$X_{\sob}$ and $Y_{\sob}$ be homeomorphic (hence, if $X$ and $Y$
+are sober, it is necessary and sufficient that $X$ and $Y$ be
+homeomorphic).
+\end{enumerate}
+\end{enonce*}
+
+\subsection{Morphisms into the final topos: constant objects of a topos,
+section functors}\etiquette[4.3]{IV.subsec4.3}
+
+Denote by $P$ (initial of ``point'') the standard final topos,
+\ie $P=(\Ens)$ (\hyperref[IV.subsec2.2]{2.2}). Let $E$ be an arbitrary topos;
+we shall see that \emph{up to unique isomorphism, there exists a
+unique morphism of topoi}
+$$
+f:E\rightarrow P
+$$
+more precisely, that \emph{the category $\Hhomtop(E,P)$ is
+equivalent to the punctual category}: for two objects of
+this category, there therefore exists a\pageoriginale unique arrow
+from one to the other, and it is an isomorphism. (This justifies to
+a certain extent the name ``final topos''). For this,
+let us recall (3.2.1) that $\Hhomtop(E,P)$ is equivalent to the
+full subcategory of $\Hhom(P,E)^{\circ}$ formed by the
+functors
+$$
+f^{\ast}:P=(\Ens)\longrightarrow E
+$$
+which commute with $\varinjlim$ and are left exact. Let $e$ be a
+one-point set; then every set $X$ can be written canonically
+as the ``sum of $X$ copies of $e$'', from which it follows that the
+category of functors $g:(\Ens)\rightarrow E$ which commute with
+$\varinjlim$ is equivalent to the category $E$, by associating with every
+$g$ the object $g(e)$ of $E$. One reconstructs $g$ in terms of $T=g(e)$,
+up to unique isomorphism, by $g(I)=T\times I$, where one sets
+$T\times I=\amalg_{i\in I}T_i$, with $T_i=T$ for all $i\in I$. That
+the functor in $I$ thus defined by $T$ does indeed commute with
+$\varinjlim$ follows from the fact that it is manifestly
+left adjoint to the functor $X\mapsto \Hom(T,X)$ from $E$ to $(\Ens)$. This
+said, for $g$ to be left exact, it is evidently necessary
+that $g(e)=T$ be a final object of $E$ (since $e$ is a
+final object of $(\Ens)$), and it follows easily from the fact that in $E$
+``sums are universal'' (\hyperref[IV.subsubsec1.1.2]{1.1.2} b))
+that this condition is also sufficient. One therefore finds that the
+category of inverse image functors $f^{\ast}$ is equivalent to
+the category of final objects of $E$, which is itself evidently
+equivalent to the final category.
+
+From what precedes, one sees that the choice of a morphism
+(4.3.1) amounts essentially to that of a final object of
+$E$, say $e_E$. In terms of the latter, one then has canonical
+isomorphisms of functors
+\begin{equation*}
+ f^{\ast}(I)\simeq e_E\times
+I=\mbox{ sum of } I \mbox{ copies of } e_E \quad \mbox{ for } I\in \ob
+(\Ens),\tag{4.3.2}
+\end{equation*}\etiquette[4.3.2]{IV.eq4.3.2}
+and\pageoriginale
+\begin{equation*}
+f_{\ast}(X)=\Hom(e_E,X) \quad \quad \mbox{ for } X\in \Ob E.\tag{4.3.3}
+\end{equation*}\etiquette[4.3.3]{IV.eq4.3.3}
+
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[4.3.4]{IV.subsubsec4.3.4}
+The two preceding functors will play an important role in what
+follows. For a set $I$, one calls \emph{constant object with
+value} $I$ in $E$ (or, when $E$ is realized as a
+category $C^{\widetilde{\phantom{,}}}$ in terms of a site $C$,
+\emph{constant sheaf with value $I$ on $C$}) the object
+$f^{\ast}(I)=e_E\times I$ of \eqhyperref[IV.eq4.3.2]{4.3.2}. It will also
+often be denoted $I_E$, or $I_C$ when $E$ is defined by the site $C$. % source misprint: "où I_C" for "ou I_C"
+The fact that $I\mapsto I_E$ is the inverse image functor of a
+morphism of topoi makes precise its exactness properties, which
+imply in particular that this functor respects all the
+usual species of algebraic structure, transforming a
+group into a group object of $E$ etc (\hyperref[IV.subsubsec3.1.2]{3.1.2}).
+When one has for example a Group $G$ of $E$, one says that it is a
+\emph{constant Group} (or, where appropriate, a \emph{constant sheaf of
+groups}) if it is isomorphic to a group of the form
+$G_{\circ E'}$ where $G_{\circ}$ is an ordinary group. Same % source misprint: G_{\circ E'} for G_{\circ E}
+terminology for any other species of
+``algebraic'' structure, in the sense made precise (more or less) in
+\hyperref[IV.subsubsec3.1.2]{3.1.2}.
+
+\subsubsection{}\etiquette[4.3.5]{IV.subsubsec4.3.5}
+One should note that the functor $I\mapsto I_E$ is not
+necessarily fully faithful (nor even faithful: take
+for $E$ the ``empty topos'' (\hyperref[IV.subsec2.2]{2.2})), hence a
+constant object of $E$ does not in general determine up to unique
+isomorphism the set $I$ which gives rise to it. One says that $E$
+is $0$-\emph{acyclic}, or \emph{connected-nonempty}, if the functor
+$I\mapsto I_E$ is fully faithful. It amounts to the same,
+by the general properties of adjoint functors, to
+say that the adjunction morphism
+$$
+I\longrightarrow f_{\ast}(f^{\ast}(I))=f_{\ast}(I_E)=\Hom(e_E, I_E)
+$$
+is\pageoriginale an isomorphism (so that the functor
+\eqhyperref[IV.eq4.3.3]{4.3.3} makes it possible to recover the ``value'' of a
+constant object of E). One verifies easily that for this it is necessary % source misprint: "E" not in math mode
+and sufficient that $e_E$ not be the initial object $\phi_E$ of $E$, \ie that
+$E$ not be an ``empty topos'' (which expresses the
+\emph{faithfulness} of the functor $I\mapsto I_E$\footnote[1]{or again the
+fact that this functor is conservative (\hyperrefext[I][I.cor6.3]{6.3}).}), \emph{and}
+that $e_E$ be a \emph{connected} object of $E$, \ie not be the sum
+of two objects of $E$ which are not ``empty'' (\ie which are
+not initial objects of $E$).
+
+\subsubsection{}\etiquette[4.3.6]{IV.subsubsec4.3.6}
+The functor \eqhyperref[IV.eq4.3.3]{4.3.3} is also often called the \emph{sections
+functor} and denoted $\Gamma_E$ or $\Gamma(E,-)$ or simply
+$\Gamma$:
+\begin{equation*}
+\Hom(e_E,X)=\Gamma_E(X)=\Gamma(E,X)=\Gamma(X){\quoi}.\tag{4.3.6.1}
+\end{equation*}
+It is a functor commuting with arbitrary projective limits,
+but not right exact in general, whose derived
+functors (on the abelian group objects) will be studied
+in the next exposé.
+
+\subsection{Morphisms of the ``empty topos''}\etiquette[4.4]{IV.subsec4.4}
+
+Let $\phi_{\text{top}}$ be an empty topos, which therefore corresponds to a
+category of sheaves $\Phi$ equivalent to the final category
+(\hyperref[IV.subsec2.2]{2.2}). Let $E$ be a topos. The category of functors
+from $E$ to $\Phi$ is evidently equivalent to the punctual
+category, and every such functor commutes with inductive and
+projective limits (through no merit of its own, incidentally), hence can be considered
+as an inverse image functor $f$ for a morphism of topoi
+$\phi_{\text{top}}\rightarrow E$. It follows that the
+\emph{category $\Hhomtop(\phi_{\text{top}},E)$ is equivalent to the
+punctual category,} and in particular that \emph{there exists up to
+unique isomorphism\pageoriginale one and only one morphism of
+topoi}
+\begin{equation*}
+\phi_{\text{top}}\longrightarrow E{\quoi}.\tag{4.4.1}
+\end{equation*}\etiquette[4.4.1]{IV.eq4.4.1}
+This justifies to a certain extent the terminology ``initial
+topos'' introduced in \hyperref[IV.subsec2.2]{2.2}.
+
+One can also determine the morphisms of topoi
+\begin{equation*}
+E\longrightarrow \phi_{\text{top}}{\quoi}\ ;\tag{4.4.2}
+\end{equation*}\etiquette[4.4.2]{IV.eq4.4.2}
+one verifies at once that there exists such a morphism if and
+only if the initial object of $E$ is also a final object, \ie if
+and only if $E$ itself is an ``empty topos'', and that
+in this case the category $\Hhomtop(E,\phi_{\text{top}})$ is
+again equivalent to the punctual category. The unique
+morphism \eqhyperref[IV.eq4.4.2]{4.4.2} (modulo isomorphism) is then an
+equivalence of topoi.
+
+\subsection{The classifying topos $B_G$ for a variable Group $G$}\etiquette[4.5]{IV.subsec4.5}
+
+\subsubsection{}\etiquette[4.5.1]{IV.subsubsec4.5.1}
+Let $E$ be a topos, and
+$$
+f:G\longrightarrow H
+$$
+a morphism of Groups in $E$. One deduces from it a ``restriction of the Group of operators'' functor
+$$
+f^{\ast}:B_H\longrightarrow B_G{\quoi},
+$$
+where the notation is that of \hyperref[IV.subsec2.4]{2.4}. It is trivial
+that this functor commutes with inductive limits and with projective
+limits; a fortiori it can be interpreted as an
+inverse image functor associated with a morphism of topoi
+$$
+B_f\mbox{ or } f:B_G\longrightarrow B_H{\quoi}.
+$$
+One\pageoriginale easily makes explicit the corresponding direct image
+functor
+$$
+f_{\ast}:B_G\longrightarrow B_H
+$$
+by the formula
+$$
+f_{\ast}(X)=\Hhom_G(H_s,X){\quoi},
+$$
+where $X$ is an object of $E$ with $G$ acting on the left, where
+$H_s$ is $H$ regarded as endowed with the left operations by
+$G$ deduced from $f$, and where $\Hhom_G$ denotes the subobject
+one can guess of the object $\Hhom$ defined below (\hyperref[IV.subsec10.2]{10.2}); one makes
+$H$ act on the left on $\Hhom_G(H_s,X)$ by means of the
+right operations of $H$ on $H_s$ by \emph{right}
+translations.
+
+Since the inverse image functor $f^{\ast}$ commutes with arbitrary $\varprojlim$
+(and not only with finite $\varprojlim$), it is
+itself the right adjoint of a functor
+$$
+f_{!}:B_G\longrightarrow B_H{\quoi},
+$$
+so that one has a sequence of three adjoint functors as in
+\hyperref[IV.subsubsec3.1.3]{3.1.3}:
+$$
+f_{!},f^{\ast}, f_{\ast}{\quoi}.
+$$
+One easily makes $f_{!}$ explicit by the formula
+$$
+f_{!}(X)=H\times {}^GX{\quoi},
+$$
+where the right-hand side denotes the ``contracted product'',
+deduced from the operations of $G$ on $X$ (on the left) and on $H$
+(on the right via right translations and $f$), defined as the
+quotient of $H\times X$ by $G$ acting by the formula
+$$
+g\circ (h,x)=(hg^{-1}, gx){\quoi}.
+$$
+
+The functor $f_{!}$, being a left adjoint, evidently commutes
+with inductive limits, but it is not in
+general left exact (\ie it\pageoriginale cannot in its turn be
+considered as an inverse image functor by a
+morphism of topoi $B_H\rightarrow B_G$). In fact, one verifies
+easily that it can be left exact only if
+$f:G\rightarrow H$ is an isomorphism. Likewise, the functor
+$f_{\ast}$, which commutes with projective limits, is not in
+general right exact, and a fortiori does not in
+general admit a right adjoint. At least when $E$ is the
+punctual topos, \ie when $G$ and $H$ are ordinary groups,
+$f_{\ast}$ is right exact only if $f$ is an isomorphism.
+
+When one has a second morphism of groups $g:H\rightarrow K$,
+one finds as in \hyperref[IV.subsubsec4.1.1]{4.1.1} a transitivity up to
+canonical isomorphism, so that, with the usual
+reservation, one can consider that the classifying topos $B_G$
+depends \emph{functorially} on the Group $G$. One leaves to the reader
+the task of generalizing this functorial behavior to the case where
+one varies simultaneously $G$ \emph{and} the topos $E$.
+
+\subsubsection{The topos $B_{𝒢}$ for a variable pro-group % source misprint: $G$ for $𝒢$ in the title
+  $G$}\etiquette[4.5.2]{IV.subsubsec4.5.2}
+
+One leaves to the reader the task of making precise the covariant character
+of the topos $B_{𝒢}$ (\hyperref[IV.subsec2.7]{2.7}) with respect to
+$𝒢$, by modeling it on the account we give of it in
+\hyperref[IV.subsubsec4.5.1]{4.5.1}. One should note however that in the case
+of a morphism $f:𝒢\rightarrow ℋ$ of pro-groups which
+are not essentially constant, the corresponding morphism of topoi
+$B_{𝒢}\rightarrow B_{ℋ}$ does not
+in general permit the definition of a functor $f_{!}$ (whose right adjoint
+would be the functor $f^{\ast}$ of restriction of the pro-group
+of operators). Assuming, to simplify the statement, that
+$𝒢$ and $ℋ$ are defined by \emph{profinite}
+groups $G$ and $H$, one sees easily that $f_{!}$ exists if
+and only if the image of the morphism considered $f:G\rightarrow H$
+is of finite index in $H$, and in\pageoriginale this case $f_{!}$
+is given by the same formula as in \hyperref[IV.subsec4.5]{4.5}.
+

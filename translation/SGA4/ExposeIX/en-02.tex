@@ -1,0 +1,541 @@
+\subsection{}\etiquette[2.0]{IX.subsec2.0}
+Let $T$ be a topos. Recall that to each element $S\in \Ob (\Ens)$ one
+associates the sheaf $S_T$ associated to the presheaf $P$ such that $P(X)=S$
+for each $X\in \Ob (T)$. The object of $T$ which represents $S_T$ is
+$$
+\coprod_{s\in S}e= ``S\times e \mbox{''}{\quoi},
+$$
+$e$ the final object of $T$. $S_T$ is called the \emph{constant sheaf}
+with value $S$ (IV). One defines in an obvious way the notion of
+\emph{constant} sheaf \emph{of groups, of $A$-modules} ($A$ a
+ring), and of \emph{constant abelian} sheaf, with value $M$. A
+morphism $f_T:S_T\rightarrow S'_T$ of constant sheaves is said to be
+constant if it comes from a morphism of sets $f:S\rightarrow S'$.
+
+A sheaf $F$ is said to be \emph{locally constant} if there exists a
+covering $\{e_i\rightarrow e\}$ of the final object such that $F$
+becomes constant on each $e_i$. One\pageoriginale defines in an
+analogous way the notion of \emph{locally constant} sheaf \emph{of
+  groups} or \emph{of $A$-modules}, and of \emph{locally constant
+  morphism} $f:F\rightarrow G$, if $F$ and $G$ are locally constant
+sheaves. Finally, a locally constant sheaf of groups or of
+$A$-modules is said to be \emph{of finite type} (\resp
+\emph{of finite presentation}) if the local values are groups
+or $A$-modules of finite type (\resp of finite presentation).
+
+\begin{enonce*}{Lemma 2.1}\etiquette[2.1]{IX.lem2.1}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $f:F\rightarrow G$ be a morphism of locally constant sheaves
+  of sets on $T$, and suppose that the local values of
+  $F$ are finite sets. Then $f$ is locally constant.
+
+\item Let $f:F\rightarrow G$ be a morphism of locally constant sheaves
+  of $A$-modules, with $F$ of finite type. Then $f$ is
+  locally constant, and the kernel and cokernel of $f$ are locally
+  constant.
+
+\item Let $0\rightarrow F'\rightarrow F\rightarrow F''\rightarrow 0$
+  be an exact sequence of sheaves of $A$-modules (\resp of groups),
+  with $F'$ and $F''$ locally constant, $F''$ being of finite
+  presentation. Then $F$ is locally constant.
+\end{enumerate}
+\end{enonce*}
+
+Proof of (i) and (ii). One reduces without difficulty to the case where $F$ and
+$G$ are constant. Let us treat (ii): let $F=M_T$, $G=N_T$ ($M$, $N$
+$A$-modules), and let $S\subset M$ be a finite subset of
+generators of $M$. Then $f$ is determined by its restriction to $S_T$
+and $f$ will be locally constant if $f|S_T$ is. One is therefore
+reduced to (i) for the first assertion of (ii), and the second
+assertion is a trivial consequence of the first.
+
+It therefore remains to prove (i). Suppose that $F=S_T$, $G={S'}_T$
+are constant, and denote also by $f$ the morphism of objects
+$f:S\times e\rightarrow S'\times e$ (notation as above). Let
+$f_s:e\rightarrow S'\times e$ $(s'\in S)$ be the components of $f$: since % source misprint: (s'\in S) for (s\in S)
+$S$ is finite, it obviously suffices to treat the case $f=f_s$,
+that is, where $S$ is a one-element set. Let
+$X_{s'}\rightarrow e$ $(s'\in S')$ be the family of morphisms which make
+cartesian the diagrams
+$$
+\xymatrix@C=2cm@R=1.5cm{
+X_{s'} \ar[r] \ar[d]& e\ar[d]^{i_{S'}}\\% source misprint: i_{S'} for i_{s'}
+e   \ar[r]^{f}   & S'\times e
+}
+$$
+where\pageoriginale $i_{s'}:e\rightarrow S'\times e$ is
+``the inclusion'' into the $s'$-th component. The family $\{i_{s'}\}$ is
+trivially covering, hence so is $\{X_{s'}\rightarrow e\}$. One
+verifies immediately (since direct sums in a topos are
+disjoint)
+that $f$ becomes constant on $X_{s'}$, and that consequently $f$
+is locally constant.
+
+Proof of (iii). Let us treat the case of sheaves of
+$A$-modules. One may suppose $F'$ and $F''$ constant, $F''$ with value
+$M''$ an $A$-module of finite presentation. If $M''$ is free, hence
+admits a finite basis $(e_i)_{1\leq i\leq n}$, then the $e_i$
+define sections of $F''$, hence lift locally to
+sections of $F$, which shows that locally the extension $F$ of $F''$
+by $F'$ splits, which proves that $F$ is locally isomorphic to
+$F'\times F''$, hence is locally constant. In the general case,
+choosing a surjective homomorphism $\varphi:L''\rightarrow M''$,
+with $L''$ free of finite type; the kernel $R$ of $\varphi$ is of finite
+type, and setting $L=\fprod{L''_T}{F}{M''_T}=\fprod{L''_T}{F}{F''}$; one
+sees on the one hand that $L$ is an extension of $L''_T$ by $G$, hence % source misprint: "by $G$" for "by $F'$"
+locally constant by what precedes, and on the other hand that one has an
+exact sequence $0\rightarrow R_T\rightarrow L\rightarrow F\rightarrow
+0$, which thanks to (ii) implies that $F$ is locally constant.
+
+From now on, one restricts oneself to the étale topoi of schemes.
+
+\begin{enonce*}{Lemma 2.2}\etiquette[2.2]{IX.lem2.2}
+Let $X$ be a scheme and $F$ a sheaf on $X$ which is locally
+constant. Then $F$ is represented by an étale $Y/X$. If moreover the
+fibers of $F$ are finite (\resp and non-empty), then $Y$ is an
+étale covering (\resp and surjective).
+\end{enonce*}
+
+Proof. Descent (\SGA 1 IX 4.1 if $F$ has finite fibers, \SGA 3 X
+5.4 in the general case).
+
+\begin{enonce*}{Definition 2.3}\etiquette[2.3]{IX.def2.3}
+A sheaf of sets (\resp of groups, \resp of $A$-modules) is
+said to be constructible if for each affine open $U\subset X$ there exists
+a decomposition of $U$ into a union of a finite number of constructible
+{\rm (\EGA $0_{{\rm III}}$ 9.1.2)} locally closed reduced subschemes
+$U_i$ such that the sheaf induced by $F$\pageoriginale on
+each $U_i$ is locally constant, with finite value (\resp finite,
+\resp of finite presentation\footnote[1]{When $A$ is not
+  assumed noetherian, it is preferable, for the needs of Homological
+Algebra, to require here, instead of mere finite presentation for
+the $A$-module $M$, that it have a left resolution by free $A$-modules
+of finite type. The notion introduced in (\hyperref[IX.def2.3]{2.3}) should then
+take the name: $F$ is 1-constructible, (more generally, one
+would define in an obvious way $n$-constructibility, for every
+integer $n\geq 0$). We shall provisionally, for the present exposé,
+keep the terminology in the form (\hyperref[IX.def2.3]{2.3}), which is above all
+reasonable in the case where $A$ is noetherian, where it coincides with
+the one just indicated. Compare \SGA 6 I for finiteness notions
+in non-noetherian cases.}.
+\end{enonce*}
+
+\setcounter{subsection}{3}
+\subsubsection{}\etiquette[2.3.1]{IX.subsubsec2.3.1}
+The finiteness hypothesis on the local values amounts to saying that
+for each geometric point $\xi$, the fiber $F_{\xi}$ is finite
+(\resp finite, \resp of finite presentation). It follows immediately
+from \hyperref[IX.lem2.1]{2.1} (i) that a sheaf of groups $F$ is constructible if and
+only if the sheaf of sets underlying $F$ is
+constructible.
+
+One should take care that if $F$ is an abelian sheaf, it is
+constructible as a sheaf of groups (or again, as a
+sheaf of sets) if and only if it is constructible as a
+sheaf of $\ZZ$-modules, and if \emph{moreover} its
+fibers are finite. Thus, $\ZZ_X$ is
+constructible as a $\ZZ$-module, but not as a
+sheaf of groups.
+
+\begin{enonce*}{Proposition 2.4}\etiquette[2.4]{IX.prop2.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $X$ be quasi-compact and quasi-separated. Then a sheaf (\resp
+  sheaf of groups, \resp sheaf of $A$-modules) is
+  constructible if and only if there exists a decomposition of $X$
+  into a union of constructible locally closed subsets, such that
+  $F$ becomes locally constant, and finite (\resp finite, \resp of
+  finite presentation), on each $X_i$. % source misprint: the subsets $X_i$ (and the sheaf $F$) are not named before use
+
+\item To verify that $F$ is constructible, it suffices to verify
+  that $F| U_i$ is constructible for the $U_i$ of a given open
+  covering of $X$.
+
+\item Let $F:Y\rightarrow X$ be a morphism. Then $f^{\ast}F$ is % source misprint: F:Y\rightarrow X for f:Y\rightarrow X
+  constructible if $F$ is.
+
+\item The set\pageoriginale of points where the fiber of a
+  constructible sheaf is non-empty (\resp non-zero) is a locally
+  constructible subset {\rm (\EGA $0_{\rm III}$ 9.1.2)}.
+
+\item Let $X$ be locally noetherian. Then a sheaf of sets
+  (\resp\ldots) $F$ on $X$ is constructible if and only if for
+  each $x\in X$, there exists a non-empty open subset of the closure
+  $\bar{x}$ of $x$ such that $F$ induces a locally constant sheaf
+  with finite value (\resp\ldots) on $U$. % source misprint: the open subset $U$ is not named before use
+\end{enumerate}
+\end{enonce*}
+
+Proof. Obviously, if $f:Y\rightarrow X$ is a morphism and
+if there exists a decomposition of $X$ into a union of
+locally closed and constructible subsets $X_i$, such that $F$ becomes
+locally constant on each $X_i$, the same holds for $Y$ and
+$f^{\ast}F$ (\cf \EGA IV 1.8.2). This proves the implication $\Leftarrow$
+of (i). Suppose now that $X$ is quasi-compact and
+quasi-separated and let $\{U_i,\ldots,U_n\}$ be an affine open % source misprint: \{U_i,\ldots,U_n\} for \{U_1,\ldots,U_n\}
+covering of $X$ such that $F|U_i$ is constructible for each
+$i$. To find a decomposition of $X$ as in (i), it suffices
+to do so for $U_n$ and for $Y=X-U_n$ (with the induced reduced
+structure), $U_n$ and $Y$ being constructible in $X$ thanks to
+the hypothesis ``$X$ quasi-separated''. Now a decomposition exists for
+$U_n$ by the definition of constructibility, and $Y$ is the union of
+$n-1$ affine opens $V_i=Y\cap U_i$ $(i=1,\ldots,n-1)$ with $F|
+V_i$ constructible, whence the result (i) by induction on $n$. The
+same reasoning proves (ii); indeed, the hypothesis implies that
+$F| U$ is constructible for each ``sufficiently small'' affine open
+$U$, and one can cover an arbitrary affine open $V$ by a
+finite number of such opens. Assertion (ii) shows that the notion of
+constructibility is local on $X$, and (iii), (iv) follow
+immediately. The implication $\Rightarrow$ of (v) is immediate, and does
+not depend on the noetherian hypothesis. If $X$ is noetherian one
+proves the implication $\Leftarrow$ by the usual ``noetherian
+induction''.
+
+\begin{enonce*}{Proposition 2.5}\etiquette[2.5]{IX.prop2.5}
+Let $X$ be quasi-compact and quasi-separated, and $F$ a constructible
+sheaf of groups or of $A$-modules on $X$. Then there exists a
+finite filtration of $F$ whose successive quotients are of the form
+$i_{!}G$, where $i:U\rightarrow X$ is the inclusion of a locally
+closed and constructible subset, and where $G$ is locally constant
+and constructible on $U$. If $X$ is noetherian, there exists such a
+filtration, with irreducible $U$.
+\end{enonce*}
+
+Proof.\pageoriginale By \hyperref[IX.prop2.4]{2.4} (i), there exists a
+decomposition of $X$ into a finite union of constructible locally
+closed subsets $X_i$ such that each $F|X_i$ is locally
+constant and finite (\resp of finite presentation). Let us write $X_i=U_i\cap
+\complement V_i$, where $U_i$ and $V_i$ are constructible opens,
+and let $N$ be the number of opens of $X$ in the subtopology $T$
+generated by $\{U_i,V_i\}$. Let us reason by induction on $N$: if $W$
+is a minimal non-empty element of $T$, it is evident that $F|W$
+is locally constant and of finite presentation. Let $i:W\rightarrow
+X$ be the inclusion morphism and $Y=X-W$. One has the exact sequence
+$$
+0\longrightarrow i_{!}i^{\ast}F\longrightarrow F\longrightarrow F|
+Y\longrightarrow 0{\quoi},
+$$
+and one thus reduces to the same assertion for $Y$ and for the sheaf
+$F| Y$, where one can apply the induction hypothesis.
+
+\begin{enonce*}{Proposition 2.6}\etiquette[2.6]{IX.prop2.6}
+Suppose that $A$ is a noetherian ring.
+\begin{itemize}
+\item[(i)] A finite projective (\resp inductive) limit of constructible
+  sheaves of $A$-modules or of sets is constructible. In
+  particular, the kernel, the cokernel and the image of a morphism of
+  constructible sheaves of $A$-modules are constructible.
+
+\item[(i bis)] A finite projective limit of constructible sheaves of
+  sets (\resp of groups) is constructible, and if
+  $f:F\rightarrow G$ is a morphism of constructible sheaves of
+  groups, the kernel, the image, and the cokernel (if $\Iim(f)$ is a
+  normal subgroup) are constructible. A finite inductive limit
+  of constructible sheaves of sets is constructible.
+
+\item[(ii)] Let $0\rightarrow M'\rightarrow M\rightarrow M''\rightarrow 0$
+  be an exact sequence of sheaves of $A$-modules (\resp of groups) with
+  $M'$, $M''$ constructible. Then $M$ is constructible.
+
+\item[(iii)] Let $M_1\rightarrow M_2\rightarrow M_3\rightarrow
+  M_4\rightarrow M_5$ be an exact sequence of sheaves of
+  $A$-modules. Then if $M_i$ is constructible for $i=1,2,4,5$, the
+  same holds for $i=3$.
+\end{itemize}
+\end{enonce*}
+
+\emph{Proof.} (i) We\pageoriginale leave the set-theoretic assertions
+and those for groups to the reader. For the case of sheaves
+of $A$-modules, it suffices to prove that the kernel and the cokernel of a
+morphism $f:F\rightarrow G$ of constructible sheaves of $A$-modules
+are constructible. The assertion is local on $X$, and
+one may therefore suppose $X$ affine, hence quasi-compact and
+quasi-separated. Then one reduces to the case where $F$ and $G$ are locally
+constant by \hyperref[IX.prop2.4]{2.4}. (i), and one finishes by using \hyperref[IX.lem2.1]{2.1} (ii) and % source misprint: stray period in "2.4. (i)"
+the noetherian hypothesis on $A$. One proves in an analogous way
+assertion (ii) using \hyperref[IX.lem2.1]{2.1} (iii). Assertion (iii) is
+immediate from (i) and (ii).
+
+\begin{enonce*}{Proposition 2.7}\etiquette[2.7]{IX.prop2.7}
+Let $X$ be a quasi-compact and quasi-separated scheme, $F$ a sheaf
+of sets (\resp of $A$-modules). For $F$ to be constructible,
+it is necessary and sufficient that it be isomorphic to the cokernel of a pair of
+morphisms $H\rightrightarrows G$, where $H$ and $G$ are sheaves
+of sets representable by étale schemes of finite presentation
+over $X$ (\resp that $F$ be isomorphic to the cokernel of a
+homomorphism $𝒜_{V,X}\rightarrow 𝒜_{U,X}$, where $U$ and $V$ are
+two étale schemes of finite presentation over $X$).
+\end{enonce*}
+
+The sufficiency follows easily from \hyperref[IX.prop2.6]{2.6} (i bis).
+
+Suppose that $F$ is a constructible sheaf of
+sets. Using the existence of infinite sums in the étale
+site over $X$, one sees that one can find an epimorphism
+$G\rightarrow F$, with $G$ representable by a scheme étale over $X$,
+which one can moreover suppose to be a sum of affine schemes $G_i$ $(i\in I)$,
+hence separated over $S$. For every finite subset $J$ of the set % source misprint: "over $S$" for "over $X$"
+of indices $I$, let $G_J$ be the sum of the $G_i$ for $i\in J$, and $F_J$
+its image in $F$. Since $G_J$ and $F$ are constructible, so
+is $F_J$ (\hyperref[IX.prop2.6]{2.6} (i bis)), hence the set $X_J$ of $x\in X$
+such that the fibers of $F$ and $F_J$ at a geometric point of $X$ over
+$x$ are equal is locally constructible \hyperref[IX.prop2.4]{2.4} (iv)). Since the % source misprint: missing opening parenthesis before 2.4 (iv)
+family of the $X_J$ is increasing with union $X$, and $X$ is
+quasi-compact, one of the $X_J$ is equal to $X$ (\EGA IV 1.9.9). This
+shows, at the cost of replacing $G$ by $G_J$, that one can suppose $G$
+affine, hence separated over $X$, and quasi-compact over $X$ since $X$ is
+quasi-separated (\EGA IV 1.2.4). Let then $H=\fprod{G}{G}{F}$. It is a
+subsheaf of $\fprod{G}{G}{S}$ which is representable, hence is % source misprint: \fprod{G}{G}{S}, S for X
+itself representable (VIII 6.1). Since $G$ is moreover constructible % source misprint: probably $H$ for $G$
+(\hyperref[IX.prop2.6]{2.6} (i bis)),\pageoriginale it follows again from the preceding argument
+that it is quasi-compact, hence (being separated over $X$) of finite
+presentation over $X$. This proves the first assertion of \hyperref[IX.prop2.7]{2.7}, and the
+second is proved by the same method (NB it is not necessary that
+$A$ be noetherian). Let us point out in passing that the proof also proves
+the following corollary:
+
+\begin{enonce*}{Corollary 2.7.1}\etiquette[2.7.1]{IX.cor2.7.1}
+Let $X$ be a scheme, $F$ a scheme étale over $X$. For the
+corresponding étale sheaf on $X$ to be constructible, it is necessary and
+sufficient that $F$ be of finite presentation over $X$.
+\end{enonce*}
+
+Proposition \hyperref[IX.prop2.7]{2.7} will be useful to us here above all for deducing certain
+properties of passage to the limit for constructible sheaves:
+
+\begin{enonce*}{Corollary 2.7.2}\etiquette[2.7.2]{IX.cor2.7.2}
+Let $X$ be a quasi-compact and quasi-separated scheme. Then every sheaf
+of sets (\resp of ind-p-groups, \resp of $A$-modules) on $X$ is
+the inductive limit of a filtered inductive system of constructible
+sheaves of sets (\resp\ldots).
+\end{enonce*}
+
+If $F$ is a sheaf of sets, let us take up the notation of the
+proof of \hyperref[IX.prop2.7]{2.7}, and let $L$ be the set of pairs $(J,H')$, where
+$J$ is a finite subset of $I$ and $H'$ a quasi-compact open subset
+of $H_J=\fprod{G_J}{G_J}{F}$. One orders $L$ in the
+obvious way, and one notes that, since $F$ is the limit of the $F_J$, and
+since each $F_J$ is the limit of the $\Coker(H'\rightarrow G_J)$ for the
+quasi-compact opens $H'$ of $H_J$, $F$ is the inductive limit of the
+inductive system of the $F_{\ell}=\Coker(H'\rightarrow F_J)$ for % source misprint: \Coker(H'\rightarrow F_J) for \Coker(H'\rightarrow G_J)
+$\ell=(H',J)\in L$, whence the set-theoretic case. The case of sheaves of
+$A$-modules is treated essentially in the same way,
+beginning by representing $F$ as the cokernel of a homomorphism
+$𝒜_{V,X}\rightarrow 𝒜_{U,X}$, with $U$, $V$ étale and
+separated schemes over $X$. The case of ind-$\sheaf{p}$-groups requires a little more
+attention. Taking up the preceding notation again, we denote by
+$L(G_J)$ the free sheaf of groups generated by the sheaf
+of sets $G_J$, by $N_J$ the kernel of the homomorphism
+$L(G_J)\rightarrow F$ deduced from $G_J\rightarrow F$, by $L$ the set
+of pairs $(J,N')$, where $N'$ is a subsheaf of \emph{sets}
+of $N_J$ which is ``quasi-compact'' \ie such that there exists an
+epimorphism $P\rightarrow N'$, with $P$ representable by a
+quasi-compact $X$-scheme. One orders $L$ by declaring that $(J,N')$ is
+smaller than $(J_1, N'_1)$ if $J\subset J_1$ and if
+the canonical\pageoriginale homomorphism $L(G_J)\rightarrow L(G_{J_1})$
+maps $N_1$ into $N'_1$. It is immediate that $L$ is filtered, and % source misprint: N_1 for N'
+that one obtains an inductive system of sheaves of groups
+$F_{\ell}$, indexed by $L$, by taking, for $\ell=(J,N')$,
+$F_{\ell}=$ quotient sheaf of groups of $L(G_J)$ by the
+normal subsheaf of groups generated by $N'$. It is moreover immediate
+that $F$ is isomorphic to the inductive limit of the $F_{\ell}$, and
+it remains to prove that there exists a subset $L'$ of $L$, cofinal in
+$L$, such that for $\ell\in L'$, $F_{\ell}$ is a \emph{constructible}
+sheaf of $\sheaf{p}$-groups. For this, it suffices to prove
+that for every $J$, one can find a subsheaf of sets $N'$
+of $N_J$ which is quasi-compact, contains a given quasi-compact
+subsheaf of sets $N'_0$, and is such that the corresponding $F_{\ell}$
+is a constructible sheaf of $\sheaf{p}$-groups. Let us note first that
+it suffices, for this, that the fibers
+of $F_{\ell}$ be finite $\sheaf{p}$-groups: then $F_{\ell}$ will
+automatically be constructible, as the reader will verify without
+difficulty. On the other hand, the reader will also be able to verify that
+the set $X_{N'}$ of points $x$ of $X$ such that the fiber of
+$F_{\ell}$ at a geometric point over $x$ is a
+finite $\sheaf{p}$-group is locally constructible. Moreover, the subsets
+$X_{N'}$ of $X$ are an increasing function of $N'$, and finally their union
+is the whole of $X$: this last point follows from the fact that the inductive
+limit of the $F_{\ell}$, for $\ell=(N',J)$ with $J$ fixed, is the
+subsheaf of groups $F_J$ of $F$ generated by the subsheaf
+of sets $F_J$, which is quasi-compact, hence $\bar{F_J}$ has % source misprint: the first $F_J$ (subsheaf of groups) probably $\bar{F_J}$
+as fibers finite $\sheaf{p}$-groups. On the other hand, in a free group on
+a finite number of generators, hence if it is represented as a % source misprint: sentence garbled in the source, translated literally
+filtered union of its finite subsets, one of these generates
+the whole subgroup. From this it follows easily that the union of the
+$X_{N'}$ is indeed $X$. Using again (\EGA IV 1.9.9) one finds
+that one of the $X_{N'}$ is equal to $X$, which completes the proof of
+\hyperref[IX.cor2.7.2]{2.7.2}.
+
+\setcounter{subsection}{7}
+\setcounter{subsubsection}{2}
+\paragraph{}\etiquette[2.7.2.1]{IX.par2.7.2.1}
+Let us note that the somewhat painful proof of the case of group
+schemes brings to light the lack of a convenient sorites for the
+conditions of constructibility for sheaves of groups with fibers
+not necessarily finite; we apologize for this to the reader, inviting
+him to fill this gap if need be by his own means, and
+point out to him by way of consolation that in \hyperref[IX.prop2.9]{2.9} (iii) we obtain
+a simpler proof when $X$ is noetherian.
+
+\begin{enonce*}{Corollary 2.7.3}\etiquette[2.7.3]{IX.cor2.7.3}
+Let\pageoriginale $X$ be a quasi-compact and quasi-separated scheme, $F$
+a constructible sheaf of sets (\resp of ind-finite groups, \resp of
+$A$-modules). Then the functor $\Hom(F,G)$, where $G$ is
+a variable sheaf of sets (\resp\ldots), commutes with inductive
+limits in $G$. In the case where $F$ is a sheaf of $A$-modules,
+$A$ being noetherian, the functors $\Ext^{i}(X;F,G)$ in the $A$-module
+$G$ also commute with inductive limits.
+\end{enonce*}
+
+This follows from \hyperref[IX.prop2.7]{2.7} and (VII 3.3) by the usual arguments, which are
+left to the reader. Likewise, the conjunction of \hyperref[IX.prop2.7]{2.7} and of the results of
+(VII 5) easily gives:
+
+\begin{enonce*}{Corollary 2.7.4}\etiquette[2.7.4]{IX.cor2.7.4}
+Let $I$ be a filtered category, $i\mapsto X_i:I^0\rightarrow (\Sch)$
+a functor which transforms arrows into affine morphisms and
+objects into quasi-compact and quasi-separated schemes. For every
+scheme $Y$, let $F_{c}(Y)$ be the category of constructible sheaves of sets
+(\resp of ind-$\sheaf{p}$-groups, \resp of $A$-modules)
+on $Y$. Then one has an equivalence of categories
+$$
+F_{c}(X)\xleftarrow{\approx}\varinjlim_i F_{c}(X_i){\quoi},
+$$
+where $X=\varprojlim_i X_i$ {\rm (VII 5)} and where the right-hand side
+denotes the category $\varinjlim$ of fibered categories, defined in\hspace{1cm} % source misprint: reference left blank after "defined in"
+In particular, every constructible sheaf of sets (\resp\ldots)
+on $X$ is isomorphic to the inverse image of a sheaf of the same nature
+on one of the $X_i$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 2.8}\etiquette[2.8]{IX.prop2.8}
+Let $f:X\rightarrow Y$ be a surjective morphism locally of
+finite presentation, and let $F$ be a sheaf of sets (\resp\ldots)
+on $Y$. Then $F$ is constructible if and only if $f^{\ast}(F)$ is.
+\end{enonce*}
+
+We shall use the
+
+\begin{enonce*}{Lemma 2.8.1}\etiquette[2.8.1]{IX.lem2.8.1}
+Let $f:X\rightarrow Y$ be a surjective morphism locally of
+finite presentation, with $Y$ quasi-compact and quasi-separated. Then there
+exists a finite partition of $Y$ into subschemes $Y_i$ of
+finite presentation over $Y$ (in particular\pageoriginale each $Y_i$
+is constructible in $X$) and for every $i$, finite surjective % source misprint: "in $X$" for "in $Y$"
+morphisms $Y''_i\xrightarrow{g_i}Y'_i\xrightarrow{h_i}Y_i$, with
+$h_i$ étale and $g_i$ locally free (\ie flat and of finite
+presentation, in addition to the condition $g_i$ finite), and radicial, and finally a
+$Y$-morphism $Y''_i\rightarrow X$\footnote[1]{This statement is also
+  given in \EGA IV 17.16.4.}.
+\end{enonce*}
+
+Using the fact that $Y$ is quasi-compact and quasi-separated, one
+reduces easily to the case where $Y$ is quasi-affine hence separated (by
+using a finite affine open covering $(U_i)_{1\leq i\leq n}$
+of $Y$ and considering the $Y_i=U_i-U_i\cap \bigcup_{j< i} U_j$), then
+to the case $Y$ affine (by the same argument). The scheme $X$ is the union
+of affine opens $X_i$, and the image $T_i$ of $X_i$ in $Y$ is
+constructible (\EGA IV 1.8.4), the union of the $T_i$ is $X$ since $f$ % source misprint: "is $X$" for "is $Y$"
+is surjective, whence it follows that $X$ is the union of a finite number of the % source misprint: "$X$" for "$Y$"
+$T_i$ (\EGA IV 1.9.9), so that, replacing $X$ by the
+sum scheme of the corresponding $X_i$, one may suppose $X$ affine. Then the
+standard passage to the limit procedure (\EGA IV 8 8.1.2 c)) allows us % source misprint: "IV 8 8.1.2" for "IV 8.1.2"
+to suppose moreover $Y$ noetherian. The usual noetherian induction,
+and the passage to the limit procedure (\EGA IV 8.1.2 a))
+reduce us to the case where $Y$ is reduced to the spectrum of a field $k$. Since
+then $X\neq ∅$, there exists a closed point $x$ in $X$, which
+corresponds to a finite extension $k'$ of $k$, itself a
+radicial extension of a separable extension $k'_s$ of $k$. One then takes
+$Y'=\Spec(k'_s)$, $Y''=\Spec(k')$, which completes the proof of
+\hyperref[IX.lem2.8.1]{2.8.1}.
+
+The necessity in \hyperref[IX.prop2.8]{2.8} being trivial (\hyperref[IX.prop2.4]{2.4} (iii)), let us prove the
+sufficiency. One is then reduced, by the preceding lemma, to the case where $f$
+is of the form $gh$, where $g$ and $h$ satisfy the conditions stated
+for $g_i$, $h_i$ in the lemma. One may therefore suppose successively,
+either that $f$ is finite radicial, a trivial case by (VIII 1.1), or that
+$f$ is finite étale. Let us note moreover that, using the hypothesis that
+$f^{\ast}(F)$ is constructible and the definition of
+constructibility, we could suppose (at the cost of replacing $X$ by
+an $X$-prescheme $X'=\coprod_i X_i$ of finite presentation and with
+surjective structure morphism) that $f^{\ast}(F)$ is already locally
+constant. But when $f$ is étale and surjective, this implies that
+$F$ is locally constant. Since moreover the hypotheses made on
+the fibers of $f^{\ast}(F)$ remain valid for those of $F$, $f$
+being surjective, it indeed follows that $F$ is constructible, which
+completes the proof of \hyperref[IX.prop2.8]{2.8}.
+
+\begin{enonce*}{Proposition 2.9}\etiquette[2.9]{IX.prop2.9}
+Let\pageoriginale $X$ be a noetherian scheme, $A$ a noetherian
+ring, and $p$ a set of prime numbers.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The category of sheaves of sets (\resp of ind
+$p$-groups, \resp of $A$-modules) on $X$ is locally
+noetherian, that is, possesses a set of generators formed
+of noetherian objects.
+
+\item A sheaf $F$ of sets (\resp of ind $p$-groups, \resp of
+$A$-modules) on $X$ is constructible if and only if it is
+noetherian. If $F$ is a sheaf of $A$-modules, then $F$ is
+constructible if and only if it is a quotient of a finite sum of
+sheaves of the form $A_{U/X}$, where $U\rightarrow X$ is étale and of
+finite type (notation of {\rm IV.2.4}: $A_{U/X}=A_U$).
+
+\item The constructible subsheaves of a sheaf $F$ of sets
+(\resp\ldots) form an inductive system, and $F$ is the inductive limit
+of these subsheaves.
+\end{enumerate}
+\end{enonce*}
+
+Proof. One leaves the set-theoretic assertion to the reader. Let us treat
+first the case of a sheaf of $A$-modules. For (i) one must find
+a set of generators whose elements are noetherian
+objects. Now the sheaves of the form $A_{U/X}$, $U\rightarrow X$
+étale and of finite type form a set of generators which one sees
+easily to be constructible, and it therefore suffices to prove
+the following lemma:
+
+\begin{enonce*}{Lemma 2.10}\etiquette[2.10]{IX.lem2.10}
+Let $X$ be noetherian. Then every constructible $A$-Module is noetherian.
+\end{enonce*}
+
+Proof of the lemma.
+
+By noetherian induction we suppose the lemma true for each
+subscheme $X'$ of $X$ distinct from $X$. Let us take a non-empty open
+$X_0$ of $X$ such that $F$ induces a locally constant sheaf $F_0$
+on $X_0$.
+
+Now let $\{F_i\}$, $i\in \NN$ be an increasing
+sequence of subsheaves of $F_0$. Since for a geometric point
+$P$, generic for an irreducible component of $X_0$, the fiber of
+$F_0$ at $P$ is of finite type, the sequence of fibers
+$(F_i)_P$\pageoriginale is stationary, and we may suppose
+that it is constant. Now let $Q$ be a geometric point of $X_0$ which is a
+\emph{specialization} of $P$ (VIII 7.2). Since $F_0$ is locally
+constant on $X_0$, one sees immediately that the
+specialization morphism $F_{0_Q}\rightarrow F_{0_P}$ (VIII.7) is bijective,
+hence $(F_i)_Q\rightarrow (F_i)_P$ is \emph{injective} for each $i$.
+
+Let $V/X$ be étale and $P$-pointed, and $s_1,\ldots,s_n$ sections
+$\in F_1(V)$ which generate $(F_1)_P$. Then the $s_i$ generate
+$(F_i)_Q$ for each $i$ and each geometric point $Q$ which is a
+specialization of $P$ over $V$. The sequence of sheaves $F_i$
+is therefore constant in a neighborhood of the image of $P$, say in
+$X'\neq ∅$. Let $Y=X-X'$; it therefore suffices to prove that the sequence
+of the $F_i| Y$ is stationary, which follows from the noetherian
+induction hypothesis.
+
+The assertions (ii) for $A$-modules are now immediate:
+Since the $A_{U/X}$ are noetherian generators, one obviously has
+$F$ noetherian $\Leftrightarrow F$ is a quotient of a finite sum of
+sheaves $A_{U/X}$. Now $A_{U/X}$ is constructible, and consequently,
+taking into account \hyperref[IX.prop2.6]{2.6}, $F$ noetherian $\Rightarrow F$ constructible;
+the inverse implication being already established (\hyperref[IX.lem2.10]{2.10}), this establishes
+(ii). Finally, assertion (iii) for $A$-modules is a property
+of locally noetherian categories (\cf [1], Ch. IV).

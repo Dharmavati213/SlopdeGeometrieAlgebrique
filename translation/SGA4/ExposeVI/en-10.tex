@@ -1,0 +1,603 @@
+\section{Projective limits of fibered topoi}\etiquette[8]{VI.sec8}
+
+\subsection{Generalities}\etiquette[8.1]{VI.subsec8.1}
+
+\begin{enonce*}{Definition 8.1.1}\etiquette[8.1.1]{VI.def8.1.1}
+Let $𝒰$ be a universe and $p:F \to I$ a fibered
+$𝒰$-topos. A pair $(C, m)$ consisting of a $𝒰$-topos $C$ and
+a cartesian morphism $m : C \times I \to F$ of fibered
+$𝒰$-topoi over $I$ is called a projective limit of the fibered topos $F$
+if for every $𝒰$-topos $D$, the functor
+\begin{equation*}
+\Hhomtop(D, C) \to \Hhomtop_{\cart/I}(D\times I, F)\tag{8.1.1.1}
+\end{equation*}\etiquette[8.1.1.1]{VI.eq8.1.1.1}
+obtained by composing the base change functor
+$$
+\Hhomtop(D, C) \to \Hhomtop_{I}(D\times I, C \times I)
+$$
+and the functor of composition with $m$ (\hyperref[VI.subsubsec7.1.8]{7.1.8}), is an equivalence of
+categories. \emph{(\cf \hyperref[VI.par8.1.3.3]{8.1.3.3} for a more ``geometric'' formulation)}.
+\end{enonce*}
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[8.1.2]{VI.subsubsec8.1.2}
+
+We use the notation of \hyperref[VI.def8.1.1]{8.1.1}. Let $D$ be a $𝒰$-topos and $m_I : D
+\times I \to F$ a morphism of fibered $𝒰$-topoi. Translating
+definition \hyperref[VI.def8.1.1]{8.1.1}, one notes at once that there exists a morphism of
+topoi $n : D \to C$, and an isomorphism of morphisms of fibered topoi
+over $I$, $\gamma : m_{1} \xrightarrow{\sim} m_{\circ} (n \times \id_I)$, % source misprint: $m_{\circ}$ for $m \circ$ (and $m_I$ / $m_1$)
+making the diagram commutative:
+\[\vcenter{
+\xymatrix@C=.75cm@R=.5cm{
+D \times I  \ar[rrrr]^{m_1} \ar[dddd]_{m\times \id_I} &&{\phantom{.}}\ar@/_.5pc/@{-->}[dr]_{\gamma}  &&F\\
+                         & &{\phantom{a}}& &\\
+                         & && & \\
+                         & && & \\
+C \times I \ar[rrrruuuu]_{m_1}&& &&{\phantom{a}}\\
+}}\leqno{(8.1.2.1)} % source misprint: arrows labelled $m\times \id_I$ and $m_1$ for $n\times \id_I$ and $m$
+\]\etiquette[8.1.2.1]{VI.eq8.1.2.1}
+Moreover, if $(n', \gamma')$ is another pair having the
+above property, there exists a \emph{unique} isomorphism $\eta : n
+\xrightarrow{\sim} n'$ such that
+\begin{equation*}
+\gamma \circ m (n \times \id) = \gamma'{\quoi}.\tag{8.1.2.2} % source misprint: $n$ for $\eta$ in $m (n \times \id)$
+\end{equation*}\etiquette[8.1.2.2]{VI.eq8.1.2.2}
+From\pageoriginale this it follows that, if $(D, m_1)$ is a projective
+limit of $F$, $n$ is an equivalence of $𝒰$-topoi
+(IV 3.4) and that the additional
+datum of the isomorphism $\gamma$ making the
+diagram \eqhyperref[VI.eq8.1.2.1]{8.1.2.1} commute determines the pair $(n, \gamma)$
+up to canonical
+isomorphism. The existence of the projective limit will be
+proved in
+\hyperref[VI.thm8.2.3]{8.2.3} when $I$ is cofiltered.
+
+\subsubsection{}\etiquette[8.1.3]{VI.subsubsec8.1.3}
+One denotes by
+$$
+\limtop{I} F \mbox{ or } \limtop{I}
+F_i \mbox{ or also } \underleftarrow{F}
+$$
+a projective limit of the fibered topos $F$, by $\mu :
+(\limtop{I} F) \times I \to F$ the
+canonical morphism, and for every object $i$ of $I$ one denotes by
+$$
+\mu_i : \underleftarrow{F} \simeq \underleftarrow{F} \times {i} \to F_{i} % source misprint: ${i}$ for $\{i\}$
+$$
+the morphism of topoi induced by $\mu$ on the fibers at $i$.
+
+Let us choose a bisplitting of $F$ (\hyperref[VI.subsubsec7.1.4]{7.1.4}), \ie for every $f : i \to j$
+a morphism of topoi $f\bigdot = (f^{\ast}, f_{\ast}) : F_i \to F_j$ such
+that $f^{\ast}$ is an inverse image functor for the fibered
+structure. One then has, for every pair $i \xrightarrow{f} j
+\xrightarrow{g} k$ of composable morphisms of $I$, an isomorphism of
+morphisms of topoi (\hyperref[VI.subsubsec7.1.3]{7.1.3})
+$$
+c_{f, g} : g.f. \simeq (gf).\quad {\quoi}.
+$$
+Since $\mu$ is a cartesian morphism of fibered topoi, one has for every
+morphism $f : i \to j$ of $I$ an isomorphism of morphisms of topoi
+(\hyperref[VI.subsubsec7.1.6]{7.1.6})
+\begin{equation*}
+b_f  : f. \mu_i \xrightarrow{\sim} \mu_j{\quoi},\tag{8.1.3.1}
+\end{equation*}\etiquette[8.1.3.1.]{VI.eq8.1.3.1}
+
+and the family of the $b_f$ satisfies relations analogous to the
+relations \eqhyperref[VI.eq7.1.6.2]{7.1.6.2}
+
+\setcounter{paragraph}{1}
+\paragraph{}\etiquette[8.1.3.2]{VI.par8.1.3.2}
+
+Let $D$ be a $𝒰$-topos, $m : D \times I \to F$ a morphism of fibered
+topoi, $m_i : D = D \times \{i\} \to F_i$ the morphisms induced by
+$m$ on the fibers and, for every $f : i \to j$,
+$$
+b'_f : f . m_i \xrightarrow{\sim} m_j{\quoi},
+$$
+the transition isomorphism. It follows from \hyperref[VI.subsubsec8.1.2]{8.1.2} that there exist a
+morphism of topoi $n : D \to
+\underleftarrow{F}$\pageoriginale and a family of isomorphisms:
+$$
+\gamma_i : m_i \xrightarrow{\sim} \mu_i n \quad i \in \ob I {\quoi},
+$$
+such that for every $f : i \to j$ one has:
+$$
+b_f \circ f. (\gamma_i) = \gamma_j \circ b'_f{\quoi}.
+$$
+Moreover, the morphism $n$ and the family of the $\gamma_i$, $i \in ob (I)$,
+are determined up to unique isomorphism (\hyperref[VI.subsubsec8.1.2]{8.1.2}).
+
+Conversely, when one is given a topos $\underleftarrow{F}$,
+morphisms $\mu_i : \underleftarrow{F} \to F_i$ and isomorphisms $b_f$
+\eqhyperref[VI.eq8.1.3.1]{8.1.3.1.}, satisfying the usual compatibility conditions, and
+when all these data have the universal property described
+above, there exists a unique morphism $\mu : \underleftarrow{F} \times
+I \to F$ of fibered topoi which gives rise to the $\mu_{i}$ and to the
+$b_f$, and $(\underleftarrow{F}, \mu)$ is a projective limit of the fibered
+topos $F$.
+
+\paragraph{}\etiquette[8.1.3.3]{VI.par8.1.3.3}
+
+Let $𝒱$ be a universe such that $\sheaf{\Uu} \in
+𝒱$. The above considerations
+thus make it possible to interpret projective limits of
+fibered topoi as ``projective limits'', in the sense of
+2-categories, of the pseudo-functors with values in the 2-category of
+fibered $𝒰$-topoi that are elements of $𝒱$, deduced from the
+fibered structure by choosing the morphisms $f.$. However, the reader will take care
+not to confuse this notion of ``projective limit'' in the sense of
+2-categories (with commutation isomorphism) with the strict
+(or naive) notion of projective limit (strict commutativity of
+diagrams). Even when the strict notion makes sense (when the
+pseudo-functor is a genuine functor) the notions of generalized ``projective
+limit'' and of strict projective limit do not
+coincide in general.
+
+\subsubsection{}\etiquette[8.1.4]{VI.subsubsec8.1.4}
+
+Let $p : F \to I$ and $q : G \to I$ be two fibered $𝒰$-topoi and $m : F
+\to G$ a morphism of fibered topoi. Assume that the fibered topoi
+$F$ and $G$ have projective limits (\hyperref[VI.def8.1.1]{8.1.1}). It then follows
+immediately from definition \hyperref[VI.def8.1.1]{8.1.1} that there exist a morphism of
+topoi:
+\begin{equation*}
+\underleftarrow{m} : \underleftarrow{F} \to
+\underleftarrow{G}{\quoi},\tag{8.1.4.1}
+\end{equation*}\etiquette[8.1.4.1]{VI.eq8.1.4.1}
+and an isomorphism of morphisms of fibered topoi $\gamma : m \circ \mu
+\xrightarrow{\sim} \mu \circ \underleftarrow{m} \times \id_{I}$, making
+the\pageoriginale diagram commutative
+\[\vcenter{
+  \xymatrix@C=.6cm@R=.45cm{
+\underleftarrow{F}\times I \ar[rrr]^{\mu}
+\ar[ddd]_{\underleftarrow{m}\times \id_I}   && & F\ar[ddd]^{m}\\
+                          &            & &\\
+                          &            & &\ar@/_.55pc/@{-->}[ld]_{\gamma} \\
+\underleftarrow{G}\times I \ar[rrr]^{\mu} &       & &  G&.
+}}\leqno{(8.1.4.2)}
+\]\etiquette[8.1.4.2]{VI.eq8.1.4.2}
+Moreover, if $(\underleftarrow{m}', \gamma')$ is another pair having
+the above property, there exists a \emph{unique} isomorphism $n:
+\underleftarrow{m} \xrightarrow{\sim} \underleftarrow{m}'$ of morphisms of
+topoi such that
+$$
+\gamma \circ \mu (\eta \times \id) = \gamma'{\quoi}. % source misprint: the isomorphism is named $n$ in the text, $\eta$ in the formula
+$$
+
+\subsubsection{}\etiquette[8.1.5]{VI.subsubsec8.1.5}
+
+Let $p : F \to I$ be a fibered $𝒰$-topos that is an element of
+$𝒱$, $\phi : I'\to I$ a functor that is an element of $𝒱$, $p_{\phi} : F_{\phi} \to I'$ the
+fibered $𝒰$-topos deduced from $(F, p)$ by the base change $\phi$
+(\hyperref[VI.subsubsec7.1.9]{7.1.9}). Let $(\underleftarrow{F}, \mu)$ be a projective limit of $F$. One
+obtains by base change a morphism of fibered topoi over $I'$:
+$$
+\mu' : \underleftarrow{F} \times I' \to F{\quoi}. % source misprint: target $F$ for $F_{\phi}$
+$$
+Let $(\underleftarrow{F}_{\phi}, \mu_{\phi})$ be a projective limit of
+$F_{\phi}$. One then has, by the universal property of the projective
+limit (\hyperref[VI.subsubsec8.1.2]{8.1.2}), a morphism of topoi
+$$
+m_{\phi} : \underleftarrow{F} \to \underleftarrow{F}_{\phi}{\quoi},
+$$
+and an isomorphism of morphisms of fibered topoi over $I'$:
+$$
+\gamma : \mu'\xrightarrow{\sim} \mu_{\phi} \circ (m_{\phi} \times \id_{I'}){\quoi}.
+$$
+The pair $(m_{\phi}, \gamma)$ is determined up to unique
+isomorphism.
+
+\subsubsection{}\etiquette[8.1.6]{VI.subsubsec8.1.6}
+
+Let $p : F \to I$ be a fibered $𝒰$-site over a small category $I$,
+$F^{\sim/I} \to I$ the associated fibered $𝒰$-topos (\hyperref[VI.subsubsec7.2.6]{7.2.6}) and $D$ a
+$U$-topos. One has first of all a functor % source misprint: $U$ for $𝒰$
+\begin{equation*}
+\Hhomtop_{\cart / I} (D \times I, F^{\sim/I}) \to
+\Mmorsite_{\cart/I}(D \times I, F){\quoi},\tag{8.1.6.1}
+\end{equation*}\etiquette[8.1.6.1]{VI.eq8.1.6.1}
+which associates to every $m$ the composite functor of $m^{\ast}$ with
+$\epsilon_{F /I}$ (\hyperref[VI.prop7.2.7]{7.2.7}). Moreover, by definition of the category
+$\Mmorsite_{\cart /I} (D \times I, F)$ \eqhyperref[VI.eq7.2.2.2]{7.2.2.2}, one has a functor
+\begin{equation*}
+\Mmorsite_{\cart/I}(D \times I, F) \to \Hhom_{\cart / I} (F, D \times
+I)^{\circ}{\quoi}.\tag{8.1.6.2}
+\end{equation*}\etiquette[8.1.6.2]{VI.eq8.1.6.2}
+Finally,\pageoriginale by definition of the inductive limit (\hyperref[VI.def6.3]{6.3}), one has
+a functor
+\begin{equation*}
+\Hhom_{\cart / I} (F, D \times I)^{\circ} \to
+\Hhom(\varinjlim_{I^{\circ}}F, D)^{\circ}{\quoi}.\tag{8.1.6.3}
+\end{equation*}\etiquette[8.1.6.3]{VI.eq8.1.6.3}
+Let us denote by
+\begin{equation*}
+\Theta : \Hhomtop_{\cart / I}(D \times I, F^{\sim / I}) \to
+\Hom(\varinjlim_{I^{\circ}}F, D)^{\circ}\tag{8.1.6.4}
+\end{equation*}\etiquette[8.1.6.4]{VI.eq8.1.6.4}
+the composite of these last three functors and by
+\begin{equation*}
+\Pi : F \to \varinjlim_{I^{\circ}}{\quoi},\tag{8.1.6.5} % source misprint: $F$ missing after $\varinjlim_{I^{\circ}}$
+\end{equation*}\etiquette[8.1.6.5]{VI.eq8.1.6.5}
+the canonical functor.
+
+\begin{enonce*}{Proposition 8.1.7}\etiquette[8.1.7]{VI.prop8.1.7}
+The functor $\Theta$ is fully faithful. Its essential image is
+the set of functors $m : \varinjlim_{I^{\circ}}F \to D$ such that
+the functor
+$$
+(m \circ \Pi, p) : F \to D \times I
+$$
+is a morphism of the total site $D \times I$ into the total site $F$.
+\end{enonce*}
+
+It follows from \hyperref[VI.prop7.2.7]{7.2.7} that the functor \eqhyperref[VI.eq8.1.6.1]{8.1.6.1} is an equivalence of
+categories, from \hyperref[VI.subsubsec7.2.2]{7.2.2} that the functor (8.1.6.2) is fully faithful
+and from \hyperref[VI.def6.3]{6.3} that the functor \eqhyperref[VI.eq8.1.6.4]{8.1.6.4} is an equivalence of % source misprint: 8.1.6.4 for 8.1.6.3
+categories. Consequently $\Theta$ is fully faithful. A functor $m :
+\varinjlim_{I^{\circ}}F \to D$ is isomorphic to the image
+under $\Hhom_{\cart / I} (F, D \times I)^{\circ} \to \Hhom(
+\varinjlim_{I^{\circ}}F, D)^{\circ}$ of the functor $(m \circ
+\Pi, p)$, and such a functor is in the essential image of
+\eqhyperref[VI.eq8.1.6.2]{8.1.6.2} if and only if it is a morphism of the total site $D
+\times I$ into the total site $F$ (\hyperref[VI.thm7.4.13.1]{7.4.13.1}); whence the proposition.
+
+\subsection{Construction of the projective limit when the index
+  category is cofiltered.}\etiquette[8.2]{VI.subsec8.2}
+
+\begin{enonce*}{Lemma 8.2.1}\etiquette[8.2.1]{VI.lem8.2.1}
+Let $I$ and $I'$ be two cofiltered categories \emph{(I 8.1)} and $\phi :
+I'\to I$ a functor such that $\phi^{\circ} : {I'}^{\circ} \to
+I^{\circ}$ is cofinal \emph{(I 8.1)}. Let moreover $p : F \to I$ be a fibered $𝒰$-topos, $D$ a
+$𝒰$-topos, $m : D \times I \to F$ a cartesian morphism of fibered
+topoi, $m': D \times I'\to F$ the morphism of fibered topoi deduced from
+$m$ by the base change $\phi$ (\hyperref[VI.subsubsec7.1.9]{7.1.9}). The pair $(D, m)$ is
+a projective limit of $F$ if and only if $(D, m')$ is a
+projective limit of $F'$.
+\end{enonce*}
+
+The proof\pageoriginale is only a rather long routine
+verification. It is left to the patient reader, who may use the
+point of view of projective limits of pseudo-functors (\hyperref[VI.par8.1.3.3]{8.1.3.3}).
+
+\begin{enonce*}{Lemma 8.2.2}\etiquette[8.2.2]{VI.lem8.2.2}
+Let $p : F \to I$ be a fibered $𝒰$-site over a small cofiltered
+category, $\underleftarrow{F}$ the inductive limit of the fibered
+category $F$ (6.3.9), $\pi : F \to \underleftarrow{F}$ the canonical
+functor. Let us endow $\underleftarrow{F}$ with the coarsest topology
+making the functor $\pi$ continuous \emph{(III 1)}. Let $D$ be a
+$𝒰$-site and $n : \underleftarrow{F} \to D$ a functor. The following properties are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $n$ is a morphism of sites $D \to \underleftarrow{F}$.
+
+\item $n \circ \pi$ is a morphism of sites (where $F$ is endowed with the
+  total topology).
+
+\item $(n \circ \pi, p) :  F \to D \times I$ is a morphism of the total
+  site $D \times I$ into the total site $F$.
+
+\item For every object $i$ of $I$, the composite functor $F_j
+  \xrightarrow{\alpha_{i!}} F \xrightarrow{n \circ \pi} D$ is a % source misprint: $F_j$ for $F_i$
+  morphism of sites.
+\end{enumerate}
+\end{enonce*}
+
+One has i) = ii) by (\hyperref[VI.exe6.6]{6.6}) and iii) = iv) by (7.4.13). Let us show
+that iii) = ii). For this it suffices to show that the
+first projection functor $\pr_1 : D \times I \to D$ is a morphism of
+sites. Let us denote by $D^{\simeq}$ the topos of sheaves on $D$. It % source misprint: $D^{\simeq}$ for $D^{\sim}$
+follows from (\hyperref[VI.prop7.4.7]{7.4.7}) that $(D \times I)^{\sim}$ is equivalent to the topos
+$\Hhom_{I^{\circ}} (I^{\circ}, D^{\sim} \times I^{\circ}) = \Hhom(I^{\circ}, D^{\sim})$. Moreover, one
+notes immediately that the natural extension of $\pr_1 : D
+\times I \to D$ to sheaves (III 1.2) is the functor from $\Hhom(I^{\circ},
+D^{\sim})$ to $D^{\sim}$ which associates to the functor $i \to \sigma(i)$ of
+$\Hom(I^{\circ}, D^{\sim})$ the object
+$\varinjlim_{I^{\circ}}\sigma(i)$. Since $I^{\circ}$ is
+filtered, inductive limits along $I^{\circ}$ are exact (II 4) and
+consequently $\pr_1$ is a morphism of sites (IV 4.9). It remains to
+prove that ii = iv). Let us first treat the case where $D$ is a
+$𝒰$-topos and $F$ a fibered $𝒰$-topos over $I$.
+Let $i$ be an object of $I$. Arguing as in \hyperref[VI.par7.4.13.6]{7.4.13.6}, one sees that the functor
+$\alpha_{i!} : F_i \to F$ factors into a morphism
+$\bar{\alpha}_{i!} : F_i \to F/\alpha_{i!} (e_i)$ and the
+localization functor $F/\alpha_{i!}(e_i) \to F$, where $e_i$ is a final object
+of $F_i$. It therefore suffices to show that the composite functor
+$f/\alpha_{i!} (e_i) \xrightarrow{n \circ \pi} D$ is a morphism of % source misprint: $f/$ for $F/$
+sites. But one has a diagram commutative up to isomorphism:
+\[
+\xymatrix@C=2.5cm@R=1.25cm{
+F/\alpha_{i!}(e_i) \ar[d]\ar[r]^{n\circ
+  \pi/\alpha_{i!}(e_i)}& D/n\circ \pi \alpha_{i!}(e_i) \ar[d]\\
+F \ar[r]^{n\circ \pi}& D
+}
+\]
+Since\pageoriginale the property of being a morphism is local (IV 5.10), it
+suffices to show that $n \circ \pi\circ \alpha_{i!}(e_{i})$ is a final
+object of $D$. For every morphism $f : j \to k$ of $I$, there exists one
+and only one morphism $e_f : \alpha_{j!}(e_j) \to \alpha_{k!}(e_k)$
+over $f$, and this morphism is cartesian. One therefore has a cartesian
+section $j \mapsto \alpha_{j!}(e_j)$ of $F$ over $I$. Consequently the
+canonical morphism $n \circ \pi \circ \alpha_{i!} (e_{i}) \to \varinjlim_{I} n
+\circ \pi \circ \alpha_{j!}(e_j)$
+is an isomorphism, since $\pi$ transforms cartesian morphisms into
+isomorphisms. On the other hand $\varinjlim_I
+\alpha_{j!}(e_j)$, where the inductive limit is taken in
+$F^{\widehat{\phantom{,}}}$, is a final object of
+$F^{\widehat{\phantom{,}}}$. Since $n \circ \pi$ is a morphism, it
+transforms the final object of $F^{\sim}$ into a final object of $D$. Consequently
+$\varinjlim_I n \circ \pi \circ
+\alpha_{j!}(e_j)$ is a final object of $D$, which completes the
+proof in this case. In the general case, the functor $(n \pi,
+p) : F \to D \times I$ is cartesian and continuous (\hyperref[VI.prop7.4.4]{7.4.4}). Moreover, the
+functor $n \circ \pi$ is the composite functor
+$$
+F \xrightarrow{(n \pi, p)} D \times I \xrightarrow{\pr_1} D{\quoi}.
+$$
+Passing to the associated fibered $𝒰$-topoi, one obtains a diagram
+commutative up to isomorphism:
+\[
+\xymatrix@C=2cm@R=1.75cm{
+F       \ar@{-}[r]^{(n\pi,p)} \ar[d]_{\varepsilon_{F/I}}& D\times I
+\ar[r]^{\pr_1}\ar[d]^{\varepsilon_D\times \id} & D \ar[d]^{\varepsilon_D}\\
+F^{\sim/I}  \ar[r]^{(n\pi,p)^{\sim/I}} & D^{\sim}\times I \ar[r]^{\pr_1} & D^{\sim}&.
+}
+\]
+Since $(n\pi, p)^{\sim/I}$ is cartesian, it is of the type $(n'\pi',
+p')$ where $p': F^{\sim/I} \to I$ and $\pi': F^{\sim/I} \to
+\varinjlim_{I^{\circ}} F^{\sim}_i$ are the canonical functors. One
+therefore has $\pr_{1^{\circ}}(n\pi, p)^{\sim/I} = n'$. Since the functors % source misprint: $\pr_{1^{\circ}}$ for $\pr_1 \circ$
+$\epsilon_{F/I}, \epsilon_D$ induce an equivalence on the topoi
+of sheaves (\hyperref[VI.cor7.4.11]{7.4.11}), the functors $n$ and $n'$ give
+isomorphic functors on passing to the associated sheaves (III 1.2)
+and consequently $n'$ is a morphism of sites. By what
+precedes,\pageoriginale the functor $(n\pi, p)^{\sim/I}$ induces
+morphisms of topoi on the fibers. It is therefore a morphism of the total
+site $F$ into the total site $D^{\sim} \times I$ (7.4.13). Since the
+functors $\epsilon_{F /I}, \epsilon_{D} \times \id$ induce
+equivalences on the total topoi (\hyperref[VI.cor7.4.11]{7.4.11}), the functor
+$(n \pi, p)$ is a morphism of fibered sites (7.4.13), whence
+the assertion.
+
+\begin{enonce*}{Theorem 8.2.3}\etiquette[8.2.3]{VI.thm8.2.3}
+Let $p : F \to I$ be a fibered $𝒰$-site over an essentially small
+cofiltered category \emph{(I 8.1)}.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let us denote by $\underrightarrow{F}$ the site whose underlying category is
+  the inductive limit of the fibered category $F \to I$ \emph{(\hyperref[VI.def6.3]{6.3})} and whose
+  topology is the coarsest topology making the
+  canonical functor $\pi : F \to \underrightarrow{F}$ continuous. Then
+  $\underrightarrow{F}$ is a $𝒰$-site and
+$$
+(\pi, p) : F \to \underrightarrow{F} \times I
+$$
+is a morphism of the fibered site $\underrightarrow{F} \times I$ into the fibered
+site $F$.
+
+\item Let $\mu : \underrightarrow{F}^{\sim} \times I \to F^{\sim}/I$ be the % source misprint: $F^{\sim}/I$ for $F^{\sim/I}$
+  morphism of fibered $𝒰$-topoi deduced from $(\pi, p)$ by passing to the associated
+  fibered $𝒰$-topoi. The pair $(\underrightarrow{F}^{\sim}, \mu)$
+  is a projective limit of $F^{\sim/I}$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 8.2.4}\etiquette[8.2.4]{VI.rem8.2.4}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item In view of the notation introduced in \hyperref[VI.subsubsec8.1.3]{8.1.3}, one can set
+$$
+\limtop{I} F^{\sim} = \underrightarrow{F}^{\sim}
+$$
+
+\item It follows from \hyperref[VI.prop7.4.4]{7.4.4} that the topology on $\underrightarrow{F}$ is
+  also the coarsest topology making continuous the family of
+  functors $\pi_j : F_j \to F \xrightarrow{\pi} \underrightarrow{F}$, $j
+  \in \ob I$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Definition 8.2.5}\etiquette[8.2.5]{VI.def8.2.5}
+The site $\underrightarrow{F}$ introduced in \hyperref[VI.thm8.2.3]{8.2.3} is called the
+projective limit site of the fibered site $F$.
+\end{enonce*}
+
+As an exercise, the reader may, as in \hyperref[VI.lem8.2.1]{8.2.1},
+define the notion of projective limit of a fibered site and verify
+that the site $\underrightarrow{F}$ is indeed a projective limit of the
+site $F$. The second assertion of the theorem can therefore be paraphrased
+as follows: The topos of sheaves on the projective limit site is
+equivalent to the projective limit of the associated fibered topos.
+
+\setcounter{subsubsection}{5}
+\subsubsection{Proof of the theorem: Reduction to the case of a
+  small index category}\etiquette[8.2.6]{VI.subsubsec8.2.6}
+
+We\pageoriginale shall confine ourselves to giving indications. Let
+$I'$ be a full subcategory of $I$ such that ${I'}^{\circ}$ is
+cofinal in $I^{\circ}$. Let us denote by $F'\to I'$ the fibered category
+deduced from $F$ by the base change $I'\to I$, and by $\pi': F'\to
+\underrightarrow{F}'$ the canonical functor. One notes first of
+all that the categories $\underrightarrow{F}$ and
+$\underrightarrow{F}'$ are equivalent and that the topology on
+$\underrightarrow{F}'$ deduced from the topology of
+$\underrightarrow{F}$ by this equivalence is the coarsest
+topology making the functor $\pi' : F'\to
+\underrightarrow{F}'$ continuous. Assertion 1) of the theorem then follows from this
+once it has been proved in the case where $I$ is small.
+Assertion 2) in the general case is then deduced from assertion 2)
+in the case where $I$ is small by lemma \hyperref[VI.lem8.2.1]{8.2.1}.
+
+\subsubsection{End of the proof of the
+  theorem}\etiquette[8.2.7]{VI.subsubsec8.2.7}
+The first
+assertion follows from lemma \hyperref[VI.lem8.2.2]{8.2.2} applied to the case
+where $D =
+\underrightarrow{F}$ and $n = \id$. Let $D$ be a $𝒰$-topos. One has a
+diagram commutative up to isomorphism:
+{\def\objectstyle{\scriptstyle}
+\def\labelstyle{\scriptstyle}
+\[
+\xymatrix@C=.8cm@R=1.15cm{
+\Hhomtop(D,{(\underrightarrow{F})}^{\sim}) \ar[r]^{(1)}\ar[d]_{(3)}&
+\Mmorsite(D,\underrightarrow{F}) \ar@{^{(}->}[r]^{(2)} \ar[d]_{(3)}&
+\Hhom(\underrightarrow{F},D)^{\circ}\ar[dd]_{(5)}\\
+\Hhomtop_{\Cart/I}(D\times I,(\underrightarrow{F})^{\sim}\times
+I)  \ar[r]^{(1)} \ar[d]_{(4)}& \Mmorsite_{\Cart/I}(D\times I,
+(\underrightarrow{F})\times I) \ar[d]&\\
+\Hhomtop_{\Cart/I}(D\times I,\underrightarrow{F}^{\sim/I})
+\ar[r]^{(1)} & \Mmorsite_{\Cart/I}(D\times I, F)  \ar@{^{(}->}[r]^{(2)} &
+\Hhom_{\Cart/I}(F,D\times I)^{\circ},
+}
+\]}
+
+\noindent where the functors of type (1) are equivalences
+({IV 4.9.4 and 7.2.7), the functors of type (2) are
+fully faithful (IV 4.9.1} and 7.2.2), the functors
+of type (3) are base change
+functors, the functors of type (4) are composition
+functors (with $\mu$, \resp $(\pi, p))$ and the functor (5) is
+the equivalence deduced from the universal property of the inductive
+limit (\hyperref[VI.def6.3]{6.3}). To show that the functor
+$\Hhomtop(D, (\underrightarrow{F})^{\sim}) \xrightarrow{(4) \circ
+(3)} \Hhomtop_{/I} (D \times I, F^{\sim/I})$ is an equivalence, it
+suffices to show that the functor
+$$
+\Mmorsite(D, \underrightarrow{F})
+\xrightarrow{(4) \circ (3)} \Mmorsite_{/I}(D \times I,F)
+$$
+is an\pageoriginale equivalence of categories, or again it suffices
+to show that the two fully faithful functors
+\begin{align*}
+& \Mmorsite(D, \underrightarrow{F}) \xrightarrow{(5) \circ (2)} \Hhomcart_I(F, D \times I)^{\circ}\\
+& \Mmorsite_{/I}(D \times I, F) \xrightarrow{(2)} \Hhomcart_I(F, D \times
+I)^{\circ}
+\end{align*}
+have the same essential images, which follows immediately from lemma
+\hyperref[VI.lem8.2.2]{8.2.2}.
+
+\subsubsection{}\etiquette[8.2.8]{VI.subsubsec8.2.8}
+
+Let $p : F \to I$ be a fibered $𝒰$-topos over a category $I$, and
+$(\limtop{I} F_i, \mu)$ a projective limit of $F$. One therefore has a cartesian morphism
+of fibered $𝒰$-topoi over $I$:
+$$
+\mu \limtop{I} F_i \times I \to F{\quoi}, % source misprint: colon missing after $\mu$
+$$
+whence, passing to the fibered categories over $I^{\circ}$ by the
+direct image functors (\hyperref[VI.subsubsec7.1.3]{7.1.3}), a cartesian
+functor:
+$$
+\mu_{\ast}: \limtop{I} F_i \times I^{\circ} \to F'
+$$
+which is the direct image functor under $\mu$ (\hyperref[VI.subsubsec7.1.7]{7.1.7}). One therefore has, by
+definition of the projective limit of a fibered category (\hyperref[VI.subsec6.10]{6.10}), a
+canonical functor
+\begin{equation*}
+\Theta : \limtop{I} F_i  \to
+\varprojlim_{I, f_{\ast}} F_i = \Hhom_{\cart/I^{\circ}} (I^{\circ},
+F'){\quoi}.\tag{8.2.8.1}
+\end{equation*}\etiquette[8.2.8.1]{VI.eq8.2.8.1}
+
+\begin{enonce*}{Theorem 8.2.9}\etiquette[8.2.9]{VI.thm8.2.9}
+We use the notation of \hyperref[VI.subsubsec8.2.8]{8.2.8}, and we assume
+that $I$ is an essentially small cofiltered category. Then
+the functor $\Theta$ is an equivalence of categories. Assume
+$I$ small. Let us set $\limtop{I} F_i = (\underrightarrow{F})^{\sim}$
+(which is legitimate by \hyperref[VI.thm8.2.3]{8.2.3} and \hyperref[VI.rem8.2.4]{8.2.4})
+and let us interpret the category $\Hhom_{I^{\circ}} (I^{\circ}, F')$
+as the category of sheaves on the total site $F$
+(\hyperref[VI.prop7.4.7]{7.4.7}). Then the composite functor
+$$
+(\underrightarrow{F})^{\sim} = \limtop{I} F_i
+\xrightarrow{\Theta} \Hhom_{\cart/I^{\circ}} (I^{\circ}, F') \hookrightarrow \Hhom_{I^{\circ}}
+(I^{\circ}, F') \approxeq F^{\sim}{\quoi},
+$$
+is none other than the direct image functor under the morphism of sites
+defined by the functor
+$$
+\pi : F \to \underrightarrow{F}{\quoi}.
+$$
+\end{enonce*}
+
+\setcounter{subsubsection}{9}
+\subsubsection{}\etiquette[8.2.10]{VI.subsubsec8.2.10}
+
+A few\pageoriginale comments before the proof of
+theorem \hyperref[VI.thm8.2.9]{8.2.9}. Apart from the solution of the problem
+of existence of projective limits in the case where the index
+category is cofiltered, a solution which, curiously, is not
+trivial in this theory, theorems \hyperref[VI.thm8.2.3]{8.2.3} and
+\hyperref[VI.thm8.2.9]{8.2.9} provide two additional pieces of information which are essential
+for handling projective limit topoi in practice. First of all, theorem \hyperref[VI.thm8.2.3]{8.2.3} interprets
+the projective limit topos as the topos of sheaves on a site
+whose underlying category is the inductive limit category of the
+categories $F_i$ along the system of inverse image functors.
+In applications, one will know how to interpret this
+category and its topology concretely. On the other hand, theorem
+\hyperref[VI.thm8.2.9]{8.2.9} asserts that a sheaf of the projective limit is
+known when one knows the system of its direct images in the
+topos $F_i$ (which provides a cartesian section over $I^{\circ}$ of
+the category $(F^{\sim/I})'$). This theorem asserts moreover that,
+conversely, when one is given for every object $i$ of $I$ a
+sheaf $X_i$ on $F_i$ and for every morphism $f : i \to j$ of $I$
+an isomorphism $X_j \simeq f_{\ast} X_i$, these isomorphisms being
+subject to compatibility conditions, there exists essentially
+only one sheaf of the projective limit which gives rise by
+direct images to the system of the $X_i$.
+
+\subsubsection{}\etiquette[8.2.11]{VI.subsubsec8.2.11}
+
+Assertion 2) of \hyperref[VI.thm8.2.3]{8.2.3} and the first assertion of \hyperref[VI.thm8.2.9]{8.2.9}
+can be summarized in the striking formula:
+\begin{equation*}
+\varprojlim_{I, f_{\ast}}F_i^{\sim} \approxeq
+\limtop{I, f.} F_i^{\sim} \approxeq
+(\varinjlim_{I^{\circ}, f_{\ast}} F_i)^{\sim}{\quoi}. \tag{8.2.11.1}
+\end{equation*}\etiquette[8.2.11.1]{VI.eq8.2.11.1}
+
+\subsubsection{}\etiquette[8.2.12]{VI.subsubsec8.2.12}
+\emph{Proof of theorem} \hyperref[VI.thm8.2.9]{8.2.9}
+To prove the first assertion, one reduces to the case where the
+category $I$ is small by using \hyperref[VI.lem8.2.1]{8.2.1} and an analogous lemma on
+projective limits of fibered categories. We leave the
+details to the reader. Assume from now on that $I$ is a small
+category. One knows that the functor
+$$
+\pi : F \to \varinjlim_{I^{\circ}} F_i
+$$
+is a morphism of sites (\hyperref[VI.lem8.2.2]{8.2.2}). The direct image functor
+$$
+\pi_{\ast} : (\varinjlim_{I^{\circ}} F_i)^{\sim} \to F^{\sim}
+$$
+that\pageoriginale it defines on the topoi is then fully
+faithful, and its essential image is the set of sheaves on
+$F$ which transform the cartesian morphisms of $F$ into
+isomorphisms (\hyperref[VI.exe6.6]{6.6}). Now it is immediate that these
+sheaves correspond under the equivalence $F^{\sim} \simeq
+\Hhom_{I^{\circ}}(I^{\circ}, F')$ to the cartesian sections of $F'$
+over $I^{\circ}$ (\hyperref[VI.prop7.4.7]{7.4.7}). Moreover, for every $j \in \ob
+(I)$, let us denote by $\alpha_{j!} : F_j \to F$ the inclusion functor which
+gives rise to the three functors $\xymatrix{ (\alpha_{j!},
+\alpha^{\ast}_j, \alpha_{j\ast}) : F_j  \ar@<4pt>[r] \ar@<-4pt>[r]&
+F \ar[l] }$ (\hyperref[VI.rem7.4.3]{7.4.3}). It follows from the definition of
+the equivalence $F' \simeq \Hhom_{I^{\circ}}(I^{\circ},F)$ % source misprint: for $F^{\sim} \simeq \Hhom_{I^{\circ}}(I^{\circ},F')$
+(\hyperref[VI.prop7.4.7]{7.4.7}) that to a sheaf $X$ on
+$\varinjlim_{I^{\circ}} F_i$ there corresponds, under the functor
+$(\varinjlim_{I^{\circ}} F_i)^{\sim} \xrightarrow{\pi_{\ast}} F
+\simeq \Hhom_{I^{\circ}} (I^{\circ}, F')$, the cartesian section $j
+\mapsto \alpha^{\ast}_{j} \pi_{\ast}(X)$. Now it follows from the
+description of the functor $\mu : (\varinjlim_{I^{\circ}} F_i)^{\sim}
+\times I \to F$ given in \hyperref[VI.thm8.2.3]{8.2.3} that for every object
+$j$ of $I$, the functor $\mu_{j_\ast} : (\varinjlim_{I^{\circ}}
+F_i)^{\sim} \to F_j$, direct image under the morphism $\mu_j :
+(\varinjlim_{I^{\circ}} F_i)^{\sim} \to F_j$ deduced from $\mu$ by
+passing to the fibers at $j$, is none other than the functor
+$\alpha^{\ast}_j \pi_{\ast}$. Consequently the functor
+$(\varinjlim_{I^{\circ}} F_i)^{\sim} \xrightarrow{\pi_{\ast}} F
+\simeq \Hhom_{I^{\circ}} (I^{\circ}, F')$ is none other than the
+functor $(\varinjlim_{I^{\circ}} F_i)^{\sim} \xrightarrow{\Theta}
+\Hhom_{\cart/I^{\circ}} (I^{\circ}, F') \hookrightarrow
+\Hhom_{I^{\circ}}(I^{\circ}, F')$, whence the theorem.

@@ -1,0 +1,886 @@
+\chapter{Cohomological dimension: first results}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{42}
+
+\section{Introduction}\etiquette[1]{X.sec1}\pageoriginale
+
+In this exposé it is agreed, unless expressly stated otherwise, that
+``sheaf'' means ``abelian sheaf''.
+
+Let $X$ be a scheme and $\ell\in \PP$. ``Recall'' that one calls
+\emph{$\ell$-cohomological dimension} of $X$ the largest integer
+$\cd_{\ell}X=n$ (or $=\infty$ if this number does not exist) such that
+$H^n(X,F)\neq 0$ for at least one $\ell$-torsion sheaf $F$ on
+$X$. If $X=\Spec A$, we write $\cd_{\ell} A=\cd_{\ell}\Spec
+A$. Taking into account the dictionary (VIII 2)
+one thus recovers the ``classical'' notion of [CG] in the case where $A=k$ is a field. Since one
+obviously has the formula
+$$
+\cd_{\ell}(\coprod_i X_i)=\displaystyle{\mathop{\sup}_i} \cd_{\ell}X_i
+$$
+one can, in an obvious way, extend the classical theory to an
+arbitrary artinian\pageoriginale ring. This theory is expounded in
+$(CG)=$ ``Cohomologie galoisienne''
+of Serre. We shall make some points of it more precise in no.~\hyperref[X.sec2]{2}.
+
+Take for example the case of an irreducible algebraic variety $X$,
+of dimension $n$, over a separably closed field $k$, and let us fix
+$\ell\neq \car k$. A theorem which will be found in
+no.~\hyperref[X.sec4]{4} gives for the cohomological dimension the upper bound
+$2n$, which is the ``true'' dimension of $X$ (suggested by
+the topological analogy in the case where $k=\CC$). This result is
+fairly elementary starting from the theory for fields, and in fact the
+upper bound $2n$ can be improved except in the case where $X$ is
+complete: there exists another upper bound, $2n-1$, which is true
+whenever ``at least one point is missing'' in $X$. This last one
+is the right ``stable upper bound'', in the sense that every $X$ of
+dimension $n$ contains an open subset of cohomological dimension
+$2n-1$. A third upper bound is obtained for an affine variety,
+where one obtains $n$ as cohomological dimension. This is a
+generalization of one of the theorems of Lefschetz on hyperplane
+sections. These last two assertions are deeper and can
+only be proved later (XIV).
+
+Let us note that cohomological dimension is not a local notion
+(contrary to what happens for paracompact spaces). For
+example a henselian ring with separably closed residue field is of
+cohomological dimension zero, but if one removes the closed point, one
+can obtain an arbitrarily large number, namely $2n-1$ if $n=\dim
+A$ in the most important cases; which is also in accord
+with the topological analogy furnished by the cohomology of $U-\{x\}$,
+where $U$ is a small open neighborhood of a point $x$ of a complex
+analytic space.
+
+\section{Auxiliary results on a field}\etiquette[2]{X.sec2}\pageoriginale
+
+One has the following
+
+\begin{enonce*}{Theorem 2.1}\etiquette[2.1]{X.thm2.1}
+Let $k'/k$ be an extension of finite type of a field $k$, and let
+$\ell\in \PP$. Then
+$$
+\cd_{\ell}k'\leqq \cd_{\ell}k+\deg.\tr.(k'/k){\quoi},
+$$
+If the strict inequality holds and if $\ell\neq \car k$, then
+$\ell=2$, $k$ is orderable, and $k'$ is not orderable (\ie $-1$
+is a sum of squares in $k'$).
+\end{enonce*}
+
+Recall that when $\ell=\car k$ one has $\cd_{\ell}k'\leqq 1$ (CG II
+\hyperref[X.thm2.2]{2.2}) so the question of equality in \hyperref[X.thm2.1]{2.1}
+hardly arises. Moreover, one
+has $\cd_2k=\infty$ if $k$ is orderable. Indeed the algebraic
+closure $\bar{k}$ of $k$ contains a subextension
+$\widetilde{k}$ (a maximal ordered subfield of $\bar{k}$) with
+$[\bar{k}:\widetilde{k}]=2$. Obviously, $\cd_2\widetilde{k}=\infty$,
+and $\cd_2\widetilde{k}\leqq \cd_2 k$ by (CG I Prop.~14).
+
+Proof. It is almost all well known. The inequality, as well as
+the equality if $\cd_{\ell}k<\infty$, are results of Tate (CG II
+4.1.2). It remains to prove that $\cd_{\ell}k'<\infty$ and
+$\cd_{\ell}k=\infty$ imply $k$ orderable and $\ell=2$, and it suffices
+to treat the following two cases:
+\begin{itemize}
+\item[a)] $[k':k]<\infty$,
+
+\item[b)] $k'=k(x)$ with $x$ transcendental over $k$.
+\end{itemize}
+In case a) one may suppose $k'/k$ separable. Then the Galois
+group $H=G(\bar{k}/k')$ is an open subgroup of $G=G(\bar{k}/k)$
+and by a result of Serre [5] one has $\cd_{\ell}H=\cd_{\ell}G$
+unless $G$ contains an element of order $\ell$. Since an
+algebraically closed field $\bar{k}$ cannot have a subfield
+$\widetilde{k}$ of finite index unless $\ell=2$ and $\widetilde{k}$ is
+orderable [7], one finds the result.
+
+Let us\pageoriginale treat case b). Let $R$ be the henselization of $\Spec
+k[x]$ at the point $x=0$, which is a discrete valuation ring, and let
+$K$ be the field of fractions of $R$. Then $\cd_{\ell}k(x)<\infty$
+implies $\cd_{\ell}K<\infty$. It therefore suffices to prove that
+$\cd_{\ell}K<\infty$ implies $\cd_{\ell}k<\infty$, which is a
+consequence of the following theorem:
+
+\begin{enonce*}{Theorem 2.2}\etiquette[2.2]{X.thm2.2}
+\footnote{This theorem has been proved recently by $Ax$
+    [1].}. Let $R$ be a henselian discrete valuation ring, with
+    field of fractions $K$ and residue field $k$. Let $\ell\in
+    \PP$. One has
+$$
+\cd_{\ell}K=\cd_{\ell}k+1
+$$
+in the following two situations:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\ell\neq \car k$.
+
+\item $\ell \neq \car K$, $k$ perfect, and $\cd_{\ell}k<\infty$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+Naturally, if $\ell=\car K$ one has $\cd_{\ell}K\leq 1$ in any case
+(CG II \hyperref[X.thm2.2]{2.2}). It therefore remains to study the relation of $\cd_{\ell}K$
+with, perhaps, the module of absolute differentials $\Omega^1_k$
+(\EGA IV 20.4.3), in the case of unequal characteristics when $\car
+k=\ell$, $k$ not perfect.\nde{Cite work of Katô XXX}
+\end{enonce*}
+
+Proof of the theorem. As for theorem (\hyperref[X.thm2.1]{2.1}), most of it
+is due to Tate. Case (ii) is treated explicitly in (CG II
+Prop.~12) if $R$ is complete, and one reduces to this case by means of the
+following lemma:
+
+\begin{enonce*}{Lemma 2.2.1}\etiquette[2.2.1]{X.lem2.2.1}
+Let $R$ be a henselian discrete valuation ring, with field of
+fractions $K$, and let $\widehat{K}$ be the field of fractions of the
+completion $\widehat{R}$ of $R$. Then
+$$
+G(\bar{\widehat{K}}/\widehat{K})\simeq G(\bar{K}/K){\quoi}.
+$$
+\end{enonce*}
+
+Proof. This means that the functor $L\mapsto
+\widehat{L}=L\otimes_K \widehat{K}$ from\pageoriginale the category of
+étale $K$-algebras to the category of étale $\widehat{K}$-algebras
+is an equivalence. Now every étale algebra $\widehat{K}'$ over
+$\widehat{K}$ is induced by a suitable étale algebra $K'$ over
+$K$. Indeed, if $\widehat{K}'=\widehat{K}[\alpha]$ where $\alpha$
+satisfies the irreducible separable equation $f(T)=0$ with coefficients
+in $\widehat{R}$, it suffices to take for $K'$ the algebra
+$K[\alpha_0]$, where $\alpha_0$ is a root of an equation $f_0(T)=0$ with
+coefficients in $R$ with $f_0\equiv f(\widehat{m}^N)$, $N$ large and
+$\widehat{m}$ the maximal ideal of $\widehat{R}$. This is the application of
+the usual ``Newton's method'' (Bourbaki, Alg.~Comm.~III
+4.5). It remains to prove that the functor is fully faithful (it
+is obviously faithful), and it amounts to the same to prove that if $K'$
+is a \emph{field}, so is $\widehat{K}'$. Let $R'$ be the
+normalization of $R$ in $K'$, which is finite over $R$ since $K'/K$ is
+separable. The ring $R'$ is a discrete valuation ring, and the
+completion of $R'$ is $\widehat{R}'=R'\otimes_R \widehat{R}$. Hence
+$\widehat{R}'$ is a discrete valuation ring, and since $K'$ is % source misprint: $K'$ for $\widehat{K}'$ (the total ring of fractions of $\widehat{R}'$)
+its total ring of fractions, it is indeed a field.
+
+Let us treat assertion (i) of \hyperref[X.thm2.2]{2.2}.
+If $\cd_{\ell}k<\infty$ one is again reduced by \hyperref[X.lem2.2.1]{2.2.1}
+to (CG II Prop.~12) (the hypothesis made in the statement
+of this proposition that $k$ be perfect is used in the
+proof only in the case of residue characteristic
+$\ell$). It therefore remains to prove that $\cd_{\ell}K<\infty$ implies
+$\cd_{\ell}k<\infty$.
+
+Let $\bar{G}=G(\bar{k}/k)=G(\widetilde{K}/K)$ where $\widetilde{K}$ is
+the maximal unramified extension of $K$ (\ie the field of fractions
+of the discrete valuation ring $\widetilde{R}$, with
+separably closed residue field, strict henselization of $R$), $G=G(\bar{K}/K)$,
+$H=G(\bar{K}/\widetilde{K})$, so that $\bar{G}=G/H$. Let
+$\bar{G}'\subset \bar{G}$ be a Sylow $\ell$-subgroup, and let
+$k'/k$, $K'/K$ be the extensions corresponding to $\bar{G}'$. One has
+$\cd_{\ell}k<\infty$ if and only if $\cd_{\ell}k'<\infty$ (CG I
+Prop.~14), so by replacing $R$ by its normalization in $K'$, one
+reduces to the case where $\bar{G}$ is an $\ell$-group. It then suffices to
+prove that if $\cd_{\ell}G<\infty$, then
+$H^N(\bar{G},\ZZ/\ell)=0$ for $N$ large enough (CG
+I Prop.~20).
+
+One\pageoriginale has $\cd_{\ell}H=1$ by the part of i) already
+proved, applied to $\widetilde{R}$. Moreover, one~has
+\begin{equation*}
+H^1(H, 𝛍_{\ell})=H^1(\Spec \widetilde{K},
+𝛍_{\ell})=\widetilde{K}^{\ast}/\widetilde{K}^{\ast\ell}=\ZZ/\ell{\quoi}.\tag{2.2.2}
+\end{equation*}\etiquette[2.2.2]{X.eq2.2.2}
+Indeed, $H^1(\Spec \widetilde{K},
+𝛍_{\ell})=\widetilde{K}^{\ast}/\widetilde{K}^{\ast\ell}$
+by Kummer theory \hyperrefext[IX][IX.Thr3.2]{3.2}. One has an exact sequence
+$$
+0\longrightarrow \widetilde{R}^{\ast}\longrightarrow
+\widetilde{K}^{\ast}\longrightarrow
+\ZZ\longrightarrow 0{\quoi},
+$$
+and $\widetilde{R}^{\ast}$ is divisible by $\ell$ since
+$\widetilde{R}$ is strictly local and $\ell$ invertible in
+$\widetilde{R}$, whence \eqhyperref[X.eq2.2.2]{2.2.2}.
+
+Consider the Hochschild-Serre spectral sequence
+$$
+E^{pq}_2=H^p(\bar{G}, H^q(H,
+𝛍_{\ell}))\Longrightarrow
+H^{p+q}(G,𝛍_\ell){\quoi}.
+$$
+One has $E^{pq}_2=0$ if $q>1$. If moreover $\cd_{\ell}G<\infty$, the
+``coboundary'' morphism
+$$
+H^{n-1}(\bar{G}, H^1(H,𝛍_{\ell}))\longrightarrow
+H^{n+1}(G, 𝛍_{\ell})
+$$
+must be bijective for $n$ large enough, and one must prove that then
+$$
+H^{n-1}
+(\bar{G},H^1(H,𝛍_{\ell}))=H^{n-1}(\bar{G},\ZZ/\ell)=0{\quoi}.
+$$
+
+Let us set $R'=R[x']$ with ${x'}^{\ell}=x$, $x$ the local parameter of $R$,
+and let $K'$ be the field of fractions of $R'$, $G'=G(\bar{K}/K')$,
+\etcn The residue field of $R'$ is $k$, since we have supposed
+$\bar{G}$ an $\ell$-group, hence that the $\ell$-th roots
+of unity are in $K$. One has a diagram
+$$
+\xymatrix@M=.25cm@C=1.5cm{
+H' \ar[r] \ar@{^{(}->}[d]& G' \ar[r] \ar@{^{(}->}[d]&\bar{G}\\
+H  \ar[r]& G \ar[r] & \bar{G},
+}
+$$
+whence\pageoriginale a morphism of Hochschild-Serre spectral sequences,
+which gives a commutative diagram
+$$
+\xymatrix{
+H^{n-1}(\bar{G},H^{1}(H',𝛍_l)) \ar[rd]& &\\
+                                              &
+H^{n+1}(G,𝛍_l) &\\
+H^{n-1}(\bar{G},H^{1}(H,𝛍_l))\ar[uu]^{\varepsilon}
+\ar[ru] & &.
+}
+$$
+Since $\cd_{\ell}G<\infty$ implies $\cd_{\ell}G'<\infty$, all the
+morphisms in this diagram are isomorphisms for $n$
+large. But the morphism
+$$
+\ZZ/r=H^1(H,𝛍_{\ell})\longrightarrow % source misprint: \ZZ/r for \ZZ/\ell (cf. 2.2.2)
+H^1(H',𝛍_{\ell})=\ZZ/\ell
+$$
+which induces the arrow $\epsilon$ is obviously zero, hence
+$H^{n-1}(\bar{G},\ZZ/\ell)=0$,\cqfd
+
+\begin{enonce*}{Theorem 2.3}\etiquette[2.3]{X.thm2.3}
+Let $A$ be a noetherian henselian ring of dimension $1$, and
+$\ell\in \PP$ invertible in $A$. Let $k$ be the
+residue field of $A$ and $R(A)$ the ring of rational functions
+on $\Spec A$. One has
+$$
+\cd_{\ell}R(A)\leq \cd_{\ell}k+1{\quoi},
+$$
+and equality holds if $\ell\neq 2$ or if $k$ is not orderable.
+\end{enonce*}
+
+Proof. By replacing $A$ by $A/P$ for a minimal prime
+ideal $P$ of $A$ and by applying VIII 1
+one sees that one may suppose $A$ integral. Let $K$ be its field of fractions, $R$ its
+normalization, which is local and henselian, hence a discrete valuation
+ring (it is noetherian by Krull-Akizuki (Bourbaki,
+Alg. Comm. Chap.~7, \S 2, prop.~5)) and let $k'$ be the residue field of
+$R$. It is known that $[k':k]<\infty$ (\loccit). Now $K$ is the field
+of fractions of $R$ and one therefore has
+$$
+\cd_{\ell}K=\cd_{\ell}k'+1\leq \cd_{\ell}k+1
+$$
+by\pageoriginale \hyperref[X.thm2.2]{2.2}, with equality under the last hypothesis
+of \hyperref[X.thm2.3]{2.3}, by \hyperref[X.thm2.1]{2.1}.
+
+\begin{enonce*}[remark]{Example}
+Equality is not true for $\ell=2$, $A$ being the henselization at
+the origin of $\RR[x,y]/(x^2+y^2)$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.4}\etiquette[2.4]{X.cor2.4}
+Let $A$ be a noetherian local ring with residue field $k$, and let
+$\ell\in \PP$ be invertible in $A$. Suppose that
+$\ell\neq 2$ or that no residue field of $\Spec A$ is
+orderable. Then one has
+$$
+\cd_{\ell}R(A)\geq \cd_{\ell}k+\dim A{\quoi},
+$$
+where $R(A)$ is the ring of rational functions on $\Spec A$.
+\end{enonce*}
+
+Proof. One may suppose $A$ integral, with field of fractions
+$R(A)=K$. Let $x\in 𝔪_A$.
+Then $\dim A/(x)=\dim A-1$. By induction on $\dim A$, one has
+$$
+\cd_{\ell}R(A/(x))\geq \cd_{\ell}k+\dim A-1{\quoi}.
+$$
+Let $k'$ be a residue field of $R(A/(x))$ such that
+$\cd_{\ell}k'=\cd_{\ell}R(A/(x))$ (\cf VIII 1), and let $P$
+be the prime ideal, kernel of $A\rightarrow k'$. The ring $A_P$ is of dimension $1$.
+It therefore suffices to prove the corollary for the local ring $A_P$,
+that is, one is reduced to the case where $\dim A=1$. Let
+$\widetilde{A}$ be the henselization of $A$. Every residue field of
+$R(\widetilde{A})$ is identified with a separable extension of
+$R(\widetilde{A})=K$, and one therefore has % source misprint: $R(\widetilde{A})=K$ for $R(A)=K$
+$$
+\cd_{\ell}R(A)=\cd_{\ell}K\geq \cd_{\ell}R(\widetilde{A}){\quoi}.
+$$
+One is thus reduced to the case where $A$ is of dimension 1 and henselian, which
+is a consequence of \hyperref[X.thm2.3]{2.3}.
+
+\begin{enonce*}{Corollary 2.5}\etiquette[2.5]{X.cor2.5}
+Let\pageoriginale $X$ be a noetherian scheme and let $\ell\in
+\PP$ be invertible on $X$. Then
+$$
+\cd_{\ell}R(X)\geq \dim X{\quoi}.
+$$
+\end{enonce*}
+
+Indeed, let $x\in X$ be a point such that $\dim X=\dim \Oo_{X,x}$ (or
+such that $\dim \Oo_{X,x}$ is very large if $\dim X=\infty$). Let $A$ be the
+strict henselization of $\Oo_{X,x}$. Then one has $\cd_{\ell}R(X)\geq
+\cd_{\ell}R(\Oo_{X,x})\geq \cd_{\ell}R(A)$ by the usual
+argument. Moreover, $\dim A=\dim X$ (\resp is very large). If
+$\ell=2$, and if $\ell$ is invertible on $X$, then the equation
+$T^2+1=0$ is separable over $A$, hence $-1$ is a square in $A$ because
+$A$ is strictly local, hence the residue fields of $A$ are
+not orderable. Hence the hypotheses of \hyperref[X.cor2.4]{2.4} are satisfied for $A$
+in any case, and one has $\cd_{\ell}R(A)\geq \dim A$, whence the result.
+
+\section{Field of fractions of a strictly local ring}\etiquette[3]{X.sec3}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[3.0]{X.subsec3.0}
+We shall have an essential need, for the following numbers, of the
+knowledge of $\cd_{\ell}R(A)$, where $A$ is a strictly
+local ring, that is, henselian with separably closed residue
+field. Unfortunately $\cd_{\ell}R(A)$ is not known in the
+general case, for example if
+$A=\widehat{\ZZ}_p[[x]](p\neq \ell)$.
+
+It is conjectured\nde{Proved by O. Gabber XXX} however that if $A$ is noetherian and $\ell$ is
+invertible in $A$, one has
+\begin{equation*}
+\cd_{\ell}R(A)=\dim A\quad (\ell\mbox{ invertible in } A){\quoi},\tag{3.1}
+\end{equation*}\etiquette[3.1]{X.eq3.1}
+at least in the most important cases, for example if $A$ is an
+\emph{excellent} ring (\EGA IV 7.8.2).
+
+Let us note that if $\dim A=1$, \eqhyperref[X.eq3.1]{3.1} is true by \hyperref[X.thm2.3]{2.3}. Moreover, one has
+the inequality $\geq$ by \hyperref[X.cor2.5]{2.5} in any case. We shall prove
+later (XIX) that \eqhyperref[X.eq3.1]{3.1} is also true if $A$ is excellent of
+residue\pageoriginale characteristic zero, using the
+resolution of singularities \cite{3}. Here we shall prove \eqhyperref[X.eq3.1]{3.1} only
+in the easy case \hyperref[X.prop3.2]{3.2}. below. % source misprint: stray period after 3.2
+
+Naturally one has $\cd_{\ell}R(A)\leq 1$ if $A$ is of
+characteristic $\ell$, so this case is trivial. It remains moreover to
+analyze the case of unequal characteristics, with residue characteristic
+$\ell$, and one does not expect \eqhyperref[X.eq3.1]{3.1} to be true in
+that case. It will certainly be necessary to take into account the rank of the module
+$\Omega^1_k$ ($k$ the residue field), \ie the degree $[k:k^{\ell}]$.\nde{See [Gabber-Orgogozo] XXX}
+
+\begin{enonce*}{Proposition 3.2}\etiquette[3.2]{X.prop3.2}
+Let $X$ be a prescheme of finite type over the spectrum of a field $k$ or
+over the spectrum of a discrete valuation ring $R$, and let $\ell\in
+\PP$ be invertible in $k$ (\resp~$R$). Then $3.1$
+is true for every ring $A$ which is a strict localization of $X$.
+\end{enonce*}
+
+\emph{Proof}. Let us take $X$ integral (one reduces to this case as
+usual), and let $n=\dim X$.
+
+Suppose that $X$ is defined over a \emph{separably closed} field
+$k$. Then for every ring $A$ which is a strict localization of $X$ at
+a \emph{closed} point, one has $\dim A=n$. Since every residue field
+$K$ of $R(A)$ is identified with an algebraic extension of $R(X)$ and
+since
+$$
+\deg.\tr.(R(X)/k)=\dim X=n{\quoi},
+$$
+one has $\cd_{\ell}K\leq n$ by \hyperref[X.thm2.1]{2.1}, whence $\cd_{\ell}R(A)\leq
+n$. The opposite inequality is a consequence of \hyperref[X.cor2.5]{2.5}.
+
+Suppose now that $X$ is of finite type over $\Spec R$, $R$ a
+discrete valuation ring, and let $A$ be the strict localization of $X$ at
+a point $x$. If $x$ does not lie over the closed point of $\Spec R$,
+one reduces immediately to the case where $X$ is of finite type over a field
+(by localizing $R$). One may also for the same reason suppose that the
+morphism $X\rightarrow \Spec R$ is dominant.
+
+Suppose\pageoriginale for the moment that moreover $R$ is a
+\emph{strictly local} discrete valuation ring and that the point $x$ is
+\emph{closed} in $X$. Then one has $\dim A=\dim X=n$ (\EGA IV
+5.6.5). Since every residue field $K$ of $R(A)$ is identified with a
+separable extension of $R(X)$ one has
+$$
+\cd_{\ell}R(A)\leq \cd_{\ell}R(X)\leq
+\cd_{\ell}L+\deg.\tr.(R(X)/L)=1+(n-1)=n
+$$
+by \hyperref[X.thm2.1]{2.1} and \hyperref[X.thm2.2]{2.2}, where $L$ is the field
+of fractions of $R$, whence the
+result in this case, taking \hyperref[X.cor2.5]{2.5} into account.
+
+One deduces the general case from these special cases by means of the
+following lemma:
+
+\begin{enonce*}{Lemma 3.3}\etiquette[3.3]{X.lem3.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $X$ be of finite type over the spectrum of a field $k$ and let $A$
+  be a strictly localized ring of $X$ at a point $x$. Then there exist a
+  separably closed field $k'$, a scheme $X'$ of finite type over
+  $\Spec k'$, and a point $x'$ closed in $X'$ such that $A$ is
+  isomorphic to a strictly localized ring of $X'$ at $x'$.
+
+\item Let $X$ be of finite type over $\Spec R$, $R$ a discrete
+  valuation ring, let $x$ be a point of $X$ over the closed point of
+  $\Spec R$ and let $A$ be a strict localization of $X$ at $x$. There exist a
+  strictly local discrete valuation ring $R'$, a scheme $X'$
+  of finite type over $\Spec R'$, and a closed point $x'$ of $X'$
+  over the closed point of $\Spec R'$, such that $A$ is isomorphic to
+  a strict localization of $X'$ at $x'$.
+\end{enumerate}
+\end{enonce*}
+
+Proof.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item One may take $X$ affine.
+
+Let $Y$ be the closure of
+$x$ in $X$, with the induced reduced structure, and let $d=\dim
+Y$. By the normalization lemma (\cite{2} Chap. V \S 3
+no.~1), there exists a morphism
+$$
+X\longrightarrow \Spec k[y_1,\ldots, y_d]=T
+$$
+inducing\pageoriginale a \emph{finite} morphism $Y\rightarrow T$.
+Consequently the strictly localized ring of $\Oo_{X,x}$ is isomorphic to the strict
+localization of $\Oo_{X',x'}$, where $X'=\fprod{X}{\Spec\bar{R(T)}}{T}$, and where
+$x'$ is a closed point in $X'$.
+
+\item This case is treated in an analogous way. One may suppose $X$
+  affine, with ring $A$. Let $Y$ be the closure of $x$ in $X$ with the
+  induced reduced structure, which is a closed subscheme of the closed
+  fiber $X_0$ of $X$ over $\Spec R$, and let $d=\dim Y$. Then, by
+  lifting the elements $y_1,\ldots,y_d$ of $A\otimes_R k$ considered
+  in (i) to elements of $A$, one finds a morphism
+$$
+X\longrightarrow \Spec R[y_1,\ldots,y_d]=T
+$$
+inducing a \emph{finite} morphism $Y\rightarrow T_0$. Let $R'$ be the
+strict localization of $R[y_1,\ldots,y_d]=B$ at the prime ideal
+$𝔪B$.
+Then $R'$ is a strictly local discrete valuation
+ring, and one may take $X'=\fprod{X}{\Spec R'}{T}$, and $x'$ a
+closed point of $X'$ over $x$.
+\end{enumerate}
+
+\section{Cohomological dimension: case $ℓ$ invertible in $𝒪_X$}\etiquette[4]{X.sec4}
+
+\begin{enonce*}{Theorem 4.1}\etiquette[4.1]{X.thm4.1}
+Let $X$ be a noetherian scheme, $\ell\in \PP$, and
+$\varphi$ a function on $X$, with values in
+$\NN$, and satisfying the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every $x\in X$, $\cd_{\ell}k(x)\leq \varphi (x)$.
+
+\item Let $x\in X$ and $y\in Y=$ closure of $x$, $y\neq x$. Let $K$ be
+  the ring of rational functions of a strict localization of $Y$
+  over $y$. One has $\cd_{\ell}K<\varphi(x)-\varphi(y)$.
+\end{enumerate}
+Then for every $\ell$-torsion sheaf $F$ on $X$ one has
+\begin{gather*}
+H^q(X,F)=0\\
+q>\varphi(F)\mathop{=}_{\text{\rm def}}\Sup\{\varphi(x)\mid x\in X,
+F_{\bar{x}}\neq 0\}{\quoi}.\tag*{if}
+\end{gather*}
+\end{enonce*}
+
+Proof.\pageoriginale
+The hypotheses will also be satisfied for the restriction
+of $\varphi$ to an arbitrary subprescheme of $X$, so
+by noetherian induction we may suppose the theorem true
+for every closed subprescheme of $X$ distinct from $X$. Let $F$ be
+given and let us write $F=\varinjlim F_i$ where the $F_i$ are the
+constructible subsheaves of $F$ (\hyperrefext[IX][IX.prop2.9]{2.9} (iii)).
+
+For each $F_i$, the set of $x\in X$ such that $F_x\neq 0$ is
+constructible in $X$, and we can apply the induction
+hypothesis to each $F_i$ whose support is not dense. One thus sees
+that the induction hypothesis in fact implies that the theorem
+is true for every $F$ which is zero at at least one of the maximal
+points of $X$. We shall therefore suppose that $F$ does not satisfy
+this condition.
+
+Now let $i:\Spec R(X)\rightarrow X$ be the inclusion, where $R(X)$ is
+the ring of rational functions of $X$, and consider the following exact
+sequence, where $K$ and $C$ are defined as kernel and cokernel
+respectively:
+$$
+0\longrightarrow K\longrightarrow F\longrightarrow i_{\ast}
+i^{\ast}F\longrightarrow C\longrightarrow 0{\quoi}.
+$$
+Here $K$ and $C$ are zero at every maximal point of $X$, hence by
+(ii), $\varphi(K)$ (\resp $\varphi(C)$) is strictly smaller than
+$n=\varphi(F)$, whence $H^q(X,K)=H^q(X,C)=0$ for $q\geq n$. Hence, to
+prove $H^q(X,F)=0$ for $q>n$, it suffices, thanks to the exact
+cohomology sequences, to prove $H^q(X,i_{\ast}i^{\ast}F)=0$, so we
+may suppose that $F$ is of the form $i_{\ast}G$, for a suitable
+$\ell$-sheaf $G$ on $\Spec R(X)$.
+
+Let us examine the Leray spectral sequence
+$$
+E^{p,q}_2=H^p(X,R^qi_{\ast}G)\Longrightarrow H^{p+q}(\Spec
+R(X),G){\quoi}.
+$$
+Now $R(X)_{\text{\rm red}}$ is the product of the fields $k(x)$ for $x$
+maximal in $X$, hence $\cd_{\ell}R(X)\leq n$ by (i), hence
+the abutment of the spectral sequence is zero in dimension
+strictly greater than $n$.
+We\pageoriginale want to prove that $E^{p0}_2=0$ for $p>n$. By
+examining the spectral sequence, one sees that it suffices to prove that
+$E^{pq}_2=0$ if $q>0$ and if $p>n-q-1$. Hence, by induction, it suffices
+to prove that $\varphi(R^qi_{\ast}G)<n-q$ for $q>0$. But by
+VIII 5.2 the fiber of $R^qi_{\ast}G$ at a geometric point $\bar{y}$
+over a point $y\in X$ is none other than $H^q(\Spec K, G_K)$, where
+$K$ is the ring of rational functions of the strict localization of $X$
+at $\bar{y}$, and $G_K$ is the induced sheaf on $\Spec K$. One has
+$\cd_{\ell}K<n-\varphi(y)$ by (ii), whence
+$(R^qi_{\ast}G)_{\bar{y}}=0$ if $q\geq n-\varphi(y)$, which gives the
+desired result.
+
+\begin{enonce*}{Corollary 4.2}\etiquette[4.2]{X.cor4.2}
+Let $X$ be a noetherian scheme, $\ell\in \PP$,
+$n\in \NN$, and suppose that the following conditions
+are satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every point $y$ of $X$ of codimension $c$, one has
+  $\cd_{\ell}k(y)\leq n-2c$.
+
+\item For every ring $A$, strict localization of an irreducible closed
+  subscheme $Y$ of $X$, one has $\cd_{\ell}R(A)\leq \dim A$.
+
+Then
+$$
+\cd_{\ell}X\leq n{\quoi}.
+$$
+More precisely, if $F$ is an $\ell$-sheaf which is zero at every
+point $y$ of codimension $<s$, one has
+$$
+H^q(X,F)=0\mbox{ if } q>n-2s{\quoi}.
+$$
+\end{enumerate}
+\end{enonce*}
+
+Indeed, one can take $\varphi(y)=n-2\codim y$ and apply \hyperref[X.thm4.1]{4.1},
+whose condition (i) (\resp (ii)) follows from the
+corresponding condition (i) (\resp (ii)) of (\hyperref[X.cor4.2]{4.2}), taking into account for (ii)
+the inequality $\dim \Oo_{Y,y}+\dim \Oo_{X,x}\leq \dim \Oo_{X,y}$.
+
+\begin{enonce*}{Corollary 4.3}\etiquette[4.3]{X.cor4.3}
+Let $X$ be of finite type and of dimension $n$ over a field $k$ and let
+$\ell\neq \car k$. Then $\cd_{\ell}X\leq 2n+\cd_{\ell}k$.
+\end{enonce*}
+
+One\pageoriginale applies the preceding corollary, replacing in it
+$n$ by $2n+cd_{\ell}k$, and using \hyperref[X.thm2.1]{2.1} and \hyperref[X.prop3.2]{3.2} % source misprint: cd without backslash
+to verify
+conditions (i) and (ii) of \hyperref[X.cor4.2]{4.2}, and taking into account for (i)
+the inequality
+$$
+\deg.\tr.K(y)/k+\dim \Oo_{X,y}\leq \dim X{\quoi}. % source misprint: K(y) probably for k(y)
+$$
+
+\begin{enonce*}{Corollary 4.4}\etiquette[4.4]{X.cor4.4}
+Let $X$ be noetherian, and $\ell\in \PP$ invertible
+on $X$. Suppose that condition {\rm (ii)} of $4.2$ is
+satisfied, and that moreover $\ell\neq 2$ or that no residue field of
+$X$ is orderable. Then one has
+$$
+\cd_{\ell}X\leq \cd_{\ell}R(X)+\dim X\leq 2\cd_{\ell}R(X){\quoi}.
+$$
+\end{enonce*}
+
+One sets $n=\cd_{\ell}R(X)+\dim X$ in \hyperref[X.cor4.2]{4.2}, and one applies \hyperref[X.cor2.4]{2.4},
+which implies condition (i) of \hyperref[X.cor4.2]{4.2}, because
+\[\cd_{\ell}k(y)\leq \cd_{\ell}R(\Oo_{X,y})-\dim \Oo_{X,y}\leq
+\cd_{\ell}R(X)-\dim\Oo_{X,y}\leq n-2\dim \Oo_{X,y}.
+\]
+The second inequality in \hyperref[X.cor4.4]{4.4} follows from \hyperref[X.cor2.5]{2.5}.
+
+\begin{enonce*}[remark]{Example 4.5}\etiquette[4.5]{X.exem4.5}
+The inelegant hypothesis on the residue fields made in \hyperref[X.cor4.4]{4.4} is
+necessary, as one sees with $X=\Spec
+\RR[x,y,z]/(x^2+y^2+z^2)$, where all the other
+conditions are satisfied, with $\dim X=\cd_{\ell}R(X)=\ell=2$, but
+the sheaf $\ZZ/2$ concentrated at the point $(0,0,0)$ has
+nonzero cohomology in every dimension, hence
+$\cd_{\ell}X=+\infty$.
+\end{enonce*}
+
+\setcounter{subsection}{5}
+\subsection{}\etiquette[4.6]{X.subsec4.6}
+One is also tempted to try in \hyperref[X.cor4.2]{4.2} to put hypotheses
+only on the closed points of $X$, but this is not
+possible. For example there exist discrete valuation rings with
+algebraically closed residue field and with function field having an
+arbitrarily large cohomological dimension \footnote[1]{To
+  convince oneself of this, it suffices to note that if $X$ is a
+  smooth algebraic scheme over a field $k$, admitting a point $x\in X(k)$, then one
+  can find a ``formal curve arc'' passing through $x$ whose
+  ``algebraic envelope'' is $X$, and whose function
+  field therefore contains that, $K$, of $X$, and induces on it a
+  discrete valuation whose residue field is $k$.}. The spectrum of such a
+ring will also have a very large cohomological dimension.
+
+\section{Cohomological dimension: case $ℓ=p$}\etiquette[5]{X.sec5}\pageoriginale
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[5.0]{X.subsec5.0}
+Using Artin-Schreier theory (\hyperrefext[IX][IX.Thr3.5]{3.5}) one obtains a
+better upper bound than \hyperref[X.cor4.3]{4.3} for the $p$-cohomological
+dimension of a
+scheme $X$ of characteristic $p$. Let $\cdqc X$ be the largest number
+$n$ such that $H^n(X,F)\neq 0$ for at least one \emph{quasi-coherent}
+sheaf of Modules $F$ on $X$ (in the Zariski sense). One has the following
+
+\begin{enonce*}{Theorem 5.1}\etiquette[5.1]{X.thm5.1}
+Let $X$ be a noetherian scheme of characteristic $p>0$. Then
+$$
+\cd_pX\leq \cdqc X+1{\quoi}.
+$$
+In particular, the $p$-cohomological dimension of an affine noetherian
+scheme $X$ of characteristic $p>0$ is at most equal to $1$.
+\end{enonce*}
+
+Proof. Let us apply \hyperrefext[IX][IX.prop5.5]{5.5}:
+
+Taking into account the fact that the $R^q f_{\ast}F$, $q>0$, are zero for a
+finite morphism $f$ and for an abelian sheaf $F$ (VIII 5.5)
+(\resp a quasi-coherent sheaf $F$), one reduces to proving that
+$H^q(X,i_!(\ZZ/p)_U)=0$ for $i:U\rightarrow X$ an
+open immersion and for $q>\cdqc X$.
+
+Now let $Y$ be a closed subprescheme of $X$ with support $X-U$ and let
+$J$ be the coherent sheaf of ideals defining $Y$. The morphism
+$p:f\mapsto f^p-f$ (\hyperrefext[IX][IX.Thr3.5]{3.5}) induces a morphism $J\rightarrow J$. By
+examining the exact sequence \hyperrefext[IX][IX.Thr3.5]{3.5} and the exact sequence
+$$
+0\longrightarrow i_{!}(\ZZ/p)_U\longrightarrow
+(\ZZ/p)_X\longrightarrow
+(\ZZ/p)_Y\longrightarrow 0{\quoi},
+$$
+one sees that one in fact has an exact sequence
+\begin{equation*}
+0\longrightarrow i_{!}(\ZZ/p)_U\longrightarrow
+J\longrightarrow J\longrightarrow 0{\quoi}.\tag{$\ast$}
+\end{equation*}
+Since $J$ is coherent one has $H^q(X,J)=0$ for $q>\cdqc X$, whence the
+result\pageoriginale by the exact cohomology sequence.
+
+For a quasi-projective scheme over a separably closed field $k$, one
+can reduce this upper bound in certain cases by $1$. One has in fact
+
+\begin{enonce*}{Corollary 5.2}\etiquette[5.2]{X.cor5.2}
+Let $X$ be a scheme of finite type over a field $k$ of characteristic
+$p>0$. One has
+$$
+\cd_pX\leq \dim X+1{\quoi},
+$$
+and if $k$ is separably closed and $X$ quasi-projective
+\footnote[1]{Using Chow's lemma, it is easy to replace
+  the condition ``$X$ quasi-projective'' by ``$X$ separated''.},
+one has
+$$
+\cd_pX\leq \dim X{\quoi}.
+$$
+\end{enonce*}
+
+Indeed, the first assertion is clear, since $\cdqc X\leq \dim
+X$ (\cite{6} 4.15.2). Let us treat the second: For such an $X$, the
+cohomology groups $H^n(X,F)$ $(n=\dim X)$, for a coherent sheaf $F$,
+are finite-dimensional vector spaces over $k$. Let
+$V=H^n(X,J)$, where $J$ is the sheaf of ideals which appears in the exact
+sequence $(\ast)$. The morphism $\varphi:V\rightarrow V$ deduced from $(\ast)$
+is obviously of the form $\varphi=\epsilon-\id$ where
+$\epsilon$ satisfies $\epsilon(rv)=r^p\epsilon(V)$ for $r\in k$ and % source misprint: \epsilon(V) for \epsilon(v)
+$v\in V$. The Jacobian of the map $\Phi$ of the affine scheme
+deduced from $\Phi$ is therefore $-I$, where $I$ is the identity matrix. Consequently % source misprint: "deduced from $\Phi$" probably for $\varphi$
+$\Phi$ is étale, hence surjective because additive, and it follows that
+$\Phi$ is surjective since $k$ is separably closed, whence at once % source misprint: second $\Phi$ probably for $\varphi$
+the conclusion.
+
+\section{Cohomological dimension for a prescheme of finite type over $\mathrm{Spec} ℤ$}\etiquette[6]{X.sec6}\pageoriginale
+
+\begin{enonce*}{Proposition 6.1}\etiquette[6.1]{X.prop6.1}
+Let $X$ be quasi-finite over $\Spec \ZZ$. Suppose that
+$\ell\neq 2$ or that every residue field of $X$ of characteristic
+zero is totally imaginary. Then $\cd_{\ell}X\leq 3$.
+\end{enonce*}
+
+This is a consequence of theorem \hyperref[X.thm2.2]{2.2} (ii), of corollary \hyperref[X.cor4.2]{4.2}
+and of the fact that a number field (totally imaginary if $\ell =2$) is
+of $\ell$-cohomological dimension $\leq 2$ (CG II 4.4).
+
+A consequence of class field theory is that one has
+equality if the morphism $X\rightarrow \Spec \ZZ$ is proper
+and surjective.
+
+Unfortunately the results of no.~4 do not apply
+as they stand if $X$ is only of finite type over $\Spec
+\ZZ$, because hypothesis (ii) of (\hyperref[X.cor4.2]{4.2}) is not in general
+satisfied for local rings of \emph{residue characteristic}
+$\ell$. One must therefore use the result (\hyperref[X.thm5.1]{5.1}) to obtain the right
+upper bound; we are now going to reap the reward of theorem (\hyperref[X.thm5.1]{5.1}).
+
+\begin{enonce*}{Theorem 6.2}\etiquette[6.2]{X.thm6.2}
+Let $X$ be of finite type over $\Spec \ZZ$, and let $\ell\in
+\PP$. Suppose, if $\ell=2$, that no residue field of $X$
+is orderable. Then
+$$
+\cd_{\ell}X\leq 2\dim X+1{\quoi}.
+$$
+More precisely, let $F$ be an $\ell$-torsion sheaf such that for
+every point $x$ of $X$ such that $F_{\bar{x}}\neq 0$, one has
+$$
+\dim\{\bar{x}\}\leq
+\begin{cases}
+(N-1)/2 &\mbox{if\quad } \ell\neq \car k(x)\\
+N-1     &\mbox{if\quad } \ell=\car k(x)
+\end{cases}
+$$
+($\{\bar{x}\}$ is the closure of $\{x\}$); then
+$$
+H^p(X,F)=0\mbox{ if } p>N{\quoi}.
+$$
+\end{enonce*}
+
+Proof.\pageoriginale By induction on $X$, we may suppose the
+theorem true for every closed subprescheme distinct from $X$. If $F$
+is as in the statement and if one writes $F=\varinjlim F_i$ where the $F_i$
+are the constructible subsheaves of $F$ (\hyperrefext[IX][IX.prop2.9]{2.9} (iii)), each
+$F_i$ also satisfies the same hypotheses. It therefore suffices to prove
+the theorem when $F$ is constructible.
+
+Now in this case the set $E$ of $x\in X$ such that $F_{\bar{x}}\neq
+0$ is a constructible subset, and the induction hypothesis
+implies that the theorem is true for every $F$ such that $E$ is
+not dense. Moreover, the theorem is a consequence of \hyperref[X.thm5.1]{5.1} for a
+sheaf concentrated on the fiber of $X$ at the point $(\ell)$ of $\Spec
+\ZZ$, and of \hyperref[X.cor4.3]{4.3} for a sheaf concentrated on the fiber at
+$(p)$, where $p\neq \ell$, taking into account that $\cd_{\ell}\ZZ/p
+\ZZ=1$ (CG II 2.2).
+
+Let us take $X$ reduced, and let $X=X_{0}\cup X_1$ where $X_1$ is the
+closed subset, union of the irreducible components of $X$ of
+characteristic $\ell$, and where $X_{0}$ is the union of the other
+irreducible components, $X_{0}$ and $X_1$ being endowed with the
+induced reduced structures. Let $j_{\nu}:X_{\nu}\rightarrow X$
+be the inclusions and let $d_{\nu}=\dim X_{\nu}$, and $N=\sup
+\{2d_{0}+1, d_1+1\}$. For every constructible $F$ on $X$ one has an exact sequence
+\begin{equation*}
+0\longrightarrow F\longrightarrow
+{j_{0}}_{\ast} j_{0}{}^{\ast}F\oplus {j_1}_{\ast} j_1
+{}^{\ast}F\longrightarrow C\longrightarrow 0{\quoi},\tag{$\ast$}
+\end{equation*}
+where $C$ is concentrated on $X_{0}\cap X_1$, which is of
+characteristic $\ell$ and of dimension $\leq d_1-1$. It follows that
+$$
+H^q(X,C)=0\mbox{ if } q>N-1{\quoi},
+$$
+since by virtue of \hyperref[X.thm5.1]{5.1} one has $\cd_{\ell}(X_{0}\cap X_1)\leq \dim
+(X_{0}\cap X_1)+1\leq d_1\leq N-1$. By examining the exact sequence of
+relative cohomology of $(\ast)$, one reduces to the case $X=X_{0}$ or
+$X=X_1$, and the latter is a consequence of \hyperref[X.thm5.1]{5.1}, as has already been
+pointed out.
+
+Suppose\pageoriginale therefore that every maximal point of $X$ is
+of characteristic
+different from $\ell$, and let $i_{\nu}:x_{\nu}\rightarrow X$ be the
+inclusions of the maximal points. By examining the exact sequence
+$$
+0\longrightarrow K\longrightarrow F\longrightarrow \bigoplus_{\nu}
+i_{\nu\ast}i_{\nu}{}^{\ast}F\longrightarrow C\longrightarrow 0
+$$
+one reduces by induction to the case $F=i_{\nu\ast}i_{\nu}{}^{\ast}F$,
+that is, $F$ of the form $i_{\ast}G$ for a suitable sheaf $G$
+on $\Spec k(x)$, $x$ a point of $X$. One may therefore
+suppose $X$ irreducible and reduced, with generic point $x$, and that the
+characteristic of $k(x)$ is zero by \hyperref[X.cor4.3]{4.3}.
+
+Let us examine the spectral sequence
+\begin{equation*}
+H^p(X,R^qi_{\ast}G)\Longrightarrow H^{p+q}(\Spec k(x),
+G){\quoi}.\tag{${\ast}{\ast}$}
+\end{equation*}
+Let $s=\dim X$. We must prove that
+\begin{equation*}
+E^{p0}_2=0\mbox{ for } p> 2s+1{\quoi}.\tag{$+$}
+\end{equation*}
+Now $k(x)[i]$ is of transcendence degree $s-1$ over $\QQ[i]$
+which is a field of cohomological dimension $2$. Since $k(x)$ is
+not orderable if $\ell=2$, it follows from \hyperref[X.thm2.1]{2.1} that one has
+$\cd_{\ell}k(x)=s+1$. This implies that the target of the spectral sequence
+is zero for $n>s+1$. It therefore suffices for $(+)$ to prove that in
+$({\ast}{\ast})$ one has
+\begin{equation*}
+E^{pq}_2=0\mbox{ if } p>2s-q\mbox{ and } q>0{\quoi}.\tag{${+}{+}$}
+\end{equation*}
+
+Let $y$ be a point of $X$ and $K$ the ring of fractions of a strict
+localization at a geometric point $\widetilde{y}$ of $X$ over
+$y$. Then $K$ is a direct product of fields each of which is of
+transcendence degree $s-1$ over a strict localization of $\ZZ$, and one
+therefore has, by \hyperref[X.thm2.1]{2.1} and \hyperref[X.thm2.2]{2.2}, $\cd_{\ell}K\leq s$. Moreover one can
+apply \hyperref[X.prop3.2]{3.2} if the residue characteristic of $y$ is not
+$\ell$. One therefore has
+\begin{equation*}
+(R^qi_{\ast}G)_{\widetilde{y}}=0
+\begin{cases}
+\mbox{ if $q>\codim y$, \ie $\dim \bar{y}>s-q$, and $\ell\neq \car
+k(y)$,}\\
+\mbox{or if $q>s$ in any case.}
+\end{cases}
+\tag{$''$}
+\end{equation*}
+In\pageoriginale particular one has $E^{pq}_2=0$ if $q>s$. To verify
+$({+}{+})$ in the case $0<q\leq s$, one applies the induction
+hypothesis to the sheaves $R^qi_{\ast}(G)$.
+
+By the statement and $('')$, one must set $N'=2s-q$ and verify the
+two inequalities
+\begin{align*}
+& s-q\leq (N'-1)_{/2}\\
+& s-1=\dim X_{\ell}\leq N'-1{\quoi},
+\end{align*}
+where $X_{\ell}$ is the fiber of $X$ over the point $(\ell)$ of
+$\Spec \ZZ$. They are indeed true if $0<q\leq s$. \cqfd
+
+\begin{thebibliography}{99}
+\bibitem{1}
+Ax, J.  Proof of some conjectures of Serre on
+cohomological dimension, Proc. Amer. Math. Society 16 (1965)
+1214-1221.
+
+\bibitem{2} Bourbaki, N. Algèbre commutative, Paris (1960)
+
+\bibitem{3}
+Hironaka, H.  Resolution of singularities of an algebraic surface
+over a field of characteristic zero, Annals of Math. Vol. 79, No. 1, 2
+(1964)
+
+
+\bibitem{4} Nagata, M. Local Rings, New York (1962)
+
+\bibitem{5}
+Serre, J-P.  Sur la dimension cohomologique des groupes profinis,
+Topology Vol. 3, p. 413 (1965)
+
+
+\bibitem{6} Godement, R. Topologie algébrique et théorie des faisceaux, Paris (1958).
+
+\bibitem{7}
+E. Artin and A.  Schreier - Eine Kennzeichnung der reell
+abgeschlossenen Körper, Hamb. Abh. 5 (1927) pp. 225-231.
+
+
+\bibitem{8} Serre, J.P. Cohomologie galoisienne, Lecture Notes
+no.~5 (Springer).
+\end{thebibliography}
+

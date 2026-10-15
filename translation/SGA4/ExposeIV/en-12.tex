@@ -1,0 +1,518 @@
+\subsection{Construction of the closed subtopos complementary to an
+open subtopos}\etiquette[9.3]{IV.subsec9.3}\pageoriginale
+
+\subsubsection{}\etiquette[9.3.1]{IV.subsubsec9.3.1}
+Let $\mathsf{T}$ be a topological space, and $U$ an open subset of
+$\mathsf{T}$, so that $\Top(U)$ is identified with an open
+subtopos of $\Top(\mathsf{T})$ (notation of \hyperref[IV.subsec2.1]{2.1}). Let
+$Y$ be the closed topological subspace of $\mathsf{T}$ complementary
+to $U$. One can then (up to equivalence) regard $\Top(Y)$
+as a subtopos of $\Top(\mathsf{T})$, namely the subtopos
+formed by the objects $F$ of $\Top(\mathsf{T})$ whose restriction to $U$
+is the final object of $U$. This description of a subcategory of
+$E=\Top(\mathsf{T})$ keeps a meaning whenever one has a topos and
+an open $U$ of it, and we shall see that it always furnishes a
+subtopos of $E$. Moreover, it is immediate in the particular case
+considered first (and with the terminology introduced in exercise
+\hyperref[IV.exer9.1.13]{9.1.13}) that $\Top(Y)$ and $\Top(U)$ are subtopoi
+complementary to each other (use \hyperref[IV.subsubsec9.2.5]{9.2.5} and
+\hyperref[IV.exer9.1.7.2]{9.1.7.2} e)). The same will still hold in the
+general case, and we shall see that this property characterizes the
+subtopos considered uniquely. It therefore deserves, from every point
+of view, the name of closed subtopos complementary to the open $U$ considered,
+or to the open subtopos defined by $U$. The details of the construction
+of this topos $\mathcal{F}$, and of the inverse image functor
+$i^{\ast}:E\rightarrow \mathcal{F}$, will be given in the present
+section, while section \hyperref[IV.subsec9.4]{9.4} will develop its
+first properties.
+
+\subsubsection{}\etiquette[9.3.2]{IV.subsubsec9.3.2}
+Let then, as in \hyperref[IV.subsubsec9.2.1]{9.2.1}, $E$ be a topos, $U$ an
+open of $E$, and consider the localization morphism
+\begin{equation*}
+j:\mathcal{U}=E_{/U}\longrightarrow E{\quoi},\tag{9.3.2.1}
+\end{equation*}\etiquette[9.3.2.1]{IV.eq9.3.2.1}
+which is an open embedding.
+
+For every object $X$ of $E$, set
+\begin{equation*}
+X_{\complement U}=U\coprod_{U\times X}
+X{\quoi},\tag{9.3.2.2}
+\end{equation*}\etiquette[9.3.2.2]{IV.eq9.3.2.2}
+where the amalgamation is made with respect to the canonical projections
+$$
+\pr_I:U\times X\longrightarrow U,\quad \pr_2:U\times
+X\longrightarrow X
+$$ % source misprint: \pr_I for \pr_1
+One thus has a \emph{cocartesian} diagram (\hyperrefext[I][I.sec10]{10}) in $E$,
+depending functorially on $X$:\pageoriginale
+\[\vcenter{
+\xymatrix@C=1.75cm@R=1.5cm{
+U\times X \ar[r]^{\pr_2} \ar[d]_{\pr_1}& X \ar[d]\\
+U \ar[r]        & X_{\complement U} }}\leqno{(9.3.2.3)}
+\]\etiquette[9.3.2.3]{IV.eq9.3.2.3}
+Note that in the example considered in \hyperref[IV.subsubsec9.3.1]{9.3.1},
+$X_{\complement U}$ is canonically isomorphic to
+$i_{\ast}i^{\ast}(X)$ (where $i:Y\rightarrow T$ is the inclusion), and
+$X\rightarrow X_{\complement U}$ is identified with the adjunction
+morphism.
+
+\begin{enonce*}{Proposition 9.3.3}\etiquette[9.3.3]{IV.prop9.3.3}
+With the preceding notation, one has the following:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every object $X$ of $E$, the following conditions are
+equivalent:
+\begin{itemize}
+\item[(i)] There exists an object $Y$ of $E$ and an isomorphism $X\simeq
+Y_{\complement U}$.
+
+\item[(ii)] The canonical morphism $X\xrightarrow{m}X_{\complement U}$ is
+an isomorphism.
+
+\item[(iii)] The canonical morphism $\pr_2:X\times U\rightarrow U$ is
+an isomorphism (\ie $j^{\ast}(X)$ is a final object of $E_{/U}$).
+\end{itemize}
+
+\item For every morphism
+$$
+m:E\longrightarrow X'
+$$ % source misprint: m:E for m:X
+in $E$, the following conditions are equivalent:
+\begin{itemize}
+\item[${\rm (i')}$] The diagram
+\[
+\xymatrix@C=2cm@R=1.5cm{
+X \ar[r]^{m} \ar[d]& X'\ar[d]\\
+X_{\complement U} \ar[r]& X'_{\complement U} }
+\]
+is cartesian.
+
+\item[${\rm (ii')}$] The morphism $m\times \id_U:X\times U\rightarrow
+X'\times U$ is an isomorphism, \ie $j^{\ast}(m)$ is an
+isomorphism.
+\end{itemize}
+
+\item the functor
+$$
+X\longrightarrow X_{\complement U}
+$$
+from $E$ to $E$ is left exact, transforms epimorphic families
+into epimorphic families, commutes with filtered inductive
+limits and\pageoriginale with amalgamated sums.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}. One first proves the proposition
+in the case where $E$ is of the form $\widehat{C}$, where $C$ is a
+small category, and for this one is reduced by I.3.1 to the case where $E$
+is the ``punctual'' topos $(\Ens)$, where the proposition is
+evident. One passes from there to the general case by the
+standard procedures of
+\hyperrefext[II][II.sec4]{4}, by use of the ``associated sheaf'' functor.
+
+\begin{enonce*}{Proposition 9.3.4}\etiquette[9.3.4]{IV.prop9.3.4}
+With the notation of $\hyperref[IV.subsubsec9.3.2]{9.3.2}$, the strictly full
+subcategory $\mathcal{F}$ of $E$ defined by the subobjects % source misprint: "subobjects" (sous-objets) for "objects"
+$X$ of $E$ such that $j^{\ast}(X)$ is a final object of
+$\mathcal{U}$ {\rm (\cf \hyperref[IV.prop9.3.3]{9.3.3} a))} is a subtopos of
+$E$, \ie $(\hyperref[IV.def9.1.1]{9.1.1}\quad )$) it is a topos, and the inclusion
+functor $i_{\ast}:\mathcal{F}\rightarrow E$ is the direct image
+functor by a morphism of topoi $i:\mathcal{F}\rightarrow
+E$, whose inverse image functor is the functor $X\mapsto
+i^{\ast}X=X_{\complement U}$. The adjunction morphism
+$X\rightarrow i^{\ast}i_{\ast}X$ is the canonical morphism % source misprint: i^{\ast}i_{\ast}X for i_{\ast}i^{\ast}X
+$X\rightarrow X_{\complement U}$ of $\eqhyperref[IV.eq9.3.2.3]{9.3.2.3}$
+\end{enonce*}
+
+\noindent \emph{Proof}: For every object $X$ of $E$,
+denote by $u(X)$ the canonical morphism $X\rightarrow
+X_{\complement U}$. The morphism $u(X)$ is functorial in $X$ and
+for every object $X$, $u(X_{\complement U})$ is an isomorphism. It
+follows then formally and trivially from these two properties
+that the functor $i^{\ast}$ is left adjoint to the functor
+$i_{\ast}$ and that the adjunction morphism is $u(X)$. Since the
+functor $X\rightarrow X_{\complement U}$ is left exact, the
+functor $i^{\ast}$ is left exact. It then follows from
+\hyperrefext[II][II.theo5.5]{5.5} that $\mathcal{F}$ is a topos, and from
+definition \hyperref[IV.def3.1]{3.1} that the pair $(i^{\ast}, i_{\ast})$ is
+a morphism of topoi.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[9.3.5]{IV.subsubsec9.3.5}
+The subtopos $\mathcal{F}$ of $E$ described in \hyperref[IV.prop9.3.4]{9.3.4}
+is called the \emph{closed subtopos of $E$ complementary to
+the open $U$ of $E$,} or (as one prefers) to the open subtopos of $E$
+corresponding to $U$. In accordance with \hyperref[IV.def9.1.1]{9.1.1} b), the
+morphism $i:\mathcal{F}\rightarrow E$ constructed in
+\hyperref[IV.prop9.3.4]{9.3.4} is called the \emph{inclusion morphism.} A
+full subcategory $\mathcal{F}$ of $E$ is called a
+\emph{closed subtopos} of $E$ if there exists an open $U$ of $E$ such
+that $\mathcal{F}$ is the closed subtopos complementary to $U$. Note
+that this $U$ is determined uniquely as
+$i_{\ast}(\phi_{\mathcal{F}})$, where $\phi_{\mathcal{F}}$ is the
+initial object of $\mathcal{F}$, equal to $i^{\ast}(\phi_E)$; it is
+also called \emph{the open of $E$ complementary to the closed subtopos
+$\mathcal{F}$} and\pageoriginale the subtopos of $E$ defined by $U$
+is also called the \emph{open subtopos of $E$ complementary to
+$\mathcal{F}$}. Finally, an embedding of topoi (\hyperref[IV.def9.1.1]{9.1.1} a))
+$i:F\rightarrow E$ is called a \emph{closed embedding} if the
+corresponding subtopos of $E$ is closed.
+
+If $G$ is a Group on $E$, $s\in \Hom(e_E,G)$, one calls
+\emph{support} of $G$ (\resp of $s$) the closed subtopos of $E$
+complementary to the open cosupport of $G$ (\resp $s$)
+(\hyperref[IV.subsubsec8.5.1]{8.5.1}, \hyperref[IV.subsubsec8.5.2]{8.5.2}).
+\subsubsection{}\etiquette[9.3.6]{IV.subsubsec9.3.6}
+With the notation of \hyperref[IV.subsubsec9.3.2]{9.3.2} and \hyperref[IV.prop9.3.4]{9.3.4}
+one thus finds two morphisms of topoi
+\begin{equation*}
+\mathcal{U}\xrightarrow{j}
+E\xleftarrow{i}\mathcal{F}{\quoi},\tag{9.3.6.1}
+\end{equation*}\etiquette[9.3.6.1]{IV.eq9.3.6.1}
+defining five functors forming two sequences of adjoint functors
+$(j_{!}, j^{\ast}, j_{\ast})$ and $(i^{\ast}, i_{\ast})$:
+\[
+\xymatrix@C=2cm@R=1.5cm@M=.2cm{ \Uu \ar@<6pt>[r]^{j_!}
+\ar@<-13pt>[r]|{j_{\ast}} & E \ar@<3pt>[r]^{i^{\ast}}
+\ar@<4pt>[l]|{j^{\ast}}& \Ff
+\ar@<13pt>[l]|{i_{\ast}}.}\leqno{(9.3.6.2)}
+\]\etiquette[9.3.6.2]{IV.eq9.3.6.2}
+
+The functor
+\begin{equation*}
+\rho=i_{\ast}j^{\ast}:\mathcal{U}\longrightarrow
+\mathcal{F}\tag{9.3.6.3}
+\end{equation*}\etiquette[9.3.6.3]{IV.eq9.3.6.3} % source misprint: \rho=i_{\ast}j^{\ast} for \rho=i^{\ast}j_{\ast} (cf. 9.4.1 d))
+is called the \emph{gluing functor} relative to the open $U$
+of $E$; more generally if $\mathcal{U}$ and $\mathcal{F}$ are
+two arbitrary topoi, a functor $\rho:\mathcal{U}\rightarrow
+\mathcal{F}$ is called a \emph{gluing functor} if it is
+left exact and accessible (I.9.2), or what amounts to the same
+(\hyperrefext[I][I.sec8]{8}), if it admits a pro-adjoint. The reasons for
+this terminology will appear in \hyperref[IV.prop9.4.1]{9.4.1} d) and
+\hyperref[IV.theo9.5.4]{9.5.4} below.
+
+\subsection{First properties of the closed subtopos
+$\mathcal{F}$ and of $i:\mathcal{F}\rightarrow
+E$}\etiquette[9.4]{IV.subsec9.4}
+
+\begin{enonce*}{Proposition 9.4.1}\etiquette[9.4.1]{IV.prop9.4.1}
+The notation is that of $\hyperref[IV.subsubsec9.3.2]{9.3.2}$ and
+$\hyperref[IV.prop9.3.4]{9.3.4}$
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $i_{\ast}:\mathcal{F}\rightarrow E$ transforms
+epimorphic families into epimorphic families. It commutes with the
+formation of amalgamated sums and of filtered inductive
+limits.
+
+\item For every object $X$ of $E$ such that the projection morphism
+$U\times X\rightarrow U$ is an epimorphism, the adjunction
+morphism $X\rightarrow i_{\ast} i^{\ast}X$ is an epimorphism.
+
+\item The\pageoriginale pair of functors $(i^{\ast}, j^{\ast})$ from
+$E$ to $\mathcal{F}$ and $\mathcal{U}$ respectively is
+conservative {\rm (I 6.1)} \ie a morphism $m$ of $E$ is an
+isomorphism if and only if $i^{\ast}(m)$ and $j^{\ast}(m)$ are
+isomorphisms (this is equivalent to saying that the pair of functors
+$(i^{\ast}, j^{\ast})$ is faithful $(\hyperref[IV.subsubsec6.4.0]{6.4.0})$).
+
+\item The gluing functor
+$\rho=i^{\ast}j_{\ast}:\mathcal{U}\rightarrow \mathcal{F}$ is a
+left exact and accessible functor {\rm (\hyperrefext[I][I.def9.2]{9.2})}, or what
+amounts to the same {\rm(\hyperrefext[I][I.sec8]{8}.)} it admits a pro-adjoint
+$\sigma:\Pro\mathcal{F}\rightarrow \Pro \mathcal{U}$.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}: a) follows from 9.3.3 c). To
+prove b) it suffices to refer to the definition
+\eqhyperref[IV.eq9.3.2.2]{9.3.2.2} of $X_{\complement U}$, taking into account that
+$i_{\ast}i^{\ast}X=X_{\complement U}$ (\hyperref[IV.prop9.3.4]{9.3.4}).
+Assertion c) follows from \hyperref[IV.prop9.3.3]{9.3.3} b). The functors
+$i_{\ast}$ and $j_{\ast}$ are left exact and consequently $\rho$ % source misprint (probable): $i_{\ast}$ for $i^{\ast}$, since \rho=i^{\ast}j_{\ast}
+is left exact. The functor $j_{\ast}$ is a direct image functor
+by a morphism of topoi and consequently it is accessible
+(\hyperrefext[I][I.prop9.5]{9.5}); note that a topos is an accessible category
+(\hyperrefext[I][I.rem9.11.3]{9.11.3})). Since the functor $i^{\ast}$ commutes with
+inductive limits (it is an inverse image functor), the functor
+$\rho$, composite of two accessible functors, is accessible.
+
+\begin{enonce*}{Proposition 9.4.2}\etiquette[9.4.2]{IV.prop9.4.2}
+Let $E'$ be a topos. Then the functor $h\mapsto i\circ h$:
+$$
+\Homtop(E',\mathcal{F})\longrightarrow \Homtop(E',E)
+$$
+is fully faithful, and its essential image consists of the
+morphisms of topoi $g:E'\rightarrow E$ such that $g^{\ast}(U)$ is
+an initial object $\phi_{E'}$ of $E'$.
+\end{enonce*}
+
+By \hyperref[IV.prop9.1.4]{9.1.4}, one knows that the functor considered is
+fully faithful and that $g$ is in its essential image if and
+only if for every object $X'$ of $E'$, the object $g_{\ast}(X')$ of
+$E$ belongs to $\mathcal{F}$, \ie one has
+\begin{equation*}
+j^{\ast}(g_{\ast}(X'))\simeq e_{\mathcal{U}}\text{ for all } X'\in
+\Ob E'{\quoi}.\tag{*}
+\end{equation*}
+Now, set $U'=g^{\ast}(U)$, and consider the diagram of topoi
+\[
+\xymatrix@C=1.5cm{
+E'_{/U'}\ar[r]^{j'} \ar[d]_{g_U}& E'\ar[d]^{g}\\
+E_{/U}   \ar[r]^{j}             & E\quad , }
+\]
+it\pageoriginale is clear that one has a canonical isomorphism
+$$
+j^{\ast}(g_{\ast}(X'))\simeq g_{U_{\ast}}({j'}^{\ast}(X')){\quoi},
+$$
+on the other hand it is also immediate that the functor ${j'}^{\ast}$ is
+essentially surjective, so condition (**) is equivalent to the % source misprint: (**) for (*)
+condition
+\begin{equation*}
+g_{U\ast}(Y')\simeq e_{\mathcal{U}}\text{ for all }Y'\in \Ob
+E'_{/U'}{\quoi}.\tag{**}
+\end{equation*}
+Using the adjunction property of $g_{U\ast}$ and $g_{U}^{\ast}$,
+one sees at once that this means that $g^{\ast}_U(Y)$ is an initial
+object of $E'_{/U'}$ for every object $Y$ of $E_{/U}$, or again
+(using that the initial object of $E'_{/U'}$ is strict
+(\hyperrefext[II][II.def4.5]{4.5}) that this is so for $Y=e_{\mathcal{U}}$, final
+object of $\mathcal{U}$. But this also means that the final object
+$U'$ of $E'_{/U'}$ is initial, or, what manifestly amounts to the
+same, if and only if $U'$ is an initial object $\phi_{E'}$ of
+$E'$. \cqfd
+
+\begin{enonce*}{Corollary 9.4.3}\etiquette[9.4.3]{IV.cor9.4.3}
+Let $g:E'\rightarrow E$ be a morphism of topoi, $U'=g^{\ast}(U)$,
+$\mathcal{U}'=E'_{/U'}$ and $\mathcal{F}'$ the closed subtopos of
+$E'$ complementary to the open $U'$, and finally
+$i':\mathcal{F}'\rightarrow E'$ the inclusion morphism. Then the
+morphism of topoi $g\circ i':\mathcal{F}\rightarrow E$ factors, % source misprint: \mathcal{F} for \mathcal{F}' (source of g\circ i')
+up to isomorphism, through a morphism of topoi
+$g_{\mathcal{F}}:\mathcal{F}'\rightarrow \mathcal{F}$, and the
+corresponding diagram of topoi
+\[\vcenter{
+\xymatrix@=.5cm{ \Ff' \ar[rr]^{i'}\ar[dd]_{g_{\Ff}}  &&
+E'\ar[dd]^{g}
+\\
+                          &            &  \\
+\Ff  \ar[rr]^(.4){i}  &  \ar@/^.5pc/[ru]  &   E }}\leqno{(9.4.3.1)}
+\]\etiquette[9.4.3.1]{IV.eq9.4.3.1}
+is $2$-cartesian {\rm (\cf \hyperref[IV.prop5.11]{5.11}).}
+\end{enonce*}
+
+This follows formally from \hyperref[IV.prop9.4.2]{9.4.2} and the definitions.
+
+With the terminology introduced in \hyperref[IV.exer9.1.6]{9.1.6} d), one can
+therefore say, in particular, that the inverse image by a morphism of
+topoi $g:E'\rightarrow E$ of a \emph{closed} subtopos $\mathcal{F}$
+of $E$ is a \emph{closed} subtopos $\mathcal{F}'$ of $E'$ (namely
+the closed subtopos complementary to the open $U'=g^{\ast}(U)$, where
+$U$ is the open of $E$ complementary to $\mathcal{F}$).
+
+\begin{enonce*}{Corollary 9.4.4}\etiquette[9.4.4]{IV.cor9.4.4}
+Let $E$ be a topos, $\mathcal{U}$ an open subtopos of $E$,
+$\mathcal{F}$ the complementary closed subtopos.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One has\pageoriginale
+$$
+\mathcal{U} \cap \mathcal{F} \approxeq \Top(∅)\quav
+\mathcal{U}\vee \mathcal{F}=E{\quoi},
+$$
+where the sign $\vee$ denotes the $\Sup$ in the set of all
+subtopoi of $E$ {\rm (\hyperref[IV.rem9.1.2]{9.1.2} c))}. (With the
+terminology introduced in $\hyperref[IV.exer9.1.13]{9.1.13}$, $\mathcal{U}$ and
+$\mathcal{F}$ are subtopoi of $E$ complementary to each
+other).
+
+\item $\mathcal{U}$ (\resp $\mathcal{F}$) is the largest among the subtopoi
+$E'$ of $E$ such that one has $E'\cap \mathcal{F}\approxeq
+\Top(∅)$ (\resp $\mathcal{U} \cap E'\approxeq \Top(∅)$).
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the first relation amounts to saying that if $E'$ is a topos and
+$g:E'\rightarrow E$ is a morphism of topoi which factors up to
+isomorphism through $\mathcal{U}$ and through $\mathcal{F}$, then
+$E'\approxeq \Top(∅)$; now by virtue of \hyperref[IV.subsubsec9.2.5]{9.2.5} and
+\hyperref[IV.prop9.4.2]{9.4.2}, the hypothesis means that $g^{\ast}(U)$ is at the
+same time an initial object and a final object of $E'$, whence the conclusion.
+For the second relation, note that by \hyperref[IV.exer9.1.7.2]{9.1.7.2} e)
+it is equivalent to \hyperref[IV.prop9.4.1]{9.4.1} c).
+
+\item Suppose that $E'\cap \mathcal{F}\approxeq \Top(∅)$; by virtue of
+9.4.3 $E'\cap \mathcal{F}$ is equivalent to the subtopos of $E'$
+    complementary to $g^{\ast}(U)$, where $g:E'\rightarrow E$ is the
+    inclusion morphism, so the condition considered means that
+    $U'=g^{\ast}(U)$ is a final object of $E'$, \ie (\hyperref[IV.subsubsec9.2.5]{9.2.5}) that
+    $E'\subset \mathcal{U}$. Suppose that $\mathcal{U}\cap E'\approxeq
+    \Top(∅)$; by virtue of \hyperref[IV.prop5.11]{5.11} $\mathcal{U}\cap E'$ is equivalent to
+    $E'_{/U'}$, so the condition considered means that $U'$ is an
+    initial object of $E'$, \ie (\hyperref[IV.prop9.4.2]{9.4.2}) that $E'\subset \mathcal{F}$.
+\end{enumerate}
+
+\begin{enonce*}{Corollary 9.4.5}\etiquette[9.4.5]{IV.cor9.4.5}
+Let $(\mathcal{F}_i)_{i\in 1}$ be a family of closed subtopoi of the % source misprint: i\in 1 for i\in I (twice)
+topos $E$, and for every $i\in 1$, let $U_i$ be the open of $E$
+complementary to $\Ff_i$. Then the subtopos of $E$ intersection
+of the $\Ff_i$ $(\hyperref[IV.prop9.1.3]{9.1.3})$ is a closed subtopos, whose
+complementary open is $U=\Sup_i U_i$.
+\end{enonce*}
+
+This follows formally from the universal property of
+the intersection as a 2-product and from \hyperref[IV.prop9.4.2]{9.4.2}, taking into account
+that for a morphism of topoi $g:E'\rightarrow E$,
+$g^{\ast}(U)=\Sup_i g^{\ast}(U_i)$ is an initial object if and
+only if the $g^{\ast}(U_i)$ are.
+
+One proves in an analogous way:
+
+\begin{enonce*}{Corollary 9.4.6}\etiquette[9.4.6]{IV.cor9.4.6}
+With the notation of  $9.4.5$ suppose $I$ finite. Then
+the\pageoriginale subtopos of $E$ that is the least upper bound of the $\mathcal{F}_{i}$ {\rm
+(\hyperref[IV.rem9.1.2]{9.1.2} c))} is a closed subtopos of $E$, whose
+complementary open is equal to $\bigcup_i U_i$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.4.7}\etiquette[9.4.7]{IV.exer9.4.7}
+(\emph{Gluing of subtopoi}). Let $E$ be a topos.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $E'$ be a subtopos of $E$, $(S_i)_{i\in I}$ a family
+of objects of $E$ covering the final object, and for every $i\in I$,
+let $S'_i$ be the inverse image of $S_i$ in $E'$, and $E'_i\approxeq
+E'_{/S'_i}$ the subtopos of $E_i=E_{/S_i}$ inverse image by the
+localization morphism $E_i\rightarrow E$ of the subtopos $E'$ of
+$E$ (\hyperref[IV.exer9.1.6]{9.1.6} d) and \hyperref[IV.prop5.11]{5.11}). Show that for
+an object $X$ of $E$, $X$ belongs to $E'$ if and only if for
+every $i\in I$, the inverse image $X| S_i$ of $X$ in $E_i$ belongs
+to $E'_i$.
+
+\item Suppose that $E$ is of the form $C^{\sim}$, where $C$ is a
+$𝒰$-site. Show that the presheaf on $C$
+\begin{center}
+$S\mapsto$ set of subtopoi of the topos
+$(C_{/S})^{\sim}\approxeq E^{\sim}_{/\varepsilon(S)}$
+\end{center}
+is a sheaf. $E$ being again arbitrary, conclude that there
+exists an element of $E$ which represents the functor
+$$
+\text{$S\mapsto$ set of subtopoi of the topos $E_{/S}$;}
+$$
+
+\item With the notation of a), show that for the subtopos
+$E'$ of $E$ to be an open subtopos (\resp a closed subtopos),
+it is necessary and sufficient that for every $i\in I$, the same hold for the
+induced subtopos $E'_i$ of $E_i$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.4.8}\etiquette[9.4.8]{IV.exer9.4.8}
+(\emph{Interior, exterior, closure and boundary of a
+subtopos.}) Let $E$ be a topos, $E'$ a subtopos,
+$i:E'\rightarrow E$ the inclusion morphism.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that $i_{\ast}(\phi_{E'})$ is the largest open $U$
+of $E$ such that one has $E'| \mathcal{U} \approxeq \Top(∅)$, where
+$\mathcal{U}$ is the open subtopos of $E$ defined by $U$. We
+shall call this $U$, or $\mathcal{U}$, the \emph{exterior} of the
+subtopos $E'$ of $E$, and the closed subtopos of $E$ complementary
+to $U$ the \emph{closure} of $E'$.
+
+\item Show that there exists a largest open $V$ of $E$ such that the
+corresponding open subtopos $\mathcal{V}$ of $E$ is contained
+in $E'$. (Use \hyperref[IV.exer9.2.7]{9.2.7}) We shall call this $V$, or
+$\mathcal{V}$, the \emph{interior} of the subtopos $E'$ of $E$. The
+opens $U$ and $V$ of $E$ are disjoint $(U\cap V=\phi_E)$; the
+closed subtopos of $E$ complementary\pageoriginale to
+$\Sup(U,V)=\mathcal{U}\amalg \mathcal{V}$ is called the
+\emph{boundary} of the subtopos $E'$ of $E$.
+
+\item For $E'$ to be an open (\resp closed) subtopos of $E$, it
+is necessary and sufficient that it be equal to its interior (\resp that it be
+equal to its closure). For the boundary of $E'$ to be empty, it
+is necessary and sufficient that $E'$ be an open and closed subtopos of
+$E$, or again, that it be the open subtopos of $E$ defined by an
+open $V$ of $E$ which is a \emph{direct summand} of the final object
+$e$, \ie such that there exists a subobject $V$ of $e$ with $e\simeq % source misprint (probable): subobject $V$ for subobject $U$
+U\amalg V$. For the exterior of $E'$ to be ``empty'' \ie for
+the closure to be equal to $E$, it is necessary and sufficient that
+$i:E'\rightarrow E$ be dominant (\hyperref[IV.exer8.8]{8.8}).
+
+\item Let $S$ be an object of $E$, $F=E_{/S}$ the induced topos, $F'\simeq
+F_{/S'}$ the subtopos of $F$ induced by the subtopos $E'$ of $E$.
+Show that the exterior (\resp the closure, \resp
+the interior, \resp
+the boundary) of $F'$ is induced by the exterior (\resp\ldots) of
+$E'$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.4.9}\etiquette[9.4.9]{IV.exer9.4.9}
+(\emph{Locally closed subtopoi of a topos.}) A subtopos $F$
+of a topos $E$ is called a \emph{locally closed subtopos} of $E$
+if it is an intersection of an open subtopos and a closed
+subtopos.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Prove that the intersection of a finite family of
+locally closed subtopoi of $E$ is locally closed. If $g:E'\rightarrow
+E$ is a morphism of topoi, prove that the inverse image
+(\hyperref[IV.exer9.1.6]{9.1.6} d)) of a locally closed subtopos of $E$ is
+a locally closed subtopos of $E'$.
+
+\item Let $X$ be a topological space, and $E=\Top(X)$. For every
+subset $X'$ of $X$, consider the subtopos $T(X')$ of $E$, the
+essential image of $\Top(X')$ in $\Top(X)$. Show that if $X'$ is
+a locally closed subset, $T(X')$ is a locally
+closed subtopos of $E$, the converse being true if one assumes moreover $X$ and
+$X'$ sober. Prove that $X'\mapsto T(X')$ establishes an isomorphism
+of ordered sets between the set of locally closed subsets
+$X'$ of $X$ and the set of locally closed subtopoi of~$E$.
+
+\item Let $F$ be a subtopos of $E$. Show that every open subtopos
+of $F$\pageoriginale is induced by an open subtopos of $E$.
+(Use \hyperref[IV.exer9.1.8]{9.1.8} c)). Show that $F$ is a locally closed
+subtopos of $E$ if and only if it is an open subtopos
+of its closure (\hyperref[IV.exer9.4.8]{9.4.8} a)). Conclude from this, using
+\hyperref[IV.exer9.4.8]{9.4.8} d), that the property for $F$
+of being a
+locally closed subtopos of $E$ is a property
+local on $E$.
+
+\item Let $F$ be a locally closed subtopos of $E$. Show that
+among all the ways of writing $F$ as an intersection of an
+open subtopos $\mathcal{U}$ and a closed subtopos
+$\mathcal{F}$ of $E$, there is one with $\mathcal{U}$ as large as
+possible, and $\mathcal{F}$ as small as possible. (Take
+$\mathcal{F} =$ closure of $F$, and $\mathcal{U} =$ largest
+open subtopos inducing on $\mathcal{F}$ the subtopos $F$.)
+Compatibility of the formation of $\mathcal{U}$, $\mathcal{F}$ with
+localization on $E$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.4.10}\etiquette[9.4.10]{IV.exer9.4.10}
+Develop the notion of \emph{constructible, locally
+constructible, quasi-constructible, locally quasi-constructible subtopos},
+on the model of the familiar notions in the case of topological
+spaces (EGA ${\rm 0_{III}}$ \hyperref[IV.subsec9.1]{9.1}, EGA IV 10.1).
+In the case of a topos of the form $\Top(X)$, one will recover a
+bijection between the set of constructible (\resp\ldots)
+subsets of $X$, and the set of constructible (\resp\ldots) subtopoi of
+$\Top(X)$.
+\end{enonce*}

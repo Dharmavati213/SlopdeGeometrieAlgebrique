@@ -1,0 +1,737 @@
+\section{Ind-objects and pro-objects}\etiquette[8]{I.sec8}\pageoriginale
+
+\subsection{Cofinal functors and cofinal
+  subcategories}\etiquette[8.1]{I.sec8.1}
+
+\begin{enonce*}{Definition 8.1.1}\etiquette[8.1.1]{I.def8.1.1}
+Let
+$$
+\displaylines{\rlap{$(8.1.1.1)$}\hfill \varphi:I\longrightarrow
+I'\hfill}
+$$
+be a functor. One says that $\varphi$ is a cofinal functor if for
+every category $C$ and every functor $u:I'\rightarrow C$,
+regarding $\varinjlim u$ and $\varinjlim u\circ \varphi$ as
+objects of $\Hhom(G(𝒱\text{-}\Ens))^\circ$ (\hyperref[I.def2.1]{2.1},
+\hyperref[I.sec2.3.1]{2.3.1}) (where
+$𝒱$ is a universe such that $I$, $I'\in 𝒱$, and such that
+$C$ is a $𝒱$-category), the canonical morphism
+$$
+\displaylines{\rlap{$(8.1.1.2)$}\hfill \varinjlim
+  u\circ\varphi\longrightarrow \varinjlim u\hfill}
+$$
+is an isomorphism. When $\varphi$ is the inclusion functor
+of a subcategory of $I'$, one says that $I$ is a cofinal
+subcategory if $\varphi$ is cofinal.
+\end{enonce*}
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[8.1.2]{I.sec8.1.2}
+Let us remark that for given $\varphi$, $u$, the bijectivity of
+(8.1.1.2) does not depend on the choice of the universe $𝒱$.
+
+Going back to the definition of the terms appearing in
+(8.1.1.2) (\hyperref[I.def2.1]{2.1}, \hyperref[I.sec2.3.1]{2.3.1}), one sees that to say that
+$\varphi$ is
+cofinal also means
+that for every universe $𝒱$ such that $I$ and $I'$ are
+$𝒱$-small, and every functor
+$$
+v:{I'}^\circ\longrightarrow (𝒱\text{-}\Ens){\quoi},
+$$
+the canonical homomorphism
+$$
+\displaylines{\rlap{$(8.1.2.1)$}\hfill \varprojlim v\longrightarrow
+  \varprojlim v\circ\varphi\hfill}
+$$
+is an isomorphism, \ie a bijection. To see that this condition
+is indeed necessary, one will observe, setting $v=v^\circ$, that it % source misprint: v=v^\circ for v=u^\circ
+also means that the condition of definition 8.1.1 is fulfilled
+when one takes $C=(𝒱\text{-}\Ens)^\circ$ in it (which\pageoriginale
+implies that the inductive limits considered in (8.1.1.2)
+are representable in $C$).
+
+\setcounter{paragraph}{1}
+\paragraph{}\etiquette[8.1.2.2]{I.sec8.1.2.2}
+It is immediate from the definition that \emph{the composite of two
+  cofinal functors is cofinal.}
+
+\begin{enonce*}{Proposition 8.1.3}\etiquette[8.1.3]{I.prop8.1.3}
+Let $\varphi:I\rightarrow I'$ be a functor.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For $\varphi$ to be cofinal, it is necessary that $\varphi$
+  satisfy the condition:
+
+\begin{itemize}
+\item[F 1)] For every object $i'$ of $I'$, there exists an object $i$ of
+  $I$ such that $\varphi(i)$ is an upper bound of $i'$ (\ie such that
+  $\Hom(i',\varphi(i))\neq \phi$). % source misprint: \phi for the empty set
+\end{itemize}
+
+\item Suppose $I$ filtered. For $\varphi$ to be cofinal, it is
+  necessary and sufficient that $\varphi$ satisfy the condition {\rm (F 1)}
+  as well as the following condition:
+\begin{itemize}
+\item[F 2)] For every object $i$ of $I$ and every double arrow
+$\xymatrix{ i'\ar@<2pt>[r]^{f',g'}\ar@<-2pt>[r]& \varphi(i) }$ in
+$I'$ with target $\varphi(i)$, there exists an arrow $h:i\rightarrow j$
+in $I$ such that $\varphi(h)f'=\varphi(h)g'$.
+\end{itemize}
+Moreover, if $\varphi$ is cofinal, $I'$ is filtered.
+
+\item Suppose $I'$ filtered, and $\varphi$ fully faithful. For
+  $\varphi$ to be cofinal, it is necessary and sufficient that it satisfy the
+  condition {\rm F 1)} of {\rm a)}. This implies that $I$ is filtered.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof.} For the necessity in a) and b), one
+will use definition \hyperref[I.def8.1.1]{8.1.1} only in the case where $u$ is the
+canonical inclusion functor (\hyperref[I.sec1.3.3]{1.3.3})
+$$
+u:I'\hookrightarrow \widehat{I}'
+$$
+(a universe $𝒰$ such that $I$, $I'$ are $𝒰$-small
+having been chosen). One can then interpret (8.1.1.2)
+as an arrow
+of $\widehat{I}'$ (\hyperref[I.prop3.1]{3.1}), whose target is the\pageoriginale
+\emph{final} functor on $I'$ \hyperref[I.prop3.4]{3.4}). One sees immediately that % source misprint: opening parenthesis missing before 3.4
+the condition
+     F 1) expresses that this arrow is an epimorphism of
+$\widehat{I}'$, \ie is surjective in each argument (taking into account
+that inductive limits in $\widehat{I}'$ are computed ``argument by argument''). This proves a). Suppose now $I$
+filtered and $\varphi$ cofinal. Then $I$ is filtered: indeed, % source misprint: "I is filtered" for "I' is filtered"
+the condition that two objects of $I'$ be bounded above by a third
+follows at once from the same condition on $I$, and from F 1), and it
+only remains to prove condition PS 2) of \hyperref[I.def2.7]{2.7}, \ie that
+for every double arrow
+$$
+f',g':i'\rightrightarrows j'
+$$
+in $I'$, there exists an arrow $h':j'\rightarrow k'$ of $I'$ such
+that $h'f'=h'g'$. Now by virtue of F~1) one may assume $k'$ of the % source misprint: probably k' for j'
+form $\varphi(i)$. But since, by the hypothesis that $\varphi$ is cofinal,
+for every object $i'$ of $I'$\; $\varinjlim_i\Hom(i',\varphi(i))$ is
+the one-element set, it follows from the standard
+description of \emph{filtered} inductive limits in (Ens) (\hyperref[I.lem2.8.1]{2.8.1})
+that this implies the existence of an arrow $h:i\rightarrow j$ in
+$I$ such that $\varphi(h)f'=\varphi(h)g'$. This therefore completes the
+proof that $I'$ is filtered, and proves at the same time condition
+F~2).
+
+To prove that the conditions stated in b) are sufficient
+for $\varphi$ to be cofinal, one uses the form \hyperref[I.sec8.1.2]{8.1.2} of the
+definition. One sees at once that condition F 1) implies that
+(8.1.2.1) is a monomorphism, \ie is injective in each argument,
+while condition F 2) (together with F 1) ensures that it is
+bijective (taking into account the computation of projective limits in
+$\widehat{{I'}^\circ}$ argument by argument). This therefore proves b).
+
+Finally,\pageoriginale if $I'$ is filtered and $\varphi$ fully
+faithful, then it is immediate that condition F 1) implies that $I$
+is filtered, and implies condition F 2). Hence c) follows from a)
+and b).
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[8.1.4]{I.sec8.1.4}
+When $I'$ is a filtered category and $I$ a full subcategory
+of $I'$, one therefore sees by 8.1.3 c) that the condition that $I$
+be cofinal in $I'$ depends only on the subset $\Ob$ $I$ of
+the preordered set $OB$ $I'$ (for the preorder relation % source misprint: $OB$ for $\Ob$
+``$x\leq y$'' $\Leftrightarrow$ ``$\Hom(x,y)\neq ∅$''). If $J'$ is a preordered set and $J$ a subset of $J'$, one
+will sometimes say that $J$ is a \emph{cofinal subset of} $J'$ when
+every element of $J'$ is bounded above by an element of $J$. When $J'$
+is filtered, this therefore means that the inclusion functor
+$𝒥\hookrightarrow 𝒥'$ for the associated categories
+is cofinal.
+
+\subsubsection{}\etiquette[8.1.5]{I.sec8.1.5}
+In what follows, we shall use the notion of cofinal functor only
+in the cases where the categories $I$ and $I'$ are filtered.
+Classically, one even restricted oneself to categories associated with
+preordered sets (\ie in which there exists at most one
+arrow with given source and target). It turns out, however, that this
+restriction is awkward in applications, the ``natural''
+filtered categories that arise in numerous
+applications \emph{not} being ordered categories. The
+following result,
+due to P. \textsc{Deligne}, shows however that there is no
+essential difference between the two points of view:
+
+\begin{enonce*}{Proposition 8.1.6}\etiquette[8.1.6]{I.prop8.1.6}
+Let\pageoriginale $I$ be a small filtered category. Then there
+exist a small ordered set $E$ and a cofinal functor
+$\varphi:ℰ\rightarrow I$, where $ℰ$ denotes the
+category associated with $E$.
+\end{enonce*}
+
+Suppose first that the preordered set $\Ob I$ has no
+greatest element. Let us call a subdiagram of $I$ a pair
+$D=(\mathcal{O},F)$ formed by a subset $F$ of $F\ell(I)$ and a
+subset $\mathcal{O}$ of $\Ob I$, such that for every $f\in F$, the
+source and the target of $f$ belong to $\mathcal{O}$. An element
+$e$ of $\mathcal{O}$ is called a \emph{final object} of the subdiagram
+$D$ if for every $x\in D'$, the set $\Hom(x,e)\cap F$ of arrows % source misprint: x\in D' (D' not yet defined; presumably x\in\mathcal{O})
+of $D$ with source $x$ and target $y$ has exactly one element $f_x$, if % source misprint: target y for target e
+for every arrow $g:x\rightarrow y$ of $D$ one has $f_x=f_y\circ g$,
+and if $f_e=\id_e$. Let $E$ be the set of \emph{finite}
+subdiagrams $D$ of $I$ having a \emph{unique} final element
+$\varphi(D)$, and let us order $E$ by inclusion. If $D$, $D'$ are two
+elements of $E$ and $D\subset D'$, then there exists a unique arrow
+$\varphi(D',D)$ of $D'$ with source $\varphi(D)$ and target
+$\varphi(D')$, and if one has inclusions $D\subset D'\subset D''$
+in $E$, one obviously has
+$\varphi(D'',D)=\varphi(D'',D')\varphi(D',D)$; one also has
+$\varphi(D,D)=\id_{\varphi(D)}$. One thus finds a functor
+$\varphi:ℰ\rightarrow I$, and everything comes down to proving that $E$
+is filtered and that $\varphi$ is cofinal. Taking into account
+\hyperref[I.prop8.1.3]{8.1.3} b), one must make three verifications:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Condition F 1) of 8.1.3: for every $i\in I$, one takes for $D$
+  the subdiagram of $I$ reduced to the object $i$ and its identity
+  arrow; then $i\leq \varphi(D)=i$. This condition F 1) shows
+  at the same time that $E\neq ∅$.
+
+\item Condition F 2): For every $i\in \Ob I$, every $D\in E$ and every
+  double arrow $i\rightrightarrows \varphi(D)$, find a
+  diagram $D'\in E$, containing $D$, such that
+  $\varphi(D',D):\varphi(D)\rightarrow \varphi(D')$ \emph{equalizes}
+  the double arrow. Now since $I$ is filtered, there\pageoriginale
+  exist an object $j$ of $I$ and an arrow
+$f:\varphi(D)\rightarrow j$ which equalizes the double arrow. Since $I$
+has no greatest element, one may assume that $j$ is a
+\emph{strict} upper bound of $\varphi(D)$, which implies that it is
+distinct from all the other objects of $D$. Let then $D'$ be the
+subdiagram of $I$ whose set of objects is
+$\mathcal{O}\cup\{j\}$, and whose set of arrows is formed by the
+arrows of $D$, plus the composites
+$x\xrightarrow{f_x}\varphi(D)\xrightarrow{f}j$, where $x$ is an object
+of $D$ and $f_x$ is the unique arrow of $D$ with source $x$ and target
+$\varphi(D)$, and $\id_j$. It is then clear that $D'$ is a
+finite subdiagram of $I$, that it admits $j$ as unique final
+object, hence $D'\in E$, and $D'$ satisfies the required condition.
+
+\renewcommand{\labelenumi}{$3^\circ$}
+\item Two subdiagrams $D$, $D'\subset E$ are contained in one % source misprint: D'\subset E for D'\in E
+  and the same $D''\in E$. Indeed, one can find a strict upper bound $j$
+  of $\varphi(D)$ and of $\varphi(D')$,
+\[
+\xymatrix@C=1.5cm@R=1cm{
+\varphi(D)\ar[rd]^f && \\
+           &j &\\
+\varphi(D')\ar[ru]_{f'}&\quad , }
+\]
+and one takes for $D''$ the subdiagram whose set of objects
+is the union of the set of objects of $D$, of $D'$ and of
+$\{j\}$, and whose set of arrows is the union of the set of
+arrows of $D$, of $D'$, of the set of composites $f\circ f_x$
+($x$ an object of $D$) and $f'\circ f'_{x'}$ ($x'$ an object of $D'$), and
+$\{\id_j\}$. One indeed obtains in this way a finite subdiagram of $E$; % source misprint: subdiagram "of E" for "of I"
+let us show that, at the cost of replacing $j$, $f$, $f'$ by $j'$, $gf$,
+$gf'$ with suitable $g:j\rightarrow j'$, one can arrange that $j$
+is a final object of $D'$. It amounts to the same to say that for % source misprint: D' for D''
+every $x$ which is an object both of $D$ and of $D'$, one has
+$ff_x=f'f'_{x'}$. Now what is involved here is equalizing a \emph{finite} set of % source misprint: f'_{x'} for f'_x
+double arrows\pageoriginale by a
+$g:j\rightarrow j'$, which is possible since $I$ is filtered.
+\end{enumerate}
+
+This completes the proof in the case considered. One reduces the
+general case to this one by introducing the filtered category $\NN$
+associated with the ordered set $\NN$ of natural numbers, and by
+noting that the category $\NN\times I$ is filtered, that it has no
+greatest element, and that the projection $\NN\times I\rightarrow
+I$ is a cofinal functor.
+
+\begin{enonce*}{Corollary 8.1.7}\etiquette[8.1.7]{I.cor8.1.7}
+Let $I$ be a $𝒰$-category. For there to exist a small
+filtered ordered set $E$ and a cofinal functor
+$ℰ\rightarrow I$, it is necessary and sufficient that $I$ be
+filtered and that $\Ob I$ admit a small cofinal subset $I'$
+(\hyperref[I.sec8.1.4]{8.1.4}).
+\end{enonce*}
+
+It is necessary by virtue of 8.1.3 a), and sufficient by virtue of
+8.1.6 applied to the full subcategory of $I$
+defined by $I'$.
+
+\begin{enonce*}{Definition 8.1.8}\etiquette[8.1.8]{I.def8.1.8}
+Let $I$ be a filtered category. One says that $I$ is essentially
+small if $I$ is a $𝒰$-category, and if it satisfies
+the equivalent conditions of \hyperref[I.cor8.1.7]{8.1.7}.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsection{Ind-objects and ind-representable functors}\etiquette[8.2]{I.sec8.2}
+
+\subsubsection{}\etiquette[8.2.1]{I.sec8.2.1}
+In what follows we fix a $𝒰$-category $C$, which we
+always regard as embedded in the category $\widehat{C}$
+of $𝒰$-presheaves by means of the canonical functor (1.3.1)
+$$
+\displaylines{\rlap{$(8.2.1.1)$}\hfill h:C\hookrightarrow
+  \widehat{C}{\quoi}.\hfill}
+$$
+We shall call an \emph{ind-object of} $C$ (or an \emph{inductive system}
+of $C$) any functor
+$$
+\displaylines{\rlap{$(8.2.1.2)$}\hfill \varphi:I\longrightarrow
+  C{\quoi},\hfill}
+$$
+where\pageoriginale $I$ is a \emph{filtered} category
+(\hyperref[I.def2.7]{2.7}),
+called the \emph{index category} of the ind-object. ($I$ is
+otherwise arbitrary, and in particular we do not require that $I$ be
+a $𝒰$-category.) It will often be convenient to denote an
+ind-object $\varphi$ by the indexed notation $(X_i)_{i\in \ob I}$,
+or even (by a further abuse of notation) $(X_i)_{i\in I}$, or
+$(X_i)_i$ or $(X_i)$, where $X_i=\varphi(i)$ for $i\in \ob I$. This
+notation is neither more nor less abusive than the notation used
+classically for inductive systems indexed by filtered ordered
+sets (where the mention of the transition morphisms is
+likewise absent). The $X_i$ are called the \emph{component
+  objects} of the ind-object $𝒳$. One should be careful that in the
+general case considered here, the ``\emph{transition morphisms}''
+$\varphi(f)$ of the inductive system are indexed by the set $F\ell$
+$I$ of arrows of $I$, which in general cannot be identified with a
+subset of $\Ob I\times \Ob I$; in other words, for given $i$ and $j$,
+with $j$ an upper bound of $i$, there may exist more than one transition
+morphism from $X_i$ to $X_j$.
+
+\subsubsection{}\etiquette[8.2.2]{I.sec8.2.2}
+The most useful ind-objects $𝒳=(X_i)_{i\in I}$ of $C$
+are those for which the index category $I$ is
+essentially small (8.1.8); such an ind-object is called
+\emph{essentially
+  small}. If $(X_i)_{i\in I}$ is such, using the fact that in
+$\widehat{C}$ small inductive limits are representable
+(3.1), one can consider
+$$
+\displaylines{\rlap{$(8.2.2.1)$}\hfill
+L(𝒳)\mathrel{\mathop=^{\rm def}}
+  \varinjlim h\cdot 𝒳 = \varinjlim_i X_i \in \ob
+  \widehat{C}{\quoi},\hfill}
+$$
+where the last limit is taken \emph{in} $\widehat{C}$. Thus
+$L(𝒳)$ is the presheaf
+$$
+\displaylines{\rlap{$(8.2.2.2)$}\hfill L(𝒳):Y\longmapsto
+  \varinjlim_i \Hom(Y,X_i)\hfill}
+$$
+on\pageoriginale $C$. This presheaf is called the
+\emph{presheaf
+  ind-represented by the ind-object $𝒳=(X_i)_{i\in I}$ of $C$.} A
+presheaf $F$ on $C$ is called an \emph{ind-representable
+  presheaf} if it is isomorphic to a presheaf
+$L(𝒳)$ ind-represented by an essentially small
+ind-object. It follows moreover from \hyperref[I.prop8.1.6]{8.1.6} that in this
+definition one may assume that $I$ is a small category, and
+even that $I$ is associated with an ordered set $\in 𝒰$.
+
+\subsubsection{}\etiquette[8.2.3]{I.sec8.2.3}
+Consider an ind-object $𝒳=(X_i)_{i\in I}$, given by a
+functor $\varphi:I\rightarrow C$, and let
+$$
+u:I'\longrightarrow I
+$$
+be a functor, where $I$ is a second filtered category. Then the % source misprint: I for I'
+functor $\varphi\circ u$ is an ind-object $𝒳'$ of $C$ with
+index category $I'$, which in indexed notation is written
+$(X_{u(i')})_{i'\in I'}$, and which is called the ind-object of $C$
+\emph{deduced from $(X_i)_{i\in I}$ by change of index
+  categories} by means of the functor $u$. If $I$ and $I'$ (\ie $𝒳$ and
+$𝒳'$) are essentially small, one finds a canonical
+morphism
+$$
+\displaylines{\rlap{$(8.2.3.1)$}\hfill
+  L(𝒳')=\varinjlim_{i'}X_{u(i')}\longrightarrow L(𝒳)=\varinjlim_i
+  X_i\hfill}
+$$
+between the presheaves ind-represented by $𝒳'$ and
+$𝒳$ respectively. When $u$ is a cofinal functor
+(\hyperref[I.def8.1.1]{8.1.1}), then $𝒳$ is essentially small if and only
+if $𝒳'$ is (8.1.7), and the preceding homomorphism
+(8.2.3.1) is an isomorphism
+$$
+\displaylines{\rlap{$(8.2.3.2)$}\hfill L(𝒳')\simeq
+  L(𝒳){\quoi}.\hfill}
+$$
+
+\subsubsection{}\etiquette[8.2.4]{I.sec8.2.4}
+Let\pageoriginale
+$$
+\displaylines{\rlap{$(8.2.4.1)$}\hfill 𝒳=(X_i)_{i\in
+    I},𝒴=(Y_j)_{j\in I}\hfill}
+$$
+be two essentially small ind-objects of $C$, indexed by % source misprint: (Y_j)_{j\in I} for (Y_j)_{j\in J}
+(filtered and essentially small) categories $I$ and $J$. One
+calls a \emph{morphism} from the ind-object $𝒳$ to the ind-object
+$𝒴$ any morphism
+$$
+\displaylines{\rlap{$(8.2.4.2)$}\hfill L(𝒳)\longrightarrow
+  L(𝒴)\hfill}
+$$
+between the presheaves they ind-represent. One sets
+$$
+\displaylines{\rlap{$(8.2.4.3)$}\hfill
+\Hom_{\text{ind}-\ob}(𝒳,𝒴)=\Hom_{\widehat{C}}(L(𝒳),L(𝒴)){\quoi}.
+   \hfill}
+$$
+(One suppresses the index ind-ob on the $\Hom$ if there is no fear of
+confusion.) One defines the composition of the ind-objects of $𝒞$ % source misprint: $𝒞$ for $C$
+as the composition of the morphisms of the presheaves they
+ind-represent. If $𝒱\supset 𝒰$ is a universe
+containing $𝒰$, and if one restricts oneself to the essentially
+small ind-objects which are $\in 𝒱$, these therefore
+form the set of objects of a category, whose set of
+arrows is formed by the triples $(𝒳,𝒴,u)$, where
+$𝒳$ and $𝒴$ are essentially
+small ind-objects $\in 𝒱$ and where $u:𝒳\rightarrow 𝒴$ is
+a morphism of ind-objects, \ie a morphism
+$L(𝒳)\rightarrow L(𝒴)$. The category thus obtained
+is denoted
+$$
+\displaylines{\rlap{$(8.2.4.4)$}\hfill
+  \Ind_{𝒱}(C,𝒰){\quoi}.\hfill}
+$$
+When $𝒱=𝒰$, it is denoted simply
+$$
+\displaylines{\rlap{$(8.2.4.5)$}\hfill \Ind_{𝒰}(C)\text{ or
+}
+  \Ind(C){\quoi},\hfill}
+$$
+and it is called the \emph{category of ind-objects of} $C$ relative
+to $𝒰$, the mention of $𝒰$ being suppressed when no
+confusion is to be feared.
+
+Obviously,\pageoriginale if $𝒱\subset 𝒱'$ are two
+universes containing $𝒰$, $\Ind_{𝒱}(C,𝒰)$ is
+a full subcategory of $\Ind_{𝒱'}(,𝒰)$; it % source misprint: \Ind_{𝒱'}(,𝒰) for \Ind_{𝒱'}(C,𝒰)
+then follows from 8.2.3 that the inclusion functor is an
+\emph{equivalence of categories}:
+$$
+\displaylines{\rlap{$(8.2.4.6)$}\hfill
+\Ind_{𝒱}(C,𝒰)\xrightarrow{\approx}\Ind_{𝒱'}(C,𝒰){\quoi}.\hfill}
+$$
+This shows in particular that \emph{every essentially
+  small ind-object of $C$ defines an element of $\Ind(C)$, up to
+  unique isomorphism.} This observation justifies the abuse of language, fairly
+common in practice, consisting in identifying every essentially
+small ind-object of $C$ with an object of $\Ind(C)$.
+
+It follows at once from the definitions that for every universe
+$𝒱$ we have a canonical functor
+$$
+\displaylines{\rlap{$(8.2.4.7)$}\hfill
+  L:\Ind_{𝒱}(C,𝒰)\longrightarrow \widehat{C}\hfill}
+$$
+which is fully faithful. These functors are obviously known up to
+unique isomorphism, thanks to (8.2.4.6), when one
+knows one
+of them, and in particular when one knows the canonical functor
+$$
+\displaylines{\rlap{$(8.2.4.8)$}\hfill L:\Ind(C)\longrightarrow
+  \widehat{C}{\quoi}.\hfill}
+$$
+Since this functor is fully faithful, one frequently uses it
+to identify an object of the left-hand side with the functor it
+pro-represents, or even to identify $\Ind(C)$ with its essential % source misprint: pro-represents for ind-represents
+image in $\widehat{C}$, formed by the ind-representable
+presheaves. One should be careful, however, that this
+identification has distinctly more drawbacks than
+the analogous identification of $C$ with a full subcategory of
+$\widehat{C}$ by the functor $h$ (8.2.1.1), since, unlike the
+latter, the functor (8.2.4.8) is not in general
+injective on objects.
+
+\subsubsection{}\etiquette[8.2.5]{I.sec8.2.5}
+Let\pageoriginale us make explicit the definition (8.2.4.3) in terms of the
+indexed expressions (8.2.4.1) of the ind-objects considered. One
+finds, taking into account the definition (8.2.2.1):
+$$
+\Hom(𝒳,𝒴)\simeq \varprojlim_i
+\Hom(X_i,𝒴)\mathrel{\mathop=^{\rm dfn}} \varprojlim_i
+\Hom(X_i, L(𝒴))=\varprojlim_i\varinjlim_j \Hom_C(X_i,
+Y_j){\quoi},
+$$
+the last equality coming from (8.2.2.2)
+applied to $𝒴$.
+One therefore finds a canonical bijection
+$$
+\displaylines{\rlap{$(8.2.5.1)$}\hfill \Hom((X_i)_{i\in
+I},(Y_j)_{j\in
+    J})\simeq \varprojlim_{i\in I} \varinjlim_{j\in
+    J}\Hom_C(X_i,Y_j){\quoi}.\hfill}
+$$
+We leave to the reader the task of making explicit the composition of
+morphisms of ind-objects in terms of this formula. Let us note that it follows
+at once from this formula that the set $\Hom(𝒳,𝒴)$
+of homomorphisms of ind-objects is $𝒰$-\emph{small}, \ie that
+the categories (8.2.4.4) are
+$𝒰$-categories. It amounts
+to the same to say (by virtue of (8.2.4.6)) that the \emph{category
+  $\Ind(C)$ is a $𝒰$-category,} \ie that the right-hand side
+of (8.2.5.1) is small when $I$, $J\in 𝒰$, which follows
+at once from the fact that $C$ is a $𝒰$-category, hence the
+$\Hom_C(X_i,Y_j)$ are small.
+
+\subsubsection{}\etiquette[8.2.6]{I.sec8.2.6}
+Let $I$ be an essentially small filtered category. Then one
+sees from (8.2.5.1), or from the functoriality of the inductive limit
+of a functor $I\rightarrow \widehat{C}$ with respect to the said
+functor, that one has a canonical functor
+$$
+\displaylines{\rlap{$(8.2.6.1)$}\hfill \Hhom(I,C)\longrightarrow
+  \Ind(C){\quoi}.\hfill}
+$$
+One should be careful that this functor \emph{is not} in general
+fully faithful, nor even faithful.
+
+\begin{enonce*}[remark]{Remark 8.2.7}\etiquette[8.2.7]{I.sec8.2.7}
+The\pageoriginale definitions of \hyperref[I.sec8.2.4]{8.2.4} make clear the notion
+of \emph{isomorphism} of two (essentially small) ind-objects, which
+also means the isomorphism of the presheaves they
+ind-represent. One should be careful that this is a very weak notion
+of isomorphism, if one compares it with the notion of isomorphism
+in categories of the form $\Hhom(I,C)$. Thus, a large number
+of fairly natural relations that one can impose on an ind-object (such
+as that of having its components in a given strictly full
+subcategory, or that of being strict
+(\hyperref[I.sec8.12]{8.12} below))
+\emph{are not} stable under isomorphism. It will therefore be necessary, if one
+insists on working with notions stable under isomorphism of
+ind-objects, to ``saturate'' the notions considered by passing to the
+strictly full subcategory of $\Ind(C)$ generated by the
+subcategory of $\Ind(C)$ formed by the objects satisfying the
+condition considered. See for example the notion of essentially
+constant ind-object, introduced below (\hyperref[I.sec8.4]{8.4}).
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 8.2.8}\etiquette[8.2.8]{I.exer8.2.8}
+Let $𝒰\subset 𝒱$ be two universes and $C$ a
+$𝒰$-category which belongs to $𝒱$. One denotes by
+$\SysInd(C)$ the following category:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The objects of $\SysInd(C)$ are the functors
+$\varphi:I\rightarrow C$ where $I$ is an essentially $𝒰$-small
+filtered category belonging to $𝒱$.
+
+\item Let $(I,\varphi)$ and $(J,\psi)$ be two objects of
+$\SysInd(C)$. A morphism of $\SysInd(C)$ from $(I,\varphi)$ to
+$(J,\psi)$ is a pair $(m,u)$, where $m:I\rightarrow J$ is a
+functor and where $u:\varphi\rightarrow \psi\circ m$ is a morphism
+of functors. Composition of morphisms in $\SysInd(C)$ is
+defined in the obvious way.
+\end{enumerate}
+\end{enonce*}
+
+Let\pageoriginale us denote by $S$ the set of morphisms
+$(m,u):(I,\varphi)\rightarrow (J,\Psi)$ of $\SysInd(C)$ such that $m$ % source misprint: \Psi for \psi
+is cofinal and $u$ an isomorphism. Let $(I,\varphi)$ be an object of
+$\SysInd(C)$. The category $F\ell(I)$ of arrows of $I$ is mapped
+by two natural functors into $I$: the source and the target. Moreover
+these two functors are linked by the canonical morphism of functors
+$v$: source $\rightarrow$ target. Whence two morphisms in
+$\SysInd(C)$ from $(F\ell(I),\varphi\circ\text{ source})$ to
+$(I,\varphi):p_1(I,\varphi)=(\text{source, } \id)$,
+$p_2(I,\varphi)=(\mbox{target, } \varphi^\ast v:\varphi\circ
+\text{source }\rightarrow \varphi\circ{\text{ target}})$. Let us denote by
+$p:\SysInd(C)\rightarrow\Ind(C)$ the obvious functor. Let $B$ be a
+category. Show that the functor $F\mapsto F\circ p$:
+$$
+\Hhom(\Ind(C),B)\longrightarrow \Hhom(\SysInd(C),B)
+$$
+is fully faithful, and that a functor $G:\SysInd(C)\rightarrow B$
+belongs to the essential image if and only if it has the
+following two properties:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every $s\in S$, $F(s)$ is an isomorphism of $B$. % source misprint: F(s) for G(s)
+
+\item For every object $(I,\varphi)$ of $\SysInd(C)$, $F(p_1(I,\varphi))=F(p_2(I,\varphi))$. % source misprint: F for G
+\end{enumerate}
+
+\subsection{Characterization of ind-representable functors}\etiquette[8.3]{I.sec8.3}
+
+\begin{enonce*}{Proposition 8.3.1}\etiquette[8.3.1]{I.prop8.3.1}
+Let $F$ be an ind-representable presheaf on $C$. Then $F$ is
+left exact, \ie (\hyperref[I.cor2.3.2]{2.3.2}) for every finite category
+$J$ and every
+functor $\varphi:J\rightarrow C$ such that $\varinjlim \varphi$ is
+representable (\ie $\varprojlim \varphi^\circ$ is representable),
+the canonical map
+$$
+F(\varinjlim \varphi)\longrightarrow \varprojlim F\circ\varphi
+$$
+is bijective.
+\end{enonce*}
+
+Indeed,\pageoriginale the representable presheaves being
+obviously left exact, it follows at once
+from \hyperref[I.prop2.8]{2.8} that the same holds
+for every filtered inductive limit of such functors, \cqfd
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[8.3.2]{I.sec8.3.2}
+$F$ being a presheaf on $C$, we shall often have to work
+with the category
+$$
+\displaylines{\rlap{$(8.3.2.1)$}\hfill C_{/F}\hookrightarrow
+\widehat{C}_{/F}{\quoi},\hfill}
+$$
+which denotes the full subcategory of the right-hand side formed by the
+arrows $X\rightarrow F$ \emph{with source in} $C$. It follows from
+1.4 that the objects of this category can be identified with the pairs
+$(X,u)$, where $X$ is an object of $C$ and $u\in F(X)$. A morphism from
+$(X,u)$ to $(X',u')$ is then interpreted as an arrow
+$f:X\rightarrow X'$ in $C$ such that $F(f)(u')=u$. The
+``forgetting the target'' functor from $\widehat{C}_{/F}$ to
+$\widehat{C}$ induces a functor (called \emph{canonical}).
+$$
+\displaylines{\rlap{$(8.3.2.2)$}\hfill C_{/F}\longrightarrow
+C{\quoi},\hfill}
+$$
+already considered in \hyperref[I.prop3.4]{3.4}, where it is proved that
+the inductive limit of this
+functor exists in $\widehat{C}$ (without any smallness condition on
+$C_{/F}$!) and is canonically isomorphic to $F$.
+
+
+\setcounter{paragraph}{2}
+\paragraph{}\etiquette[8.3.2.3]{I.sec8.3.2.3}
+Let us note that if finite inductive limits are representable in
+$C$, and if $F$ is left exact (\ie transforms them into
+finite projective limits of $(\Ens)$), then the same holds
+in $C_{/F}$, and a fortiori (\hyperref[I.exem2.7.1]{2.7.1}) $C_{/F}$ is filtered. If,
+more generally, sums of two objects and
+cokernels of double arrows are representable in $C$, and if $F$
+transforms them into products \resp into kernels, then\pageoriginale $C_{/F}$
+is stable under the same types of finite inductive limits, hence
+it is filtered if and only if it is nonempty, \ie if and
+only if the functor $F$ is not the constant functor with
+value $∅$.
+
+\begin{enonce*}{Theorem 8.3.3}\etiquette[8.3.3]{I.them8.3.3}
+Let $C$ be a $𝒰$-category, and $F\in \ob \widehat{C}$,
+$F:C^\circ\rightarrow (𝒰\text{-}\Ens)$ a
+$𝒰$-presheaf on $C$. The following conditions are
+equivalent:
+\begin{itemize}
+\item[(i)] $F$ is ind-representable (\hyperref[I.sec8.2.2]{8.2.2}).
+
+\item[(ii)] The category $C_{/F}$ (\hyperref[I.sec8.3.2]{8.3.2}) is filtered and
+essentially small.
+
+\item[(iii)] (if finite inductive limits are
+representable in $C$.) The functor $F$ is left exact, and $\ob C_{/F}$
+admits a small cofinal subset (\hyperref[I.sec8.1.4]{8.1.4}).
+
+\item[(iii bis)] (If sums of two objects and
+cokernels of double arrows are representable in $C$.) The functor $F$
+transforms sums of two objects of $C$ into products, cokernels of
+double arrows of $C$ into kernels, the category $C_{/F}$ is nonempty,
+\ie the functor $F$ is not the constant functor with value
+$∅$, and finally there exists a small family of objects of
+$C_{/F}$ such that every object $X$ of $C_{/F}$ is bounded above by an
+object $X_i$, \ie admits an $F$-morphism $X_i\rightarrow X$. % source misprint: X_i\rightarrow X for X\rightarrow X_i
+
+\item[(iv)] (if the category $C$ is equivalent to a small
+category.) The category $C_{/F}$ is filtered.
+
+\item[(v)] (If the category $C$ is equivalent to a small
+category, and if filtered inductive limits are % source misprint: "filtrantes" probably for "finies" (cf. (iii))
+representable there.) The functor $F$ is left exact. % source misprint: the French adverb "y" ("there") is set in math mode as $y$
+\end{itemize}
+\end{enonce*}
+
+\noindent \emph{Proof.} (i)\pageoriginale $\Rightarrow$
+(ii). Suppose $F$ ind-represented by $(X_i)_{i\in I}$, with $I$
+small. Let us prove that $C_{/F}$ is filtered. Let $X$, $X'$ be two
+objects of $C_{/F}$, \ie objects of $C$ endowed with morphisms
+$X\rightarrow F$, $X'\rightarrow F$; let us prove that they are bounded above
+by a third object of $C_{/F}$. Now the morphisms $X\rightarrow
+F$, $X'\rightarrow F$ come from morphisms $X\rightarrow X_i$,
+$X'\rightarrow X'_i$, and at the cost of replacing $i$, $i'$ by a % source misprint: X'_i for X_{i'}
+common upper bound in $\Ob I$, one may assume $i=i'$, and one takes
+as common upper bound of $X$, $X'$ the object $X_i$ endowed with the
+canonical morphism $X_i\rightarrow F$. Now let $\xymatrix{
+X\ar@<2pt>[r]^{f,g}\ar@<-2pt>[r]& X' \ar@<2pt>[r]^{h} & F }$
+ be a double arrow in $C_{/F}$; let us prove that it is
+equalized by an arrow $X'\rightarrow X''$ of $C_{/F}$. Now
+$h:X'\rightarrow F$ is given by a morphism $h_i:X'\rightarrow
+X_i$, and the condition $hf=hg$ means that there exists
+$\alpha:i\rightarrow j$ in $I$ such that
+$\varphi(\alpha)(h_if)=\varphi(\alpha)(h_ig)$, \ie at the cost of
+replacing $h_i$ by $\varphi(\alpha)h_i$, one equalizes $f$ and $g$.
+This proves that $C_{/F}$ is filtered. It is then immediate
+that it is essentially small, since the objects
+$(X_i\rightarrow F)_{\in \Ob I}$ form a small family in % source misprint: subscript i missing in (X_i\rightarrow F)_{\in \Ob I}
+$\Ob C_{/F}$ which is cofinal.
+
+(ii) $\Rightarrow$ (i). Let us set $I=C_{/F}$, and consider the
+canonical functor (8.3.2.1) % source misprint: (8.3.2.1) presumably for (8.3.2.2)
+$$
+\varphi:I=C_{/F}\longrightarrow F{\quoi}. % source misprint: target F for C
+$$
+One knows that the presheaf represented by this ind-object of $C$ is
+$F$ (\hyperref[I.prop3.4]{3.4}), hence $F$ is ind-representable by
+definition (\hyperref[I.sec8.2.2]{8.2.2}).
+
+(ii) $\Leftrightarrow$ (iii). Indeed, (ii) $\Rightarrow$ (iii) because
+an ind-representable functor is left exact (8.3.1), and (iii)
+$\Rightarrow$ (ii) because it has been pointed out (\hyperref[I.prop8.3.1]{8.3.1}) that $F$ % source misprint: reference 8.3.1 presumably for 8.3.2.3
+left exact implies that $C_{/F}$ is filtered, and\pageoriginale
+one applies definition \hyperref[I.def8.1.8]{8.1.8} to conclude that this
+category is essentially small.
+
+(ii) $\Leftrightarrow$ (iii bis) is proved in the same way as (ii)
+$\Leftrightarrow$ (iii).
+
+The equivalences (ii) $\Leftrightarrow$ (iv) and (iii)
+$\Leftrightarrow$ (v) are trivial, since for $C$ equivalent to
+a small category, $C_{/F}$ is obviously also equivalent
+to a small category, and \textit{a fortiori} it is
+automatically essentially small as soon as it is filtered.
+This completes the proof of 8.3.3.
+
+\begin{enonce*}[remark]{Remark 8.3.4}\etiquette[8.3.4]{I.rem8.3.4}
+Let $F:C'\rightarrow C''$ be a functor between $𝒰$-categories.
+It turns out that the notion of left exactness
+(\hyperref[I.cor2.3.2]{2.3.2}) is
+hardly of interest in practice except when finite projective
+limits are representable in $C'$. In the case where
+$C''=(𝒰\text{-}\Ens)$, and where $C'$ is $𝒰$-small,
+writing $C'$ in the form $C^\circ$ (hence $C={C'}^\circ)$, it
+is appropriate to consider that the ``right notion'' which replaces,
+in the general case, that of left exactness is that of
+ind-representability of $F$ (regarded as a
+presheaf on
+$C^\circ$; \ie that of pro-representability of $F$, % source misprint: presheaf on C^\circ, presumably for C (F is a functor on C'=C^\circ)
+regarded as a
+functor on $C'$, \cf \hyperref[I.sec8.10]{8.10}). This notion indeed coincides
+with that
+of left exactness when finite projective limits are
+representable in $C'$
+ \textit{i.e.} when finite inductive limits are
+representable in $C$ (\hyperref[I.them8.3.3]{8.3.3}). When one no longer assumes $C'$
+$𝒰$-small, or at least equivalent to a
+$𝒰$-small category, then the two notions for a functor $F$,
+of left exactness and of pro-representability, no longer
+necessarily coincide, even if finite projective limits
+are representable in $C'$ (\cf \hyperref[I.exer8.12.9]{8.12.9}). In fact, it seems that
+in\pageoriginale this case the left exact functors that are not
+ind-representable must be regarded as being of a
+pathological nature, the ``good'' objects remaining the
+ind-representable functors; compare \hyperref[I.cor8.13.3]{8.13.3}. For the case of functors
+$F:C'\rightarrow C''$, with $C'$ and $C''$ again arbitrary
+$𝒰$-categories, we shall develop below
+(8.11.5), more generally, a notion which ``improves'' that
+of left exactness (namely that of a functor admitting a
+pro-adjoint functor).
+\end{enonce*}
+

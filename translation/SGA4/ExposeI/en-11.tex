@@ -1,0 +1,760 @@
+\subsection{}\etiquette[9.21]{I.sec9.21}
+The present section \hyperref[I.sec9.21]{9.21} develops technical
+preliminaries for
+the proof of theorem \hyperref[I.them9.22]{9.22} below,
+which constitutes the main result of the present paragraph
+\hyperref[I.sec9]{9}. Let
+\begin{equation}
+p:E\rightarrow B\tag{9.21.1}
+\end{equation}
+be a fibrant functor, where $B$ is a small category, and where the
+inverse image functors
+$$
+f^\ast:E_\beta\longrightarrow E_\alpha
+$$
+associated with the arrows $f:\alpha\rightarrow \beta$ of $B$ are
+accessible (\hyperref[I.def9.2]{9.2}). In particular, the fiber
+categories $E_\alpha$
+$(\alpha \in \ob B)$ satisfy condition $L$
+(\hyperref[I.def9.1]{9.1}), hence, $B$
+being small, there exists a cardinal $\Pi'_\circ\in 𝒰$ such
+that all the categories $E_\alpha$ satisfy condition
+$L_{\Pi'_\circ}$. Let $\Pi_\circ\in 𝒰$ be an infinite cardinal
+$>\Pi'_\circ$, so that one has
+\begin{equation}
+\Pi_{\circ}>\Pi'_{\circ}, E_\alpha \mbox{ satisfies }
+L_{\prod'_{\circ}} \mbox{ for all } \alpha\in \ob B.\tag{9.21.2} % source misprint: \prod'_{\circ} for \Pi'_{\circ}
+\end{equation}
+Moreover, the hypotheses made immediately imply the existence
+of a cardinal $c\in 𝒰$ satisfying the following
+conditions:
+\begin{equation}
+\left\{
+\begin{tabular}{rp{6cm}}
+a) & $c$ is infinite,\\
+b) & $c\geq \card F\ell\, B$,\\
+c) & for every arrow $f:\alpha\rightarrow \beta$ in  $B$, the
+functor  $f^\ast:E_\beta\rightarrow E_\alpha$
+         is $c$-accessible.
+\end{tabular}\right.
+\tag{9.21.3}
+\end{equation}
+Suppose\pageoriginale moreover that one can find, for each
+$a\in \ob B$, a full subcategory $C_\alpha$ of $E_\alpha$, % source misprint: $a\in \ob B$ for $\alpha\in \ob B$
+satisfying the following conditions:
+\begin{equation}
+\left\{
+\begin{tabular}{rp{6cm}}
+a) & For every $X\in \ob C_\alpha$, $X$ is $c$-accessible in
+$E_\alpha$ (9.3).\\
+b) & For every $X\in \ob E_\alpha$, one can find an isomorphism
+$X\simeq \varinjlim_I X_i$ in $E_\alpha$, where the $X_i$ are in
+$C_\alpha$ and where $I$ is an ordered set large compared to $c$.
+\end{tabular}\right.
+\tag{9.21.4}
+\end{equation}
+
+Let $\Pi$ be a cardinal such that one has
+\begin{equation}
+\Pi\geq \Pi_\circ\quav\mbox{ hence }
+\Pi>\Pi'_\circ{\quoi},\tag{9.21.5}
+\end{equation}
+and for every $\alpha\in \ob B$, let
+\begin{equation}
+C^{\Pi}_{\alpha}\subset E_{\alpha}\tag{9.21.6}
+\end{equation}
+consist of the objects that can be represented in the form
+$\varinjlim_I X_i$, where $I$ is an ordered set large compared to
+$\Pi'_\circ$, such that $\card I\leq \Pi$, and where the $X_i$ are in
+$C_{\alpha}$. It is then clear, thanks to \hyperref[I.var7.5.2]{7.5.2}, that
+$C^{\Pi}_{\alpha}$ is essentially small, \ie is equivalent to
+a small category.
+
+Let
+\begin{equation}
+F=\Hhom_B(B,E)\tag{9.21.7}
+\end{equation}
+be the category of sections of $E$ over $B$, and let
+\begin{equation}
+F^{\Pi}\subset F\tag{9.21.8}
+\end{equation}
+be the strictly full subcategory of $F$ consisting of the sections
+$X:\alpha\mapsto X(\alpha)$ such that for every $\alpha\in \ob B$
+one has
+$$
+X(\alpha)\in C^{\Pi}_{\alpha}{\quoi}.
+$$
+It\pageoriginale is clear, the $C^{\Pi}_{\alpha}$ being
+essentially small, that the same holds for the category
+$F^{\Pi}$. We shall show that this category is generating,
+and more precisely:
+
+\begin{enonce*}{Lemma 9.21.9}\etiquette[9.21.9]{I.lem9.21.9}
+Under the preceding conditions and with the preceding notation, one
+has the following:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Every object of $F$ is accessible (\hyperref[I.def9.3]{9.3}). If $d$ is a cardinal
+$\geq \Pi'_\circ$, and if $\alpha\mapsto X(\alpha)$ is an element of
+$F$ such that for every $\alpha$, $X(\alpha)$ is $d$-accessible in
+$E_{\alpha}$, then $X$ is $d$-accessible in $F$.
+
+\item Suppose $\Pi\leq c$, or that $\Pi'_\circ$ is finite (\ie
+the $E_{\alpha}$ stable under small filtered $\varinjlim$). Then
+every object $X$ of $F$ is isomorphic to an object of the form
+$\varinjlim_I X_i$, where the $X_i$ are in $F^{\Pi}$ and where $I$ is
+large compared to $\Pi$.
+\end{enumerate}
+\end{enonce*}
+
+To prove (i), note that by virtue of (9.21.4) and of
+\hyperref[I.cor9.9]{9.9}, every
+object of $E_{\alpha}$ is accessible. On the other hand, $F$ satisfies
+condition $L_{\Pi'_\circ}$, by virtue of the
+
+
+\begin{enonce*}{Lemma 9.21.10}\etiquette[9.21.10]{I.lem9.21.10}
+Let $p:E\rightarrow B$ be a fibrant functor, $F=\Hhom_B(B,E)$, $I$
+a category, $i\mapsto X_i$ a functor from $I$ to $F$. For
+$\varinjlim_I X_i$ to be representable in $F$, it suffices that for
+every $\alpha\in \ob B$, $\varinjlim_I X_i(\alpha)$ be
+representable in the fiber category $E_{\alpha}$; when this is
+so, $\varinjlim_I X_i$ ``is computed argument by argument''.
+In particular, if the fiber categories satisfy
+condition $L_{\Pi'_\circ}$ ($\Pi'_\circ$ being a given cardinal) the
+same holds for $F$.
+\end{enonce*}
+
+We\pageoriginale leave the details of the (easy) proof
+of \hyperref[I.lem9.21.10]{9.21.10} to the reader, contenting ourselves with remarking that it is
+convenient to use the following result, whose proof is
+immediate:
+
+\begin{enonce*}{Corollary 9.21.10.1}\etiquette[9.21.10.1]{I.cor9.21.10.1}
+With the hypotheses and notation of \hyperref[I.lem9.21.10]{9.21.10} for
+$p:E\rightarrow B$, and for $I$, for every $\alpha\in \ob B$, the
+inclusion functor $E_{\alpha}\rightarrow E$ commutes with inductive
+limits of type $I$.
+\end{enonce*}
+
+Returning then to the general conditions of \hyperref[I.lem9.21.9]{9.21.9}, let
+$X$ be an object of $F$. Since for every $\alpha \in \ob B$, $X(\alpha)$
+is accessible in $E_{\alpha}$, there exists a cardinal $d\in
+𝒰$ such that for every $\alpha$, $X(\alpha)$ is
+$d$-accessible in $E_{\alpha}$. One can choose $d\geq
+\Pi'_{\circ}$, so that $F$ satisfies $L_d$ by virtue of
+\hyperref[I.lem9.21.10]{9.21.10}. Using \hyperref[I.lem9.21.10]{9.21.10} again for the
+computation of the inductive limits $\varinjlim_I Y_i$ in $F$, with $I$
+large compared to $d$, one sees at once that $X$ is $d$-accessible.
+This proves (i).
+
+We shall now prove \hyperref[I.lem9.21.9]{9.21.9} (ii) in several steps
+((9.21.11) to (\hyperref[I.lem9.21.16]{9.21.16})).
+
+So let
+$$
+X:\alpha\longmapsto X(\alpha)
+$$
+be an object of $F$. By virtue of (9.21.4 b)), one can, for every
+$\alpha\in \ob B$, find an ordered set $I_{\alpha}$ large
+compared to $c$, and an isomorphism $X(\alpha)=\varinjlim_{i\in
+I_{\alpha}} X(\alpha)_i$, where $i\mapsto X(\alpha)_i$ is an
+inductive system of type $I_{\alpha}$ in $E_{\alpha}$, the $X(\alpha)_i$
+in $C_{\alpha}$. Consider the product ordered set
+$I=\Pi_{\alpha} I_{\alpha}$; it is clear that it is large compared to
+$c$, and that the preceding inductive systems\pageoriginale give
+rise to inductive systems in the $E$, % source misprint: "in the $E$", presumably the $E_\alpha$
+\begin{equation}
+i\longmapsto X(\alpha)_i\in \ob C_{\alpha}, i\in \ob
+I{\quoi},\tag{9.21.11}
+\end{equation}
+indexed by the same ordered set $I$, and to isomorphisms
+\begin{equation}
+X(\alpha)\xrightarrow{\sim}\varinjlim_I X(\alpha)_i\mbox{ in }
+E_{\alpha}{\quoi},\tag{9.21.12}
+\end{equation}
+for every $\alpha\in \ob B$. We suppose the data (9.21.11) and
+(9.21.12) fixed from now on.
+
+\begin{enonce*}{Lemma 9.21.13}\etiquette[9.21.13]{I.lem9.21.13}
+Under the preceding conditions, one can find a map
+$\varphi:I\rightarrow I$ such that $\varphi(i)\geq i$ for every
+$i\in I$, and a map $(i,f)\mapsto \lambda(i,f)$ from $I\times
+\mathrm{F}{}l\, B$ to $\mathrm{F}{}l\, E$, satisfying the following
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For $i\in I$, $(f:\alpha\rightarrow \beta)\in F\ell B$,
+$\lambda(i,f)$ is an $f$-morphism from $X(\alpha)_i$ to
+$X(\beta)_{\varphi(i)}$, making commutative the diagram
+\[
+\xymatrix@C=3cm@R=.8cm{
+ X(\alpha)\ar[r]^{X(f)} & X(\beta)\\
+           &  X(\beta)_{\varphi(i)}\ar[u]\\
+X(\alpha)_{i} \ar[uu]\ar[ru]^{\lambda(i,f)}&
+                  \\
+\alpha \ar[r]^{f}& \beta\quad , }
+\]
+where the vertical arrows are the canonical morphisms deduced from
+(9.21.12).
+
+\item For\pageoriginale every $i\in I$, and $(f:\alpha\rightarrow
+  \beta)\in \mathrm{F}{}l\, B$, one has commutativity in the diagram
+\[
+\xymatrix@C=3cm@R=.9cm@L=6pt{
+                      & X(\beta)_{\varphi^{2}(i)}\\
+  X(\alpha)_\varphi(i) \ar[ru]^{\lambda(\varphi(i),f)}  & X(\beta)_{\varphi(i)} \ar[u]\\% source misprint: X(\alpha)_\varphi(i) for X(\alpha)_{\varphi(i)}
+X(\alpha)_i  \ar[ru]_{\lambda(i,f)} \ar[u]         \\
+\alpha \ar[r]^{f} & \beta\quad . }
+\]
+
+\item For every pair of consecutive arrows
+$\alpha\xrightarrow{f}\beta\xrightarrow{g}\gamma$ of $B$, one has
+commutativity in the following diagram
+\[
+\xymatrix@C=2cm@L=6pt@R=.5cm{
+X(\alpha) \ar[r]^{X(f)}& X(\beta) \ar[r]^{X(g)}            & X(\gamma)\\
+          &                      & X(\gamma)_{\varphi^{2}(i)}\ar[u]\\
+          & X(\beta)_{\varphi(i)} \ar[uu]\ar[ru]^{\lambda(\varphi(i),g)} & X(\gamma)_{\varphi(i)}\ar[u]\\
+X(\alpha)_i \ar[uuu]\ar[ru]^{\lambda(i,f)} \ar[rru]_{\lambda(i,gf)}&
+ \\
+\alpha \ar[r]^{f}& \beta \ar[r]^{g}& \gamma\quad , }
+\]
+where the vertical arrows are those deduced from
+(9.21.12).
+\end{enumerate}
+\end{enonce*}
+
+Note\pageoriginale moreover that the commutativity of the two
+upper trapezoids in b) is already contained in a), so that % source misprint: "b)" for "c)" (twice; the trapezoid diagram is that of 9.21.13 c))
+b) in fact asserts the commutativity of the lower triangle of the
+diagram under consideration.
+
+Let us prove \hyperref[I.lem9.21.13]{9.21.13}. Let $i\in I$, and $f:\alpha \rightarrow \beta$
+an arrow in $B$. Consider the composite $X(\alpha_i)\rightarrow % source misprint: X(\alpha_i) for X(\alpha)_i
+X(\alpha)\xrightarrow{X(f)}X(\beta)\simeq \varinjlim_j X(\beta)_j$;
+it defines a morphism in $E$:
+$$
+X(\alpha)_i\rightarrow f^\ast (X(\beta))\simeq f^\ast (\varinjlim_j
+X(\beta)_j)\simeq \varinjlim_j f^\ast(X(\beta)_j){\quoi},
+$$
+where the last equality comes from the fact that $f^\ast$ is
+$c$-accessible (9.21.3 c) and that $I$ is large compared to $c$. By virtue
+of (9.21.4 a)), since $X(\alpha)\in \ob C_{\alpha}$, the morphism % source misprint: X(\alpha) for X(\alpha)_i
+under consideration factors through an $f^\ast(X(\alpha)_j)$, where $j$ \textit{a % source misprint: X(\alpha)_j for X(\beta)_j
+priori} depends on $i$ and on $f\in
+\mathrm{F}{}l\,(B)$. But by virtue of (9.21.3 b)), and since $I$ is
+large compared to c), one can choose $j$ independent of $f$, say % source misprint: "c)" for $c$
+$j=\varphi(i)$. $I$ being filtered, one can suppose $\varphi(i)\geq
+i$. One thus finds, for $i\in I$ and $f\in
+\mathrm{F}{}l\, F$, a morphism % source misprint: \mathrm{F}{}l\, F for \mathrm{F}{}l\, B
+$$
+X(\alpha)_i\longrightarrow f^\ast(X(\beta)_{\varphi(i)}){\quoi},
+$$
+or what amounts to the same, an $f$-morphism
+$$
+\lambda(i,f):X(\alpha)_i\longrightarrow
+X(\beta)_{\varphi(i)}{\quoi},
+$$
+which by construction makes commutative the diagram
+\[\vcenter{
+\xymatrix@C=3cm{
+X(\alpha)\ar[r]^{X(f)} & X(\beta)\\
+          & X(\beta)_{\varphi(i)} \ar[u]\\
+X(\alpha)_i \ar[uu] \ar[ru]^{\lambda(i,f)}&\\
+\alpha \ar[r]^{f} & \beta \quad . }}\leqno{D(f)}
+\]
+Consider\pageoriginale then, for given $i$, $f$, $g$, the
+lower triangle of the diagram considered in 9.21.13
+c); it is
+not clear that it is commutative, but the two composites
+$X(\alpha)_i\rightrightarrows X(\beta)_{\varphi^2(i)}$ become % source misprint: X(\beta) for X(\gamma) here and in the next lines
+equal after composition with $X(\beta)_{\varphi^2(i)}\rightarrow
+X(\beta)$, as follows from the commutativity of the two upper
+trapezoids, and of the overall outer trapezoid, which are the diagrams
+$D(f)$, $D(g)$ and $D(gf)$ respectively. Hence, since
+$X(\alpha)_{\varphi^2(i)}$ is $c$-accessible (9.21.4 a)) and % source misprint: X(\alpha)_{\varphi^2(i)} for X(\alpha)_i
+$X(\alpha)\simeq \varinjlim_{j\in I}X(\alpha)_j$, with $I$ large % source misprint: X(\alpha), X(\alpha)_j for X(\gamma), X(\gamma)_j
+compared to $c$, it follows that one can find an element $j\geq
+\varphi^2(i)$ of $I$, such that the two arrows under consideration become
+equal after composition with $X(\beta)_{\varphi^2(i)}\rightarrow
+X(\beta)_j$. A priori, $j$ depends on $i$, $f$ and $g$. But for $i$
+fixed, the set of possible pairs $f$, $g$ is of cardinality
+$\geq c^2=c$, by virtue of (9.21.3 a) and b)), hence, $I$ being large % source misprint: \geq for \leq
+compared to $c$, one can choose $j$ independent of $f$ and of $g$, say
+$j=\varphi'(i)\geq \varphi^2(i)\geq \varphi(i)$. Let then, for
+every $i\in I$ and $f:\alpha\rightarrow \beta$,
+$$
+\lambda'(i,f):X(\beta)_i\longrightarrow X(\beta)_{\varphi'(i)} % source misprint: X(\beta)_i for X(\alpha)_i
+$$
+be the composite $f$-morphism $X(\alpha)_i\rightarrow
+X(\beta)_{\varphi(i)}\rightarrow X(\beta)_{\varphi'(i)}$, where the
+second arrow is the transition morphism. It is then
+immediate, by construction, that $(\varphi',\lambda')$ satisfies the
+conditions 9.21.13 a) and c), for $(\varphi,\lambda)$. Proceeding in
+the same way for condition b), one sees that one can choose $\varphi'$ in
+such a way that this condition is also satisfied for
+$(\varphi',\lambda')$. This completes the proof of (9.21.13).
+
+\setcounter{subsection}{21} \setcounter{subsubsection}{13}
+\subsubsection{}\etiquette[9.21.14]{I.sec9.21.14}
+Let\pageoriginale now
+$$
+J\subset I
+$$
+be a subset of $I$ satisfying the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $J$ is filtered,
+
+\item for every $j\in J$, one has $\varphi(j)\in J$,
+
+\item For every $a\in \ob B$, $X_J(\alpha)=\varinjlim_{i\in % source misprint: $a\in \ob B$ for $\alpha\in \ob B$
+J}X(\alpha)_i$ is representable in $E_{\alpha}$.
+\end{enumerate}
+Conditions a) and c) are satisfied in particular if $J$ is
+large compared to $\Pi'_\circ$ (9.21.2). It then follows from
+\hyperref[I.cor9.21.10.1]{9.21.10.1}
+that for every $\alpha\in \ob B$, $X_J(\alpha)$ is the inductive
+limit $\varinjlim_{i\in J}X(\alpha)_i$ in $E$. Now for an
+arrow $f:\alpha\rightarrow \beta$ of $B$, the arrows
+$\lambda(i,f)$, for $i$ varying in $J$, define thanks to
+(\hyperref[I.lem9.21.13]{9.21.13} b)) a morphism of ind-objects from $(X(\alpha)_i)_{i\in J}$
+to $(X(\beta)_i)_{i\in J}$, whence a homomorphism
+$$
+X_J(f):X_J(\alpha)\rightarrow X_J(\beta)
+$$
+on the inductive limits, which is manifestly an
+$f$-homomorphism. Using (\hyperref[I.lem9.21.13]{9.21.13} (c)), one finds that one has
+transitivity relations
+$$
+X_J(gf)=X_J(g)X_J(f){\quoi},
+$$
+so that one has defined a section $X_J\in \ob F$ of $E$ over
+$B$. Finally (\hyperref[I.lem9.21.13]{9.21.13} a)) shows us that the canonical
+homomorphisms
+$$
+X_J(\alpha)\longrightarrow X(\alpha)\quav \alpha\in \ob B{\quoi},
+$$
+are functorial in $\alpha$, so that one has a canonical
+homomorphism
+$$
+u_J:X_J\longrightarrow X{\quoi}.
+$$
+On\pageoriginale the other hand, if
+$$
+J'\supset J
+$$
+is another subset of $I$ satisfying conditions a), b), c)
+above, one finds a canonical homomorphism
+$$
+u_{J',J}:X_J\longrightarrow X_{J'}{\quoi},
+$$
+so that the $X_J$ form an inductive system in $F$,
+parametrized by the set (ordered by inclusion) of subsets $J$ of
+$I$ satisfying the conditions under consideration. Finally, the
+homomorphisms $u_J$ above define a homomorphism from this
+inductive system to (the constant inductive system defined by) $X$.
+
+
+\setcounter{subsection}{21} \setcounter{subsubsection}{14}
+\subsubsection{}\etiquette[9.21.15]{I.sec9.21.15}
+Now let $K$ be a set of subsets $J$ of $I$, satisfying
+conditions a), b), c) considered in \hyperref[I.sec9.21.14]{9.21.14}, and
+suppose that
+$K$ is filtered, and has union $I$. Then it is clear that one has
+$$
+\varinjlim_{J\in K}X_J\xrightarrow{\sim}X{\quoi},
+$$
+by using \hyperref[I.cor9.21.10.1]{9.21.10.1}, which reduces us to
+verifying that one has an
+isomorphism argument by argument.
+
+Take for example for $K$ the set of all subsets $J$ of
+$I$ which are large compared to $\Pi'_\circ$, stable under $\varphi$, and
+such that $\card J\leq \Pi$. Then by definition (9.21.6) of
+$C^{\Pi}_{\alpha}$, one has, for every $\alpha\in \ob B$,
+$X_J(\alpha)\in \ob C^{\Pi}_{\alpha}$, hence $X_J\in \ob F^{\Pi}$.
+Consequently, \hyperref[I.lem9.21.9]{9.21.9} (ii) will be proved if we
+establish that $K$ is
+large compared to $\Pi$ (hence filtered) and has union $I$. For this
+it will obviously suffice to prove that every subset $S$ of $I$ such
+that $\card S\leq \Pi$ is contained in some $J\in K$. This
+will indeed follow\pageoriginale from the preliminary
+hypothesis stated
+in \hyperref[I.lem9.21.9]{9.21.9} (ii), and from the
+
+\begin{enonce*}{Lemma 9.21.16}\etiquette[9.21.16]{I.lem9.21.16}
+Let $I$ be an ordered set, $\Pi$ an infinite cardinal,
+$\varphi:I\rightarrow I$ a map from $I$ to itself.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Suppose $I$ filtered. Then for every subset $S$ of $I$ such
+that $\card S\leq \Pi$, there exists a filtered subset $J\supset S$
+of $I$, such that $\varphi(J)\subset J$ and $\card(J)\leq \Pi$.
+
+\item Let $\Pi'_{\circ}$ be a cardinal $<\Pi$, and suppose $I$ large
+compared to $\Pi$. Then for every subset $S$ of $I$ such that $\card
+S\leq \Pi$, there exists a subset $J\supset S$ of $I$ large compared to
+$\Pi'_{\circ}$, such that $\varphi(J)\subset J$ and $\card J\leq
+\Pi$.
+\end{enumerate}
+\end{enonce*}
+
+Let us prove for example b) (the proof of a) being analogous and
+simpler). Let $P$ be the set of subsets of $I$ of cardinality
+$\leq \Pi$, and let $T\mapsto i_T:P\rightarrow I$ be a map
+such that for $T\in P$, $i_T$ is an upper bound of $T$ in $I$;
+the existence of this map simply expresses the hypothesis that
+$I$ is large $\Pi$. Let $A$ be a well-ordered set such that % source misprint: "grand $\Pi$" for "grand devant $\Pi$"
+$\card A=\Pi$, and such that for every $a\in A$, the set of the $a'\leq
+a$ is of cardinality $<\Pi$. It follows in particular, since
+$\Pi'_{\circ}<\Pi$, that $A$ \emph{is large compared to} $\Pi'_{\circ}$.
+Let us define by transfinite induction maps
+$$
+S\longmapsto S_a: P\longrightarrow P\quad(a\in A){\quoi},
+$$
+by the following formulas:
+
+$S_{\circ}=S$, $S_{a+1}=S_a\cup \varphi(S_a)\cup\{i_{S_a}\}$,
+$S_a=\bigcup_{a<a}S_a$ if a a limit ordinal. % source misprint: \bigcup_{a<a}S_a for \bigcup_{a'<a}S_{a'}; "si a un ordinal limite" (verb missing, a not in math)
+
+Let\pageoriginale us then set, for $S\in P$,
+$$
+J(S)=\bigcup_{a\in A}S_a{\quoi}.
+$$
+It is then clear that $J(S)\supset S$, that $J(S)$ is stable under
+$\varphi$, that $\card J(S)\leq \Pi$ (since $\card A=\Pi$), finally
+that $J(S)$ is large compared to $\Pi'_{\circ}$ (using the fact that
+$A$ is large compared to $\Pi'_{\circ}$, % source misprint: parenthesis left open, sentence ends with a comma
+
+This proves \hyperref[I.lem9.21.16]{9.21.16} and completes the
+proof of \hyperref[I.lem9.21.9]{9.21.9}.
+
+Let us also point out a variant of \hyperref[I.lem9.21.9]{9.21.9}:
+
+\begin{enonce*}{Lemma 9.21.17}\etiquette[9.21.17]{I.lem9.21.17}
+The notation is that of \hyperref[I.lem9.21.9]{9.21.9}. One denotes by $F'$ the
+full subcategory $\Hhomcart_B(B,E)$ of $F=\Hhom_B(B,E)$ consisting
+of the cartesian sections of $E$ over $F$. Then: % source misprint: "over $F$" for "over $B$"
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Every object of $F'$ is accessible. More precisely, let
+$\alpha\mapsto X(\alpha)$ be an element of $F'$, and let $d$ be a
+cardinal such that $d\geq \Pi'_{\circ}$, $d\geq c$, and such that for
+every $\alpha\in \ob B$, $X(\alpha)$ is a $d$-accessible object of
+$E$. Then $X$ is a $d$-accessible object of $F'$.
+
+\item Suppose $\Pi\leq c$ and that the functors
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ are
+$\Pi'_{\circ}$-accessible, or that the categories $E_{\alpha}$
+are stable under small filtered inductive limits, and that the
+functors $f^\ast:E_{\beta}\rightarrow E_{\alpha}$ commute with the
+said inductive limits. Then every object $X$ of $F'$ is isomorphic
+to an object of the form $\varinjlim_I X_i$, where for every $i\in I$,
+$X_i$ is an object of the full subcategory ${F'}^{\Pi}=F'\cap
+F^{\Pi_{\circ}}$ of $F'$, and where $I$ is large compared to $\Pi$. % source misprint: F^{\Pi_{\circ}}, presumably for F^{\Pi}
+\end{enumerate}
+\end{enonce*}
+
+The\pageoriginale proof being quite analogous to that of
+\hyperref[I.lem9.21.9]{9.21.9}, we content ourselves with indicating the points where a
+modification of the latter is necessary. One notes first:
+
+\begin{enonce*}{Lemma 9.21.18}\etiquette[9.21.18]{I.lem9.21.18}
+Statement \hyperref[I.lem9.21.10]{9.21.10} remains valid when one replaces in it % source misprint: the French adverb "y" is set in math as $y$
+$F=\Hhom_B(B,E)$ by $F'=\Hhomcart_B(B,E)$, provided one assumes
+that the inverse image functors $f^\ast:E_{\beta}\rightarrow
+E_{\alpha}$ commute with inductive limits of type $I$.
+\end{enonce*}
+
+If therefore, under the conditions of \hyperref[I.lem9.21.17]{9.21.17}, $d$ is a cardinal such that
+$d\geq c$ and $d\geq \Pi'_{\circ}$, it follows from the above and
+from hypothesis (9.21.3 c)) that for every ordered
+set $I$ large
+compared to $d$, inductive limits of type $I$ are representable
+in $F'$ and are computed argument by argument, whence conclusion
+\hyperref[I.lem9.21.17]{9.21.17} (i) by an immediate argument.
+
+To prove (ii), one must give a complement to \hyperref[I.lem9.21.13]{9.21.13}:
+
+\begin{enonce*}{Lemma 9.21.19}\etiquette[9.21.19]{I.lem9.21.19}
+Under the conditions of \hyperref[I.lem9.21.13]{9.21.13}, suppose that $X\in \ob F'$ \ie
+that $X$ is a cartesian section of $E$ over $B$. Then one can
+strengthen the conclusion by the assertion that there exists a function
+$μ$ which, to every $i\in I$ and every arrow $f:\alpha\rightarrow
+\beta$ of $B$, associates a morphism $μ(i,f):f^\ast
+X(\beta)_i\rightarrow X(\alpha)_{\varphi(i)}$ in $E_{\alpha}$, in
+such a way that one has:
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item For every $i\in I$ and every arrow $f:\alpha\rightarrow \beta$
+of $B$, the following two diagrams are commutative:
+
+\begin{displaymath}
+\xymatrix@L=5pt@R=1.25cm@C=2.2cm{
+                       & f^{\ast}X(\beta)_{\varphi^{2}(i)}\\
+X(\alpha)_{\varphi(i)}\ar[ru]^{\lambda(\varphi (i),f)} &\\
+                       & f^{\ast}X(\beta)_i \ar[lu]^{\mu(i,f)}\ar[uu]
+} \qquad\qquad \xymatrix@L=5pt@R=1.35cm@C=2cm{
+X(\alpha)_{\varphi^2(i)} & \\
+                         & f^{\ast}X(\alpha)_{\varphi(i)} \ar[lu]_{\mu(\varphi(i),f)}\\% source misprint: f^{\ast}X(\alpha)_{\varphi(i)} for f^{\ast}X(\beta)_{\varphi(i)}
+x(\alpha)_i \ar[uu]\ar[ru]_{\lambda(i,j)}             &. } % source misprint: x(\alpha)_i for X(\alpha)_i, \lambda(i,j) for \lambda(i,f)
+\end{displaymath}
+\end{enumerate}
+\end{enonce*}
+
+To\pageoriginale prove it, one proceeds as in 9.21.3, by % source misprint: 9.21.3 for 9.21.13
+considering the composite morphism $f^\ast(X(\beta)_i)\rightarrow
+f^\ast(X(\beta))\xrightarrow{X(f)^{-1}}X(\alpha)$, where (as already
+in the writing of condition d)) one identifies in the notation
+an $f$-morphism $R\rightarrow S$ of $E$ with the
+corresponding morphism $R\rightarrow f^\ast(S)$ of $E_{\alpha}$. Since
+$X(\alpha)=\varinjlim_j X(\alpha)_j$, and $I$ is large compared to $c$, one
+can factor the preceding morphism through one of the $X(\alpha)_j$, where
+$j$ \textit{a priori} depends on $i$ \emph{and} on $f$, but can be
+chosen independent of $f$, say $\psi(i)$. At the cost of enlarging the
+function $\varphi$ of \hyperref[I.lem9.21.13]{9.21.13}, one can suppose that $\psi=\varphi$.
+Proceeding as for conditions b) and c) of
+\hyperref[I.lem9.21.13]{9.21.13}, one sees
+that, at the cost of enlarging the map $\varphi$ further, one can
+suppose that the two diagrams of \hyperref[I.lem9.21.19]{9.21.19} d) are commutative.
+
+\setcounter{subsection}{21} \setcounter{subsubsection}{19}
+\subsubsection{}\etiquette[9.21.20]{I.sec9.21.20}
+The map $\varphi$ being chosen as in
+\hyperref[I.lem9.21.19]{9.21.19}, let us take up again
+the argument of 9.21.14, where one must however suppose that $J$
+satisfies, in addition to the stated conditions a) b) c), the condition:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item For every arrow $f:\alpha\rightarrow \beta$ in $B$, the
+functor $f^\ast:E_{\beta}\rightarrow E_{\alpha}$ commutes with
+inductive limits of type $J$.
+\end{enumerate}
+
+I\pageoriginale say that, granted this additional condition,
+the section $X_J$ of $E$ over $B$ is cartesian, \ie for every
+arrow $f:\alpha\rightarrow \beta$ of $B$, the morphism
+\begin{equation}
+X_J(\alpha)\longrightarrow f^\ast X_J(\beta)\tag{$\ast$}
+\end{equation}
+is an isomorphism. Indeed, by virtue of condition d)
+above, the target of the morphism under consideration is identified with
+$\varinjlim_{i\in J}f^\ast(X(\beta)_i)$, and the morphism is obtained
+by passage to $\varinjlim_J$ from the morphism of ind-objects
+in $E_{\alpha}$
+$$
+(X(\alpha)_i)_{i\in J}\longrightarrow (f^\ast)(X(\beta)_i)_{i\in
+J}{\quoi},
+$$
+deduced from the morphisms $\lambda(i,f):X(\alpha)_i\rightarrow
+f^\ast(X(\beta)_{\varphi(i)})$ for $i\in J$. Now the conditions
+made explicit in \hyperref[I.lem9.21.19]{9.21.19} assure us that
+the preceding homomorphism
+of ind-objects is in fact an isomorphism, an inverse being obtained
+by the homomorphism deduced from the system of the $\mu(i,f)$, for $i\in J$.
+This proves our assertion that $(\ast)$ is an
+isomorphism, hence that $X\in \ob F'$. % source misprint: X for X_J
+
+\subsubsection{}\etiquette[9.21.21]{I.sec9.21.21}
+We shall now suppose that the functors
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ are
+$\Pi'_{\circ}$-\emph{accessible.} Then the conditions on $J$
+considered in \hyperref[I.sec9.21.20]{9.21.20} are satisfied if $J$ is large compared to
+$\Pi'_{\circ}$, stable under $\varphi$ and such that $\card J\leq \Pi$,
+and one completes the proof of \hyperref[I.lem9.21.17]{9.21.17} as in
+\hyperref[I.sec9.21.15]{9.21.15}.
+
+\begin{enonce*}{Theorem 9.22}\etiquette[9.22]{I.them9.22}
+Let\pageoriginale $p:E\rightarrow B$ be a fibrant functor, where $B$
+is a category essentially equivalent to a small
+category, and where for every arrow $f:\alpha\rightarrow \beta$ in
+$B$ the inverse image functor $f^\ast:E_{\beta}\rightarrow
+E_{\alpha}$ is accessible (\hyperref[I.def9.2]{9.2}). Suppose moreover that for every
+$\alpha\in \ob E$, the fiber category $E_{\alpha}$ admits a % source misprint: \ob E for \ob B
+cardinal filtration (\hyperref[I.def9.12]{9.12}) and that every object of $E_{\alpha}$ is
+accessible (\hyperref[I.def9.3]{9.3}). Then each of the categories
+$F=\Hhom_B(B,E)$ and
+$F'=\Hhomcart_B(B,E)$ admits a small full subcategory
+generating by strict epimorphisms (\hyperref[I.def7.1]{7.1}), and
+each of its objects is accessible.
+\end{enonce*}
+
+It is immediate that the statement does not change essentially when one
+replaces $B$ by a full subcategory $B_{\circ}$ such that the
+inclusion functor $B_{\circ}\rightarrow B$ is an equivalence,
+and $E$ by $E_{\circ}=E\times_B B_{\circ}$. This allows us to
+suppose that $B$ is a small category.
+
+Let, for every $\alpha\in \ob B$, $(\Filt^{\Pi}(E))_{\Pi\geq % source misprint: \Filt^{\Pi}(E) for \Filt^{\Pi}(E_{\alpha})
+\Pi_{\alpha}}$ be a cardinal filtration of $E_{\alpha}$. Let
+$c_{\circ}\in 𝒰$ be a cardinal satisfying the following
+conditions:
+\begin{equation}
+\begin{cases}
+& c_{\circ}\geq {\displaystyle{\mathop{\Sup}_{\alpha\in ob
+B}}}\Pi_{\alpha}{\quav} c_{\circ}\geq \card
+\mathrm{F}{}l\, B;\\
+& \mbox{for every arrow $f:\alpha\rightarrow \beta$ of $B$,
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ is
+$c_{\circ}$-accessible;}\\
+& \mbox{for every $\alpha\in \ob B$, the objects of
+$\Filt^{\Pi_{\alpha}}(E_{\alpha})$ are $c_\circ$-accessible.}
+\end{cases}\tag{9.22.1}
+\end{equation}
+Set
+$$
+c=2^{c_{\circ}}{\quoi},
+$$
+so that $c>c_{\circ}$, and for every $\alpha\in \ob B$, let
+$$
+C_{\alpha}=\Filt^c(E_{\alpha}){\quoi}.
+$$
+I\pageoriginale say that the preliminary conditions of
+\hyperref[I.lem9.21.9]{9.21.9} and
+\hyperref[I.lem9.21.17]{9.21.17} are satisfied, by taking
+$\Pi=\Pi_{\circ}=c$. This is clear
+for (9.21.2) and (9.21.3). For (9.21.4 a)),
+it follows from \hyperref[I.cor9.17]{9.17},
+and (9.21.4 b)) follows from condition \hyperref[I.def9.12]{9.12} c)
+for a cardinal
+filtration. Note moreover that condition \hyperref[I.def9.12]{9.12} b) of
+cardinal filtrations implies that for every $\alpha\in \ob B$, one
+has $C^{\Pi}_{\alpha}=C_{\alpha}=\Filt^C(E_{\alpha})$, where % source misprint: \Filt^C for \Filt^c
+$C^{\Pi}_{\alpha}$ is defined in (9.21.6). Consequently,
+\hyperref[I.them9.22]{9.22} follows
+from \hyperref[I.lem9.21.9]{9.21.9} and from \hyperref[I.lem9.21.17]{9.21.17}, and more
+precisely, we have proved the
+
+\begin{enonce*}{Corollary 9.23}\etiquette[9.23]{I.cor9.23}
+Under the conditions of \hyperref[I.them9.22]{9.22}, if $c_{\circ}\in 𝒰$ is a
+cardinal satisfying conditions
+(9.22.1), and if $c=2^{c_{\circ}}$, then the subcategory $F^c$ of
+$F$ (\resp ${F'}^c$ of $F'$) consisting of the $X$ such that $X(\alpha)\in
+\ob \Filt^c(E)$ for every $\alpha\in \ob B$ is essentially % source misprint: \Filt^c(E) for \Filt^c(E_{\alpha})
+small and generating by strict epimorphisms; more precisely,
+every object $X$ of $F$ (\resp $F'$) is isomorphic to an object of the
+form $\varinjlim_I X_i$, where the $X_i$ are in $F^c$ (\resp in
+${F'}^c$), and where $I$ is an ordered set large compared to $c$.
+\end{enonce*}
+
+Granted slightly stronger hypotheses in
+\hyperref[I.them9.22]{9.22}, one can
+moreover make \hyperref[I.them9.22]{9.22} and
+\hyperref[I.cor9.23]{9.23} considerably more precise:
+
+\begin{enonce*}{Corollary 9.24}\etiquette[9.24]{I.cor9.24}
+Under the conditions of \hyperref[I.them9.22]{9.22}, suppose that each of the
+categories
+$E_{\alpha}$ $(\alpha\in \ob E)$ is stable under small filtered % source misprint: \ob E for \ob B
+inductive limits, and that for every $\Pi\geq \Pi_{\alpha}$,
+$\Filt^{\Pi}(E_{\alpha})$ is stable under filtered inductive limits
+indexed by filtered ordered sets $I$ such
+that $\card I\leq \Pi$ (which slightly strengthens condition
+\hyperref[I.def9.12]{9.12} {\rm b)} of\pageoriginale cardinal filtrations). In the
+case where it is $F'$ that one considers, suppose moreover that for every
+arrow $f:\alpha\rightarrow \beta$ of $B$, the functor
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ commutes with small filtered
+inductive limits. Let finally $c_{\circ}\in 𝒰$ be a
+cardinal satisfying conditions (9.22.1), and consider,
+for every cardinal $\Pi\geq c=2^{c_{\circ}}$, the strictly full
+subcategory $F^{\Pi}$ (\resp ${F'}^{\Pi}$) of $F$ (\resp of
+$F'$) consisting of the $X$ such that one has $X(\alpha)\in
+\Filt^{\Pi}(E_{\alpha})$ for every $\alpha\in \ob B$. Then the
+subcategories under consideration define a cardinal filtration
+(\hyperref[I.def9.12]{9.12}) of $F$ (\resp of $F'$).
+\end{enonce*}
+
+One must verify conditions a), b), c) of \hyperref[I.def9.12]{9.12}.
+Conditions
+a) and b) follow from the analogous conditions for the given cardinal
+filtrations of the $E_{\alpha}$, and from \hyperref[I.lem9.21.10]{9.21.10}
+(\resp\hyperref[I.lem9.21.18]{9.21.18},
+taking into account the second of conditions (9.22.1)). It remains to prove
+c), the first part of which follows at once from
+\hyperref[I.lem9.21.9]{9.21.9} (\resp
+\hyperref[I.lem9.21.17]{9.21.17}), by taking $\Pi'_{\circ}=0$, $\Pi_{\circ}=c$. It remains to
+prove that if one has two cardinals $\Pi'\geq \Pi\geq c$, then for
+every $X$ in $F^{\Pi'}$ (\resp ${F'}^{\Pi'}$) one has $X\simeq
+\varinjlim_{i\in K}X_i$, with the $X_i$ in $F^{\Pi}$ (\resp
+${F'}^{\Pi}$), $K$ large compared to $\Pi$, and $\card K\leq
+{\Pi'}^{\Pi}$. For this, let us take up again the proofs of
+\hyperref[I.lem9.21.9]{9.21.9}
+(ii) and of \hyperref[I.lem9.21.17]{9.21.17} (ii). One can suppose that each $I_{\alpha}$
+is of cardinality $\leq \Pi'$ by virtue of condition \hyperref[I.def9.12]{9.12} c) on the
+cardinal filtration of $E_{\alpha}$, hence one will have
+$$
+\card I\leq ({\Pi'}^{\Pi})^{\card \ob B}\leq
+({\Pi'}^{\Pi})^c={\Pi'}^{\Pi c}={\Pi'}^{\Pi}{\quoi}.
+$$
+The index set $K$ used in 9.21.15 \resp 9.21.21 is
+the set of subsets $J$ of $I$ which are filtered (\ie large
+compared to $\Pi'_{\circ}=0$), stable under $\varphi$ and such that $\card
+J\leq \Pi$. It is then immediate that one has
+$$
+\card K\leq (\card I)^{\Pi}\leq
+({\Pi'}^{\Pi})^{\Pi}={\Pi'}^{\Pi^2}={\Pi'}^{\Pi}{\quoi},
+$$
+which\pageoriginale completes the proof of 9.24.
+
+To finish, it is appropriate to give a statement freed of the
+somewhat technical hypotheses of \hyperref[I.them9.22]{9.22}, by replacing
+these by the conjunction, for the $E_{\alpha}$, of the hypotheses
+that occur in \hyperref[I.prop9.11]{9.11} (which ensure
+the accessibility of the objects of the $E$) and in \hyperref[I.prop9.13]{9.13} (which
+ensure the existence of a cardinal filtration in $E$):
+
+\begin{enonce*}{Corollary 9.25}\etiquette[9.25]{I.cor9.25}
+Let $p:E\rightarrow B$ be a fibrant functor, where $B$ is a
+category equivalent to a small category, and
+where for every
+arrow $f:\alpha\rightarrow \beta$ of $B$, the functor
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ is accessible (\hyperref[I.def9.2]{9.2}). One
+supposes moreover that, for every $\alpha\in \ob B$, the fiber category
+$E_{\alpha}$ satisfies the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $E_{\alpha}$ admits a small full subcategory,
+generating by strict epimorphisms (\hyperref[I.def7.1]{7.1}).
+
+\item $E_{\alpha}$ is stable under fibered products, under kernels of
+double arrows, under sums of two objects and under cokernels of
+double arrows, finally under small filtered inductive limits
+\footnote[1]{This last condition is probably unnecessary,
+\cf 9.13.2.}.
+
+\item The functor $\Ker(u,v)$ on the category of double arrows
+of $E_{\alpha}$ is accessible (for example, commutes with small
+filtered inductive limits).
+
+\item Every strict epimorphism of $E_{\alpha}$ (\hyperref[I.sec10.2]{10.2}) is a
+universal strict epimorphism.
+\end{enumerate}
+
+Under these conditions, each of the categories $F=\Hhom_B(B,E)$ and
+$F'=\Hhomcart_B$ $(B,E)$ admits a small subcategory generating
+by strict epimorphisms, and all its objects are accessible
+(\hyperref[I.def9.3]{9.3}).
+\end{enonce*}
+In\pageoriginale addition, \hyperref[I.cor9.24]{9.24} gives us:
+
+\begin{enonce*}{Corollary 9.26}\etiquette[9.26]{I.cor9.26}
+Under the conditions of $9.25$, and in the case where one considers
+$F'=\Hhomcart_B(B,E)$, suppose that the functors
+$f^\ast:E_{\beta}\rightarrow E_{\alpha}$ commute with small
+filtered inductive limits. Then $F$ (\resp $F'$) admits a
+cardinal filtration, which can be made explicit by the procedure of
+\hyperref[I.cor9.24]{9.24}.
+\end{enonce*}

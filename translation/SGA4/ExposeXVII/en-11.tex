@@ -1,0 +1,692 @@
+\subsection{The trace morphism in relative dimension 0}\etiquette[6.2]{XVII.subsec6.2}
+
+The main result of this number is Theorem
+\hyperref[XVII.thm6.2.3]{6.2.3}. The reader is advised not to read the technical
+preliminaries \hyperref[XVII.subsubsec6.2.1]{6.2.1},
+\hyperref[XVII.prop6.2.2]{6.2.2}. These make it possible, in the proof of
+\hyperref[XVII.thm6.2.3]{6.2.3}, to consider only finite morphisms $f$, a reduction which,
+via \EGA IV 18.12, is in any case fairly evident.
+
+\subsubsection{}\etiquette[6.2.1]{XVII.subsubsec6.2.1}
+Let\pageoriginale $f:X\rightarrow S$ be a \emph{quasi-finite
+separated} morphism. For every $U\in \Ob S^{\et}$, let us denote by
+$\Psi_{f}(U)$ the category of pairs consisting of a finite pointed
+set $I$, with marked point denoted $0$, and of a decomposition of
+$f^{\ast}U$ into open and closed parts $f^{\ast}U=\prod_{i\in
+I}V_{i}$, with $V_{i}$ finite over $U$ for $i\neq 0$. A morphism from % source misprint: \prod for \coprod (decomposition into open and closed parts)
+$\varphi=(V_{i})_{i\in I}$ to $\varphi'=(V'_{i})_{i\in I'}$ is a
+morphism $\sigma$ from $I'$ to $I$ such that for $i\in I$ one has
+$V_{i}=\bigcup_{j\in \sigma^{-1}(i)}V'_{j}$. One says that $\varphi'$
+\emph{refines} $\varphi$ if there exists a morphism from $\varphi$ to
+$\varphi'$.
+
+Let $\Ff $ be a sheaf of abelian groups on $S$, $U\in
+\Ob S_{\text{\rm et}}$, $\varphi=(V_{i})_{i\in I}\in \Ob\Psi_{f}(U)$,
+$I^{\ast}=I\backslash \{0\}$, and $f_{i}$ the projection of $V_{i}$ onto
+$U$. One has
+$$
+f_{!}f^{\ast}\Ff |U=f_{0!}f_{0}^{\ast}(\Ff |U)\oplus
+\bigoplus_{i\neq 0} f_{i\ast}f_{i}^{\ast}(\Ff |U){\quoi},
+$$
+whence a composite arrow
+$$\etiquette[6.2.1.1]{XVII.eq6.2.1.1}
+\tau_{\varphi}:\Ff ^{I^{\ast}}|U\longrightarrow
+\bigoplus_{i\neq 0}
+f_{i\ast}f_{i}^{\ast}(\Ff |U)\longrightarrow f_{!}f^{\ast}\Ff |U{\quoi}.\leqno(6.2.1.1)
+$$
+
+If $\sigma:I\rightarrow J$ is a morphism of pointed sets, one
+denotes by $\leftexp{t}{\sigma}:\Ff ^{J^{\ast}}\rightarrow
+\Ff ^{I^{\ast}}$ the arrow with coordinates $\leftexp{t}{\sigma}^i_{\phantom{i}j}=\Id$
+if $\sigma(i)=j$, and $\leftexp{t}{\sigma}^i_{\phantom{i}j}=0$ if $\sigma(i)\neq
+j$. If $\sigma:I'\rightarrow I$ is a morphism from $\varphi$ to
+$\varphi'$, the diagram
+$$
+\vcenter{\etiquette[6.2.1.2]{XVII.eq6.2.1.2}
+\xymatrix@R=1.25cm{
+\Ff^{I^{\ast}}|U \ar[rr]^{\leftexp{t}{\sigma}}   \ar[rd] \ar[rd]_{\tau_{\varphi}}&&
+\Ff^{I'^{\ast}}|U     \ar[ld]^{\tau_{\varphi'}}\\
+      &          f_{!}f^{\ast}\Tt|U  & % source misprint: \Tt for \Ff
+}}\leqno{(6.2.1.2)}
+$$
+is\pageoriginale commutative. Moreover, ${}^{t}(\sigma\rho)={}^{t}\rho
+{}^{t}\sigma$. The $\Psi_{f}(U)$ form a fibered category
+$\Psi_{f}$ over $S_{\text{\rm et}}$; the preceding constructions
+commute with localization and therefore define an $S_{\text{\rm
+et}}$-functor $\varphi=(V_{i})_{i\in I} \in \Psi_{f}(U)\mapsto
+\Ff ^{I^{\ast}}|U$ from $\Psi$ to the $S_{\text{\rm
+et}}$-category of sheaves on étale opens of $S$, and a
+morphism of functors
+$\tau_{\varphi}:\Ff ^{I^{\ast}}|U\rightarrow
+f_{!}f^{\ast}\Ff |U$.
+
+\begin{enonce*}{Proposition 6.2.2}\etiquette[6.2.2]{XVII.prop6.2.2}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The category $\Psi_{f}$ is locally filtered on the right
+\emph{(\hyperrefext[V][V.def8.1.1]{8.1.1})} over $S_{\text{\rm et}}$.
+
+\item The arrows \eqhyperref[XVII.eq6.2.1.1]{6.2.1.1} define an isomorphism
+\[
+\tau:\varinjlim_{\varphi=(V_{i})_{i\in I}\in
+\Psi_{f}(U)}\Ff ^{I^{\ast}}|U\isomto  f_{!}f^{\ast}\Ff|U {\quoi}.
+\]
+\end{enumerate}
+\end{enonce*}
+
+If $S$ is strictly local with closed point $s$, the $S$-scheme $X$
+admits a decomposition $\varphi\in\Psi_{f}(S)$ into open and
+closed parts $X=\coprod_{i\in I}X_{i}$ indexed by a pointed set $I$
+such that the fiber of $X_{0}$ at $s$ is empty, the $X_{i}$ $(i\neq
+0)$ are finite over $S$ and the fiber of $X_{i}$ $(i\neq 0)$ at $s$
+is reduced to a point (\EGA IV 18.12.1). Such a decomposition is
+a final element of $\Psi_f(S)$. Moreover, by virtue of \hyperref[XVII.prop6.1.4]{6.1.4} (iii) (or
+because it is obvious) the fiber at $s$ of the arrow $\tau_{\varphi}$
+\eqhyperref[XVII.eq6.2.1.1]{6.2.1.1} is an isomorphism.
+
+In the general case, let $x$ be a geometric point of $S$ and
+$\Psi_{x}$ the fiber of $\Psi_{f}$ at $x$,
+\[
+\Psi_{x}=\varinjlim_{U(x)} \Psi_{f}(U){\quoi},
+\]
+for $U$ an étale neighborhood of $x$. Let $S_{x}$ be the strict localization of
+$S$ at $x$, $X_{x}=\fprod{X}{S_{x}}{S}$ and $f_{x}:X_{x}\rightarrow
+S_{x}$. The sorites of passage to the limit show\pageoriginale that
+the category $\Psi_{x}$ is equivalent to the category
+$\Phi_{f_{x}}(S_{x})$, hence filtered on the right. It follows that % source misprint: \Phi_{f_{x}} for \Psi_{f_{x}}
+$\Psi_f$ is locally filtered on the right. Moreover, the fiber at $x$ of
+$\tau$ is identified with the arrow
+$$
+\tau_{x}:\varinjlim_{\Psi_{x}}\Ff _{x}^{I_{x}}\longrightarrow
+(f_{!}f^{\ast}\Ff )_{x}
+$$
+and, by what precedes, this arrow is an isomorphism.
+
+\begin{enonce*}{Theorem 6.2.3}\etiquette[6.2.3]{XVII.thm6.2.3}
+One can in one and only one way define, for every morphism
+$f:X\rightarrow S$, separated, flat, of finite presentation and quasi-finite,
+and every abelian sheaf $\Ff $ on $S$, a trace morphism
+$$
+\Tr_{f}:f_{!}f^{\ast}\Ff \longrightarrow \Ff
+$$
+in such a way that the following conditions are satisfied:
+\begin{itemize}
+\item[\textsuperscript{(Var 1)}] $\Tr_{f}$ is functorial in $\Ff $.
+
+\item[\textsuperscript{(Var 2)}] $\Tr_{f}$ is compatible with every base change, \ie
+for every cartesian diagram
+$$
+\xymatrix{
+X' \ar[rr]^{g'} \ar[d]^{f'}& & X\ar[d]^{f}\\
+S' \ar[rr]^{g} & &  S
+}
+$$
+the following diagram of functors is commutative:
+$$
+\xymatrix{
+f'_{!} f'^{\ast} g^{\ast} \ar@{=}[r] \ar[d]^{\Tr_{f'}\ast g^{\ast}}& f'_{!}g'^{\ast} f^{\ast}\ar@{=}[r] &
+g^{\ast}f_{!}f^{\ast} \ar[d]^{g^{\ast}\ast
+  \Tr_f}\\
+g^{\ast} \ar@{=}[rr]&  & g^{\ast} &.
+}
+$$
+
+\item[\textsuperscript{(Var 3)}] $\Tr_{f}$\pageoriginale is compatible with
+composition, \ie if $f$ is the composite $f=gh$ of two morphisms
+that are separated, flat, of finite presentation and quasi-finite, the following
+diagram is commutative:
+$$
+\xymatrix{
+f_{!}f^{\ast}\ar[rrdd]_{\Tr_f} \ar@{=}[rr]& & g_{!}h_{!} h^{\ast}g_{\ast}\ar[d]^{g_{!}\ast\mathord{\Tr_{h}}\ast g^\ast}\\% source misprint: h^{\ast}g_{\ast} for h^{\ast}g^{\ast}
+              & &  g_{!}g^{\ast} \ar[d]^{\Tr_g}\\
+              & & \Id .
+}
+$$
+
+\item[\textsuperscript{(Var 4)}] (Normalization). If $f$ is finite of constant rank $n$,
+the composite homomorphism
+$$
+\Ff \rightarrow
+f_{\ast}f^{\ast}\Ff =f_{!}f^{\ast}\Ff \xrightarrow{\Tr_{f}}\Ff
+$$
+is multiplication by $n$.
+\end{itemize}
+\end{enonce*}
+
+Let us note first of all that conditions (Var 2) to (Var 4)
+imply that
+
+\begin{enonce*}{Lemma 6.2.3.1}\etiquette[6.2.3.1]{XVII.lem6.2.3.1}
+If $X=X'\amalg X''$, then, setting $f'=f|X'$ and $f''=f|X''$, the
+morphism $\Tr_{f}$:
+$$
+f_{!}f^{\ast}\Ff =f'_{!}{f'}^{\ast}\Ff \oplus
+f''_{!}{f''}^{\ast}\Ff \longrightarrow \Ff
+$$
+is the sum of $\Tr_{f!}$ and $\Tr_{f''}$. % source misprint: \Tr_{f!} for \Tr_{f'}
+$$
+\xymatrix@C=2.25cm@R=.75cm{
+  X' \ar@{^{(}->}[rd]^{j'}&           &\\
+   & X   \ar[r]^{f}  \ar[r]^{f}    & S\\
+X'' \ar@{^{(}->}[ru]_{j''}& &.
+}
+$$
+\end{enonce*}
+
+If\pageoriginale one applies (Var 2) to $j'$, for the base change
+by $j'$, and (Var 4) for the identity map, one sees that
+$$
+\Tr_{j'}:j'_{!}{j'}^{\ast}f^{\ast}\Ff \longrightarrow
+f^{\ast}\Ff
+$$
+is the canonical map defined by the decomposition of
+$f^{\ast}\Ff $ into a direct sum
+$$
+f^{\ast}\Ff =j'_{!}{j'}^{\ast}f^{\ast}\Ff \oplus
+j''_{!}{j''}^{\ast}f^{\ast}\Ff {\quoi}.
+$$
+
+If one applies (Var 3) to $f'=f\circ j'$, one sees that the following
+diagram is commutative
+\[
+\xymatrix@R=1.25cm{
+f'_{!} f'^{\ast}\Ff  \ar[rr] \ar[rd]_{\Tr_{f'}}& &f_{!}f^{\ast}\Ff \ar[ld]^{\Tr_f}\\
+                                   & \Ff    &    ,
+}
+\]
+which, together with the analogous statement for $f''$, is none other than \hyperref[XVII.lem6.2.3.1]{6.2.3.1}.
+
+Let $f:X\rightarrow S$ be a quasi-finite separated flat morphism of
+finite presentation. For every $U\in \Ob S_{\text{\rm et}}$, let
+$\Psi'_{f}(U)$ be the full subcategory of $\Psi_{f}(U)$ (\hyperref[XVII.subsubsec6.2.1]{6.2.1})
+formed by the decompositions $(V_{i})_{i\in I}$ such that, for $i\neq
+0$, $V_{i}$ is locally free of constant rank over $U$. The
+categories\pageoriginale $\Psi'_{f}(U)$ form a fibered
+subcategory of $\Psi_{f}$, cofinal in $\Psi_{f}$.
+
+Let $\Ff $ and $\mathcal{G}$ be abelian sheaves on
+$S$. By \hyperref[XVII.prop6.2.2]{6.2.2} (ii), it amounts to the same thing to give a morphism
+$g:f_{!}f^{\ast}\Ff \rightarrow \mathcal{G}$ or to give,
+for each decomposition $\varphi=(V_{i})_{i\in I}\in\Psi'_{f}(U)$,
+a morphism $g_{\varphi}:\Ff ^{I^{\ast}}|U\rightarrow
+\mathcal{G}|U$, compatible with the morphisms ${}^{t}\sigma$ of
+\eqhyperref[XVII.eq6.2.1.2]{6.2.1.2}. If $f_{i}$ is the projection of $V_{i}$ onto $U$,
+$g_{\varphi}$ is the arrow whose coordinates are the composite
+arrows:
+\[
+g^{i}_{\varphi}:\Ff |U\rightarrow
+f_{i\ast}f^{\ast}_{i}\Ff |U\rightarrow
+f_{!}f^{\ast}\Ff |U\xrightarrow{g} \mathcal{G}|U{\quoi}.
+\]
+
+One deduces from this that there exists one and only one arrow $\Tr_{f}$, compatible
+with étale localization and satisfying (Var 4) and \hyperref[XVII.lem6.2.3.1]{6.2.3.1}. It is clear
+that this arrow satisfies (Var 1) and (Var~2).
+
+To verify (Var 3), one reduces by base change to the
+easy case where $S$ is the spectrum of an algebraically closed field.
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[6.2.4]{XVII.subsubsec6.2.4}
+A \emph{weighting} of a quasi-finite separated morphism
+$f:X\rightarrow S$ is the datum, for each geometric point $x$ of
+$X$, of an integer $n(x)$, depending only on the point of $X$ that is the image of $x$,
+this datum satisfying:
+\begin{itemize}
+\item[$(\ast)$] \emph{For every $U\in \Ob S_{\text{\rm et}}$ and
+every open and closed part $X_{1}$ of $f^{-1}(U)$, finite over $U$, the
+function which associates to each geometric point $s$ of $U$ the number
+$\sum_{x\in X_{1}(s)}n(x)$ is locally constant.}
+\end{itemize}
+
+If $f=gh$ is the composite of two weighted morphisms, one weights $f$
+by setting $n_{f}(x)=n_{h}(x)\cdot n_{g}(h(x))$.
+
+If\pageoriginale the morphism $f'$ is deduced by a base change
+$g$ from a weighted morphism $f$, one weights $f'$ by setting
+$n_{f'}(x)=n_{f}(g'(x))$.
+
+The preceding arguments in fact prove:
+
+\begin{enonce*}{Proposition 6.2.5}\etiquette[6.2.5]{XVII.prop6.2.5}
+One can in one and only one way define, for every
+quasi-finite separated weighted morphism $f:X\rightarrow S$ and every abelian sheaf
+$\Ff $ on $S$, a trace morphism
+$\Tr_{f}:f_{!}f^{\ast}\Ff \rightarrow \Ff $, which is
+functorial in $\Ff $, compatible with base changes and with
+composition, and satisfies:
+\begin{itemize}
+\item[\textsuperscript{(Var $4'$)}] If $f$ is finite and if there exists an integer $n$ such
+that, for every geometric point $s$ of $S$, one has $\sum_{x\in
+X(s)}n(x)=n$, then the composite arrow
+$$
+\Ff \longrightarrow
+f_{\ast}f^{\ast}\Ff =f_{!}f^{\ast}\Ff \xrightarrow{\Tr_{f}}\Ff
+$$
+is multiplication by $n$.
+\end{itemize}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 6.2.6}\etiquette[6.2.6]{XVII.exem6.2.6}
+Let $S$ be a reduced noetherian geometrically unibranch scheme (for
+example normal), and $f:X\rightarrow S$ a quasi-finite
+separated morphism. For every geometric point $x$ of $X$ with image $s$ in $S$,
+let $\Oo_{x}$ (\resp $\Oo_{s}$) be the strictly local ring of $X$
+at $x$ (\resp of $S$ at $s$). The scheme $\Spec(\Oo_{s})$ is reduced
+and has a unique maximal point $\eta$. Moreover, $\Oo_{x}$ is finite over
+$\Oo_{s}$. One sets $n(x)=\rg_{\eta}(\Oo_{x})$. One verifies that
+$n(x)$ is a weighting of $f$, whence a trace morphism $\Tr_{f}$.
+\end{enonce*}
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[6.2.7]{XVII.subsubsec6.2.7}
+Let\pageoriginale $u:X\rightarrow Y$ be a separated quasi-finite
+flat morphism of finite presentation. The trace morphism (\hyperref[XVII.thm6.2.3]{6.2.3}) being
+functorial, it defines, for every complex of abelian sheaves $K$
+on $Y$, a morphism of complexes
+$$\etiquette[6.2.7.1]{XVII.eq6.2.7.1}
+\Tr_{u}:u_{!} u^{\ast}K\longrightarrow K{\quoi}.\leqno(6.2.7.1)
+$$
+One will also call, as one chooses, \emph{trace morphism, Gysin
+morphism} or \emph{morphism} $u_{\ast}$ any morphism deduced from
+\eqhyperref[XVII.eq6.2.7.1]{6.2.7.1} or \hyperref[XVII.thm6.2.3]{6.2.3} by application of a functor. For example the
+following ones.
+
+Consider a commutative diagram
+$$
+\xymatrix@C=1.5cm@R=1.75cm{
+X  \ar[rr]^{u} \ar[rd]_{f}&   & Y\ar[ld]^{g}\\
+                          & S &
+}
+$$
+with $g$ separated locally of finite type. For every abelian sheaf
+$\Ff $ on $Y$, the trace morphism defines a morphism
+$$\etiquette[6.2.7.2]{XVII.eq6.2.7.2}
+\Tr_{u}\quad\mbox{\rm or}\quad u_{\ast}:f_{!}u^{\ast}\Ff \simeq
+g_{!}u_{!}u^{\ast}\Ff \xrightarrow{g_{!}(\Tr_{u})} g_{!}\Ff {\quoi}.\leqno(6.2.7.2)
+$$
+
+If $g$ is compactifiable, and if $K$ is a complex bounded
+below with torsion cohomology, or a complex of
+$g^{\ast}\Aa$-modules for $\Aa$ a sheaf of torsion rings
+on $S$, the trace morphism \eqhyperref[XVII.eq6.2.7.1]{6.2.7.1} likewise induces
+\begin{align*}
+\Tr_{u}\quad\mbox{\rm or}\quad u_{\ast} &: Rf_{!}u^{\ast}K\simeq
+Rg_{!}u_{!}u^{\ast}K\xrightarrow{Rg_{!}(\Tr_{u})}Rg_{!}K{\quoi},\tag{6.2.7.3}\\
+\Tr_{u}\quad\mbox{\rm or}\quad u_{\ast} &: R^{q}f_{!}u^{\ast}K\simeq
+R^{q}g_{!}u_{!}u^{\ast}K\xrightarrow{R^{q}g_{!}(\Tr_{u})}
+R^{q}g_{!}K{\quoi}.\tag{6.2.7.4}
+\end{align*}\etiquette[6.2.7.3]{XVII.eq6.2.7.3}
+\etiquette[6.2.7.4]{XVII.eq6.2.7.4}
+
+For\pageoriginale $S$ the spectrum of an algebraically closed field,
+\eqhyperref[XVII.eq6.2.7.4]{6.2.7.4} is a morphism
+$$\etiquette[6.2.7.5]{XVII.eq6.2.7.5}
+u_{\ast}:\HH^{q}_{c}(X,u^{\ast}K)\longrightarrow \HH^{q}_{c}(Y,K){\quoi}.\leqno(6.2.7.5)
+$$
+
+One therefore sees that \emph{cohomology with proper supports has a
+covariant character} with respect to quasi-finite morphisms.
+
+\subsubsection{}\etiquette[6.2.8]{XVII.subsubsec6.2.8}
+Let $u:X\rightarrow Y$ be as in \hyperref[XVII.subsubsec6.2.7]{6.2.7}, $\Delta_{n}=[0,n]$
+the standard set with $(n+1)$ elements and $X_{n}$ the
+$(n+1)$-fold iterated fibered product of $X$ over $Y$. The $X_{n}$ form
+a simplicial scheme augmented towards $Y$ (\cf VBIS). One
+will denote by $u_{n}:X_{n}\rightarrow Y$ the
+augmentation morphism. If $\Ff $ is an abelian sheaf on $Y$, the
+sheaves $\Ff _{n}=u_{n!}u_{n}^{\ast}\Ff $ form,
+by virtue of \eqhyperref[XVII.eq6.2.7.2]{6.2.7.2} (applied after the change of language
+$S\mapsto Y$, $X\mapsto X_{n}$, $Y\mapsto Y$ or $X_{m}$),
+a \emph{simplicial} sheaf augmented towards $\Ff $. The
+differential sheaf of ``\emph{non-degenerate chains}'' of this
+simplicial sheaf has by definition as $n$-th
+component the quotient of $\Ff _{n}$, cokernel of the direct
+sum of the degeneracy operators with target $\Ff _{n}$ and
+of the morphisms $\sigma-\epsilon(\sigma)$ for $\sigma$ a symmetry
+operator.
+
+\begin{enonce*}{Proposition 6.2.9}\etiquette[6.2.9]{XVII.prop6.2.9}
+Under the preceding hypotheses, for $u$ étale separated of finite type
+surjective and for every abelian sheaf $\Ff $ on $Y$, one has
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The sheaves $\Ff _{n}$ form a (left) resolution
+of $\Ff $.
+
+\item The differential complex of non-degenerate chains of the
+simplicial sheaf $(\Ff _{n})$ is a (left) resolution of
+$\Ff $. If the geometric fibers of $u$ all have at most
+$d$ points, this resolution is of length $\leq d$.
+\end{enumerate}
+\end{enonce*}
+
+By\pageoriginale base change, it suffices to verify this statement
+for $Y$ the spectrum of an algebraically closed field, in which case
+\hyperref[XVII.subsubsec6.2.8]{6.2.8} reduces to the computation of the simplicial homology
+of a simplex.
+
+Let $(U_{i})_{i\in I}$ be a finite open covering of the scheme $Y$,
+$\Ff $ an abelian sheaf on $Y$ and, for each subset $P$
+of $I$, let $j_{P}$ be the inclusion of $U_{P}=\cap_{i\in P}U_{i}$ into
+$Y$. Suppose a total order on $I$ has been chosen. If $X=\coprod_{i\in
+I}U_{i}$ and if $u$ is the projection of $X$ onto $Y$, the resolution
+\hyperref[XVII.prop6.2.9]{6.2.9} (ii) of $\Ff $ is given by
+$$\etiquette[6.2.9.1]{XVII.eq6.2.9.1}
+(\Ff _{n})_{n\,\text{deg}}=\bigoplus_{|P|=n+1}j_{P!}j^{\ast}_{P}\Ff {\quoi}.\leqno(6.2.9.1)
+$$
+
+This resolution still makes sense for $I$ infinite.
+
+\setcounter{subsubsection}{9}
+\subsubsection{}\etiquette[6.2.10]{XVII.subsubsec6.2.10}
+Under the hypotheses of \hyperref[XVII.prop6.2.9]{6.2.9}, let $\Aa$ be a sheaf
+of torsion rings on $Y$ and $K\in \Ob^{-}(Y,\Aa)$. One % source misprint: \Ob^{-}(Y,\Aa) for \Ob D^{-}(Y,\Aa)
+rings $X$ by $u^{\ast}\Aa$. The resolution \hyperref[XVII.prop6.2.9]{6.2.9} (i) (\resp
+\hyperref[XVII.prop6.2.9]{6.2.9} (ii)), being functorial in $\Ff $, defines a
+resolution of $K$ by a double complex $K_{1}$. This resolution
+is called \emph{the extraordinary Čech resolution} (\resp
+\emph{the alternating extraordinary} Čech resolution) of $K$.
+
+Consider a commutative diagram
+$$
+\xymatrix@C=1.5cm@R=1.75cm{
+X  \ar[rr]^{u} \ar[rd]_{f}&   & Y\ar[ld]^{g}\\
+                          & S & ,
+}
+$$
+with $g$ compactifiable. With the notation of
+\hyperref[XVII.subsubsec6.2.8]{6.2.8}, if $f_{n}$ is the projection of $X_{n}$ onto
+$S$, one has $Rf_{n!}=Rg_{!}u_{n!}$. The complex $K_{1}$, filtered
+by\pageoriginale the semi-simplicial degree, therefore defines a spectral
+sequence
+$$\etiquette[6.2.10.1]{XVII.eq6.2.10.1}
+E^{-p,q}_{1}=R^{q}f_{p!}(u^{\ast}_{p}K)\Longrightarrow R^{-p+q} g_{!}
+K{\quoi}.\leqno(6.2.10.1)
+$$
+The differentials $d_{1}$ come from the simplicial arrows, so
+that
+$$\etiquette[6.2.10.2]{XVII.eq6.2.10.2}
+E^{-p,q}_{2}=\check{\Hh}^{p}(R^{q}f_{p!}(u^{\ast}_{p}K))\Longrightarrow
+R^{-p+q}g_{!}K{\quoi}.\leqno(6.2.10.2)
+$$
+
+Under the hypotheses of \eqhyperref[XVII.eq6.2.9.1]{6.2.9.1}, one likewise finds a spectral
+sequence
+$$\etiquette[6.2.10.3]{XVII.eq6.2.10.3}
+E^{-p,q}_{1}=\bigoplus_{|P|=p+1}R^{q}f_{p!}(j^{\ast}_{p}K)\Longrightarrow R^{-p+q}g_{!}K{\quoi}.\leqno(6.2.10.3)
+$$
+
+The spectral sequences \eqhyperref[XVII.eq6.2.10.1]{6.2.10.1} and \eqhyperref[XVII.eq6.2.10.3]{6.2.10.3} are called the
+\emph{localization spectral sequences upstairs.}
+
+\begin{enonce*}{Proposition 6.2.11}\etiquette[6.2.11]{XVII.prop6.2.11}
+If $f$ is an étale morphism, separated of finite type, the functor
+$f_{!}$ is a left adjoint of the functor $f^{\ast}$, and has the
+trace morphism as adjunction arrow.
+\end{enonce*}
+
+One knows that if $X$ is an object of a site $S$, the functor $f^{\ast}$
+of restriction of abelian sheaves to $X$ admits a left adjoint
+$f_{!}$. If $F$ is an abelian sheaf on $X$, $f_{!}F$ is the
+sheaf generated by the presheaf
+$$
+V\longrightarrow \bigoplus_{\xi \in \Hom(V,X)}F(\xi){\quoi}.
+$$
+In the étale case, let us provisionally denote this functor $f^0_{!}$. From its
+adjunction property it follows at once that its formation commutes with
+every base change. The trace morphism defines a morphism $t$
+from $f_{!}\Ff $ to $f^{0}_{!}\Ff $,
+compatible\pageoriginale with every base change. It suffices to see
+that $t$ is an isomorphism fiber by fiber, \ie for $S$ the spectrum of a
+separably closed field, where this is trivial.
+
+\setcounter{subsubsection}{11}
+\paragraph{}\etiquette[6.2.11.1]{XVII.par6.2.11.1}
+One should take care that this interpretation of $f^{0}_{!}$ is
+specific to the case of the étale site and does not extend to the fpqf site of a
+prescheme, for example.
+
+\subsection{Variant of the trace for continuous coefficients}\etiquette[6.3]{XVII.subsec6.3}
+
+In this number one proves the assertions of \textsc{Grothendieck}
+\cite[no.~6]{Gr}, and one applies these results to the definition
+of a ``trace morphism'' for suitable fppf sheaves.
+
+\subsubsection{}\etiquette[6.3.1]{XVII.subsubsec6.3.1}
+Let $A$ be a commutative ring. If $L$ and $M$ are two projective
+$A$-modules of finite type, the map $u\mapsto
+\bigwedge\limits^{m}u$, from $\Hom(L,M)$ to
+$\Hom(\bigwedge\limits^{m}L,\bigwedge\limits^{m}M)$, is
+compatible with every base change and $m$-ic (\hyperref[XVII.par5.5.2.2]{5.5.2.2}). By
+\hyperref[XVII.par5.5.2.3]{5.5.2.3}, it defines a morphism
+$$\etiquette[6.3.1.1]{XVII.eq6.3.1.1}
+\bigwedge^{m}:\Gamma^{m}\Hom(L,M)\longrightarrow
+\Hom(\bigwedge^{m} L, \bigwedge^{m}M)\leqno(6.3.1.1)
+$$
+such that, after every base change, for $u\in \Hom(L,M)$, one has
+$\bigwedge\limits^{m}(\gamma^{m}(u))=\bigwedge\limits^{m}u$.
+Since $\Hom(L,M)$ is flat, this morphism is identified (\hyperref[XVII.par5.5.2.5]{5.5.2.5}) with a
+morphism
+$$\etiquette[6.3.1.2]{XVII.eq6.3.1.2}
+\bigwedge^{m}:TS^{m}\Hom(L,M)\longrightarrow
+\Hom(\bigwedge^{m}L, \bigwedge^{m}M){\quoi}.\leqno(6.3.1.2)
+$$
+N.B. One can also define such a homomorphism as soon as 2 is
+invertible in $A$: a symmetric element of
+$\bigotimes\limits^{m}\Hom(L,M)$ defines a
+symmetric homomorphism from $\bigotimes\limits^{m}L$
+to $\bigotimes\limits^{m}M$, and the latter passes to the
+quotient to define a homomorphism from
+$\bigwedge\limits^{m}L$ to
+$\bigwedge\limits^{m}M$.
+
+Given\pageoriginale three projective $A$-modules of finite type,
+the diagram
+$$
+\vcenter{\etiquette[6.3.1.3]{XVII.eq6.3.1.3}
+\xymatrix{
+\Gamma^{m} \Hom(L,M) \otimes \Gamma^{m} \Hom(M,N)  \ar[r] \ar[d]^{\bigwedge\limits^{m}\otimes \bigwedge\limits^{m}}& \Gamma^{m}
+\Hom(L,N) \ar[d]^{\bigwedge\limits^{m}}\\
+\Hom(\bigwedge\limits^{m} L,
+\bigwedge\limits^{m} M) \otimes
+\Hom(\bigwedge\limits^{m} M,
+\bigwedge\limits^{m} N)         \ar[r]     &
+\Hom(\bigwedge\limits^{m} L,
+\bigwedge\limits^{m} N),
+}}\leqno{(6.3.1.3)}
+$$
+in which the horizontal arrows are deduced from the composition
+arrows (and, for the first, from (\hyperref[XVII.par5.5.2.8]{5.5.2.8})), is commutative. This
+expresses the formula
+$\bigwedge\limits^{m}(vu)=\bigwedge\limits^{m}v\circ
+\bigwedge\limits^{m}u$.
+
+If $L$ is a free $A$-module of rank $n$, \eqhyperref[XVII.eq6.3.1.2]{6.3.1.2} defines a
+canonical morphism
+$$\etiquette[6.3.1.4]{XVII.eq6.3.1.4}
+\det:\Gamma^{n}\End_{A}(L)=TS^{n}\End_{A}(L)\longrightarrow
+A{\quoi},\leqno(6.3.1.4)
+$$
+ which is a homomorphism of algebras by
+ \eqhyperref[XVII.eq6.3.1.3]{6.3.1.3}. By definition,
+ one has
+$$\etiquette[6.3.1.5]{XVII.eq6.3.1.5}
+\det (u^{\otimes n})=\det (u\text{; }L){\quoi}.\leqno(6.3.1.5)
+$$
+
+If $L$ is moreover a module over an $A$-algebra $B$, \eqhyperref[XVII.eq6.3.1.4]{6.3.1.4}
+defines by composition a homomorphism of algebras
+$$\etiquette[6.3.1.6]{XVII.eq6.3.1.6}
+{\det}_{L}:TS^{n}_{A}(B)\longrightarrow A{\quoi}.\leqno(6.3.1.6)
+$$
+
+\begin{enonce*}{Lemma 6.3.2}\etiquette[6.3.2]{XVII.lem6.3.2}
+Suppose that $L$ fits into an exact sequence
+\[
+E:0\longrightarrow L'\longrightarrow L\longrightarrow
+L''\longrightarrow 0
+\]
+with $L'$ (\resp $L''$) locally free of rank $n_{1}$ (\resp
+$n_{2}$). Let $n=n_{1}+n_{2}$, $\alpha$ the ``associated
+graded'' morphism from the group $\End(E)$ of endomorphisms\pageoriginale of
+the extension $E$ to $\End(L')\oplus \End(L'')$ and, for $X$ and $Y$
+two flat $A$-modules, let $\beta$ be the morphism from $TS^{n}(X\oplus
+Y)$ to $TS^{n_{1}}(X)\otimes TS^{n_{2}}(Y)$ deduced from the isomorphism
+(\hyperref[XVII.par5.5.2.6]{5.5.2.6})
+\[
+TS^{n}(X\oplus Y)\simeq \bigoplus_{n'+n''=n} TS^{n'}(X)\otimes
+TS^{n''}(Y){\quoi}.
+\]
+The following diagram is commutative:{\footnotesize
+\[
+\xymatrix@C=1cm@R=1.5cm{
+  TS^{n}(\End (E)) \ar[d] \ar[r]^(.4){TS^{n}(\alpha)} & TS^{n}(\End(L')\oplus
+\Ens(L''))  \ar[r]^(.45){\beta} & TS^{n_1} (\End(L')) \otimes TS^{n_2} % source misprint: \Ens(L'') for \End(L'')
+(\End(L'')) \ar[d]^{\det \otimes \det}\\
+TS^{n}(\End(L))         \ar[rr]^{\det} &                 & A.
+}
+\]
+}
+\end{enonce*}
+
+By the universal property \hyperref[XVII.subsubsec5.5.2]{5.5.2} of $TS^{n}$, it suffices to
+verify that for $u\in \End(E)$ the two images of $u^{\otimes n}$
+coincide. If $\alpha{u}=(u',u'')$, these images are respectively
+$\det(u)$ and $\det(u').\det(u'')$, whence the conclusion.
+
+\begin{enonce*}{Lemma 6.3.3}\etiquette[6.3.3]{XVII.lem6.3.3}
+Let $A$ be a commutative ring, $B$ a commutative $A$-algebra, $C$ a not
+necessarily commutative $B$-algebra, $E$ a $B$-module free of rank $n$ over
+$A$, and $F$ a $C$-module free of rank $m$ over $B$. Suppose $C$
+flat over $A$. By the universal property \hyperref[XVII.par5.5.2.2]{5.5.2.2} of
+$\Gamma^{nm}$ and \hyperref[XVII.par5.5.2.3]{5.5.2.3}, there exists a unique arrow
+$\sigma:TS^{nm}_{A}(C)\rightarrow TS^{n}_{A}TS^{m}_{B}(C)$ such
+that after every change of rings $A\rightarrow A'$, one has
+$\sigma(c^{\otimes nm})=(c^{\otimes m})^{\otimes n}$. The following
+diagram is then commutative:
+$$
+\xymatrix@C=2cm@R=1.5cm{
+TS^n_A (B) \ar[d]^{\det_E}  &  & TS^{n}_A TS^{m}_B (C) \ar[ll]_{TS^n_A
+  (\det_F)}\\
+A    & & TS^{nm}_A (C) \ar[ll]_{\det_{E\otimes_B F}} \ar[u]_{\sigma}.
+}
+$$
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+By\pageoriginale \hyperref[XVII.par5.5.2.2]{5.5.2.2} and \hyperref[XVII.par5.5.2.3]{5.5.2.3},
+it suffices to show that the
+two images of an element $u^{\otimes nm}$ of $TS^{nm}_{A}(C)$
+coincide. These images are $\det_{E}(\det_{F}(u))$ and
+$\det_{E\otimes_{B}F}(u)$; they are expressed in terms of $A$, $B$,
+$E$, $F$ and $u\in \End_{B}(F)$ and, to verify that they coincide,
+one may first replace $B$ by its (commutative) image $B_{1}$
+in $\End(E)$, and $F$ by $F\otimes_{B}B_{1}$. The formula to be proved
+is then the formula for computing determinants by blocks (\textsc{Bourbaki},
+\emph{Alg.} \chap~8 \S~12 lemma 2 p.~140).
+\end{enonce*}
+
+When $C$ is no longer necessarily flat over $A$, the same
+proof provides more generally a commutative diagram
+of algebras
+$$\vcenter{\etiquette[6.3.3.1]{XVII.eq6.3.3.1}
+\xymatrix@C=3cm@R=1.5cm{
+\Gamma^{n}_A (B)  \ar[d]^{\det_E}& \Gamma^{n}_A
+\Gamma^n_{B}(C) \ar[l]_{\Gamma_A^{n}(\det_F)}\\% source misprint: \Gamma^n_{B}(C) for \Gamma^m_{B}(C)
+A            & \ar[l]_{\det_{E\otimes_B F}}  \Gamma^{nm}_A (C) \ar[u]_{\sigma}.
+}}\leqno{(6.3.3.1)}
+$$
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[6.3.4]{XVII.subsubsec6.3.4}
+If $B$ is a commutative $A$-algebra, $\Spec(TS^{n}(B))$ is none other
+than the $n$-th symmetric power of $\Spec(B)$ over
+$\Spec(A)$, \ie the quotient of $(\Spec(B)/\Spec(A))^{n}$ by the
+symmetric group (\SGA 1 V 1).
+
+If\pageoriginale $X$ is an $S$-scheme separated over $S$, one will say that a
+quasi-coherent $\Oo_{X}$-module $\Ff $ on $X$ is
+\emph{finite locally free} (\resp and of rank $n$) \emph{over} $S$ if
+its support is finite over $S$ and if its direct image is locally
+free of finite rank (\resp of rank $n$) over $S$. By the \emph{support} of
+$\Ff $ one will again mean the \emph{subscheme} of $X$ defined
+by the annihilator of $\Ff $ (which is a quasi-coherent Ideal,
+$\Ff $ being quasi-coherent of finite type).
+
+If $\Ff $ is finite locally free over $S$, of rank $n$ and with
+support $E$, the scheme $E$ is affine over $S$; by globalization over
+$S$, $\Ff $ defines, via \eqhyperref[XVII.eq6.3.1.6]{6.3.1.6}, a section
+$\sigma_{E}(\Ff )$ of $\Sym^{n}_{S}(E)$, whence, by
+functoriality, a section $\sigma(\Ff )$ of the algebraic
+space \footnote[1]{\label{XVII.noteArtin1}M. \textsc{Artin}, Algebraization of formal moduli
+I, in \emph{Global Analysis: Papers in Honor of K.~Kodaira}, Princeton University Press, 1969, 21--71. The preceding construction will only have to be used when
+$\Sym^{n}_{S}(X)$ exists as a scheme, which is the case for
+$X$ quasi-projective over $S$.} $\Sym^{n}_{S}(X)$,
+$$\etiquette[6.3.4.1]{XVII.eq6.3.4.1}
+\sigma(\Ff )\in \Gamma(\Sym^{n}_{S}(X)/S){\quoi}.\leqno(6.3.4.1)
+$$
+
+In particular, if $f:S'\rightarrow S$ is finite locally free of
+rank $n$, one obtains, for $\Ff =\Oo_{S'}$, a canonical
+section
+$$\etiquette[6.3.4.2]{XVII.eq6.3.4.2}
+t\in\Gamma(\Sym^{n}_{S}(S')/S){\quoi}.\leqno(6.3.4.2)
+$$
+
+\begin{enonce*}{Proposition 6.3.5}\etiquette[6.3.5]{XVII.prop6.3.5}
+Let $X$ be a scheme separated over $S$ and $\Ff _{1}$,
+$\Ff _{2}$ two $\Oo_{X}$-modules finite locally free of
+rank $n_{1}$ and $n_{2}$ over $S$. One sets $n=n_{1}+n_{2}$. Let $d$ be the
+canonical arrow $d:\Sym^{n_{1}}_{S}(X)\times
+\Sym^{n_{2}}_{S}(X)\rightarrow \Sym^{n}_{S}(X)$. If $\Ff $ is
+an extension of $\Ff _{1}$ by $\Ff _{2}$, one has
+$$
+\sigma(\Ff )=d(\sigma(\Ff _{1}),\sigma(\Ff _{2})){\quoi}.
+$$
+\end{enonce*}
+
+One\pageoriginale may replace $X$ by the support (finite over $S$) of
+$\Ff _{1}\oplus \Ff _{2}$ and assume $S$
+affine. Translated in terms of rings, the proposition then follows from
+\hyperref[XVII.lem6.3.2]{6.3.2}.
+
+\begin{enonce*}{Lemma 6.3.6}\etiquette[6.3.6]{XVII.lem6.3.6}
+If $X$ is a scheme separated over $S$, $\Ff $ an
+$\Oo_{X}$-module finite locally free of rank $n$ over $S$ and if
+$\Ll$ is an invertible sheaf on $X$, one has
+$$
+\sigma(\Ff )=\sigma(\Ff \otimes\Ll){\quoi}.
+$$
+\end{enonce*}
+
+Let us replace $X$ by the support (\hyperref[XVII.subsubsec6.3.4]{6.3.4})
+of $\Ff $. Locally
+over $S$, $\Ll$ is then isomorphic to $\Oo_{X}$, and
+the assertion becomes trivial.
+
+The reader will verify:
+
+\begin{enonce*}{Proposition 6.3.7}\etiquette[6.3.7]{XVII.prop6.3.7}
+For every diagram of $S$-schemes separated over $S$
+\[
+\xymatrix{
+X        \ar[rr]^{u} \ar[rd]_{f} &        &  Y  \ar[ld]^{g}\\
+                                & S      &,
+}
+\]
+and every $\Oo_{X}$-module $\Ff $ finite locally free of
+rank $n$ over $S$, the $\Oo_{Y}$-module $u_{\ast}\Ff $ is
+finite locally free of rank $n$ over $S$, and
+\[
+(\Sym^n_S u)(\sigma(\Ff ))=\sigma(u_{\ast}\Ff ){\quoi}.
+\]
+\end{enonce*}
+
+\setcounter{subsubsection}{7}
+\paragraph{}\etiquette[6.3.7.1]{XVII.par6.3.7.1}
+Let us note finally that the construction of the morphisms $\sigma$ \eqhyperref[XVII.eq6.3.4.1]{6.3.4.1} and
+$t$ \eqhyperref[XVII.eq6.3.4.2]{6.3.4.2} is \emph{compatible with every base change}, which
+makes sense by \hyperref[XVII.par5.5.2.7]{5.5.2.7}.

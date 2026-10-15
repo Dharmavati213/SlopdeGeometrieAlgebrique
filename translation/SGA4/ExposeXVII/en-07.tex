@@ -1,0 +1,795 @@
+\subsection{The base change theorem}\etiquette[5.2]{XVII.subsec5.2}
+
+\subsubsection{}\etiquette[5.2.1]{XVII.subsubsec5.2.1}
+
+Let $f:X\rightarrow Y$ be a morphism of topoi, $V$ an open of $Y$,
+$U=f^{-1}(V)$ its inverse image in $X$, $\Aa$ a sheaf
+of rings on $Y$, $\Aa'$ a sheaf of rings on $X$ and $L$
+a bounded above complex of $(\Aa',
+f^{\ast}\Aa)$-bimodules:
+$$\etiquette[5.2.1.1]{XVII.eq5.2.1.1}
+\vcenter{
+\xymatrix{
+U \ar[rr]^{f'} \ar@{^{(}->}[d]^{j'}& & V \ar@{^{(}->}[d]^{j}\\
+X \ar[rr]_{f} & & Y.
+}}\leqno{(5.2.1.1)}
+$$
+
+One\pageoriginale then has a base change isomorphism
+\eqhyperref[XVII.eq5.1.2.1]{5.1.2.1} between functors from $D(V,\Aa)$ to
+$D(X,f^{\ast}\Aa):f^{\ast}j_{!}\isomto
+j'_{!}{f'}^{\ast}$. Moreover, one has an evident isomorphism
+between functors from $D^{-}(U,{f'}^{\ast}\Aa)$ to
+$D^{-}(X,\Aa'):L\overset{\LL}{\otimes}_{f^{\ast}\Aa}j'_{!}K\simeq
+j'_{!}({j'}^{\ast}L\overset{\LL}{\otimes}_{f^{\ast}\Aa}K)$.
+To construct it, it suffices to note that if a complex $K$ is
+deployed for the functor
+${j'}^{\ast}L\overset{\LL}{\otimes}_{f^{\ast}\Aa}$,
+then the complex $j'_{!}K$ is deployed for the functor
+$L\overset{\LL}{\otimes}_{f^{\ast}\Aa}$,
+and that one has an isomorphism of the preceding type at the level of
+complexes. Composing these two isomorphisms, one obtains a
+base change isomorphism between functors from
+$D^{-}(V,\Aa)$ to $D^{-}(X,\Aa')$:
+$$\etiquette[5.2.1.2]{XVII.eq5.2.1.2}
+L\overset{\LL}{\otimes}_{f^{\ast}\Aa}f^{\ast}j_{!}K\isomto j'_{!}({j'}^{\ast}L\overset{\LL}{\otimes}_{{f}^{\ast}\Aa}{f'}^{\ast}K){\quoi}.\leqno(5.2.1.2)
+$$
+
+If $L$ is bounded with components of finite \ttor-dimension over
+$f^{\ast}\Aa$,\nde{this condition is superfluous. \Cf \nderef{XVII.ndeKS}.} this isomorphism is still defined for $K\in
+\Ob D(V,\Aa)$.
+
+\subsubsection{}\etiquette[5.2.2]{XVII.subsubsec5.2.2}
+
+Let $f:X\rightarrow S$ and $g:S'\rightarrow S$ be morphisms of
+schemes, and suppose that $f$ is the composite of an open immersion
+$j$ and a proper morphism $p$, the dimension of whose fibers is
+bounded by an integer $n$ (automatic for $S$ quasi-compact). These
+morphisms fit into a diagram with cartesian squares
+\[
+\xymatrix{
+X' \ar[rrrr]_{g'} \ar@{^{(}->}[rd]^{j'} \ar[dd]_{f'}& &         &   &
+X\ar@{^{(}->}[rd]^{j} \ar[dd]_(.35){f} & \\
+             &\bar{X}'\ar[rrrr]|(.75)\hole_{\bar{g}}\ar[ld]^{p'}  &&   &   & \bar{X}\ar[ld]^{p}\\
+S' \ar[rrrr]_{g}  & & &&  S &.
+}
+\]
+Let\pageoriginale $\Aa$ be a sheaf of torsion rings on $S$,
+$\Aa'$ a sheaf of torsion rings on $S'$ and $L$ a bounded above
+complex of $(\Aa',g^{\ast}\Aa)$-bimodules. One rings $X$
+and $\bar{X}$ (\resp $X'$ and $\bar{X}'$) by the inverse images
+$\Aa_X$ and $\Aa_{\bar{X}}$ (\resp $\Aa'_{X'}$ and $\Aa'_{\bar{X}'}$) of
+$\Aa$ (\resp $\Aa'$) on $X$ and $\bar{X}$ (\resp $X'$ and
+$\bar{X}'$). One then has base change isomorphisms
+\eqhyperref[XVII.eq5.2.1.2]{5.2.1.2} between the functors
+${p'}^{\ast}L\overset{\LL}{\otimes}
+\bar{g}^{\ast}j_{!}K$ and $j'_{!}({f'}^{\ast}L\overset{\LL}{\otimes} {g'}^{\ast}K)$ from
+$D^{-}(X,\Aa_X)$ to $D^{-}(\bar{X}', \Aa'_{\bar{X}'})$, and
+base change isomorphisms (\hyperref[XVII.thm4.3.1]{4.3.1}) between the
+functors $L\overset{\LL}{\otimes}g^{\ast}Rp_{\ast}K$
+and $Rp'_{\ast}({p'}^{\ast}L\overset{\LL}{\otimes}\bar{g}^{\ast}K)$
+from $D^{-}(\bar{X}, \Aa_{\bar{X}})$ to $D^{-}(S',\Aa')$. By
+composition, one deduces from them a base change isomorphism between
+functors from $D^{-}(X,\Aa_X)$ to $D^{-}(S',\Aa')$
+$$\etiquette[5.2.2.1]{XVII.eq5.2.2.1}
+L\overset{\LL}{\otimes}g^{\ast}Rp_{\ast}j_{!}K\isomto
+Rp'_{\ast}
+j'_{!}({f'}^{\ast}L\overset{\LL}{\otimes}{g'}^{\ast}K){\quoi}.\leqno(5.2.2.1)
+$$
+
+When $L$ is bounded with components of finite \ttor-dimension, the
+preceding arguments and \hyperref[XVII.var4.3.2]{4.3.2} (i) make it possible to define the base change
+isomorphism for $K\in \Ob D(X,\Aa_X)$.\nde{by combining the preceding N.D.E. and \nderef{XVII.ndecb}, one can define this isomorphism without any condition on $L$ and without the hypothesis that the dimension of the fibers of $p$ be bounded.}
+
+In order to be able to refer to \hyperref[XVII.thm5.1.8]{5.1.8}, let us suppose that $S$ is quasi-compact
+quasi-separated. The functors $Rp_{\ast}j_{!}=Rf_{!}$ and
+$Rp'_{\ast}j'_{!}=Rf'_{!}$ then depend only on $f$ and $f'$, which
+gives a meaning to the
+
+\begin{enonce*}{Lemma 5.2.3}\etiquette[5.2.3]{XVII.lem5.2.3}
+The base change isomorphism \eqhyperref[XVII.eq5.2.2.1]{5.2.2.1} does not depend on the
+chosen compactification $f=pj$ of $X$.
+\end{enonce*}
+
+Let there be a compactification morphism $q:\bar{X}_{1}\rightarrow
+\bar{X}_2$
+$$\etiquette[5.2.3.1]{XVII.eq5.2.3.1}
+\vcenter{
+\xymatrix{
+X \ar[rr]^{j_1} \ar[rrd]|(.65)\hole^{j_2} \ar[dd]_{f}& & \bar{X}_1 \ar[d]_{q} \ar[lldd]^{p_1}\\
+  & &  \bar{X}_2 \ar[lld]^{p_2}\\
+S & & .
+}}\leqno{(5.2.3.1)}
+$$
+The\pageoriginale base change isomorphism $c_{1}$ relative to
+$\bar{X}_{1}$ is obtained by ``composing'' those relative to $j_{1}$
+and $p_{1}$, or again by composing those relative to $j_{1}$, $q$ and
+$p_{2}$. The isomorphism $c_2$ relative to $\bar{X}_2$ is obtained by
+composing those relative to $j_{2}$ and $p_{2}$. To verify that
+$c_{1}=c_{2}$, it suffices to verify that the isomorphism $c'_{1}$
+relative to $j_{2}$ is obtained as the composite $c'_{2}$ of those relative
+to $j_{1}$ and $q$. Let us denote by a $'$ the arrows deduced by the
+base change $g$ from the arrows \eqhyperref[XVII.eq5.2.3.1]{5.2.3.1}; $c'_{1}$ and $c'_{2}$
+are isomorphisms
+\[
+c'_{1}, c'_{2}:L\overset{\LL}{\otimes}\bar{g}_{2}^*\ast % source misprint: "^*\ast" (double star) on \bar{g}_2 and on {j'}_2 below
+j_{2!}K\isomto  j'_{2!}({j'}_{2}^*\ast
+L\overset{\LL}{\otimes} {g'}^{\ast}K){\quoi}.
+\]
+By \eqhyperref[XVII.eq5.1.3.2]{5.1.3.2}, to verify that $c'_{1}=c'_{2}$, it suffices to
+verify it after restricting to $\bar{X}'_{2}$, which is trivial.
+
+The base change isomorphisms relative to two
+compactifications between which there exists a morphism are therefore
+equal, and one concludes by \hyperref[XVII.prop3.2.6]{3.2.6} (ii).
+
+\begin{enonce*}{Lemma 5.2.4}\etiquette[5.2.4]{XVII.lem5.2.4}
+Let $f=uv:X\rightarrow Y \rightarrow S$ be a composite of
+$S$-compactifiable morphisms. The base change isomorphisms
+\eqhyperref[XVII.eq5.2.2.1]{5.2.2.1} relative to $u$, $v$ and $f$ give rise to a
+commutative diagram (notation of \eqhyperref[XVII.eq5.2.4.1]{5.2.4.1} below):
+\[
+\xymatrix{
+L\overset{\LL}{\otimes} g^{\ast} R(uv)_{!} K
+\ar@<-4pt>[rr]^{\sim} \ar@{=}[d]& & R(u'v')_{!}((u'v')^{\ast}L
+\overset{\LL}{\otimes}g''^{\ast}K)\ar@{=}[d]\\
+L\overset{\LL}{\otimes} g^{\ast}Ru_{!}Rv_{!}K \ar@<-4pt>[r]^(.45){\sim}& Ru'_{!}(u'^{\ast}L
+\overset{\LL}{\otimes}g'^{\ast}Rv_{!}K) \ar@<-4pt>[r]^(.45){\sim}& Ru'_{!}Rv'_{!}(v'^{\ast}u'^{\ast}L\overset{\LL}{\otimes}g''^{\ast}K).
+}
+\]
+\end{enonce*}
+
+Let us choose\pageoriginale a compactification of $(u,v)$ (\hyperref[XVII.def3.2.5]{3.2.5}):
+$$\etiquette[5.2.4.1]{XVII.eq5.2.4.1}
+\vcenter{
+\xymatrix{
+X' \ar[rr]_{g''} \ar[d]_{v'}& & X \ar@{^{(}->}[r]^{j_1} \ar[d]_{v}& \bar{X}
+\ar[ld]_{p_1}\ar@{^{(}->}[r]^{j_2} \ar[d]& \bar{\bar{X}} \ar[ld]^{p_3}& \\
+Y' \ar[rr]_{g'} \ar[d]_{u'}& & Y \ar@{^{(}->}[r]^{j_3}\ar[d]_{u}& \bar{Y}\ar[ld]^{p_2} &  &\\
+S' \ar[rr]_{g} &  & S &      &  .
+}}\leqno{(5.2.4.1)}
+$$
+
+Lemma \hyperref[XVII.lem5.2.4]{5.2.4} expresses that the base change isomorphism
+$c_{1}$ relative to $f$ is the composite $c_{2}$ of those relative to $u$ and
+$v$. The isomorphism $c_{1}$ is obtained by composing the base change
+isomorphisms relative to $j_{1}$, $j_{2}$, $p_{3}$ and
+$p_{2}$. For $c_{2}$, one composes those relative to $j_{1}$, $p_{1}$,
+$j_{3}$, $p_{2}$. It therefore suffices to compare the isomorphisms
+$c'_{1}$, composite of those relative to $p_{3}$ and $j_{2}$, and $c'_{2}$,
+composite of those relative to $j_{3}$ and $p_{1}$.
+
+Let there be the cartesian diagram
+\[
+\xymatrix{
+  \bar{X}' \ar[ddd]^{p'_1} \ar[rrrr]^{\bar{g}''} \ar@{^{(}->}[rrd]^{j'_2} &    &       &    & \bar{X}\ar@{^{(}->}[rrd]^{j_2} \ar[ddd]^{p_1}|(.38)\hole\\
+                          & &\bar{\bar{X}}' \ar[rrrr]_(.3){\bar{\bar{g}}} \ar[ddd]^{p'_3}&   &&
+& \bar{\bar{X}} \ar[ddd]^{p_3}\\
+ & & &\\
+  Y'  \ar@{^{(}->}[rrd]_{j'_3}\ar[rrrr]^(.7){g'}|(.52)\hole \ar[rdd]_{u'} &    &&
+& Y\ar[rdd]_(.65){u} \ar@{^{(}->}[rrd]^{j_3}\\
+  & &\bar{Y}' \ar[rrrr]_{\bar{g}'} \ar[ld]^{p'_2}&        &  & &\bar{Y}\ar[ld]^{p_2}\\
+ &S'  \ar[rrrr]_{g} &&& & S &,
+}
+\]
+$L'={p'_2}^{\ast}L$, $K'=j_{1!}K$\pageoriginale and
+\[
+c'_{1}, c'_{2}: L'\overset{\LL}{\otimes} {\bar{g}'}^{\ast}
+R(j_{3}p_{1})_{!} K'\isomto  R(j'_{3} p'_{1})_{!} ((j'_{3}
+p'_{1})^{\ast} L'\otimes {\bar{g}''}^{\ast}K'){\quoi}.
+\]
+By virtue of \eqhyperref[XVII.eq5.1.3.2]{5.1.3.2}, to verify that $c'_{1}=c'_{2}$, it suffices to
+verify that ${j'_{3}}^{\ast}(c'_{1})={j'_{3}}^{\ast}(c'_{2})$, which
+is trivial.
+
+\begin{enonce*}{Lemma 5.2.5}\etiquette[5.2.5]{XVII.lem5.2.5}
+Let there be morphisms of schemes ringed by sheaves of
+torsion rings
+\[
+(S'', \Aa'')\xrightarrow{g_{2}} (S',
+\Aa')\xrightarrow{g_{1}} (S,\Aa){\quoi},
+\]
+and $f:X\rightarrow S$ a compactifiable morphism, whence a diagram:
+\[
+\xymatrix{
+X'' \ar[r]_{g'_2} \ar[d]^{f''}& X' \ar[r]_{g'_1}\ar[d]^{f'}& X \ar[d]^{f}\\
+S'' \ar[r]_{g_2}& S' \ar[r]_{g_1}& S \rlap{.}
+}
+\]
+One\pageoriginale rings $X$, $X'$, $X''$ by $f^{\ast}\Aa$,
+${f'}^{\ast}\Aa'$ and ${f''}^{\ast}\Aa''$. Then the
+diagram
+\[
+\xymatrix{
+L(g_1g_2)^{\ast}Rf_{!}  \ar[rr]^{\sim} \ar@{=}[d]&& Rf''_{!}L(g'_1g'_2)^{\ast}\ar@{=}[d]\\
+Lg_{2}^{\ast}Lg^{\ast}_{1} R f_{!} \ar[r]^{\sim}& Lg^{\ast}_{2} Rf'_{!}
+Lg'^\ast_1  \ar[r]^{\sim} & Rf''_{!} Lg'^{\ast}_{2}  L g'^{\ast}_{1}
+}
+\]
+is commutative.
+\end{enonce*}
+
+This lemma follows at once from the analogous results for the functors
+$j_{!}$ and $Rp_{\ast}$ for $p$ proper. One leaves to the reader the task
+of modulating it.
+
+One summarizes the preceding statements in the
+
+\begin{enonce*}{Theorem 5.2.6}\etiquette[5.2.6]{XVII.thm5.2.6}
+The functor $Rf_{!}$ commutes with base changes.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Variants 5.2.7}\etiquette[5.2.7]{XVII.var5.2.7}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The functors $f_{!}$ (for sheaves of pointed sets:
+\hyperref[XVII.var5.1.11]{5.1.11}) and the functors $R^{1}f_{!}$ (for sheaves of groups:
+        \hyperref[XVII.var5.1.12]{5.1.12}) commute with base change.
+
+\item The functors $Rf_{!}$ (\hyperref[XVII.var5.1.14]{5.1.14}) commute with
+base changes.
+
+\item Under the hypotheses (\hyperref[XVII.subsubsec5.2.2]{5.2.2}), if $L$ is
+bounded and with components of finite \ttor-dimension,\nde{as was remarked in \hyperref[XVII.subsubsec5.2.2]{5.2.2}, these hypotheses are superfluous.} the functors
+$Rf_{!}:D(X)\rightarrow D(S)$, commute with base changes.
+\end{enumerate}
+\end{enonce*}
+
+Theorem\pageoriginale \hyperref[XVII.thm5.2.6]{5.2.6} is essentially equivalent to the
+conjunction of the two following corollaries \hyperref[XVII.prop5.2.8]{5.2.8} and \hyperref[XVII.prop5.2.9]{5.2.9}.
+
+\begin{enonce*}{Proposition 5.2.8}\etiquette[5.2.8]{XVII.prop5.2.8}
+Let $f:X\rightarrow S$ be a compactifiable morphism, and
+$\mathcal{F}$ a torsion sheaf on $X$. For every geometric
+point $s$ of $S$, let $X_s$ be the geometric fiber of $X$ at
+$s$ and $\mathcal{F}_s$ the induced sheaf. One has canonically
+\[
+(R^{q}f_{!}(\mathcal{F}))_s=H^{q}_c(X_s,\mathcal{F}_s){\quoi}.
+\]
+\end{enonce*}
+
+\begin{enonce*}{Corollary 5.2.8.1}\etiquette[5.2.8.1]{XVII.cor5.2.8.1}
+If the fibers of $f$ are of dimension $\leq d$, the functor $Rf_{!}$
+is of cohomological dimension $\leq 2d$ (\hyperref[XVII.def1.2.9]{1.2.9}): for every torsion
+sheaf $ℱ$, one has $R^{i}f_{!}ℱ=0$ for $i>2d$. The functor
+$R^{2d}f_{!}$ is therefore right exact on the category of torsion
+sheaves.
+\end{enonce*}
+
+One reduces by base change (\hyperref[XVII.prop5.2.8]{5.2.8}) to the case where $S$ is the
+spectrum of an algebraically closed field. If then $\bar{X}$ is a
+scheme proper over $S$ containing $X$ as a dense Zariski open,
+$j:X\rightarrow \bar{X}$, one has $\dim(\bar{X})=\dim(X)\leq d$. For
+$ℱ$ a torsion sheaf on $X$ and $i>2d$, one therefore has, by \hyperrefext[X][X.cor4.3]{4.3},
+\refnoexpose{X.cor5.2}
+\[
+H^{i}_c(X,ℱ)=H^{i}(\bar{X},j_{!}ℱ)=0{\quoi}.
+\]
+
+\begin{enonce*}{Proposition 5.2.9}\etiquette[5.2.9]{XVII.prop5.2.9}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $\Aa$
+a sheaf of torsion rings on $S$, $K$ a bounded above complex
+of left $f^{\ast}\Aa$-modules and $L$ a
+bounded above complex of right $\Aa$-modules. One has
+canonically
+\[
+L\overset{\LL}{\underset{\Aa}{\otimes}}
+Rf_{!}(K)=Rf_{!}(f^{\ast}L\overset{\LL}{\underset{f^{\ast}\Aa}{\otimes}}K){\quoi}.
+\]
+\end{enonce*}
+
+This\pageoriginale proposition formally implies the following
+result:
+
+\begin{enonce*}{Theorem 5.2.10}\etiquette[5.2.10]{XVII.thm5.2.10}
+Let $f:X\rightarrow S$ be a compactifiable morphism, $\Aa$
+a sheaf of torsion rings on $S$, $K\in
+D^{-}(X,f^{\ast}\Aa)$ and $d\in \ZZ$. If $K$ is of
+finite \tTor-dimension $\leq d$ (\hyperref[XVII.def4.1.9]{4.1.9}), then $Rf_{!}K$ is of
+finite \tTor-dimension $\leq d$.
+\end{enonce*}
+
+It suffices to verify that for every sheaf of right $\Aa$-modules
+$L$ on $S$, one has
+\[
+\Hh^{-i} (L\overset{\LL}{\otimes}Rf_{!}K)=0\quad\mbox{\rm
+for}\quad i>d{\quoi}.
+\]
+By \hyperref[XVII.prop5.2.9]{5.2.9}, one knows that
+\[
+\Hh^{-i}(L\overset{\LL}{\otimes}Rf_{!}K)=R^{-i}f_{!}(f^{\ast}L\overset{\LL}{\otimes}K){\quoi},
+\]
+moreover, by hypothesis,
+\[
+\Hh^{-i}(f^{\ast}L\overset{\LL}{\otimes}K)=0\quad\mbox{\rm for}\quad
+i>d{\quoi},
+\]
+and one concludes by remarking that if a complex $M$ of sheaves of
+modules on $X$ satisfies $\Hh^{-i}(M)=0$ for $i>d$, then one
+still has $\Hh^{-i}(Rf_{!}M)=0$ for $i>d$.
+
+In the particular case of constant and
+noetherian sheaves of rings, one has the more general result:
+
+\begin{enonce*}{Theorem 5.2.11}\etiquette[5.2.11]{XVII.thm5.2.11}
+Let $f:X\rightarrow S$ be a morphism of sites, $A$ a ring, $C$
+its center and $d\in\ZZ$. One supposes that
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item the functor $Rf_{\ast}:D^{+}(X,C)\rightarrow D^{+}(S,C)$ is of
+finite cohomological dimension.
+
+\item $A$ is right noetherian.
+
+\item $S$ has enough points.
+\end{enumerate}
+For\pageoriginale every complex $K\in \Ob D^{-}(X,A)$ of sheaves of
+left $A$-modules, if $K$ is of finite \tTor-dimension $\leq d$,
+then the complex $Rf_{\ast}K\in \Ob D^{-}(S,A)$ is of \tTor-dimension
+$\leq d$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+By virtue of (i), the functor $f_{\ast}$ is derivable into functors
+\[
+Rf_{\ast}:D(X,A)\longrightarrow D(S,A)
+\]
+and
+\[
+Rf_{\ast}:D(X,C)\longrightarrow D(S,C){\quoi}.
+\]
+\end{enonce*}
+
+By \hyperref[XVII.lem4.2.8]{4.2.8}, it suffices to verify that for every point $s$ of $S$,
+the complex $(Rf_{\ast}K)_s$ of $A$-modules is of \tTor-dimension $\leq
+d$; for this it suffices that for every right $A$-module $L$ of finite
+type one have
+\[
+H^{-i}(L\overset{L}{\otimes}Rf_{\ast}K)=0\quad\mbox{\rm for}\quad
+i>d{\quoi}.
+\]
+
+Reasoning as in \hyperref[XVII.thm5.2.10]{5.2.10}, one sees that for this it suffices that the ``base change arrow''
+$$\etiquette[5.2.11.1]{XVII.eq5.2.11.1}
+L\overset{L}{\otimes}Rf_{\ast}K\longrightarrow Rf_{\ast}(L\overset{L}{\otimes}K)\leqno(5.2.11.1)
+$$
+be an isomorphism.
+
+Let $L^{\ast}$ be a resolution of $L$ by free $A$-modules of
+finite type. The functors considered being way-out right, it suffices
+to prove that \eqhyperref[XVII.eq5.2.11.1]{5.2.11.1} is an isomorphism after having replaced $L$
+by an arbitrary component of $L^\ast$, and one is reduced to the
+trivial case where $L$ is free of finite type.
+
+\begin{enonce*}[remark]{Remarks 5.2.12}\etiquette[5.2.12]{XVII.rems5.2.12}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Hypothesis\pageoriginale (iii) of \hyperref[XVII.thm5.2.11]{5.2.11} is probably
+unnecessary.
+
+\item If one omits the noetherian hypothesis on $A$, \hyperref[XVII.thm5.2.11]{5.2.11} remains
+valid when the functors $R^{i}f_{\ast}$ commute with filtered inductive
+limits.
+
+\item The hypothesis that $S$ be ringed by a \emph{constant} sheaf of
+rings is essential. One would obtain a counterexample by
+taking for $S$ the spectrum of a strictly local discrete valuation
+ring, for $f$ the inclusion of the generic point $\eta$,
+for sheaf of rings $\Aa$ the sheaf equal to
+$\ZZ/n\ZZ$ at the generic point and to
+$\ZZ/n^{2}\ZZ$ at the closed point $s$ ($n>1$ prime to the
+residue characteristics) and for sheaf the module
+$f^{\ast}\Aa$.
+\end{enumerate}
+\end{enonce*}
+
+\subsection{Comparison theorem and finiteness theorem}\etiquette[5.3]{XVII.subsec5.3}
+
+\subsubsection{}\etiquette[5.3.1]{XVII.subsubsec5.3.1}
+To a scheme $X$ of finite type over $\CC$ are associated its étale
+site $X_{\text{\rm et}}$, its transcendental site $X_{\cl}$ and a morphism of
+sites (\hyperrefext[XI][XI.sec4]{4})
+\[
+\epsilon:X_{\cl}\longrightarrow X_{\et}{\quoi}.
+\]
+
+If $j:U\rightarrow X$ is an open immersion, the commutative
+diagram
+$$
+\xymatrix{
+U_{\cl}  \ar[r]\ar[d]   & U_{\et} \ar[d]\\
+X_{\cl}  \ar[r] & X_{\et}
+}
+$$
+identifies $U^{\sim}_{\cl}$ with the open of $X^{\sim}_{\cl}$ that is the inverse
+image of the open $U_{\widetilde{\text{\rm et}}}$ of
+$X_{\widetilde{\text{\rm et}}}$.
+
+If $p:Y\rightarrow X$ is a proper morphism, the continuous map
+$p^{\an}:Y^{\an}\rightarrow X^{\an}$ is proper and separated. To
+see this, one reduces by Chow's lemma to the case $p$ projective.
+
+Let\pageoriginale $f:X\rightarrow S$ be a compactifiable morphism of
+schemes of finite type over $\CC$ and let $f=pj$ be a
+compactification of $f$.
+$$\etiquette[5.3.1.1]{XVII.eq5.3.1.1}
+\vcenter{
+\xymatrix{
+X_{\cl} \ar[rrr]_{\epsilon} \ar[rd]^{j_{\cl}} \ar[dd]_{f_{\cl}}&  & & X \ar[rd]^{j}\ar[dd]_(.6){f}|\hole & \\
+            &\bar{X}_{\cl}\ar[ld]^{p_{\cl}}  \ar[rrr]_{\epsilon} &  & &\bar{X}\ar[ld]^{p} \\
+S_{\cl}  \ar[rrr]_{\epsilon} &                 &   &  S & .
+}}\leqno{(5.3.1.1)}
+$$
+The functor $p_{\cl{\ast}}j_{\cl !}$ is none other than the functor
+direct image with proper support $f_{\cl !}$ (see \textsc{Verdier} \cite{V3}). If
+$S_{\cl}$, hence $X_{\cl}$, is Hausdorff, the functor $j_{\cl !}$
+transforms soft sheaves on $X_{\cl}$ into soft sheaves on
+$\bar{X}_{\cl}$ \cite[II 3.5.5]{TF}. The question being local on $S$, it
+in any case transforms flasque sheaves on $X_{\cl}$ into sheaves
+on $\bar{X}_{\cl}$ acyclic for the functor $p_{\cl \ast}$. One therefore has
+(\cf \textsc{Verdier} \cite{V3})
+$$
+Rf_{\cl}=Rp_{\cl \ast} j_{\cl !}{\quoi}. % source misprint: "Rf_{\cl}" (for Rf_{\cl !}) as printed
+$$
+
+\subsubsection{}\etiquette[5.3.2]{XVII.subsubsec5.3.2}
+
+By \hyperref[XVII.lem5.1.2]{5.1.2}, one has a base change isomorphism,
+between functors from $D(X)$ to $D(\bar{X}_{\cl})$
+$$
+\epsilon^{\ast} j_{!}\isomto  j_{\cl !}
+\epsilon^{\ast}{\quoi}.
+$$
+
+By\pageoriginale \hyperref[XVII.subsubsec4.2.12]{4.2.12} or \hyperref[XVII.prop4.1.5]{4.1.5}, one has
+a base change morphism between functors from
+$D^{+}(\bar{X})$ to $D^{+}(S_{\cl})$:
+$$
+\epsilon^{\ast}Rp_{\ast}\longrightarrow Rp_{\cl
+\ast}\epsilon^{\ast}{\quoi}.
+$$
+By composition, one deduces a \emph{base change morphism, between
+functors from} $D^{+}_{\tors}(X)$ to
+$D^{+}_{\tors}(S_{\cl})$ (\hyperref[XVII.def5.1.13]{5.1.13})
+$$\etiquette[5.3.2.1]{XVII.eq5.3.2.1}
+\epsilon^{\ast}Rf_{!}\longrightarrow Rf_{\cl
+!}\epsilon^{\ast}{\quoi}.\leqno(5.3.2.1)
+$$
+
+One verifies as in \hyperref[XVII.lem5.2.3]{5.2.3} that it does not depend on the chosen compactification
+of $f$; it satisfies a transitivity formula of the type \hyperref[XVII.lem5.2.4]{5.2.4}.
+
+\begin{enonce*}{Theorem 5.3.3}\etiquette[5.3.3]{XVII.thm5.3.3}
+\emph{(Comparison theorem)}. The morphism \eqhyperref[XVII.eq5.3.2.1]{5.3.2.1} is an isomorphism.
+\end{enonce*}
+
+By construction, it suffices to treat the case where $f$ is proper. The
+functors considered are triangulated and ``way-out'' \cite[I 7]{RD}. It
+therefore suffices to treat the case where $K$ is reduced to a torsion
+sheaf placed in degree $0$, and one concludes by \hyperrefext[XVI][XVI.thm4.1]{4.1} (i).
+
+\begin{enonce*}[remark]{Variants 5.3.4}\etiquette[5.3.4]{XVII.var5.3.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $\Aa$ is a sheaf of torsion rings on
+$S_{\text{\rm et}}$, one likewise obtains an isomorphism \eqhyperref[XVII.eq5.3.2.1]{5.3.2.1}
+between functors from $D(X,f^{\ast}\Aa)$ to $D(S,\epsilon^{\ast}\Aa)$.
+
+\item In low degree, one finds the usual variants for
+sheaves of pointed sets and sheaves of \iInd-finite groups.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 5.3.5}\etiquette[5.3.5]{XVII.cor5.3.5}
+Let\pageoriginale $X$ be a separated scheme of finite type over
+$\CC$, which can be compactified into a scheme proper over
+$\CC$, and $F$ a torsion sheaf on $X$. One then has
+$$
+H^{q}_{!}(X,F)\isomto
+H^{q}_c(X_{\cl},\epsilon^{\ast}F){\quoi}.
+$$
+\end{enonce*}
+
+\begin{enonce*}{Theorem 5.3.6}\etiquette[5.3.6]{XVII.thm5.3.6}
+Let $f:X\rightarrow S$ be a compactifiable morphism of finite
+presentation and $A$ a left noetherian torsion ring. The functor
+$Rf_{!}:D(X,A)\rightarrow D(S,A)$ transforms complexes with constructible
+cohomology into complexes with constructible cohomology.
+\end{enonce*}
+
+The assertion is local on $S$, which one may suppose affine. By
+passage to the limit, one reduces to the case $S$ noetherian. The complexes
+with constructible cohomology form a triangulated subcategory of
+$D(S,A)$. The functor $Rf_{!}$ being ``way-out'', one reduces to
+verifying that if $\mathcal{F}$ is a constructible sheaf of
+$A$-modules, the sheaves $R^{q}f_{!}\mathcal{F}$ are
+constructible. Let $f=pj$, with $p$ proper and $j$ an open
+immersion. One has
+$R^{q}f_{!}\mathcal{F}=R^{q}p_{\ast}(j_{!}\mathcal{F})$. The sheaf
+$j_{!}\mathcal{F}$ is constructible and one concludes by \hyperrefext[XIV][XIV.thm1.1]{1.1}.
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[5.3.7]{XVII.subsubsec5.3.7}
+In low degrees, one has analogous statements for the direct images
+with proper support of a constructible sheaf of sets or of
+\iInd-finite groups.
+
+\begin{enonce*}{Corollary 5.3.8}\etiquette[5.3.8]{XVII.cor5.3.8}
+Let $X$ be a separated scheme of finite type over a separably
+closed field $k$ and $\Ff$ a constructible torsion sheaf on
+$X$. One supposes that $X$ can be compactified into a scheme proper over
+$k$.\nde{this hypothesis is automatically satisfied. See \nderef{XVII.ndeConrad}.} Then the groups $H^{q}_c(X,\mathcal{F})$ are finite.
+\end{enonce*}
+
+\subsection{Künneth formula}\etiquette[5.4]{XVII.subsec5.4}\pageoriginale
+
+\subsubsection{}\etiquette[5.4.1]{XVII.subsubsec5.4.1}
+Let there be a commutative diagram (\hyperref[XVII.subsec0.11]{0.11}) of sites
+$$\etiquette[5.4.1.1]{XVII.eq5.4.1.1}
+\vcenter{
+\xymatrix@R=.5cm@C=1cm{
+             &  Z'\ar[ld]_{p'}\ar[rd]^{q'} \ar[dd]^{h}&    \\
+X' \ar[dd]_{f}&                   &  Y' \ar[dd]^{g}\\
+             &       Z\ar[ld]_{p} \ar[rd]^{q}   &    \\
+X \ar[rd]           &                    & Y \ar[ld]\\
+             &      S             & &.
+}}\leqno{(5.4.1.1)}
+$$
+One supposes $S$ ringed by a sheaf of rings $\Aa$, with
+center $\Cc$; one will again denote by $\Aa$ and
+$\Cc$ the inverse images of these sheaves on the sites of
+\eqhyperref[XVII.eq5.4.1.1]{5.4.1.1}.
+
+If $K$ is a sheaf of right $\Aa$-modules on $X$ and
+$L$ a sheaf of left $\Aa$-modules on $Y$, one sets
+\[
+K\mathop{\boxtimes}_{\Aa}
+L=p^{\ast}K\underset{\Aa}{\otimes} q^{\ast}L
+\]
+(external tensor product). Likewise for $K$ (\resp $L$) on $X'$
+(\resp $Y'$). Let then $K$ be a sheaf of right $\Aa$-modules
+on $X'$ and $L$ a sheaf of left $\Aa$-modules
+on $Y'$. The base change arrows (\hyperref[XVII.prop2.1.3]{2.1.3}, \neweqhyperrefext[XII][XII.eq4.1]{4.1}) define
+$$\etiquette[5.4.1.2]{XVII.eq5.4.1.2}
+\begin{cases}
+p^{\ast}f_{\ast}K\longrightarrow h_{\ast}{p'}^{\ast}K\\
+q^{\ast}g_{\ast}L\longrightarrow h_{\ast}{q'}^{\ast}L{\quoi},
+\end{cases}\leqno(5.4.1.2)
+$$
+whence,\pageoriginale by tensor product, an arrow
+$$\etiquette[5.4.1.3]{XVII.eq5.4.1.3}
+f_{\ast}K\boxtimes_{\Aa} g_{\ast}L\longrightarrow
+h_{\ast}{p'}^{\ast}K\otimes_{\Aa} h_{\ast}
+{q'}^{\ast}L\longrightarrow h_{\ast} (K\boxtimes_{\Aa}
+L){\quoi}.\leqno(5.4.1.3)
+$$
+
+Suppose that the functors
+\begin{align*}
+Rf_{\ast} &: D^{+} (X',\Aa^{\circ})\longrightarrow
+D^{+}(X,\Aa^{\circ})\\
+Rg_{\ast} &: D^{+}(Y',\Aa)\longrightarrow
+D^{+}(Y,\Aa)\\
+Rh_{\ast} &: D^{+} (Z', \Cc)\longrightarrow D^{+}
+(Z,\Cc)
+\end{align*}
+are of finite cohomological dimension, and therefore extend to the
+entire derived categories. It is then natural, for $K\in \Ob
+D^{-}(X',\Aa^{\circ})$ and $L\in \Ob D^{-}(Y',\Aa)$, to
+define a \emph{K\"unneth arrow}
+$$\etiquette[5.4.1.4]{XVII.eq5.4.1.4}
+Rf_{\ast}K\overset{\LL}{\boxtimes}_{\Aa}
+Rg_{\ast}L\longrightarrow Rh_{\ast} (K
+\overset{\LL}{\boxtimes}_{\Aa} L){\quoi}.\leqno(5.4.1.4)
+$$
+
+One will define it only if the sites considered have enough points, so
+as to be able to use \hyperref[XVII.prop4.2.10]{4.2.10} and \hyperref[XVII.lem4.2.8]{4.2.8}.
+By virtue of \hyperref[XVII.prop4.2.10]{4.2.10}, it
+suffices to define it for a pair $(K,L)$ left deployed for the
+functor $(K,L)\mapsto K\boxtimes_{\Aa}L$, $K$ and $L$ being
+right deployed for the functors $f_{\ast}$ and $g_{\ast}$ and
+bounded above.
+
+Let $K_{1}$ be a flat resolution of $f_{\ast} K$, $L_{1}$ a
+flat resolution of $g_{\ast}L$ and
+$u:K\overset{\LL}{\boxtimes}_\Aa L\rightarrow M$ a
+resolution of $K\overset{\LL}{\boxtimes}_\Aa L$,
+deployed for the functor $Rh_{\ast}$. One has morphisms
+\begin{gather*}
+Rf_{\ast}K\overset{\LL}{\boxtimes}_{\Aa}Rg_{\ast}L\simeq
+K_{1} \boxtimes_{\Aa} L_{1}\longrightarrow
+f_{\ast}K\boxtimes_{\Aa} g_{\ast}L\longrightarrow\\
+\longrightarrow h_{\ast}(K\boxtimes_{\Aa} L)\longrightarrow
+h_{\ast}M\simeq Rh_{\ast}(K\overset{\LL}{\boxtimes}_{\Aa}L)
+\end{gather*}
+and one defines \eqhyperref[XVII.eq5.4.1.4]{5.4.1.4} as their composite.
+
+This\pageoriginale arrow has the following characteristic property, with a proof
+entirely analogous to that of \hyperref[XVII.prop4.2.13]{4.2.13}:
+
+\setcounter{paragraph}{4}
+\paragraph{}\etiquette[5.4.1.5]{XVII.par5.4.1.5}
+Let $K\in \Ob C^{-}(X', \Aa^{\circ})$ and $L\in \Ob
+C^{-}(Y', \Aa)$. Set $K_{1}=f_{\ast}K$, $L_{1}=g_{\ast}K$, % source misprint: "L_{1}=g_{\ast}K" (for g_{\ast}L) as printed
+and $M_{2}=K\boxtimes_\Aa L$. The following diagram is then commutative
+$$
+\xymatrix@R=1.25cm{
+Rf_{\ast}K
+\overset{\LL}{\boxtimes}_{\Aa}Rg_{\ast}
+L \ar[rrr]& & & Rh_{\ast}(K
+\overset{\LL}{\boxtimes}_{\Aa}L) \ar[d]\\
+K_1\overset{\LL}{\boxtimes}_{\Aa}L_{1}
+\ar[r] \ar[u]&
+K_1 \boxtimes_\Aa L_1 \ar[r]&  h_{\ast}M_2 \ar[r]& Rh_{\ast}M_2.
+}
+$$
+
+One has an analogous commutativity (\cf \hyperref[XVII.prop4.2.13]{4.2.13}) starting
+rather from
+morphisms $K_{1}\rightarrow f_{\ast}K$, $L_{1}\rightarrow g_{\ast}K$ % source misprint: "L_{1}\rightarrow g_{\ast}K" (for g_{\ast}L) as printed
+and $K\boxtimes_\Aa L\rightarrow M_{2}$.
+
+The commutativity \hyperref[XVII.par5.4.1.5]{5.4.1.5} in principle makes the verification of the
+compatibility properties of the Künneth morphism easy.
+
+\subsubsection{}\etiquette[5.4.2]{XVII.subsubsec5.4.2}
+Let there be a commutative diagram \eqhyperref[XVII.eq5.4.1.1]{5.4.1.1} of schemes and $\Aa$
+a torsion sheaf on $S$. Suppose that $f$ and $g$ are
+compactifiable (\hyperref[XVII.def3.2.1]{3.2.1}), that $Z=\fprod{X}{Y}{S}$ and that
+$Z'=\fprod{X'}{Y'}{S}$. Let us factor $f$ and $g$ into a proper morphism
+and an open immersion; one obtains a diagram
+$$
+\xymatrix@C=1.75cm@R=1cm{
+  X'       \ar[d]^{j_1} \ar@/_1.75pc/[dd]_{f}  & Z'   \ar[d]^{j_3}\ar[l]_{p'}\ar[r]^{q'}
+&  \ar[d]^{j_2} \ar@/^1.75pc/[dd]^{g}\\% source misprint: the corrected branch drops the vertex Y' here
+\bar{X}'  \ar[d]^{\bar{f}}  & \bar{Z}' \ar[d]^{\bar{h}}\ar[l]_{\bar{p}}\ar[r]^{\bar{q}} & \bar{Y}' \ar[d]^{\bar{g}}\\
+X            &    Z \ar[l]_{p} \ar[r]^{q}  & Y
+}
+$$
+in\pageoriginale which one has set
+$\bar{Z}'=\fprod{\bar{X}'}{\bar{Y}'}{S}$. One
+has an isomorphism of a trivial nature, for $K$ and $L$
+complexes on $X'$ and $Y'$
+$$\etiquette[5.4.2.1]{XVII.eq5.4.2.1}
+j_{3!}(K\boxtimes_{\Aa}L)\isomto
+j_{1!}K\boxtimes_{\Aa} j_{2!}L{\quoi}.\leqno(5.4.2.1)
+$$
+
+By ``composing'' the inverse of this isomorphism and the
+Künneth arrow \eqhyperref[XVII.eq5.4.1.4]{5.4.1.4} relative to $(\bar{f},\bar{g},\bar{h}, j_{1!}K,
+j_{2!}L)$, one obtains, \emph{for $K\in \Ob D^{-}(X', \Aa)$ and
+$L\in \Ob D^{-}(Y',\Aa)$, a Künneth arrow}
+$$\etiquette[5.4.2.2]{XVII.eq5.4.2.2}
+Rf_{!}K\overset{\LL}{\boxtimes}_\Aa Rg_{!}L\longrightarrow
+Rh_{!}(K\overset{\LL}{\boxtimes}_\Aa L){\quoi},\leqno(5.4.2.2)
+$$
+of which one verifies that it does not depend on the chosen compactifications.
+
+\begin{enonce*}{Theorem 5.4.3}\etiquette[5.4.3]{XVII.thm5.4.3}
+Under the hypotheses of \hyperref[XVII.subsubsec5.4.2]{5.4.2}, the Künneth arrow in cohomology with
+proper supports \eqhyperref[XVII.eq5.4.2.2]{5.4.2.2} is an isomorphism.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item By construction, it suffices to verify this result when $f$
+and $g$ (hence also $h$) are proper.
+
+\item Let there be a commutative diagram
+$$\etiquette[5.4.3.1]{XVII.eq5.4.3.1}
+\vcenter{
+\xymatrix@C=1.75cm@R=1.25cm{
+X_1 \ar[r]^{p_1} \ar[d]& S_1 \ar[d]& Y_1\ar[d]\ar[l]_{q_1}\\
+X   \ar[r]^{p}& S   &  Y\ar[l]_q.
+}}\leqno{(5.4.3.1)}
+$$
+and let $Z_{1}=\fprod{X_{1}}{Y_{1}}{S_{1}}$,
+$X'_{1}=\fprod{X'}{X_{1}}{X}$, $Y'_{1}=\fprod{Y'}{Y_{1}}{Y}$ and
+$Z'_{1}=\fprod{X'_{1}}{Y'_{1}}{S_{1}}=\fprod{Z'}{Z}{Z_{1}}$, so
+that one has a morphism of diagrams \eqhyperref[XVII.eq5.4.1.1]{5.4.1.1},
+\[
+(S_{1},X_{1},Y_{1},Z_{1},X'_{1}, Y'_{1},Z'_{1})\longrightarrow
+(S,X,Y,Z,X',Y',Z')
+\]
+whose arrows will be uniformly denoted by $C$.
+
+
+One\pageoriginale will admit that:
+
+\begin{enonce*}{Lemma 5.4.3.2}\etiquette[5.4.3.2]{XVII.lem5.4.3.2}
+The following diagram is commutative:
+$$
+\xymatrix{
+C^{\ast}(Rf_{!} K \overset{L}{\boxtimes}_{\Aa}
+Rg_{!} L) \ar@{=}[r] \ar[d]& C^{\ast}Rf_{!}K \overset{L}{\boxtimes}_{\Aa}
+C^{\ast} Rg_{!} L \ar[r]^{\sim}&  Rf_{1!} C^{\ast}K
+\overset{L}{\boxtimes}_{\Aa} Rg_{1!} C^{\ast}
+L \ar[d]\\
+C^{\ast}(Rh_{!}(K \overset{L}{\boxtimes}_{\Aa}
+L)) \ar[r]^{\sim}& Rh_{1!}(C^{\ast}(K
+ \overset{L}{\boxtimes}_{\Aa}  L))\ar@{=}[r] &Rh_{1!}(C^{\ast}K
+ \overset{L}{\boxtimes}_{\Aa}  C^*L ).
+}
+$$
+\end{enonce*}
+
+In this diagram, the horizontal arrows are base change arrows
+and the vertical arrows the Künneth arrows
+for the two diagrams \eqhyperref[XVII.eq5.4.1.1]{5.4.1.1} considered.
+
+To prove \hyperref[XVII.thm5.4.3]{5.4.3}, it suffices to prove that the Künneth
+arrow is
+an isomorphism at every geometric point of $Z$. By
+\hyperref[XVII.lem5.4.3.2]{5.4.3.2}, it
+suffices to verify it after an arbitrary base change \eqhyperref[XVII.eq5.4.3.1]{5.4.3.1}
+such that $S_{1}$ is the spectrum of an algebraically closed field and
+$p_{1}$, $q_{1}$ are isomorphisms.
+
+After such a base change, the diagram \eqhyperref[XVII.eq5.4.1.1]{5.4.1.1}
+reduces to a
+diagram
+$$\vcenter{\etiquette[5.4.3.3]{XVII.eq5.4.3.3}
+\xymatrix@R=1.5cm@C=2cm{
+    & \fprod{X}{Y}{S} \ar[ld]_{p} \ar[rd]^{q} \ar[dd]^{f\times g}&     \\
+X \ar[rd]_{f}  &                   &    Y \ar[ld]^{g}\\
+    &      S             &
+}}\leqno{(5.4.3.3)}
+$$
+and the Künneth arrow to an arrow \eqhyperref[XVII.eq5.4.4.1]{5.4.4.1}
+$$\etiquette[5.4.3.4]{XVII.eq5.4.3.4}
+k:Rf_{!}K\overset{\LL}{\otimes}_\Aa Rg_{!} L\longrightarrow
+R(f\times g)_{!} (K\overset{\LL}{\boxtimes}_\Aa L){\quoi}.\leqno(5.4.3.4)
+$$
+
+\item Let\pageoriginale there be a diagram \eqhyperref[XVII.eq5.4.3.3]{5.4.3.3} in which $f$ and $g$ are
+proper. One will admit that:
+
+\begin{enonce*}{Lemma 5.4.3.5}\etiquette[5.4.3.5]{XVII.lem5.4.3.5}
+The following diagram is commutative
+$$
+\xymatrix@C=1.75cm{
+Rf_{!}K \overset{\LL}{\underset{\Aa}{\otimes}} Rg_{!}L
+\ar[r] \ar[d]& R(f\times g)_{!}(K
+\overset{\LL}{\underset{\Aa}{\otimes}} L) \ar@{=}[d]\\
+Rf_{!}(K \overset{\LL}{\otimes}_{\Aa}
+f^{\ast}Rg_{!}L) \ar[r]& Rf_{!} Rp_{!}(p^{\ast}K \overset{\LL}{\otimes}_\Aa q^{\ast}L).
+}
+$$
+\end{enonce*}
+
+In this diagram, the horizontal arrows are the
+Künneth arrow and the base change arrow. The vertical arrows
+are a base change arrow by $f$ and a transitivity
+isomorphism. Theorem \hyperref[XVII.thm5.4.3]{5.4.3} is a consequence of this lemma and of
+\hyperref[XVII.thm4.3.1]{4.3.1}.
+
+The courageous reader may verify that this lemma remains valid if $f$
+and $g$ are not necessarily proper.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[5.4.4]{XVII.subsubsec5.4.4}
+Let $S$ be a scheme, $f_{i}:X'_{i}\rightarrow X_{i}$ $(i\in I)$ a
+finite family of compactifiable morphisms of $S$-schemes, $X$ the
+product over $S$ of the $X_{i}$, $X'$ the product over $S$ of the $X'_{i}$ and
+$f:X'\rightarrow X$ the product of the $f_{i}$. If $S$ is ringed by
+$\Aa$, as in \hyperref[XVII.subsubsec5.4.1]{5.4.1}, and if one rings the $X_{i}$ and $X'_{i}$
+by the inverse image of $\Aa$, one has more generally an
+isomorphism
+$$\etiquette[5.4.4.1]{XVII.eq5.4.4.1}
+\mathop{\boxtimes}^{\LL}_{i\in I} Rf_{i!} (K_{i})
+\isomto  Rf_{!} (\mathop{\boxtimes}^{\LL}_{i\in I}
+K_{i}){\quoi},\leqno(5.4.4.1)
+$$
+for $K_{i}\in \Ob D^{-}(X'_{i}, \Aa)$. The definition of this
+isomorphism, as well as that of the two sides of \eqhyperref[XVII.eq5.4.4.1]{5.4.4.1}, \emph{does not
+require} the choice of a total order on $I$.
+

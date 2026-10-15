@@ -1,0 +1,294 @@
+\subsection{}\etiquette[2.11]{XVIII.subsec2.11}
+Let $f:X\rightarrow S$ and $g:Y\rightarrow S$ be two
+$S$-compactifiable morphisms satisfying $(\ast)_{d}$ and
+$(\ast)_{e}$ respectively.
+$$
+\xymatrix{
+     & \fprod{X}{Y}{S} \ar[dd]^{f\times g}\ar[ld]_{\pr_1}\ar[rd]^{\pr_2} & \\
+X\ar[rd]_{f} &                                        & Y\ar[ld]^{g} \\ 
+             &    S                                   &
+}
+$$
+
+The Künneth isomorphism (\hyperrefext[XVII][XVII.thm5.4.3]{5.4.3})
+$$
+Rf_{!}(Z/n){\mathop{\otimes}^{\LL}}_{\ZZ/n}Rg_{!}(Z/n)\xrightarrow{\sim} % source misprint: Z/n for \ZZ/n (twice), as printed
+R(f\times g)_{!}(\ZZ/n)
+$$
+induces an isomorphism
+\begin{equation*}
+R^{2d}f_{!}\ZZ/n\otimes
+R^{2e}g_{!}\ZZ/n\xrightarrow{\sim} R^{2(d+e)}(f\times
+g)_{!}(\ZZ/n)\tag{2.11.1}
+\end{equation*}\etiquette[2.11.1]{XVIII.eq2.11.1}
+
+It is clear that $f\times g$ satisfies $(\ast)_{d+e}$; one has the
+compatibility:
+
+\begin{enonce*}{Proposition 2.12}\etiquette[2.12]{XVIII.prop2.12}
+The following diagram
+$$\vcenter{\etiquette[2.12.1]{XVIII.eq2.12.1}
+\xymatrix@R=1.25cm{
+R^{2d}f_!\ZZ/n(d) \otimes R^{2e}g_!\ZZ/n (e)
+\ar[r]^{\sim} \ar[d]^{\Tr_f\otimes \Tr_g} & R^{2(d+e)}(f\times g)_!
+\ZZ/n(d+e) \ar[d]^{\Tr_{f\times g}}\\
+\ZZ/n  \ar@{=}[r] & \ZZ/n,
+}}\leqno{(2.12.1)}
+$$
+in which the first horizontal arrow is a twisted form of
+\eqhyperref[XVIII.eq2.11.1]{2.11.1},\pageoriginale is commutative.
+\end{enonce*}
+
+To verify it, it suffices to use (Var 3), and the asymmetric
+interpretation of the Künneth arrow used in the proof of
+\hyperrefext[XVII][XVII.thm5.4.3]{5.4.3} (\hyperrefext[XVII][XVII.lem5.4.3.5]{5.4.3.5}).
+
+\setcounter{subsection}{12}
+\subsection{}\etiquette[2.13]{XVIII.subsec2.13}
+Let $f:X\rightarrow S$ be an $S$-compactifiable morphism satisfying
+$(\ast)_{d}$, $\mathcal{A}$ a sheaf of rings on $S$ and $n$ an
+integer invertible on $S$ such that $n\mathcal{A}=0$.
+
+For every $K\in D(S,\mathcal{A})$, one has (\hyperrefext[XVII][XVII.thm5.2.6]{5.2.6})
+\begin{equation*}
+K{\mathop{\otimes}^{\LL}}_{\ZZ/n}Rf_{!}\ZZ/n(d)\xrightarrow{\sim} Rf_{!}(f^{\ast}K(d)){\quoi}.\tag{2.13.1}
+\end{equation*}\etiquette[2.13.1]{XVIII.eq2.13.1}
+
+The trace morphism
+$$
+\Tr_{f}:R^{2d}f_{!}\ZZ/n(d)\longrightarrow \ZZ/n
+$$
+can also be interpreted as a morphism
+$$
+\Tr_{f}:Rf_{!}\ZZ/n(d)[2d]\longrightarrow \ZZ/n{\quoi}.
+$$
+By tensoring with $K$, this morphism defines, via
+\eqhyperref[XVIII.eq2.13.1]{2.13.1}, a
+trace morphism
+\begin{equation*}
+\Tr_{f}:Rf_{!}(f^{\ast}K(d)[2d])\longrightarrow K{\quoi}.\tag{2.13.2}
+\end{equation*}\etiquette[2.13.2]{XVIII.eq2.13.2}
+
+As we shall see in \hyperref[XVIII.thm3.2.5]{3.2.5}, the following theorem is
+essentially equivalent to the global duality theorem in
+étale cohomology.
+
+\begin{enonce*}{Theorem 2.14}\etiquette[2.14]{XVIII.thm2.14}
+Let $f:X\rightarrow S$ be a smooth and compactifiable morphism
+purely of relative dimension $d$, and $n$ an integer $\geq 1$
+invertible on $S$. For every geometric point $x$ of $X$
+with image $s$ in $S$, there exist an étale neighborhood $V$ of $s$ in $S$
+and an étale neighborhood $U$ of $x$ in $f^{-1}(V)$
+\begin{equation*}
+\vcenter{
+\xymatrix@C=1.5cm@R=1.25cm{
+U \ar[rd]_{f'_V} \ar[r]^{j} & f^{-1}(V)   \ar[r] \ar[d]^{f_V}& X\ar[d]^{f}\\
+                                             &     V           \ar[r]  & S
+}}\tag{2.14.1}
+\end{equation*}\etiquette[2.14.1]{XVIII.eq2.14.1}%
+such\pageoriginale that the morphism
+\eqhyperrefext[XVII][XVII.eq6.2.7.4]{6.2.7.4}
+$$
+R^{i}f'_{V!}\ZZ/n\longrightarrow R^{i}f_{V!}\ZZ/n
+$$
+is zero for $i<2d$, and that the morphism
+$$
+\Tr_{f'_{V}}:R^{2d}f'_{V!}\ZZ/n(d)\longrightarrow \ZZ/n
+$$
+is an isomorphism.
+\end{enonce*}
+
+Let us first prove the
+
+\begin{enonce*}{Lemma 2.14.2}\etiquette[2.14.2]{XVIII.lem2.14.2}
+Let $\mathcal{A}$ be an abelian category, $k$ an integer $\geq 0$,
+$(K_{i})_{0\leq i\leq 2k}$ objects of $D^{b}(\mathcal{A})$ such that
+$H^{p}(K_{i})=0$ for $p\not\in [0,k]$, $f_{i}:K_{i}\rightarrow
+K_{i+i}$ $(0\leq i\leq 2k-1)$ morphisms and $f$ their composite. If % source misprint: K_{i+i} for K_{i+1}, as printed
+$H^{p}(f_{i})=0$ for $p<k$, then there exists in $D^{b}(\mathcal{A})$
+a morphism $\varphi$ from the complex $H^{k}(K_{0})[-k]$, reduced to
+$H^{k}(K_{0})$ placed in degree $k$, to $K_{2k}$, which makes
+the following diagram commutative
+$$
+\xymatrix{
+K_{0}  \ar[d]\ar[r]^{f} & K_{2k}\\
+\sigma_{\geq k}(K_{0})  \ar@{=}[r] & H^{k}(K_{0})[-k] \ar[u]_{\varphi}.
+}
+$$
+\end{enonce*}
+
+The lemma is trivial for $k=0$. Let us prove it by induction on
+$k$. The induction hypothesis applied to the complexes $\sigma_{\geq
+1}(K_{i})[1]$ provides the existence of a morphism
+$\varphi':H^{k}(K_{0})[-k]\rightarrow \sigma_{\geq 1}K_{2k-2}$ which
+makes the following diagram commutative, where $f'=f_{2k-3}\ldots f_{0}$:
+$$
+\xymatrix{
+K_{0}  \ar[d]\ar[r]^{f'} & \sigma_{\geq 1}K_{2k-2}            \\
+\sigma_{\geq k}(K_{0})  \ar@{=}[r] & H^{k}(K_{0})[-k]. \ar[u]_{\varphi'}
+}
+$$
+
+For every complex $L$, the distinguished triangle
+$$
+\xymatrix{
+                            &\sigma_{\geq 1}(L)\ar[ld]_{+1}  &       \\
+  \sigma_{\leq 0}(L) \ar[rr] &                    & L\ar[lu]
+}
+$$
+provides,\pageoriginale for every complex $M$, an exact sequence
+$$
+\ldots\rightarrow \Hom(M,\sigma_{\leq 0}(L))\rightarrow \Hom
+(M,L)\rightarrow \Hom (M,\sigma_{\geq
+1}L)\xrightarrow{j}\Ext^{1}(M,\sigma_{\leq 0}L){\quoi}.
+$$
+
+In particular, one has a diagram
+$${\def\objectstyle{\scriptscriptstyle}
+\xymatrix@C=0.4cm{
+\Hom(\sigma_{\geq k}K_{0}, \sigma_{\leq 0} K_{2k-2})\ar[r] \ar[d]&
+\overset{\text{\ding{176}}}{\underset{\phantom{\text{\ding{176}}}}
+{\Hom}}(\sigma_{\geq k}K_{0},
+    K_{2k-2}) \ar[r]\ar[d] &
+\overset{\text{\ding{174}}}{\underset{\phantom{\text{\ding{174}}}}
+{\Hom}}(\sigma_{\geq
+      k}K_{0}, \sigma_{\geq 1} K_{2k-2})\ar[r] \ar[d]&
+\overset{\text{\ding{175}}}{\underset{\phantom{\text{\ding{175}}}}
+{\Ext}^1}(\sigma_{\geq
+      k}K_{0}, \sigma_{\leq 0} K_{2k-2})\ar[d]\\
+\overset{\text{\ding{178}}}{\underset{\phantom{\text{\ding{178}}}}
+{\Hom}}(K_0,\sigma_{\leq 0} K_{2k-2})\ar[r] &
+\overset{\text{\ding{172}}}{\underset{\phantom{\text{\ding{172}}}}
+{\Hom}}(K_0,K_{2k-2}) \ar[r] &
+\overset{\text{\ding{173}\ding{177}}}{\underset{\phantom{\text{\ding{173}\ding{177}}}}
+{\Hom}}(K_0, \sigma_{\geq
+  1}K_{2k-2})\ar[r]& \Ext^{1}(K_0, \sigma_{\leq 0} K_{2k-2})
+}}\leqno{(2.14.3)}\etiquette[2.14.3]{XVIII.eq2.14.3}
+$$
+which maps to the analogous diagrams relative to $K_{2k-1}$ and
+$K_{2k}$. By hypothesis, the morphism $f'$ in \ding{172} has an image
+in \ding{173} which lifts to \ding{174}. The obstruction
+\ding{175} to lifting the element \ding{174} to \ding{176}
+has zero image in the diagram \eqhyperref[XVIII.eq2.14.3]{2.14.3} relative to
+$K_{2k-1}$. In this new diagram, \ding{174} therefore lifts to
+\ding{176}, and the difference between \ding{172} and the image of
+\ding{176} has zero image in \ding{177}, hence is the image of an
+element \ding{178}. This element \ding{178} has zero image in
+the diagram 2.12.3 relative to $K_{2k}$; in this new diagram, % source misprint: 2.12.3 for 2.14.3, as printed
+$f$ is therefore the image of \ding{176}, and this solves the problem posed.
+
+Let us prove that, for a given value of $d$, statement
+\hyperref[XVIII.thm2.14]{2.14} implies the
+
+\begin{enonce*}{Corollary 2.14.4}\etiquette[2.14.4]{XVIII.cor2.14.4}
+Under the hypotheses of \hyperref[XVIII.thm2.14]{2.14}, there exists a diagram
+\eqhyperref[XVIII.eq2.14.1]{2.14.1} such
+that the morphism \emph{\hyperrefext[XVII][XVII.subsubsec6.2.4]{6.2.4}}, in
+$D^{b}(V,\sheaf{\ZZ}/n)$ admits a factorization
+$$
+\xymatrix@C=.75cm@R=1cm{
+Rf'_{V!}\sheaf{\ZZ}/n(d)  \ar[rr] \ar[rd]_{t}&  & Rf_{V!}\sheaf{\ZZ}/n(d)\\
+                          &\sheaf{\ZZ}/n[-2d], \ar[ru]_{\varphi}
+}
+$$
+where $t$ is the arrow
+$$
+t:Rf'_{V!}\ZZ/n(d)\rightarrow \sigma_{\geq
+2d}Rf'_{V}\ZZ/n(d)=H^{2d}(Rf'_{V}\ZZ/n(d))[-2d]\xrightarrow{\Tr}\sheaf{\ZZ}/n[-2d]{\quoi}. % source misprint: Rf'_{V} for Rf'_{V!} (twice), as printed
+$$
+\end{enonce*}
+
+Set\pageoriginale $f'_{0}=f$ and let us construct, by induction, $4d$
+diagrams \eqhyperref[XVIII.eq2.14.1]{2.14.1}
+$$
+\xymatrix@C=2cm@R=1.5cm{
+U^{'}_{i+1} \ar[r]\ar[rd]_{f'_{i+1}}& f'^{-1}_{i}(V'_{i+1}) \ar[d]\ar[r]& U'_i \ar[d]^{f'_{i}}\\
+            & V'_{i+1}  \ar[r]            & V'_i
+}
+$$
+satisfying \hyperref[XVIII.thm2.14]{2.14}. Set $V=V'_{4d}$ and
+$U_{i}=\fprod{U'_{i}}{V}{V'_{i}}$. One obtains a diagram
+$$
+\xymatrix@R=1.5cm@C=1cm{
+U_{4d}\ar[r] \ar[rrrd]^{f_{4d}}& \cdots \ar[r]& U_1 \ar[r]\ar[rd]^{f_1}& U_0\ar[r]\ar[d]^{f_0} & X \ar[d]^{f}\\
+            &              &           & V \ar@{-}[r]  & S ,
+}
+$$
+with $U_{0}=f^{-1}(V)$, such that the arrows
+$$
+R^{i}f_{k+1!}\ZZ/n(d)\longrightarrow R^{i}f_{k!}\ZZ/n(d)
+$$
+are zero (for $i<2d$) and that the arrow
+$$
+\Tr:R^{2d}f_{4d!}\sheaf{\ZZ}/n(d)\longrightarrow \sheaf{\ZZ}/n
+$$
+is an isomorphism. By \hyperref[XVIII.lem2.14.2]{2.14.2}, the corollary
+holds for $U=U_{4d}$.
+
+We are now ready
+to prove \hyperref[XVIII.thm2.14]{2.14} by induction on
+$d$. The case $d=0$ is trivial and the case $d=1$ is none other than
+\hyperref[XVIII.lemfond1.6.9]{1.6.9}. Suppose therefore $d\geq 2$.
+
+The problem being local in nature on $X$ and $S$, one may assume
+that $f$ admits a factorization $f=gh$, with $g$ and $h$ smooth
+compactifiable, purely of dimension $d'$ and $d''$, and that $d'$,
+$d''<d=d'+d''$. Let us apply \hyperref[XVIII.cor2.14.4]{2.14.4} to $g$ and to the
+morphisms deduced from
+$h$ by base change, so as to obtain a diagram
+$$
+\xymatrix@C=2.2cm@R=1.5cm{
+  U  \ar[r]^{u} \ar[rd]^{h'_0} & f^{-1}W \ar[d]^{h_0}       \ar[r] & X \ar[d]^{h} \\
+V  \ar[r]^{v} \ar[rd]^{g'_0} & g^{-1}W \ar[r] \ar[d]^{g_0}       & Y \ar[d]^{g}\\
+               &    W   \ar[r]               & S,
+}
+$$
+such\pageoriginale that the morphisms (XVII 6.2.7.3) admit
+factorizations
+\begin{align*}
+ Rh'_{0!}\ZZ/n(d'') & \xrightarrow{\Tr}
+\ZZ/n[-2d'']\xrightarrow{\varphi} Rh_{0!}\ZZ/n(d'')\\
+Rg'_{0!}\ZZ/n(d') & \xrightarrow{\Tr}\ZZ/n[-2d']\xrightarrow{\Psi} Rg_{0!}\ZZ/n(d')
+\end{align*}
+and that $\Tr_{h'_0}$ and $\Tr_{g'_0}$ are isomorphisms.
+
+Let $h_{1}$ and $h'_{1}$ be the morphisms deduced from $h_{0}$ and $h'_0$
+by the base change $V$, and let $f'=g'_{0}h'_{1}$,
+$f_{W}=g_{0}h_{0}$.
+
+The following diagram is commutative:
+$$
+\xymatrix{
+  Rf'\ZZ/n(d) \ar[rr]\ar@{=}[d] & & Rf_{W!}\ZZ/n(d) \ar@{=}[d]\\% source misprint: Rf' for Rf'_{!} here and Rh'_1 for Rh'_{1!} on the next row, as printed
+Rg'_{0!} Rh'_1\ZZ/n(d) \ar[r]& Rg_{0!} Rh'_{0!}\ZZ/n(d) \ar[r]& Rg_{0!}
+Rh_{0!}\ZZ/n(d),
+}
+$$
+as is the diagram
+$$
+\xymatrix@C=2.1cm@R=1cm{
+  Rg'_{0!} Rh'_{1!} \ZZ/n(d)   \ar@{=}[d] \ar@<-5ex>@/_2pc/[ddd]& &\\
+Rg'_{0!} v^{\ast} Rh'_{0!} \ZZ/n(d)
+ \ar[dd] \ar[r]_{Rg'_{0!}v^{\ast}(t)(d')}&
+Rg'_{0!}\ZZ/n(d')[-2d''] \ar[d]^{t[-2d'']}& \\
+   & \ZZ/n[-2d] \ar[d]^{\Psi[-2d'']}\\
+Rg_{0!} Rh'_{0!} \ZZ/n(d) \ar[r]_{Rg_{0!}(t)(d')} \ar@/_2.2pc/[rr]& Rg_{0!}\ZZ/n(d')[-2d''] \ar[r]_{Rg_{0!}(\varphi)(d')}& Rg_{0!}Rh_{0!}\ZZ/n(d)
+}
+$$
+For\pageoriginale the diagram
+$$
+\xymatrix@C=1.5cm@R=1.25cm{
+U_1 \ar[r]\ar[rd]^{f'} & f^{-1}W \ar[r]\ar[d]^{f_W}& X\ar[d]^{f}\\
+                       &  W \ar@{-}[r]     & S,
+}
+$$
+the canonical arrow from $Rf'_{!}\ZZ/n(d)$ to
+$Rf_{W}\ZZ/n(d)$ therefore factors through $\ZZ/n[-2d]$; the % source misprint: Rf_{W} for Rf_{W!}, as printed
+arrows from $R^{i}f'_{!}\ZZ/n(d)$ to
+$R^{i}f_{W}\ZZ/n(d)$ are therefore zero for $i<2d$. Finally, % source misprint: R^{i}f_{W} for R^{i}f_{W!}, as printed
+$\Tr_{f'}$ is an isomorphism as the composite of the isomorphisms
+$\Tr_{g'_{0}}$ and $R^{2d'}g'_{0!}\Tr_{h'_{1}}$.
+
+This completes the proof of \hyperref[XVIII.thm2.14]{2.14}.
+
+\section{The global duality theorem}\etiquette[3]{XVIII.sec3}\pageoriginale

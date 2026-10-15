@@ -1,0 +1,660 @@
+\subsection{Inverse images of induced topoi}\etiquette[5.10]{IV.subsec5.10}
+
+Let
+$$
+f:E'\rightarrow E
+$$
+be a morphism of $𝒰$-topoi, $X$ an object of $E$, and
+$X'=f^{\ast}(X)$ its inverse image in $E$. % source misprint: "dans $E$" for "dans $E'$"
+We shall then define
+a diagram of morphisms of topoi
+\[\vcenter{
+\xymatrix@C=2.5cm@R=1.5cm{
+E_{/X}  \ar[d]_{j_X} & E'_{/X'} \ar[l]_{f_{/X}} \ar[d]^{j_{X'}} \\
+E      &  E'\ar[l]_{f}\quad , }}\leqno{(5.10.1)}
+\]\etiquette[5.10.1]{IV.eq5.10.1}
+where\pageoriginale $j_X$ and $j_{X'}$ are the localization
+morphisms (\hyperref[IV.subsec5.2]{5.2}), and where $f_{/X}$ is defined
+below, a diagram which will be commutative up to canonical
+isomorphism. We shall define $f_{/X}$ here by means of the inverse
+image functor
+\begin{equation*}
+(f_{/X})^{\ast}:E_{/X}\longrightarrow E'_{/X'}{\quoi},\tag{5.10.2}
+\end{equation*}\etiquette[5.10.2]{IV.eq5.10.2}
+for which we shall simply take the functor ``induced''
+by $f^{\ast}$, in an obvious sense. Since the inclusion
+functors $j_{X!}:E_{/X}\rightarrow E$ and
+$j_{X'!}:E_{/X}\rightarrow E$ % source misprint: $j_{X'!}:E_{/X}\rightarrow E$ for $j_{X'!}:E'_{/X'}\rightarrow E'$
+commute with $𝒰$-inductive
+limits and with fibered products, and since they are conservative, it
+follows at once that the functor $(f_{/X})^{\ast}$ commutes with
+$𝒰$-inductive limits and with fibered products just like
+the functor $f^{\ast}$ which induces it; since moreover $(f_{/X})^{\ast}$
+obviously transforms the final object $X$ into the final object $X'$, it
+is left exact, hence is associated with a morphism of topoi
+\begin{equation*}
+f_{/X}:E'_{/X'}\longrightarrow E_{/X}{\quoi},\tag{5.10.3}
+\end{equation*}\etiquette[5.10.3]{IV.eq5.10.3}
+defined up to unique isomorphism (\hyperref[IV.subsubsec3.1.1]{3.1.1}).
+On the other hand, the diagram deduced from \eqhyperref[IV.eq5.10.1]{5.10.1} by passing
+to the inverse image functors is commutative (up to
+canonical isomorphism) by construction and thanks to the fact that $f^{\ast}$
+commutes with the products $X\times Y$, hence \eqhyperref[IV.eq5.10.1]{5.10.1} itself is
+commutative, up to a unique isomorphism inducing
+the canonical isomorphism on the inverse image functors of the
+two composites $f\circ j_{X'}$ and $j_X\circ f_{/X}$ (3.2.1).
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[5.10.4]{IV.subsubsec5.10.4}
+When $f:E'\rightarrow E$ is associated with a continuous
+map $Y'\rightarrow Y$ of topological spaces
+(\hyperref[IV.subsec4.1]{4.1}), so that $X$ is identified with an
+étalé space over $Y$, and $X'$ with the fibered product
+$\fprod{X}{Y'}{Y}$, then, identifying the induced topoi
+$\Top(Y)_{/X}$ and $\Top(Y')_{/X'}$ with $\Top(X)$ and $\Top(X')$
+respectively (\hyperref[IV.subsec5.7]{5.7}), one observes that the morphism
+$f_{/X}$ just constructed\pageoriginale is (up to
+unique isomorphism) the morphism $\Top(X')\rightarrow
+\Top(Y')$ deduced from the canonical continuous map
+$X'\rightarrow Y'$. % source misprint: Top(X')->Top(Y') and X'->Y' for Top(X')->Top(X) and X'->X
+One can therefore say, in the light of this
+example, that the topos $E'_{/X'}$ plays the role of a fibered product
+of $E_{/X}$ and $E'$ over $E$. This intuition is made precise by
+means of the following result:
+
+\begin{enonce*}{Proposition 5.11}\etiquette[5.11]{IV.prop5.11}
+With the notations of $\hyperref[IV.subsec5.10]{5.10}$, the diagram
+$\eqhyperref[IV.eq5.10.1]{5.10.1}$, endowed with the compatibility isomorphism
+$\alpha:f\circ j_{X'}\rightarrow j_X\circ f_{/X}$, is ``$2$-cartesian''; precisely, for every
+$𝒰$-topos $F$, if one associates with every morphism of topoi
+$g:F\rightarrow E'_{/X'}$ the triple $(f_{/X}\circ g, j_{X'}\circ g,
+\alpha\ast g)=(g_1, g_2,\beta)$, where $g_1:F\rightarrow E_{/X}$ and
+$g_2:F\rightarrow E'$ are morphisms of topoi, and
+$\beta:j_X\circ g_1\rightarrow f\circ g_2$ is an isomorphism of
+morphisms of topoi from $F$ to $E$, one obtains an equivalence of
+categories of $\Hhomtop(F,E'_{/X})$ % source misprint: E'_{/X} for E'_{/X'}
+with the category
+$\Hhomtop(F,E_{/X})\times^{2}_{\Hhomtop(F,E)}\Hhomtop(F,E')$ of
+all triples $(g_1,g_2,\beta)$ as above.
+\end{enonce*}
+
+(NB. We have put a 2 above the sign of the cartesian product in order to
+recall that it is not an ordinary fibered product of
+categories, but a ``2-fibered product'', in the sense
+made explicit in the statement.)
+
+To prove \hyperref[IV.prop5.11]{5.11}, one makes the morphisms of topoi explicit
+by means of the associated inverse image functors. For this we shall
+need auxiliary results, given in
+\hyperref[IV.subsubsec5.11.1]{5.11.1} to \hyperref[IV.prop5.12]{5.12} below.
+
+\setcounter{subsection}{11} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[5.11.1]{IV.subsubsec5.11.1}
+Let us consider, in general, the situation where one is given
+two categories $E$, $E'$, an object $X$ of $E$ which one assumes
+quarrable, \ie such that the functor
+$$
+j:A\longmapsto A\times X:E\longrightarrow E_{/X}
+$$
+is\pageoriginale defined, and finally a left exact functor
+\begin{equation*}
+\varphi:E_{/X}\longrightarrow E'{\quoi}.\tag{$\ast$}
+\end{equation*}
+Since $E_{/X}$ has a final object, namely $(X,\id_X)=X$, the
+same therefore holds for $E'$, which admits the final object
+$$
+e'\simeq \varphi(X){\quoi}.
+$$
+Supposing the final object $e'$ of $E'$ chosen, we shall associate with every $\varphi$
+as above a pair
+\begin{equation*}
+(\Psi,u),\mbox{ with } \Psi=\varphi\circ j:E\rightarrow E',\mbox{ and
+} u\in \Hom(e',\Psi(X)){\quoi}.\tag{${\ast}{\ast}$}
+\end{equation*}
+To define $u$, one notes that
+$$
+\Psi(X)=X\times X % source misprint: \Psi(X) for j(X)
+$$
+has a canonical section $\delta_X$ over the final object $X$ of
+$E_{/X}$, namely the diagonal section, and one defines
+$$
+u=\varphi(\delta_X):\varphi(X)=e'\longrightarrow \varphi(X\times
+X)=\Psi(X){\quoi}.
+$$
+I say that knowing the pair $({\ast}{\ast})$ allows one to
+reconstruct the functor $\varphi$ of $(\ast)$ up to unique isomorphism.
+For this, for every object
+$$
+p:X'\longrightarrow X
+$$
+of $E_{/X}$, consider the following cartesian diagram of
+$E_{/X}$:
+\[
+\xymatrix@C=1cm@R=1.5cm{
+X' \ar[d] \ar[r] & **[r]j(X') = X'\times X \ar[d]^{j(p)}\\
+X  \ar[r]^{\delta_X}& **[r]j(X) = X \times X   &, }
+\]
+where the first horizontal arrow is the graph morphism
+$\Gamma_p=(\id_X,p)$. % source misprint: \id_X for \id_{X'}
+Applying the left exact functor
+$\varphi$ to this diagram, and using the definition of $\Psi$
+as $\varphi\circ j$, one finds a cartesian diagram
+\[
+\xymatrix@C=2.25cm@R=1.25cm{
+\varphi(X',p) \ar[d] \ar[r]& \Psi (X') \ar[d]^{\Psi(p)}\\
+e'  \ar[r]          & \Psi (X) \quad , }
+\]
+in\pageoriginale other words one finds a canonical isomorphism
+\begin{equation*}
+\varphi(X',p)\simeq
+\fprod{\Psi(X')}{e'}{\Psi(X)}{\quoi}\tag{5.11.1.1}
+\end{equation*}\etiquette[5.11.1.1]{IV.eq5.11.1.1}
+One observes at once that it is functorial in the object $(X',p)$ of
+$E_{/X}$, which makes explicit how one reconstructs up to isomorphism
+the functor $\varphi:E_{/X}\rightarrow E'$ by means of the pair
+$(\Psi,u)$ of $({\ast}{\ast})$. Let us note moreover that the functor
+$\Psi$ is left exact; more generally, $\Psi$ commutes with every
+type of projective limits with which $\varphi$ commutes, since $j$
+commutes with projective limits.
+
+Conversely, supposing now that in $E$ and $E'$ finite projective
+limits are representable, and starting from a pair
+$$
+(\Psi,u),\Psi:E\longrightarrow E', u\in \Hom(e',\Psi(X)){\quoi},
+$$
+where the functor $\Psi$ is left exact, one defines by the
+formula \eqhyperref[IV.eq5.11.1.1]{5.11.1.1} a functor $\varphi:E_{/X}\rightarrow E'$.
+One checks at once that this functor is left exact, and more
+generally that it commutes with every type of projective limits
+representable in $E$ with which $\Psi$ commutes. This follows
+at once from the cartesian diagram
+\[
+\xymatrix@C=2.5cm@R=1cm{ \displaystyle{\varprojlim^{E}_{I} X'_i}
+\ar[d] &
+\displaystyle{\varprojlim^{E_{/X}}_{I} X'_i} \ar[d] \ar[l]\\
+\displaystyle{\varprojlim^{E}_{I} X} & X \ar[l]_{\delta} }
+\]
+relating\pageoriginale the projective limits computed in $E$
+or in $E_{/X}$ (where $\delta$ denotes the diagonal morphism into
+the projective limit of the constant functor with value $X$), by
+applying to it the functor $\Psi$, whence a cartesian diagram in
+$E'$, and by composing the latter with the cartesian square
+deduced from $\Psi(X)\leftarrow e'$, which brings out a composite
+cartesian square expressing the compatibility of $\varphi$
+with the projective limit under consideration.
+
+One reconstructs the pair $(\Psi,u)$ up to isomorphism by means of
+$\varphi$, by noting that one has a canonical isomorphism
+\begin{equation*}
+\Psi(X')=\varphi(j(X')){\quoi},\tag{5.11.1.2}
+\end{equation*}\etiquette[5.11.1.2]{IV.eq5.11.1.2}
+deduced from \eqhyperref[IV.eq5.11.1.1]{5.11.1.1} by replacing $(X',p)$ there by
+$j(X')=(X'\times X, \pr_2)$, and noting that $\Psi(X'\times X)\simeq
+\Psi(X')\times \Psi(X)$. The preceding isomorphism is manifestly
+functorial in $X'$, \ie it gives an isomorphism
+$$
+\Psi\simeq \varphi\circ j{\quoi},
+$$
+and one checks in the same way that by means of this isomorphism,
+$u:e'\rightarrow \Psi(X)$ is identified with $\varphi(\delta_X)$. We have
+thus obtained the essential part of the
+
+\begin{enonce*}{Lemma 5.11.2}\etiquette[5.11.2]{IV.lem5.11.2}
+Let $E$ and $E'$ be two categories in which finite projective limits
+are representable, $X$ an object of $E$, $\Ssex(E,E')$ the
+category of left exact functors $\Psi$ from $E$ to $E'$, and
+$\Ssex(E_{/X},E')$ the analogous category of left exact
+functors $\varphi$ from $E_{/X}$ to $E'$. One then has an equivalence
+between the category $\Ssex(E_{/X},E')$ and the category
+$\Ssex(E,E')_{/\Gamma}$ of pairs $(\Psi,u)$, with $\Psi\in \ob
+\Ssex(E,E')$ and $u:e'\rightarrow \Psi(X)$ (where $e'$ is the final
+object of $E'$), whose definition is made explicit in
+$\hyperref[IV.subsubsec5.11.1]{5.11.1}$, as is that of a quasi-inverse
+functor. If $\varphi$ and $(\Psi,u)$ correspond to each other, then
+$\varphi$ commutes with a given type of projective limits
+if\pageoriginale and only if the same holds for $\Psi$. If in
+$E$ and $E'$ the base change functors commute with a given
+type of inductive limits, then for $\varphi$ to commute
+with the inductive limits of that type, it is necessary and sufficient that
+the same hold for $\Psi$.
+\end{enonce*}
+
+We leave to the reader the task of making explicit the structure of
+category on $\Ssex(E,E')_{/\Gamma}$ corresponding to the pairs
+$(\Psi,u)$. Defining the functor $\Gamma:\Ssex(E,E')\rightarrow
+(\Ens)$ by $\Gamma(\Psi)=\Hom(e',\Psi(X))$, one can interpret
+$u$ in the pair $(\psi,u)$ % source misprint: \psi for \Psi
+as an element of $\Gamma(\Psi)$,
+\ie a homomorphism $\Psi\rightarrow \Gamma$ in the category
+of presheaves on $\Ssex(E,E')^{\circ}$, which justifies the
+notation ${}_{/\Gamma}$ used in the statement of
+\hyperref[IV.subsubsec5.11.1]{5.11.1}. % source misprint: statement of 5.11.1 for 5.11.2
+It remains, in order to prove \hyperref[IV.lem5.11.2]{5.11.2},
+to make explicit in \hyperref[IV.subsubsec5.11.1]{5.11.1} the
+functorial character of the constructions considered for $\varphi$ \resp
+$(\psi,u)$ variable, which is essentially trivial and left % source misprint: \psi for \Psi
+to the reader, and finally to check the assertion concerning the
+properties of commutation with inductive limits, which is
+likewise trivial by means of the explicit formulas
+\eqhyperref[IV.eq5.11.1.1]{5.11.1.1} and \eqhyperref[IV.eq5.11.1.2]{5.11.1.2} relating these functors.
+
+One finds in particular, when $E$ and $E'$ are
+$𝒰$-topoi, and interpreting the morphisms of topoi by
+means of the associated inverse image functors:
+
+\begin{enonce*}{Proposition 5.12}\etiquette[5.12]{IV.prop5.12}
+Let $E$ and $E'$ be two $𝒰$-topoi, $X$ an object of $E$, and
+consider on $\Hhomtop(E',E)$ the contravariant functor
+$$
+\gamma:f\longmapsto
+\Gamma(E',f^{\ast}(X))=\Hom(e',f^{\ast}(X)):\Hhomtop(E',E)^{\circ}\longrightarrow
+(\Ens){\quoi}.
+$$
+One then has an equivalence of categories
+\begin{equation*}
+\Hhomtop(E',E_{/X})\xrightarrow{\approx}\Hhomtop(E',E)_{/\gamma}{\quoi},\tag{5.12.1}
+\end{equation*}\etiquette[5.12.1]{IV.eq5.12.1}
+where\pageoriginale the second member is the full subcategory
+of $\Hhomtop(E',E)^{\widehat{\phantom{,}}}_{/\gamma}$
+formed by the pairs $(f,u)$, with $f\in \Homtop(E',E)$ and $u\in
+\gamma(f)$, \ie $u\in \Gamma(E',f^{\ast}(X))$. This functor is obtained
+by associating with every morphism of topoi $h:E'\rightarrow E_{/X}$ the
+pair $(f,u)$ formed by the composite
+$$
+f=j_X\circ h:E'\rightarrow E_{/X}\rightarrow E{\quoi},
+$$
+and by the morphism
+$$
+u:e'=h^{\ast}(X,\id_X)\longrightarrow
+f^{\ast}(X)=h^{\ast}(j^{\ast}_X(X))=h^{\ast}(X\times X)
+$$
+deduced from the diagonal morphism $\delta_X:X\rightarrow X\times X$ by
+applying $h^{\ast}$ to it.
+\end{enonce*}
+
+\setcounter{subsection}{12}
+\subsubsection{}\etiquette[5.12.2]{IV.subsubsec5.12.2}
+Using \hyperref[IV.prop5.12]{5.12}, the proof of \hyperref[IV.prop5.11]{5.11}
+becomes more or less obvious, and essentially reduces
+to this (which will take the place of a ``formal'' proof,
+which would be no more instructive): to give a morphism of topoi
+$g:F\rightarrow E'_{/X'}$ ``amounts to the same'' as to
+give a morphism of topoi $g_2:F\rightarrow E'$ and a section
+$u$ of $g^{\ast}_2(X')$; now
+$g^{\ast}_2(X')=g^{\ast}_2(f^{\ast}(X))=(fg_2)^{\ast}(X)$, hence
+giving $u$ is also equivalent to giving a lifting
+of the morphism of topoi $fg_2:F\rightarrow E$ to a morphism of topoi
+$g_1:F\rightarrow E_{/X}$. This indeed expresses that giving a
+morphism of topoi $g:F\rightarrow E'_{/X'}$ is essentially
+equivalent to giving a triple $(g_1,g_2,\alpha)$ as
+in \hyperref[IV.prop5.11]{5.11}.
+
+\begin{enonce*}[remark]{Remark 5.13}\etiquette[5.13]{IV.rem5.13}
+We shall see (\S 15\nde{This section does not exist. See however [16] proposition 4.47 for
+a general existence statement for fibered products of topoi (noting that all
+geometric morphisms between Grothendieck topoi are bounded).}) that for every diagram
+\[
+\xymatrix@C=2cm@R=1.25cm{
+E_1 \ar[d]&\\
+E   & E_2 \ar[l] }
+\]
+of\pageoriginale topoi, there exists a 2-fibered product in the sense of the
+2-category ($𝒱$-$𝒰$-$\Top$) of $𝒰$-topoi
+$\in 𝒱$ (not depending, up to equivalence, on the
+choice of a universe $𝒱$ such that $𝒰\in𝒱$).
+For natural examples of ``fibered products of topoi'' other than \hyperref[IV.prop5.11]{5.11}, see the last chapter of the book of
+\textsc{Giraud} [3].
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 5.14}\etiquette[5.14]{IV.exer5.14}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $F$, $G$ be two topoi over a topos $E$. Define
+the category $\Hhomtop_E(F,G)$ of pairs $(f,\alpha)$, where
+$f:F\rightarrow G$ is a morphism of topoi and $\alpha:p\rightarrow
+q\circ f$ is an isomorphism of morphisms of topoi from $E$ to $G$ % source misprint: "de $E$ dans $G$" for "de $F$ dans $E$"
+($p:F\rightarrow E$ and $q:G\rightarrow E$ being the structural
+morphisms of topoi). Define pairing functors
+$\Hhomtop_E(F,G)\times \Hhomtop_E(G,H)\rightarrow \Hhomtop_E(F,H)$,
+and associativity isomorphisms.
+
+\item Let $X$ and $Y$ be two objects of a topos $E$. Define a
+natural functor from the discrete category defined by
+the set $\Hom(X,Y)$ into the category
+$\Hhomtop_E(E_{/X},E_{/Y})$. Compatibility with the compositions
+of morphisms in $E$ and the pairings considered in a).
+
+\item Prove that the functor considered in b) is an equivalence
+of categories. In particular, an object $X$ of a topos $E$ can be
+reconstructed up to unique isomorphism when one knows ``up to
+$E$-equivalence'' the induced topos $E_{/X}$ as a topos
+\emph{over $E$.}~\footnote[1]{Result due to P.
+\textsc{Deligne}. The case where $E$ is the punctual topos had been
+treated earlier by Mme \textsc{Hakim}.}
+\end{enumerate}
+\end{enonce*}
+
+\section{Points of a topos and fiber functors}\etiquette[6]{IV.sec6}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[6.0]{IV.subsec6.0}
+Let $P$ be the standard $𝒰$-\emph{punctual topos}
+(\hyperref[IV.subsec2.2]{2.2})
+$$
+P=(𝒰\text{-}\Ens){\quoi}.
+$$
+Given the rather different intuition attached on the one hand to the
+symbol\pageoriginale $P$, representing a geometric object of the
+nature of a point, and on the other hand to $(𝒰\text{-}\Ens)$,
+representing a ``big category'', which one will interpret as ``the category of sheaves on $P$'', it is appropriate, according to the
+context, to use the one or the other symbol exclusively, although
+from the strictly logical point of view they designate one and the same object.
+
+\begin{enonce*}{Definition 6.1}\etiquette[6.1]{IV.def6.1}
+Let $E$ be a $𝒰$-topos. One calls point of $E$ any
+morphism of topoi $P\rightarrow E$ from the punctual topos
+$P(\hyperref[IV.subsec6.0]{6.0})$ to $E$. One calls category of points
+of $E$, and one denotes by $\Ppoints(E)$ or $\sheaf{\Pt}(E)$, the category
+$\Hhomtop(P,E)$ $(\hyperref[IV.subsec3.2]{3.2})$. If $p:P\rightarrow E$ is a
+point of $E$, associated with the inverse image functor
+$p^{\ast}:E\rightarrow (𝒰\text{-}\Ens)$, and if $F$ is an
+object of $E$, the set $p^{\ast}(F)$ is called the fiber of $E$ at % source misprint: "fibre de $E$" for "fibre de $F$"
+$p$, and is denoted by $F_p$.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[6.1.1]{IV.subsubsec6.1.1}
+Of course, when $F$ is a group (\resp ring,
+\resp\ldots) object of $E$, its fiber $F_p$ at $p$ is a group (\resp a
+ring, \resp\ldots) (\hyperref[IV.subsubsec3.1.2]{3.1.2}).
+
+\setcounter{subsubsection}{1}
+
+\subsubsection{}\etiquette[6.1.2]{IV.subsubsec6.1.2}
+By virtue of 3.2.1, the category of points of $E$ is
+equivalent, via the functor $p\mapsto p^{\ast}$, to the
+category \emph{opposite} to that of the functors
+$$
+\varphi:E\longrightarrow (𝒰\text{-}\Ens)
+$$
+which commute with $𝒰$-inductive limits and which are left
+exact. It therefore amounts essentially to the same to give
+a point of $E$, or such a functor $\varphi$.
+
+\begin{enonce*}{Definition 6.2}\etiquette[6.2]{IV.def6.2}
+One calls fiber functor of the $𝒰$-topos $E$ any functor
+$\varphi:E\rightarrow (𝒰\text{-}\Ens)$ which commutes with
+$𝒰$-inductive limits and which is left exact. One
+calls category of fiber functors on $E$, and one denotes by
+$\Ffib(E)$, the\pageoriginale full subcategory of
+$\Hhom(E,(𝒰\text{-}\Ens))$ formed by the fiber functors on
+$E$.
+\end{enonce*}
+
+\setcounter{subsection}{2}
+\subsubsection{}\etiquette[6.2.1]{IV.subsubsec6.2.1}
+By virtue of \hyperref[IV.subsubsec6.1.2]{6.1.2}, the category $\Ffib(E)$ of
+fiber functors on $E$ is therefore equivalent to
+the \emph{opposite} of the category $\Ppoint(E)$ of points of $E$,
+via the functor $p\mapsto p^{\ast}$ from the latter to the
+former:
+\begin{equation*}
+\Ppoint(E)\xrightarrow{\approx}\Ffib(E)^{\circ}{\quoi}.
+\tag{6.2.1.1}
+\end{equation*}\etiquette[6.2.1.1]{IV.eq6.2.1.1}
+
+For a functor
+$$
+\varphi:E\longrightarrow (𝒰\text{-}\Ens)
+$$
+to be a fiber functor, it is necessary and sufficient that it be the fiber
+functor $F\mapsto F_p$ associated with a point $p$ of $E$
+(\hyperref[IV.def6.1]{6.1}). In other words, the functor \eqhyperref[IV.eq6.2.1.1]{6.2.1.1}
+is surjective. Let us also point out that a functor $\varphi$ is a
+fiber functor if and only if it is left exact and it
+transforms covering families into surjective families
+(\hyperref[IV.cor1.7]{1.7}). This last condition can also be expressed by
+saying that $\varphi$ commutes with $𝒰$-sums and transforms
+epimorphisms into epimorphisms.
+
+\subsection{}\etiquette[6.3]{IV.subsec6.3}
+Let $C\in 𝒰$ be a site. One calls \emph{point of the site} $C$
+any point of the topos $C^{\sim}$, and \emph{category of points of the
+site} $C$ the category
+$$
+\Ppoint(C)=\Ppoint(C^{\sim}){\quoi}.
+$$
+Consider on the other hand the functor
+\begin{equation*}
+\varphi\longrightarrow \varphi|
+C=\varphi\circ\epsilon_C:\Ffib(C^{\sim})\longrightarrow
+\Hhom(C,(𝒰\text{-}\Ens)){\quoi},\tag{6.3.1}
+\end{equation*}\etiquette[6.3.1]{IV.eq6.3.1}
+which is fully faithful and whose essential image is the
+full subcategory
+$\Mmorsite((𝒰\text{-}\Ens),C)^{\circ}$ (\hyperref[IV.prop4.9.4]{4.9.4}),
+which we shall also denote by $\Ffib(C)$. A functor
+$$
+\Psi:C\longrightarrow (𝒰\text{-}\Ens)
+$$
+is\pageoriginale called a \emph{fiber functor on the site} $C$
+if it is in the essential image of \eqhyperref[IV.eq6.3.1]{6.3.1}, which we have just
+made explicit. Such a functor is therefore \emph{continuous} (a fortiori
+(III 1.6), it transforms covering families into covering families,
+\ie into surjective families), and it is left exact. When in
+$C$ finite projective limits are representable, (a condition
+satisfied in almost all the cases met with in practice)
+the preceding properties \emph{characterize} the fiber functors
+on $C$, which are then the functors
+$\Psi:C\rightarrow(𝒰\text{-}\Ens)$ which are left exact
+and which transform covering families into surjective families
+(\hyperref[IV.prop4.9.4]{4.9.4}).
+
+One will remember that the functor $\varphi\rightarrow \varphi| C$ is an
+equivalence of categories
+$$
+\Ffib(C^{\sim})\xrightarrow{\approx}\Ffib(C){\quoi},
+$$
+so that \emph{it amounts essentially to the same to give a
+fiber functor on the topos $C^{\sim}$} (or again a point of this
+topos), \emph{or a fiber functor on the site $C$.} Given a
+fiber functor $\Psi$ on $C$, coming therefore up to isomorphism
+from a fiber functor $\varphi$ on $C^{\sim}$, one reconstructs the
+latter by means of $\Psi$, up to canonical isomorphism, by the
+formula
+\begin{equation*}
+\varphi(F)\simeq \varinjlim_{C_{/F}}\Psi (X){\quoi},\tag{6.3.2}
+\end{equation*}\etiquette[6.3.2]{IV.eq6.3.2}
+where $C_{/F}$ is the category of objects $X$ of $C$ endowed with a
+morphism $X\rightarrow F$ (in $\widehat{C}$), \ie with an element of
+$F(X)$. Formula \eqhyperref[IV.eq6.3.2]{6.3.2} is an immediate consequence of the
+fact that $\varphi$ commutes with inductive limits and that one has a
+canonical isomorphism functorial in $F$ (\hyperrefext[II][II.cor4.1.1]{4.1.1}):
+$$
+F\simeq \varinjlim_{C_{/F}}\epsilon_C(X){\quoi}.
+$$
+More\pageoriginale generally, when $G$ is a presheaf on
+$C$, one has a canonical isomorphism functorial in $G$:
+\begin{equation*}
+\varphi(\underline{a}G)\simeq
+\varinjlim_{C_{/G}}\Psi(X){\quoi},\tag{6.3.3}
+\end{equation*}\etiquette[6.3.3]{IV.eq6.3.3}
+where $\underline{a}$ $G$ is the sheaf associated with $G$
+(\hyperrefext[II][II.cor4.1.1]{4.1.1}). Indeed, one knows that one has the formula
+$$
+\underline{a}G\simeq \varinjlim_{C_{/G}}\epsilon_C(X){\quoi}.
+$$
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[6.4.0]{IV.subsubsec6.4.0}
+We refer to \hyperrefext[I][I.def6.1]{6.1} for the notion of \emph{conservative family
+of functors}
+$$
+\varphi_i:E\longrightarrow E_i\qquad i\in I{\quoi}.
+$$
+One will note that when $E$ and the $E_i$ are $𝒰$-topoi,
+and the functors $\varphi_i$ are inverse image functors
+$f^{\ast}_i$ associated with morphisms of topoi
+$$
+f_i:E_i\longrightarrow E{\quoi},
+$$
+then all the exactness properties postulated in
+\hyperrefext[I][I.prop6.2]{6.2}, \hyperrefext[I][I.cor6.3]{6.3} and \hyperrefext[I][I.prop6.4]{6.4} are satisfied, provided,
+in \hyperrefext[I][I.prop6.2]{6.2} (v) non-resp., one assumes that $D$ is
+finite. It then amounts to the same that $(f^{\ast}_i)_{i\in I}$ be
+conservative, or conservative for \emph{monomorphisms}
+(\hyperrefext[I][I.def6.1]{6.1}), or conservative for \emph{epimorphisms}, or
+finally that it be \emph{faithful}.
+
+When\pageoriginale the family of functors $f^{\ast}_i$ is
+conservative, one will also sometimes say that \emph{the family of
+morphisms of topoi $(f_i)_{i\in I}$ is conservative}. In
+particular:
+
+\begin{enonce*}{Definition 6.4.1}\etiquette[6.4.1]{IV.def6.4.1}
+Let $E$ be a $𝒰$-topos, $(p_i:P\rightarrow E)_{i\in I}$ a
+family of points of $E$. One says that this family of points is
+conservative if the family of associated fiber functors $F\mapsto
+F_{p_i}$ from $E$ to $(𝒰\text{-}\Ens)$ is conservative
+$(\hyperref[IV.subsubsec6.4.0]{6.4.0})$. One says that the topos $E$ has enough
+points when it admits a conservative family of points (\ie
+when the family of all the points of the topos is conservative).
+\end{enonce*}
+
+\setcounter{subsection}{4} \setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[6.4.2]{IV.subsubsec6.4.2}
+Let us point out that all the $𝒰$-topoi used so far
+have enough points. One can however, ``by doing it on
+purpose'', construct topoi which do not have enough points
+(\hyperref[IV.exer7.2.6]{7.2.6} e) and \hyperref[IV.subsec7.4]{7.4}); one will note that such a
+topos is necessarily non-``empty'' in the geometric sense of
+\hyperref[IV.subsec2.2]{2.2}. A topos admitting enough points admits
+a conservative family of points indexed by an $I\in𝒰$
+(\hyperref[IV.prop6.5]{6.5}). Note however in this connection that if $E$ is a
+$𝒰$-topos, the set of isomorphism classes of points of
+$E$ is not necessarily $𝒰$-small (\hyperref[IV.subsec7.3]{7.3}).
+It is however so in many cases met with in practice.
+Finally, for an interesting existence theorem (due to P. Deligne) of
+enough points, covering all the cases met with in
+algebraic geometry, see \hyperrefext[VI][VI.sec9]{9}.
+
+\subsubsection{}\etiquette[6.4.3]{IV.subsubsec6.4.3}
+When $(p_i)_{i\in I}$ is a conservative family of points of the
+topos $E$, one can apply the remarks of \hyperrefext[I][I.prop6.2]{6.2}, which
+imply in particular that two arrows $u$, $v:F\rightrightarrows G$
+of $E$ are equal if and only if for every $i\in I$, the
+arrows induced on the fibers $u_{p_i}$,
+$v_{p_i}:F_{p_i}\rightrightarrows G_{p_i}$ are\pageoriginale
+equal; that an arrow $u:F\rightarrow G$ of $E$ is a monomorphism
+(\resp an epimorphism) if and only if for every $i\in I$, the same
+holds for the map $u_{p_i}:F_{p_i}\rightarrow G_{p_i}$;
+that an object $F$ of $E$ is initial (\resp final) if and only if
+for every $i\in I$, $F_{p_i}$ is empty (\resp reduced to a point);
+that an object $F$ is a subobject of the final object $e_E$ if and
+only if for every $i\in I$, $F_{p_i}$ has at most one point.
+
+\begin{enonce*}{Proposition 6.5}\etiquette[6.5]{IV.prop6.5}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $C$ be a $𝒰$-site, $(\varphi_i)_{i\in I}$ a
+family of fiber functors on $C$ $(\hyperref[IV.subsec6.3]{6.3})$. For
+the family $(p_i)_{i\in I}$ of the corresponding points of the topos
+$E=C^{\sim}$ to be conservative, it is necessary and sufficient that for every
+family $(X_j\rightarrow X)_{j\in J}$ in $C$ such that for every
+$i\in I$ the corresponding family $(\varphi_i(X_j)\rightarrow
+\varphi_i(X))_{j\in J}$ is surjective, the given family
+$(X_j\rightarrow X)_{j\in J}$ be covering.
+
+\item Let $E$ be a $𝒰$-topos. If $E$ admits enough
+points $(\hyperref[IV.def6.4.1]{6.4.1})$, then $E$ admits a
+conservative family of points which is $𝒰$-small.
+\end{enumerate}
+\end{enonce*}
+
+
+
+Assertion b) is a special case of \hyperrefext[I][I.prop7.7]{7.7}. To
+prove a), let us apply \hyperrefext[I][I.prop7.7]{7.7} to the generating family in
+$E$ formed by the $\epsilon(X)(X\in \ob C)$. Let us recall
+(\hyperrefext[II][II.theo4.4]{4.4}) that the family $X_j\rightarrow X$ is covering
+if and only if the family $\epsilon(X_j)\rightarrow \epsilon(X)$
+is epimorphic. If the family of points $(p_i)_{i\in I}$ is
+conservative, it amounts to the same (\hyperref[IV.subsubsec6.4.3]{6.4.3}) to say
+that for every $i\in I$ the family of the $(X_j)_{p_i}\rightarrow
+(X)_{p_i}$ is surjective, \ie that the family of the
+$\varphi_i(X_j)\rightarrow \varphi_i(X)$ is surjective. This
+establishes the ``it is necessary'' in a). For the ``it suffices'', one
+applies the criterion \hyperrefext[I][I.prop7.7]{7.7}, which reduces us to checking that
+every monomorphism $F\rightarrow \epsilon(X)$,\pageoriginale such that
+$F_{p_i}\rightarrow \epsilon(X)_{p_i}$ is an isomorphism for
+every $i\in I$, is an isomorphism, or, what amounts to the same, an
+epimorphism. Now, one can find a covering family of
+morphisms $\epsilon(X_j)\rightarrow F$, and, at the cost of refining
+further, one can assume that the morphisms
+$\epsilon(X_j)\rightarrow \epsilon(X)$ are induced by
+morphisms $X_j\rightarrow X$. By hypothesis, for every $i\in I$,
+the composite morphisms $(X_j)_{p_i}\rightarrow F_{p_i}\rightarrow
+(X)_{p_i}$ form a surjective family (as the composite of two
+surjective families), \ie the family of the $\varphi_i(X_j)\rightarrow
+\varphi_{i}(X)$ is surjective. It follows by hypothesis that the
+family $X_{j}\to X$ is covering, hence that the family of the
+$\epsilon(X_j)\rightarrow \epsilon(X)$ is epimorphic, and a
+fortiori that $F\rightarrow \epsilon(X)$ is epimorphic.
+
+\begin{enonce*}{Corollary 6.5.1}\etiquette[6.5.1]{IV.cor6.5.1}
+Let $C$ be a category. A topology on $C$ making $C$ into a
+$𝒰$-site admitting enough fiber functors (\ie such
+that the associated topos admits enough points) is entirely
+known when one knows the full subcategory $\Phi$ of
+$\Hhom(C,\Ens)$ formed by the fiber functors on $C$.
+\end{enonce*}
+
+Indeed, by virtue of \hyperref[IV.prop6.5]{6.5} a) one then knows how to describe the
+covering families in terms of the family of fiber functors.
+
+In fact, we shall see below \eqref{IV.eq6.8.5} that the subcategory
+$\Phi$ is contained in the category of
+pro-representable functors on $C$, hence $\Phi^{\circ}\simeq
+\Ppoint(C^{\sim})$ is identified up to equivalence with a
+full subcategory of $\Pro-C$.
+
+One will compare \hyperref[IV.cor6.5.1]{6.5.1} with the theorem of \textsc{Giraud}
+\hyperrefext[II][II.theo5.5]{5.5}, which establishes a one-to-one correspondence between
+the set of topologies on $C$ and a certain set of
+full subcategories of $\Hhom(C^{\circ},\Ens)$.
+
+\begin{enonce*}[remark]{Exercise 6.5.2}\etiquette[6.5.2]{IV.exer6.5.2}
+Let\pageoriginale $C$ be a category equivalent to a category
+$\in 𝒰$, $P$ a subcategory of $\Pro(C)$. For every
+$p\in P$, one denotes by $X\mapsto X_p$ the functor pro-represented
+by $p$. A family $(X_i\rightarrow X)_{i\in I}$ in $C$ is called
+$P$-\emph{covering} if for every $p\in P$ the family
+$(X_{ip}\rightarrow X_p)_{i\in I}$ is surjective. Show that there
+exists a topology $T_p$ on $C$ for which the covering families % source misprint: T_p for T_P (four times in this exercise)
+are exactly the $P$-covering families, and that
+$T_p$ is the finest topology on $C$ for which the
+functors $X\mapsto X_p$ $(p\in P)$ are fiber functors.
+Show that the topology $T_p$ makes $C$ into a site having
+\emph{enough} fiber functors. Show that for every
+topology $T$ on $C$, among the topologies $T'$ finer than $T$
+which have enough fiber functors, there is a coarsest one: it is
+the topology $T_p$, where $P$ is the strictly full subcategory
+of $\Pro(C)$, equivalent to $\Ppoint(C)$, described in
+\eqref{IV.eq6.8.5}
+below.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Problem 6.5.3}\etiquette[6.5.3]{IV.prop6.5.3}
+Characterize the subcategories (strictly full, stable under
+$𝒰$-filtered projective limits\ldots) $P$ of $\Pro(C)$
+which can be deduced from a topology on $C$ as the essential
+image of $\Ppoint(C^{\sim})$ (\hyperref[IV.subsubsec6.8.5]{6.8.5}).
+\footnote[1]{\cf \hyperref[IV.exer9.1.8]{9.1.8} a) and e) for necessary
+conditions, and \hyperref[IV.exer9.1.12]{9.1.12} b) for necessary
+and sufficient conditions in the cases of $\Top(X)$, $X$ a
+locally noetherian sober space.}
+\end{enonce*}
+
+\setcounter{subsection}{5}

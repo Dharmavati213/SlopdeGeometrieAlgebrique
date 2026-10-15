@@ -1,0 +1,504 @@
+\chapter{Base change theorem for a proper morphism: end of the proof}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{131}
+
+\section{The projective and flat case}\etiquette[1]{XIII.sec1}\pageoriginale
+
+Let us recall the statement of \hyperrefext[XII][XII.thm5.9]{5.9}. bis in the case considered here: % source misprint: stray period in "5.9. bis"
+
+\begin{enonce*}{Proposition 1.1}\etiquette[1.1]{XIII.prop1.1}
+Let $S$ be the spectrum of a noetherian henselian ring, and
+$f:X\rightarrow S$ a projective and flat morphism. Let $X_{\circ}$ be the
+closed fiber of $X/S$. The restriction functor
+$$
+\Et(X)\longrightarrow \Et(X_{\circ})
+$$
+is an equivalence of categories.
+\end{enonce*}
+
+As we have already remarked, it follows from \hyperrefext[XII][XII.prop6.5]{6.5} (i) that the
+arrow is fully faithful. It remains to prove that every
+étale covering $Y_{\circ}$ of $X_{\circ}$ is induced by an
+étale covering $Y$ of $X$.
+
+\begin{enonce*}{Lemma 1.2}\etiquette[1.2]{XIII.lem1.2}
+Let $S$ be locally noetherian, $f:X\rightarrow S$ projective and flat,
+and $Y\subset X$ a subscheme. The subfunctor
+$\epsilon=\prod_{X/S}Y/X$: $(\Sch)/S(\Ens)$ % source misprint: arrow missing in $(\Sch)/S(\Ens)$
+of the final functor ``which expresses the condition $Y=X$'', \ie such that for $S'\rightarrow
+S$ one has
+$$
+\epsilon(S')=
+\begin{cases}
+\phi & \mbox{if }\quad Y'\neq X'\\
+\{\phi\} &\mbox{if }\quad Y'=X'
+\end{cases}
+$$
+(where\pageoriginale a prime denotes the effect of the base change
+$S'\rightarrow S$) is representable by a subprescheme $Z$ of
+$S$. If $Y$ is open (\resp closed), the same holds for $Z$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Let $Y$ be closed in the open set $U$ of $X$, and let
+$C$ be the closed complement of $U$. Since $F$ is proper, the image of % source misprint: $F$ for $f$
+$C$ in $S$ is a closed set $D$, and it is evident that the condition
+$U=X$ is represented by the open set $S-D$ of $S$. One may therefore assume
+that already $U=X$, \ie that $Y$ is a closed subscheme. Consider
+the surjective morphism $\Oo_{X}\xrightarrow{\alpha}\Oo_{Y}$ of
+$\Oo_X$-modules; to say that $Y=X$ amounts to saying that there
+exists a morphism $\Oo_Y\xrightarrow{\beta}\Oo_X$ such that the
+composite $\beta\alpha$ is the identity, that is, that there exists a
+section of $\Hhom(\Oo_Y,\Oo_X)$ which lifts the identity section
+of $\Hhom(\Oo_X,\Oo_X)$. Now it follows from \EGA III 7.7.8 that the
+functor which associates with $S'/S$ the set of sections of
+$\Hhom(\Oo_Y,\Oo_X)$ (\resp $\Hhom(\Oo_X,\Oo_X)$) is
+represented by a vector bundle $V_1$ (\resp $V_2$) over $S$. Let
+$\varphi:V_1\rightarrow V_2$ be the morphism $u\mapsto u\alpha$ induced
+by $\Oo_X\rightarrow \Oo_Y$, and $s:S\rightarrow V_2$ the section
+corresponding to the identity $\Oo_X\rightarrow \Oo_X$. The inverse
+image of the section $s$ under $\varphi$ is identified with a closed
+subscheme $Z$ of $S$, and it is clear that $Z$ represents the functor
+$\epsilon$, whence the lemma.
+
+\begin{enonce*}{Lemma 1.3}\etiquette[1.3]{XIII.lem1.3}
+Let $S$ be a locally noetherian scheme, $f:X\rightarrow S$ a
+projective and flat morphism, and $E$ a locally free sheaf on
+$X$. Let
+$$
+QE:(\Sch)/S\longrightarrow (\Ens)
+$$
+be the functor which associates with $S'/S$ the set $QE(S')$ of quotient
+sheaves $A'$ of $E'=E\otimes_{O_S}\Oo_{S'}$ endowed with a structure
+of étale Algebra over $\Oo_{X'}$. This functor is representable by a
+scheme locally of finite type over $S$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}.\pageoriginale The functor $\sheaf{\Quot}(E)$,
+$\sheaf{\Quot}(E)(S')=$ set of quotients of $E'$ flat over
+$S'$, is representable by a scheme locally of finite type (TDTE
+IV, exp.~221), say by $Z/S$. Let $M_u$ be the
+``universal'' quotient of $E\otimes_{\Oo_S}\Oo_Z$ over $X_Z$. The
+subfunctor of $\sheaf{\Quot}(E)$ of the quotients which are flat
+\emph{over} $X'$ is represented by an open set $U$ of $Z$. Indeed,
+let $M'$ be a quotient of $E'$, given by an $S$-morphism
+$S'\rightarrow Z$. Since $M'$ is flat over $S'$, to say that it
+is flat over $X'$ amounts to saying that for every
+point $s'\in S'$, the module $M'_{s'}$ is flat over the fiber
+$X'_{s'}$ (\EGA IV 5.9), which is equivalent to $(M_u)_z$ being flat over
+the fiber $Z_z$ at the point $z$, the image of $s'$. Now the set $U$ of the $z\in
+Z$ such that $(M_u)_z$ is flat over $Z_z$, \ie such that $M_u$ is flat over
+$Z$ at the points of $Z_s$, is open in $Z$ by \EGA IV % source misprint: $Z_z$, $Z_s$ presumably for the fiber $X_z$ of $X_Z$
+11.1.5, whence the assertion.
+
+It now suffices to represent the relative functor $QE/U[f]$. One
+is therefore reduced to the following lemma, replacing $S$ by $U$ and $X$
+by $\fprod{X}{U}{S}$:
+
+\begin{enonce*}{Lemma 1.4}\etiquette[1.4]{XIII.lem1.4}
+Let $S$ be a locally noetherian scheme, $f:X\rightarrow S$ a
+projective and flat morphism, and $M$ a locally free sheaf on
+$\Oo_X$. The functor $\Alget:(\Sch)/S\rightarrow (\Ens)$, which
+associates with $S'/S$ the set $\Alget(S')$ of algebra structures on
+$M'$ étale over $\Oo_{X'}$, is representable by a scheme
+of finite type over $S$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. For brevity, we shall say
+``representable'', understanding ``by a relative scheme
+of \emph{finite type}''. The vector bundles encountered will all be defined by
+\emph{coherent} sheaves, hence will be of finite type. A bilinear
+composition law on $M'$ is given by a section of the
+locally free sheaf $\Hhom$ $(M'\otimes M', M')$. Since
+$\Hhom$ $(M'\otimes M', M')$ is $S$-flat, it follows
+from\pageoriginale \EGA III 7.7.6 that the functor ``bilinear
+composition law'' is represented by a vector bundle $Z$ over $S$. One
+must verify that the additional conditions on the law, of being
+associative, commutative, and of having a unit section, are
+represented by a subscheme of $Z$, and one may (by considering the
+relative functor) replace $S$ by $Z$, hence may assume that one has
+a composition law given on $M$, and show that one can
+represent the subfunctor of $S$ expressing the preceding conditions
+by a subscheme of $S$.
+
+Now for associativity, the condition is that two sections of
+$\Hhom$ $(M\otimes M\otimes M, M)$ become equal after the base change
+$S'\rightarrow S$. Let $Y$ be the fibered product of these sections
+over the vector bundle corresponding to $\Hhom$ $(M\times
+M\otimes M, M)$. The scheme $Y$ is identified with a closed subscheme of % source misprint: $M\times M\otimes M$ for $M\otimes M\otimes M$
+$X$, and associativity after $S'\rightarrow S$ is expressed by the
+condition $Y'=X'$. It therefore defines a subfunctor of $S$
+representable by a closed subscheme of $S$ by \hyperref[XIII.lem1.2]{1.2}. For
+commutativity the condition is that two sections of $\Hhom$
+$(M\otimes M,M)$ become equal, which again defines a
+subfunctor of $S$ representable by a closed subscheme by
+1.2. Finally let us assume, as is now permissible, that the law is
+already associative and commutative, and let us examine the condition for
+there to exist a unit section, which will then be unique. The functor whose
+value at $S'/S$ is the set of sections of $M'$ is
+representable by a vector bundle, by \EGA III 7.7.6, and everything
+comes down to representing the subfunctor of the latter corresponding to the
+\emph{unit sections} (taking into account the uniqueness just
+recalled). Relativizing as usual, one may assume that a
+section $\epsilon$ of $M$ is already given, and show that the
+subfunctor of $S$ expressing that it becomes a\pageoriginale
+unit section is representable. Now, the condition that $\epsilon$ be
+a unit is that the composite of the obvious morphisms $M'\rightarrow
+M'\otimes M'\rightarrow M'$ be the identity, that is, that two
+determined sections of $\Hom$ $(M,M)$ become equal. One concludes
+again thanks to~\hyperref[XIII.lem1.2]{1.2}.
+
+Finally let us assume that a structure of commutative unitary algebra is
+given on the locally free module $M$. The condition of being étale
+is open in $X$ (\SGA I 4.5), hence representable over $S$ by an
+(open) subscheme. This completes the proof of \hyperref[XIII.lem1.4]{1.4}, hence of
+\hyperref[XIII.lem1.3]{1.3}.
+
+\setcounter{subsection}{4}
+\subsection{}\etiquette[1.5]{XIII.subsec1.5}
+Now let $Z/S$ be the object which represents the functor considered in
+\hyperref[XIII.lem1.3]{1.3}, and let us examine the condition on $Z$ of being smooth over $S$ at a
+point $z$. Translating \SGA 1 III 3.1 in terms of the functor $QE$, one
+finds the following condition:
+
+Let $B$ be a local artinian ring, $\Mm=rB$, $J$ an ideal of
+$B$ such that $J\Mm=0$, $S'=\Spec B$, $S''=\Spec B/J$ and
+$S'\rightarrow S$ a morphism. We use obvious notation
+for the effects of the base changes $S'\rightarrow S$ and
+$S''\rightarrow S$.
+
+\begin{itemize}
+\item[$(\ast)$] For every quotient $A''$ of $E''$ endowed with a
+structure of étale algebra over $\Oo_{X''}$, corresponding to an
+$S$-morphism $S''\rightarrow Z$ with image $z$, there exists a quotient
+$A'$ of $E'$, endowed with a structure of étale algebra over $\Oo_{X'}$,
+which induces it.
+\end{itemize}
+
+Now since $X'$ and $X''$ have the same underlying space, an algebra $A'$
+which induces $A''$ is already determined up to unique isomorphism (\SGA
+I 8.3). One\pageoriginale can therefore express the condition
+$({\ast}{\ast})$ as follows: % source misprint: $({\ast}{\ast})$ for $(\ast)$
+
+\begin{itemize}
+\item[$({\ast}{\ast})$] Let $A'$ be an étale algebra over $\Oo_{X'}$,
+and $A''$ the algebra induced by $A'$ on $X''$. Every surjective
+homomorphism
+$$
+E''\xrightarrow{\varphi''}A''
+$$
+corresponding to a morphism $S''\rightarrow Z$ with image $z$ lifts
+to a homomorphism (necessarily surjective by Nakayama's
+lemma)
+$$
+E'\xrightarrow{\varphi'}A'{\quoi}.
+$$
+\end{itemize}
+
+From the exact sequence
+$$
+0\longrightarrow J\longrightarrow B\longrightarrow B/J\longrightarrow
+0
+$$
+one deduces an exact sequence of sheaves on $X'$:
+$$
+0\longrightarrow J\otimes \Hhom(E',A')\longrightarrow
+\Hhom(E',A')\longrightarrow \Hhom(E'', A'')\longrightarrow
+0{\quoi}.
+$$
+The obstruction to lifting $\varphi''$ lies in $H^1$
+$(X',J\otimes \Hhom(E',A'))$. Let $S_{\circ}=\Spec
+B/\Mm$. Since $J\Mm=0$, we have
+$$
+J\otimes \Hhom(E',A')\simeq J\otimes
+\Hhom(E_{\circ},A_{\circ}){\quoi},
+$$
+and it is clear that
+$$
+H^1(X',J\otimes \Hhom(E_{\circ},A_{\circ}))\simeq J\otimes
+H^1(X_{\circ},\Hhom(E_{\circ},A_{\circ})){\quoi}.
+$$
+Taking into account the fact that cohomology commutes with extension of
+the base field, one finds the following
+
+\begin{enonce*}{Corollary 1.6}\etiquette[1.6]{XIII.cor1.6}
+Let $Z/S$ be the scheme which represents the functor of $1.3$,
+$X_Z=\fprod{X}{Z}{S}$, and $A_Z$ the (``general'') étale quotient
+Algebra of $E_Z$. Then $Z/S$ is smooth at every point $z_{\circ}$ such that
+$$
+H^1(X_{\circ},\Hhom(E_{\circ},A_{\circ}))=0{\quoi},
+$$
+where\pageoriginale the index zero denotes restriction to the fiber
+$X_{\circ}$ of $X_Z/Z$ at the point $z_{\circ}$.
+\end{enonce*}
+
+We can now complete the proof of theorem \hyperref[XIII.prop1.1]{1.1}: with
+the notation of the theorem, let $Y_{\circ}/X_{\circ}$ be an étale
+covering, given by a sheaf of Algebras $A_{\circ}$, étale over
+$\Oo_{X_{\circ}}$. For $n$ large enough, $A_{\circ}(n)$ is generated
+by its sections (\EGA III 2.2.1). One therefore has a surjection
+$$
+\Oo^N_{X_{\circ}}\longrightarrow A_{\circ}(n)\longrightarrow
+0{\quoi},
+$$
+whence a surjection
+$$
+O^N_{X_{\circ}}(-n)=E_{\circ}\longrightarrow A_{\circ}\longrightarrow
+0{\quoi}.
+$$
+Let us choose $n$ large enough that one also has
+\begin{equation*}
+H^1(X_{\circ},\Hhom(E_{\circ}, A_{\circ}))=0{\quoi},\tag{$+$}
+\end{equation*}
+which is possible by (\EGA III 2.2.1), since
+$$
+\Hhom(E_{\circ},A_{\circ})=[\Hhom(\Oo^N_{X_{\circ}},A_{\circ})](n)=
+[A_{\circ}(n)]^N{\quoi}.
+$$
+Let us put $E=O^N_X(-n)$, and let $Z/S$ be the scheme which represents the
+functor considered in \hyperref[XIII.lem1.3]{1.3}. The quotient $A_{\circ}$ of $E_{\circ}$
+corresponds to a point $z_{\circ}\in Z$ of the closed fiber of $Z/S$,
+rational over $k(s)$, and by \hyperref[XIII.subsec1.5]{1.5} and $(+)$, $Z/S$ is smooth at the
+point $z_{\circ}$. Now since $S$ is the spectrum of a
+\emph{henselian} ring and $Z/S$ passing through $z_{\circ}$: this is for example % source misprint: words missing in this sentence (the existence of a section of Z/S through z_0)
+immediate from the original definition (\SGA II 1.1) of
+smoothness. It follows that $A_{\circ}$ is induced by an Algebra $A$
+étale over $X$ (a quotient of $E$), which completes the proof of
+\hyperref[XIII.prop1.1]{1.1}.
+
+\section{The case of relative dimension $≤ 1$}\etiquette[2]{XIII.sec2}\pageoriginale
+
+The assertion is the following:
+
+\begin{enonce*}{Proposition 2.1}\etiquette[2.1]{XIII.prop2.1}
+With the notation of \rm{\hyperrefext[XII][XII.thm5.9]{5.9}} bis, the functor
+$\Et(X)\rightarrow \Et(X_{\circ})$ is an equivalence of categories
+if $S$ is noetherian strictly local, and $f$ is projective and of
+dimension $\leq 1$.
+
+By {\rm \hyperrefext[XII][XII.lem8.5]{8.5}}, this will complete the proof of {\rm
+  \hyperrefext[XII][XII.thm5.1]{5.1}
+(ii)}, which generalizes both \hyperref[XIII.prop1.1]{1.1} and \hyperref[XIII.prop2.1]{2.1}.
+\end{enonce*}
+
+\begin{enonce*}{Lemma 2.2}\etiquette[2.2]{XIII.lem2.2}
+Let $S$ be the spectrum of a noetherian local ring $A$, and let $X/S$ be
+projective, of relative dimension $\leq n$. There exist a projective
+and flat $S$-scheme $Z/S$ of relative dimension $\leq n$ and a
+closed immersion $X\hookrightarrow Z$ over $S$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Let $X\rightarrow \PP^N_S$ be a projective
+embedding over $S$, and let $J\subset A[x_{\circ},\ldots,x_N]$
+be the homogeneous ideal which defines $X$. Let $k=A/rA$, $S_{\circ}=\Spec
+k$, $X_{\circ}=X\otimes_S k$. Then $X_{\circ}$ is defined by the
+homogeneous ideal $J_{\circ}=\Iim(J\rightarrow k[X_{\circ},\ldots,X_N])$. Since
+$\dim X_{\circ}\leq n$, it is well known that there exist elements
+$f^{\circ}_1,\ldots,f^{\circ}_{N-n}$ of $J_{\circ}$ which define a
+subscheme $Z_{\circ}$ of $\PP^N_k$ of dimension $n$. Let
+$f_i$ $(0 \leq i\leq N-n)$ be elements of $J$ which lift the % source misprint: $0\leq i$ for $1\leq i$
+$f^{\circ}_i$, and let $Z$ be the subscheme of $\PP^N_{\bar{S}}$ % source misprint: $\PP^N_{\bar{S}}$ for $\PP^N_S$
+defined by $f_1,\ldots,f_{\nu}$. By \EGA IV 11.3, $Z$ is flat % source misprint: $f_{\nu}$ for $f_{N-n}$
+over $S$; on the other hand, by \EGA IV 13.1.5 it is of
+relative dimension $\dim Z_{\circ}=n$. This completes the proof of \hyperref[XIII.lem2.2]{2.2}.
+
+\noindent
+\emph{Proof of} \hyperref[XIII.prop2.1]{2.1}. Let $X/S$ be projective of relative
+dimension $\leq 1$, with $S$ noetherian strictly local. We may
+assume $X$ (hence $X_{\circ}$) connected. Let $X\rightarrow Z$ be a
+closed immersion over $S$ with $Z$ projective, flat and of
+dimension $\leq 1$, \cf \hyperref[XIII.lem2.2]{2.2}. Let $s_{\circ}$ be the closed point of
+$S$. We have a corresponding\pageoriginale diagram of schemes
+$$
+\xymatrix@C=2.5cm@R=1.25cm{
+\Et(Z)  \ar[r] \ar[d]^{a}& \Et(X) \ar[d]^{b}                  \\
+\Et(Z_0)  \ar[r]^{c} & \Et(X_{0}).
+}
+$$
+We want to prove that $b$ is an equivalence. By \hyperrefext[XII][XII.lem5.8]{5.8}, $b$
+is fully faithful, and it remains to prove that it is
+essentially surjective. Now it is essentially surjective by % source misprint: "il" (that is, b) for a
+\hyperref[XIII.prop1.1]{1.1}, and it therefore suffices to prove that $c$ is essentially
+surjective. One is thus reduced (dropping the ${}_{\circ}$) to the
+following proposition:
+
+\begin{enonce*}{Proposition 2.3}\etiquette[2.3]{XIII.prop2.3}
+Let $k$ be a separably closed field, $Z$ a $k$-scheme, locally
+of finite type and of dimension $\leq 1$, and $X\hookrightarrow Z$ a
+connected closed subscheme. Then every étale covering of $X$ is
+induced by an étale covering of $Z$.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. One may assume $Z$ and $X$ of dimension
+\hyperref[XIII.sec1]{1}, the
+case where $X$ is of dimension zero being trivial thanks to the hypothesis
+made on $k$. Then $Z=X\cup Y$, where $Y$ is the closed subscheme that is the
+closure of $Z-X$. Let $V=X\cap Y$ be the intersection scheme, which is
+a discrete scheme, \ie locally artinian. The morphism $X\amalg
+Y\rightarrow Z$ is finite and surjective, hence a strict descent
+morphism for the category of étale coverings (\SGA \hyperrefext[IX][IX.cor4.7]{4.7}). We
+evidently have
+\begin{equation*}
+\fprod{(X\amalg Y)}{(X\amalg Y)}{Z}=X\amalg Y\amalg V^{(1)}\amalg
+V^{(2)}\quad (V^{(i)}=V){\quoi},\tag{$\ast$}
+\end{equation*}
+where $\pr_i$ sends $V^{(i)}$ into the component $X$ of $X\amalg Y$ and
+$V^{(j)}$ into the component $Y$ for $j\neq i$.
+
+Let $X'/X$ be an étale covering of degree $n$, and let $Y''/Y$ be a
+covering of degree $n$ (for example the \emph{trivial} covering of
+degree $n$), so that $X'\amalg Y''$ is\pageoriginale a
+covering of $X\amalg Y$ of degree $n$. It suffices to find
+descent data for this covering and for the morphism $X\amalg
+Y\rightarrow Z$. Looking at $(\ast)$, one sees that a descent datum
+for this morphism simply amounts to an isomorphism
+$$
+\fprod{X'}{V}{X}=V'\xrightarrow{\sim} V''=\fprod{Y''}{V}{Y}{\quoi}.
+$$
+Since $k$ is separably closed, so is $k(z_i)$, and % source misprint: the points $z_i$ (of $V$) are never introduced
+consequently every étale covering of $V$ is completely decomposed,
+whence $V'\simeq V''$, which gives the result.
+
+\begin{enonce*}[remark]{Remark 2.4}\etiquette[2.4]{XIII.rem2.4}
+One can avoid recourse to the delicate result of \SGA IX and to the
+theory of descent, by a direct argument showing that the
+category of étale coverings of $Z$ is equivalent to the category
+of triples $(X',Y',\theta)$, where $X'(Y')$ is an étale covering of
+$X(Y)$ and $\theta$ a $V$-isomorphism $\fprod{X'}{V}{X}\simeq
+\fprod{Y'}{V}{Y}$. This result, valid for every scheme $Z$ union
+of two closed subschemes $X$, $Y$, is established directly with the help
+of the analogous result for the determination of quasi-coherent Modules
+on $X$ (when $X=V(\mathfrak{F})$, $Y=V(\bar{K})$, $J\cap \bar{K}=0$). % source misprint: $V(\mathfrak{F})$ for $V(J)$
+\end{enonce*}
+
+\footnotetext[1]{Also appears in \EGA IV 21.9.11, 21.9.12 in a
+slightly more general form; in particular in \hyperref[XIII.cor3.2]{3.2} it suffices that $f$
+be \emph{separated} instead of proper.}
+\section{An auxiliary result on the Picard group ${}^{(*)}$}\etiquette[3]{XIII.sec3}
+
+\begin{enonce*}{Proposition 3.1}\etiquette[3.1]{XIII.prop3.1}
+Let $X$ be a noetherian scheme, $X_{\circ}$ a closed subscheme of
+$X$ such that {\rm a)} $\dim X_{\circ}\leq 1$, and {\rm b)} for every
+nonempty connected closed subset $Y$ of $X$, $Y_{\circ}=Y\cap X_{\circ}$
+is nonempty and connected.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let\pageoriginale $Z_{\circ}$ be the union of the $\{\bar{x}\}\cap
+X_{\circ}$ for $x\in \Ass \Oo_X$ such that $\{\bar{x}\}\cap X_{\circ}$
+is reduced to a point. Then for every Cartier divisor
+$D_{\circ}$ on $X_{\circ}$ such that $\supp$ ($D_{\circ}$ does not meet % source misprint: parenthesis never closed
+$Z_{\circ}$, there exists a Cartier divisor $D$ on $X$
+inducing $D_{\circ}$ (and if $D_{\circ}\geq 0$, one can take $D\geq
+0$).
+
+\item Assume that there exists an affine open set $U_{\circ}$ of
+$X_{\circ}$ containing the finite set $\Ass \Oo_{X_{\circ}}\cup
+Z_{\circ}$ (a condition automatically satisfied $X$ is noetherian and % source misprint: "si" (if) missing before $X$
+if $X_{\circ}$ admits an ample invertible sheaf). Then
+the homomorphism $\Pic(X)\rightarrow \Pic(X_{\circ})$ is surjective.
+\end{enumerate}
+\end{enonce*}
+
+\noindent
+\emph{Proof}.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Since $\dim X_{\circ}\leq 1$, one sees at once that every
+Cartier divisor $D_{\circ}$ on $X_{\circ}$ has discrete support,
+hence is the difference of two positive Cartier divisors with
+supports contained in that of $D_{\circ}$. This reduces us in (i)
+to the case where $D_{\circ}$ is positive, hence where for every $x\in \Supp
+D_{\circ}$, $D_{\circ}$ is defined at $x$ by a non-zero-divisor
+element $f_x\in \rad$ ($\Oo_{X_{\circ}},x$). Then $f_x$ is induced
+by a section $g_x$ of $\Oo_X$ over an open neighborhood $U_x$ of
+$x$. I say that, taking $U_x$ small enough, $g_x$ is a non-zero-divisor
+in $\Oo_{U_x}$, \ie, $V(g_x)\cap\Ass \Oo_{U_x}=\phi$. Indeed,
+it follows from a) and b) that for every $x\in X$, and in
+particular for $z\in \Ass \Oo_X$, $\bar{z}\cap X_{\circ}$ is a
+connected closed subset of $X_{\circ}$, hence is either reduced to a single closed
+point, or to a connected union of irreducible components of
+dimension 1 on $X_{\circ}$. Since $x\not\in Z_{\circ}$, it follows
+that in the first case we have $x\not\in \bar{z}$. But for $s\in \Ass
+\Oo_{X}$ of the second type, one cannot have $x\in \bar{z}$ and % source misprint: $s$ for $z$
+$z\in V(g_x)$, since then $g_x$, hence $f_x$, would vanish on one of the
+irreducible components of $\bar{z}\cap \supp X_{\circ}$, which is
+also an irreducible component of $X_{\circ}$, which is
+incompatible with the fact that $f_x$ is a non-zero-divisor in
+$\Oo_{X_{\circ},x}$. Hence, at the cost of shrinking $U_x$, one may
+assume\pageoriginale that $V(g_x)\cap \Ass \Oo_{U_x}=\phi$, \ie
+$g_x$ is a non-zero-divisor. Let $Y_x$ be the closure of $V(g_x)$
+in $X$; then $Y_x\cap X_{\circ}\cap U_x\subset V(g_x)\cap
+X_{\circ}$ admits $x$ as an isolated point, hence so does
+$Y_x\cap X_{\circ}$, hence by condition b) of the proposition, $Y_x$
+admits a connected component $Y'_x$ such that $Y'_x\cap
+X_{\circ}=\{x\}$. Moreover, we have $Y'_x\subset U_x$, because
+$T_x=Y'_n-Y'_x\cap U_x$ is a closed subset of $X$ such that $T_x\cap
+X_{\circ}=\phi$, hence % source misprint: $Y'_n$ for $Y'_x$
+$T_x=\phi$ by condition b). We
+now take the Cartier divisor $D'_x$ on $X$ which induces
+$Y'_x$ on $U_x$ and induces zero on $X-Y'_x$, and we shall put $D=\Sigma_x
+d'_x$, which is a positive Cartier divisor on $X$, evidently % source misprint: $d'_x$ for $D'_x$
+inducing $D_{\circ}$ on $X_{\circ}$.
+
+\item The conclusion follows from (i) and from the fact that every invertible
+module $\LL_{\circ}$ on $X_{\circ}$ is isomorphic to the module
+defined by a Cartier divisor $D_{\circ}$ whose support does not
+meet $Z_{\circ}$. This last fact indeed means that for % source misprint: stray "pour" (for) before $\LL_{\circ}$
+$\LL_{\circ}$ admits a section defined on an open set $V_{\circ}$
+containing $\Ass \Oo_{X_{\circ}}\cup Z_{\circ}$, this section
+vanishing at no point of the latter set. Now it suffices to
+prove this replacing $X_{\circ}$ by the affine open set
+$U_{\circ}$, and in this case it is well known and comes from the fact
+that an invertible module on a semi-local scheme is isomorphic to the
+structure sheaf. Finally, it is well known that if $X_{\circ}$ admits an
+ample sheaf, then every finite subset of $X_{\circ}$ is contained
+in an affine open set. This proves (ii).
+\end{enumerate}
+
+We have the following corollary, which generalizes \hyperrefext[XII][XII.prop8.6]{8.6} and which completes the
+proof of \hyperrefext[XII][XII.thm5.1]{5.1} (iii):
+
+\begin{enonce*}{Corollary 3.2}\etiquette[3.2]{XIII.cor3.2}
+Let $S$ be the spectrum of a noetherian henselian ring, and
+$f:X\rightarrow S$ a proper morphism of relative dimension $\leq
+1$. Then for every closed subscheme $X'_{\circ}$ of $X$ having the same
+underlying space as the closed fiber\pageoriginale $X_{\circ}$ of
+$X/S$, the canonical map $\Pic(X)\rightarrow \Pic(X_{\circ})$ % source misprint: $\Pic(X_{\circ})$ presumably for $\Pic(X'_{\circ})$
+is surjective.
+\end{enonce*}
+
+Indeed, one applies the proposition to $(X,X'_{\circ})$, noting that
+condition a) is satisfied by hypothesis, and b) by
+\hyperrefext[XII][XII.cor5.7]{5.7}. It remains to verify the hypothesis made in ii)
+of existence of a
+$U_{\circ}$, which follows from the fact that $X'_{\circ}$ is
+necessarily projective (like every proper curve over a field).
+
+\begin{enonce*}[remark]{Remark}
+The reader who does not wish to admit or reconstruct the fact that
+proper curves over a field are projective will confine himself to using
+the corollary assuming already that $f$ is projective, which suffices
+for the application we had in view here. Let us point out on the other hand
+that, admitting the projectivity of proper algebraic curves over a
+field, one concludes that under the conditions of \hyperref[XIII.cor3.2]{3.2} $X$ is
+necessarily projective over $S$, as one sees by choosing an ample
+$\xi_{\circ}\in \Pic$ $(X_{\circ})$, lifting it to a $\xi\in
+\Pic(X)$, and applying \EGA III 4.7.1.
+\end{enonce*}
+
+\begin{thebibliography}{99}
+\bibitem{TDTE} Grothendieck A., Technique de descente et
+théorèmes d'existence en Géométrie Algébrique, in Fondements de la
+Géométrie Algébrique (Extraits du Sém. Bourbaki 1957-62) Secrétariat
+mathématique, 11, rue Pierre Curie.
+\end{thebibliography}

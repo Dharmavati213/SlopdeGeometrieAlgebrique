@@ -1,0 +1,669 @@
+\chapter{Fiber functors, supports, cohomological study of finite morphisms}
+\begin{center}
+A. Grothendieck
+\end{center}
+
+
+\setcounter{pageoriginal}{366}
+
+\section{Topological invariance of the étale
+  topos}\etiquette[1]{VIII.sec1}
+
+\begin{enonce*}{Theorem 1.1}\etiquette[1.1]{VIII.thm1.1}
+Let \pageoriginale  $f : X'\to X$ be an \emph{integral surjective
+radicial} morphism. Then the base change functor
+$$
+f^{\ast} : X_{\text{\rm ét}} \to X'_{\text{\rm ét}}
+$$
+is an equivalence of sites (\ie an equivalence of categories, which
+is continuous, as is every quasi-inverse functor). Consequently the
+functors
+\begin{align*}
+f_{\ast} : \widetilde{X'_{\text{\rm ét}}} &\to \widetilde{X_{\text{\rm ét}}}\\
+f^{\ast} : \widetilde{X_{\text{\rm ét}}} &\to \widetilde{X'_{\text{\rm
+      ét}}}
+\end{align*}
+are equivalences of categories, quasi-inverse to each other.
+\end{enonce*}
+
+The first assertion is well known (\SGA 1 IX 4.10 and 4.11) when
+$f$ is of finite presentation or when $f$ is flat; the general case
+reduces to the one where $f$ is of finite presentation. Indeed, one
+already knows that the functor $f^{\ast}$ is fully faithful (\SGA 1 IX
+3.4). It suffices to prove that $f^{\ast}$\pageoriginale  is
+essentially surjective, \ie that every $Z'$ étale over $X'$ ``comes
+from'' a $Z$ étale over $X$. Using the fact that $f$ is
+a universal homeomorphism, and the full faithfulness of $f^{\ast}$, one
+is reduced to the case where $X$, $X'$, $Z'$ are affine, spectra
+of rings $A$, $A'$, $B'$. Writing $A'$ as the inductive limit of
+its sub-$A$-algebras of finite type $A'_{i}$, $B'$ comes from an
+étale algebra $B'_{i}$ over some $A'_{i}$ (\cf \EGA IV 8), which
+reduces us to the case where $A'$ is integral and of \emph{finite type} over $A$,
+hence finite over $A$. One then has an $A$-isomorphism $A'\simeq A''/J$,
+where $A'' \simeq A [t_1, \ldots t_n]$ and $J$ is an ideal of $A''$. % source misprint: missing comma after \ldots in A[t_1, \ldots t_n]
+Writing $J$ as the inductive limit of its sub-ideals $J_i$ of finite
+type, and setting $A'_i = A'' /J_i$, one will again have $A' = \varinjlim_i
+A'_{i}$, hence $B'$ comes from an étale algebra $B'_i$ over some $A'_i$
+(\emph{loco citato}). On the other hand, since $\Spec A'\to \Spec A$ is
+surjective, so are the $\Spec A'_i \to \Spec A$; moreover
+one easily verifies that since $\Spec A'\to \Spec A$ is
+radicial, so is $\Spec A'_i \to \Spec A$ for $i$
+large enough (apply \EGA IV 1.9.9 to $\Spec A$\footnote{Let $S_i
+\subset S =
+  \Spec A$ be the set of $s \in S$ such that the fiber of $X_i = \Spec
+  A'_i$ at $s$ is of separable rank 1. Then the $S_i$ are
+  \emph{constructible} subsets of $S$ (\EGA IV 9.7.9) forming an
+  increasing family, and their union is $S$ by the hypothesis on $S'=
+  \Spec A'\to S$ and the fact that the fibers of $S'_i$ are % source misprint: S'_i (never defined), presumably for the X_i = Spec A'_i just defined
+  \emph{noetherian} schemes. Hence $S = S_i$ for $i$ large
+  enough, by \EGA IV 1.9.9, \cqfd.}). This reduces us to the case where $A'$
+is one of the $A'_i$, hence of finite presentation over $A$.
+
+This proves the first assertion of \hyperref[VIII.thm1.1]{1.1}.
+The fact that $f_{\ast}$ and
+$f^{\ast}$ are equivalences quasi-inverse to each other
+follows immediately.
+
+\begin{enonce*}{Corollary 1.2}\etiquette[1.2]{VIII.cor1.2}
+Let $F$ be an abelian sheaf on $X$, $F'$ its inverse image on
+$X'$; then the canonical homomorphisms
+\begin{equation*}
+H^{i} (X, F) \to H^{i} (X', F')\tag{$\ast$}
+\end{equation*}
+are isomorphisms. Likewise, if $F'$ is an abelian sheaf on
+$X'$, $F$ its image on $X$, the canonical homomorphisms $(\ast)$
+are isomorphisms.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Examples 1.3}\etiquette[1.3]{VIII.exem1.3}
+Here\pageoriginale  are some frequent examples of application of \hyperref[VIII.thm1.1]{1.1}:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $X'$ is a subscheme of $X$ having the same underlying set
+  as $X$, \ie defined by a nil-Ideal $I$.
+
+\item $X$ is a scheme over a separably closed field $k$, $k'$ is
+  an algebraic closure of $k$, and $X'= X \otimes_k k'$.
+
+\item Let $X$ be a geometrically unibranch scheme (for example an
+  algebraic curve over a field $k$ having as singularities only
+  ``cuspidal'' singularities, excluding in particular
+  ordinary double points). Then, if $X'$ is the normalization of
+  $X_{\red}$, by definition $X'\to X$ is radicial, hence
+  \hyperref[VIII.thm1.1]{1.1} applies.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remarks 1.4}\etiquette[1.4]{VIII.rem1.4}
+A morphism $f$ as in \hyperref[VIII.thm1.1]{1.1} is a \emph{universal
+  homeomorphism}, \ie is a homeomorphism and remains so under every
+  extension of the base. Conversely, if $f$ is a universal
+  homeomorphism one proves that $f$ satisfies the hypotheses of \hyperref[VIII.thm1.1]{1.1}
+  \footnote{\Cf \EGA IV 8.11.6 if $f$ is of finite presentation, and \EGA
+  IV 18.12.11 in the general case.}, which explains the title of the
+  present number.
+
+Let us point out explicitly, in connection with example \hyperref[VIII.exem1.3]{1.3} c),
+that if $X$ is
+an algebraic curve (over an algebraically closed field $k$, to fix
+ideas) having at least one singular point which is not ``unibranch''
+(for example an ordinary double point), then ($X'$
+denoting the normalization of $X_{\red}$) the conclusion of \hyperref[VIII.cor1.2]{1.2}
+already fails
+for the $H^1$ and constant coefficients (compare \SGA 1 I
+11 a) and \SGA 1 IX 5).
+\end{enonce*}
+
+\section{Sheaves on the spectrum of a field}\etiquette[2]{VIII.sec2}\pageoriginale
+
+\begin{enonce*}{Proposition 2.1}\etiquette[2.1]{VIII.prop2.1}
+Let $k$ be a field, $\bar{k}$ a separable closure
+of $k$, $\pi = \Gal (\bar{k}/k)$ its topological Galois group,
+$X = \Spec k$, $\bar{X} = \Spec \bar{k}$ (on which $\pi$ acts on
+the left). Consider the canonical functor
+$$
+i : X_{\text{\rm ét}} \to \widetilde{X_{\text{\rm ét}}}
+$$
+(defined by $i(X')(X'') = \Hom_X (X', X'')$), and the canonical functor
+$$
+j : \widetilde{X_{\text{\rm ét}}} \to \Bb_{\pi}
+$$
+from the category of sheaves on $X_{\text{\rm ét}}$ to the category
+$\Bb_{\pi}$ \emph{(\cf IV 2.7)} of (discrete) sets on which
+$\pi$ acts continuously on the left, defined by
+$$
+j(F) = \varinjlim_{\alpha} F(\Spec(k_{\alpha})){\quoi},
+$$
+where $k_{\alpha}$ runs through the finite subextensions of
+$\bar{k}$. Then $i$ and $j$ are equivalences of categories. (Consequently,
+the topos $\widetilde{X_{\text{\rm ét}}}$ is equivalent
+\emph{(IV 3.4)} to the
+``classifying topos'' $\Bb_{\pi^{\bigdot}}$) % source misprint: the closing period is set as a superscript dot inside the subscript of B_pi
+\end{enonce*}
+
+The composite functor
+$$
+ji : X_{\text{\rm ét}} \to \widetilde{X_{\text{ét}}} \to (\pi\text{-}\Ens)
+$$
+is an equivalence of categories, by the fundamental theorem
+of Galois theory (in the form of \SGA I V). Since
+$\Bb_{\pi}$ is obviously a topos (II 4.14), so is
+$X_{\text{ét}}$. Moreover a family $(X_i \to X)$ of
+morphisms in $X_{\text{ét}}$ is covering if and only if
+it is surjective, \ie its image in $\Bb_{\pi}$ is surjective,
+or, what amounts to the same, covering for the canonical topology of
+$\Bb_{\pi}$, which shows that the topology of $X_{\text{ét}}$ is
+indeed its canonical topology. Consequently $i$ is an equivalence, and
+hence so is $j$.
+
+\begin{enonce*}{Corollary 2.2}\etiquette[2.2]{VIII.cor2.2}
+The functor\pageoriginale  $j$ of \hyperref[VIII.prop2.1]{2.1} induces an
+equivalence between the category of
+abelian sheaves on $X = \Spec k$, and the category of
+Galois $\pi$-modules.
+\end{enonce*}
+
+Indeed, the latter are precisely the ``abelian groups''
+of the topos $\Bb_{\pi}$. One sees likewise, by ``transport of
+structure'':
+
+\begin{enonce*}{Corollary 2.3}\etiquette[2.3]{VIII.cor2.3}
+Let $F$ be an abelian sheaf on $X = \Spec k$, $M = j(F)$ the
+associated Galois $\pi$-module; then one has a canonical isomorphism
+of $\partial$-functors in $F$:
+$$
+H^{\ast} (X, F) \simeq H^{\ast} (\pi, M){\quoi},
+$$
+(where the right-hand side denotes Galois cohomology,
+studied for
+example in Serre's course \emph{C.G.}).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.4}\etiquette[2.4]{VIII.cor2.4}
+Suppose $k$ separably closed. Then the functor
+$$
+\Gamma : \widetilde{X_{\text{\rm ét}}} \to (\Ens)
+$$
+is an equivalence of categories. If $F$ is an abelian sheaf on
+$X = \Spec k$, one has $H^{i}(X, F) = 0$ for $i \neq 0$. (In other
+words, the topos $\widetilde{X_{\text{\rm ét}}}$ is a ``punctual
+topos'' \emph{(IV 2.2)}.)
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.5}\etiquette[2.5]{VIII.cor2.5}
+Let $k'$ be a separably closed extension of a separably
+closed field $k$, $X = \Spec k$, $X' = \Spec k'$, $u : X'\to X$ the
+canonical morphism. Then the functor
+$$
+u^{\ast} : \widetilde{X_{\text{\rm ét}}} \to \widetilde{X'_{\text{\rm ét}}}
+$$
+is an equivalence of categories.
+\end{enonce*}
+
+\section{Fiber functors relative to the geometric points of a
+  scheme}\etiquette[3]{VIII.sec3}\pageoriginale
+
+\subsection{}\etiquette[3.1]{VIII.subsec3.1}
+
+Let $X$ be a scheme. We shall call \emph{geometric point} of $X$
+every $X$-scheme $\xi$ which is the spectrum of a \emph{separably
+closed} field $\Omega$. The datum of such a point is therefore equivalent
+to that of an ordinary point $x \in X$, and of a \emph{separably
+closed} extension $\Omega$ of the residue field $k(x)$ of $x$.
+The most frequent case for us will be the one where $\Omega$ is a
+\emph{separable closure} of $k(x)$, which we shall then
+generally denote by $\bar{k(x)}$, the corresponding geometric point of
+$X$ being then denoted $\bar{x}$. For given $x \in X$, the
+$\bar{k(x)}$ (\resp $\bar{x}$) are determined up to \emph{non-unique}
+$k$-isomorphism (\resp $X$-isomorphism). % source misprint: k-isomorphism for k(x)-isomorphism
+
+\begin{enonce*}[remark]{Remarks 3.2}\etiquette[3.2]{VIII.rem3.2}
+In most geometric questions, it is more natural to
+restrict oneself to the case $\Omega$ \emph{algebraically closed}. The
+different convention used here is special to the study of the étale
+topology. It is the convention we had adopted in the
+definition of the fundamental group \SGA 1 V 7. But one will note that the
+developments of loco citato are equally valid with the
+convention adopted here (for the property of $\Omega$ which is
+used there is that every étale covering of the spectrum $\Omega$ is
+trivial, \ie precisely that $\Omega$ is separably closed).
+\end{enonce*}
+
+\begin{enonce*}{Definition 3.3}\etiquette[3.3]{VIII.def3.3}
+Let $X$ be a scheme, $\xi$ a geometric point of $X$, $u : \xi \to
+X$ its structure morphism. One calls (geometric) \emph{fiber functor}
+relative to $\xi$, and one denotes $F \mapsto F_{\xi}$, the functor
+$$
+\widetilde{X_{\text{\rm ét}}} \to (\Ens)
+$$
+composite of
+$$
+\widetilde{X_{\text{\rm ét}}} \xrightarrow{u^{\ast}}
+\widetilde{\xi_{\text{\rm ét}}} \xrightarrow{\Gamma_{\xi}} (\Ens){\quoi}.
+$$
+\end{enonce*}
+
+One can also say that, thanks to \hyperref[VIII.cor2.4]{2.4},
+a geometric point $\xi$ of $X$
+defines a point of the topos $X^{\sim}_{\text{ét}}$ (IV 6.1),
+of which one simply takes the associated fiber functor (\loccit).
+
+\setcounter{subsection}{3}
+\subsection{}\etiquette[3.4]{VIII.subsec3.4}
+
+Since the\pageoriginale  functor $\Gamma_{\xi}$ (functor of sections
+over $\xi$) is an \emph{equivalence} of categories (12.4), the % source misprint: (12.4) for (2.4)
+knowledge of the fiber functors $F \mapsto F_{\xi}$ is
+essentially equivalent to that of the inverse image functors $u^{\ast}$.
+Let us note moreover that it follows immediately from \hyperref[VIII.cor2.5]{2.5} that if
+$\xi$ is a geometric point of $X$ such that there exists an
+$X$-morphism $\xi'\to \xi$ (\ie $\xi'$ corresponds to a separably
+closed extension $\Omega'$ of $\Omega$) then the canonical
+homomorphism $F_{\xi} \to F_{\xi'}$ is a \emph{functorial
+isomorphism}
+$$
+F_{\xi} \simeq F_{\xi'}{\quoi}.
+$$
+This shows that for the study of fiber functors, one can (at the cost of
+replacing $\Omega$ by the separable algebraic closure of $k$ in
+$\Omega$) restrict oneself to the case where $\omega = k(\xi)$ is a % source misprint: \omega for \Omega
+separable closure $\bar{k(x)}$ of $k(x)$, and that the fiber functors
+corresponding to the geometric points of $X$ localized at
+one and the same $x
+\in X$ are isomorphic to each other (in a non-unique way).
+
+One will denote, in accordance with the conventions of \hyperref[VIII.subsec3.1]{3.1},
+by $F_{\bar{X}}$ % source misprint: F_{\bar{X}} for F_{\bar{x}}
+a fiber functor corresponding to the choice of a separable closure
+$\bar{k(x)}$ of $k(x)$.
+
+Let us point out an obvious transitivity property (which shows the
+technical usefulness of not restricting oneself exclusively to geometric points
+defined by separable closures of residue fields): Let $f =
+X'\to X$ be a morphism of schemes, $u' : \xi'\to X'$ a % source misprint: "f =" for "f :"
+geometric point of $X$; then $u = f u': \xi'\to X$ is a geometric % source misprint: "geometric point of X" for "of X'"
+point of $X$ which we shall denote $\xi$; relative to these geometric
+points one has an isomorphism functorial in $F \in \Ob
+\widetilde{X_{\text{ét}}}$:
+$$
+f^{\ast} (F)_{\xi'} \simeq F_{\xi}{\quoi}.
+$$
+This\pageoriginale  follows indeed from the transitivity formula for
+inverse image
+functors
+$$
+(fu)^{\ast} \xrightarrow{\sim} u^{\ast} f^{\ast}{\quoi}. % source misprint: (fu)^* and u^* for (fu')^* and u'^*
+$$
+
+\begin{enonce*}{Theorem 3.5}\etiquette[3.5]{VIII.thm3.5}
+Let $X$ be a scheme.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For every geometric point $\xi$ of $X$, the fiber functor $F
+  \mapsto F_{\xi}$, $\widetilde{X_{\text{\rm ét}}} \to (\Ens)$ commutes with
+  arbitrary $\varinjlim$ (indexed by categories $\in
+  \Uu$) and with finite $\varprojlim$\footnote{It is therefore indeed
+  a ``fiber functor'' in the sense of Exp. IV.}. In particular, it
+  transforms sheaves of groups (\resp abelian sheaves, \etc)
+  into groups (\resp abelian groups, \etc).
+
+\item When $x$ runs through the points of $X$, the fiber functors
+  $F_{\bar{X}}$ form a ``conservative'' family of functors, \ie if $u : F \to G$ is a homomorphism of % source misprint: F_{\bar{X}} for F_{\bar{x}}
+  sheaves on $X$, $u$ is an isomorphism if and only if for
+  every $x \in X$, the corresponding homomorphism $u_{\bar{x}} :
+  F_{\bar{x}} \to G_{\bar{x}}$ is one\footnote{There are therefore ``enough
+  fiber functors'' of the form $F \mapsto
+  F_{\bar{x}}$, in the terminology of IV 6.5.}.
+\end{enumerate}
+\end{enonce*}
+
+Let us note right away, taking into account the exactness properties of a),
+the following formal consequences of b):
+
+\begin{enonce*}{Corollary 3.6}\etiquette[3.6]{VIII.cor3.6}
+Let $u : F \to G$ be a homomorphism of sheaves. Then $u$ is a
+monomorphism (\resp an epimorphism) if and only if for every $x
+\in X$, $u_{\bar{x}}:F_{\bar{x}}\to G_{\bar{x}}$ is injective
+(\resp surjective).
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.7}\etiquette[3.7]{VIII.cor3.7}
+Let $u$, $v : F \to G$ be two morphisms of sheaves on $X$; then
+$u = v$ if and only if for every $x \in X$, one has $u_{\bar{x}} =
+v_{\bar{x}} : F_{\bar{x}} \to G_{\bar{x}}$. In particular, if $u$,
+$v$ are two sections of $F$, one has\pageoriginale  $u = v$ if and
+only if one has
+$u_{\bar{x}} = v_{\bar{x}}$ in $F_{\bar{x}}$ for every $x \in X$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 3.8}\etiquette[3.8]{VIII.cor3.8}
+Let $F \to G \to H$ be a sequence of two homomorphisms of sheaves on
+$X$; then the sequence is exact if and only if for every $x \in X$,
+the corresponding sequence $F_{\bar{x}} \to G_{\bar{x}} \to H_{\bar{x}}$
+is.
+\end{enonce*}
+
+We shall leave to the reader the task of deducing the corollaries
+\footnote{\Cf IV 6.5.2.},
+which will moreover be partially proved
+in the proof that follows.
+
+Assertion a) follows from the exactness properties already pointed out
+in (\hyperrefext[VII][VII.subsec1.4]{1.4}) for every inverse image functor, such as
+$u^{\ast} : \widetilde{X_{\text{ét}}} \to
+\widetilde{\xi_{\text{ét}}}$, and from the fact that
+$\widetilde{\xi_{\text{ét}}} \to (\Ens)$ is an equivalence. To
+prove b), let us note the following formula, which gives a procedure for
+the \emph{computation} of the fiber functors:
+
+\begin{enonce*}{Proposition 3.9\footnotemark}\etiquette[3.9]{VIII.prop3.9}
+\footnotetext{\Cf IV 6.8.3}
+Let $\xi \xrightarrow{u} X$ be a geometric
+point of $X$, and let $C_{\xi}$ be the category of ``$\xi$-pointed
+étale $X$-schemes'', \ie of pairs $(X', u')$, where
+$X'\in \Ob X_{\text{\rm ét}}$ is a scheme étale over $X$, and $u'$ an
+$X$-morphism $\xi \to X'$. Then the opposite category $C^{0}_{\xi}$
+is filtered and for a variable sheaf $F$ (\resp presheaf $P$)
+on $X$, one has a canonical functorial isomorphism
+$$
+F_{\xi} \simeq \varinjlim_{C^{0}_{\xi}} F(X'), (\emph{\resp}
+(aP)_{\xi} \simeq \varinjlim_{C^{0}_{\xi}} P(X')){\quoi},
+$$
+(where $aP$ = sheaf associated to $P$).
+\end{enonce*}
+
+Indeed, let us first note that for every presheaf $P$ on
+$\xi_{\text{ét}}$,
+if $aP$ is the associated sheaf, the natural homomorphism
+$$
+P(\xi) \to aP(\xi)
+$$
+is an isomorphism, as follows for example immediately from the
+explicit computation of\pageoriginale  $aP$ as $L(LP)$ (II 3.19). Let
+$\varphi :
+\widetilde{X_{\text{ét}}} \to \widetilde{\xi_{\text{ét}}}$ be the
+``inverse image'' functor; then $u^{\ast} = \varphi^{\ast}$ is none other
+(III 2.3. (d)) than the composite a $\varphi^{\bigdot} i$, where $i : % source misprint: the "a" of a\varphi^{\bigdot} i is set outside the formula
+\widetilde{X_{\text{ét}}} \to \widehat{X_{\text{ét}}}$
+is the inclusion functor, and $a :
+\widehat{\xi_{\text{ét}}} \to
+\widetilde{\xi_{\text{ét}}}$ the ``associated
+sheaf'' functor. By the preceding remark one finds
+$$
+u^{\ast} (F) (\xi) = (\varphi^{\bigdot} i(F)) (\xi){\quoi},
+$$
+so that it suffices to apply the explicit expression of
+$\varphi^{\bigdot}$ given in the proof of XXX Reference to be included.
+The resp.\ case, where one starts with a presheaf $P$ on $X$, is proved
+in the same way, using the functorial isomorphism $\varphi^{\ast} a(P) \simeq a
+\varphi^{\ast} (P)$ XXX Reference to be included.
+The fact that the category $C_{\xi}$ is filtered (which remains valid
+for \emph{every} $X$-scheme $\xi$, not
+necessarily reduced to a geometric point)
+follows immediately from the
+fact that in $C_{\xi}$ finite projective limits exist, which
+follows from the fact that $X_{\text{ét}}$ is a subcategory of
+$(\Sch) /X$ stable under finite projective limits.
+
+Let now $u : F \to G$ be a homomorphism of sheaves on $X$
+such that for every $x \in X$, $u_{\bar{x}} : F_{\bar{x}} \to
+G_{\bar{x}}$ is a monomorphism; let us prove that $u$ is a
+monomorphism. For this, one must prove that if $X'\in \Ob
+X_{\text{ét}}$, and $\varphi$, $\psi \in F(X')$ are such that $u
+(\varphi) = u (\psi)$, one has $\varphi = \psi$. Replacing $X$ by
+$X'$ and using the transitivity of fiber functors, one may
+suppose $X = X'$. For every $x \in X$, one will have $u
+(\varphi)_{\bar{x}} = u (\psi)_{\bar{x}}$ \ie $u_{\bar{x}}
+(\varphi_{\bar{x}}) = u_{\bar{x}} (\psi_{\bar{x}})$, hence
+$\varphi_{\bar{x}} = \psi_{\bar{x}}$ since $u_{\bar{x}}$ is a
+monomorphism. Using \hyperref[VIII.prop3.9]{3.9}
+it follows that there exists an $X'_x \in \Ob X_{\text{ét}}$, whose image
+contains $x$, such that
+$\varphi$ and $\psi$ have the same inverse image on $X'_x$. Since for
+$x$ variable in $X$, the $X'_x$ form a covering family of
+$X$, it follows that $\varphi = \psi$.
+
+This\pageoriginale proves that if the $u_{\bar{x}}$ are
+monomorphisms, so is $u$. Suppose moreover that the $u_{\bar{x}}$ are
+epimorphisms; let us prove that so is $u$, hence that $u$ is
+an isomorphism. It remains to prove that for every $X'\in \Ob X_{\text{ét}}$,
+and every $\psi \in G (X')$, there exists $\varphi \in F(X')$ such that
+$u(X') (\varphi) = \psi$. One may again suppose $X'= X$, and
+using \hyperref[VIII.prop3.9]{3.9}
+one sees that for every $x \in X$, there exist $X'_x \in \Ob
+X_{\text{ét}}$ such that the image of $X'_x$ in $X$ contains $x$, and a
+$\varphi_x \in F(X'_x)$ whose image in $G (X'_x)$ is
+the inverse image of $\psi$. Using the fact that $u$ is a
+monomorphism, one sees that the $\varphi_{x}$ coincide on the
+$\fprod{X'_x}{X'_x}{X}$ $(x, y \in X)$, hence come from a % source misprint: X'_x \times_X X'_x for X'_x \times_X X'_y
+well-determined $\varphi \in F (X)$, and one will then have $u(\varphi) =
+\psi$ since the inverse images on the $X'_{x}$
+coincide. \cqfd.
+
+\begin{enonce*}[remark]{Scholium 3.10}\etiquette[3.10]{VIII.sch3.10}
+Theorem \hyperref[VIII.thm3.5]{3.5} implies that the collection of
+``fiber functors''
+for the étale topology enjoys the same essential properties as
+in the usual theory of sheaves on a topological
+space. We shall use \hyperref[VIII.thm3.5]{3.5}
+and its corollaries very frequently,
+and for this reason we shall generally dispense with referring to them explicitly.
+\end{enonce*}
+
+\setcounter{subsection}{10}
+\subsection{}\etiquette[3.11]{VIII.subsec3.11}
+
+For every $x \in X$ we shall also denote, by abuse of language, by
+$x$ the $X-$ scheme $\Spec k(x)$, for the usual structure morphism % source misprint: hyphen of "X-scheme" set as a math minus $X-$
+$$
+i_x : x = \Spec k(x) \to X{\quoi}.
+$$
+It gives rise to a canonical functor
+$$
+i_x^{\ast} : \widetilde{X_{\text{ét}}} \to \widetilde{x_{\text{ét}}}{\quoi}.
+$$
+If $F$ is a sheaf on $X$, we shall set $F_x = i^{\ast}_x
+(F)$; it is therefore a sheaf on $x = \Spec k(x)$ (and as such
+can also be identified with a scheme\pageoriginale étale over $x$, by
+virtue of \hyperref[VIII.prop2.1]{2.1}). It depends functorially on $F$, and
+the functor $i^{\ast}_x : F \mapsto F_x$ again commutes with
+arbitrary $\varinjlim$, and finite $\varprojlim$, by virtue of
+\hyperrefext[VII][VII.subsec1.4]{1.4}.
+
+If $\bar{x} = \Spec \bar{k(x)}$, the fiber functor $F \mapsto
+F_{\bar{x}}$ is canonically isomorphic to the composite of the functor $F
+\mapsto F_x$ and the functor $j$ of \hyperref[VIII.prop2.1]{2.1} (taking into account that the latter is
+isomorphic to the fiber functor relative to the geometric point $\Spec
+\bar{k}$ of $\Spec k$). It follows immediately from this and from
+\hyperref[VIII.thm3.5]{3.5} that the
+system of functors $(F \mapsto F_x)$ $(x \in X)$ is again
+conservative. Moreover, if $k(x)$ is separably closed, \ie $x =
+\bar{x}$, the notations $F_x$ and $F_{\bar{x}}$ are, strictly speaking,
+contradictory (the first denoting an object of
+$\widetilde{x_{\text{ét}}}$, the second a set), but by virtue of
+\hyperref[VIII.prop2.1]{2.1} this is an inessential contradiction.
+
+\subsection{}\etiquette[3.12]{VIII.subsec3.12}
+
+One sees by the preceding remarks that if $\bar{x} = \Spec
+k(x)$, then for every sheaf $F$ on $X$, the group $\pi_x = \Gal % source misprint: Spec k(x) for Spec \bar{k(x)}
+(\bar{k(x)}/ k(x))$ acts in a natural way (on the left) on
+the fiber set $F_{\bar{x}}$, so that $F \mapsto F_{\bar{x}}$
+can in fact be considered as a functor
+$$
+\widetilde{X_{\text{ét}}} \to \Bb_{\pi_x}
+$$
+the knowledge of which is essentially equivalent (thanks to
+\hyperref[VIII.prop2.1]{2.1}) to that of the
+functor $F \mapsto F_x$.
+
+This shows, in an important special case, that contrary to what
+happens in the case of sheaves on topological spaces, the
+``fiber functors'' in general admit nontrivial
+automorphisms. More generally, we shall determine in \hyperref[VIII.thm7.9]{7.9} all the
+homomorphisms from one fiber functor to another.
+
+\begin{enonce*}[remark]{Remark 3.13}\etiquette[3.13]{VIII.rem3.13}
+Here\pageoriginale is a sometimes useful generalization
+of \hyperref[VIII.thm3.5]{3.5} b). Consider a subset $E$ of $X$ such that
+for every étale morphism $f : X' \to X$, $E' = f^{-1} (E)$ is ``very
+dense'' in $X'$ (EGA IV 10.1.3), \ie such that for every $f$
+as above, every open $U$ of $X'$ which contains $E'$ is equal
+to $X'$. Then the fiber functors $F_{\bar{x}}$ on
+$\widetilde{X_{\text{\rm ét}}}$, for $x \in E$, already form a
+``conservative family'' (and consequently the corollaries
+\hyperref[VIII.cor3.6]{3.6}, \hyperref[VIII.cor3.7]{3.7} and \hyperref[VIII.cor3.8]{3.8} remain
+valid if one restricts oneself to choosing $x \in E$ in them). This is seen
+immediately by going over again the proof given of
+\hyperref[VIII.thm3.5]{3.5} b). The preceding result applies in particular
+in the following situations:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $X$ is a Jacobson scheme (EGA IV 10.4.1.), for example
+  locally of finite type over a field, or over $\Spec(𝒵)$, and $E$ % source misprint: 𝒵 for \ZZ
+  is the set of closed points of $X$.
+
+\item $X$ is locally of finite type over a scheme $S$, and $E$ is
+  the set of points of $X$ which are closed in their fiber.
+
+\item $X$ is locally noetherian, and $E$ is the set of $x \in
+  X$ such that $\bar{x}$ is a finite set (\ie a % source misprint: \bar{x} for the closure of {x}
+  semi-local scheme of dimension $\leq 1$) \cf \EGA IV 10.5.3 and 10.5.5.
+\end{enumerate}
+\end{enonce*}
+
+\section{Strictly local rings and schemes}\etiquette[4]{VIII.sec4}
+
+\subsection{}\etiquette[4.1]{VIII.subsec4.1}
+
+Recall that one says, following Azumaya, that a local ring $A$ is
+\emph{henselian} if it satisfies the following equivalent conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Every algebra $B$ finite over $A$ is a direct product
+$\prod_{i} B_i$ of local rings (the $B_i$ are then
+necessarily isomorphic to the $B_{\mathfrak{m}_i}$, where\pageoriginale
+$\mathfrak{m}_i$ runs through the maximal ideals of B). % source misprint: B set in text, not math
+
+\item  Every algebra $B$ over $A$ which is the localization of an algebra of
+  finite type $C$ over $A$ at a prime ideal $\mathfrak{p}$ lying over
+  the maximal ideal $\mathfrak{m}$ of $A$, and such that $B /\mathfrak{m}
+  B$ is finite over $k = A / \mathfrak{m}$, is finite over $A$.
+
+\item As (ii). but assuming $C$ étale over $A$ at $\mathfrak{p}$ % source misprint: period for comma after (ii)
+  and $k \to B /\mathfrak{m} B$ an isomorphism.
+
+\item ``Hensel's lemma'' in the classical form is valid
+  for $A$, \ie for every monic polynomial $F \in A [T]$, denoting
+  by $\overset{\bigdot}{F} \in k [T]$ the corresponding reduced polynomial,
+  and for every decomposition
+$$
+\overset{\bigdot}{F} = \overset{\bigdot}{F}_1 \overset{\bigdot}{F}_2
+$$
+of $\overset{\bigdot}{F}$ into a product of two coprime monic
+polynomials, $\overset{\bigdot}{F}_1$, and $\overset{\bigdot}{F}_2$
+lift (in a necessarily unique way) to $F_1$, $F_2 \in A
+[T]$, such that $F = F_1 F_2$.
+
+For the proof of these equivalences and the general properties
+of henselian rings, \cf \EGA IV 18.5.11. Recall that if $A$ is
+an arbitrary local ring, one shows (Nagata) that one can find
+a local homomorphism,
+$$
+A \to A^{h}
+$$
+with $A^{h}$ \emph{henselian}, which is \emph{universal} for the
+local homomorphisms from $A$ into henselian local rings.
+The ring $A^h$ is called the henselization of $A$. The
+construction given in EGA IV 18.6 (different from Nagata's)
+consists in setting
+$$
+A^h = \varinjlim_i A_i{\quoi},
+$$
+where $A_i$ runs through the $A$-algebras essentially of finite type and
+essentially étale\pageoriginale over $A$ (\ie localizations of an
+étale algebra over $A$) such that $A \to A_i$ is a local
+homomorphism and the residue extension $k(A_i) / k(A)$ is trivial. This
+construction shows in particular that $A^h$ is flat over $A$ and that
+if $A$ is noetherian, so is its henselian
+closure.
+\end{enumerate}
+
+\begin{enonce*}{Definition 4.2}\etiquette[4.2]{VIII.def4.2}
+A local ring $A$ is said to be strictly local \emph{if it satisfies
+  one of the following equivalent conditions}:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $A$ is henselian (\hyperref[VIII.subsec4.1]{4.1})
+and its residue field is separably closed.
+
+\item Every local homomorphism $A \to B$, where $B$ is a localization of an
+  étale algebra over $A$, is an isomorphism.
+\end{enumerate}
+
+A scheme is called a \emph{strictly local scheme} if it is isomorphic to the
+spectrum of a strictly local ring.
+\end{enonce*}
+
+The equivalence of (i) and (ii) follows immediately from \hyperref[VIII.subsec4.1]{4.1}.
+Let us note that, in
+geometric form, \hyperref[VIII.def4.2]{4.2} (ii) (\resp \hyperref[VIII.subsec4.1]{4.1} (iii))
+is expressed by saying that
+for every étale scheme $X$ over $Y = \Spec A$, and every point $x$ of the
+fiber $X_y$ (respectively every point of $X_y$ \emph{rational over}
+$k(y)$), where $y$ is the closed point of $Y$, there exists a section of $X$
+over $Y$ passing through $y$ (a section which is moreover necessarily % source misprint: "passing through y" for "passing through x"
+unique).
+
+\begin{enonce*}{Definition 4.3}\etiquette[4.3]{VIII.def4.3}
+Let $X$ be a scheme, $\Oo_{X_{\text{\rm ét}}}$ the sheaf on
+$X_{\text{\rm ét}}$ defined
+by
+$$
+\Oo_{X_{\text{\rm ét}}} (X') = \Gamma (X', \Oo_{X'})
+$$
+(compare \emph{\hyperrefext[VII][VII.sec2]{2}. c)} ), $u : \xi = \Spec (\Omega) \to X$ a
+geometric point of $X$. One calls \emph{strictly local ring of $X$ at
+$\xi$}, and one denotes $\Oo_{{X,}_{\xi}}$ or simply\pageoriginale
+$\Oo_{\xi}$, the fiber of the sheaf $\Oo_{X_{\text{\rm ét}}}$ at the
+point $\xi$. Its spectrum is
+called the \emph{strict localization of $X$ at $\xi$}.
+\end{enonce*}
+
+By virtue of \hyperref[VIII.prop3.9]{3.9}, one has the description
+of the fiber $\Oo_{{X,}_{\xi}}$:
+\begin{equation*}
+\Oo_{{X,}_{\xi}} = \varinjlim \Gamma (X', \Oo_{X'}){\quoi},\tag{$\ast$}
+\end{equation*}
+where $X'$ runs through the opposite filtered category of the category of
+étale schemes over $X$ which are $\xi$-pointed, \ie equipped with an
+$X$-morphism $\xi \to X'$. By the transitivity of inductive
+limits, one can replace in the right-hand side $\Gamma (X',
+\Oo_{X'})$ by $\Oo_{X', x'}$, where $x'$ is the image of $\xi$ in
+$X'$, and one finds the expression
+\begin{equation*}
+\Oo_{{X,}_{\xi}} = \varinjlim_{i} A_i \tag{${\ast}{\ast}$}
+\end{equation*}
+where $A_i$ runs through the algebras essentially of finite type and
+étale over $A = \Oo_{X, x}$ equipped with a $k$-homomorphism $k(A_i)
+\to \Omega$. (N.B. $x$ denotes the image of $\xi$ in $X$). Of
+course the transition homomorphisms between the $A_i$ are the
+local homomorphisms of $A$-algebras $A_i \to A_j$ which make
+the corresponding triangle commutative
+\[
+\xymatrix@R=1.25cm@C=1.75cm{
+k(A_i)  \ar[r] \ar[rd]& k(A_j)\ar[d]    \\
+                      &  \Omega,
+}
+\]
+which implies that if there exists an admissible homomorphism from $A_i$
+to $A_j$, the latter is unique. Hence the inductive limit $({\ast}
+{\ast})$ is a limit relative to a filtered increasing ordered set
+of indices.
+
+\setcounter{subsection}{3}

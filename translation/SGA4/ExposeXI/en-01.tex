@@ -1,0 +1,575 @@
+\chapter{Comparison with classical cohomology: the case of a smooth scheme}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{63}
+
+\section{Introduction}\etiquette[1]{XI.sec1}\pageoriginale
+
+In no.~\hyperref[XI.sec4]{4} we shall prove that the étale cohomology
+with values in a locally constant torsion sheaf coincides
+with the classical cohomology for a scheme $X$ smooth over
+$\Spec\CC$. The proof, which is essentially the one
+given in \cite{1}, is elementary starting from Grauert's theorem
+recalled below (\hyperref[XI.thm4.3]{4.3} (iii)), which says that every finite covering of
+$X(\CC)$ comes from an étale covering of $X$; this is why
+it is given here, although a more complete result will be proved
+later, using Hironaka's theorem of resolution of
+singularities \cite{3} \footnote[1]{Let us note, moreover, that Hironaka's
+  resolution of singularities also makes it possible to give a
+  very simple proof of Grauert's result, and in this respect can
+  be regarded as being in any case at the basis of the
+  comparison theorems. See on this subject the exposé of Mme M. Raynaud
+  in \SGA 1 XII (North Holland Pub. Cie).}. Moreover, the good
+neighborhoods constructed in section 3 could be useful in
+other\pageoriginale situations.
+
+Let us note that it is not true that étale cohomology and classical
+cohomology coincide for sheaves which are not
+torsion sheaves. For example, one has $H^1(X_{\et},\ZZ)=0$ for every
+normal scheme $X$ (\hyperrefext[IX][IX.prop3.6]{3.6} (ii)), but the classical cohomology is
+not necessarily zero.
+
+\section{Existence of sufficiently general hyperplane sections}\etiquette[2]{XI.sec2}
+
+The following result is classical, but a reference is lacking
+(pending \EGA V):
+
+\begin{enonce*}{Theorem 2.1}\etiquette[2.1]{XI.thm2.1}
+Let $k$ be a field and $V\subset \PP^n_k$ a projective algebraic
+scheme purely of dimension $r$. Let $V'$ be the open subscheme
+of the points of $V$ smooth over $\Spec k$ and let $P$ be a rational point
+of $\PP^n$. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item A ``sufficiently general'' linear subspace $L$ of given
+  dimension $d$ of $\PP^n$ meets $V$ transversally at every
+  point of $L\cap V'$.
+
+\item Let $\{H_1,\ldots,H_s\}$ $(s\leq r)$ be a system of hyperplanes of
+  degree $d\geq 2$ passing through $P$ and let $Y=H_1\cap\ldots \cap
+  H_s$. If $\{H_1,\ldots,H_s\}$ is sufficiently general, then $Y$ meets $V$
+  transversally at every point of $Y\cap V'$.
+\end{enumerate}
+\end{enonce*}
+
+The phrase ``for a sufficiently general linear subspace'' means
+that there exists a dense open subset $U$ of the
+Grassmannian which parametrizes the linear subspaces of dimension
+$d$, such that the assertion under consideration about $L$ is true whenever
+the parameter of $L$ is in $U$. This therefore does not imply that there
+exists such an $L$ (defined over $k$), if $k$ is not defined. % source misprint: "si $k$ n'est pas défini" (if k is not defined), presumably "infini" (if k is not infinite)
+Likewise, the hyperplanes of degree $d$ passing through $P$ are
+parametrized\pageoriginale by a projective space $\PP^N$, and the
+phrase ``for $\{H_1,\ldots,H_s\}$ sufficiently general'' means
+that there exists a dense open subset $U$ of $(\PP^N)^s$
+such that the assertion under consideration is true whenever the parameter
+of $(H_1,\ldots,H_s)$ is in $U$.
+
+Proof (i): By induction one is immediately reduced to the case
+where $L$ is a hyperplane. Let $(V'_{\nu})$ be a finite open covering of
+$V'$. If assertion (i) is true when one replaces the symbol $V'$
+by $V'_{\nu}$, whatever $\nu$ may be, it is also true for $V'$, because
+the intersection of a finite number of dense open subsets
+is again open and dense. One can therefore replace the situation by
+an affine algebraic scheme, say $V\subset \EE^n_k=\Spec
+k[x_1,\ldots,x_n]$. The hyperplane $L$ will be the set of zeros of a
+linear equation
+$$
+\ell(x)=a_0+\sum^n_{i=1}a_ix_i{\quoi}.
+$$
+
+Let us recall that a smooth scheme is locally a complete intersection. One
+can therefore replace $V'$ by an open subset of points of $V$
+such that there exist polynomials $f_1(x),\ldots,f_{n-r}(x)$ which
+vanish on $V$ and indices $1\leq j_{\nu}\leq n$
+$(\nu=1,\ldots,n-r)$ such that the determinant
+$$
+\left|\frac{\partial f_i}{\partial x_{j_{\nu}}}\right|\quad
+(i,\nu=1,\ldots,n-r)
+$$
+is invertible. Say $j_{\nu}=\nu$ $(\nu=1,\ldots,n-r)$. Then one can
+solve the equations
+$$
+y_j=\sum^{n-r}_{i=1}\quad c_i\quad \frac{\partial f_i}{\partial x_j}
+$$
+for\pageoriginale $c_i$ as rational functions of the variables $x_i$, $y_j$
+$(i=1,\ldots, n-r; j=1,\ldots,n)$, and these functions $c_i(x,y)$ are
+defined at every point of $V'$.
+
+Now, to say that $L$ meets $V$ transversally at a point $Q$ of $V'$
+amounts to saying that the value of the matrix
+$$
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial
+  f_1}{\partial x_n}\\
+\vdots & &\vdots\\
+\frac{\partial f_{n-r}}{\partial x_1} & & \frac{\partial
+  f_{n-r}}{\partial x_n}\\
+a_1 & \cdots & a_n
+\end{bmatrix}
+$$
+at $Q$ is of rank $n-r+1$. Hence, for $L$ to meet $V$
+transversally at every point of $V'$, it is necessary and sufficient that the
+system of the $r+1$ equations
+\begin{align*}
+a_j &= \sum^{n-r}_{i=1} c_i (x,a)\frac{\partial f_i}{\partial x_j}\qquad
+(j=n-r+1,\ldots, n)\\
+a_0 &+ \sum^n_{i=1} a_i x_i =0
+\end{align*}
+have no solution on $V'$. Such a condition is obviously
+constructible in $(a)$: Let $X=V'\times A$, where $A$ is the affine space
+with coordinates $a_0,\ldots,a_n$, and let $Y\subset X$ be the
+closed subset of the solutions of these equations. The condition is
+that the fiber of $Y/A$ be empty, which is indeed a
+constructible\pageoriginale condition (\EGA IV 9.5.1). It therefore suffices
+to check that the fiber over the generic point of $A$ is empty,
+which is seen immediately from the form of the equations. This completes
+the proof of (i). (ii): Consider the rational map
+$\PP^n\rightarrow \PP^N$ given by the linear system
+of the hyperplanes of degree $d$ ($d\geq 2$) passing through $P$. It is well
+known (and one checks it easily) that it is a ``blowing-up'' of
+$P$, hence gives a locally closed immersion
+$$
+f:\PP^n-\{P\}\longrightarrow \PP^N{\quoi}.
+$$
+Let $V''=V'-(\{P\}\cap V')$, $\bar{V}{}''=F(V'')$ and let $L_i$ be % source misprint: F(V'') for f(V'') (the first argument of the source sisi reads f)
+the hyperplane of $\PP^N$ corresponding to the hyperplanes $H_i$
+$(i=1,\ldots,s)$. Then $V''$ is isomorphic to $\bar{V}{}''$, and by
+the definition of $f$, to say that $Y$ meets $V''$ transversally
+amounts to saying that $L_1\cap\ldots \cap L_s$ meets $\bar{V}{}''$
+transversally. Setting $\bar{V}=$ closure of $\bar{V}{}''$, one
+is reduced to assertion (i) for $\bar{V}$, which implies (ii) with
+$V''$ instead of $V'$. It therefore remains to consider the point $P$, if
+it is a smooth point of $V$. But it is obvious that if
+$\{H_1,\ldots,H_s\}$ is sufficiently general and $P$ is smooth on $V$, then
+$Y$ meets $V$ transversally at $P$, whence the result.
+
+\section{Construction of good neighborhoods}\etiquette[3]{XI.sec3}
+
+\begin{enonce*}{Definition 3.1}\etiquette[3.1]{XI.def3.1}
+An elementary fibration is a morphism of schemes
+${f:X\rightarrow S}$ which can be embedded in a commutative diagram
+$$
+\xymatrix@=2cm{
+X  \ar[r]^{j} \ar[rd]_{f}& \bar{X} \ar[d]^{\bar{f}}& Y \ar[l]_{i}  \ar[ld]^{g}\\
+               &    S   &
+}
+$$
+satisfying\pageoriginale the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $j$ is an open immersion, dense in each fiber, and
+  $X=\bar{X}-Y$.
+
+\item $\bar{f}$ is smooth and projective, with irreducible geometric fibers
+  of dimension $1$.
+
+\item $g$ is an étale covering, and each fiber of $g$ is non-empty.
+\end{enumerate}
+\end{enonce*}
+
+
+One easily checks that such an embedding of $X$ is unique if it
+exists, up to canonical isomorphism.
+
+\begin{enonce*}{Definition 3.2}\etiquette[3.2]{XI.def3.2}
+A good neighborhood relative to $S$ is an $S$-scheme $X$ such that there
+exist $S$-schemes
+$$
+X=X_n,\ldots,X_0=S
+$$
+and elementary fibrations $f_i:X_i\rightarrow X_{i-1}$,
+$i=1,\ldots, n$.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 3.3}\etiquette[3.3]{XI.prop3.3}
+\footnote{This result extends without difficulty to a semi-local
+    assertion.}
+Let $k$ be an algebraically closed field, $X/\Spec k$ a smooth
+    scheme, and $x\in X$ a rational point. There exists an open subset
+    of $X$ containing $x$ which is a good neighborhood (relative to $\Spec k$).
+\end{enonce*}
+
+Proof. Let us take $X$ irreducible. By induction on $\dim
+X=n$, it suffices to find a neighborhood $U$ of $x$ in $X$ and an
+elementary fibration $f:U\rightarrow V$, with $V$ smooth and of
+dimension $n-1$. Indeed, there will exist a neighborhood $V'$ of $v=f(x)$
+which is a good neighborhood, and one will be able to take $U'=U\cap V'$ as good % source misprint: U\cap V' for U\cap f^{-1}(V') (the first argument of the source sisi reads f^{-1}(V'))
+neighborhood of $x$.
+
+One can assume $X\subset \EE^r$ affine. Let $X_0$ be
+the closure of $X$ in $\PP^r$. Let $\bar{X}$ be the normalization of
+$X_0$ and $Y=\bar{X}-X$, with the induced reduced
+structure. Let\pageoriginale moreover $S\subset \bar{X}$ be the
+closed subset of singular points. One has $S\subset Y$ and
+\begin{align*}
+\dim \bar{X} &= \dim X=n{\quoi},\\
+\dim Y &= n-1{\quoi},\\
+\dim S &\leq n-2{\quoi}.
+\end{align*}
+
+Let us embed $\bar{X}$ in a projective space $\PP^N$, by means
+of an invertible sheaf $L$ which is of the form $M^{\otimes r}$ with
+$M$ very ample and $r\geq 2$. There then exist hyperplanes
+$H_1,\ldots, H_{n-1}$ of $\PP^N$, where $H_i$ is the set of
+zeros of
+$$
+\sum^N_{\nu =0}a_{i\nu} x_{\nu} =0{\quoi},
+$$
+which contain $x$ and such that the intersection $L=H_1\cap\ldots \cap
+H_{n-1}$ is of dimension $N-n+1$ and meets $\bar{X}$ and $Y$
+transversally (\hyperref[XI.thm2.1]{2.1}).
+The intersection $\bar{X}\cap L$ is a smooth connected
+curve (this follows from Bertini's theorem), and $Y\cap L$
+is of dimension $0$. Let us moreover choose another hyperplane
+$$
+H_0:\sum^N_{\nu=0}a_{0 \nu}x_{\nu}=0
+$$
+such that $H_0$ meets $X\cap L$ transversally and $H_0\cap
+Y\cap L=∅$.
+
+Consider the projection $\PP^N\rightarrow \PP^{n-1}$
+obtained by ``introducing the projective coordinates''
+$$
+y_i=\sum^N_{\nu =0}a_{i_{\nu}}x_{\nu}{\quoi}. % source misprint: subscript a_{i_{\nu}} for a_{i\nu}
+$$
+It is a rational map defined outside the center of
+projection $C=H_0\cap\ldots \cap H_{n-1}$. Let $\epsilon
+:P'\rightarrow \PP^N$ be the blowing-up of $C$, so that one has a
+diagram
+$$
+\xymatrix@=1.5cm{
+\PP^{N}  \ar[rd]& &P'\ar[ld]^{\pi}\ar[ll]_{\epsilon}\\
+               &\PP^{n-1} &
+}
+$$
+where\pageoriginale $\pi$ is a morphism. Let $\bar{X}{}'\subset P'$ be
+the ``proper'' inverse image of $\bar{X}$, that is,
+the closure of $\epsilon^{-1}(\bar{X}-(\bar{X}\cap C))$. Since by
+hypothesis $C$ meets $\bar{X}$ transversally, the morphism
+$\bar{X}{}'\rightarrow \bar{X}$ is a blowing-up of the finite set
+$\bar{X}\cap C$. Let $X'=X-\bar{X}\cap C$, which is also identified with
+an open subscheme of $\bar{X}{}'$, and $Y'=\bar{X}{}'-X'$ the
+closed subscheme with the induced reduced structure. One has a diagram
+$\DD$ of morphisms
+$$
+\xymatrix@=2cm{
+  X'  \ar[r]^{j} \ar[rd]_{f'}& \bar{X}{}'  \ar[d]^{\bar{f}{}'} & Y'\ar[l]_{i} \ar[ld]^{g'}     &\\
+                           & \PP^{n-1} &\qquad ,
+}
+$$
+and I say that there exists a neighborhood $V$ of $v=f'(x)$ such that the
+restriction of $\DD$ to $V$ satisfies conditions (i), (ii),
+(iii) of (\hyperref[XI.def3.1]{3.1}), hence that $f'_{\mid V}$ is an elementary
+fibration. This will complete the proof.
+
+Condition (i) will be trivial. For (ii), let us note that $\bar{X}\cap L$
+is a smooth curve by hypothesis, and one sees immediately that one has
+a one-to-one morphism ${\bar{f}{}'}^{-1}(v)\rightarrow \bar{X}\cap L$
+induced by $\epsilon$. Hence $\left({\bar{f}{}'}^{-1}(v)\right)_{\red}\rightarrow
+\bar{X}\cap L$ is bijective. To check that $\bar{f}{}'$ is smooth
+over a neighborhood of $v$, it suffices by Hironaka's lemma
+(\SGA 1 II 2.6
+\footnote{and \EGA IV 5.12.10.}) to check that it
+is smooth at the generic point of ${\bar{f}{}'}^{-1}(v)$. At this point,
+$\bar{X}{}'$ is isomorphic to $\bar{X}$, and the morphism is smooth because
+$L$ meets $\bar{X}$ transversally.
+
+It remains to prove that $g'$ is étale in a neighborhood of $v$
+(since $Y$ is of dimension $n-1$, it is obvious that each fiber
+of $g'$ is non-empty). One has $Y'=\epsilon^{-1}(Y)\amalg D_1
+\amalg\ldots \amalg D_r$, where $\bar{X}\cap C=\{P_1,\ldots,P_r\}$ and
+$D_i$ is the blowing-up\pageoriginale of $P_i$ in $\bar{X}$. Each $D_i$
+is identified with $\epsilon^{-1}(P_i)$, and is mapped isomorphically onto
+$\PP^{n-1}$ is defined at every point of % source misprint: words missing before "is defined" (the first argument of the source sisi reads ". Moreover, the projection")
+$Y$, and the morphism
+induced on $Y$ is none other than $g'_{\mid \epsilon^{-1}(Y)}$. It is étale
+over $v$, because $L$ meets $Y$ transversally, hence $g'$ is
+étale over~$v$.
+
+\section{The comparison theorem}\etiquette[4]{XI.sec4}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[4.0]{XI.subsec4.0}
+Let $X$ be a scheme locally of finite type over $\Spec \CC$ and
+consider the usual topology on the space $X(\CC)$ of
+rational points of $X$. One denotes by $X_{\cl}$ the site of
+\emph{local isomorphisms} $f:U\rightarrow X(\CC)$,
+that is, of morphisms $f$ of topological spaces having the
+following property:
+
+For each $x\in U$ there exists an open neighborhood $U_x$ such that
+$f_{\mid U_x}$ is a homeomorphism of $U_x$ onto an open neighborhood of
+$f(x)$.
+
+A family $\{U_{\nu}\rightarrow U\}$ of morphisms of $X_{\cl}$ is
+said to be \emph{covering} if $U$ is the union of the images of the $U_{\nu}$.
+
+Since an open immersion is a local isomorphism, one has a
+morphism (inclusion) of sites (IV\quad )
+\footnote{More precisely, the inclusion of categories
+  $\Ouv(X(\CC))\rightarrow X_{\cl}$ defines a morphism of
+  sites (4.1) in the opposite direction.}
+\begin{equation*}
+\delta:X_{\cl}\longrightarrow X(\CC)\qquad
+(\ast){\quoi}.\tag{4.1}
+\end{equation*}\etiquette[4.1]{XI.eq4.1}
+Now, for each local isomorphism $U\rightarrow X(\CC)$ there
+exists by definition a ``covering'' of $U$ by
+open subsets of $X(\CC)$, and one deduces from (\quad) that the topoi
+associated with the two sites are equivalent (via $\delta_{\ast}$). In
+particular one can replace $X(\CC)$ by $X_{\cl}$ for the
+computation of the usual cohomology.
+
+Now let $f:X'\rightarrow X$ be an étale morphism of
+schemes. Then $f(\CC):X'(\CC)\rightarrow X(\CC)$
+is a local isomorphism. This follows immediately from the\pageoriginale Jacobian
+criterion (\SGA 1 II 4.10) and the implicit function theorem. The
+functor $X'\mapsto X'(\CC)$ therefore gives a morphism of sites
+\begin{equation*}
+\epsilon:X_{\cl}\longrightarrow X_{\et}{\quoi},\tag{4.2}
+\end{equation*}\etiquette[4.2]{XI.eq4.2}
+where $X_{\et}$ is the étale site.
+
+Let us recall the following results \footnote{Which appear in
+  the exposé cited in the footnote on p.~2.}:
+
+\begin{enonce*}{Theorem 4.3}\etiquette[4.3]{XI.thm4.3}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $X$ is connected and non-empty if and only if $X(\CC)$
+  is connected and non-empty.
+
+\item The functor $\epsilon$ is fully faithful.
+
+\item (``Grauert-Remmert theorem''). The functor $\epsilon$
+  induces an equivalence of the category of finite coverings of
+  $X(\CC)$, endowed with its usual topology of a locally
+  compact space, with the category of étale coverings of $X$.
+\end{enumerate}
+\end{enonce*}
+
+We shall accept (i) as known. It follows for example from (GAGA)
+\cite{4}. Assertion (ii) follows easily from (i). Indeed, to
+check the surjectivity assertion contained in (ii), let
+$\varphi:X'(\CC)\rightarrow X''(\CC)$ be an
+$X(\CC)$-morphism. One can assume all the schemes connected
+and affine, hence separated. Then the graph $\Gamma$ of $\varphi$ is
+a connected component of $\fprod{X'}{X''}{X}(\CC)$, whence
+$\Gamma=Y(\CC)$ for a certain connected component $Y$ of
+$\fprod{X'}{X''}{X}$, by (i). Then $Y$ is the graph of a morphism
+$f:X'\rightarrow X''$ which induces $\varphi$, \ie the projection
+$Y\rightarrow X'$ is an isomorphism: indeed % source misprint: Y(C) -> X(C), presumably Y(C) -> X'(C)
+$Y(\CC)\rightarrow X(\CC)$ is an isomorphism, from which one
+easily draws that the same holds for $Y\rightarrow X'$ (which is
+étale, radicial, surjective!). For (iii) everything comes down, by (ii), to
+proving that every finite covering of $X(\CC)$ is of the
+form $X'(\CC)$ where $X'\rightarrow X$\pageoriginale is étale.
+
+For this, one reduces immediately by descent (\SGA 1 IX 4.7) to the
+case $X$ connected and normal. The problem is local on $X$ (for the
+Zariski topology), and one can therefore assume $X$ affine. Let
+$f:X\rightarrow \EE^n$ be a finite morphism, and $T'\rightarrow
+X(\CC)$ a connected finite covering. One observes immediately
+that the composite morphism $\eta':T'\rightarrow
+\EE^n(\CC)$ is an ``analytic covering'' in
+the sense of (\cite{2} \S \hyperref[XI.sec2]{2}, Def.~\hyperref[XI.sec3]{3}).
+According to (\cite{2} \S \hyperref[XI.sec2]{2}, Satz 8) extends to an % source misprint: subject missing before "extends" (the first argument of the source sisi reads $\eta'$)
+``analytic covering'' $\eta:T\rightarrow
+\PP^n(\CC)$, and it suffices to prove that $\eta$ is
+induced by a suitable morphism of schemes $f:Y\rightarrow \PP^n$,
+with $Y$ normal. Now the fundamental theorem (\cite{2} \S 13
+Satz 42) asserts that there is a canonical normal analytic structure
+on $T$ such that $\eta$ induces a morphism of analytic
+spaces. Since $\eta$ is then a finite morphism, the direct
+image of the structure sheaf on $T$ is a sheaf $\mathfrak{a}$
+of coherent analytic algebras on $\PP^n$. It follows from
+GAGA \cite{4}
+that $\mathfrak{a}$ is the analytic sheaf associated with an
+algebraic sheaf $A$ on $\PP^n$, and one takes
+$Y=\sheaf{\Spec}A$.
+
+We can now prove the following result:
+
+\begin{enonce*}{Theorem 4.4}\etiquette[4.4]{XI.thm4.4}
+Let $X$ be a scheme smooth over $\Spec \CC$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item There is an equivalence between the category of constructible
+  locally constant torsion sheaves on $X_{\et}$ and the
+  category of locally constant torsion sheaves with finite
+  fibers on $X_{\cl}$, the equivalence being given by the
+  quasi-inverse functors ${}_{\ast}$ and ${}^{\ast}$. % source misprint: functors written without the letter \epsilon (\epsilon_{\ast}, \epsilon^{\ast})
+
+\item Let $F$ be a locally constant torsion sheaf with finite
+  fibers on $X_{\cl}$, and let us also denote by $F$ the sheaf
+  $\epsilon_{\ast}F$ induced on $X_{\et}$. Then
+$$
+R^q\epsilon_{\ast}F=0\quad \mbox{ if } q>0{\quoi}.
+$$
+
+\item With\pageoriginale the notation of {\rm(i)}, the canonical % source misprint: (i), presumably (ii), where F is introduced
+  morphism
+$$
+H^q(X_{\et},F)\longrightarrow H^q(X_{\cl},F)
+$$
+is bijective for each $q$. In particular,
+$$
+H^q(X_{\et}, \ZZ/n)\xrightarrow{\sim} H^q(X_{\cl},\ZZ/n)
+$$
+for each $q$.
+\end{enumerate}
+\end{enonce*}
+
+Proof. For (i), let us note that the sheaves in question are
+those which are representable by étale coverings of $X$ (\resp
+by finite coverings of $X(\CC)$). Since there is an
+equivalence between the categories of these coverings
+(\hyperref[XI.thm4.3]{4.3}), assertion
+(i) follows immediately. The isomorphism of (iii) is a consequence
+of (ii) and of the Leray spectral sequence V 5.2
+for $\epsilon$. It
+therefore remains to prove (ii).
+
+Now $R^q\epsilon_{\ast}F$ is the sheaf associated with the presheaf
+$\Rr^qF,$ where $(\Rr^qF)(X')=H^q(X'_{\cl},F)$ for
+$X'\rightarrow X$ étale. To prove that $R^q\epsilon_{\ast}F=0$ if
+$q>0$, one must therefore prove the following:
+
+\begin{enonce*}{Lemma 4.5}\etiquette[4.5]{XI.lem4.5}
+Let $\xi\in H^q(X_{\cl},F)$ and $x\in X_{\cl}=X(\CC)$. There
+exists an étale morphism $X'\rightarrow X$ whose image contains $x$
+and such that the image of $\xi$ in $H^q(X'_{\cl},F)$ is zero.
+\end{enonce*}
+
+Proof of the lemma. Induction on $n=\dim X$; the problem is
+local on $X$ for the étale topology, and one can therefore assume $F$
+constant, and by dévissage one can even assume that
+$F=\ZZ/n$. Moreover, by replacing $X$ by a Zariski open
+neighborhood of $x$, one can (\hyperref[XI.prop3.3]{3.3}) assume that $X$ admits an
+elementary fibration (\hyperref[XI.def3.1]{3.1}) $f:X\rightarrow S$. Let us take up again the
+notation of (\hyperref[XI.def3.1]{3.1}): by\pageoriginale direct computation, one sees that
+$R^q{j}_{\ast}F=0$ if $q>1$, that $R^1j_{\cl\!\ast}F$ is
+the extension by $0$ of a constant sheaf on $Y_{\cl}$, and finally that
+$j_{\cl\!\ast}F$ is the constant sheaf $\ZZ/n$ on
+$\bar{X}$. Moreover, one can compute $R^q
+\bar{f}_{\cl\!\ast}(j_{\cl\!\ast}F)$ fiber by fiber. From the Leray
+spectral sequence
+$$
+E^{pq}_2=R^p\bar{f}_{\cl\!\ast}(R^qj_{\cl\!\ast}F)\Longrightarrow
+R^{p+q}f_{\cl\!\ast}F
+$$
+one deduces that one can likewise compute $R^{p+q}f_{\cl\!\ast}F$ fiber
+by fiber, and hence that
+
+$R^0f_{\cl\!\ast}\ZZ/n=\ZZ/n$,
+
+$R^1f_{\cl\!\ast}\ZZ/n$ is a locally constant torsion
+  sheaf on $S_{\cl}$,
+
+$R^qf_{\cl\!\ast}\ZZ/n=0$ if $q>1$.
+
+The Leray spectral sequence
+
+$E^{pq}_2=H^p(S_{\cl}, R^qf_{\cl\!\ast}F)\Longrightarrow
+H^{p+q}(X_{\cl},F)$
+
+\noindent
+thus reduces to the exact sequence
+\begin{equation*}
+\ldots\longrightarrow H^q(S_{\cl},f_{\cl\!\ast}F)\longrightarrow
+H^q(X_{\cl},F)\longrightarrow H^{q-1}(S_{\cl},
+R^1f_{\cl\!\ast}F)\longrightarrow\tag{$\ast$}
+\end{equation*}
+Let $s$ be the image of $x$ in $S$. By the induction hypothesis and thanks
+to (i), there exists for each class $\eta\in H^q(S_{\cl},G)$ ($G$
+locally constant torsion, with finite fibers) an ``étale
+neighborhood'' $S'\rightarrow S$ of $s$ such that the image of $\eta$ in
+$H^q(S'_{\cl},G)$ is zero. Now the functors $R^qf_{\cl\!\ast}$
+obviously commute with étale base changes, and if
+$S'\rightarrow S$ is an étale neighborhood of $s$, then
+$X'=\fprod{X}{S'}{S}\rightarrow X$ is an étale neighborhood of
+$x$. When $q\geq 1$ one therefore concludes thanks to the exact sequence
+$(\ast)$ by taking first $G=R^1f_{\cl\!\ast}F$ and
+then\pageoriginale $G=f_{\cl\!\ast}F$.
+When $q=1$, one notes that
+$H^1(X_{\cl},\ZZ/n \ZZ)$ (\resp
+$H^1(X,\ZZ/n\ZZ)$) classifies the principal étale coverings
+of $X_{\cl}$ (\resp $X$), with group
+$\ZZ/n\ZZ$, hence by virtue of \hyperref[XI.thm4.3]{4.3} (iii) the map
+$H^1(X,\ZZ/n\ZZ)\rightarrow
+H^1(X_{\cl},\ZZ/n\ZZ)$ is bijective, whence at once the
+effaceability result \hyperref[XI.lem4.5]{4.5} for $q=1$.
+
+\begin{enonce*}[remark]{Variant 4.6}\etiquette[4.6]{XI.var4.6}
+One can also prove (\hyperref[XI.lem4.5]{4.5}) in the following elegant way, due to
+Serre: one remarks that a connected good neighborhood (\hyperref[XI.def3.2]{3.2}) $X$ satisfies the
+two following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\pi_n(X(\CC))=0$ if $n>1$.
+
+\item $\pi_1(X(\CC))$ is a successive extension of finitely generated
+free groups.
+\end{enumerate}
+\end{enonce*}
+
+Indeed, if $X\rightarrow S$ is an elementary fibration where $S$ is
+a good neighborhood, one can assume (i) and (ii) true for $S$ by
+induction. Now $X(\CC)\rightarrow S(\CC)$ is a locally trivial
+fiber space, as one easily sees, with fibers isomorphic
+to $X_0(\CC)$, where $X_0$ is an arbitrary fiber of
+$X/S$. Now $X_0$ is a connected non-singular \emph{non-complete}
+curve, and it is well known that this implies that
+$\pi_n(X_0(\CC))=0$ if $n>1$, and that
+$\pi_1(X_0(\CC))$ is a free group.
+Then (i) and (ii)
+are consequences of the exact homotopy sequence
+$$
+\longrightarrow \pi_0(X_0(\CC))\longrightarrow % source misprint: \pi_0(X_0(\CC)), presumably \pi_n(X_0(\CC))
+\pi_n (X(\CC))\longrightarrow \pi_n
+(S(\CC))\longrightarrow\ldots
+$$
+
+Hence $X(\CC)$ is a $K(\pi,1)$ space, and this implies that
+every cohomology class $\xi\in H^n(X(\CC),F)$ becomes
+zero on the universal covering of $X(\CC)$. It suffices to
+prove that $\xi$ already becomes zero on a finite covering $X'$ of
+$X$, which amounts to the same as proving that
+$\pi_1=\pi_1(X(\CC))$ is\pageoriginale a \emph{good group}
+(\cf CG 1 16),
+ that is, that the morphism from $\pi_1$ to its
+completion ${\pi}_1=\varprojlim_N \pi_1/N$ (where $N$ runs through the set of % source misprint: completion written {\pi}_1 without the hat (the first argument of the source sisi reads \widehat{\pi}_1)
+invariant subgroups
+of $\pi_1$ of finite index) induces a
+bijection.
+$$
+H^q(\widehat{\pi}_1,M)\xrightarrow{\sim} H^q(\pi_1,M)
+$$
+for every finite continuous $\pi_1$-module $M$ (where the symbol on the left is
+the cohomology of $\widehat{\pi}_1$ as a profinite group). Now
+a successive extension of finitely generated free groups is a good
+group (\cf CG I p.~15-16, exc.~1,2), whence the result.
+
+\begin{thebibliography}{99}
+\bibitem{1} GIRAUD J., ``Analysis Situs'', Séminaire
+Bourbaki, Exposé no.~256.
+
+\bibitem{2} GRAUERT H and REMMERT R., ``Komplexe Räume'', % source misprint: period missing after the initial H
+Math, Ann. Bd. 136, p. 245 (1958).
+
+\bibitem{3} HIRONAKA H., ``Resolution of singularities of an
+algebraic variety over a field of characteristic zero'' Annals of
+Math. Vol. 39, no.~1, 2 (1964). % source misprint: Vol. 39 for Vol. 79
+
+\bibitem{4} SERRE J.P., ``Géométrie Algébrique et Géométrie
+Analytique'', Annales de l'Institut Fourier, t. VI, p. 1-12 (1956). % source misprint: p. 1-12 for p. 1-42
+\end{thebibliography}

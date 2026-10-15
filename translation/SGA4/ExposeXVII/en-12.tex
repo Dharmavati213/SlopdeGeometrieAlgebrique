@@ -1,0 +1,543 @@
+\subsection*{Application 1. The case of smooth curves}\pageoriginale
+
+\subsubsection{}\etiquette[6.3.8]{XVII.subsubsec6.3.8}
+Let $f:X\rightarrow S$ be a smooth and quasi-projective curve over $S$,
+\ie a smooth quasi-projective morphism purely of relative dimension
+1. The theory of Hilbert schemes \textsc{Grothendieck} \cite{Gr}) shows that the % source misprint: unmatched closing parenthesis after \cite{Gr} (the corrected branch drops the opening bracket)
+   fpqc sheaf $\sheaf{\Div}^{n}_{X/S}$ which, to each $S$-scheme $S'$,
+   associates the set of relative divisors on $X'=\fprod{X}{S'}{S}$
+   which are \emph{finite} over $S$ and of degree $n$, is a
+   representable sheaf.
+
+For each relative divisor $E$ on $X$, finite of degree $n$ over $S$,
+one has a canonical element \eqhyperref[XVII.eq6.3.4.2]{6.3.4.2} $t(E)\in \Sym^{n}_{S}(E)$,
+with image $\sigma(E)$ in $\Sym^{n}_{S}(X)$. This construction, being
+compatible with every base change, defines
+$$\etiquette[6.3.8.1]{XVII.eq6.3.8.1}
+\sigma:\sheaf{\Div}^{n}_{X/S}\longrightarrow
+\Sym^{n}_{S}(X):E\longrightarrow \sigma(\Oo_{E}){\quoi}.\leqno(6.3.8.1)
+$$
+
+Each section $s$ of $f$ defines a relative divisor finite over $S$ of
+degree 1, the divisor $s(S)$. The morphism
+\[
+(X/S)^{n}\longrightarrow \sheaf{\Div}^{n}_{X/S}:(s_{i})_{0<i\leq
+n}\longmapsto \sum s_{i}(S)
+\]
+is symmetric, and therefore induces a morphism
+$$\etiquette[6.3.8.2]{XVII.eq6.3.8.2}
+\alpha:\Sym^{n}_{S}(X)\longrightarrow \sheaf{\Div}^{n}_{X/S}{\quoi}.\leqno(6.3.8.2)
+$$
+
+\begin{enonce*}{Proposition 6.3.9}\etiquette[6.3.9]{XVII.prop6.3.9}
+The morphisms $\sigma$ and $\alpha$ of \hyperref[XVII.subsubsec6.3.8]{6.3.8} are isomorphisms
+inverse to each other.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $\sigma\alpha=\Id$. It suffices to prove that the composite arrow
+$$
+(X/S)^{n}\xrightarrow{\pi}\Sym^{n}_{S}(X)\xrightarrow{\alpha}\sheaf{\Div}^{n}_{X/S}\xrightarrow{\sigma}\Sym^{n}_{S}(X)
+$$
+is\pageoriginale $\pi$. For $n=1$, the assertion is clear; the
+general case follows from it via the
+
+\begin{enonce*}{Lemma 6.3.9.1}\etiquette[6.3.9.1]{XVII.lem6.3.9.1}
+With the notations of \hyperref[XVII.prop6.3.5]{6.3.5} and \eqhyperref[XVII.eq6.3.8.1]{6.3.8.1}, one has
+\[
+\sigma(E+F)=d(\sigma(E),\sigma(F)){\quoi}.
+\]
+\end{enonce*}
+
+This lemma follows from \hyperref[XVII.prop6.3.5]{6.3.5}, \hyperref[XVII.lem6.3.6]{6.3.6} and from the exact sequence
+\[
+0\longrightarrow \Oo(-F)\otimes \Oo_{E}\longrightarrow
+\Oo_{E+F}\longrightarrow \Oo_{F}\longrightarrow 0{\quoi}.
+\]
+
+\item One knows that $\sheaf{\Div}^{n}_{X/S}$ is smooth over $S$ (there is no
+obstruction to lifting divisors on a curve infinitesimally (\cf \SGA 3 XI 1)). The morphism
+$\alpha\pi:(X/S)^{n}\rightarrow \sheaf{\Div}^{n}_{X/S}$ is a
+quasi-finite surjective morphism between schemes smooth over $S$, whose source has
+equidimensional fibers. It is therefore flat (\EGA ${\rm 0_{IV}}$ 17.3.5),
+hence $\alpha\pi$ is an epimorphism of fppf sheaves, hence so is
+$\alpha$. Taking a) into account, this completes the proof of \hyperref[XVII.prop6.3.9]{6.3.9}.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Lemma 6.3.10}\etiquette[6.3.10]{XVII.lem6.3.10}
+Let $k$ be a commutative ring, $M$ a free $k$-module and $u$ an
+endomorphism of $M$. Denote by $N_{\det(u-T)=0}$ the norm from
+$k[T]/\det(u-T)$ to $k$. For $P\in k[T]$, one then has
+\[
+N_{\det(u-T)=0} (P(T))=\det(P(u),M){\quoi}.
+\]
+\end{enonce*}
+
+It is a matter of verifying an algebraic identity between the coefficients
+of the matrix of $u$ and the coefficients of $P$. To prove \hyperref[XVII.lem6.3.10]{6.3.10},
+it therefore suffices (thanks to familiar arguments) to treat the case where
+$k$ is an algebraically closed field and where $u$ is semisimple, with
+eigenvalues $a_{i}$.
+
+One\pageoriginale then has
+\begin{align*}
+& \det(u-T)=\Pi(a_{i}-T)\\
+& N_{\det(u-T)=0}(P(T))=\Pi P(a_{i})\quad\mbox{\rm and}\\
+& \det(P(u),M)=\Pi P(a_{i}){\quoi}.
+\end{align*}
+
+\setcounter{subsubsection}{11}
+\setcounter{paragraph}{-1}
+\paragraph{}\etiquette[6.3.11.0]{XVII.par6.3.11.0}
+Let $f:X\rightarrow S$ be a quasi-projective morphism, of
+finite presentation, flat with fibers purely of dimension 1 and
+Cohen-Macaulay; these conditions are thus satisfied if $X$ is a
+smooth quasi-projective curve over $S$. Let $\Ff $ be an
+$\Oo_{X}$-module, finite locally free \emph{over} $S$. The module
+$\Ff $ being zero on an open subset of $X$ that is dense fiber by fiber,
+one has a canonical arrow $\psi:\Oo_{X}\rightarrow
+\det^{\ast}(\Ff )$ (\SGA 6 XI or \textsc{Mumford} \cite[\chap~5 \S~3]{Mu}). One
+will denote by $\delta(\Ff )$ the divisor defined by the annihilator
+ideal of $\coker(\psi)$ (Ibidem); this divisor is finite over $S$.
+
+\begin{enonce*}{Proposition 6.3.11.1}\etiquette[6.3.11.1]{XVII.prop6.3.11.1}
+Under the hypotheses \hyperref[XVII.par6.3.11.0]{6.3.11.0} and with the notations of
+\hyperref[XVII.subsubsec6.3.8]{6.3.8} and \eqhyperref[XVII.eq6.3.4.1]{6.3.4.1}, if $\Ff $ is of
+rank $n$, then $\delta(\Ff )$ is of degree $n$ and
+\[
+\sigma(\Ff )=\sigma(\delta(\Ff )){\quoi}.
+\]
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item \emph{Case $f$ smooth.} One reduces in the standard way to the case
+$S$ local artinian with algebraically closed residue field. The additivity
+(\hyperref[XVII.prop6.3.5]{6.3.5}) of $\sigma$ allows one to assume the support of $\Ff $
+concentrated at a rational point $x$ of $X$. One verifies at once that if
+$T$ is a uniformizer at $x$, defining $p:X\rightarrow
+\AAA^{1}_{S}$, then $p_{\ast}(\Oo_{\delta(\Ff )})\simeq
+\Oo_{\delta(p_{\ast}\Ff )}$ (because the constructions
+performed commute with passage to the completion). One reduces thereby and by
+\hyperref[XVII.prop6.3.7]{6.3.7} to the case where $X=\AAA^1_{S}$.
+
+If\pageoriginale $X=\AAA^1_{S}$ and if $S$ is affine,
+$S=\Spec(k)$, then $\Ff $ is identified with a
+locally free $k$-module $M$, endowed with an endomorphism $u$ (the action of
+$T$). The module $M$, as a $k[T]$-module, admits the resolution
+\[
+0\rightarrow
+k[T]\otimes_{k}M\xrightarrow{\varphi}k[T]\otimes_{k}M\xrightarrow{\epsilon}
+M\rightarrow 0{\quoi},
+\]
+where $\epsilon(P\otimes m)=P(u)(m)$ and where $\varphi(1\otimes m)=1\otimes
+um-T\otimes m$. From the formula $\varphi=u-T$, one deduces that the divisor
+$\delta(\Ff )$ has as equation $\det(u-T,M)=0$.
+
+To verify \hyperref[XVII.prop6.3.11.1]{6.3.11.1}, it suffices to show that, after any change
+of base and for every section $\varphi$ of $\Oo_{X}$, one has
+\[
+{\det}_{k}(\varphi,M)={\det}_{k}(\varphi,\Oo_{\delta(\Ff )})(=N_{\delta(\Ff )/S}(\varphi)){\quoi}.
+\]
+For $\varphi=P(T)$, this is what \hyperref[XVII.lem6.3.10]{6.3.10} asserts.
+
+\item General case. Let us first make the statement to be proved explicit in the
+following more concrete form:
+
+\begin{enonce*}{Corollary 6.3.11.2}\etiquette[6.3.11.2]{XVII.cor6.3.11.2}
+Under the hypotheses \hyperref[XVII.par6.3.11.0]{6.3.11.0} on $f:X\rightarrow S$, let $M$ be a
+locally free module of finite type on $X$, and $u$ an endomorphism
+of $M$ such that $\det u$ is a section of $\Oo_{X}$ regular on
+each fiber $X_{s}$ (from which it follows that $\Coker u=M/u(M)$ and $\Coker
+\det u=\Oo_{X}/\det u$ are both flat of finite presentation
+over $S$ and with quasi-finite supports). Suppose that the common support\nde{the support of $M/uM$ in the sense of \hyperref[XVII.subsubsec6.3.4]{6.3.4} is a subscheme of the support of $\Oo/\det u$ defined by a Nilideal.} of
+these sheaves is finite over $S$, so that they define
+locally free sheaves of finite type on $S$. Then for every
+section $\varphi$ of $\Oo_{X}$, the determinants with respect to
+$\Oo_{S}$ of $\varphi$ acting on $\Coker u$ and on $\Coker \det u$
+are equal:
+$$\etiquette[6.3.11.3]{XVII.eq6.3.11.3}
+{\det}_{S}(\varphi,M/u(M))={\det}_{S}(\varphi,\Oo_{X}/\det
+u){\quoi}.\leqno(6.3.11.3)
+$$
+\end{enonce*}
+
+One\pageoriginale will note that this statement implies the equality of the ranks
+of the two locally free Modules considered on $S$, for reasons
+of homogeneity (when one replaces $\varphi$ there by $T\varphi$, $T$ an
+``indeterminate'' section of $\Oo_{S}$). Moreover, replacing
+$\varphi$ by $1+T\varphi$, where $T$ is such an indeterminate
+(precisely, one makes a base change $S'=S[T]\rightarrow
+S$), one deduces from \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3} the apparently more general formula
+$$\etiquette[6.3.11.4]{XVII.eq6.3.11.4}
+\Pol_{S}(\varphi,M/uM)(T)=\Pol_{S}(\varphi,\Oo_{X}/\det u)(T)\leqno(6.3.11.4)
+$$
+on the characteristic polynomials.
+
+To prove \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3}, we shall reduce to the smooth case already
+proved. By étale localization on $S$, one reduces to the case where $S$ is
+strictly local with closed point $s$, then by additivity one reduces
+to the case where the support of $M/u(M)$ has a single point on $X_{s}$, say
+$x$. At the cost of making a flat extension of the base, one can assume
+the residue extension $k(x)/k(s)$ trivial, and at the cost of replacing $X$
+by a sufficiently small neighborhood of $x$, and of adding to $\varphi$ a
+function that induces the zero operation on $M/u(M)$ and on
+$\Oo_{X}/ \det u$ (which does not modify the formula to be proved), one
+sees easily that one can assume that $\varphi$ induces a section of
+$\Oo_{X_{s}}$ regular at $x$, hence (at the cost of shrinking $X$)
+defines a quasi-finite and flat morphism
+$$
+p:X\longrightarrow X'=S[T]{\quoi}.
+$$
+By étale localization on $X$ and on $X'$, one can therefore assume
+that one has a \emph{finite} and \emph{flat} morphism $p$ as above, with
+$X'$ smooth over $S$, and $\varphi=p^{\ast}(\varphi')$, where $\varphi'$ is
+a section of $\Oo_{X'}$. Then set
+\begin{align*}
+& M'=p_{\ast}(M)\quav u'=p_{\ast}(u){\quoi},\\
+& P=\Coker u\quav Q=\Coker \det u{\quoi},\\
+& P'=\Coker u'\quav Q'=\Coker \det u'{\quoi}.
+\end{align*}
+One\pageoriginale knows that one has
+\[
+\det u'=N_{X/X'}\det u,\quad\mbox{\rm hence}\quad Q'=\Coker
+N_{X/X'}(\det u){\quoi}.
+\]
+One has trivially
+\[
+{\det}_{S}(\varphi,P)={\det}_{S}(\varphi',P'){\quoi},
+\]
+and by formula \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3} proved in the smooth case,
+\[
+{\det}_{S}(\varphi',P')={\det}_{S}(\varphi',Q'){\quoi},
+\]
+so that it remains to prove the formula
+\[
+{\det}_{S}(\varphi',Q')={\det}_{S}(\varphi,Q){\quoi},
+\]
+which is \emph{equivalent} to formula \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3} to be established. One therefore sees
+that the validity of the latter depends only on the section $\det u$ of
+$\Oo_{X}$, or again that it is equivalent to the same formula in the case
+where $M$ is replaced by $\Oo_{X}$, and $\varphi$ by $\det u$. But % source misprint: "$\varphi$ by $\det u$", presumably for $u$ replaced by $\det u$
+in the case $M=\Oo_{X}$ formula \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3} is tautological!
+This completes the proof.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 6.3.11.5}\etiquette[6.3.11.5]{XVII.rem6.3.11.5}
+In\pageoriginale the case where $S$ is artinian, the equality of the ranks over
+$S$ of $\Coker u$ and $\Coker \det u$ (notations of \hyperref[XVII.cor6.3.11.2]{6.3.11.2}) is a
+special case of \EGA IV 21.10.17.3, of which \eqhyperref[XVII.eq6.3.11.3]{6.3.11.3} can be
+considered a ``relative'' version.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.3.12}\etiquette[6.3.12]{XVII.prop6.3.12}
+Let $X$ and $Y$ be two quasi-projective curves of finite
+presentation, flat with CohenMacaulay fibers over $S$, and $u:X\rightarrow Y$ % source misprint: the corrected branch of Cohen\sisi{-}Macaulay prints "CohenMacaulay" without hyphen
+a quasi-finite and flat morphism.
+
+The following diagram
+\[
+\xymatrix@C=4em{
+\sheaf{\Div}^{n}_{X/S}  \ar[r]^{u_{\ast}} \ar[d]_{\sigma_X} &
+\sheaf{\Div}^{n}_{Y/S} \ar[d]_{\sigma_Y}\\
+\Sym^{n}_S(X)     \ar[r]^{\Sym^{n}(u)} & \Sym^{n}_S(Y)
+}
+\]
+is then commutative \footnote[1]{\label{XVII.note192}The morphism $u_{\ast}$ is defined
+because one restricts oneself to divisors \emph{finite} over $S$. One takes for
+example as definition $u_{\ast}(D)=\delta(u_{\ast}\Oo_{D})$,
+a formula which coincides with \EGA IV 21.5.5 for $u$ finite.}.
+\end{enonce*}
+
+Since $u_{\ast}(D)=\delta(u_{\ast}\Oo_{D})$, \hyperref[XVII.prop6.3.12]{6.3.12} follows from
+\hyperref[XVII.prop6.3.7]{6.3.7} and \hyperref[XVII.prop6.3.11.1]{6.3.11.1}.
+
+\subsection*{Application 2. The trace morphism}
+
+\setcounter{subsubsection}{12}
+\subsubsection{}\etiquette[6.3.13]{XVII.subsubsec6.3.13}
+Let $G$ be an abelian sheaf on the big fppf site of a scheme $S$
+(\hyperref[XVII.subsec0.10]{0.10}). Suppose that $G$ satisfies the following condition.
+
+\paragraph{}\etiquette[6.3.13.1]{XVII.par6.3.13.1}
+\emph{For every flat affine morphism of finite presentation
+$f:X\rightarrow Y$ of $S$-schemes, and for every integer $n\geq 1$, the
+morphism}
+\[
+\Hom_{S}(\Sym^{n}_{Y}(X),G)\longrightarrow \Hom_{S}((X/Y)^{n},G)
+\]
+\emph{is\pageoriginale injective and has as image the set of
+symmetric morphisms from $(X/Y)^{n}$ to $G$.}
+
+This condition is stable under base change.
+
+Let $f:T\rightarrow S$ be a finite locally free morphism of rank
+$n$. Let $\pr_{i}$ be the $i$-th projection of $(T/S)^{n}$
+to $T$, and $t$ the section \eqhyperref[XVII.eq6.3.4.2]{6.3.4.2} of $\Sym^{n}_{S}(T)$. If $u\in
+G(T)$, then $\sum \pr^{\ast}_{i}(u)$ is a symmetric element of
+$G((T/S)^{n}$) and therefore defines
+\[
+u_{n}\in G(\Sym^{n}_{S}(T)){\quoi}.
+\]
+One sets
+\[
+\Tr_{f}(u)=t^{\ast}(u_{n}){\quoi}.
+\]
+
+When $f$ is finite locally free, one defines $\Tr_{f}(u)$,
+locally on $S$, by the preceding formula. This construction is
+compatible with every base change and therefore defines a
+\emph{trace morphism}
+$$\etiquette[6.3.13.2]{XVII.eq6.3.13.2}
+\Tr_{f}:f_{\ast}f^{\ast}G\longrightarrow G{\quoi}.\leqno(6.3.13.2)
+$$
+
+\subsubsection{}\etiquette[6.3.14]{XVII.subsubsec6.3.14}
+Condition (\hyperref[XVII.par6.3.13.1]{6.3.13.1}) is satisfied in the following cases
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $G$ is representable, by definition of symmetric
+powers.
+
+\item For $G$ the inverse image on $S_{\text{\rm fppf}}$ of a
+sheaf on the small étale site of $S$ (\hyperref[XVII.subsec0.10]{0.10}).
+
+\item For $G$ defined by a quasi-coherent $\Oo_{S}$-module $G_{0}$.
+\end{enumerate}
+
+Statement c) reduces to (\hyperref[XVII.par5.5.2.7]{5.5.2.7}).
+
+\begin{enonce*}{Proposition 6.3.15}\etiquette[6.3.15]{XVII.prop6.3.15}
+For\pageoriginale $G$ satisfying (\hyperref[XVII.par6.3.13.1]{6.3.13.1}), one has:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The morphism $\Tr_{f}$ is functorial in $G$, hence additive.
+
+\item Its formation is compatible with every base change
+$S'\rightarrow S$.
+
+\item If $T=\coprod_{i}T_{i}$, so that $f_{\ast}G\simeq \sum
+f_{i\ast}G$, one has $\Tr_{f}=\sum \Tr_{f_{i}}$.
+
+\item If $T$ is of constant rank $n$ over $S$, the composite morphism
+\[
+G\longrightarrow f_{\ast}f^{\ast}G\xrightarrow{\Tr_{f}} G
+\]
+is multiplication by $n$.
+
+\item The trace morphism is compatible with composition \emph{(\cf
+\hyperref[XVII.thm6.2.3]{6.2.3} Var 3).}
+\end{enumerate}
+\end{enonce*}
+
+Assertions (i) and (ii) are clear, and (iii) is an
+easy consequence of \hyperref[XVII.prop6.3.5]{6.3.5}. With the notations
+of \hyperref[XVII.subsubsec6.3.13]{6.3.13}, if $u\in G(S)$, then
+$u_{n}$ is $n$ times the inverse image of $u$, so that
+$\Tr_{f}(f^{\ast}u)=t^{\ast}(u_{n})=nu$.
+
+To prove (v), one reduces, by étale localization on $S$ and
+using (iii), to proving that for
+\[
+f=gh:S''\xrightarrow{h} S'\xrightarrow{g}S{\quoi},
+\]
+with $g$ and $h$ finite locally free of \emph{constant ranks} $n$
+and $m$, the diagram
+$$\vcenter{\etiquette[6.3.15.1]{XVII.eq6.3.15.1}
+\xymatrix{
+G(S'')    \ar[rr]^{\Tr_h}\ar[rd]_{\Tr_f} &        &G(S') \ar[ld]^{\Tr_g}\\
+                &  G(S)         &
+}}\leqno{(6.3.15.1)}
+$$
+is commutative. For $u\in G(S'')$, consider the diagram
+$$\vcenter{\etiquette[6.3.15.2]{XVII.eq6.3.15.2}
+\xymatrix@C=2.5cm@R=1.75cm{
+\Sym^{n}_S(S')  \ar[rr]^{\Sym^{n}(t)} \ar[rd]^{\Tr_{h}(u)_n} & & \Sym^{n}_S
+\Sym^{m}_{S'} (S'')  \ar[dd] \ar[ld]^{(u_m)_n}\\
+                                          & G &\\
+          S   \ar@<3pt>[ru]^{\Tr_{g}\Tr_{h}(u)} \ar@<-3pt>[ru]_{\Tr_{gh}(u)}  \ar[rr]^{t}  \ar[uu]_{t}   &        & \Sym^{nm}_S(S'') \ar[lu]_{u_{nm}}.
+}}\leqno{(6.3.15.2)}
+$$
+The\pageoriginale right vertical arrow is defined because $S''$ is
+flat over $S$; each triangle is commutative and (v) will therefore be
+a consequence of the commutativity of the outer boundary.
+
+Translating in terms of rings, this is a consequence of the special
+case $B=E$ and $C=F$ of \hyperref[XVII.lem6.3.3]{6.3.3}.
+
+\setcounter{subsubsection}{15}
+\subsubsection{}\etiquette[6.3.16]{XVII.subsubsec6.3.16}
+Now let $f:T\rightarrow S$ be a quasi-finite flat morphism of
+finite presentation. If $ℱ$ is an fppf sheaf on $T$, one defines
+its direct image with proper support $f_{!}ℱ$ on $S$ as the
+presheaf which to $S'/S$ associates the set of sections of $ℱ$ over
+$T'$ whose support is proper over $S'$. This presheaf is a
+sheaf by \hyperref[XVII.prop6.1.1]{6.1.1}. With the notation of
+\hyperref[XVII.prop6.1.1]{6.1.1}, one can also
+express it as a local inductive limit (\hyperrefext[V][V.subsec8.2]{8.2}).
+\[
+f_{!}ℱ(U)=\varinjlim_{V\in\Phi (U)}f_{\ast}(ℱ|V){\quoi},
+\]
+a formula\pageoriginale which accounts for the rather evident fact that the
+properties of $f_{!}$ reduce to those of $f'_{\ast}$ for $f'$
+finite. One thus finds:
+
+\begin{enonce*}{Proposition 6.3.17}\etiquette[6.3.17]{XVII.prop6.3.17}
+One can in one and only one way define, for every separated quasi-finite flat morphism
+$f:T\rightarrow S$ of finite presentation and for every
+fppf sheaf $G$ on $S$ satisfying (\hyperref[XVII.par6.3.13.1]{6.3.13.1}), a trace morphism
+$$
+\Tr_{f}:f_{!}f^{\ast}G\longrightarrow G
+$$
+satisfying:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For $f$ finite one recovers the morphism \eqhyperref[XVII.eq6.3.13.2]{6.3.13.2}.
+
+\item Conditions \emph{(Var 1)} to \emph{(Var 4)} of \hyperref[XVII.thm6.2.3]{6.2.3} are
+fulfilled, mutadis mutandis. % source misprint: "mutadis" for "mutatis"
+\end{enumerate}
+\end{enonce*}
+
+The quasi-finite morphism $f$ induces a commutative diagram (\cf
+(\hyperref[XVII.subsec0.11]{0.11})) of sites (in which $\alpha_{\ast}$ is the ``restriction'' functor)
+$$
+\xymatrix{
+T_{\text{\rm fppf}} \ar[rr]^{\alpha} \ar[d]^{f}& & T_{\text{et}} \ar[d]^{f_{\et}}\\
+S_{\text{\rm fppf}} \ar[rr]^{\alpha}& & S_{\et}.
+}
+$$
+One has, for $G$ on $T_{\text{\rm fppf}}$,
+$$
+f_{!}\alpha_{\ast}\simeq \alpha_{\ast}f_{!}{\quoi}.
+$$
+One\pageoriginale also has a ``base change''
+morphism
+$$
+c:f^{\ast}_{\text{\rm et}}\alpha_{\ast}\longrightarrow
+\alpha_{\ast}f^{\ast}{\quoi}.
+$$
+One leaves to the reader the task of verifying the following compatibility
+between the trace morphisms \hyperref[XVII.thm6.2.3]{6.2.3} and
+\hyperref[XVII.prop6.3.17]{6.3.17}. For $G$ on $S_{\text{\rm
+fppf}}$ satisfying (\hyperref[XVII.par6.3.13.1]{6.3.13.1}), the following diagram is commutative:
+$$\label{XVII.eq6.3.17.1}
+\vcenter{\xymatrix{
+f_{\et!}f^{\ast}_{\et}\alpha_{\ast} G \ar[r]^{f_{!}c} \ar[d]_{\Tr_f}^{(6.2.3)}&
+f_{\et!}\alpha_{\ast}f^{\ast}G  \ar@{<->}[r]^{\sim}&
+\alpha_{\ast}f_!f^{\ast}G \ar[d]_{\alpha_{\ast}\Tr_f}^{(6.3.17)}\\
+\alpha_{\ast}G                   \ar@{=}[rr] &        & \alpha_{\ast}G.
+}}\leqno(6.3.17.1)
+$$
+
+In more concrete terms, this means that if $G$ is an fppf sheaf
+on $S$, which by restriction to the étale site defines an étale sheaf
+$\alpha_{\ast}G$, and if $u$ is a section with proper support of
+the inverse image $f^{\ast}_{\text{\rm et}}(\alpha_{\ast}G)$, with image
+$u_{1}$ in $f^{\ast}G$, the elements $\Tr_{f}(u)$ (in the sense of \hyperref[XVII.thm6.2.3]{6.2.3}) and
+$\Tr_{f}(u_{1})$ (in the sense of 6.2.17) coincide in $G(S)$. % source misprint: "6.2.17", presumably for 6.3.17
+
+\begin{enonce*}[remark]{Example 6.3.18}\etiquette[6.3.18]{XVII.exem6.3.18}
+Let $f:S'\rightarrow S$ be a finite locally free morphism of rank
+$n$ and $u\in \Gamma(S',\Oo_{S'})=\Hom_{S}(S',\EE^{1}_{S})$.\nde{here $\EE^1_S$ denotes the affine line over $S$.} The morphism $u$
+defines a morphism
+\[
+\Sym(u):\Sym^{n}_{S}(S')\longrightarrow
+\Sym^{n}_{S}(\EE^{1}_{S})=\Spec(S[\sigma_{1}\ldots
+\sigma_{n}]\quoi, % source misprint: closing parenthesis of \Spec( missing in the corrected branch
+\]
+where the $\sigma_{i}$ are elementary symmetric functions (\cf
+\textsc{Bourbaki}, \emph{Alg.} 5, App. I no. 2\nde{reference to be checked. Probably IV \S~6 no. 1 in the new version.}). One then has (by an
+easy computation left to the reader):
+$$\etiquette[6.3.18.1]{XVII.eq6.3.18.1}
+[\Sym(u)\circ t]^{\ast}(\sigma_{i})=\sigma_{i}(u){\quoi},\leqno(6.3.18.1)
+$$
+where\pageoriginale $t\in \Gamma$ $(\Sym^{n}_{S}(S')/S)$ is the
+canonical element \eqhyperref[XVII.eq6.3.4.2]{6.3.4.2}, and where one denotes by $\sigma_{i}(u)$ the
+$i$-th coefficient of the characteristic polynomial of the
+multiplication by $u$ in $f_{\ast}\Oo_{S'}$. One deduces from this that the
+``trace'' maps
+\[
+\begin{cases}
+\GG_{a}(S')\longrightarrow \GG_{a}(S)\\
+\GG_{m}(S')\longrightarrow \GG_{m}(S)
+\end{cases}
+\]
+are respectively the usual \emph{trace} and \emph{norm}; indeed,
+the morphism $\Sym^{n}_{S}(\EE^{1}_{S})\rightarrow
+\EE^{1}_{S}$ deduced from the additive (\resp multiplicative) law
+on $\EE^{1}_{S}$ is given by the function $\sigma_{1}$ (\resp
+$\sigma_{n}$) on $\Sym^{n}_{S}(\EE^{1}_{S})\simeq \Spec
+(S[\sigma_{1},\ldots,\sigma_{n}])$.
+
+One then deduces from (6.3.17.1) that for $n$ invertible on $S$ the
+diagram of étale sheaves
+$$\vcenter{\etiquette[6.3.18.2]{XVII.eq6.3.18.2}
+\xymatrix{
+0 \ar[r]& f_{\ast}\mu_n \ar[r] \ar[d]_{\Tr_f}^{(6.2.3)}& f_{\ast}\GG_m
+\ar[r] \ar[d]^{N_f}
+& f_{\ast}\GG_m \ar[d]^{N_f} \ar[r]& 0\\
+0 \ar[r]& \mu_n \ar[r]        & \relax\GG_m    \ar[r]     & \relax\GG_m  \ar[r]       & 0
+}}\leqno{(6.3.18.2)}
+$$
+is commutative.
+\end{enonce*}
+
+\begin{enonce*}{Proposition 6.3.19}\etiquette[6.3.19]{XVII.prop6.3.19}
+Consider a commutative diagram
+\[
+\xymatrix{
+X \ar[rr]^{u} \ar[rd]_{p}&   & Y\ar[ld]^{q}\\
+  & S &
+}
+\]
+in\pageoriginale which $X$ and $Y$ are smooth quasi-projective curves
+over $S$ and $u$ a quasi-finite morphism.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item If $D$ is a divisor on $X$ finite over $S$ (see note
+\emph{p.~\pageref{XVII.note192}}) and $g$ a section of $G_{Y}$ over $Y$, one has
+\[
+\Tr_{D/S}(u^{\ast}g)=\Tr_{(u_{\ast}D)/S}(g){\quoi}.
+\]
+
+\item If $E$ is a divisor on $Y$ finite over $S$, $g$ a section of
+$G_{X}$ over $X$ and if $u$ is finite, one has
+\[
+\Tr_{E/S}(\Tr_{X/Y}(g))=\Tr_{(u^\ast E)/S}(g){\quoi}.
+\]
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Proof}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Let $g_{n}$ be the section of $G$ over $\Sym^{n}_{S}(Y)$ deduced from
+$g$ (\hyperref[XVII.subsubsec6.3.13]{6.3.13}). By \hyperref[XVII.prop6.3.12]{6.3.12}, one has
+\begin{align*}
+\Tr_{D/S}(u^{\ast}g)\overset{\dfn}{=}
+\sigma(D)^{\ast}(u^{\ast}g)_{n} & =\sigma(D)^{\ast}(\Sym^n_S(u)^{\ast}g_{n})=(\Sym^n_S(u)\circ
+\sigma(D))^\ast
+(g_{n})\\
+& =\sigma(u_{\ast}D)^\ast(g_{n})=\Tr_{u_{\ast}D}(g_{n}){\quoi}.
+\end{align*}
+
+\item Formula (ii) follows from \hyperref[XVII.prop6.3.15]{6.3.15} (ii) and (v):
+\[
+\Tr_{E/S}(\Tr_{X/Y}(g))=\Tr_{E/S}(\Tr_{u^{\ast}E/E}(g))=\Tr_{u^{\ast}E/S}(g){\quoi}.
+\]
+\end{enumerate}
+\end{enonce*}
+

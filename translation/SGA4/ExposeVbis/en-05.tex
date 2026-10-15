@@ -1,0 +1,932 @@
+\section{Examples}\etiquette[4]{Vbis.sec4}
+
+\subsection{Sheaves of abelian groups on topological
+  spaces}\etiquette[4.1]{Vbis.subsec4.1}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[4.1.0]{Vbis.subsubsec4.1.0}
+In this number Top denotes the category of topological spaces [elements of
+the fixed universe $\Uu$]: one defines a category $\mathcal{E}$ bifibered in
+duals of topoi over Top by taking as objects the pairs $(X, F)$,
+where $X$ is a topological space and $F$ a sheaf of sets on $X$, and
+as morphisms the pairs $(f, \varphi) : (X, F) \to (Y, H)$ where $f : X \to
+Y$ is a continuous map and $\varphi : H \to f_{\ast} (F)$ a
+morphism of sheaves. One takes for $\mathcal{O}$ the section of
+$\mathcal{E}^0$ over $\Top^0$ which associates to each topological
+space the constant sheaf $\ZZ_X$: we shall set $G =
+\Ysheaf{\Mod}(\mathcal{E}^0, \mathcal{O})$ so that, for every topological
+space $X$, $G_X$ is identified with the category of sheaves of abelian
+groups on $X$.
+
+Recall that a morphism $f : X \to Y$ is \emph{separated} if the
+diagonal of $\fprod{X}{X}{Y}$ is closed. A \emph{proper} morphism
+is a separated and universally closed morphism (beware that
+this definition is more restrictive than that of Bourbaki).
+
+The\pageoriginale proof of the ``base change theorem''
+below
+is inspired by (\cite{5} II(4.11.1)).
+
+\begin{enonce*}{Theorem 4.1.1}\etiquette[4.1.1]{Vbis.thm4.1.1}
+Let $f : X \to Y$ be a proper morphism, $F$ an abelian sheaf on
+$X$, and a cartesian diagram
+\[
+\xymatrix@C=2.5cm@R=1.5cm{
+X' \ar[r]^{g'} \ar[d]^{f'}& X\ar[d]^{f}\\
+Y' \ar[r]^{g}& Y.
+}
+\]
+Then the canonical map \emph{(XII 4.2)} or \emph{\eqhyperref[Vbis.eq3.2.2.3]{3.2.2.3}}
+$$
+g^{\ast} R^i f_{\ast} F \xrightarrow{\sim} R^i f'_{\ast} {g'}^{\ast}F
+$$
+is an isomorphism\nde{Contrary to what precedes, these are here the derived functors of the usual functors and not those of the fibered category structure $G^\circ\rightarrow\Top^\circ$.}.
+\end{enonce*}
+
+This theorem is equivalent to the following corollary (the corollary is obtained by
+taking $Y'= (\Point)$; the theorem is obtained by applying the
+corollary to $f$ and $f'$).
+
+\begin{enonce*}{Corollary 4.1.2}\etiquette[4.1.2]{Vbis.cor4.1.2}
+Let $f : X \to Y$ be a proper morphism, $F$ an abelian sheaf on
+$X$ and $y \in Y$. The canonical map
+$$
+(R^i f_{\ast} F)_y \longrightarrow H^i(f^{-1} (y), F)
+$$
+is bijective.
+\end{enonce*}
+
+By definition, for $U$ ranging over the neighborhoods of $Y$, one has % source misprint: neighborhoods of $Y$, presumably of $y$
+$$
+(R^if_{\ast} F)_y = \varinjlim H^i(f^{-1} (U), F){\quoi}.
+$$
+Since $f$ is closed, the $f^{-1}(U)$ form a fundamental system
+of neighborhoods of $f^{-1}(y)$ and (\hyperref[Vbis.lem4.1.3]{4.1.3}) follows from the following lemma. % source misprint: reference (4.1.3), presumably for (4.1.2)
+
+\begin{enonce*}{Lemma 4.1.3}\etiquette[4.1.3]{Vbis.lem4.1.3}
+Let\pageoriginale $X$ be a topological space, $K \subset X$ and $F$
+an abelian
+sheaf on $X$. Assume that $K$ is compact and that any two
+distinct points of $K$ have disjoint neighborhoods in $X$.
+Then, for $U$ ranging over the neighborhoods of $K$, one has
+\begin{equation*}
+\varinjlim H^i(U, F) \xrightarrow{\sim} H^i(K, F){\quoi}.\tag{4.1.3.1}
+\end{equation*}\etiquette[4.1.3.1]{Vbis.eq4.1.3.1}
+\end{enonce*}
+
+We shall first treat the case $i = 0$. In this case, it is clear that
+\eqhyperref[Vbis.eq4.1.3.1]{4.1.3.1} is injective. For the surjectivity, we shall use
+
+\begin{enonce*}{Lemma 4.1.4}\etiquette[4.1.4]{Vbis.lem4.1.4}
+Under the hypotheses of \emph{(\hyperref[Vbis.lem4.1.3]{4.1.3})}, if $A$ and $B$ are two closed subsets of $K$
+and $W$ a neighborhood of $A \cap B$ in $X$, there exist neighborhoods
+$U$ and $V$ of $A$ and $B$ in $X$ such that $U \cap V \subset W$.
+\end{enonce*}
+
+We shall first treat the case where $A$ is reduced to a point
+$a$. The assertion is trivial if $a \in B$ (take $U = W$). If $a
+\not \in B$ there exist for each $b \in B$ disjoint open
+neighborhoods $U_b$ and $V_b$ of $a$ and $b$ in $X$. One takes for $V$ a
+finite union of $V_b$ which as $B$, and for $U$ the intersection of the % source misprint: "qui comme $B$", presumably "qui couvre $B$" (which covers $B$)
+corresponding $U_b$.
+
+In the general case, for each $a \in A$, there exist open
+neighborhoods $U_a$ and $V_a$ of $a$ and $B$ in $X$ with $U_a \cap V_a
+\subset W$. One takes for $U$ a finite union of the $U_a$, which covers
+$A$, and for $V$ the corresponding intersection of the $V_a$.
+
+Let us return to (\hyperref[Vbis.lem4.1.3]{4.1.3}). If $s \in H^{\circ}(K, F)$, there exist an
+open covering $U_i$ of $K$ in $X$ and $s_i \in H^{\circ}
+(U_i, F)$ such that $s_i = s$  on $U_i \cap K$. One may assume the
+$U_i$ finite in number. Let $(K_i)$ be a closed covering of $K$, with
+$K_i \subset K \cap U_i$. Let $W_y$ be the open subset of $U_i \cap U_j$ where % source misprint: $W_y$ for $W_{ij}$
+$s_i = s_j$; one has $K_i \cap K_j \subset W_{ij}$. Let us apply (\hyperref[Vbis.lem4.1.4]{4.1.4}) to
+all the pairs $(K_i, K_j)$ and to the $W_{ij}$: one finds open subsets
+$V_{ij}$ with $K_i \subset V_{ij} \subset U_i$ and $V_{ij} \cap V_{ji}
+\subset W_{ij}$. Let $U'_i = \displaystyle\mathop{\cap}_j
+  V_{ij}$: one has $K_i \subset U'_i \subset U_i$, and $s_i = s_j$ on
+  $U'_i \cap U'_j$. The $s_i$ therefore glue\pageoriginale on
+  the neighborhood
+  of $K$ union of the $U'_i$, and \eqhyperref[Vbis.eq4.1.3.1]{4.1.3.1} is surjective (hence
+  bijective) for $i = 0$\nde{One should not confuse the two meanings of the symbol $i$.}.
+
+\begin{enonce*}{Lemma 4.1.5}\etiquette[4.1.5]{Vbis.lem4.1.5}
+If $F$ is flasque, the sheaf $F | K$ on $K$ is soft.
+\end{enonce*}
+
+Let $A \subset K$ be a closed subset of $K$. Every section of $F$ over $A$
+extends to a neighborhood, by what precedes. Since $F$ is
+flasque, it extends to $X$, and a fortiori to $K$.
+
+Let us prove (\hyperref[Vbis.lem4.1.3]{4.1.3}). Let $F^{\ast}$ be a flasque
+resolution of $F$. One has
+\begin{eqnarray*}
+\varinjlim H^i (U, F) &\stackrel{\ndemark}{=}& \varinjlim H^i (\Gamma(U, F^{\ast})) = H^i\varinjlim \Gamma(U,F^{\ast})
+\stackrel{\ndemark}{=} H^i \Gamma (K, F^{\ast})\\
+& \stackrel{\text{(4.1.5)}}{=} & H^i (K, F){\quoi}.
+\end{eqnarray*}
+\addtocounter{cnote}{-1}\ndetext{$H^i (\Gamma(U, F^{\ast}))$ denotes here the $i$-th cohomology group of the complex $\Gamma(U,F^\ast)$.}\addtocounter{cnote}{1}
+\ndetext{By (4.1.3) applied to $\Gamma=H^0$}
+\begin{enonce*}{Corollary 4.1.6}\etiquette[4.1.6]{Vbis.cor4.1.6}
+Let $f : X \to Y$ be a proper and surjective morphism of topological
+spaces. Then $f$ is of cohomological $G$-$1$-descent.
+\end{enonce*}
+
+Follows from (\hyperref[Vbis.cor4.1.2]{4.1.2}) and (\hyperref[Vbis.prop3.2.4]{3.2.4}).
+
+\begin{enonce*}{Corollary 4.1.7}\etiquette[4.1.7]{Vbis.cor4.1.7}
+Let $\Uu = (U_i)_{i \in I}$ be a locally finite closed covering
+of a topological space $X$. Then the canonical morphism $f :
+\coprod_{i\in I} U_i \to X$ is a morphism of
+cohomological $G$-$1$-descent.
+\end{enonce*}
+
+Indeed $f$ is proper and surjective. By applying (\hyperref[Vbis.prop2.5.6]{2.5.6}), one
+recovers the spectral sequence of [\cite{5}. II (5.2.4)] (\cf the introduction).
+
+\begin{enonce*}{Proposition 4.1.8}\etiquette[4.1.8]{Vbis.prop4.1.8}
+Let $f : X \to Y$ be a surjective local homomorphism of topological % source misprint: "homomorphisme local", presumably "homéomorphisme local" (local homeomorphism)
+spaces. Then $f$ is a morphism of universal cohomological
+$G$-$1$-descent.
+\end{enonce*}
+
+By localization on $Y$ (\cf (\hyperref[Vbis.prop3.2.4]{3.2.4})), one is reduced to the case where $f$
+has a section.
+
+\begin{enonce*}{Corollary 4.1.9}\etiquette[4.1.9]{Vbis.cor4.1.9}
+Let\pageoriginale $\Uu = (U_i)_{i \in I}$ be an open covering of a
+topological space $X$. Then the canonical morphism $f :
+\coprod_{i \in I} U_i \to X$ is a morphism of
+universal cohomological $G$-$1$-descent.
+\end{enonce*}
+
+The descent spectral sequence then gives [\cite{5} II (5.4.1)] (\cf
+the Introduction).
+
+\begin{enonce*}[remark]{Remark 4.1.10}\etiquette[4.1.10]{Vbis.rem4.1.10}
+The proofs of (\hyperrefext[VIII][VIII.sec9]{9}) show that one may replace ``cohomological 1-descent'' by ``cohomological 2-descent'' in
+all the preceding statements.
+\end{enonce*}
+
+\subsection{Quasi-coherent modules on schemes}\etiquette[4.2]{Vbis.subsec4.2}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[4.2.0]{Vbis.subsubsec4.2.0}
+Let $(\Sch)_s$ be the category whose objects are the schemes that are elements of
+$\Uu$ and whose arrows are the quasi-compact and quasi-separated morphisms: one
+defines a category $\mathcal{E}$ bifibered in duals of topoi over
+$(\Sch)_s$ by taking as objects the pairs $(X, F)$ where $X$ is a scheme
+and $F$ a sheaf on $X$ (for the Zariski topology), and as morphisms
+the pairs $(f, \varphi) : (X, F) \to (Y,G)$, where $f : X \to Y$ is a
+continuous map and $\varphi : G \to f_{\ast} (F)$ a morphism of
+sheaves. One takes for $\mathcal{O}$ the section of $\mathcal{E}^0$
+over $(\Sch)^0_s$ which associates to every scheme its structure
+sheaf; one takes for $G$ the subcategory of
+$\Ysheaf{\Mod}(\mathcal{E}^0, \mathcal{O})$ such that for every scheme $X$,
+$G_X$ is the category of quasi-coherent modules on $X$.
+
+\begin{enonce*}{Proposition 4.2.1}\etiquette[4.2.1]{Vbis.prop4.2.1}
+Every faithfully flat quasi-compact and
+quasi-separated morphism $f : X \to Y$ is a morphism of universal cohomological $G$-$2$-descent.
+\end{enonce*}
+
+By [\SGA I (VIII.5.2)], $f$ is a morphism of effective $G^0$-descent.
+By virtue of [\EGA IV (1.7.21)], one can apply (\hyperref[Vbis.prop3.2.4]{3.2.4})
+to the cartesian square:
+\[
+\xymatrix@C=3cm@R=1.5cm{
+  \fprod{X}{X}{Y} \ar[r] \ar[d]& X \ar[d]^{f}\\
+X   \ar[r]_{f}            & Y
+}
+\]
+
+\subsection{Étale sheaves on schemes}\etiquette[4.3]{Vbis.subsec4.3}
+\pageoriginale
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[4.3.0]{Vbis.subsubsec4.3.0}
+Let $(\Sch)$ be the category of all schemes
+belonging to $\Uu$: one thus defines a category
+$\mathcal{E}$ bifibered in duals of topoi over $(\Sch)$ by
+taking as objects the pairs $(X, \mathcal{F})$, where $X$ is a
+scheme and $\mathcal{F}$ an étale sheaf on $X$, and as morphisms the pairs
+$(f, \varphi) : (X, \mathcal{F}) \to (Y, \mathcal{G})$, where $f : X \to
+Y$ is a morphism of schemes and $\varphi : \mathcal{G} \to f_{\ast}
+(\mathcal{F})$ is a morphism of sheaves.
+
+Let $n$ be an integer $\geq 0$: one denotes by $\mathcal{O}_n$ the section of
+$\mathcal{E}^0$ over $(\Sch)^0$ which associates to every scheme $X$ the
+constant sheaf $(\ZZ /n\ZZ)_{X}$. We shall set $F_n =
+\Ysheaf{\Mod}(\mathcal{E}^0, \mathcal{O}_n)$ so that, for every scheme
+$X$, $F_{n_X}$ is identified with the category of sheaves of $\ZZ
+/n\ZZ$-modules on $X$.
+
+\subsubsection{}\etiquette[4.3.1]{Vbis.subsubsec4.3.1}
+Now let $(\Sch)_s$ be the subcategory of $(\Sch)$ whose objects are
+the schemes that are elements of $\Uu$ and whose arrows are the
+quasi-compact and quasi-separated morphisms. One denotes by $\mathcal{E}_s$ the category
+bifibered in duals of topoi over $(\Sch)_s$ deduced from $\mathcal{E}$
+by the base change $(\Sch)_s \to (\Sch)$; one again denotes by
+$\mathcal{O}_0$ the restriction of $\mathcal{O}_0$ to $(\Sch)_s$. Let $G
+\subset \Ysheaf{\Mod}(\mathcal{E}^0_s, \mathcal{O}_0)$ be the fibered
+and cofibered subcategory of $\Ysheaf{\Mod}(\mathcal{E}^0_s, \mathcal{O}_0)$ such
+that for every scheme $X$, $G_X$ is the category of abelian torsion
+sheaves on $X$: the reader will note that condition (\hyperref[Vbis.par2.4.1.1]{2.4.1.1})
+is satisfied.
+
+\begin{enonce*}{Proposition 4.3.2}\etiquette[4.3.2]{Vbis.prop4.3.2}
+Let $f : X \to Y$ be a \emph{proper surjective} morphism. Then $f$ is a
+morphism of universal cohomological $F_n$-$2$-descent for $n \geq
+1$. Regarded as a morphism of $(\Sch)_s$, $f$ is a morphism of
+universal cohomological $G$-$2$-descent.
+\end{enonce*}
+
+By\pageoriginale (\hyperrefext[VIII][VIII.thm9.4]{9.4}) $f$ is a morphism of
+effective $F^{0}$-descent
+and by (XII.(5.1)), one can apply (\hyperref[Vbis.prop3.2.4]{3.2.4}) to the
+cartesian diagram:
+\[
+\xymatrix@C=3cm@R=1.5cm{
+  \fprod{X}{X}{Y} \ar[r] \ar[d]& X \ar[d]^{f}\\
+X   \ar[r]_{f}            & Y.
+}
+\]
+
+\begin{enonce*}{Proposition 4.3.3}\etiquette[4.3.3]{Vbis.prop4.3.3}
+Let $f : X \to Y$ be a \emph{surjective} morphism of schemes. Assume that
+one of the following hypotheses is satisfied:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph {enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $f$ is integral.
+
+\item $Y$ is locally noetherian, $f$ is universally open and
+  locally of finite presentation.
+
+\item $f$ is flat and locally of finite presentation.
+\end{enumerate}
+Then $f$ is a morphism of cohomological $F_n$-$2$-descent, for
+every $n \geq 0$.
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph {enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One copies the proof of (\hyperref[Vbis.prop4.3.2]{4.3.2}), replacing
+  (XII. (5.1)) by ((\hyperrefext[VIII][VIII.cor5.6]{5.6})).
+
+\item The question being local on $Y$, one may assume that $Y$ is
+  noetherian. One applies (\EGA IV (14.5.10)). By (\hyperref[Vbis.prop3.3.1]{3.3.1}) and a) one
+  reduces to the case where every point $y$ of $Y$ has a neighborhood $U$
+  such that $f^{-1} (U) \to U$ has a section, and one concludes by
+  (\hyperref[Vbis.prop3.2.4]{3.2.4}).
+
+\item It is a matter of showing that $f$ is a morphism of
+  \emph{cohomological $F$-$1$-descent} (one knows by ((\hyperrefext[VIII][VIII.thm9.4]{9.4})) that
+  $f$ is a morphism of effective $F^0$-descent).
+\end{enumerate}
+
+By localization on $Y$ (\cf (\hyperref[Vbis.prop3.2.4]{3.2.4})), one may assume that $Y$ is
+affine with ring $A$. One can then write $\Spec A =
+\varprojlim_{i \in I} \Spec A_i$, where $I$ is a filtered ordered
+set and $A_{i}$ a noetherian ring for every $i$, with $X =
+\varprojlim X_i$, where, for every $i$, $X_i$ is a \emph{flat} scheme
+\emph{locally of finite presentation} over $\Spec A_i$ such that $f_i : X_i
+\to \Spec A_i$ is \emph{surjective}; moreover, the diagrams:
+\[
+\xymatrix@C=3cm@R=1.5cm{
+X \ar[r]\ar[d]_{f}& X_i \ar[d]^{f_i}\\
+Y \ar[r]^{u_i}& \Spec A_i
+}
+\]
+are\pageoriginale cartesian.
+
+Let $\mathfrak{F}$ be an abelian sheaf on $Y$: one has $\mathfrak{F} =
+{\varinjlim}_i u^{\ast}_i u_{i\ast} (\mathfrak{F})$
+so that, by a standard passage to the limit, one is reduced to the
+case where $\mathfrak{F}$ comes from a sheaf on $\Spec A_i$ for
+some $i$, and $b$) allows one to conclude.
+
+\begin{enonce*}[remark]{Remark 4.3.4}\etiquette[4.3.4]{Vbis.rem4.3.4}
+If $f : X \to Y$ is integral, one has $R^q f_{\ast} = 0$ for $q > 0$. One
+easily concludes from this that it is not necessary to restrict oneself to
+bounded below complexes in order to do descent by means of $f$.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 4.3.5}\etiquette[4.3.5]{Vbis.cor4.3.5}
+Let $(X_{\alpha} \xrightarrow{u_\alpha} X)_{\alpha \in A}$ be a
+covering family for the étale topology. Then $\coprod_{\alpha
+\in A} X_{\alpha} \to X$ is a morphism of universal cohomological
+$F_n$-$2$-descent for every $n \geq 0$.
+\end{enonce*}
+
+Indeed, there exists a factorization
+\[
+\xymatrix@=1.5cm{
+  &\displaystyle{\mathop{\coprod}_{a\in A} X_{\alpha}} \ar[rd]&\\
+X \ar[ru]         \ar[rr]^{h} &                              & X
+}
+\]
+where $h$ is a surjective étale morphism.
+
+\section{Applications}\etiquette[5]{Vbis.sec5}\pageoriginale
+
+\subsection{Construction of simplicial objects}\etiquette[5.1]{Vbis.subsec5.1}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[5.1.0]{Vbis.subsubsec5.1.0}
+
+Up to and including number (\hyperref[Vbis.prop5.1.3]{5.1.3}), $H$ is a category in which nonempty finite
+projective limits exist and in which finite sums exist,
+are disjoint and universal. If $X : \Delta^0 \to H$ is a
+simplicial object of $H$, we shall denote by $d^k_i : X_k \to X_{k-1}$ (\resp
+$s^k_i : X_k \to X_{k+1}$) for $i \in [k]$ and $0 \leq k$ the arrows
+corresponding to the ``face'' operators $\partial^i_k : [k-1] \to
+[k]$ (\resp to the degeneracy operators $\sigma^i_k : [k] \to
+[k+1]$) (\cf \cite{3} II 2).
+
+\begin{enonce*}{Definition 5.1.1}\etiquette[5.1.1]{Vbis.def5.1.1}
+A simplicial object $X : \Delta^0 \to H$ of $H$ is $\sigma$-split
+if there exists a family of subobjects $NX_j$ of the $X_j$ $(j \geq 0)$
+such that the morphisms
+$$
+h_i:\coprod_{\substack{\Hom_{\Delta^{-}}([i], [j])\\
+j\leq i}} NX_j \longrightarrow X_i
+$$
+are isomorphisms.
+\end{enonce*}
+
+Likewise, a $k$-truncated simplicial object $X : \Delta^0_k \to H$ is
+$\sigma$-split if there exist $NX_j$ $(0 \leq j \leq k)$ satisfying the
+preceding condition for $i \leq k$.
+
+The $NX_j$ are uniquely determined by $X$. Indeed, if $X$ is
+$\sigma$-split, the degeneracy operators $s^{k-1}_\ell :
+X_{k-1} \to X_k$ are isomorphisms of $X_{k-1}$ with direct
+factors of $X_k$, and
+$$
+NX_k = \mathop{\cap}_\ell\quad (\text{complement of } s^k_\ell(X_{k-1})){\quoi}.
+$$
+For $k = 0$, $NX_0 = X_0$.
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[5.1.2]{Vbis.subsubsec5.1.2}
+For $X$ a $\sigma$-split $(n+1)$-truncated simplicial object of $H$,
+we shall denote by $\alpha_n(X)$ the triple consisting of
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph {enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item the restriction $i^{\ast}_n(X)$ of $X$ to $\Delta^0_n$.
+
+\item $NX_{n+1}$,\pageoriginale
+
+\item the obvious map from $NX_{n+1}$ to $(\cosq_n (X))_{n + 1}$
+\end{enumerate}
+
+This triple $(Y, N, \beta)$ satisfies the following condition
+
+\noindent
+$(\ast)$ $Y$ is a $\sigma$-split $n$-truncated simplicial object of $H$, and $\beta$ is
+a map from $N$ to $(\cosq Y)_{n+1}$.
+
+\begin{enonce*}{Proposition 5.1.3}\etiquette[5.1.3]{Vbis.prop5.1.3}
+Let $(Y, N, \beta)$ be a triple satisfying $(\ast)$ above.
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman {enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item Up to unique isomorphism, there exists one and only one $\sigma$-split $X :
+  \Delta^{0}_{n+1} \to H$, with $\alpha_n (X) \simeq
+  (Y, N, \beta)$,
+
+\item It amounts to the same to give a morphism $f$ from $X$ to a
+  truncated simplicial object $Z : \Delta^0_{n+1} \to H$, or to
+  give
+\begin{enumerate}
+\renewcommand{\labelenumii}{\theenumii)}
+\item a morphism $f': Y \to i^{\ast}_n (Z)$;
+
+\item a morphism $f'': N \to Z_{n+1}$ such that the diagram
+\[
+\xymatrix@C=4cm@R=2cm{
+N  \ar[r] \ar[d]^{f''}& (\cosq_n Y)_{n+1} \ar[d]^{f'}\\
+Z_{n+1} \ar[r]& (\cosq_n Z)_{n+1}
+}
+\]
+\end{enumerate}
+is commutative.
+\end{enumerate}
+\end{enonce*}
+
+Let us construct $X$.
+
+We set: $Y'_n = (\cosk_n Y)_{n+1}$ and we denote by $${d'}^{n+1}_i : % source misprint: $Y'_n$, presumably $Y'_{n+1}$ (as noted by the French editors)
+Y'_{n+1} \to Y_n\ (\textup{resp.\ }{s'}^n_i : Y_n \to Y'_{n+1})$$ the
+face (\resp degeneracy) operators obtained by
+functoriality.
+
+\noindent We set $Y_{n+1} = N \coprod (
+\coprod_{\Hom_{\Delta^{-}_{\ell \leq n}}([n+1],
+  [\ell])} N Y_{\ell} )$ and let $\alpha : Y_{n+1} \to
+Y'_{n+1}$ be the arrow whose components are $\beta$ and the arrows
+$N Y_{\ell} \to Y_{\ell} \to Y'_{n+1}$ for every epimorphism $[n+1]
+\to [\ell]$ with $\ell \leq n$.
+
+\noindent Let\pageoriginale $s^n_i : Y_n \simeq
+\coprod_{\Hom_{\Delta^{-}_{\ell' \leq n}}([n], [{\ell}'])} N Y_{{\ell}'} \to
+X_{n+1}$ be the arrow induced by $\sigma^i_n$, so that
+\begin{enumerate}
+\renewcommand{\theenumi}{\Roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\alpha \circ s^n_i =  {{s}'}^n_i$.
+
+We set
+
+\item $d^{n+1}_i = {d'}^{n+1}_i \circ \alpha$.
+\end{enumerate}
+
+\noindent To show that one thus defines an object of
+$\Hom(\Delta^0_{n+1}, H)$, it suffices, by [\cite{3}. II (2.4)], to
+verify the formulas.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $d^n_i \cdot d^{n+1}_j = d^n_{j-1} \cdot d^{n+1}_i$ \qquad $i <
+  j$
+
+\item $s^n_i \cdot s^{n-1}_j = s^n_{j+1} \cdot s^{n-1}_i$ \qquad $i
+  \leq j$
+
+\item $d^{n+1}_i \cdot s^n_j =
+\begin{cases}
+s^{n-1}_{j-1}\cdot d^n_i & i < j\\
+\id & i = j \mbox{ or } i = j+1\\
+s^{n-1}_{j}\cdot d^n_{i-1} & i > j+1.
+\end{cases}$
+\end{enumerate}
+
+Formulas a) and c) are obvious by virtue of (I) and (II), since one
+knows that a) and c) hold if one replaces $d^{n+1}_i$ by
+${d'}^{n+1}_i$ and $s^n_i$ by ${s'}^n_i$.
+
+Formula b) holds by construction.
+
+We leave to the reader the task of verifying that the object $X$ obtained
+satisfies \hyperref[Vbis.prop5.1.3]{5.1.3}.
+
+\noindent Beware that the functor constructed in the
+proof of \hyperref[Vbis.prop5.1.3]{5.1.3}, from the category of triples satisfying
+(\hyperref[Vbis.subsubsec5.1.2]{5.1.2}) $(\ast)$ to the
+$n+1$-truncated simplicial objects, is faithful but not fully faithful.
+
+Proposition \hyperref[Vbis.prop5.1.3]{5.1.3} provides a very convenient procedure for constructing
+simplicial objects of $H$ by induction. In the remainder of this number,
+we formalize this remark in the form that will be used in \hyperref[Vbis.subsec5.2]{5.2}
+and \hyperref[Vbis.subsec5.3]{5.3}.
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[5.1.4]{Vbis.subsubsec5.1.4}
+
+Let\pageoriginale $E \xrightarrow{\pi} B$ be a functor such that
+for every object $b$ of $B$, the fiber category $E_b$ is nonempty and
+satisfies the conditions of (\hyperref[Vbis.subsubsec5.1.0]{5.1.0}).
+
+Let $Q$ be a property of an object of $E$, stable under isomorphism: one
+assumes that the following conditions are fulfilled:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item \emph{For every object $b$ of $B$ there exists an object $x$ of $E_b$
+  satisfying $Q$.}
+
+\item \emph{For every object $b$ of $B$ and every pair $(x, y)$ of objects of
+  $E_b$ satisfying $Q$, there exist an object $z$ of $E_b$ satisfying $Q$
+  and morphisms $z \to x$, $z \to y$ in $E_b$.}
+
+\item \emph{For every morphism $b'\xrightarrow{t} b$ of $B$ and every object
+  $x$ of $E_b$ satisfying $Q$, there exist an object $x'$ of $E_b$, % source misprint: $x'$ of $E_b$, presumably of $E_{b'}$
+  satisfying $Q$ and a morphism $x'\to x$ over $t$.}
+
+Let on the other hand $P$ be a property of an arrow of $E$ over
+an identity, stable under isomorphism: one assumes that the following
+conditions are fulfilled:
+
+\item \emph{For every object $b$ of $B$ and every object $x$ of $E_b$ there exists
+  an arrow $y \to x$ in $E_b$ satisfying $P$.}
+
+\item \emph{For every object $G$ of $B$, every diagram in $E_b$ of the % source misprint: object $G$ of $B$, presumably $b$
+  form}
+\[
+\xymatrix{
+u \ar[rrrr]^{f} & & &                 &x\\
+                & & &z\ar[ru]\ar[rd] &\\
+v \ar[rrrr]_{g} & & &               & y
+}
+\]
+\emph{where $f$ and $g$ satisfy $P$, can be completed to a
+commutative diagram in $E_b$}
+\[
+\xymatrix@R=1.25cm{
+  & u\ar[rrrr]^{f} & & &  & x\\
+w\ar[rrrr]^{h}\ar[ru]\ar[rd] &   & & &z\ar[ru]\ar[rd] & \\
+  & v\ar[rrrr]_{g} & & &  & y
+}
+\]
+\emph{where}\pageoriginale $h$ \emph{satisfies $P$.}
+
+\item \emph{For every morphism $b' \xrightarrow{t} b$ of $B$ and every
+  morphism $x \xrightarrow{f} y$ of $E_b$ satisfying $P$, there exist a
+  morphism $x' \xrightarrow{f'} y'$ of $E_{b'}$ satisfying $P$ and a
+  commutative diagram}
+\[
+\xymatrix@C=3cm@R=1.5cm{
+x' \ar[r]^{\alpha} \ar[d]_{f'}& x\ar[d]^{f}\\
+y' \ar[r]_{\beta}& y
+}
+\]
+\emph{where $\alpha$ and $\beta$ are morphisms over $t$.}
+\end{enumerate}
+
+\begin{enonce*}{Definition 5.1.5}\etiquette[5.1.5]{Vbis.def5.1.5}
+With the notation of (\hyperref[Vbis.subsubsec5.1.4]{5.1.4}), we shall say that an
+object $X$ of
+$\Hom(\Delta^{0}, E)$ satisfies condition \emph{(APQ)} if the
+following conditions are fulfilled:
+\begin{enumerate}
+\item[(i)] The image of $\pi \circ X$ is the constant simplicial object defined
+  by an object $G$ of $B$. % source misprint: object $G$ of $B$, presumably $b$ (cf. $E_b$ in (ii))
+
+\item[(ii)] As an object of $\Hom(\Delta^0, E_b)$, $X$ is
+  $\sigma$-split.
+
+\item[(iii)] $X_0$ satisfies condition $Q$.
+
+\item[(iv)] For every integer $n$, the arrow $N X_{n+1} \to (\cosq_n
+  X)_{n+1}$ satisfies condition $P$.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{5}
+\subsubsection{}\etiquette[5.1.6]{Vbis.subsubsec5.1.6}
+One denotes by $E_{(APQ)}$ the subcategory of $\Hom(\Delta^0, E)$
+whose objects are the simplicial objects satisfying $(APQ)$ and whose
+morphisms are the morphisms $X \xrightarrow{\alpha} Y$ of
+$\Hom(\Delta^{0}, E)$ such that $\pi(\alpha_n) : \pi(X_n) \to
+\pi(Y_n)$ is the same morphism of $B$ for all $n$. There then exists
+a canonical functor $\bar{\pi} : E_{(APQ)} \to B$.
+
+\begin{enonce*}{Proposition 5.1.7}\etiquette[5.1.7]{Vbis.prop5.1.7}
+The\pageoriginale functor $\bar{\pi}$ is surjective. Moreover, for
+every object $b$ of
+$B$ and every pair $(X, Y)$ of objects of $E_{(APQ), b}$, there exists a
+diagram
+\[
+\xymatrix@=1.5cm{
+  & Z \ar[ld]\ar[rd]&\\
+X &   & Y
+}
+\]
+in $E_{(APQ), b}$.
+\end{enonce*}
+
+The proof is trivial starting from (\hyperref[Vbis.prop5.1.3]{5.1.3}), by virtue of the
+hypotheses made in (\hyperref[Vbis.subsubsec5.1.4]{5.1.4}).
+
+\begin{enonce*}{Proposition 5.1.8}\etiquette[5.1.8]{Vbis.prop5.1.8}
+Let $C$ be a category and $F$ a functor $E_{(APQ)} \to C$; we
+introduce the following conditions for $F$:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For every object $b$ of $B$, the restriction of $F$ to $E_{(APQ), b}$
+  factors through the \emph{coarse} category \footnote{A category
+  is said to be \emph{coarse} if for every pair $(x, y)$ of objects,
+  $\Hom(x, y)$ is reduced to one and only one element.} defined by the
+  objects of $E_{(APQ), b}$.
+
+\item For every morphism $t : b'\to b$ of $B$ and every pair $(X'\to
+  X, Y'\to Y)$ of morphisms over $t$, the following diagram
+  is commutative:
+\[
+\xymatrix@C=3cm@R=2cm{
+F(X')         \ar[r]  \ar[d]_{\alpha}& F(X)\ar[d]^{\alpha}\\
+F(Y')          \ar[r] & F(Y)
+}
+\]
+where $\alpha$ and ${\alpha}'$ are the arrows determined by % source misprint: both vertical arrows of the diagram are labelled $\alpha$ (the text speaks of $\alpha$ and $\alpha'$)
+condition \emph{(i)}.
+\end{enumerate}
+
+Then the functor $G \to G \circ \bar{\pi}$ induces an equivalence
+between the category $\Hom(B, C)$ and the full subcategory of
+$\Hom(E_{(APQ)}, C)$ defined by the functors satisfying
+conditions \emph{(i) and (ii)}.
+\end{enonce*}
+
+The\pageoriginale details of the proof are left to the
+reader. Let us simply indicate how one proceeds to show that the
+preceding functor is essentially surjective.
+
+Let $F : E_{(APQ)} \to C$ be a functor satisfying conditions (i) and
+(ii): for every object $b$ of $B$, one chooses an object $X$ of
+$E_{(APQ), b}$ and sets $\bar{F}(b) = F(X)$; one then checks that
+$\bar{F}(b)$ varies functorially with $b$.
+
+\subsection{Singular cohomology of a scheme of finite type over a
+  field of characteristic zero}\etiquette[5.2]{Vbis.subsec5.2}
+
+In this number, $k$ will denote a field of characteristic zero.
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[5.2.0]{Vbis.subsubsec5.2.0}
+We shall denote by $\Sch_f /k$ (\resp Ann) the category of schemes
+\emph{locally of finite type} over $k$ (\resp of complex analytic
+spaces). All simplicial objects of $\Sch_f /k$ (\resp Ann)
+will be regarded as simplicial objects of Top thanks to the
+canonical functor $\Sch_f /k \to  \Top$ (\resp $\Ann \to \Top$). We keep
+the data of (\hyperref[Vbis.subsubsec4.1.0]{4.1.0}) relating to cohomological descent.
+
+Following the usual notation, we shall denote by $S \to S^{\an}$ the
+canonical functor $\Sch_f / \CC \to$ Ann defined in G.A.G.A.
+
+\subsubsection{}\etiquette[5.2.1]{Vbis.subsubsec5.2.1}
+Let $X$ be a simplicial object of $\Sch / k$ (\resp $\Ann$): the
+usual compatibilities for the construction of the De Rham complex
+of a morphism of schemes (\resp of analytic spaces) make it possible to
+construct a complex $\Omega_{X/k}^{\Zar.}$ (\resp $\Omega_{X /
+  \CC}^{\bigdot}$) of $D^+(\Ysheaf{\Gamma} (\bar{X},
+\ZZ))$ such that for every integer $i$, $R e^{\ast}_i
+(\Omega_{X/k}^{\Zar.})$ (\resp $R e^{\ast}_i$
+$(\Omega^{\bigdot}_{X /\CC})$) is the De Rham complex
+$\Omega_{X/k}^{\Zar.}$ (\resp $\Omega^{\bigdot}_{X_i/ \CC}$). % source misprint: De Rham complex $\Omega_{X/k}^{\Zar.}$, presumably $\Omega_{X_i/k}^{\Zar.}$
+
+Let $X \xrightarrow{u} C^{\Delta}_S$ be a simplicial object of $\Sch_f / k$
+(\resp Ann) endowed with an augmentation. One defines $H^{\Zar.}_{DR}(u)$ (\resp
+$H^{\bigdot}_{DR}(u)$) and $H^{\bigdot}(u, \CC)$) as being the % source misprint: unbalanced parenthesis after $H^{\bigdot}(u, \CC)$
+hypercohomology groups of the complex $R \bar{u}_+ % source misprint: $\bar{u}_+$, presumably $\bar{u}_{\ast}$; likewise $\bar{u} (\CC)$ below
+(\Omega_{X/k}^{\Zar.})$ (\resp $R \bar{u}_{\ast}
+(\Omega_{X/\CC}^{\bigdot})$ and $R \bar{u} (\CC)$).
+
+\subsubsection{}\etiquette[5.2.2]{Vbis.subsubsec5.2.2}
+If\pageoriginale $X \xrightarrow{u} C^{\Delta}_S$ is a semi-simplicial
+object of
+$\Sch_f / \CC$, one has three canonical morphisms:
+\begin{align*}
+H^{\Zar.}_{DR} (u) &\xrightarrow{\alpha} H^{\bigdot}_{DR}(u^{\an})\\
+H^{\bigdot} (u^{\an}, \CC) &\xrightarrow{\beta}
+H^{\bigdot}_{DR}(u^{\an})\\
+H^{\bigdot} (S^{\an}, \CC) &\xrightarrow{\gamma}
+H^{\bigdot}(u^{\an}, \CC){\quoi}.
+\end{align*}
+
+\begin{enonce*}{Proposition 5.2.3}\etiquette[5.2.3]{Vbis.prop5.2.3}
+Suppose, with the notation of (\hyperref[Vbis.subsubsec5.2.2]{5.2.2}), that
+$X_n$ is smooth for every $n$: then $\alpha$ and $\beta$ are
+isomorphisms. If moreover $X^{\an} \xrightarrow{u^{\an}}
+C^{\Delta}_{S^{\an}}$ is a hypercovering of $S^{\an}$ for the
+topology of universal cohomological $1$-descent, $\gamma$ is
+an isomorphism.
+\end{enonce*}
+
+The fact that $\alpha$ is an isomorphism follows from [\cite{6}, Th, $1'$]. It
+follows from the Poincaré lemma that $\beta$ is an isomorphism. The
+last part of the proposition follows from (\hyperref[Vbis.thm3.3.3]{3.3.3}).
+
+\setcounter{subsubsection}{3}
+\subsubsection{}\etiquette[5.2.4]{Vbis.subsubsec5.2.4}
+We shall now apply (\hyperref[Vbis.subsubsec5.1.4]{5.1.4}) to the case where $B = \Sch_f /k$ and
+where $E$ is the category over $B$ such that for every scheme
+$S$, the fiber category $E_S$ is the category of the
+schemes of $\Sch_f
+/k$ over $S$, the arrows over an arrow of $B$ being the
+obvious ones. We shall say that a morphism $h : X \to Y$ over $S$
+satisfies property $P$ if $X$ is smooth over $k$ and if $h$ is
+a composite of a finite number of morphisms satisfying one of the following
+conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item to be a sum of a family of étale and surjective morphisms
+\item to be a sum of a family of proper and surjective morphisms.
+\end{enumerate}
+We shall say that a scheme $X$ of $E_S$ satisfies property $Q$ if the
+structure morphism $X \to S$ satisfies property $P$.
+
+We leave to the reader the task of verifying, via resolution of
+singularities, that all the conditions of (\hyperref[Vbis.subsubsec5.1.4]{5.1.4}) are satisfied.
+
+The\pageoriginale data of the groups $H^{\Zar.}_{DR}(u)$ defines a
+contravariant functor from the category $E_{(APQ)}$ to the category of
+graded abelian groups, denoted $H^{\Zar.}_{DR}$.
+
+\begin{enonce*}{Proposition 5.2.5}\etiquette[5.2.5]{Vbis.prop5.2.5}
+The functor $H^{\Zar.}_{DR}$ satisfies the conditions of (\hyperref[Vbis.prop5.1.8]{5.1.8}).
+\end{enonce*}
+
+By the Lefschetz principle, one is reduced to the case where $k =
+\CC$. In this case, for every morphism $S'\xrightarrow{t} S$ and
+every pair ($u'\to u$, $v'\to v$) of morphisms over $t$, one
+has a commutative diagram:
+\[
+\xymatrix@C=3.5cm@R=2cm{
+H^{\Zar.}_{DR}(u') \ar[r] \ar[d]_{\gamma^{-1}.\beta^{-1}.\alpha}&  H_{DR}^{\Zar.}(u)\ar[d]^{\gamma^{-1}.\beta^{-1}.\alpha}\\
+H^{\bigdot}(S'^{\an},\CC)
+\ar[r]^{H^{\bigdot}(t^{\an},\CC)}
+& H^{\bigdot}(S^{\an},
+\CC) \\
+H^{\Zar.}_{DR}(v') \ar[r] \ar[u]^{\gamma^{-1}.\beta^{-1}.\alpha}& H_{DR}^{\Zar.}(v) \ar[u]_{\gamma^{-1}.\beta^{-1}.\alpha}
+}
+\]
+which completes the proof.
+
+\begin{enonce*}{Definition 5.2.6}\etiquette[5.2.6]{Vbis.def5.2.6}
+The contravariant functor defined by (\hyperref[Vbis.prop5.1.8]{5.1.8}) from
+$H^{\Zar.}_{DR}$ will be denoted $H^{\bigdot} (\ast, k)$. For every scheme $S$
+locally of finite type over $k$, the graded abelian group
+$H^{\bigdot}(S, k)$ will be called the \emph{singular cohomology of} $S$.
+\end{enonce*}
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[5.2.7]{Vbis.subsubsec5.2.7}
+We shall end this number with an illustration of the general
+principles that have been introduced in it. Let us first recall that if $S$
+is a complex analytic space, the \emph{De Rham cohomology} of
+$S$, denoted $\HH^{\bigdot}_{DR}(S)$, is by definition
+the hypercohomology of the De Rham complex $\Omega^{\bigdot}_{S /
+  \CC}$.
+
+\begin{enonce*}{Proposition 5.2.8}\etiquette[5.2.8]{Vbis.prop5.2.8}
+\emph{(Blum-Herrera)}.\pageoriginale Let $S$ be a scheme locally of finite type over
+  $\CC$; the canonical arrow
+$$
+H^{\bigdot} (S^{\an}, \CC) \longrightarrow
+\HH^{\bigdot}_{DR}(S^{\an})
+$$
+has a retraction (in the category of graded abelian
+groups) functorial in $S$.
+\end{enonce*}
+
+By virtue of (\hyperref[Vbis.prop5.1.8]{5.1.8}) it suffices to consider the morphism $H^{\bigdot}(+, % source misprint: $H^{\bigdot}(+, \CC)$, presumably $H^{\bigdot}(\ast, \CC)$
+\CC) \circ \bar{\pi} \to \HH^{\bigdot}_{DR} \circ
+\bar{\pi}$ obtained from the preceding one by composition with
+$\bar{\pi}$.
+
+Using, for every augmentation $X \xrightarrow{u}
+C^{\Delta}_S$, the canonical morphism
+$\LL \bar{u}^{+}(\Omega^{\bigdot}_{S/C}) \to \Omega^{\bigdot}_{X/C}$, one
+defines a functorial morphism $\HH^{\bigdot}_{DR} \circ \bar{\pi}
+\to \HH^{\bigdot}_{DR}$, so that the following diagram is
+commutative:
+\[
+\xymatrix@=2cm{
+H^{\bigdot}_{DR}  & H^{\bigdot}_{DR} \circ \bar{\pi} \ar[l]\\
+H^{\bigdot}(\ast,\CC)_{\circ}\bar{\pi}
+\ar[u]_{\text{\rotatebox{90}{$\backsim$}}}^{\beta \circ \gamma}
+\ar[ru]&
+}
+\]
+which provides the desired retraction.
+
+\begin{enonce*}[remark]{Remark 5.2.9}\etiquette[5.2.9]{Vbis.rem5.2.9}
+Statement (\hyperref[Vbis.prop5.2.8]{5.2.8}) remains valid for every analytic space, as soon as
+one has resolution of singularities in the analytic setting.
+\end{enonce*}
+
+\subsection{Mixed Hodge theories}\etiquette[5.3]{Vbis.subsec5.3}
+
+We give here a result of a technical nature which plays a key role
+in \cite{2}.
+
+$k$ is a field of characteristic zero.
+
+\subsubsection{}\etiquette[5.3.1]{Vbis.subsubsec5.3.1}
+Let $\Sch_{\fs} /k$ be the category of separated schemes of finite type
+over $k$; one denotes by $E \xrightarrow{\pi} \Sch_{\fs}/k$ the category
+over $\Sch_{\fs}/k$ defined as follows:
+
+\noindent If\pageoriginale $S$ is an object of $\Sch_{\fs} /k$,
+an object of $E_S$ is a triple $(\bar{X}, X, i)$ where $\bar{X}$ is a
+reduced projective scheme over $k$, $X$ a proper scheme over $S$ and
+$i : X \to \bar{X}$ an open immersion over $k$ such that $i(X)$
+is dense in $\bar{X}$.
+
+\noindent If $t : S' \to S$ is a morphism of schemes,
+$(\bar{X}, X, i)$ an object over $S$ and $(\bar{X}', X', i')$ an object
+over $S'$, a morphism from $(\bar{X}, X, i)$ to $(\bar{X}', X',
+i')$ over $t$ is a pair $(\bar{h}, h)$ where $h : \bar{X}'\to % source misprint: $h : \bar{X}'\to \bar{X}$, presumably $\bar{h}$
+\bar{X}$ is a morphism over $k$, and $h : X'\to X$ a morphism
+over $S$, such that the following diagram is commutative.
+\[
+\xymatrix@C=3.5cm@R=2cm{
+X' \ar[r]^{i'} \ar[d]_{h}& \bar{X}'\ar[d]^{\bar{h}}\\
+X  \ar[r]^{i}& \bar{X}.
+}
+\]
+N.B.: one notes that it follows from the properness hypotheses that
+$\bar{h}^{-1}(i(X)) = i(X')$.
+
+\begin{enonce*}{Lemma 5.3.2}\etiquette[5.3.2]{Vbis.lem5.3.2}
+For every object $S$ of $\Sch_{\fs} / k$, the category $E_S$ is
+nonempty, has nonempty projective limits and finite direct
+sums which are disjoint and universal.
+\end{enonce*}
+
+The fact that the category $E_S$ is nonempty follows from Chow's lemma.
+
+We shall only indicate the construction of the direct product of two
+objects $(\bar{X}, X, i)$ and $(\bar{X}', X', i')$ of $E_S$.
+
+The canonical arrow $j : \fprod{X}{X'}{S} \to
+\fprod{\bar{X}}{\bar{X}'}{k}$ is an immersion and one denotes by $T$
+the reduced subscheme of $\fprod{\bar{X}}{\bar{X}'}{k}$ having as
+underlying space the closure of the image of $j : (T, % source misprint: punctuation garbled; presumably "of the image of $j$; $(T, \ldots)$ satisfies"
+{\fprod{X}{X'_{\red}}{S}}, j_{\red})$ satisfies the desired universal property.
+
+\setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[5.3.3]{Vbis.subsubsec5.3.3}
+Let\pageoriginale $S$ be an object of $\Sch_{\fs} /k$: we shall say that an object
+$(\bar{X}, X, i)$ of $E_S$ satisfies property $Q$ if $\bar{X}$ is
+smooth over $k$ and if $i(X)$ is the complement of a divisor with
+normal crossings. We shall say that a morphism
+$(\bar{h}, h) : (\bar{X}', X', i') \to (\bar{X}, X, i)$ satisfies
+property $P$ if $\bar{h}$ is surjective and if $(\bar{X}', X', i')$
+satisfies property $Q$.
+
+\begin{enonce*}{Proposition 5.3.4}\etiquette[5.3.4]{Vbis.prop5.3.4}
+With the notation of (\hyperref[Vbis.subsubsec5.3.3]{5.3.3}), all the conditions of
+(\hyperref[Vbis.subsubsec5.1.4]{5.1.4}) are satisfied.
+\end{enonce*}
+
+Conditions a) b) d) and c) are easily verified using % source misprint: "a) b) d) et c)", presumably "a) b) d) et e)"
+resolution of singularities. Moreover c) is a consequence of f): it
+therefore remains to verify f).
+
+It is a matter of seeing that every commutative diagram:
+\[
+\xymatrix@C=3cm@R=1cm{
+              &Z         \ar[r]^{i_Z} \ar[d]_{h}& \bar{Z}\ar[d]^{\bar{h}}\\
+              &X \ar[r]^{i_X} \ar[d]& \bar{X}\ar[d]\\
+ S'\ar[r]^{t} &S  \ar[r]            & k
+}
+\]
+where $(\bar{X}, X, i_X)$ and $(\bar{Z}, Z, i_Z)$ are objects of $E_S$
+with $\bar{h}$ surjective, can be completed to a commutative
+diagram:
+\[
+\xymatrix@C=1.7cm@R=.45cm{
+Z' \ar[rr] \ar[rd]_{i_{Z'}} \ar[dd]_{h'}&    & Z \ar[rd]^{i_Z} \ar@{->} '[d][dd]_{h} &\\
+         & \bar{Z}' \ar[rr] \ar@{->} '[d][dd]&    & \bar{Z}\ar[dd]^{\bar{h}}\\
+X'  \ar[rr]^(.65){h'} \ar[dd]\ar[rd]_{i_{X'}}   &    & X \ar[rd]_{i_X} \ar@{->} '[d][dd]&\\
+         & \bar{X}'  \ar@{->} '[d][dd] \ar[rr]&    & \bar{X} \ar[dd]\\
+S'\ar[rr]^(.65){t}\ar[rd]        &    & S \ar[rd] &\\
+         & k  \ar@{=}[rr]&    & k
+}
+\]
+where\pageoriginale $(\bar{X}', X', i_{X'})$ and $(\bar{Z}', Z', i_{Z'})$ are objects of $E_{S'}$
+with $\bar{h'}$ surjective.
+
+One considers a diagram
+\[
+\xymatrix@C=2cm@R=1.5cm@M=.2cm{
+T \ar[r]^{\varphi} \ar@{_{(}->}[d]_{i_T}& S'\ar[r]^{t} & S\ar[d]\\
+\bar{T} \ar[rr]_{\psi}&  & k\\
+}
+\]
+where $\varphi$ is proper and $\psi$ projective: by base changes
+one deduces from it a diagram:
+\[
+\xymatrix@C=1cm@R=.6cm{
+\fprod{Z}{T_{\red}}{S} \ar[rrr] \ar[rd]_{p} \ar[dd]&&    & Z \ar[rd] \ar@{->} '[d][dd] &\\
+         & \fprod{\bar{Z}}{\bar{T}_{\red}}{k} \ar[rrr] \ar@{->} '[d][dd]& &   & \bar{Z}\ar[dd]\\
+\fprod{X}{T_{\red}}{S}  \ar[rrr] \ar[dd]\ar[rd]_{q} &  &    & X \ar[rd] \ar@{->} '[d][dd]&\\
+         &\fprod{\bar{X}}{\bar{T}_{\red}}{k}  \ar@{->} '[d][dd] \ar[rrr]& &   & \bar{X} \ar[dd]\\
+T \ar[rd]\ar[r]& S'\ar[rr]        &    & S \ar[rd] &\\
+         & \bar{T}  \ar[rrr]&  &  & k
+}
+\]
+where\pageoriginale $p$ and $q$ are immersions; it then suffices
+to replace $\fprod{\bar{Z}}{\bar{T}_{\red}}{k}$ and
+$\fprod{\bar{X}}{\bar{T}_{\red}}{k}$ by the closed images of $p$
+and $q$ to obtain the desired diagram, which completes the proof
+of (\hyperref[Vbis.prop5.3.4]{5.3.4}).
+
+\begin{thebibliography}{99}\pageoriginale
+\bibitem{1} T. Blum -- M. Herrera: De Rham Cohomology of an
+  analytic Space. Inv. Math. vol 7. Fas 4-1969. p.275-296.
+\bibitem{2} P. Deligne: Théorie de Hodge III (I.H.E.S).
+\bibitem{3} P. Gabriel -- M. Zisman: Homotopy theory and calculus of
+  fractions Ergebnisse der Mathematik -- Band 35 -- Springer 1967.
+\bibitem{4} J. Giraud: Méthode de la descente: Mémoires de la
+  S.M.F. 2. 1964.
+\bibitem{5} R. Godement: Théorie des faisceaux.
+                                Publications de l'Institut de
+                                Mathématique de l'Université de
+                                Strasbourg. Hermann 1964.
+\bibitem{6} A. Grothendieck: On the De Rham Cohomology of Algebraic
+  Varieties, Publications de 1' I.H.E.S no.~29. % source misprint: "1'" for "l'"
+\bibitem{7} R. Hartshorne: Residues and Duality. Springer
+  Lecture Notes no.~20.
+\bibitem{8} G. Segal: Classifying spaces and Spectral sequences
+  Publications de 1'I.H.E.S. no.~34. % source misprint: "1'" for "l'"
+\bibitem{9} J.L.Verdier: Catégories dérivées - Etat 0 -
+  (I.H.E.S)
+\end{thebibliography}

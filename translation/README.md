@@ -72,3 +72,12 @@ introduction and Exposés I–XXVI are translated, and `make -C SGA3 book` build
 them into one volume. Not yet checked against the French by a second reader.
 See [`SGA3/README.md`](SGA3/README.md) and
 [`SGA3/CONVENTIONS.md`](SGA3/CONVENTIONS.md).
+
+## SGA 4
+
+Source: F. Orgogozo's TeX recomposition of *Théorie des topos et cohomologie
+étale des schémas* (<http://www.normalesup.org/~forgogozo/SGA4/>, git commit
+`71766d9`). Exposés I–XIX and Vbis are translated and checked against the
+French by a second reader, and `make -C SGA4 book` builds them into one
+volume (LuaLaTeX). See [`SGA4/README.md`](SGA4/README.md) and
+[`SGA4/CONVENTIONS.md`](SGA4/CONVENTIONS.md).

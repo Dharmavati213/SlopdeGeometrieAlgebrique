@@ -1,0 +1,655 @@
+\section{Local Ext and cohomology with supports}\etiquette[6]{V.sec6}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[6.0]{V.subsec6.0}
+
+Let $(E, A)$ be a ringed topos, $M$ an $A$-Module, a left one to
+fix ideas. The functor $N \mapsto \Hhom_A(M, N)$, on
+the category of left $A$-Modules and with values in the
+category of abelian Groups, is left exact (IV 12). Its
+right derived functors are denoted:
+\begin{equation*}
+\Eext_A^q(M, N){\quoi}.\tag{6.0.1}
+\end{equation*}\etiquette[6.0.1]{V.6.0.1}
+In particular, one has
+\begin{equation*}
+\Eext_A^{0}(M, N) = \Hhom_A(M, N){\quoi}.\tag{6.0.2}
+\end{equation*}\etiquette[6.0.2]{V.6.0.2}
+By definition, one has canonical isomorphisms (\hyperref[V.subsec2.1]{2.1} and IV 12).
+\begin{equation*}
+H^{0} (E, \Eext_A^{0}(M, N)) = \Ext^{0}_A (E;M,
+N)=\Hom_A(M, N){\quoi}.\tag{6.0.3}
+\end{equation*}\etiquette[6.0.3]{V.6.0.3}
+More generally, for every object $X$ of $E$, one has (\hyperref[V.subsec2.2]{2.2})
+\begin{equation*}
+H^{0} (X, \Eext_A^{0}(M, N)) = \Ext^{0}_A (X;M,
+N)=\Hom_{A|X}(M|X, N|X){\quoi}.\tag{6.0.4}
+\end{equation*}\etiquette[6.0.4]{V.6.0.4}
+
+\begin{enonce*}{Proposition 6.1}\etiquette[6.1]{V.prop6.1}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The formation of the functors $\Eext^q_A$ commutes with
+  localizations. More precisely, for every object $X$ of $E$,
+  one has functorial isomorphisms:
+\begin{equation*}
+\Eext^q_A(M, N) | X \simeq \Eext^q_{A|X}(M|X, N|X){\quoi}.\tag{6.1.1}
+\end{equation*}\etiquette[6.1.1]{V.6.1.1}
+
+\item The sheaf $\Eext^q_A(M, N)$ is isomorphic to the sheaf associated
+  with the presheaf $X \mapsto \Ext^q_A(X;M, N)$.
+
+\item There exists a spectral sequence
+\begin{equation*}
+\Ext^{p+q}_A (E;M, N) \Longleftarrow E^{p, q}_2
+ = H^p(E, \Eext^q_A(F, G)){\quoi}.\tag{6.1.2} % source misprint: \Eext^q_A(F, G) for \Eext^q_A(M, N)
+\end{equation*}\etiquette[6.1.2]{V.6.1.2}
+\end{enumerate}
+More\pageoriginale generally, for every object $X$ of $E$, one has
+a spectral sequence functorial in $X$ and in the arguments $M$ and $N$
+\begin{equation*}
+\Ext^{p+q}_A (X;M, N) \Longleftarrow E^{p, q}_2
+ = H^p(X, \Eext^q_A(M, N)){\quoi}.\tag{6.1.3}
+\end{equation*}\etiquette[6.1.3]{V.6.1.3}
+\end{enonce*}
+
+By definition, one has an isomorphism \eqhyperref[V.6.1.1]{6.1.1} when $q = 0$ (IV
+12). The general case follows, taking into account the fact that the
+localization functors are exact and transform injective Modules
+into injective Modules (\hyperref[V.subsec2.2]{2.2}). The functor $N \mapsto
+\Hhom_A(M, N) = \Eext^0_A(M, N)$ transforms injective
+Modules into flasque sheaves, hence into sheaves acyclic for
+$H^{0}(X, ⋅)$ (\hyperref[V.prop4.10]{4.10}). The spectral sequences \eqhyperref[V.6.1.2]{6.1.2} and \eqhyperref[V.6.1.3]{6.1.3}
+are spectral sequences of composite functors, taking into account
+\eqhyperref[V.6.0.3]{6.0.3} and \eqhyperref[V.6.0.4]{6.0.4}. When $X$ varies in $E$, the spectral sequence
+\eqhyperref[V.6.1.3]{6.1.3} gives a spectral sequence of presheaves, whence, by
+passing to the associated sheaves, a spectral sequence of
+sheaves. As the sheaves associated with the presheaves $X
+\mapsto H^p(X, ⋅)$ are zero when $p \neq 0$ (\hyperref[V.prop3.1]{3.1}), this spectral
+sequence degenerates and gives the isomorphism announced in 2).
+
+\begin{enonce*}{Proposition 6.2}\etiquette[6.2]{V.prop6.2}
+The functors $(M, N) \mapsto \Eext^q_A(M, N)$, $q \geq 0$, form a
+$\delta$-functor in the variable $M$ and in the variable $N$.
+Explicitly, for every exact sequence $0 \to N' \to N \to N'' \to 0$
+(\resp $0 \to M' \to M \to M'' \to 0$) one has long exact sequences:
+\begin{equation*}
+\cdots \to \Eext^q_A(M, N') \to \Eext^q_A(M, N) \to \Eext^q_A(M, N'')
+\xrightarrow{\delta}\Eext^{q+1}_A(M, N') \to \cdots \tag{6.2.1}
+\end{equation*}\etiquette[6.2.1]{V.6.2.1}
+ (\resp
+\begin{equation*}
+\cdots \to \Eext^q_A(M'', N) \to \Eext^q_A(M, N) \to \Eext^q_A(M', N)
+\xrightarrow{\delta}\Eext^{q+1}_A(M'', N) \to \cdots ){\quoi}.\tag{6.2.2}
+\end{equation*}\etiquette[6.2.2]{V.6.2.2}
+\end{enonce*}
+
+It follows from the general properties of the functors $\Ext^q$ that, for
+every object $X$ of $E$, the functors $(M, N) \mapsto \Ext^q_A(X;M,
+N)$, $q \geq 0$, form a $\delta$-functor in each of the
+arguments, whence the assertion, by letting $X$ vary and taking
+the associated sheaf (\hyperref[V.prop6.1]{6.1}).
+
+\setcounter{subsection}{2}
+\subsection{}\etiquette[6.3]{V.subsec6.3}
+Let $(E, A)$ be a ringed topos, $M$ an $A$-Module, $Z$ a closed subtopos
+of $E$ (IV 9), $U$ the complementary open. One denotes by $H^{0}_Z(E,
+M)$ the group of sections of $M$ whose support\pageoriginale is
+contained in $Z$ (IV 14) and by $ℋ^{0}_Z(M)$ the subsheaf of $M$
+defined by the sections of $M$ ``with supports in $Z$'' (IV
+14). The functors $H^{0}_Z(E, ⋅)$ and $ℋ^{0}_Z(⋅)$ are
+left exact (IV 14). The derived functors are denoted
+$H^q_Z(E, ⋅)$ and $H^q_Z(⋅)$ respectively and are called the % source misprint: $H^q_Z(⋅)$ for $ℋ^q_Z(⋅)$
+\emph{cohomology groups (\emph{\resp} sheaves) of $M$ with supports in $Z$}\footnote{Compare with \SGA 2 I for the case of ordinary topological spaces, as well as the exposé of \textsc{Hartshorne}
+      cited p-80 below.}. % source misprint: "p-80" for "p. 80"
+
+One has canonical isomorphisms (IV 14)
+\begin{align*}
+H^{0}_Z(E, M) & \simeq \Hom_A(A_Z, M) \simeq \Ext^{0}_A (E;A_Z,
+M){\quoi},\tag{6.3.1}\\
+ℋ^{0}_Z(M) & \simeq \Hhom_A(A_Z, M) \simeq \Eext^{0}_A
+(A_Z, M){\quoi},\tag{6.3.2}
+\end{align*}
+whence isomorphisms for every $q \geq 0$
+\begin{align*}
+H^q_Z(E, M) &\simeq \Ext^q_A(E; A_Z, M){\quoi},\tag{6.3.3}\\
+ℋ^q_Z(M) & \simeq \Eext^q_A(A_Z, M){\quoi}.\tag{6.3.4}
+\end{align*}
+Note that, $A_Z$ being a biModule, the sheaves
+$\Eext^q_A(A_Z,M) \simeq ℋ^q_Z(M)$ are canonically endowed with
+structures of $A$-Module.
+
+For every object $X$ of $E$, let us denote by $Z_{/X}$ the closed subtopos of
+$E_{/X}$ deduced from $Z$ by localization (it is the complement
+of $U \times X$). By definition, one has canonical isomorphisms
+\begin{equation*}
+H^{0}(X, ℋ^{0}_Z(M)) \simeq ℋ^{0}_{Z_{/X}}
+(E_{/X}, M |
+X){\quoi}.\tag{6.3.5} % source misprint: ℋ^{0}_{Z_{/X}}(E_{/X}, M|X) for H^{0}_{Z_{/X}}(E_{/X}, M|X)
+\end{equation*}\etiquette[6.3.5]{V.6.3.5}
+One sets
+\begin{equation*}
+H^q_Z(X, M) \simeq H^q_{Z_{/X}} (E_{/X}, M | X){\quoi}.\tag{6.3.6}
+\end{equation*}\etiquette[6.3.6]{V.6.3.6}
+Taking (6.3.2) into account, one has canonical isomorphisms
+\begin{equation*}
+H^q_Z(X, M) \simeq \Ext^q_A(X;A_Z, M){\quoi}.\tag{6.3.7}
+\end{equation*}\etiquette[6.3.7]{V.6.3.7}
+
+\begin{enonce*}{Proposition 6.4}\etiquette[6.4]{V.prop6.4}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The\pageoriginale formation of the functors $ℋ^q_Z$ commutes with
+  localization. More precisely, for every object $X$ of $E$, and
+  every $A$-Module $M$, one has canonical isomorphisms
+\begin{equation*}
+ℋ^{0}_Z(M) | X \simeq ℋ^q_{Z_{/X}}(M |
+X){\quoi}.\tag{6.4.1} % source misprint: ℋ^{0}_Z(M) | X for ℋ^q_Z(M) | X
+\end{equation*}\etiquette[6.4.1]{V.6.4.1}
+
+\item The sheaf $ℋ^q_Z(M)$ is the sheaf associated with the
+  presheaf $X \mapsto H^q_Z(X, M)$.
+
+\item There exists a spectral sequence:
+\begin{equation*}
+H^{p+q}_Z(E, M) \Longleftarrow H^p(E, ℋ^q_Z(M)){\quoi}.\tag{6.4.2}
+\end{equation*}\etiquette[6.4.2]{V.6.4.2}
+More generally, for every object $X$ of $E$, there exists a spectral
+sequence
+\begin{equation*}
+H^{p + q}_Z(X, M)\Longleftarrow H^p(X, ℋ^q_Z(M)){\quoi}.\tag{6.4.3}
+\end{equation*}\etiquette[6.4.3]{V.6.4.3}
+\end{enumerate}
+\end{enonce*}
+
+One merely translates Proposition \hyperref[V.prop6.1]{6.1} by means of the dictionary \hyperref[V.subsec6.3]{6.3}.
+
+\begin{enonce*}{Proposition 6.5}\etiquette[6.5]{V.prop6.5}
+With the notation of \hyperref[V.subsec6.3]{6.3}, let us denote by $j : U \to E$ the canonical
+morphism. For every $A$-Module $M$, there exists an exact sequence of
+sheaves:
+\begin{equation*}
+0 \to ℋ^{0}_Z(M) \to M \to j_\ast (M | U) \to
+ℋ^1_Z(M) \to 0{\quoi},\tag{6.5.1}
+\end{equation*}\etiquette[6.5.1]{V.6.5.1}
+and isomorphisms for $q \geq 2$:
+\begin{equation*}
+ℋ^q_Z(M)\simeq \Eext^{q-1}_A (A_U, M) \simeq R^{q-1}
+j_x(M|U){\quoi}.\tag{6.5.2} % source misprint: j_x for j_\ast
+\end{equation*}\etiquette[6.5.2]{V.6.5.2}
+One has, moreover, a long exact sequence
+\begin{equation*}
+\cdots\to H^q_Z(E, M) \to H^q(E, M) \to H^q(U, M) \to H^{q+1}_Z(E, M)
+\to \cdots\footnote{this exact sequence makes precise the role of the
+    global cohomological invariants $H^q_Z(E, N)$ as ``cohomology % source misprint: H^q_Z(E, N) for H^q_Z(E, M)
+    groups of $E$ \emph{modulo} the open $U$, with
+    coefficients in $M$''.} \tag{6.5.3}
+\end{equation*}\etiquette[6.5.3]{V.6.5.3}
+and more generally, for every object $X$ of $E$, one has a long
+exact sequence
+\begin{equation*}
+\cdots\to H^q_Z(X, M) \to H^q(X, M) \to H^q(X \times U, M) \to
+H^{q+1}_Z(X, M) \to \cdots.\tag{6.5.4}
+\end{equation*}\etiquette[6.5.4]{V.6.5.4}
+\end{enonce*}
+
+By definition of $A_Z$, one has an exact sequence (IV 14)
+\begin{equation*}
+0 \to A_U \to A \to A_Z \to 0{\quoi}.\tag{6.5.5}
+\end{equation*}\etiquette[6.5.5]{V.6.5.5}
+The\pageoriginale functors $\Eext^q_A(A, ⋅)$ are zero for $q >
+0$. One has $\Hhom_A(A_U, M) \simeq j_\ast(M|U)$ (IV 14) and
+consequently (\hyperref[V.subsec2.2]{2.2}) $\Eext^q_A(A_U, M) \simeq R^q j_{\ast} (M|U)$. Finally
+$\Eext^q_A(A_Z, M)\simeq ℋ^q_Z(M)$ (6.3.4). The long
+exact sequence
+\eqhyperref[V.6.2.2]{6.2.2} gives in this case \eqhyperref[V.6.5.1]{6.5.1} and
+\eqhyperref[V.6.5.2]{6.5.2}. The exact sequences
+\eqhyperref[V.6.5.3]{6.5.3} and \eqhyperref[V.6.5.4]{6.5.4} follow from the dictionary
+\hyperref[V.subsec6.3]{6.3} and from the long
+exact sequence of the $\delta$-functor $\Ext^q_A(X; \cdot ,M), q \geq 0$,
+associated with \eqhyperref[V.6.5.5]{6.5.5}.
+
+\begin{enonce*}{Proposition 6.6}\etiquette[6.6]{V.prop6.6}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Flasque sheaves are acyclic for the functors
+  $ℋ^{0}_Z$ and $H^{0}_Z(X, ⋅)$.
+
+\item The functors $ℋ^{0}_Z$ and $H^{0}_Z(X, ⋅)$ commute
+  with restrictions of scalars.
+\end{enumerate}
+\end{enonce*}
+
+Let $M$ be a flasque sheaf. The exact sequence \eqhyperref[V.6.5.4]{6.5.4} gives
+equalities $H^q_Z(X, M) = 0$ for every $X$ and every $q \geq 2$ and an
+exact sequence
+$$
+0 \to H^{0}_Z(X, M) \to H^{0}(X, M) \to H^{0}(X \times U,
+M) \to H^1_Z(X, M) \to 0{\quoi}.
+$$
+But, the sheaf $M$ being flasque, the morphism $H^{0}(X, M)
+\to H^{0}(X \times U, M)$ is surjective \hyperref[V.sec4]{4}. Consequently $H^1_Z(X,
+M) = 0$ and $M$ is acyclic for $H^{0}_Z(X;M)$. By passing to the % source misprint: $H^{0}_Z(X;M)$ (semicolon) for $H^{0}_Z(X, ⋅)$
+associated sheaves, one deduces that $M$ is acyclic for the
+functor $ℋ^{0}_Z$ (\hyperref[V.prop6.4]{6.4}). It is clear that the functors
+$ℋ^{0}_Z$ and $H^{0}_Z(X, ⋅)$ commute with restrictions of
+scalars, and as flasque sheaves are acyclic for these
+two functors, property 2) follows.
+
+\begin{enonce*}{Proposition 6.7}\etiquette[6.7]{V.prop6.7}
+Let $(E, A)$ be a ringed topos, $Z$ a closed subtopos of $E$, $U$ the complementary
+open, $M$ and $N$ two $A$-Modules. There exist
+isomorphisms functorial in $M$ and $N$ compatible with
+changes of closed subtopoi:
+$$
+H^{0}_Z(\Hhom_A(M, N)) \simeq \Hhom_A(M,
+ℋ^0_Z(N)) \simeq \Hhom_A(M \otimes_A A_Z, N){\quoi}. % source misprint: H^{0}_Z(\Hhom_A(M, N)) for ℋ^{0}_Z(\Hhom_A(M, N))
+$$
+\end{enonce*}
+
+Follows from (IV 14), taking (6.3.2) into account.
+
+\setcounter{subsection}{7}
+\subsection{}\etiquette[6.8]{V.subsec6.8}
+One sets
+\begin{equation*}
+\Hhom_{A, Z}(M, N) = ℋ^{0}_Z(\Hhom_A (M, N)){\quoi}.\tag{6.8.1}
+\end{equation*}\etiquette[6.8.1]{V.6.8.1}
+The functor $N \mapsto \Hhom_{A, Z}(M, N)$ is left
+exact. Its derived functors are denoted $\Eext^q_{A, Z}(M, N)$:
+these are \emph{the} $\Eext$ \emph{sheaves with supports in} $Z$. One
+therefore has
+\begin{equation*}
+\Eext^{0}_{A, Z}(M, N) = \Hhom_{A, Z}(M, N){\quoi}.\tag{6.8.2}
+\end{equation*}\etiquette[6.8.2]{V.6.8.2}
+Let\pageoriginale us set $M_Z = M \otimes_A A_Z$. It follows from IV 14 that $M_Z$ is
+the direct image on $E$ of the inverse image on $Z$ of $M$. One
+therefore has, taking \hyperref[V.prop6.7]{6.7} into account, isomorphisms
+\begin{equation*}
+\Eext^{q}_{A, Z}(M, N) \simeq \Eext^{q}_{A}(M_Z, N){\quoi}.\tag{6.8.3}
+\end{equation*}\etiquette[6.8.3]{V.6.8.3}
+Let us now pass to the global invariants. One sets
+\begin{equation*}
+\Hom_{A, Z}(M, N) = \Ext^{0}_{A, Z}(E; M, N) = H^{0}_Z(E,
+\Hhom_A(M, N)){\quoi}.\tag{6.8.4}
+\end{equation*}\etiquette[6.8.4]{V.6.8.4}
+The group $\Hom_{A, Z}(M, N)$ is the subgroup of the group of
+morphisms from $M$ to $N$ whose support is in $Z$ (IV 14),
+i.e. which are zero on $U$. More generally, for every object $X$
+of $E$, one sets
+\begin{equation*}
+\Ext^{0}_{A, Z}(X;M, N) = H^{0}_Z (X, \Hhom_A(M, N)){\quoi}.\tag{6.8.5}
+\end{equation*}\etiquette[6.8.5]{V.6.8.5}
+The functors $N \mapsto \Ext^{0}_{A, Z} (X;M, N)$ are left
+exact. The derived functors are denoted $\Ext^q_{A, Z}(X, M, % source misprint: comma for semicolon after X
+N)$. These are the \emph{$\Ext$ groups with supports in} $Z$. The
+definitions \eqhyperref[V.6.3.6]{6.3.6}, \eqhyperref[V.6.8.1]{6.8.1} and \eqhyperref[V.6.8.5]{6.8.5} and the isomorphisms \hyperref[V.prop6.7]{6.7}
+give isomorphisms
+\begin{equation*}
+\Ext^{0}_{A, Z}(X;M, N) \simeq
+\begin{cases}
+H^{0} (X, \Hhom_{A, Z}(M, N)){\quoi},\\[3pt]
+\Ext^{0} (X; M, 𝒩^{0}_Z (N)){\quoi},\\[3pt] % source misprint: 𝒩^{0}_Z for ℋ^{0}_Z
+\Ext^{0} (X; M_Z, N){\quoi}.
+\end{cases}\tag{6.8.6}
+\end{equation*}\etiquette[6.8.6]{V.6.8.6}
+The last isomorphism of \eqhyperref[V.6.8.6]{6.8.6} gives isomorphisms
+\begin{equation*}
+\Ext^{q}_{A,Z}(X;M,N)\simeq \Ext^{q}_{A}(X;M_{Z},N){\quoi}.\tag{6.8.7}
+\end{equation*}\etiquette[6.8.7]{V.6.8.7}
+
+\begin{enonce*}{Proposition 6.9}\etiquette[6.9]{V.prop6.9}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item There exist two spectral sequences functorial in $M$ and $N$
+  compatible with changes of closed subtopoi
+\begin{equation*}
+\Eext^{p+q}_{A, Z}(M, N) \Longleftarrow \tag{6.9.1}
+\begin{cases}
+E^{p, q}_2 = ℋ^p_Z(\Eext^q_A(M, N)){\quoi},\\[3pt]
+'E^{p, q}_2 = \Eext^p_A(M, ℋ^q_Z(N)){\quoi}.
+\end{cases}
+\end{equation*}\etiquette[6.9.1]{V.6.9.1}
+
+\item There \pageoriginale exist three spectral sequences functorial
+  in $X$, $M$ and
+  $N$ compatible with changes of closed subtopoi
+\begin{equation*}
+\Ext^{p+q}_{A, Z}(M, N) \Longleftarrow \tag{6.9.2} % source misprint: \Ext^{p+q}_{A, Z}(M, N) for \Ext^{p+q}_{A, Z}(X;M, N)
+\begin{cases}
+E^{p, q}_2 = H^p_Z (X, \Eext^q_A(M, N)){\quoi},\\[3pt]
+'E^{p, q}_Z = H^p(X, \Eext^q_{AZ}(M, N)){\quoi},\\[3pt] % source misprint: 'E^{p, q}_Z for 'E^{p, q}_2, and \Eext^q_{AZ} for \Eext^q_{A, Z}
+``E^{p, q}_2 = \Ext^p_A (X; M, ℋ^q_Z(N)).
+\end{cases}
+\end{equation*}\etiquette[6.9.2]{V.6.9.2}
+
+\item The sheaves $\Eext^q_{A, Z}(M, N)$ are canonically isomorphic
+  to the sheaves associated with the presheaves $X \mapsto \Ext^q_{A,
+  Z}(X;M, N)$.
+\end{enumerate}
+\end{enonce*}
+
+When $N$ is injective, the sheaf $\Hhom_A(M, N)$ is flasque
+\hyperref[V.prop4.10]{4.10}, hence acyclic for $ℋ^{0}_Z$
+(\hyperref[V.prop6.6]{6.6}). The first spectral sequence of \eqhyperref[V.6.9.1]{6.9.1} is
+a spectral sequence of composite functors \eqhyperref[V.6.8.1]{6.8.1}. Likewise,
+when $N$ is injective, $ℋ^{0}_Z(N)$ is injective
+(\hyperref[V.prop4.11]{4.11}) and the second spectral sequence of \eqhyperref[V.6.9.1]{6.9.1}
+is a spectral sequence of composite functors deduced from
+\hyperref[V.prop6.7]{6.7}. The spectral sequences of \eqhyperref[V.6.9.2]{6.9.2} are
+spectral sequences of composite functors deduced from the definition
+\eqhyperref[V.6.8.5]{6.8.5} and the first two isomorphisms of \eqhyperref[V.6.8.6]{6.8.6}.
+Finally, by letting $X$ vary in the second spectral sequence of
+\eqhyperref[V.6.9.2]{6.9.2} and taking the associated sheaves, one obtains a
+spectral sequence of sheaves which degenerates thanks to \hyperref[V.prop3.1]{3.1} and
+which gives the isomorphisms of 3).
+
+\begin{enonce*}{Proposition 6.10}\etiquette[6.10]{V.prop6.10}
+The functors $(M, N) \mapsto \Eext^q_{A, Z}(M, N)$, $q \geq 0$, and
+$(M, N) \mapsto \Ext^q_{A, Z}(X;M, N)$, $q \geq 0$, are
+$\delta$-functors in each of the variables $M$ and $N$. Denoting by
+$M_U$ the sheaf $M \otimes_A A_U$ \emph{(\cf IV 11)}, one has a long exact
+sequence
+\begin{equation}
+\ldots\xrightarrow{\delta}\Eext^q_{A, Z} (M, N) \to \Eext^q_A(M, N) \to
+\Eext^q_A(M_U, N) \xrightarrow{\delta} \Eext^{q+1}_{A, Z}(M, N) \to
+\ldots \tag{6.10.1}
+\end{equation}\etiquette[6.10.1]{V.6.10.1}
+and an analogous exact sequence for the $\Ext$ groups.
+\end{enonce*}
+
+The functors $\Eext^q_A(⋅ , ⋅)$ and $\Ext^q_A(X; . , ⋅)$ form
+$\delta$-functors with respect to each of the variables (\hyperref[V.prop6.2]{6.2}) and the
+functor $M \mapsto M_Z$ is exact since $A_Z$ is flat (\hyperref[V.cor1.3.3]{1.3.3}). The
+first assertion therefore follows from the isomorphisms \eqhyperref[V.6.8.3]{6.8.3} and
+\eqhyperref[V.6.8.7]{6.8.7}. The exact sequence \eqhyperref[V.6.10.1]{6.10.1} and the analogous exact sequence for the
+$\Ext$ groups is the long exact sequence of the $\delta$-functor
+$$
+\Eext^q_A(⋅ , N), q \geq 0 (\resp \Ext^Q_A(X; . , N), q \geq 0) % source misprint: \Ext^Q_A for \Ext^q_A
+$$
+relative\pageoriginale to the exact sequence $0 \to M_U \to M \to M_Z \to
+0$, taking
+into account \eqhyperref[V.6.8.3]{6.8.3} and \eqhyperref[V.6.8.7]{6.8.7}.
+
+\setcounter{subsection}{10}
+\subsection{}\etiquette[6.11]{V.subsec6.11}
+Let us indicate briefly how one can extend these results to the
+case of families of supports. Let $E$ be a topos. For every object $X$
+of $E$ let us denote by $\Fer(X)$ the set of closed subtopoi of the topos
+$E_{/X}$. This set is in one-to-one correspondence, by passage
+to the complement, with the set of opens of the topos $E_{/X}$,
+i.e. with the set of subobjects of $X$ (IV 8). The presheaf
+$\Fer : X \to \Fer(X)$ is in fact a $𝒰$-sheaf, as one
+verifies immediately; it is therefore representable. In other
+words, there exists an object of $E$, again denoted $\Fer$, and a closed subtopos
+$Z_{\Fer}$ of $E_{/\Fer}$ such that for every $X$, every element of
+$\Fer(X)$ is deduced from $Z_{\Fer}$ by a base change by a
+morphism $u_Z : X \to \Fer$ uniquely determined by $Z$.
+
+\begin{enonce*}{Definition 6.12}\etiquette[6.12]{V.def6.12}
+One calls a family of supports of $E$ a subset $\Phi$ of
+the set of closed subtopoi of $E$ which has the following
+properties:
+\begin{itemize}
+\item[{\rm (S1)}] The union of a finite family of elements of $\Phi$
+  belongs to $\Phi$
+\item[{\rm (S2)}] Every closed subtopos of $E$ contained in an element of $\Phi$
+  is an element of $\Phi$.
+\end{itemize}
+\end{enonce*}
+
+\setcounter{subsection}{12}
+\setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[6.12.1]{V.subsubsec6.12.1}
+Let $E$ be a topos, $\Phi$ a family of supports of $E$, $X$ an
+object of $E$. One denotes by $\Phi(X)$ the smallest family of
+supports of $E_{/X}$ which contains the closed subtopoi of $E_{/X}$ deduced
+from closed subtopoi in $\Phi$ by the base change $X \to e$ ($e$ the
+final object of $E$). The functor $X \to \Phi(X)$ is a subpresheaf
+of the sheaf $\Fer$. It is therefore separated.
+
+\subsubsection{}\etiquette[6.12.2]{V.subsubsec6.12.2}
+One says that a family $\Phi$ of supports of $E$ is \emph{local
+  in nature} if it has the following property:
+
+\noindent
+(CL) For every epimorphic family $(X_i \to e)$, $i \in I$ (where
+  $e$ is the final object of $E$), the sequence of sets
+$$
+\Phi \to \prod_i \Phi(X_i) \rightrightarrows \prod_{i, j} \Phi(X_i
+\times X_j)
+$$
+is exact.
+
+Let $\vieuxsheaf{a\Phi}$ be the sheaf associated with the presheaf $X \mapsto
+\Phi(X)$ (\hyperref[V.subsubsec6.12.1]{6.12.1}). Condition (CL) is
+equivalent to the condition that the canonical morphism $\Phi \to
+\vieuxsheaf{a\Phi} (e)$ be\pageoriginale a bijection. (\cf the
+construction of the associated sheaf in II in the case of a
+separated presheaf). To verify (CL) one can therefore restrict oneself to
+a final family of epimorphic families $(X_i \to e)$, $i \in
+I$.
+
+\begin{enonce*}[remark]{Example 6.12.3}\etiquette[6.12.3]{V.exem6.12.3}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $Z$ be a closed subtopos of $E$. The set of closed subtopoi of $E$
+  contained in $Z$ is a family of supports of $E$. It is
+  local in nature.
+
+\item Let $T$ be a topological space and $\Phi$ a paracompactifying family of
+  supports of $T$ \cite{7}. The family $\Phi$ is not, in
+  general, local in nature.
+
+\item Let $T$ be a topological space and $p$ an integer. The family
+  $\Phi_p$ of closed subsets of $T$ of Krull codimension $\geq p$ is
+  a family of supports of $T$. It is local in nature.
+
+\item Let $E$ be a topos having the following property: every
+  epimorphic family $(X_i \to e)$, $i \in I$, is bounded above by
+  a finite epimorphic family. Then every family of supports of
+  $E$ is local in nature. Indeed, using example 1),
+  it suffices to show that a filtered inductive limit
+  $\Phi_\lambda$ of families local in nature is a family
+  local in nature, which follows immediately by passage to
+  the inductive limit on the sequence of sets
+$$
+\Phi_\lambda \to \prod_i \Phi_{\lambda} (X_i) \rightrightarrows
+\prod_{i, j} \Phi_\lambda (X_i \times X_j){\quoi},
+$$
+where $(X_i \to e)$, $i \in I$, is a finite epimorphic
+family. Indeed, by \hyperref[V.subsubsec6.12.2]{6.12.2} and the hypothesis on $E$, one can
+restrict oneself to finite epimorphic families to verify the
+conditions (CL), and as filtered inductive limits commute
+with finite projective limits (I 2), the exactness of these sequences
+of sets is preserved by passage to the inductive limit.
+
+\item Let $E$ be a coherent topos (\hyperrefext[VI][VI.def2.3]{2.3}). Then, by what
+  precedes, every family of supports of $E$ is local
+  in nature.
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsection}{12}
+\subsection{}\etiquette[6.13]{V.subsec6.13}
+Let $(E, A)$ be a ringed topos, $\Phi$ a family of supports of
+$E$, $N$ an $A$-Module (a left one to fix ideas), $X$ an
+object of $E$. One sets
+\begin{align*}
+ℋ^{0}_{\Phi}(N) &= \varinjlim_{Z \in \Phi}
+ℋ^{0}_Z(N){\quoi},\tag{6.13.1}\\
+H^{0}_{\Phi}(E, N) &= \varinjlim_{Z \in \Phi}
+H^{0}_Z(E, N){\quoi}.\tag{6.13.2}
+\end{align*}
+Let\pageoriginale $M$ be a left $A$-Module; one sets:
+\begin{gather*}
+\Eext^{0}_{A, \Phi} (M, N) = \Hhom_{A, \Phi}(M, N) =
+\varinjlim_{Z \in \Phi} \Eext^{0}_{A, Z}(M, N){\quoi},\tag{6.13.3}\\
+\Ext^{0}_{A, \Phi}(X;M, N) = \Hom_{A | X, \Phi(X)}(M|X, N|X) =
+\varinjlim_{Z \in \Phi} \Ext^{0}_{A, Z}(X; M, N){\quoi}.\tag{6.13.4}
+\end{gather*}
+One has canonical isomorphisms:
+\begin{equation*}%
+\Eext^{0}_{A, \Phi} (M, N) \simeq
+ℋ^{0}_{\Phi}(\Eext^{0}_A(M, N)){\quoi},\tag{6.13.5}
+\end{equation*}\etiquette[6.13.5]{V.6.13.5}
+
+\begin{equation*}%
+\Ext^{0}_{A, \Phi} (X;M, N) \simeq
+H^{0}((X, \Eext^{0}_A(M, N)){\quoi}.\tag{6.13.6} % source misprint: H^{0}((X, for H^{0}_{\Phi}(X, (doubled parenthesis, subscript Φ missing)
+\end{equation*}\etiquette[6.13.6]{V.6.13.6}
+
+When $\Phi$ is the family of closed subtopoi contained in a closed subtopos
+$Z$, one has isomorphisms:
+\begin{equation*}
+\begin{cases} % source misprint: first line, H^{0}_{\Phi} for ℋ^{0}_{\Phi}
+H^{0}_{\Phi} \simeq ℋ^{0}_Z\\
+H^{0}_{\Phi} \simeq H^{0}_Z\\
+\Eext^{0}_{A, {\Phi}} (⋅ , ⋅) \simeq \Eext^{0}_{A, Z}(⋅ , ⋅)\\
+\Ext^{0}_{A, {\Phi}} (X;⋅ , ⋅) \simeq \Ext^{0}_{A, Z}(X;⋅ , ⋅){\quoi}.
+\end{cases}\tag{6.13.7}
+\end{equation*}\etiquette[6.13.7]{V.6.13.7}
+The inductive limits which define the preceding functors
+are filtered. Consequently these functors are left exact. Their
+right derived functors are denoted:
+\begin{equation}
+ℋ^q_{\Phi}, H^q_{\Phi}, \Eext^q_{A, \phi}(⋅ , ⋅), \Ext^q_{A, % source misprint: \Eext^q_{A, \phi} (lowercase phi) for \Eext^q_{A, \Phi}
+  {\Phi}}(X; . , ⋅){\quoi}.\tag{6.13.8}
+\end{equation}\etiquette[6.13.8]{V.6.13.8}
+They too are computed by inductive limits of the functors
+$ℋ^q_Z$, $H^q_Z$, \etcn for $Z$ running through $\Phi$.
+
+From the isomorphisms \eqhyperref[V.6.13.5]{6.13.5} and (6.13.6), one derives two
+spectral sequences by passage to the inductive limit on the first
+spectral sequence of \eqhyperref[V.6.9.1]{6.9.1} and the first spectral sequence of
+\eqhyperref[V.6.9.2]{6.9.2}:
+\begin{gather*}
+\Eext^{p+q}_{A, \Phi} (M, N) \Leftarrow E^{p, q}_2 =
+ℋ^p_{\Phi}(\Eext^q_A(M, N)){\quoi},\tag{6.13.9}\\
+\Ext^{p+q}_{A, \Phi} (X;M, N) \Leftarrow E^{p, q}_2 =
+H^p_{\Phi}(X, \Eext^q_A(M, N)){\quoi}.\tag{6.13.10}
+\end{gather*}
+
+\subsection{}\etiquette[6.14]{V.subsec6.14}\pageoriginale
+With the notation of \hyperref[V.subsec6.13]{6.13}, one has, without any hypothesis on $\Phi$, a
+functorial morphism
+\begin{equation*}
+\theta : H^{0}_{\Phi}(N) \to H^{0}(E,
+ℋ^{0}_{\Phi}(N)){\quoi}.\tag{6.14.1} % source misprint: H^{0}_{\Phi}(N) for H^{0}_{\Phi}(E, N)
+\end{equation*}\etiquette[6.14.1]{V.6.14.1}
+This morphism is always injective but is not in general an
+isomorphism. However, if $\Phi$ is \emph{local in nature}, the
+morphism $\theta$ is an isomorphism, as one verifies
+immediately. Likewise, if $\Phi$ is \emph{local in nature},
+one has an isomorphism
+\begin{equation}
+\theta^{'} : \Ext^{0}_{A, {\Phi}}(E;M, N) \simeq H^{0} (E,
+\Eext^{0}_{A, \Phi} (M, N)){\quoi}.\tag{6.14.2}
+\end{equation}\etiquette[6.14.2]{V.6.14.2}
+
+\begin{enonce*}{Proposition 6.15}\etiquette[6.15]{V.prop6.15}
+Let $(E, A)$ be a ringed topos such that $E$ is coherent \emph{(VI)}
+$\Phi$ a family of supports of $E$, $M$ and $N$ two $A$-Modules. There
+exist two spectral sequences:
+\begin{align*}
+H^{p + q}_{\Phi} (E, N) \Leftarrow E^{p, q}_2 &= H^p_{\Phi} (E, % source misprint: presumably H^p_{\Phi}(E, for H^p(E, (limit of 6.4.2)
+ℋ^q_{\Phi}(N)){\quoi},\tag{6.15.1}\\
+\text{\rm Exp}^{p + q}_{A, \Phi} (E;M, N) \Leftarrow E^{p, q}_2 &= H^p (E, % source misprint: Exp for Ext
+\Eext^q_{A, {\Phi}}(M, N)){\quoi}.\tag{6.15.2}
+\end{align*}
+\end{enonce*}
+
+These spectral sequences are deduced from the spectral sequence \eqhyperref[V.6.4.2]{6.4.2} and from
+the second spectral sequence \eqhyperref[V.6.9.2]{6.9.2} by passage to the inductive
+limit over the closed subtopoi $Z$ of $\Phi$, taking into account that the
+cohomology of a coherent topos commutes with inductive limits of
+sheaves (IV 5).
+
+\setcounter{subsection}{15}
+\subsection{}\etiquette[6.16]{V.subsec6.16}
+Let us point out, without proof, that one can extend to the case of
+families of supports the second spectral sequence of \eqhyperref[V.6.9.1]{6.9.1} and the
+third spectral sequence of \eqhyperref[V.6.9.2]{6.9.2} (with $X $= final object of $E$)
+by assuming that the topos $E$ is coherent and that the Module $M$ is
+perfect \cite{13}.
+
+Finally, one can also generalize the notion of families of supports
+by introducing presheaves of families of supports,
+sheaves of families of supports, and the corresponding cohomology groups \pageoriginale and
+sheaves\footnote{\cf \cite{12} chap.IV, \S
+  1 (Lecture Notes 20, Springer) for the development of these
+  notions in the form of a fugue with variations.}.
+
+\section{Appendix: Čech cohomology}\etiquette[7]{V.sec7}
+
+Developing an idea due to P. Cartier, one shows in this
+paragraph how one can, in an arbitrary topos, compute the
+cohomology of a sheaf by means of coverings. For the classical
+theory of paracompact spaces, one refers to \cite{7}; for
+another method which applies to certain topoi, and in particular to the
+étale topos, see \cite{14}.
+
+\subsection{Skeleton and coskeleton}\etiquette[7.1]{V.subsec7.1}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[7.1.0]{V.subsubsec7.1.0}
+
+Let $𝚫$ be the category of standard simplices (the
+objects of $𝚫$ are the ordered sets
+$\Delta_n = [0, \ldots, n]$, the morphisms are the increasing
+maps). Let $E$ be a $𝒰$-topos and $𝚫(E)$ the
+category of presheaves on $𝚫$ with values
+in $E$, in other words the category of \emph{semi-simplicial
+  objects} of $E$. Let us denote by $𝚫[n]$ the
+full subcategory of $𝚫$ defined by
+the objects $\Delta_p$, $p \leq n$, by $i_n : 𝚫[n]
+\to \Delta$ the inclusion functor, and by $𝚫 % source misprint: \Delta for 𝚫 as target of i_n
+E[n]$ the category of presheaves on $𝚫[n]$
+with values in $E$, in other words the category of \emph{semi-simplicial
+  objects truncated at order} $n$ of $E$. By I
+5.1, one has a sequence of three adjoint functors (I 5.3)
+\[
+\xymatrix@C=3cm@M=.5cm{
+𝚫 E[n] \ar@<17pt>[r]^{i_{n!}} \ar@<-19pt>[r]^{i_{n\ast}}&
+𝚫 E  \ar@<1pt>[l]_{i^{\ast}_n}\\
+}
+\]
+where the functor $i^\ast_n$ is the functor of restriction to the
+category $𝚫[n]$, and where the functors $i_{n\ast}$
+and $i_{n!}$ are respectively its right and left
+adjoints. Note that $𝚫 E$ and $𝚫 E[n]$ are
+$𝒰$-topoi (IV 1.2) and that $(i^{\ast}_n, i_{n\ast})$ is
+a morphism of topoi (IV 3.1) which is an embedding of
+$𝚫 E[n]$ into $𝚫 E$ (I 5.6. and IV
+9.1.1).
+
+\begin{enonce*}{Definition 7.1.1}\etiquette[7.1.1]{V.def7.1.1}
+One\pageoriginale denotes by $\sk_n$ (\resp $\cosk_n$) and calls
+\emph{skeleton functor of order $n$} (\resp \emph{coskeleton
+  functor of order $n$}) the functor
+$i_{n!}i^{\ast}_n$ (\resp $i_{n\ast}i^\ast_n$) from $𝚫_E$
+to $𝚫_E$.
+\end{enonce*}
+
+The skeleton and coskeleton functors are in constant use in
+the theory of semi-simplicial sets \cite{3}.
+
+\begin{enonce*}{Proposition 7.1.2}\etiquette[7.1.2]{V.prop7.1.2}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The adjunction morphism $\sk_n \to \id$ is a
+  monomorphism. The canonical morphisms $\sk_n \sk_m \to \sk_n$ (\resp
+  $\cosk_n \to \cosk_n \cosk_m$) are isomorphisms when $n \leq % source misprint (presumed): cosk_n -> cosk_n cosk_m is an isomorphism for n <= m, not n >= m (or read cosk_m -> cosk_n cosk_m)
+  m$ (\resp $n \geq m$).
+
+\item Let $u : E \to E'$ be a morphism of topoi. The functor $u^\ast$,
+  extended to semi-simplicial objects and truncated semi-simplicial
+  objects, commutes with the functors $i_{n!}$, $i^{\ast}_n$, $\sk_n$,
+  $\cosk_n$.
+\end{enumerate}
+\end{enonce*}
+
+The first assertion follows immediately from the
+definitions. To prove 2), it suffices to observe that,
+by I 5.1, the functors $i_{n!} \ldots, \cosk_n$ are computed
+by means of inductive limits and finite projective limits.

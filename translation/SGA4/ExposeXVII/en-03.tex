@@ -1,0 +1,713 @@
+\subsection{Categories fibered in triangulated categories}\etiquette[2.2]{XVII.subsec2.2}
+
+\begin{enonce*}{Definition 2.2.1}\etiquette[2.2.1]{XVII.def2.2.1}
+By an ``additive category over a category $\Bb$'' one means
+a category $\Aa$ over $\Bb$ whose sets of
+arrows $\Hom_f(X,Y)$ (for $f\in \Fl (\Bb)$, $X$ (\resp
+$Y$) over the source (\resp the target) of $f$) have been endowed with
+abelian group laws, in such a way that:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For all $x\xrightarrow{f}y\xrightarrow{g}z$ in
+$\Bb$ and $X$, $Y$, $Z$ in $\Aa$ over $x$,
+$y$ and $z$ respectively, the composition law:
+\[
+\Hom_g(Y,Z)\times \Hom_f
+(X,Y)\xrightarrow{\circ}\Hom_{gf}(X,Z)
+\]
+is biadditive.
+
+\item The fiber categories are additive.
+\end{enumerate}
+\end{enonce*}
+
+One will not need to use here the fact that these abelian group laws, when
+they deign to exist, are uniquely determined by
+$\Aa$, $\Bb$ and $\rho$.\nde{here $\rho$ denotes the structure functor $\Aa\to \Bb$.} A $\Bb$-functor
+$F:\Aa_1\rightarrow \Aa_2$ between additive categories
+over $\Bb$ is said to be \emph{additive} if it induces
+homomorphisms
+\[
+F:\Hom_{\Aa_1,f}(X,Y)\longrightarrow
+\Hom_{\Aa_{2},f}(X,Y){\quoi}.
+\]
+
+\begin{enonce*}{Definition 2.2.2}\etiquette[2.2.2]{XVII.def2.2.2}
+By\pageoriginale an ``abelian category over a category
+$\Bb$'' one means a category $\Aa$ additive over
+$\Bb$, whose fibers are abelian, and such that for
+every arrow $f:x\rightarrow y$ of $\Bb$ the bifunctor
+\[
+\Hom_f(X,Y):\Aa^{\circ}_x\times \Aa_y\longrightarrow
+(\Ab)
+\]
+is left exact in $X$ and $Y$.
+\end{enonce*}
+
+One will not need to use here the fact that if $\Aa$ is a category
+fibered and cofibered over $\Bb$ (\SGA 1 VI 6), it is abelian
+over $\Bb$ as soon as its fibers are abelian categories.
+
+\begin{enonce*}{Definition 2.2.3}\etiquette[2.2.3]{XVII.def2.2.3}
+By a ``triangulated category over a category $\Bb$'' one means a category $\Aa$ additive over $\Bb$, endowed
+with a functor $T:\Aa\rightarrow \Aa$ and whose
+fibers $\Aa_x$ for $x\in \Ob \Bb$ are endowed
+with sets $\Delta_x$ of triangles, this in such a way that:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $T$ is an additive $\Bb$-automorphism of $\Aa$
+
+\item each fiber category $\Aa_x$, endowed with the functor $T_x$
+induced by $T$ and with the set $\Delta_x$, is a triangulated
+category \emph{(\cite{CD} I 1.1.1)}.
+
+\item if the triangles $(X,Y,Z,u,v,w)$ and $(X',Y',Z',u',v',w')$
+belong to $\Delta_x$ and $\Delta_{x'}$ respectively, every
+diagram
+\[
+\xymatrix{
+            & Z   \ar[ldd]_{w}&            &  &           & Z'   \ar[ldd]|\hole_(.3){w'} & \\
+            &   & Y\ar[lu]_{v} \ar[rrrr]_(.4){g}&  &     &       &Y'\ar[lu]_{v'} \\
+X   \ar[rru]^{u} \ar[rrrr]_{f}&             &          &  &   X'   \ar[rru]^{u'} &              &
+}
+\]
+where $u'f=gu$ can be extended to a morphism of triangles
+$(f,g,h):(X,Y,Z)\rightarrow (X',Y',Z')$.
+\end{enumerate}
+\end{enonce*}
+
+$T$\pageoriginale will be called the translation functor; one will
+often write $A[1]$ rather than $T(A)$, $A[n]$ then denoting $T^{n}(A)$
+$(n\in\ZZ)$.
+
+The triangles belonging to the sets $\Delta_x$ will be called
+\emph{distinguished} or \emph{exact}.
+
+\begin{enonce*}{Proposition 2.2.4}\etiquette[2.2.4]{XVII.prop2.2.4}
+Let $\Aa$ be a triangulated category over $\Bb$, $x$
+an object of $\Bb$, $(X,Y,Z,u,v,w)$ a distinguished triangle of
+$\Aa_x$. For every $f:y\rightarrow x$ and every object $A\in
+\Ob \Aa_y$, the following infinite sequence is exact
+\begin{align*}
+\ldots  \longrightarrow \Hom_f(A,X) \longrightarrow \Hom_f(A,Y)&\longrightarrow
+\Hom_f(A,Z)\\
+ & \longrightarrow \Hom_f(A,X[1])\longrightarrow
+\Hom_f(A,Y[1])\longrightarrow\ldots
+\end{align*}
+\end{enonce*}
+
+Analogous statement for $f:x\rightarrow y$ and $A\in \Ob \Aa_y$.
+
+It is left to the reader to prove this proposition by
+paraphrasing \textsc{Verdier} \cite{CD} p.~4. It is also left to him to give
+a meaning to the following proposition and to verify it:
+
+\begin{enonce*}{Proposition 2.2.5}\etiquette[2.2.5]{XVII.prop2.2.5}
+Let $\Aa$ be an additive (\resp abelian, \resp
+triangulated) category over $\Bb$. For every functor
+$\Bb'\rightarrow \Bb$ with target $\Bb$, the
+category $\Aa'=\fprod{\Aa}{\Bb'}{\Bb}$ is
+additive (\resp abelian, \resp triangulated) over $\Bb$. % source misprint: "sur $\Bb$" (over $\Bb$) where $\Bb'$ is meant
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 2.2.6}\etiquette[2.2.6]{XVII.exem2.2.6}
+The category of sheaves of modules on variable ringed sites
+is abelian over the category of ringed sites.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 2.2.7}\etiquette[2.2.7]{XVII.exem2.2.7}
+Let $\Aa$ be an additive category over $\Bb$. The
+category $C(\Aa/\Bb)$ of complexes of $\Aa$
+over $\Bb$ has as objects the complexes of the fiber
+categories. An arrow $f$ from $(X^n,d)$ to $(Y^n,d)$ is a system
+of\pageoriginale arrows $f^{n}:X^{n}\rightarrow Y^{n}$ such that
+$df^{n}=f^{n+1} d$. One sets $p(f)=p(f^{n})$ (this arrow does not depend
+on $n$ because the $p(d)$ are
+identities). $C(\Aa/\Bb)$ is an additive category
+over $\Bb$. One defines a ``translation'' functor by setting
+\[
+(K[1])^{n}=K^{n+1}\quav (d[1])^n=-d^{n+1}{\quoi}.
+\]
+\end{enonce*}
+
+\begin{enonce*}[remark]{Example 2.2.8}\etiquette[2.2.8]{XVII.exem2.2.8}
+Let $\Aa$ be an additive category over $\Bb$. \emph{The
+category $K(\Aa/\Bb)$ of complexes of $\Aa$
+over $\Bb$ up to homotopy} has the same objects as
+$C(\Aa/\Bb)$. One obtains it by decreeing to be zero, in
+$C(\Aa/\Bb)$, the arrows homotopic to zero; in
+other words, for $f:x\rightarrow y$ in $\Bb$,
+$X^{\bigdot}\in \Ob C(\Aa/\Bb)_x$ and $Y^{\bigdot}\in
+\Ob C(\Aa/\Bb)_y$, one sets
+\[
+\Hom_f(X^{\bigdot},
+Y^{\bigdot})=H^{0}\Hom^{\bigdot}_f(X^{\bigdot},Y^{\bigdot})
+\]
+\end{enonce*}
+
+The translation functor passes to the quotient.
+
+If $F:\Bb'\rightarrow \Bb$ is a functor with target
+$\Bb$, and if
+$\Aa'=\fprod{\Aa}{\Bb'}{\Bb}$, it
+is left to the reader to identify $C(\Aa'/\Bb')$
+with $\fprod{C(\Aa/\Bb)}{\Bb'}{\Bb}$ and
+$K(\Aa'/\Bb')$ with
+$\fprod{K(\Aa/\Bb)}{\Bb'}{\Bb}$. In
+particular, the fibers of the category $K(\Aa/\Bb)$
+are the categories $K(\Aa_x)$ and, as such, are
+triangulated.
+
+\begin{enonce*}{Proposition 2.2.9}\etiquette[2.2.9]{XVII.prop2.2.9}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item For the additional structures defined in \hyperref[XVII.exem2.2.8]{2.2.8}, the
+category $K(\Aa/\Bb)$ is triangulated over $\Bb$.
+
+\item The formation of the additive (\resp triangulated) category
+$C(\Aa/\Bb)$ (\resp $K(\Aa/\Bb)$) is
+compatible with every change of base category
+$\Bb'\rightarrow \Bb$.
+\end{enumerate}
+\end{enonce*}
+
+Conditions\pageoriginale (i) and (ii) of definition \hyperref[XVII.def2.2.3]{2.2.3} are
+verified fiber by fiber. (iii) is verified by paraphrasing \textsc{Verdier}
+\cite{CD} p.~4.
+
+\begin{enonce*}[remark]{Remark 2.2.10}\etiquette[2.2.10]{XVII.rem2.2.10}
+What precedes also applies to the categories
+$K^{+}(\Aa/\Bb)$, $K^{-}(\Aa/\Bb)$ and
+$K^{b}(\Aa/\Bb)$ obtained by restricting
+respectively to complexes bounded below, bounded above, or bounded.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark 2.2.11}\etiquette[2.2.11]{XVII.rem2.2.11}
+Taking for $\Bb$ the final category, one recovers the
+usual categories of complexes.
+\end{enonce*}
+
+\setcounter{subsection}{2}
+\setcounter{subsubsection}{11}
+\subsubsection{}\etiquette[2.2.12]{XVII.subsubsec2.2.12}
+Let $F$ be a pseudo-functor from a category $\Bb^{\circ}$ to
+$(\Cat)$. One knows (\SGA 1 VI) that $F$ defines a category fibered over
+$\Bb$, with fibers the categories $F(x)$. For all
+$f:x\rightarrow y$ in $\Bb$ and $X\in \Ob F(x)$, $Y\in \Ob
+F(y)$, one has by definition
+$$\etiquette[2.2.12.1]{XVII.eq2.2.12.1}
+\Hom_f(X,Y)=\Hom_{F(x)}(X,F(f)(Y)){\quoi}.\leqno(2.2.12.1)
+$$
+One knows (ibidem) that the preceding construction defines an
+equivalence between the 2-category of pseudo-functors from
+$\Bb^{\circ}$ to $(\Cat)$ and the 2-category of categories
+fibered over $\Bb$.
+
+Let us start from a pseudo-functor from $\Bb^{\circ}$ to the
+2-category having as objects the additive (\resp
+abelian, \resp triangulated) categories and as 1-arrows the additive
+(\resp left exact, \resp triangulated) functors. One verifies immediately that the
+category defined by \eqhyperref[XVII.eq2.2.12.1]{2.2.12.1} is additive (\resp abelian, \resp
+triangulated). Conversely:
+
+\begin{enonce*}{Proposition 2.2.13}\etiquette[2.2.13]{XVII.prop2.2.13}
+The\pageoriginale preceding construction establishes an equivalence between
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The $2$-category of pseudo-functors from $\Bb^{\circ}$
+to the $2$-category having as objects the additive
+(\resp abelian, \resp triangulated) categories, and as $1$-arrows the
+additive (\resp left exact, \resp triangulated) functors.
+
+\item The $2$-category of additive (\resp abelian,
+\resp triangulated) categories over $\Bb$ which are fibered over $\Bb$.
+\end{enumerate}
+\end{enonce*}
+
+The theory developed in \SGA 1 VI allows one to verify only the following
+point:
+
+\setcounter{subsubsection}{13}
+\setcounter{paragraph}{0}
+\paragraph{}\etiquette[2.2.13.1]{XVII.par2.2.13.1}
+Let $\Aa$ be an additive (\resp abelian, \resp
+triangulated) category over $\Bb$, $f:x\rightarrow y$ an arrow of
+$\Bb$, and suppose that an inverse image functor
+$f^{\ast}:\Aa_y\rightarrow \Aa_x$ exists; $f^{\ast}$
+is then additive (\resp left exact, \resp triangulated).
+
+The functor $f^{\ast}$ gives rise to isomorphisms
+\[
+\Hom_f(X,Y)\simeq \Hom_x (X,f^{\ast}(Y)){\quoi}.
+\]
+One must prove, in the triangulated case, that $f^{\ast}$ is triangulated
+for the isomorphism $Tf^{\ast}=f^{\ast}T$ ($T$ the
+translation functor) that makes the following diagrams commute
+$$\etiquette[2.2.13.2]{XVII.eq2.2.13.2}
+\vcenter{
+\xymatrix{
+\Hom_f(X,Y)  \ar@{=}[r] \ar@{=}[d]& \Hom_x(X,f^{\ast}Y)\ar@{=}[rd]\\
+\Hom_f(TX,TY)\ar@{=}[rd]           &      & \Hom_x(TX,Tf^{\ast}Y) \\
+             &      \Hom_x(TX,f^{\ast}TY)\ar@{=}[ru] &
+}}\leqno{(2.2.13.2)}
+$$
+
+\begin{itemize}
+\item[\emph{Additive case}:] Consider\pageoriginale a diagram
+$$\etiquette[2.2.13.3]{XVII.eq2.2.13.3}
+\vcenter{
+\xymatrix@C=2.5cm@R=1.75cm{
+f^{\ast} X \ar@<-3pt>[d]_{f^{*}(u)}\ar@<3pt>^{f^{\ast}(v)}[d]        \ar[r]^{p} & X
+\ar@<-3pt>_{u}[d] \ar@<3pt>^{v}[d]\\
+f^{\ast} X' \ar[r]^{p'}& X'\rlap{.}
+}}\leqno{(2.2.13.3)}
+$$
+One has
+$p'f^{\ast}(u+v)=(u+v)p=up+vp=p'f^{\ast}(u)+p'f^{\ast}(v)=p'(f^{\ast}(u)+f^{\ast}(v))$
+and therefore $f^{\ast}(u+v)=f^{\ast}(u)+f^{\ast}(v)$.
+
+\item[\emph{Abelian case}:] by definition (\hyperref[XVII.subsec2.2]{2.2}), the functor
+$\Hom(X,f^{\ast}Y)=\Hom_f(X,Y)$ is left exact in $Y$, for every
+$X$, hence $f^{\ast}$ is left exact.
+
+\item[\emph{Triangulated case}:] let $(Y',Y,Y'')$ be a distinguished triangle in
+$\Aa_y$ and let $(f^{\ast}Y',f^{\ast}Y, X'')$ be a distinguished triangle in $\Aa_x$. By virtue of \hyperref[XVII.def2.2.3]{2.2.3},
+the canonical morphism between the bases of these triangles can be
+extended to a morphism of triangles, giving rise to the following
+diagram
+\[
+\xymatrix@C=2em{
+&  X''       \ar[rrr]^{s}\ar[ldd]   &     & &**[r]f^{\ast}Y''\ar[rrr]\ar[ldd]   &  & & Y''\ar[ldd] \\                      &     & f^{\ast}Y   \ar@{=}[rrr]|\hole\ar[lu]& &      &f^{\ast}Y \ar[rrr]|\hole\ar[ul]&&& Y\ar[lu]\\
+  f^{\ast}Y' \ar@{=}[rrr]\ar[rru]         &&& f^{\ast}Y'\ar[rru]   \ar[rrr] && & Y'\ar[rru]&&.
+}
+\]
+
+Let us prove that $s$ is an isomorphism, which will complete the
+proof. For every $X$ in $\Ob \Aa_x$, one has
+the commutative diagram:
+\[
+\text{\scriptsize
+$\xymatrix@C=1em{
+\Hom_x(X,f^{\ast}Y') \ar[r] \ar@{=}[d]& \Hom_x(X,f^{\ast}Y) \ar@{=}[d]\ar[r]& \Hom_x(X,X'')\ar[d]
+\ar[r]& \Hom_x(X,f^{\ast}Y'[1])\ar[r]\ar@{=}[d]
+& \Hom_x(X,f^{\ast}Y[1]) \ar@{=}[d]\\
+\Hom_x(X,f^{\ast}Y') \ar[r]\ar@{=}[d]&  \Hom_x(X,f^{\ast}Y)\ar[r] \ar@{=}[d]&
+\Hom_x(X,f^{\ast}Y'') \ar[r]\ar@{=}[d]&  \Hom_x(X,f^{\ast}Y'[1])\ar@{=}[d] \ar[r]&
+\Hom_x(X,f^{\ast}Y[1]) \ar@{=}[d]\\
+\Hom_f(X,Y)  \ar[r]& \Hom_f(X,Y)\ar[r]  & % source misprint: first entry $\Hom_f(X,Y)$ where $\Hom_f(X,Y')$ is meant
+\Hom_f(X,Y'') \ar[r]& \Hom_f(X,Y'[1])\ar[r] &
+\Hom_x(X,Y[1]). % source misprint: $\Hom_x$ where $\Hom_f$ is meant
+}$}
+\]
+
+The\pageoriginale first and last rows are exact by virtue
+of \hyperref[XVII.prop2.2.4]{2.2.4}. By the five lemma, the map induced by $s$ from
+$\Hom(X,X'')$ to $\Hom(X,f^{\ast}Y'')$ is always bijective, and $s$
+is therefore an isomorphism.
+\end{itemize}
+
+One evidently has dual results for cofibered categories.
+
+\subsection{Trivial duality formula}\etiquette[2.3]{XVII.subsec2.3}
+
+Let $\Aa$ be a category over a base category~$\Bb$,
+and let $S$ be a set of arrows of $\Aa$, each
+projecting to an identity of $\Bb$. The category
+$\Aa(S^{-1})$ deduced from $\Aa$ by calculus of fractions
+is a category over $\Bb$ (in view of the universal property).
+
+Let $\Bb'\rightarrow \Bb$ be a functor; one denotes by
+$\Aa'$ the fibered product
+$\fprod{\Aa}{\Bb'}{\Bb}$ and by $S'$ the inverse
+image of $S$ in $\Aa'$. The composite functor
+$\Aa'\rightarrow \Aa\rightarrow \Aa(S^{-1})$
+makes the arrows of $S'$ invertible, hence factors through
+$\Aa'({S'}^{-1})$. One thus finds a canonical
+$\Bb'$-functor
+$$\etiquette[2.3.1]{XVII.eq2.3.1}
+\Aa'(S^{-1})\longrightarrow
+\fprod{\Bb'}{\Aa({S'}^{-1})}{\Bb}{\quoi}.\leqno(2.3.1) % source misprint: ${S'}^{-1}$ (corrected branch) on the right-hand side where $S^{-1}$ is meant (cf. the next paragraph)
+$$
+
+\begin{enonce*}{Lemma 2.3.2}\etiquette[2.3.2]{XVII.lem2.3.2}
+If $\Bb'$ is a subcategory of $\Bb$, and if,
+each time a composite arrow $h=f\circ g$ of $\Bb$
+belongs to $\Bb'$, $f$ and $g$ belong to
+$\Bb'$, then the functor \eqhyperref[XVII.eq2.3.1]{2.3.1} is an isomorphism.
+\end{enonce*}
+
+Note\pageoriginale that \eqhyperref[XVII.eq2.3.1]{2.3.1} always induces a bijection on
+objects, and that, in the present case,
+$\fprod{\Bb'}{\Aa(S^{-1})}{\Bb}$ is a
+subcategory of $\Aa(S^{-1})$.
+
+Let us recall the ``explicit'' construction of $\Aa(S^{-1})$
+\cite[\chap~I]{GZ}. Given two objects $X$ and $Y$ of $\Aa$, one
+considers the ``formal composites'' $f_1\ldots f_n$ where each
+$f_i$ is either an arrow of $\Aa$ or the inverse of an
+arrow of $S$. The set $\Hom_{\Aa(S^{-1})}(X,Y)$ will be the
+quotient of the set of these ``formal composites'' by the
+equivalence relation generated by the relations
+\begin{alignat*}{2}
+& f_1\ldots uv\ldots f_n\equiv f_1\ldots (u\circ v)\ldots f_n &\quad &
+\mbox{\rm for } u,v\;\mbox{\rm in } \Fl(\Aa)\\
+& f_1\ldots ss^{-1}\ldots f_n\equiv f_1\ldots f_n && \mbox{\rm for }
+s\in S\\
+& f_1\ldots s^{-1}s\ldots f_n\equiv f_1\ldots f_n && \mbox{\rm for }
+s\in S{\quoi}.
+\end{alignat*}
+
+If one applies these constructions to $\Aa$ and to the
+subcategory $\Aa'$, one verifies that $\Aa'(S^{-1})$
+is identical to the subcategory of $\Aa(S^{-1})$ inverse
+image of $\Bb'$, because if a ``formal composite'' $f_1\ldots f_n$ has as composite in $\Bb$ an arrow of
+$\Bb'$, the image of each $f_i$ will also be an arrow of
+$\Bb'$.
+
+Suppose now that $\Aa$ is a triangulated category
+over $\Bb$, and that the sets $S_x=S\cap
+\Fl(\Aa_x)$ for $x\in \Ob (\Bb)$ are
+saturated multiplicative systems (\cite{CD} \chap~I \S~2 no.~1).
+
+\begin{enonce*}{Definition 2.3.3}\etiquette[2.3.3]{XVII.def2.3.3}
+Under the preceding hypotheses the category $\Aa/\Bb$
+will be said to be almost derivable (\resp derivable, \resp coderivable)
+relative to $S$ if, for every functor
+$F:\Bb'\rightarrow \Bb$, the functor \eqhyperref[XVII.eq2.3.1]{2.3.1} is an
+isomorphism (\resp and if $\Aa(S^{-1})$ is fibered, \resp
+cofibered over $\Bb$).
+\end{enonce*}
+
+One\pageoriginale will denote by $I$ the category of the following diagram
+$$\etiquette[2.3.4]{XVII.eq2.3.4}
+I:\underset{0}{\times} \xrightarrow{F} \underset{1}{\times}{\quoi}.\leqno{(2.3.4)}
+$$
+
+By \hyperref[XVII.prop2.2.13]{2.2.13}, it amounts to the same thing to give a triangulated
+category $\Aa$ over $I$, fibered (\resp cofibered) over
+$I$, or to give its fibers $\Aa_0$ and
+$\Aa_1$ and the triangulated inverse image functor
+$F^{\ast}:\Aa_1\rightarrow \Aa_0$ (\resp and the
+triangulated direct image functor $F_{\ast}:\Aa_0\rightarrow
+\Aa_1$). If $A_0\in \Ob \Aa_0$ and $A_1\in \Ob
+\Aa_1$, one has \eqhyperref[XVII.eq2.2.12.1]{2.2.12.1}
+\[
+\Hom_F(A_0,A_1)=\Hom(A_0,F^{\ast}A_1)
+\]
+(\resp $\Hom_F(A_0,A_1)=\Hom(F_{\ast}A_0,A_1)$).
+
+\begin{enonce*}{Proposition 2.3.5}\etiquette[2.3.5]{XVII.prop2.3.5}
+Let $\Aa$ be a triangulated category over $I$ and $S$ as in
+(\hyperref[XVII.def2.3.3]{2.3.3}).
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $\Aa$ is almost derivable relative to $S$, and
+$\Aa(S^{-1})$ is triangulated over $I$.
+
+\item If $\Aa$ is fibered (\resp cofibered), the functor
+$F^{\ast}$ (\resp $F_{\ast}$) is right derivable (\resp left derivable)
+relative to $S_0$ and $S_1$ (\hyperref[XVII.def1.2.1]{1.2.1}) if and only if
+$\Aa$ is derivable (\resp coderivable) over $I$.
+\end{enumerate}
+\end{enonce*}
+
+By virtue of \hyperref[XVII.lem2.3.2]{2.3.2}, the fiber categories of
+$\Aa(S^{-1})$ are the categories $\Aa_0(S^{-1}_0)$ and
+$\Aa_1(S^{-1}_1)$, where $S_i=S\cap \Fl(\Aa_i)$ $(i=0,1)$. With the
+notation of \S \hyperref[XVII.sec1]{1} no.~\hyperref[XVII.sec2]{2}, the
+functors $A_0\rightarrow A^{-}_0$ and $A_1\rightarrow A^{+}_1$
+identify $\Aa_0(S^{-1}_0)$ and $\Aa_1(S^{-1}_1)$ with categories of
+\ppro- and \iind-objects of $\Aa_0$ and $\Aa_1$. This makes it possible to define a
+category over $I$, with fibers $\Aa_0(S^{-1}_0)$ and $\Aa_1(S^{-1})$, by % source misprint: $\Aa_1(S^{-1})$ where $\Aa_1(S^{-1}_1)$ is meant
+setting, for $A_0\in \Aa_0$ and $A_1\in \Aa_1$:
+\[
+\Hom_F(A_0,A_1)=\Hom_F(A^{-}_0,A^{+}_1)=\varinjlim_{A'_0{\xrightarrow[s]{}}A_{0}}
+\varinjlim_{A_1{\xrightarrow[t]{}}{A'_1}}\Hom(A'_0,A'_1){\quoi},
+\]
+where\pageoriginale $s$ and $t$ run through the elements of $S_0$ and $S_1$ with target
+(with source) $A_0$ ($A_1$). The category $\Aa$ maps into this
+category, and one verifies immediately that the latter satisfies the
+universal property of $\Aa(S^{-1})$, over $I$ and after any change
+of base.
+
+To verify (i), it suffices to prove that this category, call it
+$\Aa(S^{-1})$, is triangulated, and it suffices to verify
+condition \hyperref[XVII.def2.2.3]{2.2.3} (iii). So let $(X_0,Y_0,Z_0)$ and $(X_1,Y_1,Z_1)$
+be distinguished triangles of $\Aa_0$ and $\Aa_1$,
+giving rise to the distinguished triangles $(X^{-}_0,Y^{-}_0,Z^{-}_0)$ and
+$(X^{+}_1,Y^{+}_1,Z^{+}_1)$ of $\Aa_0(S^{-1}_0)$ and
+$\Aa_1(S^{-1}_1)$.
+$$\etiquette[2.3.5.1]{XVII.eq2.3.5.1}
+\vcenter{
+\xymatrix{
+X^{-}_{0}  \ar[r]^{u} \ar[d]& X^{+}_1  \ar[d]\\
+Y^{-}_{0}  \ar[r]^{v} & Y^{+}_1\rlap{.}\\
+}}\leqno{(2.3.5.1)}
+$$
+
+By virtue of lemma \hyperref[XVII.lem1.2.2.1]{1.2.2.1}, the triangles $(X^{-}_0,Y^{-}_0,Z^{-}_0)$
+and $(X^{+}_1,Y^{+}_1,Z^{+}_1)$ are limits of distinguished triangles;
+there therefore exist morphisms of distinguished triangles
+\begin{equation*}
+\begin{split}
+(X^{-}_0,Y^{-}_0,Z^{-}_0) &\longrightarrow (X'_0, Y'_0,Z'_0)\\
+(X'_1, Y'_1, Z'_1) &\longrightarrow (X^{+}_1, Y^{+}_1, Z^{+}_1){\quoi},
+\end{split}\tag{2.3.5.2}
+\end{equation*}\etiquette[2.3.5.2]{XVII.eq2.3.5.2}%
+and\pageoriginale a diagram
+\[
+\xymatrix{
+X'_{0}  \ar[r]^{u'} \ar[d]& X'_1 \ar[d] \\
+Y'_{0}  \ar[r]^{v'} & Y'_1\rlap{,}
+}
+\]
+compatible with \eqhyperref[XVII.eq2.3.5.1]{2.3.5.1}. The category $\Aa$ being
+triangulated over $I$, this diagram can be extended to a morphism of
+triangles
+\[
+(X'_0,Y'_0,Z'_0)\longrightarrow (X'_1, Y'_1, Z'_1){\quoi}.
+\]
+Composing the latter with the morphisms \eqhyperref[XVII.eq2.3.5.2]{2.3.5.2}, one sees that the
+diagram \eqhyperref[XVII.eq2.3.5.1]{2.3.5.1} can be extended to a morphism of triangles, which
+establishes \hyperref[XVII.def2.2.3]{2.2.3} (iii).
+
+Let us verify (ii), supposing for example $\Aa$ fibered over $I$. If
+$A_1\in \Ob (\Aa_1(S^{-1}_1))$, an inverse image of $A_1$
+in $\Aa(S^{-1})$ is an object $B$ of
+$\Aa_0(S^{-1}_0)$ such that, in $\Aa_0(S^{-1}_0)$, one
+has
+\begin{align*}
+\Hom_{\Aa_0(S^{-1}_0)}(A_0,B) & =\Hom_F(A^{-}_0,
+A^{+}_1)=\Hom(A^{-}_0,
+F^{\ast}(A^{+}_1))\\
+&=\Hom_{\Aa_0(S^{-1}_0)}
+(A_0,F^{\ast}(A^{+}_1)){\quoi}.
+\end{align*}
+Such an object $B$ exists if and only if the \iInd-object
+$F^{\ast}(A^{+}_1)$ of $\Aa_0(S^{-})$ is essentially % source misprint: $\Aa_0(S^{-})$ where $\Aa_0(S^{-1}_0)$ is meant
+constant (\ie representable), and $B$ then represents this \iind-object,
+which is none other than $RF(A_1)$ (\hyperref[XVII.def1.2.1]{1.2.1}), whence the assertion.
+
+\begin{enonce*}{Corollary 2.3.6}\etiquette[2.3.6]{XVII.cor2.3.6}
+With the notation of \hyperref[XVII.def2.3.3]{2.3.3}, if $\Aa$ is almost derivable
+over $\Bb$, then $\Aa(S^{-1})$ is a triangulated
+category over $\Bb$.
+\end{enonce*}
+
+
+First of all, the fiber category $\Aa(S^{-1})_x$ can be
+identified with $\Aa_x(S^{-1}_x)$: one applies the hypothesis to the
+base change $\{x\}\rightarrow \Bb$. This\pageoriginale
+category is triangulated, endowed with a set $\Delta_x$ of triangles,
+which gives a meaning to the preceding statement. To verify condition
+2.2.3 (iii), it suffices to do so after every base change
+$I\rightarrow \Bb$, and the assertion follows from \hyperref[XVII.prop2.3.5]{2.3.5} (i).
+
+It follows immediately from the proof of \hyperref[XVII.prop2.3.5]{2.3.5} (ii) that:
+
+\begin{enonce*}{Theorem 2.3.7}\etiquette[2.3.7]{XVII.thm2.3.7}
+\emph{(trivial duality formula).}
+
+Let $\Aa$ be a triangulated category fibered and cofibered over
+$I$, and denote by $F_{\ast}$ and $F^{\ast}$ the direct image and
+inverse image functors. Let $S=S_0\cup S_1$ be a
+multiplicative system as in \hyperref[XVII.def2.3.3]{2.3.3}. Suppose that $LF_{\ast}$ is defined
+at $A_0\in \Ob \Aa(S^{-1}_0)$ and that $Rf^{\ast}$ is defined at % source misprint: $Rf^{\ast}$ where $RF^{\ast}$ is meant, and $\Aa(S^{-1}_0)$ where $\Aa_0(S^{-1}_0)$ is meant
+$A_1\in \Ob\Aa_1(S^{-1}_1)$. One then has
+\[
+\Hom_{\Aa_0(S^{-1}_0)}(A_0,RF^{\ast}A_1)=\Hom_{\Aa(S^{-1})}(A_0,A_1)=\Hom_{\Aa_1(S^{-1}_1)}(LF_{\ast}A_0,A_1){\quoi}.
+\]
+\end{enonce*}
+
+The position of the symbols $R$, $L$, ${}^\ast$ and ${}_{\ast}$ in \hyperref[XVII.thm2.3.7]{2.3.7}
+is aberrant only in appearance; indeed, in the fibered and
+cofibered category 0.2 of sheaves on variable sites, the fiber
+categories are the opposite categories of the usual categories of
+sheaves.
+
+\subsection{Categories fibered in derived categories}\etiquette[2.4]{XVII.subsec2.4}
+
+\setcounter{subsubsection}{-1}
+\subsubsection{}\etiquette[2.4.0]{XVII.subsubsec2.4.0}
+In this no., $\Aa$ denotes a triangulated category
+cofibered over $\Bb$ and $S$ a multiplicative
+system of morphisms of $\Aa$, all over an
+identity, and such that $S_x=S\cap \Fl(\Aa_x)$ is a saturated
+multiplicative system of $\Aa_x$ \cite[I 1.2.1]{CD} for every
+$x\in \Ob (\Bb)$.
+
+One\pageoriginale seeks a criterion for $\Aa$ to be
+coderivable relative to $S$ (\hyperref[XVII.def2.3.3]{2.3.3}), which implies that
+$\Aa(S^{-1})$ is triangulated over $\Bb$ when one
+endows it with the set of triangles isomorphic to the image of a
+distinguished triangle of $\Aa$ (\hyperref[XVII.prop2.3.5]{2.3.5}).
+
+\begin{enonce*}{Proposition 2.4.1}\etiquette[2.4.1]{XVII.prop2.4.1}
+Let $\Aa$, $\Bb$ and $S$ be as above. For
+$\Aa$ to be coderivable relative to $S$, it suffices that the
+following condition be satisfied:
+\begin{itemize}
+\item[$(\ast)$] $\forall x \in \Ob\Bb$, $\forall A\in
+\Ob(\Aa_x)$, $\exists s:A'\rightarrow A$ in $S$, $\forall g$,
+$f:x\xrightarrow{f}y\xrightarrow{g}z$, $f_{\ast}A'$ is left
+deployed for the functor $g_{\ast}$.
+\end{itemize}
+\end{enonce*}
+
+Let us denote by $\Aa^{1}$ the full subcategory of
+$\Aa$ formed by the objects all of whose direct images are
+deployed relative to all the direct image functors. Then \hyperref[XVII.prop1.2.2]{1.2.2}
+shows that $\Aa^{1}$ is a triangulated subcategory of
+$\Aa$, evidently cofibered. One sets $S^{1}=S\cap \text{Fl}
+(\Aa^{1})$.
+
+\begin{enonce*}{Lemma 2.4.1.1}\etiquette[2.4.1.1]{XVII.lem2.4.1.1}
+Suppose that $S$ is stable under direct images. Then
+$\Aa/\Bb$ is coderivable and $\Aa(S^{-1})$
+can be computed by a calculus of right fractions.
+\end{enonce*}
+
+Let us verify condition c) of \cite[I 2.2]{GZ}, less trivial, if possible,
+than the others. One is given $f$ and $s$ $(s\in S)$ and one must find
+$$\etiquette[2.4.1.2]{XVII.eq2.4.1.2}
+\vcenter{
+\xymatrix{
+A'        \ar@{-->}[r]      & B'          \\
+A  \ar[u]^{s}   \ar[r]_f          & B\rlap{,}  \ar@{-->}[u]^{t}
+}}\leqno{(2.4.1.2)}
+$$
+a\pageoriginale commutative diagram \eqhyperref[XVII.eq2.4.1.2]{2.4.1.2} with $t\in S$. Let
+$F$ be the image of $f$ in $\Bb$. By hypothesis $F_{\ast}(s)$ is
+still in $S$, so that, by \textsc{Verdier}, there exists a commutative
+diagram
+\[
+\xymatrix{
+F_{\ast}(A')  \ar[r] & B'\\
+F_{\ast}(A)    \ar[r]_{f}\ar[u]^{F_\ast(s)}   & B\ar[u]_{t}
+}
+\]
+hence also a diagram \eqhyperref[XVII.eq2.4.1.2]{2.4.1.2}.
+
+Since $\Aa(S^{-1})$ is computed by a calculus of right
+fractions, it is trivial that its formation commutes with the base change
+$c:\Bb'\rightarrow\Bb$.
+
+This lemma applies in particular to $\Aa^{1}$ and $S^{1}$; the
+following lemma therefore implies \hyperref[XVII.prop2.4.1]{2.4.1}:
+
+\begin{enonce*}{Lemma 2.4.1.3}\etiquette[2.4.1.3]{XVII.lem2.4.1.3}
+Over $\Bb$ and after any base change
+$c:\Bb'\rightarrow \Bb$, the canonical functor
+$\Phi:\Aa^1((S^1)^{-1})\rightarrow \Aa(S^{-1})$ is
+an equivalence of categories.
+\end{enonce*}
+
+Let us construct a functor quasi-inverse to the functor $\Phi$. For
+every $A\in \Ob \Aa$, let us choose $s_A\in S$ with target $A$ and
+source $A^1\in \Ob \Aa^{1}$, with $s_A=\Id_{A}$ for $A\in
+\Ob \Aa^{1}$. Let $f$ be an arrow of $\Aa$, with target % source misprint: "de but $A$, de source $B$" (target A, source B); in (2.4.1.4) f goes from A to B
+$A$, source $B$ and image $F$ in $\Bb$. Since
+$s_{B}\in S$ and $F_{\ast}A^{1}\in \Ob \Aa^{1}$, one can
+find $B'$, $s\in S^1$ and $u$ making the following diagram
+commute
+$$\etiquette[2.4.1.4]{XVII.eq2.4.1.4}
+\vcenter{
+\xymatrix{
+A      \ar[r]^{f} &  B      \ar[r]_{s_B} & B^1       \\
+A^1 \ar[u]_{s_A}\ar[r]^{a} & F_{\ast}A^1  \ar[u]& B'\rlap{.} \ar[l]_{s} \ar[u]_u
+}}\leqno{(2.4.1.4)}
+$$
+
+The\pageoriginale arrow $f^{1}=us^{-1} a$ of
+$\Aa^{1}((S^1)^{-1})$ then depends only on $f$.
+
+Let $f$ and $g$ be two composable arrows, with images $F$ and $G$ in
+$\Bb$. To prove that $(g\circ f)^{1}=g^{1}\circ f^{1}$,
+let us contemplate the following diagram, in which diagrams \eqhyperref[XVII.eq2.4.1.4]{2.4.1.4}
+for $f$ and $g$ appear:
+\[
+\xymatrix@C=2em{
+                      & A \ar[rr]^{f}&      & B\ar[rrr]^{g}     & &
+                      & C  &       \\
+ A^{1} \ar[ru] \ar[rr]^{a}&          &F_{\ast}A^{1}\ar[ru] \ar[rrr]^(.6){a'}& & & (GF)_{\ast}A^1\ar[ru] &
+              & &C^{1}\ar[llu]\\
+& & & B^1 \ar[rrr]^(.4){b}|(.58)\hole\ar[uu]|\hole & & & G_{\ast}B^1\ar[uu] &     \\
+&  & B'\ar[uu]^{s}\ar[rrr]^{b'}\ar[ru]_{u}       &   & &G_{\ast}B'\ar[ru]\ar[uu]^(.3){G_{\ast}s}    &  &C''\ar[ll]^{r}\ar[r]_{w} & C'\ar[llu]_t\ar[uu]_{v}\rlap{.}
+}
+\]
+
+Since $t\in S$, there exist $C''$, $r\in S^{1}$ and $w$ that make it
+commutative. By definition, $g^{1}\circ f^{1}=vt^{-1} b\, u\, s^{-1}a$
+and $(g\circ f)^{1}=vw(G_{\ast}(s)r)^{-1}a'a$, and one concludes by the
+commutativity of the diagram.
+
+One has thus defined a functor from $\Aa$ to
+$\Aa^{1}((S^1)^{-1})$; it factors as
+$\Psi:\Aa(S^{-1})\rightarrow \Aa^{1}((S^1)^{-1})$, by the
+universal property of $\Aa(S^{-1})$. The composite $\Phi\Psi$ is
+isomorphic to the identity because its composite with the functor
+$J:\Aa\rightarrow \Aa(S^{-1})$ is isomorphic to $J$. One
+verifies in the same way that $\Psi\Phi$ is isomorphic to the identity.
+
+\begin{enonce*}{Corollary 2.4.2}\etiquette[2.4.2]{XVII.cor2.4.2}
+With the notation of \hyperref[XVII.prop2.4.1]{2.4.1}, $\Aa$ is coderivable
+relative to $S$ as soon as, for every finite set $B$ of arrows of
+$\Bb$, condition $(\ast)$ is satisfied when one restricts oneself
+to considering only the direct images by the arrows of $B$.
+\end{enonce*}
+
+Whatever\pageoriginale the category $\Bb'$ with finite set
+of arrows, prop. \hyperref[XVII.prop2.4.1]{2.4.1} will be applicable after any change
+of base category $\Bb'\rightarrow \Bb$. One will take
+for $\Bb'$ the categories of the following diagrams:
+\[
+  \begin{gathered}
+    *\\
+    (0)
+  \end{gathered}\qquad
+  \begin{gathered}
+    *\to*\\
+    (1)
+  \end{gathered}\qquad
+  \begin{gathered}
+    *\to*\to*\\
+    (2)
+  \end{gathered}\qquad
+  \begin{gathered}
+    *\to*\to*\to*\\
+    (3)
+  \end{gathered}
+\]
+Consider the categories $\Aa_x(S^{-1}_x)$ $(x\in \Ob
+\Bb)$. Given $f\in \Fl(\Bb)$ and $A_1$, $A_2$
+in these categories over the source and the target of $f$, one
+defines $\Hom_f(A_1,A_2)$ to be the analogous set defined after
+the change of base category of type (1) defined by $f$. One defines
+the composition of morphisms by means of changes of base
+category of type (3). One thus constructs a category
+$\Aa(S^{-1})^{\ast}$ over $\Bb$, whose formation is
+compatible with every base change; one verifies that it is a solution
+of the universal problem that defines $\Aa(S^{-1})$ by using
+the base changes of type (0), (1) and (2).
+
+The following result is the dual of \hyperref[XVII.cor2.4.2]{2.4.2}.
+
+\begin{enonce*}{Proposition 2.4.3}\etiquette[2.4.3]{XVII.prop2.4.3}
+Let $\Aa$ be a triangulated category fibered over $\Bb$
+and $S$ as in \hyperref[XVII.prop2.4.1]{2.4.1}. For $\Aa$ to be derivable
+relative to $S$, it suffices that for every finite set $B$ of
+arrows of $\Bb$ one have
+\begin{itemize}
+\item[$(\ast')$] $\forall x \in
+\Ob(\Bb)$, $\forall A\in\Ob (\Aa_x)$, $\exists
+s:A\rightarrow A'$ in $S$,
+$\forall g,f:Z\xrightarrow{g}Y\xrightarrow{f}X$ in $B$, $f^{\ast}A'$
+is right deployed for the functor $g^{\ast}$.
+\end{itemize}
+\end{enonce*}
+

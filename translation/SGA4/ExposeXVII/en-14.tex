@@ -1,0 +1,681 @@
+\subsection{Definition of $R^{+}f_{!}$}\etiquette[7.1]{XVII.subsec7.1}\pageoriginale
+
+\begin{enonce*}{Definition 7.1.1}\etiquette[7.1.1]{XVII.def7.1.1}
+Let $f:X\rightarrow S$ be a morphism of schemes. A
+\emph{pseudo-compactification} of $f$ consists of the data of a
+commutative diagram
+$$\vcenter{
+\xymatrix{
+X_1 \ar[r]^{j_1} \ar[d]_{p_1}& T_1\ar[ldd]^{f_1}\\
+X   \ar[d]_{f}& \\
+S   &
+}}\leqno{(7.1.1.0)}
+$$\etiquette[7.1.1.0]{XVII.eq7.1.1.0}
+where $p_{1}$ is proper and surjective, $j_{1}$ is an immersion and
+$f_{1}$ is proper.
+\end{enonce*}
+
+\setcounter{subsubsection}{1}
+\subsubsection{}\etiquette[7.1.2]{XVII.subsubsec7.1.2}
+Let $f:X\rightarrow S$ be a morphism of $\Sch_{!R}$: by
+Chow's lemma (\hyperref[XVII.lem7.0.6]{7.0.6}), $f$ has a pseudo-compactification
+$(p_{1},j_{1},f_{1})$. The diagram \eqhyperref[XVII.eq7.1.1.0]{7.1.1.0} defines a morphism
+\[
+[X_{1}|X]\xrightarrow{j_{1}}[T_{1}|S]
+\]
+again denoted $j_{1}$, such that $j_{1n}$ is an immersion for every
+$n$. One then sets $R^{+(1)}f_{!}=R^+\bar{u}_{f_1*}\circ j_{1!} \circ L^+\bar{u}_{p_1}^*$, so that one obtains a
+\emph{triangulated} functor from $D^{+}(X,\mathcal{A}_{X})$ to
+$D^{+}(S,\mathcal{A}_{S})$.
+
+\begin{enonce*}{Construction 7.1.3}\etiquette[7.1.3]{XVII.constru7.1.3}
+For every pair $((p_{1},j_{1},f_{1}),(p_{2},j_{2},f_{2}))$ of
+pseudo-compactifications of $f$, one has an isomorphism
+$\alpha_{12}:R^{+(1)}f_{!}\rightarrow R^{+(2)}f_{!}$ such that for
+every other pseudo-compactification $(p_{3}, j_{3},f_{3})$, one has
+$\alpha_{23}\circ \alpha_{12}=\alpha_{13}$.
+\end{enonce*}
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One defines a double simplicial system
+$[[X_{1},X_{2}|X]]$ by setting
+\[
+[[X_{1},X_{2}|X]]_{[n]\times [m]}=[X_{1}|X]_{n}\times
+[X_{2}|X]_{n} % source misprint: the second factor presumably should carry the index m, not n
+\]
+Likewise one sets
+\[
+[[X_{1}|X]]_{[n]\times[m]}=[X_{1}|S]_{n}{\quoi}, % source misprint: [X_{1}|S]_{n} presumably for [X_{1}|X]_{n}
+\]
+the morphisms $[[X_{1}|X]]_{[n]\times [m]}\rightarrow
+[[X_{1}|X]]_{[n]\times [m']}$ induced by the morphisms
+$[m']\rightarrow [m]$ all being equal to the identity. One defines in the
+same way the double simplicial systems
+$[[T_{1},T_{2}|S]]$ and $[[T_{1}|S]]$, so that
+one has a commutative diagram
+\[
+\xymatrix@C=1em{
+  & & [[T_1,T_2|S]] \ar[rrrr]\ar'[dr][rrrddd]_(.2){u_{f_1f_2}}|(.38)\hole& &   & &  [[T_1|S]]\ar[lddd]^{u_{f_1}}\\
+  [[X_1,X_2|X]]
+  \ar[rrrr]\ar[rru]^{j_{12}}\ar[rrrddd]_{u_{p_1 p_2}} & &  & & [[X_1|X]]\ar[rru]_{j_1}\ar[lddd]_(.75){u_{p_1}}  \\
+  & & & & &   &\\
+  & & & & & C^{\Delta\times\Delta}_S\\
+  &&& C^{\Delta\times\Delta}_X \ar[rru]
+}
+\]
+where\pageoriginale $j_{12}$ is an immersion degree by degree. The
+computation procedure explained in \hyperrefext[Vbis][Vbis.subsec2.3]{2.3} makes it possible to construct a
+morphism
+\[
+R^{+(1)} f_{!}\xrightarrow{\alpha_{1}}R^{+}\bar{u_{f_{1}f_{2}}}_*\circ
+j_{12!} \circ L^{+}\bar{u_{p_{1}p_{2}}}^{\ast}=R^{{+}(1,2)}f_{!}
+\]
+which is obtained from a morphism of triple complexes of sheaves
+on $S$.
+
+\item $\alpha_{1}$ \emph{is an isomorphism}:
+
+To prove this, one can fix the first index $n$ coming from
+$\bigl[[T_{1},T_{2}]\bigr]_{[n]\times[m]}$ in the preceding morphism of triple
+complexes and look at the morphism of double complexes thus
+obtained. One verifies that this morphism is none other than the isomorphism
+defined in lemma \hyperref[XVII.constru7.0.5]{7.0.5} for the diagram
+\[
+\xymatrix{
+**[r][X_1|X]_n \times X_2  \ar[r] \ar[d] & **[r][T_1|S]_n \times
+T_2 \ar[d]\\
+**[r][X_1|X]_n             \ar[r] & **[r][T_1|S]_n
+}
+\]
+
+\item One constructs in the same way an isomorphism
+\[
+R^{+(2)}f_{!}\xrightarrow{\alpha_{2}}R^{+}\bar{u_{f_{1}f_{2}}}_{*}\circ
+j_{12!} \circ L^{+}\bar{u_{p_{1}p_{2}}}^*
+\]
+and one sets $\alpha_{12}=\alpha^{-1}_{2}\circ \alpha_{1}$.
+\end{enumerate}
+
+To verify the relation $\alpha_{23}\circ \alpha_{12}=\alpha_{13}$,
+one uses a triple simplicial object: we leave it to the reader to
+verify that one obtains a commutative diagram:\pageoriginale
+$$
+\xymatrix{
+  R^{+(2,3)}{f_!} \ar[rd]& R^{+(2)}f_! \ar[r] \ar[l]& R^{+(1,2)}f_! \ar[ld]\\
+                &         R^{+(1,2,3)}f_!  &                  \\
+R^{+(3)}f_! \ar[uu]\ar[rd]     &                         &  R^{+(1)}f_! \ar[uu]\ar[ld]\\
+                &    R^{+(1,3)}f_! \ar[uu]        &
+}
+$$
+
+\begin{enonce*}{Construction 7.1.4}\etiquette[7.1.4]{XVII.constru7.1.4}
+Let $Z\xrightarrow{g}Y$ and $Y\xrightarrow{f}X$ be two morphisms of
+$\Sch_{!R}$. For every triple $((p_{1},j_{1},f_{1}),
+(p_{2},j_{2}g_{2}), (p_{3},j_{3},(fg)_{3}))$, where % source misprint: comma missing in (p_{2},j_{2}g_{2})
+$(p_{1},j_{1},f_{1})$ is a pseudo-compactification of $f$,
+$(p_{2},j_{2},g_{2})$ a pseudo-compactification of $g$ and
+$(p_{3},j_{3},(fg)_{3})$ a pseudo-compactification of $fg$, one has an
+isomorphism $R^{+(1)}f_!\circ R^{+(2)}g_!\isomto R^{+(3)}(fg)_!$ compatible with the isomorphisms $\alpha_{ij}$ defined
+previously.
+\end{enonce*}
+
+We shall proceed in several steps:
+
+\setcounter{subsubsection}{4}
+\paragraph{}\etiquette[7.1.4.1]{XVII.par7.1.4.1}
+Let $(p_{1},j_{1},f_{1})$ (\resp $(p_{2},j_{2},f_{2})$) be a % source misprint: f_{2} presumably for g_{2}, cf. 7.1.4 and diagram 7.1.4.1.1
+pseudo-compactification of $f:Y\rightarrow X$ (\resp of
+$g:Z\rightarrow Y$):
+$$\vcenter{\etiquette[7.1.4.1.1]{XVII.eq7.1.4.1.1}
+\xymatrix{
+  &     & Z\ar[d]^{g}  & Z_2\ar[l]_{p_2}\ar@{^{(}->}[r]^{j_2}  & T_2 \ar[lld]^{g_2}\\
+T_1  \ar[rrd]_{f_1}& Y_1 \ar[r]^{p_1} \ar@{_{(}->}[l]_{j_1}& Y \ar[d]^{f} &      &    \\
+    &     & X        &      &
+}}\leqno{(7.1.4.1.1)}
+$$
+
+The morphism $Z'=\fprod{Z}{Y_{1}}{Y}\rightarrow Y_{1}$ deduced from $g$
+by base change is equipped with a pseudo-compactification:
+$$\vcenter{\etiquette[7.1.4.1.2]{XVII.eq7.1.4.1.2}
+\xymatrix{
+  T'_2 = \fprod{T_2}{Y_1}{Y}   \ar[rdd]_{g'_2}& \fprod{Z_2}{Y_1}{Y} =Z'_2 \ar[d]^{p'_2}
+\ar@{_{(}->}[l]_{j'_2}\\
+&  \fprod{Z}{Y_1}{Y} = Z' \ar[d]^{g'}\\
+&    Y_1
+}}\leqno{(7.1.4.1.2)}
+$$
+
+
+One\pageoriginale now chooses a pseudo-compactification of
+$j_1\circ g'_2$\nde{in the original text, a compactification was taken, which is possible thanks to the compactification theorem. The aim of the appendix being to avoid this theorem (\cf \nderef{XVII.ndeapp}), the editor has taken the liberty of replacing it by a pseudo-compactification and of slightly modifying \hyperref[XVII.par7.1.4.2]{7.1.4.2}. Another solution would be to restrict oneself to the pseudo-compactifications $(p_1,j_1,f_1)$ for which $f_1$ is \emph{projective}.}
+$$\etiquette[7.1.4.1.3]{XVII.eq7.1.4.1.3}
+\vcenter{
+\xymatrix{
+T_{12}        \ar[dd]_{g''_2} &T_2''\ar[d]\ar[d]^p\ar@{_{(}->}[l]_{j'_1}\\
+& \fprod{T_2}{Y_1}{Y}=T'_2\ar[d]^{g'_2}\\
+T_1            &   Y_1 \ar@{_{(}->}[l]_{j_1}
+}}\leqno(7.1.4.1.3)
+$$%
+which defines a pseudo-compactification of the composite $fg$: we shall denote by
+$R^{+(12)}(fg)_{!}$ the corresponding functor.
+
+\paragraph{}\etiquette[7.1.4.2]{XVII.par7.1.4.2}
+\emph{The preceding data make it possible to define an
+isomorphism} $R^{+(12)}(fg)_{!}\isomfrom  R^{+(1)}f_{!}\circ R^{+(2)}g_{!}$:
+
+One has a commutative diagram, where $Z_2''=\fprod{T''_2}{Z'_2}{T'_2}$ and all the arrows are
+deduced naturally from \eqhyperref[XVII.eq7.1.4.1.1]{7.1.4.1.1}, \eqhyperref[XVII.eq7.1.4.1.2]{7.1.4.1.2} and
+\eqhyperref[XVII.eq7.1.4.1.3]{7.1.4.1.3}.
+$$\etiquette[7.1.4.2.1]{XVII.eq7.1.4.2.1}
+\vcenter{
+\xymatrix{
+[T_{12}|X] \ar[rd]_{g''_2} &   &[T''_2|Y] \ar[rd]_{g'_2p} \ar[ll]_{j'_1}&
+[Z''_{2}|Z] \ar[r]^{r}\ar[l]_{j''_2} \ar[d]_{l}&
+C^{\Delta}_Z \ar[d]^{g}\\
+            &    [T_1|X] \ar[rrrd]_{u_{f_1}} &  & [Y_1|Y]\ar[r]_{u_{p_1}}\ar[ll]_{j_1} & C_Y^{\Delta} \ar[d]^{f}\\
+            &       &  &   &  C_X^{\Delta}
+}}\leqno(7.1.4.2.1)
+$$
+
+We\pageoriginale shall define a natural arrow:
+\[
+\beta:R^{+(1)}f_{!}\circ R^{+(2)}g_{!}\longrightarrow R^{+(12)}(fg)_{!}
+\]
+which we shall show is an isomorphism.
+
+For this we shall use two lemmas:
+
+\begin{enonce*}{Lemma 7.1.4.2.2}\etiquette[7.1.4.2.2]{XVII.lem7.1.4.2.2}
+Let there be given a commutative diagram:
+\[
+\xymatrix{
+X_1    \ar[d]_{p_1}     \ar[r]^{j_1} & T_1 \ar[d]^{h'}\\
+X    \ar[d]_{f}       \ar[r]_{j}           & T \ar[ld]^{h}\\
+    S       &
+}
+\]
+where $h$, $h'$ are proper, $p_{1}$ is proper and surjective and $j$,
+$j_{1}$ are the immersions. Then the canonical arrow
+\[
+R^{+}h_*\circ j_{!}\longrightarrow R^{+(1)}f_{!}
+\]
+is an isomorphism.
+\end{enonce*}
+
+Indeed, by (\hyperref[XVII.constru7.0.5]{7.0.5}) the arrow
+\[
+j_{!}\longrightarrow R^{+}\bar{u}_{h'*}\circ j_{1!}\circ
+L^{+}\bar{u}_{p_{1}}^*
+\]
+is an isomorphism. Hence the result, by applying $R^{+}h_*$.
+
+\begin{enonce*}{Lemma 7.1.4.2.3}\etiquette[7.1.4.2.3]{XVII.lem7.1.4.2.3}
+With the notation of diagram \emph{\eqhyperref[XVII.eq7.1.4.2.1]{7.1.4.2.1}}, the canonical
+arrows
+\begin{gather*}
+R^{+(1)}f_{!}\circ R^{+}\bar{u}_{p_{1}*}\longrightarrow
+R^{+}\bar{u}_{f_{1}*}\circ j_{1!}\\
+R^{+(2)}g_{!}\circ R^{+}\bar{r}_*\longrightarrow
+R^{+}\bar{u}_{p_{1}*}\circ R^{+}(g_2'p)_*\circ j''_{2!}
+\end{gather*}
+are isomorphisms.
+\end{enonce*}
+
+We shall establish only the first isomorphism, leaving it to the reader to
+deduce\pageoriginale the second from it.
+
+With obvious notation and the notation of \hyperref[XVII.constru7.1.3]{7.1.3} a), one has a commutative diagram
+\[\xymatrix{&[Y_1|Y]\ar[rr]^{j_1}\ar[dd]^(.7){\bar{u}_{p_1}}|\hole &&[T_1|X]\ar[dd]^{\bar{u}_{f_1}}\\
+[[Y_1,Y_1|Y]]\ar[ur]^{k}\ar[dd]_{q}\ar[rr]^(.7)i && [[T_1,T_1|X]]\ar[dd]\ar[ur]\\
+&Y\ar[rr]^(.3){f}|\hole && X\\
+[Y_1|Y]\ar[ur]^{\bar{u}_{p_1}}\ar[rr]^{j_1} &&[T_1|X]\ar[ur]_{\bar{u}_{f_1}} }\]
+where $q$ and $k$ are the two projections of $[[Y_1,Y_1|Y]]$ to $[Y_1|Y]$. By cohomological descent, $R^+\bar{u}_{f_1 *} \circ j_{1!}$ is identified with $R^+\bar{u}_{f_1 *} \circ j_{1!} \circ R^+ q_* L^+ q^*$, which, by \hyperref[XVII.lem7.0.3]{7.0.3} applied to the front and top faces of the cube above, is identified with $R^+\bar{u}_{f_1*}\circ j_{1!}\circ R^+k_* \circ L^+q^*$. By the base change theorem, this last functor is identified with $R^+\bar{u}_{f_1 *} \circ j_{1!} \circ L^+\bar{u}_{p_1*} \circ R^+\bar{u}_{p_1 *}$, which is by definition $R^{+(1)}f_{!}\circ % source misprint: L^+\bar{u}_{p_1*} (third functor of the last composite) presumably for L^+\bar{u}_{p_1}^*, cf. 7.1.2
+R^{+}\bar{u}_{p_{1}*}$.\nde{the proof in the original text is slightly different
+and uses \hyperref[XVII.lem7.1.4.2.2]{7.1.4.2.2}.}
+
+Lemma (\hyperref[XVII.lem7.1.4.2.3]{7.1.4.2.3}) having been established, one has
+a sequence of isomorphisms
+\begin{align*}
+R^{+(12)} (fg)_{!} &= R^{+}\bar{u}_{f_{1}*}\circ R^{+}g''_{2}\circ
+j'_{1!}\circ j''_{2!}\circ L^{+}\bar{r}^{*}\\
+&\isomfrom  R^{+}\bar{u}_{f_{1}*}\circ j_{1!}\circ R^{+}
+(g'_2p)_*\circ j'_{2!}\circ L^{+}\bar{r}^{*}\\% source misprint: j'_{2!} presumably for j''_{2!} (cf. 7.1.4.2.1 and 7.1.4.2.3)
+&\isomfrom  R^{+(1)}f_{!}\circ R^{+}\bar{u}_{p_{1}*}\circ
+R^{+}(g'_2p)_*\circ j'_{2!}\circ L^{+}\bar{r}^*\\% source misprint: j'_{2!} presumably for j''_{2!}
+&\isomfrom  R^{+(1)}f_{!}\circ R^{+(2)}g_{!}\circ
+R^{+}\bar{r}_*\circ L^{+}\bar{r}^{*}\\
+&\isomfrom  R^{+(1)}f_{!}\circ R^{+(2)}g_{!}
+\end{align*}
+whose\pageoriginale composite gives $\beta$.
+
+\paragraph{}\etiquette[7.1.4.3]{XVII.par7.1.4.3}
+If $(p_{3},j_{3},(fg)_{3})$ is a pseudo-compactification of $fg$,
+one defines an isomorphism
+\[
+R^{+(1)}f_{!}\circ
+R^{+(2)}g_{!}\xrightarrow{\gamma_{123}}R^{+(3)}fg_{!}
+\]
+by composing $\alpha_{(12)3}$ with $\beta$.
+
+\paragraph{}\etiquette[7.1.4.4]{XVII.par7.1.4.4}
+Now let $(p_{1'},j_{1'},f_{1'})$ and $(p_{2'},j_{2'},g_{2'})$ be
+two other pseudo-compactifications of $f$ and of $g$, and a diagram
+\eqhyperref[XVII.eq7.1.4.1.3]{7.1.4.1.3}; one verifies that the following diagram is commutative:
+\[
+\xymatrix{
+R^{+(12)}(fg)_1 \ar[d]_{\alpha_{(12)(1'2')}} & R^{+(1)}f_1 \circ % source misprint: (fg)_1 and f_1 for (fg)_! and f_!
+R^{+(2)}g_! \ar[d]^{\alpha_{11'}\ast \alpha_{22'}} \ar[l]_(.6){\beta}\\
+R^{+(1'2')}(fg)_!  & R^{+(1')}f_! \circ R^{+(2')}g_! \ar[l]^(.6){\beta'}
+}
+\]
+by considering a diagram of the type \eqhyperref[XVII.eq7.1.4.2.1]{7.1.4.2.1} in which the simplicial
+objects are replaced by double simplicial objects.
+
+One concludes that the following diagram is commutative:
+\[
+\xymatrix{
+R^{+(3)}(fg)_! \ar[d]_{\alpha_{33'}}& R^{+(1)}f_! \circ R^{+(2)}g_!
+\ar[l]_(.6){\gamma_{123}} \ar[d]^{\alpha_{11'}\ast
+  \alpha_{22'}}\\
+R^{+(3')}(fg)_!  & R^{+(1')}f_! \circ R^{+(2')}g_! \ar[l]_(.6){\gamma_{1'2'3'}}
+}
+\]
+for every pseudo-compactification $(p_{3'},j_{3'},(fg)_{3'})$ of
+$fg$, which completes the proof of \hyperref[XVII.constru7.1.4]{7.1.4}.
+
+\subsubsection{}\etiquette[7.1.5]{XVII.subsubsec7.1.5}
+By choosing for every morphism $f$ of $\Sch_{!R}$ a
+pseudo-compactification, in such a way that the trivial
+pseudo-compactification is associated with an identity morphism, one defines for
+every morphism $f:X\rightarrow Y$ a triangulated functor
+\[
+R^{+}f_{!}:D^{+}(X,\mathcal{A}_{X})\longrightarrow
+D^{+}(Y,\mathcal{A}_{Y})
+\]
+and\pageoriginale for every pair $(f,g)$ of morphisms, an isomorphism
+\[
+R^{+}fg_{!}\xrightarrow{\substack{c_{fg}\\\sim}}
+R^{+}f_{!}\circ R^{+}g_{!}
+\]
+Moreover, if $f$ is an identity, $R^{+}f_{!}$ is the identity
+functor and $c_{fg}$ is the identity.
+
+\begin{enonce*}{Proposition 7.1.6}\etiquette[7.1.6]{XVII.prop7.1.6}
+The correspondence $f\rightarrow R^{+}f_{!}$ defines a normalized
+pseudo-functor from $\Sch_{!R}$ to the $2$-category of categories. In
+other words, the categories $D^{+}(X,\mathcal{A}_{X})$, for $X$ an
+object of $\Sch_{!R}$, can be organized into a cofibered category
+over $\Sch_{!R}$ by setting, for every morphism $f:X\rightarrow Y$
+of $\Sch_{!R}$:
+\[
+\Hom_{f}(K,L)=\Hom(R^{+}f_{!}K,L)
+\]
+with $K\in D^{+}(X,\mathcal{A}_{X})$ and $L\in D^{+}(Y,\mathcal{A}_{Y})$.
+\end{enonce*}
+
+It is a matter of seeing that the identification
+$R^{+}fg_{!}\xrightarrow{\substack{c_{fg}\\\sim}}
+R^{+}f_{!}\circ R^{+}g_{!}$ is compatible with triple composites. So
+let $h:T\rightarrow Z$, $g:Z\rightarrow Y$ and $f:Y\rightarrow X$ be
+three morphisms of $\Sch_{!R}$: by what precedes, it
+suffices, in order to verify this compatibility, to verify it after an
+arbitrary choice of pseudo-compactifications for $h$, $g$ and $f$.
+
+One has a diagram:
+$$\vcenter{\etiquette[7.1.6.1]{XVII.eq7.1.6.1}
+  \xymatrix{
+ T_5 \ar[rd]& T_4 \ar[rd] \ar@{_{(}->}[l]& T_3 \ar[rd]\ar@{_{(}->}[l]
+ & T'\ar@{_{(}->}[l] \ar[r]^{p_3} \ar[d]& T \ar[d]^{h} \\
+        & T_3 \ar[rd]  & T_2 \ar@{_{(}->}[l] \ar[rd]  & Z'\ar[r]^{p_2}\ar@{_{(}->}[l] \ar[d]& Z
+  \ar[d]^{g}\\
+        &    & T_1 \ar[rrd]& Y_1\ar@{_{(}->}[l] \ar[r]^{p_1}& Y \ar[d]^{f}\\
+        &    &     &     & X
+}}\leqno{(7.1.6.1)}
+$$
+where all the oblique arrows are proper and where $p_{1}$, $p_{2}$ and
+$p_{3}$ are proper and surjective.
+
+A diagram of the type (\hyperref[XVII.par7.1.4.4]{7.1.4.4}) constructed on
+\eqhyperref[XVII.eq7.1.6.1]{7.1.6.1} then makes it possible to conclude.
+
+\begin{enonce*}{Proposition 7.1.7}\etiquette[7.1.7]{XVII.prop7.1.7}
+If\pageoriginale $f:X\rightarrow S$ is a compactifiable morphism,
+the functor $Rf_{!}$ coincides with the one defined in Exposé \emph{XVII}.
+\end{enonce*}
+
+Indeed, there exists a commutative diagram:
+\[
+\xymatrix{
+X_1         \ar[r]^{j_1} \ar[d]_{p_1}& T_1 \ar[d]^{h'}\\
+X           \ar[r]_{j}  \ar[d]_{f} & T \ar[ld]^{h}\\
+S
+}
+\]
+to which one applies (\hyperref[XVII.lem7.1.4.2.2]{7.1.4.2.2}).
+
+\begin{enonce*}{Definition 7.1.8}\etiquette[7.1.8]{XVII.def7.1.8}
+If $f:X\rightarrow Y$ is a morphism of $\Sch_{!}$, the functor
+$R^{+}f_{!}$ just defined will be called the \emph{direct image
+with proper supports} functor (in the sense of derived categories). The
+functor $H^{q}\circ R^{+}f_{!}$, denoted $R^{q}f_{!}$, will be called the
+$q$-th \emph{direct image functor with proper supports.}
+\end{enonce*}
+
+With this notation, we leave it to the reader to verify the following
+
+\begin{enonce*}{Construction 7.1.9}\etiquette[7.1.9]{XVII.constru7.1.9}
+Let $(\pi_{1}, j_{1}, f_{1})$ be a pseudo-compactification of
+$f:X\rightarrow Y$ and denote by $\pi^{n}_{1}$ the canonical
+morphism $[X_{1}|X]_{n}\rightarrow X$. Then, for every complex
+$K^{\bigdot}$ of $D^{+}(X,\mathcal{A}_{X})$, there exist two biregular
+spectral sequences:
+\begin{align*}
+E^{pq}_{1} &= R^{q}f_{!}(K^{p})\Longrightarrow R^{p+q}
+f_{!}(K^{\bigdot})\tag{7.1.9.1}\\
+E^{pq}_{1} &= R^{q}(f\circ
+\pi^{p}_{1})_{!}(\pi^{p*}_{1}(K^{\bigdot}))\Longrightarrow
+R^{p+q}f_{!}(K^{\bigdot})\tag{7.1.9.2}
+\end{align*}\etiquette[7.1.9.1]{XVII.eq7.1.9.1}
+\etiquette[7.1.9.2]{XVII.eq7.1.9.2}%
+\end{enonce*}
+
+(Take for example the canonical flasque resolution of $j_{1!}\circ
+L^{+}\bar{u}_{p_{1}}^{*}(K^{\bigdot})$ (\cf XVII (\hyperref[XVII.subsec4.2]{4.2})), then its % source misprint: \bar{u}_{p_1} although 7.1.9 names the pseudo-compactification (\pi_1,j_1,f_1)
+direct image by $u_{f_{1}}$.)
+
+\subsection[Some properties of $R^{+}f_{!}$]{Some properties of
+  \mathversion{bold}$R^{+}f_{!}$}\etiquette[7.2]{XVII.subsec7.2}
+\pageoriginale
+
+\begin{enonce*}{Proposition 7.2.1}\etiquette[7.2.1]{XVII.prop7.2.1}
+Let $f:X\rightarrow Y$ be a morphism of $\Sch_{!R}$ of relative
+dimension $\leq d$. Then the functor $R^{+}f_{!}$ is of cohomological
+dimension $\leq 2d$.
+\end{enonce*}
+
+It is a matter of showing that for every sheaf $F$ of
+$\mathcal{A}_{X}$-modules on $X$, one has $R^{i}f_{!}(F)=0$ for
+$i>2d$. (One then deduces from this, by a standard argument, that for every
+complex $K^{\bigdot}$ of $D^{+}(X,\mathcal{A}_{X})$ such that
+$H^{i}(K^{\bigdot})=0$ for $i>k$, one has $R^{i}f_{!}(K^{\bigdot})=0$
+for $i>k+2d$.)
+
+Let $\mathcal{U}=(U_{i})_{i\in I}$ be a finite covering of $X$ by
+affine open sets. One defines (\hyperref[XVII.prop6.2.9]{6.2.9}) a left resolution
+$K^{\bigdot}_{\mathcal{U}}\rightarrow F$ of $F$ by setting:
+\[
+K^{n}_{\mathcal{U}}=\bigoplus_{|P|=-n+1} j_{P!}j^{*}_{P}(F)
+\]
+where for each subset $P$ of $I$, $j_{P}$ is the inclusion of
+$\cup_{i\in P} U_{i}$ in $X$.
+
+One deduces from \eqhyperref[XVII.eq7.1.9.1]{7.1.9.1} a spectral sequence
+\[
+E^{pq}_{1}=\bigoplus_{\substack{|P|=-p+1\\ P\subset I\text{ nonempty}}} R^{p}(fj_{P})_{!} % source misprint: R^{p} presumably for R^{q}
+j^{\ast}_{P}(F)\Longrightarrow R^{p+q}f_{!}(F)
+\]
+and the fact that $fj_{P}$ is compactifiable, a case covered by
+Exposé XVII, shows that $E^{pq}_{1}=0$ for $p>0$ and $q>2d$; one
+then deduces that $R^{n}f_{!}(F)=0$ for $n>2d$, which was to be
+proved.
+
+\begin{enonce*}{Proposition 7.2.2}\etiquette[7.2.2]{XVII.prop7.2.2}
+Let $f:X\rightarrow Y$ be a morphism of $\Sch_{!R}$ and
+$K^{\bigdot}$ an object of $D^{b}(X,\mathcal{A}_{X})$ of finite
+\tTor-dimension. Then $R^{+}f_{!}(K^{\bigdot})$ is of finite \tTor-dimension.
+\end{enonce*}
+
+As before, let $\mathcal{U}=(U_{i})_{i\in I}$ be a
+finite covering of $X$ by affine open sets. The functoriality of
+$K^{n}_{\mathcal{U}}$ makes it possible to build a bounded left resolution
+of $K^{\bigdot}$ by complexes of finite \tTor-dimension, since this
+last property is verified pointwise (\hyperref[XVII.def4.1.9]{4.1.9}): we shall
+denote by $K^{\bigdot\bigdot}_{\mathcal{U}}$ the double complex thus
+obtained, the \emph{second} index corresponding to that of
+$K^{\bigdot}$. With the conventions of (\hyperrefext[Vbis][Vbis.subsubsec2.3.2]{2.3.2}), one has for
+every integer $n$ an exact sequence, where the operation $\sigma_{\leq n}$
+is taken in $C^{+}(C^{+}(\Mod(X,\mathcal{A}_{X}))$: % source misprint: unbalanced parenthesis in C^{+}(C^{+}(\Mod(X,\mathcal{A}_{X}))
+\[
+0\to (-1)^{n+1}K^{n+1,\bigdot}_{\mathcal{U}}\to(\sigma_{\leq
+n+1}(K^{\bigdot\bigdot}_{\mathcal{U}}))_{s}\to(\sigma_{\leq
+n}(K^{\bigdot\bigdot}_{\mathcal{U}}))_{s}\to 0
+\]
+whence\pageoriginale a distinguished triangle in $D^{+}(X,\mathcal{A}_{X})$:
+\[
+\xymatrix@C=1em{
+  & K^{n+1,\bigdot}_{\Uu} \ar[rd]&    \\
+  (\sigma_{\leq n}(K^{\bigdot\bigdot}_{\Uu}))_s \ar[ur]&  &(\sigma_{\leq
+  n+1}(K^{\bigdot\bigdot}_{\Uu}))_s \ar[ll]\\
+}
+\]
+
+Using the fact that $R^{+}f_{!}(K^{n+1,.}_{\mathcal{U}})$ is of
+finite \tTor-dimension for every $\sim$ (\hyperref[XVII.thm5.2.10]{5.2.10}), one deduces that % source misprint: "for every $\sim$", presumably "for every $n$"
+$R^{+}f_{!}((\sigma_{\leq
+0}(K^{\bigdot\bigdot}_{\mathcal{U}}))_{s})=R^{+}f_{!}(K^{\bigdot})$
+is of finite \tTor-dimension.
+
+\begin{enonce*}[remark]{Remark 7.2.3}\etiquette[7.2.3]{XVII.rem7.2.3}
+The preceding argument does not make it possible to assert that
+$R^{+}f_{!}(K^{\bigdot})$ is of \tTor-dimension $\leq k$ as soon as
+$K^{\bigdot}$ is of \tTor-dimension $\leq k$ (\cf \hyperref[XVII.subsubsec7.3.7]{7.3.7}).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 7.2.4}\etiquette[7.2.4]{XVII.prop7.2.4}
+Let there be given a cartesian diagram in $\Sch_{!R}$:
+\[
+\xymatrix{
+X'   \ar[r]^{g'}\ar[d]_{f'}& X \ar[d]^{f}\\
+S'  \ar[r]_{g} & S
+}
+\]
+Then for every complex $K^{\bigdot}$ of $D^{+}(X,\mathcal{A}_{X})$,
+the canonical morphism
+\[
+g^{\ast}\circ
+R^{+}f_{!}(K^{\bigdot})\xrightarrow{\mathrm{ch}_{K^{\bigdot}}}R^{+}f_{!}'\circ
+{g'}^{\ast}(K^{\bigdot})
+\]
+is an isomorphism.
+\end{enonce*}
+
+Let $(\pi_{1}, j_{1}, f_{1})$ be a pseudo-compactification of $f$: one
+deduces from it by base change a pseudo-compactification
+$(\pi'_{1}, j'_{1}, f'_{1})$ of $f'$ and a commutative diagram:
+\[
+\xymatrix@R=2ex{
+                 && T'_1 \ar'[ldddd]^(.8){f'_1}|(.55)\hole [lldddddddd]|(.25)\hole \ar[rrrr] &&&& T_1 \ar[lldddddddd]^{f_1}\\
+                 &\\
+X'_1 \ar[rruu]^{j'_1}\ar[ddd]_{\pi'_1} \ar[rrrr] &&&& X_1 \ar[rruu]_{j_1} \ar[ddd]^{\pi_1}&\\
+                     & & &\\
+                     & *{} & &\\
+X'   \ar[rrrr]_{g'} \ar[ddd]_{f'} &&&& X  \ar[ddd]_{f}  &\\
+                     & & &\\
+                     & & &\\
+S'   \ar[rrrr]_{g} &&&&  S         &
+}
+\]
+which\pageoriginale makes it possible to define the arrow $\mathrm{ch}_{K}$.
+
+One then has, by \eqhyperref[XVII.eq7.1.9.2]{7.1.9.2}, a morphism of biregular
+spectral sequences:
+\[
+\xymatrix{
+g^{\ast}\circ R^{q} (f \circ \pi^{p}_1)_! (\pi^{p\ast}_1
+(K^{\bigdot})) \ar[d]^{u^{pq}_1} \ar[r]&  g^{\ast} \circ R^{p+q}f_{l}(K^{\bigdot}) \ar[d]^{\mathrm{ch}_K}\\% source misprint: f_{l} for f_{!}
+R^{q}(f'\circ \pi'^{p}_1)_! (\pi'^{p}_1 (g'^{\ast}(K^{\bigdot})))  \ar[r] & % source misprint: \pi'^{p}_1 presumably for \pi'^{p\ast}_1
+  R^{+}f'_! \circ g'^{\ast}(K^{\bigdot}) % source misprint: R^{+}f'_! presumably for R^{p+q}f'_!
+}
+\]
+and $\mathrm{ch}_{K^{\bigdot}}$ is an isomorphism since the same holds
+for the $u^{pq}_{1}$ by (\hyperref[XVII.thm5.2.6]{5.2.6}).
+
+\subsection{Definition of $Rf_{!}$}\etiquette[7.3]{XVII.subsec7.3}
+
+We now propose to extend ``in a
+reasonable way'' the functor $R^{+}f_{!}$ to a functor
+$Rf_{!}:D(X,\mathcal{A}_{X})\rightarrow D(Y,\mathcal{A}_{Y})$, for
+every morphism $f$ of $\Sch_{!R}$.
+
+\subsubsection{}\etiquette[7.3.1]{XVII.subsubsec7.3.1}
+Let $(p_{1}, j_{1}, f_{1})$ be a pseudo-compactification of $f$ and $F$
+an $\mathcal{A}_{X}$-module: taking the canonical flasque resolution
+of $j_{1!}\circ L\bar{u}_{p_{1}}^{\ast}(F)$ (\cf \hyperref[XVII.subsec4.2]{4.2}), then its
+direct image by $f_{1}$, then the simple complex associated with the double
+complex thus constructed, one obtains a complex of
+$\mathcal{A}_{Y}$-modules:
+$$\etiquette[7.3.1.1]{XVII.eq7.3.1.1}
+0\longrightarrow
+\Xx^{0}(F)\xrightarrow{S^{1}(F)}\Xx^{1}(F)\ldots
+\Xx^{n}(F)\xrightarrow{S^{n}(F)}
+\Xx^{n+1}(F)\ldots.\leqno(7.3.1.1)
+$$
+functorial\pageoriginale in $F$ and isomorphic in
+$D^{+}(Y,\mathcal{A}_{Y})$ to $R^{+}f_{!}(F)$.
+
+By \hyperref[XVII.prop7.2.1]{7.2.1}, $H^{i}(\Xx^{\bigdot}(F))=0$ for $i>2d$, where $d$
+is an integer such that the relative dimension of $f$ is $\leq d$, so
+that the complex
+$$\etiquette[7.3.1.2]{XVII.eq7.3.1.2}
+0\to \Xx^{0}(F)\to
+\Xx^{1}(F)\to \ldots \to
+\Xx^{2d-1}(F)\to \Ker S^{2d}(F)\to
+0\leqno(7.3.1.2)
+$$
+is canonically isomorphic in $D^{+}(Y,\mathcal{A}_{Y})$ to the
+complex \eqhyperref[XVII.eq7.3.1.1]{7.3.1.1}. Moreover:
+
+\begin{enonce*}{Lemma 7.3.2}\etiquette[7.3.2]{XVII.lem7.3.2}
+The functors $\Xx^{0}$,
+$\Xx^{1},\ldots,\Xx^{2d-1}$, $\Ker S^{2d}$ are exact
+in $F$.
+\end{enonce*}
+
+The exactness of the functors $\Xx^{n}$ follows from the exactness
+of the canonical flasque resolution and from the fact that the direct image by
+a morphism of a short exact sequence of flasque sheaves is
+again a short exact sequence.
+
+To see the exactness of $\Ker S^{2d}$, one considers, for a short
+exact sequence $0\rightarrow F'\rightarrow F\rightarrow F''\rightarrow
+0$ of sheaves on $X$, the diagram
+\[
+\xymatrix{
+\Ker S^{2d}(F')  \ar[r] \ar[d]& \Xx^{2d+1}(F') \ar[r] \ar[d]&
+\Xx^{2d+2}(F') \ar[d] \ldots\\
+\ker S^{2d}(F)   \ar[r] \ar[d]& \Xx^{2d+1}{(F)} \ar[r] \ar[d]&
+\Xx^{2d+2}(F)\ar[d] \ldots \\
+\ker S^{2d}(F'')   \ar[r] & \Xx^{2d+1}{(F'')} \ar[r] &
+\Xx^{2d+2}{(F'')} \ldots \\
+}
+\]
+and the homology exact sequence associated with the exact sequence
+\[
+0\longrightarrow \sigma_{\geq 2d+1}
+(\Xx^{\bigdot}(F'))\longrightarrow \sigma_{\geq 2d+1}
+(\Xx^{\bigdot}(F))\longrightarrow \sigma_{\geq
+2d+1}(\Xx^{\bigdot}(F''))\to0
+\]
+makes it possible to conclude.
+
+One now has the following general lemma:
+
+\begin{enonce*}{Lemma 7.3.3}\etiquette[7.3.3]{XVII.lem7.3.3}
+Let $A$ and $B$ be two abelian categories and $\mathrm{Je}^{\bigdot}$ an
+object of $C^{b}(\Ffex(A,B))$, where $\Ffex(A,B)$ denotes the
+category of exact functors from $A$ to $B$. Then, by associating with
+every complex $K^{\bigdot}$ of $C(A)$ the simple complex associated with the
+double complex $\mathrm{Je}^{\bigdot}(K^{\bigdot})$, one obtains a
+triangulated functor $K(A)\rightarrow K(B)$ which preserves quasi-isomorphisms.
+\end{enonce*}
+
+One\pageoriginale writes the functor in question as a composite
+\[
+C(A)\longrightarrow C^{b}(C(B))\xrightarrow{(\quad)_{s}}C(B)
+\]
+where the functor $(\quad)_{s}$ is the associated simple complex functor, and
+one uses (\hyperrefext[Vbis][Vbis.lem2.3.2.2]{2.3.2.2}. Remark): the details are left to the
+reader.
+
+\begin{enonce*}[remark]{Exercise 7.3.4}\etiquette[7.3.4]{XVII.exer7.3.4}
+Show that for every complex $K^{\bigdot}$ of
+$D^{+}(X,\mathcal{A}_{X})$, the canonical arrow
+\[
+\tau_{\leq 2d} \Xx^{\bigdot}(K^{\bigdot})\longrightarrow
+\Xx^{\bigdot}(K^{\bigdot})
+\]
+induces a quasi-isomorphism on the associated simple complexes.
+\end{enonce*}
+
+For this, one will note that the canonical arrow
+\[
+\varinjlim_{k\geq 2d} (\tau_{\leq k}
+\Xx^{\bigdot}(K^{\bigdot}))_{s}\longrightarrow
+(\Xx^{\bigdot}(K^{\bigdot}))_{s}
+\]
+is an isomorphism, and then that the cohomology sheaves of a
+complex commute with filtered inductive limits.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[7.3.5]{XVII.subsubsec7.3.5}
+Let $R^{(1)}f_{!}:D(X,\mathcal{A}_{X})\rightarrow
+D(Y,\mathcal{A}_{Y})$ be the functor defined by \eqhyperref[XVII.eq7.3.1.2]{7.3.1.2} by means of
+\hyperref[XVII.lem7.3.3]{7.3.3}. By virtue of \hyperref[XVII.exer7.3.4]{7.3.4}, one can compute it directly from
+\eqhyperref[XVII.eq7.3.1.1]{7.3.1.1}, and one can verify that it ``does not depend'' on the
+chosen pseudo-compactification. One would then have to verify the
+statements \hyperref[XVII.constru7.1.3]{7.1.3}, \hyperref[XVII.constru7.1.4]{7.1.4} and
+\hyperref[XVII.prop7.1.6]{7.1.6} with the exponents $+$ removed, which
+the writer has not had the courage to do.
+
+\begin{enonce*}{Definition 7.3.6}\etiquette[7.3.6]{XVII.def7.3.6}
+The functor $Rf_{!}:D(X,\mathcal{A}_{X})\rightarrow
+D(Y,\mathcal{A}_{Y})$ constructed in \hyperref[XVII.subsubsec7.3.5]{7.3.5} is again called the
+\emph{direct image functor with proper supports.}
+\end{enonce*}
+
+\setcounter{subsubsection}{6}
+\subsubsection{}\etiquette[7.3.7]{XVII.subsubsec7.3.7}
+One can then show that the functor $Rf_{!}$ commutes with base
+changes and that the statements (\hyperref[XVII.prop5.2.9]{5.2.9}) and
+(\hyperref[XVII.thm5.2.10]{5.2.10}) remain true
+for every morphism of $\Sch_{!R}$, which justifies the
+constructions just made.
+
+\begin{thebibliography}{99}
+\bibitem{DP} A. Dold\pageoriginale  and D. Puppe. Homologie nicht-additiver
+Funktoren. Anwendungen. Ann. Inst. Fourier \textbf{11} (1961), 201--312.
+
+\bibitem{GZ} Gabriel-Zisman. Calculus of fraction and homotopy
+theory, Ergebnisse, Bd 35, Springer 1967.
+
+\bibitem{Gi} J. Giraud. Méthode de la descente, Mémoire no.~2 de la Société Mathématique de France (1964).
+
+\bibitem{TF} R. Godement. Théorie des faisceaux, Hermann,
+1958. Act. Scient. Ind. no.~1252, (Paris).
+
+\bibitem{Gr} A. Grothendieck. TDTE IV: les schémas de
+Hilbert. Séminaire Bourbaki 221. May 1961. Reprinted in FGA.
+
+\bibitem{RD} R. Hartshorne. Residues and Duality. Lecture Notes
+in Mathematics no.~20. Springer 1966.
+
+\bibitem{La} D. Lazard. Thesis --- Paris 1968.
+
+\bibitem{Mu} D. Mumford, \emph{Geometric Invariant Theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete 34, Springer-Verlag, 1965.
+
+\bibitem{Na} M. Nagata, ``A generalization of the imbedding problem of an abstract variety in a complete variety'', \emph{J. Math. Kyoto Univ.} \textbf{3} (1963), 89--102
+
+\bibitem{Ro} N. Roby. Lois polynômes et lois formelles en théorie
+des modules. Ann. E.N.S. \textbf{80} (1963), 231--348.
+
+\bibitem{CD} J.L. Verdier. Catégories dérivées (état 0),
+mimeographed by the I.H.E.S.
+
+\bibitem{V2} J.L. Verdier. Catégories dérivées (to appear in
+Grundlehren der Math. Wiss, Springer).
+
+\bibitem{V3} J.L. Verdier. Dualité dans la cohomologie des
+espaces localement compacts. Séminaire Bourbaki 300. Nov 1965.
+\end{thebibliography}

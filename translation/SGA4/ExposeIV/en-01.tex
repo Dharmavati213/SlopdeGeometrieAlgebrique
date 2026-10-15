@@ -1,0 +1,569 @@
+\chapter{Topoi}
+\begin{center}
+A. Grothendieck and J.-L. Verdier
+\end{center}
+
+
+\setcounter{pageoriginal}{298}
+\setcounter{section}{-1}
+\section{Introduction}\etiquette[0]{IV.sec0}\pageoriginale
+
+\subsection{}\etiquette[0.1]{IV.subsec0.1}
+We have seen in \ref{II} various exactness properties of
+categories
+of the form $\widetilde{𝒞}=$ category of sheaves
+of sets on $𝒞$, where $𝒞$ is a small site,
+properties which one can express by saying that in many
+respects these
+categories (which we shall call \emph{topoi}) inherit the
+familiar properties of the category $(\Ens)$ of (small)
+sets. On the other hand, experience has taught that there is reason
+to consider various situations in Mathematics \emph{above all
+as a technical means for constructing
+  the corresponding categories of sheaves} (of sets)\emph{,} \ie
+\emph{the corresponding ``topoi''.} It appears that all
+the truly important notions attached to a site (for example
+its cohomological invariants, studied in \ref{V}, various other
+``topological'' invariants, such as its homotopy invariants
+studied recently by M. \textsc{Artin} and B. \textsc{Mazur}
+[1], and the notions studied in the book of J. \textsc{Giraud}
+on non-commutative cohomology) are in fact expressed directly
+in terms of the associated topos. From this point of view, it is
+appropriate to regard two sites as being essentially equivalent
+when the associated topoi are equivalent categories,
+and to consider that the giving of a site (at least in the case,
+especially important in practice, where its topology is coarser than
+its canonical topology) amounts to that of a topos $ℰ$
+(namely the associated topos, formed of the sheaves of sets on the
+site), and of a generating family of elements of
+$ℰ$ (\cf\pageoriginale II 4.9, and \hyperref[IV.cor1.2.1]{1.2.1}
+below). This point of view is analogous to the one which consists in
+associating a group to every system of generators and every
+system of relations between these generators, and in attaching
+one's interest to the structure of this group rather than to the
+system of generators and relations which served to
+generate it (regarded as accessory data of the
+situation). Moreover, the ``comparison lemma'' III 4.1. % source misprint: stray period after "III 4.1" in mid-sentence
+furnishes numerous examples of pairs of sites $𝒞$,
+$𝒞'$ which are not isomorphic, and not even equivalent as
+categories, and which give rise to equivalent topoi, so
+that there is reason to regard $𝒞$ and $𝒞'$
+as essentially equivalent.
+
+\subsection{}\etiquette[0.2]{IV.subsec0.2}
+In the present exposé, we give a characterization of topoi
+by simple exactness properties (due to J. \textsc{Giraud}),
+we study the natural notion of morphism of topoi, inspired
+by the notion of continuous map from one topological space into
+another, and we develop within the framework of topoi certain
+constructions familiar in ordinary sheaf theory
+($\Hhom$ sheaves, tensor product sheaves, supports). Finally,
+we show (following M. \textsc{Artin}) how one can
+reconstruct a topos from an ``open'' of it, from the
+complementary ``closed'', and from a certain left exact
+functor which links them, which, up to minor details, can
+moreover be chosen arbitrarily.
+
+\subsection{}\etiquette[0.3]{IV.subsec0.3}
+Here we have a procedure for gluing topoi which, applied to topoi
+coming from ordinary topological spaces, will in general give a
+topos which will no longer be of the same type. This is a first
+indication of the remarkable stability of the notion of topos under
+various natural constructions, which is lacking in the notion of
+topological space (from which the notion of\pageoriginale topos is inspired).
+For a second remarkable example, let us also point out that of the
+classifying topos relative to a group of a topos (\cf [1] or
+\hyperref[IV.exer5.9]{5.9} below), inspired by the classical notion
+of the classifying space of a topological group, and the notion of ``moduli topos'' associated with various ``moduli problems''
+in Algebraic Geometry or in Analytic Geometry [10] [13].
+
+Other topoi, such as the \emph{étale topos} of a scheme (studied
+systematically in the present Seminar, starting from \Exp
+VII) or the \emph{crystalline topos} of a relative scheme [6],
+arise in a natural way when one wishes to develop,
+for abstract algebraic varieties (and more
+generally schemes), usable cohomology theories
+which replace the classical Betti cohomology of
+algebraic varieties over the field of complex numbers.
+
+\subsection{}\etiquette[0.4]{IV.subsec0.4}
+One can therefore say that the notion of topos, a natural derivative
+of the \emph{sheaf-theoretic point of view} in Topology, constitutes
+in its turn a substantial enlargement of the notion of topological
+space\footnote[1]{\Cf [9], or \hyperref[IV.subsec4.1]{4.1} and
+\hyperref[IV.subsec4.2]{4.2} below, for the precise
+  relations between the notion of topos and that of topological
+  space.}, encompassing a large number of situations which
+formerly were not regarded as belonging to
+topological intuition. The characteristic feature of such
+situations is that one has in them a notion of ``localization'',
+a notion which is formalized precisely by the notion of site
+and, in the last analysis, by that of topos (via the topos
+associated to the site). As the term ``topos'' itself is
+precisely meant to suggest, it seems reasonable and
+legitimate to the authors of the present Seminar to consider that
+the object of Topology is the study of \emph{topoi} (and not of
+topological spaces alone).
+
+\subsection{}\etiquette[0.5]{IV.subsec0.5}
+It seemed useful to us to include in this general exposé on
+topoi a fairly large number of examples, many of which have only
+distant connections\pageoriginale with the initial aim that this
+seminar set itself, (that is, the study of étale
+cohomology). The hurried reader, interested
+exclusively in étale cohomology, may of course
+omit without inconvenience the reading of these examples, as
+well as, moreover, of the greater part of the present exposé,
+to which it will suffice for him to refer in case of need.
+
+\section{Definition and characterization of topoi}\etiquette[1]{IV.sec1}
+
+\begin{enonce*}{Definition 1.1}\etiquette[1.1]{IV.def1.1}
+One calls a $𝒰$-topos, or simply a topos if no
+confusion is to be feared, a category $E$ such that there exists
+a site $C\in 𝒰$ such that $E$ is equivalent to the
+category $C^{\widetilde{\phantom{,}}}$ of $𝒰$-sheaves
+of sets on $C$.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[1.1.1]{IV.subsubsec1.1.1}
+Let $E$ be a $𝒰$-topos. We always regard $E$ as
+endowed with its canonical topology (\hyperrefext[II][II.def2.5]{2.5}), which therefore makes it
+a \emph{site}, and even, by virtue of \hyperref[IV.subsubsec1.1.2]{1.1.2} d)
+below, a $𝒰$-site (\hyperrefext[II][II.def3.0.2]{3.0.2}). Unless
+expressly stated otherwise, we shall not consider any topology
+on $E$ other than the one which has just been made explicit.
+
+\subsubsection{}\etiquette[1.1.2]{IV.subsubsec1.1.2}
+We have seen in \hyperrefext[II][II.prop4.8]{4.8}, \hyperrefext[II][II.cor4.11]{4.11} that a
+$𝒰$-topos $E$ is a $𝒰$-category
+(\hyperrefext[I][I.def1.1]{1.1}) satisfying the following conditions:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Finite projective limits are representable in $E$.
+
+\item Direct sums indexed by an element of $𝒰$
+  are representable in $E$. They are disjoint and
+  universal (\hyperrefext[II][II.def4.5]{4.5}).
+
+\item Equivalence relations in $E$ are universal
+  effective (\hyperrefext[I][I.sec10.10]{10.10}).
+
+\item $E$ admits a generating family (\hyperrefext[II][II.subsec4.9]{4.9}) indexed by an
+  element of $𝒰$.
+\end{enumerate}
+
+In\pageoriginale fact, we shall see that these intrinsic
+properties \emph{characterize} the $𝒰$-topoi:
+
+\begin{enonce*}{Theorem 1.2}\etiquette[1.2]{IV.theo1.2}
+{\rm (J. Giraud).} Let $E$ be a $𝒰$-category. The
+following properties are equivalent:
+\begin{itemize}
+\item[i)] $E$ is a $𝒰$-topos $(\hyperref[IV.def1.1]{1.1})$.
+
+\item[ii)] $E$ satisfies conditions {\rm a), b), c)} and {\rm d)
+  of \hyperref[IV.subsubsec1.1.2]{1.1.2}.}
+
+\item[iii)] The $𝒰$-sheaves on $E$ for the canonical
+  topology are representable, and $E$ possesses a small generating
+  family (condition {\rm \hyperref[IV.subsubsec1.1.2]{1.1.2} d)}).
+
+\item[iv)] There exist a category $C\in 𝒰$ and a fully
+  faithful functor $i:E\rightarrow \widehat{C}$ (where $\widehat{C}$
+  denotes the category of $𝒰$-presheaves on $C$)
+  admitting a left adjoint a which is left exact. % source misprint: the name "a" of the left adjoint is printed in text, not as $a$
+
+\item[${\rm i')}$] There exists a site $C\in 𝒰$, such that
+  projective limits are representable in $C$ and the
+  topology of $C$ is coarser than its canonical topology {\rm (II 2.5),}
+  such that $E$ is equivalent to the category
+  $C^{\widetilde{\phantom{,}}}$ of $𝒰$-sheaves of sets
+  on $C$.
+\end{itemize}
+\end{enonce*}
+
+Moreover:
+
+\begin{enonce*}{Corollary 1.2.1}\etiquette[1.2.1]{IV.cor1.2.1}
+Let $E$ be a $𝒰$-topos, $C$ a full subcategory of
+$E$, which one endows with the topology induced {\rm (\hyperrefext[III][III.subsec3.1]{3.1})}
+by that of $E$ (\hyperref[IV.subsubsec1.1.1]{1.1.1}). Consider the
+functor
+$$
+E\longrightarrow C^{\widetilde{\phantom{,}}}
+$$
+which associates to every $X\in \ob E$ the restriction to $C$ of the functor
+represented by $X$. This functor is an equivalence of
+categories if and only if $\ob C$ is a generating family
+of $E$.
+\end{enonce*}
+
+The\pageoriginale equivalence i) $\Leftrightarrow$ iv) follows
+at once from \hyperrefext[II][II.theo5.5]{5.5}, and we have already recalled above
+that one has i) $\Rightarrow$ ii). As ${\rm i'}$) $\Rightarrow$ i)
+trivially, it remains to prove ii) $\Rightarrow$ iii) and iii)
+$\Rightarrow$ ${\rm i'}$), which will be done in
+\hyperref[IV.subsubsec1.2.4]{1.2.4} and \hyperref[IV.subsubsec1.2.3]{1.2.3} below. The
+corollary is then obtained by remarking that the functor considered
+factors as $E\rightarrow E^{\widetilde{\phantom{,}}}\rightarrow
+C^{\widetilde{\phantom{,}}}$, so that, $E\rightarrow
+E^{\widetilde{\phantom{,}}}$ being an equivalence by virtue of
+(iii), the question reduces to that of determining when
+$E^{\widetilde{\phantom{,}}}\rightarrow C^{\widetilde{\phantom{,}}}$
+is an equivalence. One then concludes thanks to the ``comparison
+lemma'' \hyperrefext[III][III.theo4.1]{4.1}, \cf the proof
+\hyperref[IV.subsubsec1.2.3]{1.2.3} below.
+
+\setcounter{subsection}{2} \setcounter{subsubsection}{2}
+\subsubsection{}\etiquette[1.2.3]{IV.subsubsec1.2.3}
+\emph{Proof of} iii) $\Rightarrow$ ${\rm i'}$). Let
+$\mathfrak{X}=(X_i)_{i\in I}$, $I\in 𝒰$, be a small generating
+family of $E$. As $E$ is a $𝒰$-category,
+the set of isomorphism classes of finite diagrams in $E$
+whose objects are elements $X_i$ is $𝒰$-small.
+Consequently the smallest set $\mathfrak{X}'$ of objects of $E$
+containing the finite projective limits of objects of $\mathfrak{X}$
+is a countable union of small sets and is therefore
+small\footnote[1]{We reason here on the classes of objects of
+$E$ up to isomorphism.}. Setting
+$\mathfrak{X}^{(n+1)}=(\mathfrak{X}^{(n)})'$, and
+$\mathfrak{X}=\bigcup_n \mathfrak{X}^{(n)}$, one sees that, at the cost of
+enlarging the family of generators, one can assume that
+$\mathfrak{X}$ is stable under finite projective limits. Let
+$𝒱$ be a universe containing $𝒰$ such that $E$ is
+$𝒱$-small. For every object $H$ of $E$, denote by $I(H)$
+the set $\amalg_{i\in I}\Hom(X_i, H)$. Let $H$ be an object of $E$
+and $H'\hookrightarrow H$ the subsheaf of $H$, for the canonical
+topology, which is the ``union'' of the images of the morphisms
+$u:X_i\rightarrow H$, $(u,i)\in I(H)$ (\hyperrefext[II][II.theo4.1]{4.1}). As $H'$
+is a subsheaf of a $𝒰$-sheaf, $H'$ is a
+$𝒰$-sheaf. It is therefore representable. As the family
+$\mathfrak{X}$ is generating and as, for every $i\in I$,
+the map $\Hom(X_i, H')\rightarrow \Hom(X_i,H)$ is bijective,
+the morphism $H'\hookrightarrow H$ is an isomorphism
+(\hyperrefext[II][II.subsec4.9]{4.9}). Consequently (\hyperrefext[II][II.def5.2]{5.2}) the family
+$(u:X_i\rightarrow H)$, $(u,i)\in I(H)$, is covering for the
+canonical topology of $E$. Hence\pageoriginale every object of $E$
+can be covered, for the canonical topology of $E$, by
+objects of $\mathfrak{X}$. Let $C$ be the full subcategory of $E$
+defined by the objects of $\mathfrak{X}$ and $u:C\hookrightarrow E$
+the inclusion functor. The topology $\Cc$ induced on $C$ by the
+canonical topology of $E$ is coarser than the canonical topology
+of $C$, and when $𝒰$ possesses an element of infinite
+cardinality, finite projective limits are representable in $C$.
+It follows from \ref{III.subsec4.1} that the functor $F\mapsto F\circ
+u$ is an equivalence of $E$ onto the category of
+$𝒰$-sheaves on $C$ for the topology $\Cc$, \cqfd
+
+\subsubsection{}\etiquette[1.2.4]{IV.subsubsec1.2.4}
+\emph{Proof of} ii) $\Rightarrow$ iii). The proof
+comprises four steps.
+
+Let $𝒱$ be a universe containing $𝒰$, such that $E$ is
+an element of $𝒱$. Let $\widetilde{E}$ be the category
+of $𝒱$-sheaves on $E$ for the canonical topology, and
+$J_E:E\rightarrow \widetilde{E}$ the canonical functor.
+
+\paragraph{}\etiquette[1.2.4.1]{IV.par1.2.4.1}
+Let $(g_i:G_i\rightarrow H)$, $i\in I\in 𝒰$, be an
+epimorphic family of $\widetilde{E}$. If the $G_i$ and the fibered
+products $\fprod{G_i}{G_j}{H}$ are representable, then the
+sheaf $H$ is representable.
+
+Indeed, the direct sum $\coprod_{i\in I}G_i$ is representable
+in $\widetilde{E}$ (\hyperrefext[II][II.theo4.1]{4.1}) by a
+representable sheaf $G$ (property b) and \hyperrefext[II][II.prop4.6]{4.6}). The
+same holds for the direct sum $K=\coprod_{(i,j)\in I\times
+I}\fprod{G_i}{G_j}{H}$. Moreover, the diagram $K\rightrightarrows
+G\rightarrow H$ is exact and $K$ is the fibered square of $G$
+over $H$. (This last property is true in the
+category of presheaves, hence true in the category of
+sheaves (\hyperrefext[II][II.theo4.1]{4.1}.) One deduces from it, by c) and % source misprint: the parenthesis opened at "(This last property" is never closed
+\hyperrefext[II][II.prop4.7]{4.7}, that the sheaf $H$ is representable.
+
+\paragraph{}\etiquette[1.2.4.2]{IV.par1.2.4.2}
+Let $X_{\alpha}$, $\alpha\in A\in 𝒰$, be a family of
+generators of $E$. For every sheaf $H$, denote by
+$I(H)$ the set $\coprod_{\alpha \in A}\Hom_E (X_{\alpha}, H)$. The
+family $(u:X_{\alpha}\rightarrow H, (u,\alpha)\in
+I(H))$\pageoriginale is epimorphic in $\widetilde{E}$.
+When $H$ is a $𝒰$-sheaf, $I(H)$ is an element
+of $𝒰$.
+
+Indeed, every sheaf $H$ being the target of an epimorphic family of
+morphisms whose sources are representable sheaves
+(\hyperrefext[I][I.prop3.4]{3.4} and \hyperrefext[II][II.theo4.1]{4.1}), it suffices to show the
+first assertion when the sheaf $H$ is representable. Let
+then $G$ be the image of the family $(u:X_{\alpha}\rightarrow H,
+(u,\alpha)\in I(H))$. The morphism $G\rightarrow H$ is a
+monomorphism. Consequently, one is in the situation of the first step,
+since $\fprod{X_{\alpha}}{X_{\beta}}{G}$ is isomorphic to
+$\fprod{X_{\alpha}}{X_{\beta}}{H}$, which is representable, and moreover
+$I(H)$ is an element of $𝒰$. One deduces that $G$ is
+representable. But, $X_{\alpha}$ being a generating family,
+$G\rightarrow H$ is an isomorphism. The last assertion is
+trivial by definition of the $𝒰$-sheaves.
+
+\paragraph{}\etiquette[1.2.4.3]{IV.par1.2.4.3}
+Every subsheaf of a representable sheaf is
+representable.
+
+Indeed, let $G\rightarrow H$ be a subsheaf of a representable
+sheaf. $G$ is then a $𝒰$-sheaf. The family
+$(u:X_{\alpha}\rightarrow G, (u,\alpha)\in I(G))$ is therefore
+epimorphic in $\widetilde{E}$ and indexed by an element
+of $𝒰$. Moreover, the fibered products
+$\fprod{X_{\alpha}}{X_{\beta}}{G}$ are isomorphic to the fibered
+products $\fprod{X_{\alpha}}{X_{\beta}}{H}$, which are
+representable. Consequently, one is in the situation of the first step
+and $G$ is representable.
+
+\paragraph{}\etiquette[1.2.4.4]{IV.par1.2.4.4}
+Every $𝒰$-sheaf is representable.
+
+Indeed, by virtue of the first and second steps, it suffices to
+show that the fibered products $\fprod{X_{\alpha}}{X_{\beta}}{H}$
+are representable. Now, these fibered products are
+subobjects of the products $\fprod{X_{\alpha}}{X_{\beta}}{}$. One
+therefore concludes by the third step. This completes the
+proof of theorem \hyperref[IV.theo1.2]{1.2}.
+
+\begin{enonce*}[remark]{Remark 1.3}\etiquette[1.3]{IV.rem1.3}
+Of\pageoriginale course, for a given $𝒰$-topos $E$, there
+is in general no privileged way of representing it up to
+equivalence in the form $C^{\widetilde{\phantom{,}}}$, with
+$C$ a \emph{small} site; or, what amounts essentially to the same
+by virtue of \hyperref[IV.cor1.2.1]{1.2.1} when one restricts oneself to the $C$ whose
+topology is coarser than the canonical topology, there is no
+privileged \emph{small} generating family in
+$E$. When one
+ceases to impose on $C$ the condition that $C$ be small, there is on
+the other hand (by virtue of \hyperref[IV.theo1.2]{1.2} iii)) an entirely
+canonical choice of a $𝒰$-site $C$ such that $E$ is equivalent to
+$C^{\widetilde{\phantom{,}}}$, namely $E$ itself! This is one
+of the technical reasons for which it is not convenient in
+practice to work only with small sites: in fact, the
+most important sites of all, namely the $𝒰$-topoi, are
+not small! Moreover, the sites generating topoi which
+arise in numerous questions in algebraic geometry
+(or even in topology, \cf \hyperref[IV.subsec2.5]{2.5}) are not
+small either; examples: the étale site of a scheme (VII.1).
+\end{enonce*}
+
+\begin{enonce*}{Proposition 1.4}\etiquette[1.4]{IV.prop1.4}
+Let $E$ be a $𝒰$-topos, $E'$ a category (not
+necessarily a $𝒰$-category), $F$ a presheaf
+on $E$ with values in $E'$. For $F$ to be a sheaf with
+values in $E'$ {\rm(\hyperrefext[II][II.def6.1]{6.1}),} it is necessary and sufficient that
+$F$ transform $𝒰$-inductive limits in $E$ into
+projective limits in $E'$.
+\end{enonce*}
+
+Let $𝒱$ be a universe containing $𝒰$ and such that $E'$
+is a $𝒱$-category. Composing $F$ with the functors
+$\Hom(X',-):E'\rightarrow 𝒱\text{-}\Ens$ defined by the
+objects $X'$ of $E'$, one is reduced to the case where
+$E'=𝒱\text{-}\Ens$, where $𝒱$ is a universe.
+Suppose that $F$ transforms $𝒰$-inductive limits into
+projective limits; then it follows at once from the definitions
+that $F$ is a sheaf, since a covering\pageoriginale family
+$X_i\rightarrow X$ in $ℰ$, by definition of the
+canonical topology $ℰ$, allows one to regard $X$ as % source misprint: "canonical topology $ℰ$" (the French lacks "de": topology of $ℰ$)
+an inductive limit of the diagram $ \left(
+\fprod{X_i}{X_j}{X}\raise6pt\hbox{$\mathop{\nearrow}^{\mbox{$X_i$}}_{\displaystyle{\kern-10pt\raise-8pt\hbox{$\searrow_{\mbox{$X_j$}}$}}}$}
+\right) $. Suppose that $F$ is a sheaf, and let us prove that it
+transforms $𝒰$-inductive limits into projective limits. If
+$𝒱\subset 𝒰$, one can assume $𝒱=𝒰$,
+and it suffices to apply the criterion \hyperref[IV.theo1.2]{1.2} iii). To
+treat the general case, one must work a little more. Let
+$C$ be a full subcategory of $E$ generated by a generating family
+indexed by an element of $𝒰$, and
+$u:C\rightarrow E$ the inclusion functor. Let us endow $C$ with the
+topology induced by the canonical topology of $E$ (III 3.5).
+Denote by $C^{\widetilde{\phantom{,}}}_{𝒰}$,
+$C^{\widetilde{\phantom{,}}}_{𝒱}$ the categories of
+sheaves on $C$, by $E^{\widetilde{\phantom{,}}}_{𝒱}$ the
+category of $V$-sheaves on $E$ for the canonical topology, % source misprint: $V$-sheaves for $𝒱$-sheaves
+by $J_E:E\rightarrow E_{𝒱}$ the canonical functor, % source misprint: $E_{𝒱}$ for $E^{\widetilde{\phantom{,}}}_{𝒱}$
+and by $i_{𝒰,𝒱}:C^{\widetilde{\phantom{,}}}_{𝒰}\rightarrow
+C^{\widetilde{\phantom{,}}}_{𝒱}$ the inclusion functor. The
+diagram:
+\[\vcenter{
+\xymatrix@C=3.25cm@R=1.25cm{
+C^{\widetilde{\phantom{a}}}_{\underline{U}} \ar[r]^{i_{\underline{U},\underline{V}}} & C^{\widetilde{\phantom{a}}}_{\underline{V}}\\
+E  \ar[r]^{J_E} \ar[u]&
+E^{\widetilde{\phantom{a}}}_{\underline{V}}\ar[u]\quad,
+}}\leqno{(*)}
+\]
+where the vertical arrows are induced by the functor
+$F\mapsto F\circ u$, is commutative. It follows from the explicit
+construction of the associated sheaf functor (\hyperrefext[II][II.sec3]{3}) and from
+\hyperrefext[II][II.theo4.1]{4.1} that the functor $i_{𝒰,𝒱}$ commutes
+with $𝒰$-inductive limits. Moreover, it follows from
+\hyperrefext[III][III.subsec5.1]{5.1} and from \hyperref[IV.cor1.5]{1.5} that the vertical
+arrows of $(\ast)$ are equivalences of categories.
+Consequently $J_E:E\rightarrow E^{\widetilde{\phantom{,}}}_{𝒱}$
+commutes with $𝒰$-inductive limits. For every object $X$ of
+$E$, one has:
+$$
+F(X)\simeq
+\Hom_{E^{\widetilde{\phantom{,}}}_{𝒱}}(J_E(X),F){\quoi}.
+$$
+Hence\pageoriginale $F$ transforms the $𝒰$-inductive limits
+of $E$ into projective limits.
+
+\begin{enonce*}{Corollary 1.5}\etiquette[1.5]{IV.cor1.5}
+Let $E$ be a $𝒰$-topos, $E'$ a $𝒰$-category,
+$f:E\rightarrow E'$ a functor. For $f$ to admit a right
+adjoint, it is necessary and sufficient that $f$ commute with the
+$𝒰$-inductive limits.
+\end{enonce*}
+
+This is an immediate consequence of \hyperref[IV.prop1.4]{1.4} for the case
+$E'=𝒰\text{-}\Ens$.
+
+\begin{enonce*}{Corollary 1.6}\etiquette[1.6]{IV.cor1.6}
+Let $E$, $E'$ be two $𝒰$-topoi, $f:E\rightarrow E'$ a
+functor. The following conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item $f$ commutes with the $𝒰$-inductive limits.
+
+\item $f$ admits a right adjoint.
+
+\item $f$ is continuous {\rm(\hyperrefext[III][III.def1.1]{1.1}).}
+\end{enumerate}
+\end{enonce*}
+
+The equivalence i) $\Leftrightarrow$ ii) was seen in
+\hyperref[IV.cor1.5]{1.5}. To prove i) $\Leftrightarrow$ iii), let us apply
+the definition of continuous functors, choosing a universe
+$𝒱$ such that $𝒰\in 𝒱$ (so that $E$, $E'$ are
+$𝒱$-small sites). One must express that for every
+$𝒱$-sheaf $F$ on $E'$, the composite $F\circ f$ is a
+sheaf on $E$, that is to say (\hyperref[IV.prop1.4]{1.4}) that it transforms
+$𝒰$-inductive limits into projective limits. For this it
+suffices that one have i), since by virtue of \hyperref[IV.prop1.4]{1.4} $F$
+itself transforms $𝒰$-inductive limits into projective
+limits; it is also necessary, as one sees by taking for
+$F$ a representable functor.
+
+\begin{enonce*}{Corollary 1.7}\etiquette[1.7]{IV.cor1.7}
+With the notation of $\hyperref[IV.cor1.6]{1.6}$, for $f$ to be the
+inverse image functor $u^{\ast}$ for a morphism of topoi
+$(\hyperref[IV.def3.1]{3.1})$ $u:E'\rightarrow E$, it is necessary and sufficient that
+$f$ be left exact and transform epimorphic families into
+epimorphic families.
+\end{enonce*}
+
+The\pageoriginale necessity is trivial by definition (NB
+every right exact functor transforms an epimorphism into an
+epimorphism). The sufficiency follows from \hyperrefext[III][III.prop1.6]{1.6}, which
+implies that $f$ is continuous under the indicated conditions, hence
+commutes with the $𝒰$-inductive limits by virtue of
+\hyperref[IV.cor1.6]{1.6}.
+
+\begin{enonce*}[remark]{Remark 1.8}\etiquette[1.8]{IV.rem1.8}
+With the notation of \hyperref[IV.cor1.5]{1.5}, one can show that $f$ admits
+a left adjoint if and only if it commutes with the
+$𝒰$-projective limits. In other words, a \emph{covariant}
+functor $E\rightarrow (𝒰\text{-}\Ens)$ is
+representable if and only if it commutes with the $𝒰$-projective
+limits\footnote[1]{A more general statement is found in
+\hyperrefext[I][I.cor8.12.8]{8.12.8}, \hyperrefext[I][I.exer8.12.9]{8.12.9}, the sketch of proof
+which follows, a) to c), corresponding to the proof given in
+\loccit}. We indicate only the principle of the proof,
+which is done in two stages:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Standard arguments [5, ${\rm n^{\circ}}$ 195, \S 3]
+show that if $F$ commutes with the $\varprojlim$, it is
+pro-representable by a strict projective system $(T_i)_{i\in
+I}$, where $I$ is a filtered ordered set, \emph{not
+necessarily small.} One can assume that if $i>j$, then
+$T_i\rightarrow T_j$ is not an isomorphism, and under this
+hypothesis, $F$ is representable if and only if $I$ is
+small (which in fact implies that the projective system is
+essentially constant).
+
+\item To prove that $I$ is small, knowing that for every object $X$
+of $E$ the set $F(X)=\varinjlim_i \Hom(T_i,X)$ is small, it suffices
+to have at one's disposal a \emph{small cogenerating family}
+$(X_j)_{j\in J}$ (\ie one which is generating for the opposite
+category $E^{\circ}$). Now one shows that in a $𝒰$-topos
+$E$ there always exists a small cogenerating family.
+
+\item To prove this last point, one notes by standard
+arguments [Toh] that every object $X$ of $E$ admits a monomorphism
+into an ``injective'' object; then that for every generating
+family $(L_{\alpha})$ of $E$, if\pageoriginale one thus embeds
+each $L_{\alpha}$ in an injective object $I_{\alpha}$, the
+family $(I_{\alpha})$ is cogenerating.
+\end{enumerate}
+\end{enonce*}
+
+\section{Examples of topoi}\etiquette[2]{IV.sec2}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[2.0]{IV.subsec2.0}
+We have gathered in the present number a fairly large number
+of typical examples of topoi, which the reader will already have had
+occasion to meet elsewhere, and which are intended to make
+easier for him the access to the ``yoga'' of topoi. For other examples
+(drawn from algebraic geometry) of topologies on sites, giving rise to
+as many topoi, he may consult \SGA 3 IV 6, and (for the étale
+topos) exposé VII of the present seminar. As we shall hardly
+refer later to the present number except for questions of
+notation or terminology, we leave to the reader the task of
+carrying out, as an exercise, the verification of the statements with
+which we have accompanied these examples for his general instruction. All the
+examples of the present number will be made more precise in 4, where
+their functorial dependence on the data will be examined, and in the
+following numbers by way of illustration of the general notions
+relating to topoi.
+
+\subsection{Topos associated with a topological space}\etiquette[2.1]{IV.subsec2.1}
+
+Let $X$ be a small topological space, $\Ouv(X)$ the category of
+open sets of $X$, endowed with the canonical topology (III 1.9.1). We
+shall denote by $\Top(X)$ the topos of $𝒰$-sheaves on
+$\Ouv(X)$. This topos is equivalent to the category of étale
+topological spaces over $X$, by associating to every such space
+$X'$ over $X$ the sheaf $U\mapsto \Gamma(X'/U)=\Hom_X(U,X')$ on
+$\Ouv(X)$ [TF]\nde{Here [TF] indicates the reference [8]}. One will not be able to refrain from sometimes denoting, by
+abuse of\pageoriginale language, by the same letter $X$ the topos
+$\Top(X)$ defined by the topological space $X$.
+
+It is evidently the preceding example which has served
+principally as a guide and as an intuitive support for the
+development of the theory of topoi. One should take care,
+however, that the topoi deduced from topological spaces are of
+a very particular nature, due in particular to the fact that they have
+been described by sites $C=\Ouv(X)$ where \emph{all
+morphisms are monomorphisms} (hence whose
+underlying category reduces to a preordered set). From this
+it follows in particular that the sheaves represented by the
+objects of $C$ are subsheaves of the final sheaf, and
+consequently that \emph{the subsheaves of the final sheaf form a
+generating family of the topos considered}. This property
+is not shared by most of the topoi which arise
+naturally in algebraic geometry or in algebra,
+\cf examples below. It is, up to minor details,
+characteristic of the topoi of the form $\Top(X)$ (\cf
+\hyperref[IV.exer7.1.9]{7.1.9} below).
+
+One verifies easily that the map $\Ouv(X)\rightarrow
+\Top(X)$, which associates to every open set of $X$ the sheaf which it
+represents, is a \emph{bijection} of $\Ouv(X)$ with the set
+of subobjects of the final object of $\Top(X)$, this bijection being
+even an isomorphism for the natural order structures, \ie
+inducing an isomorphism of the corresponding categories. This
+suggests that it should be possible to reconstruct, up to homeomorphism,
+the topological space $X$ when one knows $\Top(X)$ up to
+equivalence. We shall see below (\hyperref[IV.subsec4.2]{4.2}) that
+this is indeed so, subject to a slight restriction on $X$.

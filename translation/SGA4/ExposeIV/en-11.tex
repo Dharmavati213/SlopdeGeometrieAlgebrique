@@ -1,0 +1,574 @@
+\begin{enonce*}[remark]{Exercise 9.1.10}\etiquette[9.1.10]{IV.exer9.1.10}
+(\emph{Intersection of subspaces; new topoi without points; non-existence
+of the complement of a subtopos}).
+
+Let $X$ be a topological space, $E=\Top(X)=\Ouv(X)^{\sim}$
+(\hyperref[IV.subsec2.1]{2.1}).
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $R$ be the following relation on $\Ouv(X):(U,U')\in
+R\Longleftrightarrow U\cap U'$ is dense in $U$ and in $U'$.
+Show that $R$ is an equivalence relation satisfying the
+conditions Q0 1) and Q0 2) of \hyperref[IV.exer9.1.9]{9.1.9} d), and therefore defines
+a subtopos $E'$ of $E$. Show that for a point $x\in X$, the
+corresponding point is in the essential image of $\Ppoint(E')$ if
+and only if $x$ is \emph{thick}, \ie belongs to the closure of the
+interior of $\bar{x}$. Show that $E'$ is the empty topos
+(\hyperref[IV.subsec2.2]{2.2}) if and only if $X$ is empty.
+
+\item If $X$ is sober, show that the category $\Ppoint(E')$ is
+equivalent to the category defined by the ordered subset of
+$X$ (for the specialization relation) defined by the thick points
+of $X$. Show that if the points of $X$ are closed (\resp if $X$
+is noetherian) then the thick points of $X$ are the isolated points
+of $X$, \ie such that $\{x\}$ is open (\resp are the maximal
+points of $X$). Conclude that if $X$ is\pageoriginale a nonempty
+Hausdorff topological space without isolated points, then the subtopos
+$E'$ of $E=\Top(X)$ is a non-``empty'' topos which has no
+points.
+
+\item Let $X'$ be a subset of $X$, and $E_{X'}$ the subtopos of $E$
+associated with $X'$ by the procedure \hyperref[IV.exer9.1.8]{9.1.8}. a). Show that if
+$X'$ is dense, then $E_{X'}$ contains $E'$. Show that if $X$ is
+sober and if $X'$ and $X''$ are two sober subsets of $X$, their
+intersection $X'\cap X''$ is sober and $E_{X'\cap X''}\subset
+E_{X'}\cap E_{X''}$, and that the inclusion can be strict
+\footnote[1]{See however \hyperref[IV.exer9.1.11]{9.1.11} b) below for
+the case $X$ locally noetherian.}. (Take a nonempty Hausdorff space $X$
+admitting two disjoint dense subsets $X'$, $X''$).
+Show that the preceding inclusion is an equality if and only
+if the subtopos $E_{X'}\cap E_{X''}$ has enough points. Show
+that this is the case if $X'$ or $X''$ is a \emph{locally
+closed} subset of~$X$.
+
+\item Let $X'$ be a subset of $X$, and $X''$ the complement of
+$X'$. A subtopos $F$ of $E$ contains the $E_{\{x\}}$ for $x\in
+X''$ if and only if it contains $E_{X''}$ (\cf
+\hyperref[IV.exer9.1.8]{9.1.8} b)). Conclude that if $X''$ is a union of
+locally closed subsets of $X$ (for example if the points of
+$X''$ are closed), then the set of subtopoi $F$ of $E$ whose
+intersection with $E_{X'}$ is the empty subtopos $\Top(∅)$
+contains a largest element (which then deserves the name of the
+subtopos of $E$ \emph{weakly complementary to} $E_{X'}$ \cf
+\hyperref[IV.exer9.1.13]{9.1.13}), \emph{only if} $E_{X'}\cap E_{X''}$ is the
+empty subtopos (a condition which is not satisfied if $X\neq ∅$
+and if $X'$ and $X''$ are both dense in $X$, $X$, $X'$, $X''$
+being sober, \cf c)). Show that when this condition fails,
+then in the ordered set of subtopoi of $E$, the Inf
+of two elements is not distributive with respect to arbitrary $\Sup$.
+(The writer does not know whether it is distributive with respect
+to finite $\Sup$; \cf however \hyperref[IV.exer9.1.11]{9.1.11} e) and
+\hyperref[IV.exer9.1.12]{9.1.12} d)).
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.11}\etiquette[9.1.11]{IV.exer9.1.11}
+(\emph{Subtopoi of locally noetherian topoi. Case of noetherian
+spaces}).
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $f:E'\rightarrow E$ be an embedding of topoi. Show that if
+$X$ is a prenoetherian object of $E$ (\ie (\hyperrefext[VI][VI.def1.30]{1.30}) every increasing
+sequence of subobjects\pageoriginale of $x$ is stationary) % source misprint: "$x$" for "$X$"
+then $X'=f^{\ast}(X)$ is a prenoetherian object of $E'$.
+(Introducing the induced topoi ${E'}_{/X'}$ and $E_{/X}$, and
+using \hyperref[IV.exer9.1.6]{9.1.6} e), first reduce to the case where $X$
+is the final object $e$ of $E$, hence $X'$ is the final object $e'$ of
+$E'$. Then note that every increasing sequence of subobjects of
+$e'$ defines, by applying $f_{\ast}$, an increasing sequence of
+subobjects of $f_{\ast}(e')=e$). Conclude that if $E$ admits a
+generating family formed of prenoetherian objects (\resp if $E$ is
+a noetherian topos, \resp locally noetherian (\hyperrefext[VI][VI.def2.11]{2.11}) then $E'$ % source misprint: the parenthesis opened before "resp." is never closed
+satisfies the same condition. (Use \hyperref[IV.exer9.1.9]{9.1.9} b)).
+
+\item Let $E$ be a locally noetherian topos (\hyperrefext[VI][VI.def2.11]{2.11}). Show that
+every subtopos of $E$ is of the form $E_Z$ (\hyperref[IV.exer9.1.8]{9.1.8}
+a)), for a suitable full subcategory $Z$ of $\Ppoint(E)$.
+(Use a) and the theorem of \textsc{Deligne} that every
+locally noetherian topos has enough points). Conclude that
+if $E$ is of the form $\Top(X)$, where $X$ is a sober locally
+noetherian topological space, then $Z\mapsto E_Z$ is an
+isomorphism of the ordered set of sober subspaces of $X$
+with the ordered set of subtopoi of $X$. (Use
+\hyperref[IV.exer9.1.8]{9.1.8} e)). The intersection of sober subspaces $Z_i$
+(is necessarily sober and) defines the intersection of the subtopoi
+$E_{Z_i}$ (contrary to what can happen in the general case % source misprint: the parenthesis opened before "contrary" is never closed
+(\hyperref[IV.exer9.1.10]{9.1.10} c)).
+
+\item Let $X$ be a sober locally noetherian space, $X'$ a
+subset of $X$, $X''$ its complement. Show that the following
+conditions are equivalent:
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item $X'$ is constructible.
+
+\item $X'$ and $X''$ are sober.
+
+\item $X'$ is sober, and the subtopos $E_{X'}\approxeq \Top(X')$ of
+$E=\Top(X)$ admits a ``complementary'' subtopos (\cf % source misprint: the parenthesis opened before "cf." is never closed
+\hyperref[IV.exer9.1.13]{9.1.13}.
+
+\item The intersection of the subtopoi $E_{X'}\approx\Top(X')$ and
+$E_{X''}\approx\Top(X'')$ of $E=\Top(X)$ is the
+``empty'' subtopos of $E$.
+\end{enumerate}
+
+Show that if $E'$ and $E''$ are two subtopoi of $E$, they are
+weakly complementary if and only if they are complementary
+(\hyperref[IV.exer9.1.13]{9.1.13}).
+
+\item Let\pageoriginale $X$ be a sober noetherian space. Show
+the equivalence of the following conditions:
+\begin{itemize}
+\item[(i)] Every sober subspace $X'$ of $X$ is constructible, \ie
+(c)) its complement is sober.
+
+\item[(i bis)] For every maximal point $x$ of $X$, $X-\{x\}$ is
+sober, \ie $\{x\}$ is constructible.
+
+\item[(ii)] $X$ is finite.
+
+\item[(iii)] Every subtopos of $\Top(X)$ admits a complementary
+subtopos (\cf \hyperref[IV.exer9.1.13]{9.1.13}).
+
+\item[(iv)] In the ordered set of subtopoi of $\Top(X)$, the
+Inf of two elements is distributive with respect to arbitrary
+$\Sup$.
+\end{itemize}
+(Use the argument of \hyperref[IV.exer9.1.10]{9.1.10} d), thanks to the intersection
+formula proved in b)).
+
+\item Let $X$ be a locally noetherian space. Show that in the
+ordered set of subtopoi of $\Top(X)$, the Inf of two
+elements is distributive with respect to \emph{finite} $\Sup$. (Reduce
+to the case $X$ sober, and use b)).
+
+\item For every sober subspace $Z$ of the sober locally
+noetherian space $X$, let $T_Z$ be the topology on the category $\Ouv(X)$
+of open subsets of $X$ for which a family of inclusions
+$U_i\rightarrow U$ is covering if and only if one has $U\cap
+Z=\bigcup_i U_i \cap Z$. Show that $Z\mapsto T_Z$ establishes a
+bijection (reversing the inclusion relations) between the set
+of sober subspaces $Z$ of $X$, and the set of topologies on
+$\Ouv(X)$ finer than the canonical topology $T_X$. (Use b)
+and \hyperref[IV.rem9.1.2]{9.1.2} c)).
+
+\item Let $X$ be a sober topological space. A subset $X'$ of $X$ is
+sober if and only if its complement is a union of locally closed
+subsets; if $X$ is locally noetherian, this also means
+that $X'$ is ``proconstructible'' (EGA IV 1.9.4). Show
+that there exists on $X$ a topology $T_{\cons'}$, in such a way
+that the closed subsets of $X_{\cons'}=(X,T_{\cons'})$ are the
+sober subsets of $X$. Assume henceforth that $X$ is locally
+noetherian; $X_{\cons'}$ is therefore nothing other than the space
+$X_{\cons}$\pageoriginale of EGA IV 9.1.13. Then deduce from b) and c)
+that the ordered set $\Sigma$ of subtopoi of $\Top(X)$ is
+isomorphic to the ordered set of closed subsets of $X_{\cons}$,
+and that in this correspondence, the subtopoi admitting a
+complement correspond to the subsets of $X_{\cons}$ that are both open and
+closed. Show that $X_{cons}$ is locally compact, and
+that it is compact if and only if $X$ is noetherian, \ie the topos
+$\Top(X)$ is noetherian.
+
+\item Let $E$ be a locally noetherian topos. Suppose that it has the
+property considered in \hyperref[IV.subsubsec9.1.14]{9.1.14} b) (a condition
+perhaps always fulfilled\ldots). Show that the
+essential images of the canonical functors $\Ppoint(E')\rightarrow
+\Ppoint(E)$, where $E'$ runs through the set $\Sigma$ of subtopoi of
+$E$, define in the set $X=\Point(E)$ of isomorphism
+classes of points of $E$ a set of subsets, which is
+the set of closed subsets for a \emph{topology} $T_{\cons}$
+\emph{on} $X$, and that one obtains in this way an isomorphism
+of ordered sets between the set $\Sigma$ of subtopoi of $E$
+and the set of closed subsets of $X_{\cons}$. Conclude that
+in $\Sigma$, the $\Sup$ of two elements is distributive with
+respect to \emph{arbitrary} Inf. Show that $X_{\cons}$, which
+is not necessarily $𝒰$-small, has an associated sober
+space (\hyperref[IV.subsubsec4.2.1]{4.2.1}) which is $𝒰$-small.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.12}\etiquette[9.1.12]{IV.exer9.1.12}
+(\emph{Finite topoi}). A topos $E$ is said to be \emph{finite} if it is
+equivalent to a topos of the form $\widehat{C}$, with $C$ a
+finite category.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item (Dictionary). Let $𝒱$ be a universe such that $𝒰\in 𝒱$. Let
+(Karfiness) be the 2-category defined as the full 2-subcategory of
+the category $(\Cat)_{𝒱}$ formed of the categories that are elements of
+$𝒱$ which are \emph{Karoubian and equivalent to a
+finite category}, and (Topfin) the 2-category defined as the full
+2-subcategory of
+$(𝒱\text{-}𝒰\text{-}\Top)$ (\hyperref[IV.subsubsec3.3.1]{3.3.1})
+formed of the \emph{finite} $𝒰$-topoi which are $\in 𝒱$.
+Show that one has 2-equivalences quasi-inverse to each other:
+\begin{align*}
+C & \longmapsto \widehat{C}: (\text{Karfiness})\longrightarrow
+(\text{Topfin})\tag{9.1.12.1}\\
+E & \longmapsto \Ppoint(E): (\text{Topfin})\longrightarrow
+(\text{Karfiness}).\tag{9.1.12.2.}
+\end{align*}\etiquette[9.1.12.2]{IV.eq9.1.12.2}
+(Use \hyperref[IV.exer7.6]{7.6} h), e)).
+
+\item Show\pageoriginale that a finite topos is noetherian \hyperrefext[VI][VI.def2.11]{2.11}. % source misprint: the reference "VI 2.11" stands without parentheses (corrected branch of the French)
+
+\item Show that every subtopos of a finite topos $E$ is a finite
+topos. More precisely, if $E$ is equivalent to
+$\widehat{C}$, where
+$C$ is a finite Karoubian category (or, more generally,
+equivalent to a finite category), show that one obtains an
+order isomorphism between the set of subtopoi $E'$ of $E$ and
+the set of strictly full subcategories $C'$ of $C$ which
+are Karoubian (or, what amounts to the same, stable in $C$ under
+direct factors), by associating with every $C'$ the essential image of
+$f_{\ast}:\widehat{C}'\rightarrow \widehat{C}$, where $f:C'\rightarrow C$ is
+the inclusion functor. (Use \hyperref[IV.subsec5.6]{5.6}. to
+make sure that $f_{\ast}$ is fully faithful, and b) and
+\hyperref[IV.exer9.1.11]{9.1.11} b) for the fact that every subtopos $E'$ of $E$
+is obtained as indicated).
+
+\item Let $E$ be a finite topos. Construct on the finite set
+$X=\Point(E)$ of isomorphism classes of points of $E$ a
+topology which makes it a sober topological space, and such that
+the ordered set of subtopoi of $E$ is canonically
+isomorphic to the set of closed subsets of $X$. (Take the ``constructible topology'' $\Cc_{\cons}$ of $X$, defined via the
+order relation $(x\leq y)\Leftrightarrow$ ($x$ is a direct
+factor of $y$), for which the closure of a point $x$ consists
+of the $y$ such that $y\leq x$). In particular the set $\Sigma$ of
+subtopoi of $E$ is finite, and there the Inf is distributive with % source misprint: "le Inf $y$ est distributif", the adverb "y" (there) set in math as $y$
+respect to arbitrary $\Sup$.
+
+\item Let $C$ be a category equivalent to a finite
+category. Show that for every full subcategory $C'$ of $C$, there
+exists on $C$ a topology $T_{C'}$ for which a family
+$(X_i\rightarrow X)_{i\in I}$ is covering if and only if for
+every $Y\in \Ob C'$, the family of maps
+$\Hom(Y,X_i)\rightarrow \Hom(Y,X)$ $(i\in I)$ is surjective.
+Show that the category of sheaves on $(C,T_{C'})$ is
+equivalent to $\widehat{C}'$, and that $C'\mapsto T_{C'}$ is a
+bijection (reversing the order relations) between the set of
+strictly full subcategories $C'$ of $C$ which are
+Karoubian (or, what amounts to the same, stable in $C$ under
+direct factors), and the set of topologies (\hyperrefext[II][II.def1.1]{1.1})
+on the category $C$. (Use $c$) and \hyperref[IV.rem9.1.2]{9.1.2}
+c)).\pageoriginale In particular, if $C$ is a site whose
+underlying category is equivalent to a finite category, then
+the topos $C^{\sim}$ is a finite topos.
+
+\item Let $f:C'\rightarrow C$ be a functor of $𝒰$-categories, with
+$C$ equivalent to a finite category. Show that the morphism of
+topoi $\widehat{f}:\widehat{C}'\rightarrow \widehat{C}$
+(\hyperref[IV.subsec4.6]{4.6}) is conservative if and only if every object
+of $C$ is isomorphic to a direct factor of an object in the image of
+$f$. (Reduce to the case where $f$ is an inclusion
+$f:C'\hookrightarrow C$, with $C'$ as in c)).
+
+\item Let $C$ be the category having two objects $e$ (the final object) and
+$a$, and, besides the identity arrows, three arrows
+$f:a\rightarrow e$, $g:e\rightarrow a$, $p=gf$ (so that $p^2=p$).
+Show that $E=\widehat{C}$ has, besides the subtopoi $E$ and
+$\Top(∅)$, exactly one subtopos $E'$, namely
+$E'=\widehat{\{e\}}$; consequently, for every subtopos $E''$ of $E$,
+$E''\neq \Top(∅)$, one has $E'\cap E''\neq \Top(∅)$.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}[remark]{Exercise 9.1.13}\etiquette[9.1.13]{IV.exer9.1.13}
+(\emph{Complementary subtopoi of a topos}).
+
+Let $E$ be a topos, $E'$ and $E''$ two subtopoi. One says that $E'$
+and $E''$ are \emph{complementary} to each other if $E'\cap
+E''=\Top(∅)$, $E'\vee E''=E$ (where the sign $\vee$ denotes the
+$\Sup$ in the ordered set of subtopoi of $E$).
+
+One will assume that in the set $\Sigma$ of subtopoi of $E$, the
+Inf of two elements is distributive with respect to finite $\Sup$.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item If $E'$ and $E''$ are complementary, $E''$ is the largest
+among the subtopoi $E''_1$ of such that $E'\cap E''_1=\Top(∅)$ % source misprint: "sous-topos $E''_1$ de tels que", the object after "de" ("of") is missing
+(\ie $E''$ is a weak complement of $E'$, in the
+terminology of \hyperref[IV.exer9.1.10]{9.1.10} d)).
+
+\item Show that the following conditions on $E$ are equivalent:
+\begin{itemize}
+\item[(i)] If $E'$ and $E''$ are two subtopoi of $E$ such that $E''$
+is a weak complement of $E'$, then $E''$ is a
+complement of $E'$.
+
+\item[(ii)] For every subtopos $E'$ of $E$ such that $E'\neq E$, there
+exists a subtopos $E''$ of $E$ such that $E''\neq \Top(∅)$ and
+$E'\cap E''=\Top(∅)$.
+
+\item[(i bis)] If $E'$ and $E''$ are two subtopoi of $E$ such that
+$E''$ is maximal in the set of subtopoi $E''_1$ such that
+$E'\cap E''_1=\Top(∅)$, then $E''$ is a complement of $E$. % source misprint: "complement of $E$", presumably for "of $E'$"
+\end{itemize}
+
+Show that even if $E$ is a finite topos (\hyperref[IV.exer9.1.12]{9.1.12}),
+these\pageoriginale conditions are not necessarily satisfied
+(\hyperref[IV.exer9.1.12]{9.1.12} g)). They are, however, if $E$ is of the
+form $\Top(X)$, $X$ a locally noetherian space. (Use
+\hyperref[IV.exer9.1.11]{9.1.11} b)).
+
+\item A subtopos $E'$ of $E$ is called \emph{complemented} if it
+admits a complement (compare \hyperref[IV.exer9.1.12]{9.1.12} c)). Prove
+that the set of complemented subtopoi is stable under finite Inf and
+$\Sup$, and under complementation, and that the latter
+transforms Inf into $\Sup$, $\Sup$ into Inf.
+
+\item State the duals of the observations a), b), c) (which were in
+fact trivial general statements about an abstract ordered set
+$\Sigma$; note that the hypothesis made on $\Sigma$ is in fact
+self-dual).
+\end{enumerate}
+\end{enonce*}
+
+\setcounter{subsubsection}{13}
+\subsubsection{}\etiquette[9.1.14]{IV.subsubsec9.1.14}
+\emph{Open questions}\nde{Positive answers to questions a) and d) have been given
+in [17].}. Let $E$ be a topos.
+
+\begin{itemize}
+\item[a)] In the set of subtopoi of $E$, is the Inf of two
+elements distributive with respect to finite $\Sup$?
+
+\item[b)] Let $E'$, $E''$ be two subtopoi of $E$ such that $E=E'\vee
+E''$. Is it then true that every point of $E$ is isomorphic to
+the image of a point of $E'$ or of a point of $E''$?
+
+Note that if the answer to b) is affirmative for $E$ and all
+its subtopoi, then the answer to a) is affirmative at least for
+the case of subtopoi having enough points (hence for all
+the subtopoi, if $E$ is locally noetherian % source misprint: the parenthesis opened before "hence" is never closed
+(\hyperref[IV.exer9.1.11]{9.1.11} b)). The answer to a) (and, a fortiori, to b)),
+is not known, however, for all noetherian topoi.
+However the answer to a) and b) is affirmative if $E$ is of the
+form $\Top(X)$, $X$ is a locally noetherian space
+(\hyperref[IV.exer9.1.11]{9.1.11}), or if $E$ is a finite topos
+(\hyperref[IV.exer9.1.12]{9.1.12}).
+
+Note that a) can be reformulated in the following form
+(applied to all the subtopoi $F$ of $E$):
+
+\item[$\rm a'$)] If $E'$ and $E''$ are two subtopoi of a topos $F$,
+such that the canonical morphism (\cf \hyperref[IV.exer8.7]{8.7} b))
+\begin{equation*}
+E'\amalg E''\longrightarrow F\tag{9.1.14.1}
+\end{equation*}\etiquette[9.1.14.1]{IV.eq9.1.14.1}
+is conservative (which also means $E=E'\vee E''$ % source misprint: the parenthesis opened before "which" is never closed; $E=E'\vee E''$ presumably for $F=E'\vee E''$
+(\hyperref[IV.exer9.1.7.2]{9.1.7.2} e)), then the same holds for the morphism
+deduced by 2-base change $F_1\hookrightarrow
+F$,\pageoriginale where $F_1$ is a subtopos of $F$.
+
+One has an analogous reformulation $\rm b'$) of b), by taking a
+base change $F_1\rightarrow F$ by a \emph{punctual} topos
+$F_1$ (\hyperref[IV.subsec2.2]{2.2}). One therefore sees that an affirmative answer
+to a), b) would result from an affirmative answer to the following
+question (where one takes for $F$ any subtopos of $E$):
+
+\item[c)] If $E'$ and $E''$ are two subtopoi of the topos $F$, whose
+$\Sup$ is $F$, \ie such that the morphism of topoi \eqhyperref[IV.eq9.1.14.1]{9.1.14.1} is
+conservative, is this morphism then even \emph{universally
+conservative}, \ie does it remain conservative after every 2-base
+change $F_1\rightarrow F$?
+
+This statement makes sense, thanks to the result of \textsc{Deligne} (see [16] proposition 4.47)
+asserting the existence of 2-fibered products of topoi. See however
+example \hyperref[IV.exer9.1.7.2]{9.1.7.2} d).
+
+On the other hand, one sees by \hyperref[IV.exer9.1.11]{9.1.11} h) that an affirmative
+answer to b) would furnish, in the locally noetherian case, an
+affirmative answer to the following question:
+
+\item[d)] In the ordered set $\Sigma$ of subtopoi of $E$, is the
+$Inf$ of two elements distributive with respect to
+\emph{arbitrary} $\Sup$ (not necessarily finite)?
+
+This also means that $\Sigma$ can be interpreted as the ordered set
+of ``closed subtopoi'' of a suitable topos
+$E_{\cons'}$ (namely $\Sigma^{0^{\sim}}$, where the opposite ordered set
+$\Sigma^0$ of $\Sigma$, considered as a
+category, is
+endowed with its canonical topology, \cf \hyperref[IV.exer7.8]{7.8} b)), which is
+generated by the subobjects of the final object, hence is very close
+to an ordinary topological space. It would remain to study this topos
+$E_{\cons'}$, taking inspiration from the examples \hyperref[IV.exer9.1.11]{9.1.11} g) and
+\hyperref[IV.exer9.1.12]{9.1.12} d), and in particular to determine whether it is
+noetherian if $E$ is, which amounts to the following question for
+the subtopoi $F$ of $E$, which makes sense independently of d):
+
+\item[e)] Let $F$ be a noetherian topos, $(E_i)_{i\in I}$ a family
+of subtopoi of $E$ whose intersection is $\Top(∅)$. Then % source misprint: "sous-topos de $E$", presumably for "of $F$"
+does there exist a finite subfamily having the same property?
+
+In a rather different order of ideas, let us also recall the
+question\pageoriginale raised in (\hyperref[IV.exer9.1.6]{9.1.6} e)), which
+would deserve to be clarified.
+\end{itemize}
+
+\subsection{Case of open subtopoi}\etiquette[9.2]{IV.subsec9.2}
+
+\subsubsection{}\etiquette[9.2.1]{IV.subsubsec9.2.1}
+
+Let $U$ be an open of a topos $E$, \ie a subobject of the final
+object $e$ of $E$ (\hyperref[IV.def8.3]{8.3}). Consider the localization
+morphism (\hyperref[IV.subsec5.2]{5.2})
+\begin{equation*}
+j:E_{/U}\longrightarrow E{\quoi}.\tag{9.2.2}
+\end{equation*}\etiquette[9.2.2]{IV.eq9.2.2}
+Since $U\rightarrow e$ is here a monomorphism, the functor $j_{!}$
+(which is interpreted as the forgetful functor) is fully faithful,
+hence its biadjoint $j_\ast$ is so as well (\hyperrefext[I][I.rem5.7]{5.7}). In other
+words, \emph{the localization morphism $j$ $(9.2.2)$ associated with
+an open $U$ of the topos $E$ is an embedding of topoi}
+(\hyperref[IV.def9.1.1]{9.1.1} a)).
+
+An embedding of topoi $F\rightarrow E$ is called an
+\emph{open embedding} if it is isomorphic to the embedding of topoi
+defined by an open $U$ of $E$. A subtopos $E'$
+(\hyperref[IV.def9.1.1]{9.1.1} b)) of $E$ is called an \emph{open subtopos}
+if it is defined by means of an open of $E$, \ie if the canonical
+inclusion morphism $E'\rightarrow E$ is an open embedding. Note
+that the open $U$ of $E$ associated with an open embedding of
+topoi $j:E'\rightarrow E$ is determined uniquely as
+equal to the subobject $j_{!}(e')$ of $e$, where $e'$ denotes the final object
+of $E'$. Consequently, one finds a one-to-one correspondence between
+opens $U$ of $E$ and open subtopoi of $E$.
+
+\begin{enonce*}[remark]{Remark 9.2.3}\etiquette[9.2.3]{IV.rem9.2.3}
+In accordance with the preceding definitions, the
+open subtopos of
+$E$ associated with the open $U$ of $E$ is the strictly full
+subcategory of $E$, essential image of the direct image functor
+$$
+j_{\ast}:E_{/U}\longrightarrow E
+$$
+One should take care not to confuse this subcategory of $E$ with the
+strictly full subcategory, essential image of $j_{!}$,
+formed of the objects $X$ of $E$ such that the structure morphism
+$X\rightarrow e$ factors through $U$. It is clear, however, that
+these two subcategories determine each other, and that they
+are canonically equivalent. That is why certain authors have
+been tempted to call (or even have called) ``open subtopos
+defined by $U$'' the strictly full subcategory, essential
+image of $j_{!}$, whose description in terms of $U$
+is simpler than that\pageoriginale of the essential image of
+$j_{\ast}$. This terminology presents no drawback as long
+as one does not propose to study other kinds of subtopoi than
+open subtopoi. As this is not our case, we shall not
+follow here the above-mentioned authors.
+
+For the convenience of the reader, we shall summarize the most
+important special properties of open embeddings:
+\end{enonce*}
+
+\begin{enonce*}{Proposition 9.2.4}\etiquette[9.2.4]{IV.prop9.2.4}
+Let
+$$
+j:\mathcal{U}\longrightarrow E
+$$
+be an open embedding of topoi $(\hyperref[IV.subsubsec9.2.1]{9.2.1})$. Then the
+functor $j_{!}$ left adjoint to $j^{\ast}$ exists, so that
+one has a sequence of three adjoint functors
+\[
+\xymatrix@R=.35cm@C=.5cm{
+           & j_!,\quad j^{\ast}, \quad j_{\ast} : &\\
+&&\\
+\mathcal{U} \ar @<-16pt>[rr]^{j_{\ast}} \ar
+           @<14pt>[rr]^{j_{!}}&            &\ar @<1pt>[ll]_{j^{\ast}} E
+}
+\]
+
+Moreover:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item The functor $j_{!}$ and the functor $j_{\ast}$ are fully
+faithful.
+
+\item The functor $j_{!}$ commutes with fibered products, with products
+indexed by small sets $I\neq \phi$, and with projective
+limits relative to small cofiltered index categories
+(\hyperrefext[I][I.def2.7]{2.7}).
+
+\item For every object $X$ of $E$, the adjunction morphism
+$$
+j_{!}j^{\ast}(X)\longrightarrow X
+$$
+is a monomorphism.
+\end{enumerate}
+\end{enonce*}
+
+\noindent \emph{Proof}. One may assume that $j$ is the
+localization morphism defined by an open $U$ of $E$. Then a)
+is recalled only for the record, b) comes from the interpretation of $j_{!}$
+as a forgetful functor and from the fact that $U\rightarrow e$ is a
+monomorphism. Finally c) is immediate on noting that the morphism
+considered is nothing other than the morphism deduced from the inclusion
+$U\rightarrow e$ by the base change $X\rightarrow e$, taking
+into account that under base change a monomorphism is transformed into a
+monomorphism.
+
+\begin{enonce*}[remark]{Remark 9.2.4.1}\etiquette[9.2.4.1]{IV.rem9.2.4.1}
+One can find embeddings of topoi $j:E'\rightarrow E$ such
+that $j_{!}$ exists, but such that $j_{!}$ does not commute with products of
+two objects, nor with cofiltered projective limits (exercise
+\hyperref[IV.exer9.5.9]{9.5.9} c)).
+\end{enonce*}
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[9.2.5]{IV.subsubsec9.2.5}
+Let\pageoriginale now
+$$
+g:E'\longrightarrow E
+$$
+be an arbitrary morphism of topoi, and let $U'=g^{\ast}(U)$ be the inverse
+image of the open $U$ of $E$. One has seen in \hyperref[IV.prop5.11]{5.11} that
+the diagram of topoi
+\[
+\xymatrix@C=2cm@R=1.5cm{
+E'/_{U'} \ar[d]_{g_U} \ar[r]^{j'}& E' \ar[d]^{g}\\
+E/_{U}  \ar[r]^{j} & E }
+\]
+is 2-cartesian. One concludes in particular that the inverse image
+by $g$ of an open subtopos of $E$ (\cf \hyperref[IV.exer9.1.6]{9.1.6} d))
+is an open subtopos of $E'$, or, what amounts to the same, that the
+notion of open embedding of topoi (\hyperref[IV.subsubsec9.2.1]{9.2.1}) is
+stable under 2-base changes in the 2-category of
+$𝒰$-topoi (elements of a given universe~$𝒱$).
+
+Note also that for the morphism of topoi $g:E'\rightarrow E$
+to factor, up to isomorphism, through $j:E_{/U}\rightarrow E$, it
+is evidently necessary and sufficient that $j':E'_{/U'}\rightarrow E'$ be
+an equivalence of categories, which again means that
+the inclusion $U'\hookrightarrow e'$ (= final object of $E'$) is an
+isomorphism. This therefore makes \hyperref[IV.prop9.1.4]{9.1.4} more precise, by characterizing
+in a simple way the essential image of the functor considered in
+\loccit
+
+\subsubsection{}\etiquette[9.2.6]{IV.subsubsec9.2.6}
+Let us apply \hyperref[IV.subsubsec9.2.5]{9.2.5} to the case where $E'$ is of the form
+$E_{/V}$, where $V$ is a second open of $E$, $g$ being the
+localization morphism. Then $U'=U\cap V$, and one finds that the
+2-cartesian product of $E_{/U}$ and $E_{/V}$ over $E$ is identified with
+$E_{/U\cap V}$. One concludes from this \emph{that a finite intersection of
+open subtopoi of $E$ is an open subtopos of $E$}, more
+precisely that the map (9.2.6.1)
+$$
+U\longmapsto \text{ subtopos of $E$ defined by $U$}
+$$
+commutes with finite intersections.
+
+\begin{enonce*}[remark]{Exercise 9.2.7}\etiquette[9.2.7]{IV.exer9.2.7}
+Prove that the map (9.2.6.1) also commutes with \emph{arbitrary}
+$\Sup$. (Use \hyperref[IV.exer9.1.7.2]{9.1.7.2} e)).
+\end{enonce*}

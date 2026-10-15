@@ -1,0 +1,526 @@
+\subsection{The topos $\widehat{C}$ for a variable category $C$}\etiquette[4.6]{IV.subsec4.6}
+
+\subsubsection{}\etiquette[4.6.1]{IV.subsubsec4.6.1}
+Let
+$$
+f:C\longrightarrow C'
+$$
+be a functor from a category $C\in 𝒰$ to another one $C'$,
+whence a functor
+$$
+f^{\ast}:\widehat{C}'\longrightarrow \widehat{C}\quav
+f^{\ast}(F)=F\circ f{\quoi}.
+$$
+It is trivial that this functor commutes with projective limits and
+with inductive limits; a fortiori it can be regarded
+as the inverse image functor for a morphism of topoi
+$$
+\widehat{f}\mbox{ or } f:\widehat{C}\rightarrow \widehat{C}'{\quoi}.
+$$
+The corresponding direct image functor
+$$
+f_{\ast}:\widehat{C}\longrightarrow \widehat{C}'
+$$
+is none other than the functor also denoted $f_{\ast}$ in I 5.1.
+Moreover (as was to be expected from the fact that $f^{\ast}$ also
+commutes with arbitrary $\varprojlim$) $f^{\ast}$ also admits a
+left adjoint
+$$
+f_{!}:C\longrightarrow C'{\quoi}, % source misprint: C, C' for \widehat{C}, \widehat{C}' (f_! is a functor between the presheaf categories)
+$$
+(which was also denoted $f_{!}$ in \hyperrefext[I][I.prop5.1]{5.1}). One therefore obtains
+a sequence of three adjoint functors
+$$
+f_{!}, f^{\ast}, f_{\ast}{\quoi},
+$$
+the first one being moreover an extension of $f:C\rightarrow C'$
+to the categories of presheaves (for the usual embedding of $C$,
+$C'$ into the categories $\widehat{C}$, $\widehat{C}'$). One should
+take care that the functor $f_{!}$ is not in general left
+exact, nor $f_{\ast}$ right exact, which therefore removes any
+ambiguity about the direction\pageoriginale of the variance of the topos
+$\widehat{C}$ associated with the variable category $C$: this topos is a
+\emph{covariant} functor in $C$, with the usual reservation
+coming from the transitivity isomorphisms (\cf
+\hyperref[IV.subsubsec4.1.1]{4.1.1}). When the set of objects of $C$ and of
+$C'$ is reduced to one element, so that $C$ and $C'$ are identified
+with monoids $G$, $G'$, the corresponding topoi are the classifying
+topoi $B_{G^{\circ}}$ and $B_{{G'}^{\circ}}$, and one recovers
+the variance of these for variable $G$, already encountered from other
+points of view in \hyperref[IV.subsubsec4.1.2]{4.1.2} and \hyperref[IV.subsec4.5]{4.5}
+(where the restriction to groups instead of monoids was in no way
+essential).
+
+\subsubsection{}\etiquette[4.6.2]{IV.subsubsec4.6.2}
+One can make precise the 2-functorial dependence of the topos
+$\widehat{C}$ on $C$, by introducing for two
+categories $C$, $C'\in 𝒰$ a canonical functor
+\begin{equation*}
+\Hhom(C,C')\longrightarrow
+\Hhomtop(\widehat{C},\widehat{C}'){\quoi}.\tag{4.6.2.1}
+\end{equation*}\etiquette[4.6.2.1]{IV.eq4.6.2.1}
+It remains to define this functor on arrows, and for this
+one notes that $f\mapsto f^{\ast}$ makes it possible to identify (up to
+equivalence of categories) the right-hand side with a
+full subcategory of $\Hhom(\widehat{C}',
+\widehat{C})^{\circ}$ (3.2.1). Now if $f$, $g:C\rightarrow C'$ are
+two functors, every morphism $u:f\rightarrow g$ of functors
+defines a morphism $f\circ g\rightarrow F\circ f$ of functors % source misprint: f\circ g for F\circ g
+in $F\in \ob \widehat{C}'$ ($F$ being a \emph{contra}variant functor),
+which is therefore a morphism $g^{\ast}\rightarrow f^{\ast}$ and
+consequently defines a morphism $\widehat{f}\rightarrow
+\widehat{g}$ as announced.
+
+When $C$ is the punctual category, $\widehat{C}$ is the
+punctual topos (\hyperref[IV.subsec2.2]{2.2}) denoted $P$, and \eqhyperref[IV.eq4.6.2.1]{4.6.2.1}
+is interpreted as a natural functor
+\begin{equation*}
+C'\longrightarrow \Hhomtop(P,\widehat{C}') \mathop{=}^{\dfn}
+\Ppoints(\widehat{C}')\tag{4.6.2.2}
+\end{equation*}\etiquette[4.6.2.2]{IV.eq4.6.2.2}
+from $C'$ into the ``\emph{category of points}'' of
+$\widehat{C}'$, which will be studied in 6. This\pageoriginale
+functor is not necessarily an equivalence of
+categories (7.3.3); a fortiori \eqhyperref[IV.eq4.6.2.1]{4.6.2.1} is not
+necessarily an equivalence of categories.
+
+On the other hand, the functor \eqhyperref[IV.eq4.6.2.1]{4.6.2.1} is always
+\emph{fully faithful.} To see this, let us note that if $f$,
+$g:E\rightarrow E'$ are two morphisms of topoi such that $f_{!}$
+and $g_{!}$ are defined (\hyperref[IV.subsubsec3.1.3]{3.1.3}), it follows
+from the theory of adjoint functors that one has canonical
+isomorphisms
+$$
+\Hom(f_{!},g_{!})\simeq \Hom(g^{\ast}, f^{\ast})\simeq
+\Hom(f_{\ast}, g_{\ast}) \mathop{=}^{\dfn} \Hom(f,g){\quoi}.
+$$
+Applying this to functors of the form $\widehat{f}$,
+$\widehat{g}$ associated with $f$, $g:C\rightarrow C'$, one finds the
+announced result, taking into account that the natural extension
+map $\Hom(f,g)\rightarrow \Hom(f_{!},g_{!})$ is bijective
+(I 7.8).
+
+\subsubsection{}\etiquette[4.6.3]{IV.subsubsec4.6.3}
+One may ask when the functor \eqhyperref[IV.eq4.6.2.1]{4.6.2.1} is an
+equivalence of categories, \ie when it is essentially
+surjective, which is a special case of the question of
+determining all morphisms of topoi $\widehat{C}\rightarrow
+\widehat{C}'$. More generally, if $C$ is a category
+$\in 𝒰$ and $E$ a topos, one may set out to determine
+the morphisms of topoi
+$$
+f:\widehat{C}\longrightarrow E{\quoi}.
+$$
+The category of these morphisms is equivalent to the
+opposite category of that of the functors $f^{\ast}:E\rightarrow
+\widehat{C}$ commuting with arbitrary inductive limits and with
+finite projective limits. Interpreting the functors
+$E\rightarrow \widehat{C}$ as functors $E\times
+C^{\circ}\rightarrow (𝒰\text{-}\Ens)=(\Ens)$, or again
+as functors $F:C^{\circ}\rightarrow \Hhom(E, (\Ens))$, the
+exactness property under consideration is expressed by the condition
+that for every object $X$ of $C$, the functor $F(X):E\rightarrow
+(\Ens)$ commutes with arbitrary inductive limits and with finite
+projective limits (or, as we shall say in 6, $F(X)$ is a ``\emph{fiber\pageoriginale functor}'' on $E$). It amounts to the
+same to say that $F(X)$ is the inverse image functor for a
+morphism of topoi $P\rightarrow E$, so that one finally finds
+a canonical equivalence of categories
+\begin{equation*}
+\Hhomtop(\widehat{C}, E) \xrightarrow{\approx} \Hhom(C,
+\Ppoints(E)){\quoi},\tag{4.6.3.1}
+\end{equation*}\etiquette[4.6.3.1]{IV.eq4.6.3.1}
+where for brevity one denotes by
+$$
+\Ppoints(E)=\Hhomtop(P,E)
+$$
+the category of points of the topos $E$.
+
+When $E$ is of the form $\widehat{C}'$, one sees at once
+from the definitions that the composite of \eqhyperref[IV.eq4.6.2.1]{4.6.2.1} and of
+the preceding equivalence \eqhyperref[IV.eq4.6.3.1]{4.6.3.1} is the functor
+\begin{equation*}
+\Hhom(C,C')\longrightarrow
+\Hhom(C,\Ppoints(\widehat{C}'))\tag{4.6.3.2}
+\end{equation*}\etiquette[4.6.3.2]{IV.eq4.6.3.2}
+defined by $F\mapsto i\circ F$, where $i:C'\rightarrow
+\Ppoints(\widehat{C}')$ is the canonical embedding \eqhyperref[IV.eq4.6.2.2]{4.6.2.2}.
+It follows at once that \emph{for} \eqhyperref[IV.eq4.6.2.1]{4.6.2.1}
+         \emph{to be an equivalence, it is necessary and sufficient that $C$
+         be empty or that} \eqhyperref[IV.eq4.6.2.2]{4.6.2.2} \emph{be essentially
+         surjective} (hence an equivalence of categories). This
+         last condition on $C'$ is satisfied in certain
+         interesting cases, and notably when $C'$ is the
+         category with a single object defined by a group $G$
+         (\hyperref[IV.subsubsec7.2.5]{7.2.5}).
+
+
+\begin{enonce*}[remark]{Remark 4.6.4}\etiquette[4.6.4]{IV.rem4.6.4}\nde{For
+a recent point of view on the notion of homotopy type of topoi, see
+[15] $\S$ 7.1.6.}
+The fact of having associated a topos $\widehat{C}$ with an
+arbitrary category $C$ suggests that a category $C$ admits invariants of
+a topological nature (cohomology groups, homotopy groups, \etc), just
+like a topos. The cohomology groups of $\widehat{C}$ with
+coefficients in an abelian group object $F$ (in the general sense
+studied in V) are none other than the values of the derived
+functors $\varprojlim^{(n)}$ of the functor $\varprojlim$, already
+familiar\pageoriginale to topologists. J. L. Verdier and
+(independently) D. G. Quillen have verified that when one restricts
+oneself to constant coefficients, or more generally to locally
+constant ones, these cohomology groups are identified with the
+cohomology groups of the semi-simplicial set $\Nerf(C)$ canonically
+associated with $C$ [5, ${\rm n^{\circ}}$ 212, prop. 4.1] and that moreover,
+up to isomorphism in the ``homotopy category'' of [2], every
+semi-simplicial set can be obtained by means of a category
+$C$. Granting a suitable notion of homotopy type for
+topoi, which we do not make precise here, one can say that the
+semi-simplicial homotopy types of topologists are none other than
+the homotopy types of the topoi of the special form $\widehat{C}$,
+more generally of the topoi $E$ in which every object admits a
+covering that refines all the others (\hyperref[IV.subsec2.6]{2.6})
+\footnote[1]{and, more generally still, of the topoi that are ``locally $\infty$ - connected'' in an obvious sense that we
+leave it to the reader to make precise.}. In the absence of this
+condition on $E$, one can at best express its homotopy
+type by a suitable \emph{projective system} of semi-simplicial
+sets [1].
+\end{enonce*}
+
+\subsection{The topos $C^{\sim}$ for a variable site $C$
+(cocontinuous functors)}\etiquette[4.7]{IV.subsec4.7}
+
+Let
+$$
+f:C\longrightarrow C'
+$$
+be a cocontinuous functor (\hyperrefext[III][III.def2.1]{2.1}) between sites $\in
+𝒰$, \ie a functor such that the functor $\widehat{f}_{\ast}$
+from $\widehat{C}$ to $\widehat{C}'$
+(\hyperref[IV.subsubsec4.6.1]{4.6.1}) maps $C^{\sim}$ into
+$C'^{\sim}$, that is to say induces a functor
+\begin{equation*}
+\widetilde{f}_{\ast}:\widetilde{C}\longrightarrow
+{C'}^{\widetilde{\phantom{,}}}\tag{4.7.1}
+\end{equation*}\etiquette[4.7.1]{IV.eq4.7.1}
+making commutative the diagram of functors
+\[\vcenter{
+\xymatrix@C=2.5cm@R=1.25cm{ C^{\widetilde{\phantom{a}}}
+\ar[r]^{\widetilde{f}_{\ast}} \ar[d]_{i_{\ast}}&
+C'^{\widetilde{\phantom{a}}} \ar[d]^{i_{\ast}'}\\
+\widehat{C}  \ar[r]^{\widehat{f}_{\ast}}       & \widehat{C}'\quad,
+}}\leqno{(4.7.2)}
+\]\etiquette[4.7.2]{IV.eq4.7.2}
+where\pageoriginale $i_{\ast}$, $i_{\ast}'$ are the inclusion functors. One then saw
+(\hyperrefext[III][III.prop2.3]{2.3}) that the functor $\widetilde{f}_{\ast}$
+admits a left adjoint $\widetilde{f}^{\ast}$, and that the
+latter is left exact. In other words,
+$\widetilde{f}_{\ast}$ is the direct image functor associated with
+a morphism of topoi
+$$
+\widetilde{f}\mbox{ or } f:C^{\sim}\longrightarrow
+{C'}^{\widetilde{\phantom{,}}}{\quoi},
+$$
+the corresponding inverse image functor being of course
+$\widetilde{f}^{\ast}$. Taking the left adjoints of the
+functors involved, the commutative diagram \eqhyperref[IV.eq4.7.2]{4.7.2} moreover
+gives a diagram commutative up to isomorphism
+\[\vcenter{
+\xymatrix@C=2.5cm@R=1.5cm{
+C^{\widetilde{\phantom{a}}} &  C'^{\widetilde{\phantom{a}}} \ar[l]_{\widetilde{f}^{\ast}}\\
+\widehat{C}  \ar[u]^{\underline{a}}  & \widehat{C}'
+\ar[l]_{\widehat{f}^{\ast}}\ar[u]_{\underline{a}'}\quad,
+}}\leqno{(4.7.3)}
+\]\etiquette[4.7.3]{IV.eq4.7.3}
+where $\underline{a}$ and $\underline{a}'$ are the ``associated
+sheaf'' functors, a diagram which at once gives back the formula
+(\hyperrefext[III][III.prop2.3]{2.3})
+$$
+\widetilde{f}^{\ast}=\underline{a}\widehat{f}^{\ast} i'{\quoi}. % source misprint: i' is the inclusion denoted i_{\ast}' in the corrected (4.7.2)
+$$
+
+The transitivity property for the morphisms of topoi
+$\widehat{f}:\widehat{C}\rightarrow \widehat{C}'$ implies the same
+property for the morphisms of topoi
+$\widetilde{f}:C^{\widetilde{\phantom{,}}}\rightarrow
+{C'}^{\widetilde{\phantom{,}}}$ associated with cocontinuous
+functors, so that one can say that \emph{the topos
+$C^{\widetilde{\phantom{,}}}$ varies functorially in $C$} in a
+\emph{covariant} way, when one takes as ``morphisms'' of
+sites the cocontinuous functors.
+
+In\pageoriginale all the cases encountered so far, the
+cocontinuous functor $f$ used is also continuous,
+that is to say (\hyperrefext[III][III.def1.1]{1.1}) ``extends'' to a
+functor
+$$
+\widetilde{f}_{!}:C^{\widetilde{\phantom{,}}}\longrightarrow
+{C'}^{\widetilde{\phantom{,}}}
+$$
+commuting with inductive limits, and which is left adjoint to
+$\widetilde{f}^{\ast}$, so that one has a sequence of three
+adjoint functors
+$$
+\widetilde{f}_{!}, \widetilde{f}^{\ast},
+\widetilde{f}_{\ast}{\quoi}.
+$$
+One should take care that the functor $\widetilde{f}_{!}$ is not in
+general left exact, nor $\widetilde{f}_{\ast}$ right exact, which
+removes any ambiguity about the direction of the variance of the topos
+$C^{\widetilde{\phantom{,}}}$, for $C$ varying by functors
+of which one assumes only that they are cocontinuous, or even continuous
+and cocontinuous.
+
+\begin{enonce*}[remark]{Remark 4.7.4}\etiquette[4.7.4]{IV.rem4.7.4}
+Given a morphism of topoi
+$$
+F:E\longrightarrow E'{\quoi},
+$$
+for there to exist a functor $F_{!}$ left adjoint to
+$F^{\ast}$, it is necessary and sufficient that one can ``realize''
+(up to equivalence) $E$ and $E'$ in the form
+$C^{\widetilde{\phantom{,}}}$ and ${C'}^{\widetilde{\phantom{,}}}$,
+for two sites $C$, $C'\in 𝒰$, and that one can find a
+\emph{continuous and cocontinuous} functor $f:C\rightarrow C'$ such that $F$
+is identified with $\widetilde{f}$. This is evidently sufficient, and
+for the necessity, it suffices to take for $C$ and $C'$
+small full generating subcategories of $E$ and $E'$
+respectively, such that
+$$
+F_{!}(\ob C)\subset \ob C'{\quoi},
+$$
+endowed with the topologies induced by those of $E$ and of $E'$, and
+to take for $f$ the functor induced by $F_{!}$ (\cf
+\hyperref[IV.cor1.2.1]{1.2.1}). Let us recall (\hyperref[IV.rem1.8]{1.8}) that the existence of
+$F_{!}$ also means that $F^{\ast}$ commutes with projective
+limits, or,\pageoriginale what amounts here to the same since
+this functor is left exact, that it commutes with products.
+\end{enonce*}
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[4.7.5]{IV.subsubsec4.7.5}
+If one asks which morphisms of topoi $F:E\rightarrow
+E'$ can be realized by a cocontinuous (not
+necessarily continuous) functor of sites, one sees in the same way that the
+answer is the following: the set of objects $X$ of $E$ such that
+the functor $X'\mapsto \Hom(X,F^{\ast}(X'))$ from $E'$ to $(\Ens)$
+commutes with projective limits (or, what amounts to the same, with
+products) must be a \emph{generating family of $E$.}\nde{This statement does not seem
+correct: the condition expressed is equivalent to the fact that $F^{\ast}$ commutes with arbitrary products,
+or again that $F^{\ast}$ has a left adjoint $F_{!}$. For every site $C$, the identity
+functor $F=id : C \longrightarrow C$ is cocontinuous when the right-hand side
+is endowed with the trivial topology. The functor $F^{\ast} : \hat{C} \longrightarrow \widetilde{C}$
+is then the associated sheaf functor, and does not in general commute with arbitrary products.}
+
+\subsection{The morphism of topoi $\widetilde{C}\rightarrow
+\widehat{C}$ for a site $C$}\etiquette[4.8]{IV.subsec4.8}
+
+Let $C$ be a small site, with which are therefore associated the two topoi
+$C^{\widetilde{\phantom{,}}}$ and $\widehat{C}$ (the second not
+depending on the topology put on $C$). One has defined in II
+3.4 the ``associated sheaf'' functor
+$$
+\underline{a}:\widehat{C}\longrightarrow
+C^{\widetilde{\phantom{,}}}{\quoi},
+$$
+and established that it is left exact and commutes with inductive
+limits. It is therefore the inverse image functor associated with a
+morphism of topoi
+$$
+p:\widetilde{C}\longrightarrow \widehat{C},\;
+p^{\ast}=\underline{a}{\quoi},
+$$
+the corresponding direct image functor being the canonical
+inclusion
+$$
+i=p_{\ast}:C^{\widetilde{\phantom{,}}}\longrightarrow
+\widehat{C}{\quoi}.
+$$
+It is well known that this last functor is not in general right
+exact (its derived functors on the abelian objects give
+rise to the cohomology presheaves $\Xx^n(F)$ of V 2), and that
+$\underline{a}$ does not in general commute with arbitrary $\varprojlim$,
+which removes any ambiguity about the direction of the ``natural'' morphism of topoi between $\widehat{C}$ and
+$C^{\widetilde{\phantom{,}}}$.
+
+When one has a cocontinuous functor
+$$
+f:C\longrightarrow C'
+$$
+of\pageoriginale sites, one deduces from it a diagram of morphisms of
+topoi
+\[
+\xymatrix@C=2.25cm@R=1.25cm{ C^{\widetilde{\phantom{a}}} \ar[d]_{p_{\ast}}
+\ar[r]^{\widetilde{f}} &
+C'^{\widetilde{\phantom{a}}} \ar[d]^{p'_{\ast}}\\
+\widehat{C} \ar[r]^{\widehat{f}}&  \widehat{C}' }
+\]
+which is commutative up to canonical isomorphism: this is indeed
+what the commutativity of the diagram of functors
+\eqhyperref[IV.eq4.7.2]{4.7.2} expresses. One can therefore say that the morphism of topoi
+$p:C^{\widetilde{\phantom{,}}}\rightarrow \widehat{C}$ is
+functorial in $C$, when one varies $C$ by
+\emph{cocontinuous} functors between sites.
+
+\subsection{Effect of a continuous functor of sites. Morphisms of sites}\etiquette[4.9]{IV.subsec4.9}
+
+\subsubsection{}\etiquette[4.9.1]{IV.subsubsec4.9.1}
+If
+$$
+f:C\longrightarrow C'
+$$
+is a continuous functor from $C$ to $C'$. \ie such that the functor
+$\widehat{f}^{\ast}:\widehat{C}'\rightarrow \widehat{C}$ maps
+${C'}^{\widetilde{\phantom{,}}}$ into $C^{\widetilde{\phantom{,}}}$,
+hence induces a functor
+$$
+f_s:{C'}^{\widetilde{\phantom{,}}}\longrightarrow
+C^{\widetilde{\phantom{,}}}{\quoi},
+$$
+one has seen (\hyperrefext[III][III.prop1.2]{1.2}) that the latter admits a left
+adjoint
+$$
+f^s:C^{\widetilde{\phantom{,}}}\longrightarrow
+{C'}^{\widetilde{\phantom{,}}}{\quoi},
+$$
+which moreover ``extends'' $f$ in an obvious sense. One should
+take care that in general $f^s$ is not left exact (even
+if $f$ is moreover cocontinuous), nor does $f_s$ commute with inductive
+limits, so that the datum of $f$ does not make it possible, without
+further hypothesis, to describe a morphism of topoi in one direction
+or the other between $C^{\widetilde{\phantom{,}}}$ and
+${C'}^{\widetilde{\phantom{,}}}$. The case where $f$ is cocontinuous, \ie
+where $f_s$ commutes with inductive limits and can\pageoriginale therefore
+be regarded as an inverse image functor for a morphism
+of topoi $\widetilde{f}:C^{\widetilde{\phantom{,}}}\rightarrow
+{C'}^{\widetilde{\phantom{,}}}$, was examined in
+\hyperref[IV.subsec4.7]{4.7}. We are going to examine the case where the functor
+$f^s$ is left exact, hence can be regarded as an
+inverse image functor for a morphism of topoi \emph{in the opposite
+direction}:
+\begin{equation*}
+\Top(f)=g:{C'}^{\sim}\longrightarrow C^{\sim}{\quoi}. \tag{4.9.1.1}
+\end{equation*}\etiquette[4.9.1.1]{IV.eq4.9.1.1}
+One should note that \emph{one has taken care not to denote this
+morphism by the letter $\widetilde{f}$ or $f$, to avoid
+confusions with the situation of $\hyperref[IV.subsec4.7]{4.7}$, following in
+this the general recommendations of
+$\hyperref[IV.subsubsec3.1.3]{3.1.3}$.} One sometimes says that the functor
+$f:C\rightarrow C'$ is a \emph{morphism of sites from $C'$ to
+$C$} (beware, \emph{not from $C$ to $C'$}) if it is continuous and if
+the functor $f^s$ is left exact, in other words if there
+exists a morphism of topoi \eqhyperref[IV.eq4.9.1.1]{4.9.1.1} such that the corresponding
+inverse image functor
+$$
+g^{\ast}:C^{\widetilde{\phantom{,}}}\longrightarrow
+{C'}^{\widetilde{\phantom{,}}}
+$$
+\emph{extends} the functor $f$, \ie makes commutative up to
+isomorphism the diagram of functors
+\[
+\xymatrix@C=2cm@R=1.5cm{
+C \ar[d]_{\epsilon} \ar[r]^{f}& C' \ar[d]^{{\epsilon}'}\\
+C^{\widetilde{\phantom{a}}} \ar[r]^{g^{\ast}} &
+C'^{\widetilde{\phantom{a}}} &, }
+\]
+where $\epsilon$, $\epsilon'$ are the canonical functors of II
+4.4.0.
+
+\subsubsection{}\etiquette[4.9.2]{IV.subsubsec4.9.2}
+In practice, one recognizes that a continuous functor $f:C\rightarrow
+C'$ is a morphism of sites from $C'$ to $C$ by the fact that in
+$C$ finite projective limits are representable, and that $f$
+commutes with them (\hyperrefext[III][III.prop1.3]{1.3} 5)). Granting\pageoriginale the condition
+indicated on $C$ (almost always satisfied in practice), and
+assuming moreover that the topology of $C'$ is coarser than the
+canonical topology (almost always satisfied as well), the
+preceding sufficient condition ($f$ left exact) for $f$
+to be a morphism of sites from $C'$ to $C$ is moreover also
+necessary.
+
+\subsubsection{}\etiquette[4.9.3]{IV.subsubsec4.9.3}
+In the spirit of what precedes, if $C$ and $C'$ are two
+$𝒰$-sites, it is appropriate to define the category of
+morphisms of sites $\Mmorsite(C',C)$ from $C$ to $C'$ as the % source misprint: "from C to C'" (de C dans C') for "from C' to C", cf. 4.9.1
+full subcategory of the \emph{opposite category
+$\Hhom(C,C')^{\circ}$} of the category of functors from $C$ to
+$C'$, formed by the functors which are willing to be morphisms
+of sites (from $C'$ to $C$). In this way, one obtains a
+canonical functor (defined up to unique isomorphism)
+$$
+\Mmorsite(C',C)\longrightarrow
+\Hhomtop({C'}^{\widetilde{\phantom{,}}},
+C^{\widetilde{\phantom{,}}}){\quoi}.
+$$
+
+\begin{enonce*}{Proposition 4.9.4}\etiquette[4.9.4]{IV.prop4.9.4}
+Let $E$ be a $𝒰$-topos, $C$ a $𝒰$-site; then the
+functor $f\mapsto f^{\ast}| C=f^{\ast}\circ \epsilon_{C}$,
+associating with every morphism of topoi $f:E\rightarrow
+C^{\widetilde{\phantom{,}}}$ the ``restriction'' to $C$ of the
+associated inverse image functor
+$f^{\ast}:C^{\widetilde{\phantom{,}}}\rightarrow E$, induces an
+equivalence of categories
+$$
+\Hhomtop(E,C^{\widetilde{\phantom{,}}})\xrightarrow{\approx}\Mmorsite(E,C)(\hookrightarrow
+\Hhom(C,E)^{\circ}){\quoi}.
+$$
+When finite $\varprojlim$ are representable in $C$, the
+corresponding fully faithful functor
+$$
+\Hhomtop(E,C^{\widetilde{\phantom{,}}})\longrightarrow
+\Hhom(C,E)^{\circ}
+$$
+has as essential image the set of functors $g:C\rightarrow
+E$ which are left exact and continuous, or again which are left
+exact and transform\pageoriginale covering families into
+covering families.
+\end{enonce*}
+
+The last assertion follows from the first thanks to
+\hyperref[IV.subsubsec4.9.2]{4.9.2}. On the other hand, one deduces from
+\hyperrefext[III][III.prop1.2]{1.2} iv) and from IV \hyperref[IV.theo1.2]{1.2} iii) that the functor
+$G\rightarrow G\circ \epsilon$ induces an equivalence between the
+category of \emph{continuous} functors from
+$C^{\widetilde{\phantom{,}}}$ to $E$ and the category of
+\emph{continuous} functors from $C$ to $E$, a quasi-inverse functor
+being obtained by $g\rightarrow g^s$ in the notation of \loccit
+On the other hand, by the very definition, $g$ is a morphism of sites
+if and only if $g^s$ is the inverse image functor associated with
+a morphism of topoi $E\rightarrow C^{\widetilde{\phantom{,}}}$,
+whence the conclusion thanks to 3.2.1, the ``or again''
+coming from \hyperrefext[III][III.prop1.6]{1.6}.
+
+One will retain above all from \hyperref[IV.prop4.9.4]{4.9.4} that (when finite
+$\varprojlim$ are representable in $C$) ``it amounts to the same'' to give oneself a morphism of topoi $f:E\rightarrow
+C^{\widetilde{\phantom{,}}}$, or a functor $g:C\rightarrow E$ which
+is left exact and transforms covering families into covering
+families.
+
+\setcounter{subsubsection}{4}
+\subsubsection{}\etiquette[4.9.5]{IV.subsubsec4.9.5}
+Using the developments \hyperref[IV.subsubsec4.9.1]{4.9.1} and
+\hyperref[IV.subsubsec4.9.3]{4.9.3}, one sees as usual that for a variable
+$𝒰$-site $C$, via the notion of morphism of sites
+and of morphism of morphisms of sites which have just been made explicit, the
+topos $C^{\widetilde{\phantom{,}}}$ depends functorially (or
+more exactly, 2-functorially) on the site $C$. One will note that
+thanks to the terminology introduced,
+$C^{\widetilde{\phantom{,}}}$ depends in a \emph{covariant} way
+on the site $C$.
+
+\subsubsection{}\etiquette[4.9.6]{IV.subsubsec4.9.6}
+It is immediate that (contrary to what happens for the notion
+of cocontinuous functor, \cf \hyperref[IV.subsec4.7]{4.7} 4) \emph{every} % source misprint: "4.7 4" for 4.7.4
+morphism of topoi $F:E\rightarrow E'$ can be realized by means
+of a morphism of sites $f:C\rightarrow C'$ (\ie of a continuous functor
+$f:C'\rightarrow C$ such that\ldots): it suffices to choose
+in $E$ and $E'$ small full generating subcategories
+$C$\pageoriginale and $C'$ respectively, endowed with the topologies
+induced by those of $E$ and of $E'$, such that one has
+$$
+F^{\ast}(\ob C')\subset \ob C{\quoi},
+$$
+and to take for $f$ the functor induced by $F^{\ast}$. This is
+what explains why most of the morphisms of topoi that one encounters
+in practice are indeed described by means of morphisms of
+sites (rather than by means of cocontinuous functors as in
+\hyperref[IV.subsec4.7]{4.7}).

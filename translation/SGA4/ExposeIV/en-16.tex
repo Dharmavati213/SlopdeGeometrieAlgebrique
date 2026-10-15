@@ -1,0 +1,721 @@
+\subsection{}\etiquette[12.2]{IV.subsec12.2}
+The abelian sheaf $\scrHom_A(M,N)$ is called the \emph{sheaf
+of morphisms of $A$-Modules from $M$ to $N$}. It is a bifunctor
+in $M$ and $N$. It follows from its definition and from
+(\hyperref[IV.subsec10.2]{10.2}) that it transforms projective limits of
+the argument $N$ (\resp inductive limits of $M$) into
+projective limits of abelian sheaves. In particular it is left
+exact in its two arguments.
+
+\begin{enonce*}{Proposition 12.3}\etiquette[12.3]{IV.prop12.3}
+Let $(E,A)$ be a ringed topos, $M$ and $N$ two right
+(\resp left) $A$-Modules, $X$ an object of $E$:
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One has canonical isomorphisms:
+$$
+\scrHom_A(M,N)(X)\approx \Hom_A(M, j_{X\ast}j^{\ast}_XN)\simeq
+\Hom_{A| X}(j^{\ast}_XM, j^{\ast}_XN)\simeq
+\Hom_A(j_{X!}j^{\ast}_XM, N)
+$$
+
+\item One has a canonical isomorphism:
+$$
+\Phi_X:j^{\ast}_X\scrHom_A (M,N)\simeq \scrHom_{A| X}(j^{\ast}_X M,
+j^{\ast}_XN)
+$$
+Let moreover $P$ be a right (\resp left) $A| X$-Module:
+
+\item One has a canonical isomorphism:
+$$
+j_{X\ast}\scrHom_{A| X}(j^{\ast}_X M,P)\simeq
+\scrHom_A(M,j_{X\ast}P)
+$$
+
+\item One has a canonical isomorphism:
+$$
+\Xi_X:\scrHom_A (j_{X!}P,N)\simeq j_{X\ast}\scrHom_{A|
+X}(P,j^{\ast}_XN)
+$$
+\end{enumerate}
+\end{enonce*}
+
+\noindent The isomorphisms of a) follow from \eqhyperref[IV.eq12.1.2]{12.1.2}, from
+the isomorphism $\scrHom_E(X,N)\simeq j_{X\ast}j^{\ast}_XN$
+(\hyperref[IV.cor10.8]{10.8}) and from the adjunction formulas of 10.
+
+\begin{itemize}
+\item[Let us prove d).] For every object $Y$ of $E_{/X}$ one has the sequence % source misprint: "d)" for "b)" (this first item proves b))
+of isomorphisms:
+
+$\Hom(Y,j^{\ast}_X\scrHom_A(M,N))\simeq \Hom(j_{X!}Y,\scrHom_A
+(M,N))$ (adjunction for sheaves of sets)
+\begin{alignat*}{2}
+& \Hom(j_{X!}Y,\scrHom_A(M,N))\simeq \Hom_A (M,\scrHom_E(j_{X!}Y,
+N))
+&\quad& (12.2.1)\\
+& \Hom(M, \scrHom_E(j_{X!}Y,N))\simeq \Hom_A
+(M,j_{X\ast}\scrHom_{E_{/X}}(Y,j^{\ast}_XN)) && (\hyperref[IV.cor10.7]{10.7})\\
+& \Hom_{\Lambda}(M, j_{X\ast}\scrHom_{E_{/X}}(Y, j^{\ast}_XN))\simeq % source misprint: \Hom_{\Lambda} for \Hom_A
+\Hom_{A/X}(j^{\ast}_XM, \scrHom_E (Y,j^{\ast}_XN)) && \eqhyperref[IV.eq11.2.2.1]{11.2.2.1}\\
+ & \Hom_{A| X}(j^{\ast}_XM, \scrHom_E (Y, j^{\ast}_XN))\simeq
+\Hom(Y,\scrHom_{A| X}(j^{\ast}_X M, j^{\ast}_XM)) && (12.2.1) % source misprint: last argument j^{\ast}_XM for j^{\ast}_XN
+\end{alignat*}\pageoriginale
+
+\item[Let us prove c).] For every object $Y$ of $E$, one has the sequence
+of isomorphisms:
+\begin{alignat*}{2}
+& \Hom(Y,j_{X\ast}\scrHom_{A| X}(j^{\ast}_XM,P))\simeq
+\Hom(j^{\ast}_XY, \scrHom_{A| X}(j^{\ast}_XM; P)) &\quad& % source misprint: semicolon for comma in (j^{\ast}_XM; P)
+\text{(adjunction)}\\
+&\Hom (j^{\ast}_XY, \scrHom_{A| X}(j^{\ast}_XM, P))\simeq
+\Hom_{A/X}(j^{\ast}_XM, \scrHom_{E_{/X}}(j^{\ast}_XY,P)) && (12.2.1)\\
+&\Hom_{A| X}(j^{\ast}_XM, \scrHom_{E_{/X}}(j^{\ast}_XY,P))\simeq
+\Hom_A(M, j_{X\ast}\scrHom_{E_{/X}}(j^{\ast}_XY,P)) && \eqhyperref[IV.eq11.2.2.1]{11.2.2.1}\\
+&\Hom_A(M,j_{X\ast}\scrHom_{E_{/X}}(j^{\ast}_XY,P))\simeq
+\Hom_A(M,\scrHom_E(Y, j_{X\ast}P)) && (\hyperref[IV.prop10.3]{10.3})\\
+&\Hom_A(M,\scrHom_E(Y, j_{X\ast}P))\simeq \Hom(Y,
+\scrHom_A(M,j_{X\ast}P)) && (12.2.1)
+\end{alignat*}
+
+\item[Let us prove d).] For every object $Y$ of $E$, one has the sequence
+of isomorphisms:
+\begin{alignat*}{2}
+& \Hom(Y,\scrHom_A(j_{X!}P,N))\simeq \Hom_A(j_{X!}P,\scrHom_E(Y,N))
+&\quad& (12.2.1)\\
+&\Hom_A(j_{X!}P,\scrHom_E(Y,N))\simeq \Hom_{A|
+X}(P,j^{\ast}_X\scrHom_E(Y,N)) && (\hyperref[IV.prop11.3.1]{11.3.1})\\
+&\Hom_{A/X}(P,j^{\ast}_X\scrHom_E(Y,N))\simeq \Hom_{A|
+X}(P,\scrHom_{E_{/X}}(j^{\ast}_XY, j^{\ast}_XN)) && (\hyperref[IV.cor10.7]{10.7})\\
+&\Hom_{A/X}(P,\scrHom_{E_{/X}}(j^{\ast}_XY, j^{\ast}_XN))\simeq
+\Hom(j^{\ast}_XY, \scrHom_{A/X}(P,j^{\ast}_XN)) && (12.2.1)\\
+&\Hom(j^{\ast}_XY, \scrHom_{A| X}(P,j^{\ast}_XN))\simeq (Y, % source misprint: \Hom missing before (Y,
+j_{X\ast}\scrHom_{A| X}(P, j^{\ast}_XN)) && \text{(adjunction)}
+\end{alignat*}
+\end{itemize}
+
+\begin{enonce*}{Corollary 12.4}\etiquette[12.4]{IV.cor12.4}
+Let $C$ be a $𝒰$-site, $A'$ a $𝒰$-presheaf
+of rings on $C$, $M$ a $𝒰$-presheaf of $A'$-modules (left
+ones, to fix ideas), $N$ a $𝒰$-sheaf of
+(left) $A'$-modules. Let us denote by $A$ the sheaf associated with $A'$, so
+that the sheaves $N$ and $\underline{a}M$ (sheaf associated with $M$)
+are $A$-Modules. The presheaf $X\mapsto \Hom_{A'|
+X}(j^{\ast}_XM, j^{\ast}_XN)$ is an abelian $𝒰$-sheaf
+canonically isomorphic to $\scrHom_A(\underline{a}M,N)$.
+\end{enonce*}
+
+Indeed it follows from \hyperrefext[III][III.prop5.5]{5.5} and \hyperrefext[III][III.prop2.3]{2.3} that
+the localization functor to $C_{/X}$ commutes with the
+associated sheaf functors (for $C$ and $C_{/X}$). Consequently, one has
+isomorphisms functorial in the variable object $X$ of $C$:
+\begin{align*}
+\Hom_{A'| X}(j^{\ast}_XM, j^{\ast}_XN) &\simeq \Hom_{A|
+X}(\underline{a}j^{\ast}_XM, j^{\ast}_XN)\\
+&\simeq \Hom_{A| X}(j^{\ast}_X \underline{a}M, j^{\ast}_XN)\simeq
+\scrHom_A (\underline{a}M, N)(X){\quoi}.
+\end{align*}
+
+\begin{enonce*}{Corollary 12.5}\etiquette[12.5]{IV.cor12.5}
+Let\pageoriginale $E$ be a topos, $A$, $B$, $C$ three sheaves
+of rings on $E$, $M$ an $A-B$ biModule, $N$ an $A-C$ biModule. The
+abelian sheaf $\scrHom_A(M,N)$ is canonically endowed with a
+structure of $B-C$ biModule. In particular when $A$ is a
+sheaf of commutative rings and when $M$ and $N$ are
+$A$-Modules, $\scrHom_A(M,N)$ is canonically endowed with a structure
+of $A$-Module. The canonical isomorphisms {\rm b), c), d)} of
+$\hyperref[IV.prop12.3]{12.3}$ are isomorphisms of biModules.
+\end{enonce*}
+
+We shall confine ourselves to giving indications. For every object $X$ of
+$E$, one has $\scrHom_A(M,N)(X)\simeq \Hom_{A| X}(j^{\ast}_XM,
+j^{\ast}_XN)$ (\hyperref[IV.prop12.3]{12.3}). Consequently, the commutative group\\
+$\scrHom_A(M,N)(X)$ is canonically endowed with a structure of
+$B(X)-C(X)$ bimodule (\hyperref[IV.subsubsec11.1.3]{11.1.3}), which one verifies
+is functorial in $X$. The other assertions are left
+to the reader.
+
+\begin{enonce*}{Corollary 12.6}\etiquette[12.6]{IV.cor12.6}
+Let $(E,A)$ be a ringed topos, $X$ an object of $A$, $N$ an % source misprint: "object of $A$" for "object of $E$"
+$A$-Module (a left one, to fix ideas). One has canonical isomorphisms
+of $A$-Modules:
+$$
+\scrHom_E(X,N)\simeq j_{X\ast}j^{\ast}_XN\simeq \scrHom_A(A_X,
+N){\quoi};
+$$
+the structure of $A$-Module on $\scrHom_A(A_X,N)$ coming from the
+structure of biModule on $A_X$ $(\hyperref[IV.rem11.3.4]{11.3.4})$.
+\end{enonce*}
+
+The first isomorphism follows from \hyperref[IV.cor10.7]{10.7}, the second from
+the isomorphism of $A$-Modules $N\simeq \scrHom_A(A,N)$ and from
+\hyperref[IV.prop12.3]{12.3}.
+
+\begin{enonce*}{Proposition 12.7}\etiquette[12.7]{IV.prop12.7}
+Let $(E,A)$ be a ringed topos, $M$ a right $A$-Module and $N$ a
+left $A$-Module. The functor which associates with every abelian sheaf $P$
+the commutative group
+$\Hom_A(M,\scrHom_{\underline{\ZZ}}(N,P))$ is representable by
+an abelian sheaf denoted $M\otimes_A N$ and called the tensor
+product over $A$ of $M$ and of $N$.
+\end{enonce*}
+
+One has a canonical injection of $\Hom_A(M,\scrHom_{\underline{\ZZ}}(N,P))$ into
+the set \\ $\Hom(M,\scrHom(N,P))\simeq \Hom(M\times N, P)$; one
+notes at once, going back to the definitions, that a morphism $f$
+of sheaves of sets from $M\times N$ to $P$ comes from an
+element of $\Hom_A(M,\scrHom_Z(N,P))$ if and only if for every
+object $X$ of $E$, $f(X):M(X)\times N(X)\rightarrow P(X)$ is an
+$A(X)$-bilinear\pageoriginale map from $M(X)\times N(X)$
+to $P(X)$. Let us call $A$-bilinear morphisms the morphisms of
+sheaves of sets from $M\times N$ to $P$ which have this
+property. It is therefore a matter of representing the functor of
+$A$-bilinear morphisms from $M\times N$ to $P$. For this one proceeds as
+in the ordinary case, \ie as in the case where $E$ is the punctual
+topos. Let us consider the eight morphisms:
+\begin{itemize}
+\item[(i):] $M\times M\times N \longrightarrow M\times N$\qquad $1\leq
+i\leq 3$
+
+\item[(i):] $M\times N\times N\longrightarrow M\times N$\qquad $4\leq
+i\leq 6$
+
+\item[(i):] $M\times A\times N\longrightarrow M\times N$\qquad $7\leq
+i\leq 8$
+\end{itemize}
+defined by the formulas:
+\begin{tabbing}
+\quad\= (1) \= $(m_1, m_2, n)$ \= $\longmapsto$ \= $(m_1+m_2, n)$\\
+\> (2) \> $(m_1, m_2, n)$ \> $\longmapsto$ \> $(m_1, n)$\\
+\> (3) \> $(m_1, m_2, n)$ \> $\longmapsto$ \> $(m_2, n)$\\
+\> (4) \> $(m, n_1, n_2)$ \> $\longmapsto$ \> $(m, n_1+n_2)$\\
+\> (5) \> $(m, n_1, n_2)$ \> $\longmapsto$ \> $(m, n_1)$\\
+\> (6) \> $(m, n_1, n_2)$ \> $\longmapsto$ \> $(m, n_2)$\\
+\> (7) \> $(m, a, n)$ \> $\longmapsto$ \> $(ma, n)$\\
+\> (8) \> $(m, a, n)$ \> $\longmapsto$ \> $(m, an)$;
+\end{tabbing}
+where the formula (i) describes the map (i)(X) for the variable
+objects $X$ of $E$. Let us denote by $L$ the ``generated free abelian
+sheaf'' functor. It is clear that the largest quotient (in the sense
+of abelian sheaves) of $L(M\times N)$ which equalizes the morphism
+$L(1)$ with $L(2)+L(3)$, $L(4)$ with $L(5)+L(6)$ and $L(7)$ with $L(8)$
+represents the functor of $A$-bilinear morphisms from $M\times N$
+to $P$.
+
+\setcounter{subsection}{7}
+
+
+
+
+
+\subsection{}\etiquette[12.8]{IV.subsec12.8}
+One notes that the functor $P\mapsto \Hom_A(N,\scrHom_{\underline{\ZZ}}(M,P))$ is
+also canonically isomorphic to the functor of
+$A$-bilinear maps from $M\times N$ to $P$. Consequently the tensor
+product $M\otimes_A N$ also represents the functor
+$\Hom_A(N,\scrHom_{\underline{\ZZ}}(M,P))$. One therefore has isomorphisms, functorial
+in all the arguments:
+\begin{align*}
+\Hom_Z(M\otimes_A N,P) &\simeq \Hom_A(M,\scrHom_{\underline{\ZZ}}(N,P)){\quoi},\tag{12.8.1}\\
+\Hom_Z(M\otimes_A N,P) &\simeq \Hom_A (N,\scrHom_{\underline{\ZZ}}(M,P)){\quoi}.\tag{12.8.2}
+\end{align*}
+
+\subsection{}\etiquette[12.9]{IV.subsec12.9}
+It\pageoriginale follows from (12.8), or else from
+(12.8.1) and from (\hyperref[IV.subsec12.2]{12.2}), that the functor
+$\otimes_A$ commutes with inductive limits in its two arguments.
+
+\begin{enonce*}{Proposition 12.10}\etiquette[12.10]{IV.prop12.10}
+Let $C$ be a $𝒰$-site, $A'$ a presheaf of rings on
+$C$, $M'$ (\resp $N'$) a right (\resp left) $A'$-module,
+$A$, $M$, $N$ the sheaves associated with $A'$, $M'$ and $N'$
+respectively. The sheaf associated with the presheaf $X\mapsto
+M'(X)\otimes_{A(X)}N'(X)$ $(X\in \ob C)$ is canonically isomorphic % source misprint: \otimes_{A(X)} for \otimes_{A'(X)} (cf. the proof)
+to the sheaf $M\otimes_A N$.
+\end{enonce*}
+
+The presheaf $X\mapsto M'(X)\otimes_{A'(X)}N'(X)$ can be
+constructed from the presheaves $M'$, $N'$ and $A'$ by the
+operations indicated in the proof of \hyperref[IV.prop12.7]{12.7}.
+Since the ``associated sheaf'' functor commutes with finite projective
+and inductive limits and with the ``generated free abelian
+object'' functors, the formation of the tensor product commutes with the
+``associated sheaf'' functor.
+
+\begin{enonce*}{Proposition 12.11}\etiquette[12.11]{IV.prop12.11}
+Let $(E,A)$ be a ringed topos, $M$ a right $A$-Module, $N$ a
+left $A$-Module, $X$ an object of $E$.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item One has a canonical isomorphism
+$$
+j^{\ast}_X(M\otimes_A N)\simeq (j^{\ast}_XM)\otimes_A
+(j^{\ast}_XN){\quoi}.
+$$
+Let moreover $P$ be a right $A/X$-Module and $Q$ a left $A/X$
+module.
+
+\item One has canonical isomorphisms (projection formulas):
+\begin{align*}
+j_{X!}(P\otimes_{A| X} j^{\ast}_XN) &\simeq (j_{X!}P)\otimes_A N\\
+j_{X!}(j^{\ast}_XM\otimes_{A| X}Q) &\simeq M\otimes_A
+(j_{X!}Q){\quoi}.
+\end{align*}
+\end{enumerate}
+\end{enonce*}
+
+\begin{itemize}
+\item[Let us prove a).] For every abelian sheaf $R$ on $E_{/X}$, one
+has the sequence of isomorphisms functorial in $R$:
+\begin{alignat*}{2}
+&\Hom_{\underline{\ZZ}}(j^{\ast}_X(M\otimes_A N),R)\simeq \Hom_{\underline{\ZZ}} (M\otimes_A N,
+j_{X\ast}R) &\quad& \eqhyperref[IV.eq11.2.2.1]{11.2.2.1}\\
+&\Hom_{\underline{\ZZ}}(M\otimes_A N, j_{X\ast}R)\simeq \Hom_A(M, \scrHom_Z(N,
+j_{X\ast}R)) && (12.8.1)\\
+&\Hom_A (M, \scrHom_Z(N, j_{X\ast}R))\simeq
+\Hom_A(M,j_{X\ast}\scrHom_{\underline{\ZZ}}(j^{\ast}_XN,R)) && (\hyperref[IV.prop12.3]{12.3})\\
+& \Hom_A(M, j_{X\ast}\scrHom_{\underline{\ZZ}}(j^{\ast}_XN,R))\simeq \Hom_{A|
+X}(j^{\ast}_XM, \scrHom_{\underline{\ZZ}} (j^{\ast}_XN,R)) && \eqhyperref[IV.eq11.2.2.1]{11.2.2.1}\\
+&\Hom_{A/X}(j^{\ast}_XM, \scrHom_{\underline{\ZZ}} (j^{\ast}_XN,R)\simeq \Hom_{\underline{\ZZ}} % source misprint: closing parenthesis missing after \scrHom_{\underline{\ZZ}}(j^{\ast}_XN,R)
+(j^{\ast}_XM\otimes_A j^{\ast}_X N,R) && (12.8.1)
+\end{alignat*}
+
+Let us exhibit\pageoriginale the first isomorphism of b). For every
+abelian sheaf $R$, one has a sequence of isomorphisms functorial in
+$R$:
+\begin{alignat*}{2}
+& \Hom_Z(j_{X!}(P\otimes_{A| X}j^{\ast}_XN),R)\simeq
+\Hom_Z(P\otimes_{A| X} j^{\ast}_X N, j^{\ast}_X R) &\quad&
+(\hyperref[IV.prop11.3.1]{11.3.1})\\
+& \Hom_Z(P\otimes_{A| X}j^{\ast}_XN, j^{\ast}_XR)\simeq
+\Hom_{A/X}(P,\scrHom_Z(j^{\ast}_XN, j^{\ast}_XR)) && (12.8.1)\\
+&\Hom_{A| X}(P,\scrHom_Z (j^{\ast}_XN, j^{\ast}_XR))\simeq
+\Hom_{A| X}(P, j^{\ast}_X\scrHom_Z (N,R)) && (\hyperref[IV.prop12.3]{12.3})\\
+&\Hom_{A| X}(P, j^{\ast}_X\scrHom_Z(N,R))\simeq \Hom_A (j_{X!}P,
+\scrHom_Z (N,R)) && (\hyperref[IV.prop11.3.1]{11.3.1})\\
+&\Hom_A (j_{X!}P, \scrHom_Z(N,R))\simeq \Hom_Z (j_{X!}P\otimes_A
+N,R) && (12.8.1)
+\end{alignat*}
+
+The second isomorphism is obtained in an analogous way with the help of
+(12.8.2).
+\end{itemize}
+
+\begin{enonce*}{Corollary 12.12}\etiquette[12.12]{IV.cor12.12}
+Let $E$ be a topos, $A$, $B$, $C$ three sheaves of rings on
+$E$, $M$ a $B-A$ biModule, $N$ an $A-C$ biModule. The abelian
+sheaf $M\otimes_A N$ is canonically endowed with a structure of
+$B-C$ biModule. In particular, when $A$ is a sheaf
+of commutative rings and when $M$ and $N$ are $A$-Modules,
+$M\otimes_AN$ is canonically endowed with a structure of $A$-Module.
+The isomorphisms of $\hyperref[IV.subsec12.9]{12.9}$ are isomorphisms of
+biModules.
+\end{enonce*}
+
+For every object $X$ of $E$, $j^{\ast}_XM$ is a right $A| X$-Module
+on which the ring $B(X)$ acts on the left, and likewise,
+$j^{\ast}_XN$ is a left $A/X$-Module on which $C(X)$ acts on the
+right. By functoriality, the abelian sheaf
+$j^{\ast}_XM\otimes_{A/X} j^{\ast}_XN\simeq j^{\ast}_X (M\otimes_A
+N)$ is endowed with a structure of $B(X)-C(X)$ ``object'', a structure
+which varies functorially in $X$. Consequently $M\otimes_A N$ is endowed
+with a structure of $B-C$ biModule. This structure of $B(X)-C(X)$
+object on $j^{\ast}_X(M\otimes_A N)$ is reflected in an obvious way
+on the ``$A$-bilinear morphism'' functor. One then notes
+that, when $A$ is commutative and when $M$ and $N$ are
+$A$-Modules, the structures of right and left $A$-Modules
+which one obtains are ``equal'' and consequently $M\otimes_A N$ is
+in this case an $A$-Module. The last assertion is left to the
+reader.
+
+\begin{enonce*}{Corollary 12.13}\etiquette[12.13]{IV.cor12.13}
+Let $(E,A)$ be a ringed topos, $M$ a
+left\pageoriginale (\resp right) $A$-Module, $X$ an object of $E$. One has
+(with the notation $A_X$ of $\hyperref[IV.prop11.3.3]{11.3.3}$) a canonical
+isomorphism
+$$
+A_X\otimes_AM\simeq J_{X!} j^{\ast}_XM\text{ (\resp } M\otimes_A % source misprint: J_{X!} for j_{X!}, and one closing parenthesis too many
+A_X\simeq j_{X!}j^{\ast}_XM)){\quoi}.
+$$
+\end{enonce*}
+
+\noindent follows from the projection formulas (\hyperref[IV.prop12.11]{12.11}).
+
+\begin{enonce*}{Proposition 12.14}\etiquette[12.14]{IV.prop12.14}
+Let $E$ be a topos, $A$ and $B$ two sheaves of rings on $E$,
+$M$ a right $A$-Module, $N$ an $A-B$ biModule, $P$ a right
+$B$-Module. One has a canonical isomorphism
+$$
+\Hom_B(M\otimes_A N,P)\simeq \Hom_A (M,\scrHom_B (N,P)){\quoi}.
+$$
+\end{enonce*}
+
+\noindent From (12.8.1) one derives a canonical $A$-bilinear
+morphism $\scrHom_Z(N,P)\times N\rightarrow P$; whence, by
+restricting to $\scrHom_B(N,P)\times N$ (which is a subsheaf),
+an $A$-bilinear morphism $\scrHom_B(N,P)\times N\rightarrow P$
+which one immediately verifies is $B$-linear in
+the second
+factor. One therefore has a canonical morphism of $B$-Modules
+$\scrHom_B(N,P)\otimes_A N\rightarrow P$; whence a canonical
+map, functorial in $M$:
+\begin{equation*}
+\Hom_A(M,\scrHom_B(N,P))\longrightarrow \Hom_B (M\otimes_A
+N,P){\quoi}.\tag{12.14.1}
+\end{equation*}\etiquette[12.14.1]{IV.eq12.14.1}
+Let us show that this morphism of functors is an isomorphism. Since
+the two sides transform inductive limits of $M$ into
+projective limits, it suffices to show that \eqhyperref[IV.eq12.14.1]{12.14.1} is an
+isomorphism when $M$ runs through a generating family of the
+category $E_A$. It therefore suffices to show that \eqhyperref[IV.eq12.14.1]{12.14.1} is
+an isomorphism when $M=A_X$ where $X$ is an object of $E$. The
+verification is then immediate.
+
+
+\section{Morphism of ringed topoi}\etiquette[13]{IV.sec13}
+
+\begin{enonce*}{Definition 13.1}\etiquette[13.1]{IV.def13.1}
+Let $(E,A)$ and $(E',A')$ be two ringed topoi. A morphism of
+ringed topoi $u:(E,A)\rightarrow (E',A')$ is a pair $(m,\theta)$
+where $m:E\rightarrow E'$ is a morphism of topoi {\rm
+(\hyperref[IV.def3.1]{3.1})} and $\theta:m^{\ast}A'\rightarrow A$ is a
+morphism of Rings.
+\end{enonce*}
+
+\setcounter{subsection}{1}
+\subsubsection{}\etiquette[13.1.1]{IV.subsubsec13.1.1}
+Since the functor $m^{\ast}:E'\rightarrow E$ is left adjoint to the
+functor $m_{\ast}:E\rightarrow E'$, to give a morphism of ringed
+topoi $(m,\theta):(E,A)\rightarrow (E',A')$ amounts to giving a
+morphism of topoi $m:E\rightarrow E'$ and a morphism of sheaves
+of rings $\Theta:A'\rightarrow m_{\ast}A$.
+
+\subsection{}\etiquette[13.2]{IV.subsec13.2}
+With\pageoriginale a morphism of ringed topoi
+$u=(m,\theta):(E,A)\rightarrow (E',A^{\ast})$, one associates two % source misprint: (E',A^{\ast}) for (E',A')
+remarkable functors between the categories of Modules:
+
+\subsubsection{The direct image functor for
+  Modules:}\etiquette[13.2.1]{IV.subsubsec13.2.1}
+Let $M$ be a left (\resp right) $A$-Module. The object
+$m_{\ast}M$ is canonically endowed with a structure of
+$m_{\ast}A$-Module; whence, by restriction of scalars via the
+canonical morphism $\Theta':A'\rightarrow m_{\ast}A$, an
+$A'$-Module denoted $u_{\ast}(M)$ and called \emph{the direct image of
+$M$ by the morphism $u$.}
+
+\subsubsection{The inverse image functor for
+  Modules:}\etiquette[13.2.2]{IV.subsubsec13.2.2}
+Let $N$ be a left (\resp right) $A'$-Module. The object
+$m^{\ast}N$ of $E$ is canonically endowed with a structure of
+left (\resp right) $m^{\ast}A'$-Module. The left
+$A$-Module $A\otimes_m\ast_{A'}m^{\ast}N$ (\resp right % source misprint: \otimes_m\ast_{A'} (twice in this sentence) for \otimes_{m^{\ast}A'}
+$m^{\ast}N\otimes_m\ast_{A'}A$), where $A$ is endowed with the structure of
+$m^{\ast}A'$-Module defined by $\theta:m^{\ast}A'\rightarrow A$,
+is denoted $u^{\ast}N$ and is called the \emph{inverse image of the
+Module $N$ by the morphism of ringed topoi} $u$.
+
+\subsubsection{}\etiquette[13.2.3]{IV.subsubsec13.2.3}
+Note that for every $A$-Module $M$, the sheaf of sets and
+the abelian sheaf underlying $u_{\ast}M$ is the sheaf
+$m_{\ast}M$. Thus one most often uses the notation
+$u_{\ast}$ to designate the functor $m_{\ast}$: direct image for
+sheaves of sets. On the other hand, for an $A'$-Module $N$, the
+sheaf of sets or the abelian sheaf underlying
+$u^{\ast}N$ is neither equal nor isomorphic in general to $m^{\ast}N$
+(except, however, when $\theta$ is an isomorphism). One must
+therefore distinguish between the inverse image for Modules and
+the inverse image for sheaves of sets or abelian
+sheaves. One most often uses the notation
+$u^{-1}:E'\rightarrow E$ to designate the functor $m^{\ast}$, inverse
+image for sheaves of sets. The functor $u^{-1}$ is
+called the \emph{``set-theoretic'' inverse image} functor by
+the morphism of ringed topoi $u$, as opposed to the inverse
+image ``in the sense of modules'' $u^{\ast}$.
+
+\begin{enonce*}{Definition 13.3}\etiquette[13.3]{IV.def13.3}
+Let $(C,A)$ and $(C',A')$ be two ringed $𝒰$-sites. A
+morphism of ringed sites $u:(C,A)\rightarrow (C',A')$ is a
+pair $(m,\theta)$ where $m$ is a morphism from the site $C$ to the site
+$C'$ (\hyperref[IV.subsec4.9]{4.9}) and $\theta:m^{\ast}A'\rightarrow
+A$\pageoriginale a morphism of Rings.
+\end{enonce*}
+
+\setcounter{subsection}{3} \setcounter{subsubsection}{0}
+\subsubsection{}\etiquette[13.3.1]{IV.subsubsec13.3.1}
+A morphism of ringed topoi is a morphism of ringed
+$𝒰$-sites. A morphism of ringed sites gives rise to a
+morphism between the corresponding ringed topoi
+(\hyperref[IV.subsubsec11.1.1]{11.1.1} and \hyperref[IV.subsubsec4.9.1]{4.9.1}).
+
+\begin{enonce*}{Proposition 13.4}\etiquette[13.4]{IV.prop13.4}
+Let $u:(E,A)\rightarrow (E',A')$ be a morphism of ringed topoi.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item For a variable left (\resp right) $A$-Module $M$, and
+for a variable left (\resp right) $A'$-Module $N$, one has canonical
+bifunctorial isomorphisms (called adjunction
+isomorphisms):
+\begin{align*}
+\Hom_A(u^{\ast}N,M) &\simeq
+\Hom_{A'}(N,u_{\ast}M){\quoi},\tag{13.4.1}\\
+u_{\ast}\scrHom_A(u^{\ast}N,M) &\simeq
+\scrHom_{A'}(N,u_{\ast}M){\quoi}.\tag{13.4.2}
+\end{align*}
+
+\item For a variable object $X$ of $E'$, one has a canonical
+isomorphism, functorial in $X$:
+\begin{equation*}
+u^{\ast}A'_X\longrightarrow A_{u^{-1}(X)}{\quoi},\tag{13.4.3}
+\end{equation*}\etiquette[13.4.3]{IV.eq13.4.3}
+where $A'_X$ and $A_{u^{-1}(X)}$ denote the generated free Modules
+$(\hyperref[IV.prop11.3.3]{11.3.3})$.
+
+\item When $A'$ is commutative and when the canonical morphism
+$u^{-1}A'\rightarrow A$ is central (\resp when the canonical
+morphism $u^{-1}A'\rightarrow A$ is an isomorphism) one has, for a
+variable right $A'$-Module $M$ and a variable left $A'$-Module $N$, a
+canonical bifunctorial isomorphism:
+\begin{align*}
+u^{\ast}M\otimes_A u^{\ast}N &\simeq
+u^{\ast}(M\otimes_{A'}N)\tag{13.4.4}\\
+u^{\ast}M\otimes_A u^{\ast}N &\simeq
+u^{-1}(M\otimes_{A'}N)){\quoi}.\tag*{(\resp (13.4.5)} % source misprint: one closing parenthesis too many after u^{-1}(M\otimes_{A'}N)
+\end{align*}
+\end{enumerate}
+\end{enonce*}
+
+First of all one has a canonical isomorphism
+$\Hom_A(u^{\ast}N,M)\simeq \Hom_{u^{-1}A'}(u^{-1}N,M)$
+(\hyperref[IV.prop12.14]{12.14}), then an isomorphism
+$\Hom_{u^{-1}A'}(u^{-1}N,M)\simeq \Hom_{A'}(N,u_{\ast}M)$
+(\hyperrefext[III][III.prop1.7]{1.7}); whence (13.4.1). Let us exhibit the isomorphism
+(13.4.2). For every object $X$ of $E'$, one has the sequence
+of functorial isomorphisms:
+\begin{alignat*}{3}
+& \Hom_{E'}(X,u_{\ast}\scrHom_A (u^{\ast}N,M))\simeq && \Hom(
+u^{-1}X,
+ \scrHom_A (u^{\ast}N, M)) &\quad& \text{(adjunction){\quoi},}\\
+&\Hom_A(u^{\ast}N,\scrHom_E (u^{-1}X, M)) \simeq &&\qquad ''\qquad ''\qquad
+''\qquad '' && (\hyperref[IV.prop12.1]{12.1}){\quoi},\\
+& \Hom_A (u^{\ast}N,\scrHom_E(u^{-1}X, M))\simeq &&\Hom_{A'}(N,
+u_{\ast} \scrHom_E (u^{-1} X, M)) && (13.4.1){\quoi},\\
+& \Hom_{A'}(N,\scrHom_{E'}(X,u_{\ast}M))\simeq &&\qquad ''\qquad  ''\qquad
+ ''\qquad '' && \eqhyperref[IV.eq10.3.1]{10.3.1}{\quoi},\\
+& \qquad ''\qquad ''\qquad ''\qquad '' \simeq &&
+ \Hom_{A'}(X,\scrHom_{A'}(N,u_{\ast}M)) && (\hyperref[IV.prop12.1]{12.1}){\quoi}. % source misprint: \Hom_{A'}(X,...) for \Hom_{E'}(X,...)
+\end{alignat*}
+The\pageoriginale formula (13.4.5) is then obtained from
+the formula 13.3.2 by adjunction (definition of the tensor product % source misprint: 13.3.2 (which does not exist) for 13.4.2
+(\hyperref[IV.prop12.7]{12.7})). The formula (13.4.4) is deduced from
+(13.4.5) using the commutativity of the tensor product
+when the base ring is commutative (\hyperref[IV.subsec12.8]{12.8}).
+Finally, to prove \eqhyperref[IV.eq13.4.3]{13.4.3}, one considers the sequence
+of isomorphisms
+\begin{alignat*}{3}
+& \Hom_A(u^{\ast}A'_X, M) && \simeq\Hom_{A'}(A'_X, u_{\ast}M)
+&\quad&
+(13.4.1){\quoi},\\
+& \Hom_{E'}(X, u_{\ast}M) && \simeq\quad ''\qquad ''\qquad ''&&
+(\hyperref[IV.prop11.3.3]{11.3.3}){\quoi},\\
+&\quad ''\qquad ''\qquad ''&& \simeq\Hom_E(u^{-1}X, M) &&
+\text{(adjunction)}{\quoi},\\
+&\Hom_A(A_{u^{-1}X},M) &&\simeq\quad ''\qquad ''\qquad ''&&
+(\hyperref[IV.prop11.3.3]{11.3.3}){\quoi}.
+\end{alignat*}
+
+\begin{enonce*}{Corollary 13.5}\etiquette[13.5]{IV.cor13.5}
+Let $(E,A)$ be a ringed topos, $x:P\rightarrow E$ a point of $E$,
+$F\mapsto F_x$ the associated fiber functor (\hyperref[IV.def6.1]{6.1}). The
+fiber functor at $x$ transforms the tensor product of
+$A$-Modules into the (ordinary) tensor product of $A_x$-modules.
+\end{enonce*}
+
+The tensor product in $P$ is the ordinary tensor product of
+modules ($P$, the punctual topos, is the category of sets).
+The assertion therefore follows from (13.4.4).
+
+\begin{enonce*}{Corollary 13.6}\etiquette[13.6]{IV.cor13.6}
+Let $u:(E,A)\rightarrow (E',A')$ be a morphism of ringed topoi. The
+functor $u_{\ast}$, direct image for right or left Modules,
+commutes with projective limits and in particular is left
+exact. The functor $u^{\ast}$, inverse image for right or left
+Modules, commutes with inductive limits and in particular
+is right exact.
+\end{enonce*}
+
+This follows from the formula (13.4.1) (\hyperrefext[I][I.prop2.11]{2.11}).
+
+\setcounter{subsection}{6}
+\subsection{}\etiquette[13.7]{IV.subsec13.7}
+Note that the functor $u^{\ast}$, inverse image for
+Modules, is not, in general, exact, whereas the functor
+$u^{-1}$, set-theoretic inverse image, is exact. One can however
+assert the exactness of $u^{\ast}$ when the canonical morphism
+$u^{-1}A'\rightarrow A$ is flat (on the right\pageoriginale or on the
+left) (V 1.8). This is in particular the case when the canonical
+morphism $u^{-1}A'\rightarrow A$ is an isomorphism.
+
+\subsection{}\etiquette[13.8]{IV.subsec13.8}
+Let $C$ be a $𝒰$-site, $A'$ a presheaf of rings on
+$C$, and let us denote by $A$ the sheaf associated with $A'$. The category of
+presheaves of $A'$-modules which are sheaves is equivalent
+to the category of $A$-Modules. One sometimes uses the notation
+$\Hom_{A'}(M,N)$ to designate the group $\Hom_A(M,N)$
+(\hyperref[IV.subsubsec11.1.2]{11.1.2}). Likewise, and abusively, one uses the
+notations $\scrHom_{A'}(M,N)$ and $M\otimes_{A'}N$ to designate the
+sheaves $\scrHom_A(M,N)$ and $M\otimes_A N$. When $A'=k_E$ is
+the constant presheaf, defined by an ordinary ring $k$, one
+also writes $\scrHom_k$, $\otimes_k$ instead of $\scrHom_{k_E}$,
+$\otimes_{k_E}$
+
+\begin{enonce*}[remark]{Exercise 13.9}\etiquette[13.9]{IV.exer13.9}
+\emph{Locally ringed topoi} (\cf [\hyperref[IV.sec9]{9}] for more
+information along the lines of what follows).
+
+Let $(E,{\Oo}_E)$ be a commutatively ringed topos. For $X\in
+\ob E$ and $f\in {\Oo}_E(X)$, let $X_f$ be the largest subobject
+of $X$ on which $f$ is invertible.
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Show that for $X'\in \ob E_{/X}$, $f_{X'}$ is invertible if
+and only if the structure morphism $X'\rightarrow X$
+factors through $X_f$, and that for $f$, $g\in {\Oo}_E(X)$, one has
+$$
+X_{fg}=X_f\cap X_g{\quoi}.
+$$
+
+\item Show that the following conditions (i) to (iii) are
+equivalent:
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item For $X\in \ob E$ and $f$, $g\in {\Oo}_E(X)$, one has
+$$
+X_{f+g}\subset \Sup(X_f,X_g)
+$$
+
+\item For $X\in \ob E$ and $f$, $g\in {\Oo}_E(X)$ such that $f+g$ is
+invertible, one has $X=\Sup(X_f,X_g)$.
+
+\item For $X\in \ob E$ and $f\in {\Oo}_E(X)$, one has
+$$
+X=\Sup(X_f, X_{1-f}){\quoi}.
+$$
+
+Show that these conditions imply the following condition (iv),
+and\pageoriginale are equivalent to the latter if $E$ has
+enough points:
+
+\item For every point $p$ of $E$, the fiber ring ${\Oo}_{E,p}$ is a
+\emph{local ring}.
+\end{enumerate}
+
+When the equivalent conditions (i) to (iii) are satisfied, one
+will say that $(E,{\Oo}_E)$ is a \emph{locally ringed topos}, and
+one says likewise that a ringed site is a \emph{locally ringed
+site} if the corresponding ringed topos is a locally ringed
+topos.
+
+\item Let $(E,{\Oo}_E)$ and $(E',{\Oo}_{E'})$ be two locally
+ringed topoi, and $f$ a morphism of ringed topoi from the first to the
+second. Show that the following condition (i) implies condition
+(ii) and is equivalent to it if $E$ has enough points:
+\begin{enumerate}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+\item For every $X\in \ob E'$ and $s'\in {\Oo}_{E'}(X')$, setting % source misprint: X\in\ob E' for X'\in\ob E'
+$X=f^{-1}(X)$, $s=f^{\ast}(s')$, one~has % source misprint: f^{-1}(X) for f^{-1}(X')
+$$
+X'_{s'}=f^{-1}(X_s){\quoi}. % source misprint: X'_{s'}=f^{-1}(X_s) for X_s=f^{-1}(X'_{s'})
+$$
+
+\item For every point $p$ of $E$, setting $p'=f(p)$, the natural
+homomorphism on the fibers
+$$
+{\Oo}_{E',p'}\longrightarrow {\Oo}_{E,p}
+$$
+is a \emph{local} homomorphism of local rings.
+\end{enumerate}
+
+When condition (i) is satisfied, one will say that $f$ is a
+\emph{morphism of locally ringed topoi}, or else an
+\emph{admissible morphism of locally ringed topoi} if a
+confusion is to be feared. One denotes by $\Hhomtoplocan(E,E')$ the
+full subcategory of the category $\Hhomtopan(E,E')$ of all
+morphisms of ringed topoi from $E$ to $E'$ defined by the
+admissible morphisms from $E$ to $E'$.
+
+\item Suppose that $(E,{\Oo}_E)$ is the ringed topos
+  associated with a
+ringed topological space $(X,{\Oo}_X)$ (\hyperref[IV.subsec2.1]{2.1}).
+Show that for $(E,{\Oo}_E)$ to be locally ringed, it
+is necessary and sufficient that $(X,{\Oo}_X)$ be locally ringed, \ie
+that for every $x\in X$, the fiber ${\Oo}_{X,x}$ be a local
+ring. (Note that in criterion (iv) of b), it suffices to take
+the point $p$ in a \emph{conservative} family of points of
+$E$). Let\pageoriginale $f:(X,{\Oo}_X)\rightarrow (X',
+{\Oo}_{X'})$ be a morphism of ringed spaces, where ${\Oo}_X$ and
+${\Oo}_{X'}$ are sheaves of local rings. Show that the
+corresponding morphism of ringed topoi
+$\Top(X,{\Oo}_X)\rightarrow \Top(X', {\Oo}_{X'})$ is
+admissible if and only if the same holds for the morphism
+$f$, \ie if and only if for every $x\in X$,
+${\Oo}_{X',f(x)}\rightarrow {\Oo}_{X,x}$ is a
+\emph{local} homomorphism of local rings.
+
+\item Let $(E,{\Oo}_E)$ and $(E',{\Oo}_{E'})$ be two locally
+ringed topoi, such that $E$ has enough points and
+$(E',{\Oo}_{E'})$ is equivalent to the ringed topos defined by a
+\emph{scheme} $(X', {\Oo}_{X'})$; prove that the category
+$\Hhomtoplocan(E,E')$ is equivalent to a \emph{discrete}
+category, \ie that it is a groupoid (every morphism is an
+isomorphism) which is rigid (the automorphism groups of the objects are
+the trivial groups).
+
+\noindent (Hint: reduce to the case where $(E,{\Oo}_E)$ is the punctual
+topos ringed by a field). One will remember that, on the other hand,
+$\Hhomtop(E,E')$ is not in general equivalent to a
+discrete
+category, even if $E$ and $E'$ are topoi defined by
+schemes
+(and even if $E$ is the punctual topos), \cf
+\hyperref[IV.subsubsec4.2.3]{4.2.3}.
+
+\item Let $E$ be a locally ringed topos, $P$ the ringed topos
+defined by the ringed space $\Spec k$, where $k$ is a field. Show
+that the admissible morphisms of locally ringed topoi
+$P\rightarrow E$ correspond to the pairs $(p,u)$ of a point $p$ of
+$E$ and an injection of $k(p)$ into $k$, where $k(p)$ is the residue
+field of the local ring ${\Oo}_{E,p}$. Generalize into a
+statement exhibiting the admissible morphisms of a punctual locally
+ringed topos into $E$ (generalizing EGA 1 2.4.4).
+
+One calls \emph{geometric point of a locally
+  ringed topos} $E$
+any admissible morphism into $E$ of the locally ringed topos defined
+by a ringed space of the form $\Spec(k)$, where $k$ is an
+\emph{algebraically closed} field. Define the \emph{category of geometric
+points of} $E$ (understood: corresponding to fields $k\in
+𝒰$), denoted $\Pptgeom(E)$, and a canonical functor
+$\Pptgeom(E)\rightarrow \Ppoint(E)$. Show that this functor is
+faithful if\pageoriginale and only if $E$ has no point, \ie
+$\Ppoint(E)$ is the empty category.
+
+\item Let $E$ be a $𝒰$-topos, $V$ a universe such that $U\in
+V$. Define a 2-category
+$(𝒱\text{-}𝒰\text{-}\Top)_{/E}$ in terms of the object
+$E$ of the 2-category $(𝒱\text{-}𝒰\text{-}\Top)$
+(\hyperref[IV.subsubsec3.3.1]{3.3.1}), taking inspiration from \hyperref[IV.exer5.14]{5.14} a).
+When $E$ is ringed by a Ring $A$, define likewise a
+2-category $(V\text{-}𝒰\text{-}\text{Topan})_{/E}$, and,
+when $E$ is locally ringed, using the notion of admissible
+morphism (\cf c)), define a 2-category
+$(𝒱\text{-}𝒰\text{-}\text{Topanloc})_{/E}$,
+admitting $\Pptgeom(E)$ (\cf f)) as a full subcategory.
+\end{enumerate}
+\end{enonce*}

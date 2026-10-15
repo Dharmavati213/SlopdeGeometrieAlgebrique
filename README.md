@@ -36,8 +36,9 @@ Algébrique du Bois Marie* (SGA), with a Lean 4 formalization built on
 This is a working tree, not a finished edition.
 
 - **English.** SGA 1, SGA 2 and SGA 3 are translated in full (SGA 3 without
-  its indexes). Every SGA 1 exposé has been checked against the French by a
-  second reader; SGA 2 and SGA 3 have not yet been checked independently.
+  its indexes), and so is SGA 4 (Exposés I–XIX, with Vbis). Every SGA 1 and
+  SGA 4 exposé has been checked against the French by a second reader; SGA 2
+  and SGA 3 have not yet been checked independently.
 - **Lean.** SGA 1 is formalized exposé by exposé. Its open items are listed in
   [`docs/formalization.md`](docs/formalization.md), and the results it quotes
   from other theories (Hodge theory, GAGA, SGA 4, …) in
@@ -67,7 +68,8 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: VII | VII.1.3 on locally noetherian schemes |
 | SGA 2, Lean: VIII–XIV | not started |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
-| SGA 3 Lean, SGA 4–7 | not started |
+| SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
+| SGA 3 and SGA 4 Lean, SGA 4½–7 | not started |
 
 Per-exposé detail: [`docs/status.md`](docs/status.md) (checklist) and
 [`docs/formalization.md`](docs/formalization.md) (what the Lean proves, with
@@ -80,7 +82,7 @@ Needs [elan](https://github.com/leanprover/elan) and a TeX Live with `latexmk`.
 ```bash
 make            # Lean + PDFs
 make lean       # lake build in lean/
-make tex        # every SGA 1 and SGA 2 PDF, and the SGA 3 volume
+make tex        # every SGA 1 and SGA 2 PDF, the SGA 3 volume, and the SGA 4 PDFs and volume (LuaLaTeX)
 ```
 
 For the first Lean build, download mathlib's compiled files before building:

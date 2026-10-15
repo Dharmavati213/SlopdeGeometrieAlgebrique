@@ -1,0 +1,396 @@
+\chapter{Base change theorem by a smooth morphism, and applications}
+\begin{center}
+M. Artin
+\end{center}
+
+
+\setcounter{pageoriginal}{206}
+
+\section{The base change theorem by a smooth
+  morphism}\etiquette[1]{XVI.sec1}\pageoriginale
+
+\begin{enonce*}{Theorem 1.1}\etiquette[1.1]{XVI.thm1.1}
+Let $\LL\subset \PP$, $n\in \NN$, and
+$$\vcenter{
+\xymatrix@C=1.5cm@R=1cm{
+X   \ar[d]^{f}& X' \ar[l]_{g'} \ar[d]^{f'}\\
+Y     & \ar[l]_{g} Y'
+}}\leqno{(*)}
+$$
+be a cartesian diagram, with $f$ quasi-compact and quasi-separated\nde{=coherent XXX}, and $g$
+universally locally $0$-acyclic (\resp
+universally locally $1$-aspherical for $\LL$, \resp
+universally locally $n$-acyclic for $\LL$) \emph{(\hyperrefext[XV][XV.def1.11]{1.11}).} Then
+for every sheaf $F$ of sets (\resp of
+\emph{ind}-$\LL$-groups, \resp abelian and of
+$\LL$-torsion) on $X$, the base change morphism
+\emph{(XII 4.1.2)}
+$$
+\varphi^{q}:g^{\ast}(R^{q}f_{\ast})F\longrightarrow
+(R^{q}f'_{\ast}){g'}^{\ast}F
+$$
+is bijective for $q=0$ (\resp $q\leq 1$, \resp $q\leq n$).
+\end{enonce*}
+
+In particular, applying \hyperrefext[XV][XV.thm2.1]{2.1}, one finds the
+
+\begin{enonce*}{Corollary 1.2}\etiquette[1.2]{XVI.cor1.2}
+(Base change theorem by a smooth morphism). Suppose that
+  the morphism $g$ of $(\ast)$ is smooth, that $f$ is quasi-compact
+  and quasi-separated, and that $\LL\subset \PP$ is
+  the set complementary to the set of residue
+  characteristics of $Y$. Then for every sheaf $F$ of sets
+  (\resp of \emph{ind}-$\LL$-groups, \resp abelian and of
+  $\LL$-torsion) on $X$, the
+  base change\pageoriginale morphism $\varphi^{q}$ above is
+  bijective for $q=0$ (\resp for $q=0$, $1$, \resp for every $q$).
+\end{enonce*}
+
+\noindent
+\emph{Proof of} \hyperref[XVI.thm1.1]{1.1}. Let us first treat the case where
+$f:X\rightarrow Y$ is quasi-projective: it is only a conjunction of the
+base change theorem for a proper morphism \hyperrefext[XII][XII.thm5.1]{5.1} and of
+definition \hyperrefext[XV][XV.prop1.9]{1.9}. Indeed, one has a commutative diagram
+$$
+\xymatrix@=1.25cm{
+ X \ar[rr]^{i} \ar[rd]_{f}&        & \bar{X}\ar[ld]^{\bar{f}}\\
+                         &   Y    &
+}
+$$
+where $\bar{f}$ is projective, hence proper, and where $i$ is an open
+immersion. Now one knows \hyperrefext[XII][XII.thm5.1]{5.1} that the base change theorem is
+true for $\bar{f}$ whatever $g:Y'\rightarrow Y$ may be. Since
+$\fprod{g}{\bar{Y}}{Y}:\fprod{Y'}{\bar{Y}}{Y}\rightarrow \bar{Y}$ is % source misprint: \bar{Y} (three times) for \bar{X}
+still universally $0$-acyclic (\resp\ldots), one reduces
+immediately by (\hyperrefext[XII][XII.prop4.4]{4.4} (ii)) to proving the theorem for the
+morphism $i$, that is, one is reduced to the case where $f$ is an
+open immersion. Then the theorem is a consequence of definition
+\hyperrefext[XV][XV.prop1.10]{1.10} (ii).
+
+Let us now treat the general case. The assertion is local on $Y$, and
+one can therefore assume $Y$ affine.
+
+\begin{enonce*}{Lemma 1.3}\etiquette[1.3]{XVI.lem1.3}
+One can moreover assume $X$ affine.
+\end{enonce*}
+
+\noindent
+\emph{Proof}. Proceeding as in \hyperrefext[XII][XII.lem6.1]{6.1}, one is reduced,
+in order to prove \hyperref[XVI.thm1.1]{1.1} for a given $f$, to proving it in the situation
+deduced\pageoriginale from the given situation by base changes
+$\widetilde{Y}\rightarrow Y$, $\widetilde{Y}'\rightarrow Y'$,
+for a local morphism $\widetilde{g}:\widetilde{Y}'\rightarrow
+\widetilde{Y}$ of strict localizations of $Y'$, $Y$ induced by $g$, and to
+proving that the homomorphisms
+\begin{equation*}
+H^{q}(\widetilde{X},F)\longrightarrow H^{q}(\widetilde{X}',F')\quad
+(\mbox{\rm where } F'={g'}^{\ast}(F))\tag{$\ast$}
+\end{equation*}
+are bijective for $q\leq n$, where $\widetilde{X}=\fprod{X}{Y}{Y}$, % source misprint: Y, Y' for \widetilde{Y}, \widetilde{Y}' as second factors
+$\widetilde{X}'=\fprod{X'}{Y'}{Y'}$. This therefore reduces us to the case where
+$Y$, $Y'$, $g$ are strictly local, and to proving in this case the
+bijectivity of the preceding maps, granting that
+\hyperref[XVI.thm1.1]{1.1} is proved
+for $f$ affine. Now let $(X_i)$ be a finite covering of $X$ by affine
+open sets $X_i$, and let $Z$ be the sum scheme of the $X_i$, which is
+therefore affine and equipped with a surjective morphism $h:Z\rightarrow X$, whence
+a morphism $h':Z'\rightarrow X'$. Note that $h$ is separated, and
+that it is affine when $f$ is separated. That said, applying the descent
+lemma \hyperrefext[XII][XII.prop6.8]{6.8}, one sees that to prove the bijectivity of the
+maps $(\ast)$ for $q\leq n$ and for all $F$, it suffices to
+prove the bijectivity of the corresponding maps
+$H^{q}(Z,h^{\ast}(F))\rightarrow H^{q}(Z',{h'}^{\ast}(F'))$, provided
+that the base change homomorphisms, for
+$Z\rightarrow X$ and the base change $X'\rightarrow X$, are
+isomorphisms in dimension $\leq n$. Now if $f$ is separated, hence
+$h$ is affine, this is so by hypothesis, which proves \hyperref[XVI.thm1.1]{1.1}
+when $f$ is assumed separated. In the general case, one can then
+apply the preceding result to $h$, which is always separated, and one
+again concludes that \hyperref[XVI.thm1.1]{1.1} is true for $f$, which proves \hyperref[XVI.lem1.3]{1.3}.
+
+\begin{enonce*}[remark]{Remark}
+One could also invoke the Leray spectral sequence for the
+open covering $(X_i)$ of $X$, and its non-commutative
+variants,\pageoriginale but this method, which is not
+essentially different from recourse to \hyperrefext[XII][XII.prop6.8]{6.8}, has the disadvantage of
+obliging us to distinguish once again the three usual cases, work
+which has already been done in \loccit
+\end{enonce*}
+
+To complete the proof of the theorem in the general case, it
+suffices to reduce the proof to the case where $f:X\rightarrow Y$ is
+affine and of finite type, hence quasi-projective. By \hyperref[XVI.lem1.3]{1.3}, one can
+assume $X$ affine. Then let $X=\varprojlim X_{\alpha}$, where
+$f_{\alpha}:X_{\alpha}\rightarrow Y$ are affine schemes of
+finite type over $Y$. One finishes with the usual passage-to-the-limit
+technique (\hyperrefext[VII][VII.sec5]{5}).
+
+\begin{enonce*}[remark]{Complements 1.4}\etiquette[1.4]{XVI.compl1.4}
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item We leave it to the reader to verify that the same
+  proof still gives a conclusion when one assumes that $g$
+  is universally locally $(-1)$-acyclic (\hyperrefext[XV][XV.rems1.14]{1.14}): in this
+  case, the base change homomorphism
+$$
+\phi^{0}:g^{\ast}(f_{\ast}(F))\longrightarrow f'_{\ast}({g'}^{\ast}(F))
+$$
+is \emph{injective} for every sheaf of sets $F$ on
+$X$. On the other hand, assuming again $n\geq 0$, one can complete
+\hyperref[XVI.thm1.1]{1.1} by the following injectivity statement, also contained in the
+preceding proof: if $g$ is universally locally
+$0$-acyclic, then for every sheaf of groups $F$ on $X$,
+the base change homomorphism $\phi^{1}$ of \hyperref[XVI.thm1.1]{1.1} is a
+monomorphism; if $g$ is universally locally $n$-acyclic
+for $\LL$, then the homomorphism $\phi^{n+1}$ of \hyperref[XVI.thm1.1]{1.1} is a
+monomorphism for every abelian $\LL$-torsion sheaf $F$
+on $X$.
+
+\item It\pageoriginale is no doubt possible to give likewise an
+  analogous injectivity conclusion starting from the hypothesis of
+  local $1$-asphericity for $\LL$ of $g$, by introducing the
+  invariants of non-commutative $2$-cohomology of the thesis of \textsc{Giraud},
+  compare \hyperrefext[XII][XII.subsec5.11]{5.11} \footnote[1]{This is what is actually
+  established in the book of J. Giraud.}; the same question also arises
+  for (\hyperref[XVI.cor1.6]{1.6}) and (\hyperref[XVI.cor2.3]{2.3}) below.
+\end{enumerate}
+\end{enonce*}
+
+\begin{enonce*}{Corollary 1.5}\etiquette[1.5]{XVI.cor1.5}
+Let $K/k$ be a field extension, and let
+$\LL=\PP-\{p\}$, where $p= \car k$. Then $\Spec
+(K)\rightarrow \Spec (k)$ is universally locally acyclic
+for $\LL$ and universally locally $1$-aspherical for
+$\LL$; if $k$ and $K$ are separably closed, then the
+preceding morphism is also universally acyclic for
+$\LL$ and universally $1$-aspherical for $\LL$.
+\end{enonce*}
+
+Let us note at once the following consequence of (\hyperref[XVI.cor1.5]{1.5}):
+
+\begin{enonce*}{Corollary 1.6}\etiquette[1.6]{XVI.cor1.6}
+Let $K/k$ be an extension of separably closed fields, $X$ a scheme,
+$F$ a sheaf of sets (\resp of ind-$\LL$-groups, \resp
+of abelian $\LL$-torsion groups) on $X$, where
+$\LL=\PP-\{p\}$, $p=\car k$. Then the map
+$$
+H^{q}(X,F)\longrightarrow H^{q}(X_{K},F_{K})
+$$
+is bijective for $q=0$ (\resp for $q\leq 1$, \resp for all $q$).
+\end{enonce*}
+
+This indeed follows at once from the fact that $\Spec(K)\rightarrow
+\Spec(k)$ is universally acyclic for $\LL$ and
+universally $1$-aspherical for $\LL$, and from the
+definitions.~Note that one can also interpret the preceding homomorphism
+on the $H^{q}$ as being identified, by \hyperrefext[VIII][VIII.cor2.4]{2.4},
+with the base change homomorphism
+$$
+g^{\ast}(R^{q}f_{\ast}(F))\longrightarrow
+R^{q}{f'}_{\ast}({g'}^{\ast}(F)){\quoi},
+$$
+where\pageoriginale $f:X\rightarrow \Spec(k)$, $f':X_K\rightarrow
+\Spec(K)$, $g:\Spec(K)\rightarrow \Spec(k)$ and $g':X_K\rightarrow X$
+are the obvious morphisms. Hence when $X$ is quasi-compact and
+quasi-separated, the bijectivity of these homomorphisms can also be
+regarded, thanks to \hyperref[XVI.thm1.1]{1.1}, as a consequence of the fact that
+$\Spec(K)\rightarrow \Spec(k)$ is universally \emph{locally}
+acyclic for $\LL$ and universally locally
+$1$-aspherical for $\LL$. This last fact therefore already implies
+\hyperref[XVI.cor1.6]{1.6} for $X$ quasi-compact and quasi-separated, which manifestly
+suffices to imply that $\Spec (K)\rightarrow \Spec(k)$ is
+universally acyclic for $\LL$ and universally
+$1$-aspherical for $\LL$ (\hyperrefext[XV][XV.def1.7]{1.7}, \hyperrefext[XV][XV.prop1.6]{1.6} (i)).
+
+This therefore shows that to prove \hyperref[XVI.cor1.5]{1.5}, it suffices to prove the
+first assertion of \hyperref[XVI.cor1.5]{1.5}. Passing if need be to the perfect closure of
+$k$, which is legitimate by \hyperrefext[VIII][VIII.thm1.1]{1.1},
+one can then assume $k$ \emph{perfect}. Every extension $K$ of $k$ is the inductive limit of its
+subalgebras $A$ of finite type over $k$, and $k$ being perfect, at the cost of
+localizing such an $A$, one can assume it smooth, so that $K$
+appears as a filtered inductive limit of smooth subalgebras. The
+latter being universally locally acyclic for
+$\LL$ and universally locally $1$-aspherical for
+$\LL$ by virtue of \hyperrefext[XV][XV.thm2.1]{2.1}, one concludes thanks to \hyperrefext[XV][XV.prop1.13]{1.13} (ii),
+\cqfd
+
+\begin{enonce*}[remark]{Remark 1.7}\etiquette[1.7]{XVI.rem1.7}
+One will compare the invariance theorem \hyperref[XVI.cor1.5]{1.5} with
+\hyperrefext[XII][XII.cor5.4]{5.4}, where one did not have to assume the torsion sheaf
+under consideration prime to the residue characteristics, but where on the other hand
+one must assume $X$ \emph{proper} over $k$. Already in the case of
+$H^{1}$ $(X,\ZZ/p\ZZ)$, where $X$\pageoriginale is an affine algebraic
+curve (for example the affine line) over an algebraically closed field
+$k$ of char. $p>0$, the analogue of the preceding statements becomes false, because
+of the phenomena of ``immoderate ramification\nde{=wild XXX}'' at infinity,
+implying that in such a case the classification of principal étale
+coverings with group $\ZZ/p\ZZ$ is essentially ``continuous''.
+\end{enonce*}
+
+\section{Specialization theorem for the cohomology groups}\etiquette[2]{XVI.sec2}
+
+\begin{enonce*}{Theorem 2.1}\etiquette[2.1]{XVI.thm2.1}
+Let $\LL\subset \PP$, $n\in \NN$, and let
+$f:X\rightarrow Y$ be a morphism of finite presentation, proper%
+\footnote[1]{For a less restrictive hypothesis than that of
+  properness allowing one to obtain the same conclusions, \cf \SGA 5 II 3
+and \SGA 1 XIII.} and locally $0$-acyclic (\resp
+locally $1$-aspherical for $\LL$, \resp locally $n$-acyclic for
+$\LL$). Let $F$ be a sheaf of sets (\resp of
+\emph{ind}-$\LL$-groups, \resp abelian and of
+$\LL$-torsion), constructible and locally constant, on
+$X$. Then the $R^{q}f_{\ast}F$ are constructible and \emph{locally
+constant} for $q=0$ (\resp for $q=0$, $1$, \resp for $q\leq n$) and
+for every geometric point $\bar{y}$ of $Y$, one has
+$$
+(R^{q}f_{\ast}F)_{\bar{y}}\simeq
+H^{q}(X_{\bar{y}},F_{\bar{y}}){\quoi},
+$$
+for these same values of $q$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+Note that the last assertion is only the base change theorem
+for a proper morphism \hyperrefext[XII][XII.cor5.2]{5.2}.
+\end{enonce*}
+
+Taking \hyperrefext[XV][XV.thm2.1]{2.1} into account, one immediately has the following corollary:\pageoriginale
+
+\begin{enonce*}{Corollary 2.2}\etiquette[2.2]{XVI.cor2.2}
+(Specialization theorem for the cohomology groups). Let
+  $f:X\rightarrow Y$ be a proper and smooth morphism, and
+  $\LL\subset \PP$ the set complementary to
+  the set of residue characteristics of $Y$. Let $F$ be a
+  sheaf of sets (\resp of ind-$\LL$-groups, \resp
+  abelian and of $\LL$-torsion), constructible, on $X$. Then the
+  $R^{q}f_{\ast}(F)$ are constructible and \emph{locally
+  constant} for $q=0$ (\resp for $q=0$, $1$, \resp for every $q$),
+  and for every geometric point $\bar{y}$ of $Y$, one has
+$$
+R^{q}f_{\ast}(F)_{\bar{y}}\simeq H^{q}(X_{\bar{y}},F_{\bar{y}})
+$$
+for these same values of $q$.
+\end{enonce*}
+
+\begin{enonce*}[remark]{Remark}
+Taking $n=1$, and translating in terms of fundamental groups, one
+recovers (\SGA 1 X 3.8) comparing the fundamental groups of the fibers
+of a proper and smooth morphism.
+\end{enonce*}
+
+\noindent
+\emph{Proof of} \hyperref[XVI.thm2.1]{2.1}. Since one already knows that the
+$R^{q}f_{\ast}(F)$ are constructible \hyperrefext[XIV][XIV.thm1.1]{1.1}, it suffices thanks to
+\hyperrefext[IX][IX.prop2.11]{2.11} to prove that for every specialization morphism
+$\bar{y}_1\rightarrow \bar{y}_{0}$ of geometric points of $Y$,
+the corresponding specialization morphism (\hyperrefext[VIII][VIII.subsec7.7]{7.7})
+\begin{equation*}
+R^{q}f_{\ast}(F)_{\bar{y}_{0}}\longrightarrow
+R^{q}f_{\ast}(F)_{\bar{y}_1}\tag{$\ast$}
+\end{equation*}
+is bijective for the values of $q$ under consideration. Now one has on this subject the
+following slightly more general result (where it is unnecessary to
+assume\pageoriginale $f$ of finite presentation and $F$ constructible):
+
+\begin{enonce*}{Corollary 2.3}\etiquette[2.3]{XVI.cor2.3}
+Let $\LL\subset \PP$, $n\in \NN$,
+$f:X\rightarrow Y$ a proper and locally $0$-acyclic morphism
+(\resp locally $1$-aspherical for $\LL$, \resp locally
+$1$-acyclic for $\LL$), $F$ a sheaf of sets (\resp % source misprint: $1$-acyclic for $n$-acyclic
+of ind-$\LL$-groups, \resp abelian and of $\LL$-torsion)
+on $X$, which is locally constant. Then for every specialization
+morphism $\bar{y}_1\rightarrow \bar{y}_0$ of geometric points
+of $Y$, the corresponding specialization homomorphism $(\ast)$
+above is bijective for $q=0$ (\resp for $q=0$, $1$, \resp for
+$q\leq n$). Moreover, in the case $n=0$ \ie $g$ locally % source misprint: $g$ for $f$
+$0$-acyclic, for every locally constant sheaf of groups $F$
+on $X$, the homomorphism $R^{1}f_{\ast}(F)_{\bar{y}_0}\rightarrow
+R^{1}f_{\ast}(F)_{\bar{y}_1}$ is injective; if $n$ is arbitrary,
+for every locally constant abelian $\LL$-torsion sheaf $F$
+on $X$, the specialization homomorphism $(\ast)$ is
+injective for $q=n+1$.
+\end{enonce*}
+
+There exists an integral strictly local scheme $Y'$, and a morphism
+$g:Y'\rightarrow Y$ mapping the closed point $y'_0$ to $y_{0}$, the % source misprint: generic point mapped "to $y'_1$" for "to $y_1$"
+generic point to $y'_1$: it suffices for example to take first the
+strict localization of $Y$ relative to $\bar{y}_0$, then its
+integral closed subscheme defined by a point above $y_1$. Moreover,
+at the cost of replacing $Y'$ by its normalization in an algebraic
+closure of its function field, one can assume $Y$ normal and % source misprint: $Y$ for $Y'$
+$k(y'_1)$ algebraically closed, so that $y'_0$ and $y'_1$ are
+geometric points of $Y'$. Using the base change
+theorem (\hyperrefext[XII][XII.thm5.1]{5.1}) for $(f,F,g)$, one is reduced, in order to prove \hyperref[XVI.cor2.3]{2.3}, to
+doing so after replacing\pageoriginale $Y$, $\bar{y}_0$, $\bar{y}_1$ by
+$Y'$, $y'_0$, $y'_1$, which reduces us to proving 2.3 in the case where
+$Y$ is normal and strictly local, and where $\bar{y}_0$ and $\bar{y}_1$
+are respectively its closed point $y_0$ and its generic point
+$y_1$. Moreover, using \hyperrefext[XII][XII.sec4]{4}, one sees that the
+specialization homomorphism $(\ast)$ is then identified with the homomorphism
+$$
+H^{q}(X,F)\longrightarrow H^{q}(X_1,g^{\ast}_1(F)){\quoi},
+$$
+where $X_1=X_{y_1}$ and where $g:y_1\rightarrow Y$ and $g_1:X_1\rightarrow X$
+are the canonical morphisms. Our assertion then follows from the
+following lemma (where one no longer assumes $f$ proper):
+
+\begin{enonce*}{Lemma 2.4}\etiquette[2.4]{XVI.lem2.4}
+With the preliminary notation of $2.3$, let us drop the hypothesis of
+properness on $f$, let us assume on the other hand $Y$ normal and integral, with
+generic point $y_1$ such that $k(y_1)$ is separably closed, and let
+$X_1=X_{y_1}$, $g_1:X_1\rightarrow X$ be the canonical morphism. Then
+the homomorphism
+\begin{equation*}
+H^{q}(X,F)\longrightarrow H^{q}(X_1,g^{\ast}_1(F))\tag{${\ast}{\ast}$}
+\end{equation*}
+is bijective for $q=0$ (\resp bijective for $q=0$, $1$, \resp
+bijective for $q=n$, injective for $q=n+1$). Moreover, in the case % source misprint: $q=n$ for $q\leq n$
+$n=0$ \ie $g$ locally acyclic, for every sheaf of groups $F$ % source misprint: $g$ for $f$
+on $X$, the homomorphism $({\ast}{\ast})$ is injective for $q=1$.
+\end{enonce*}
+
+An immediate argument (\hyperrefext[XV][XV.prop1.6]{1.6} (i) $\Rightarrow$ (ii)) shows that it
+suffices to prove the relation
+$$
+F\xrightarrow{\sim} g_{1_{\ast}}g_1{}^{\ast}(F){\quoi},
+$$
+and\pageoriginale for $n\geq 1$, the additional relations
+$$
+R^{q}g_{1_{\ast}}g_1{}^{\ast}(F)=0\quad\mbox{\rm for}\quad 1\leq
+q\leq n{\quoi}.
+$$
+These relations being local on $X$ for the étale topology, and $F$
+being locally constant for the étale topology, one can assume
+$F$ constant, hence of the form $G_X$, where $G$ is a set (\resp an
+ind-$\LL$-group, \resp an abelian
+$\LL$-torsion group). Note on the other hand that the hypothesis that $Y$ is
+normal implies $g_{\ast}(G_{y_1})\xleftarrow{\sim}G_Y$ (\hyperrefext[IX][IX.lem2.14.1]{2.14.1}),
+and the hypothesis that $k(y_1)$ is separably closed implies that the
+$R^{q}g_{\ast}(G_{y_1})$ are zero for $q\geq 1$. On the other hand,
+the hypothesis that $g$ is locally $0$-acyclic (\resp\ldots) % source misprint: $g$ for $f$
+implies that the formation of the $R^{q}g_{\ast}(G_y)$ commutes with the % source misprint: $G_y$ for $G_{y_1}$
+base change $f:X\rightarrow Y$ for $q\leq n$, taking into account the
+fact that one can assume $Y$ affine, and that then $y_1$ appears
+as the projective limit of its affine open neighborhoods, which are
+quasi-compact in $Y$, so that one can apply definition
+\hyperrefext[XV][XV.def1.11]{1.11} and the theory of passage to the limit \hyperrefext[VII][VII.sec5]{5}.
+One concludes that one indeed has
+$$
+G_X\xrightarrow{\sim} g_{1_{\ast}}(G_{X_1})\quav
+R^{q}g_{1_{\ast}}(G_{X_{1}})=0\quad\mbox{\rm for}\quad 1\leq q\leq
+n{\quoi},
+$$
+which completes the proof of \hyperref[XVI.lem2.4]{2.4} and consequently of \hyperref[XVI.thm2.1]{2.1}.
+
+\begin{enonce*}[remark]{Remark}
+The preceding proof, via \hyperref[XVI.lem2.4]{2.4}, simpler than our
+initial proof, is due to M. Lubkin.
+\end{enonce*}
+
+\begin{enonce*}{Corollary 2.5}\etiquette[2.5]{XVI.cor2.5}
+Under the conditions of $2.1$, assume $Y$ connected, and let $q\leq
+n$. Then the $H^{q}(X_{\bar{y}},F)$, for the geometric\pageoriginale
+points $y$ of $Y$, are all isomorphic to one another. % source misprint: points $y$ for $\bar{y}$
+\end{enonce*}
+

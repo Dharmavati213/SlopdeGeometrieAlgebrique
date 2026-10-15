@@ -1,0 +1,703 @@
+\chapter{The étale site and topos of a scheme}
+\begin{center}
+A. Grothendieck
+\end{center}
+
+
+\setcounter{pageoriginal}{341}
+
+In\pageoriginale the present exposé and the following one, we
+develop
+the most elementary properties relating to
+the étale topology and cohomology.
+The developments of the present exposé
+concern certain
+properties valid for the most part for other, very
+different topologies, such as the ``fppf topology''. In the following exposé
+will be developed properties rather special
+to the étale
+topology, stemming from the very particular nature of étale
+morphisms.
+
+We partially follow here three oral talks by J.E. \textsc{Roos} (which
+he had not been able to write up), notably in the proof, % source misprint: stray comma before "de 6.3"
+of \hyperrefext[VIII][VIII.thm6.3]{6.3}.
+
+Unless expressly stated otherwise, it will be understood that the
+schemes considered in the present exposé and the following ones are elements
+of the fixed universe $𝒰$.
+
+\section{The étale topology}\etiquette[1]{VII.sec1}
+
+\subsection{}\etiquette[1.1]{VII.subsec1.1}
+
+We shall denote by $(\Sch)$ the category of schemes (elements of
+the fixed Universe $𝒰$). Let us recall that a morphism $f : X \to Y$ in
+$(\Sch)$ is said\pageoriginale to be \emph{étale} if it is locally of finite
+presentation, flat, and if for every $y \in Y$, the fiber $X_y$ is discrete,
+and its local rings are finite \emph{separable} extensions of
+$k(y)$. It amounts to the same thing to say that $f$ is locally of
+finite presentation, and that for every $Y$-scheme $Y'$ which is affine
+(in the absolute sense) and for every subscheme $Y'_{0}$ defined by a
+nilpotent Ideal, the map
+$$
+\Hom_Y (Y', X) \to \Hom_Y (Y'_{0}, X)
+$$
+is \emph{bijective}. For the most important properties of
+this notion, I refer to \EGA IV \S\S 17 and 18, and in the meantime to
+\SGA 1 I and IV.
+
+
+\subsection{}\etiquette[1.2]{VII.subsec1.2}
+
+One calls \emph{étale topology} on $(\Sch)$ the topology generated
+by the pretopology for which, for every $X \in (\Sch)$,
+the set $\Cov X$ consists of the families $(X_i \xrightarrow{u_i} X)_{i
+\in I}$ (indexed by an $I \in U$), such that the $u_i$ are % source misprint: $I \in U$ for $I \in 𝒰$
+étale and $X = \bigcup_{i} u_i (X_i)$ (in the
+set-theoretic sense).
+
+It is convenient to associate with every $X$ the subcategory $\Et_{/X}$ of
+$(\Sch)_{/X}$ formed by the arrows $X'\to X$ that are étale. One
+will endow it with the ``induced topology'' (III) by the étale topology of
+$(\Sch)$, (also called ``étale topology on $X$''), and one
+will denote by $X_{\text{ét}}$ the site thus obtained (``étale site'' of $X$)
+\footnote{Let us note however that it would be preferable to denote by
+  $X_{\text{ét}}$ the topos $\widetilde{X_{\text{ét}}}$ defined by
+  the étale site of $X$. For practical reasons, we shall adhere
+  in this Seminar to the notations introduced here (which are
+  those of the original seminar).}. Let us note that every morphism of
+$\Et_{/X}$ is étale (\SGA 1 I 4.8), from which it follows that a family
+$(X'_i \xrightarrow{u_i} X')_{i \in I}$ in $X_{\text{ét}}$ is covering
+if and only if it is \emph{surjective} \ie
+$\bigcup_{i} u_{i}(X'_{i}) = X'$. One sees at once
+(\cf \hyperref[VII.prop3.1]{3.1}) that $X_{\text{ét}}$ is a $\Uu$-site so the results
+of Exp. I to VI are applicable. The topos
+$\widetilde{X_{\text{ét}}}$ of $𝒰$-sheaves on $X_{\text{ét}}$
+is the \emph{étale topos} of $X$.
+
+\subsection{}\etiquette[1.3]{VII.subsec1.3}
+
+In\pageoriginale what follows, unless expressly stated otherwise,
+all the topological
+notions that we shall consider in $\Et_{/X}$ or $(\Sch)$
+are to be understood in the sense of the étale topology. Moreover, in language
+and notation, one will commonly write $X$ instead of $X_{\text{ét}}$
+or $Et_{/X}$. Thus, one will call ``sheaf on $X$'' (understood: % source misprint: $Et_{/X}$ for $\Et_{/X}$
+for the étale topology) a sheaf on the site $X_{\text{ét}}$. One
+will denote by $\widetilde{X_{\text{ét}}}$ the category of these
+sheaves, which is a
+$\Uu$-topos. If $F$ is an abelian sheaf on $X$, one
+will denote by $H^{i} (X, F)$ its cohomology groups, which would be
+denoted $H^{i} (X_{\text{ét}}, F)$ in Exp. V.
+
+\subsection{}\etiquette[1.4]{VII.subsec1.4}
+
+Let $f : X \to Y$ be a morphism of schemes. Then the inverse image
+functor
+$$
+f^{\ast} : Y' \mapsto \fprod{Y'}{X}{Y}
+$$
+induces a functor
+\begin{equation*}
+f^{\ast}_{\text{ét}} : \Et_{/Y} \to \Et_{/X}\tag{$\ast$}
+\end{equation*}
+which commutes with finite $\varprojlim$ and transforms covering families
+into covering families; it is consequently a morphism of sites
+$$
+f^{\ast}_{\text{ét}} : X_{\text{ét}} \to Y_{\text{ét}}{\quoi},
+$$
+thus inducing a functor on the category of sheaves:
+$$
+f^{\text{ét}}_{\ast} : \widetilde{X_{\text{ét}}} \to \widetilde{Y_{\text{ét}}}
+$$
+by
+$$
+f^{\text{ét}}_{\ast}  (F) = F \circ f^{\ast}_{\text{ét}}{\quoi}.
+$$
+Moreover $f^{\text{ét}}_{\ast}$ admits a left adjoint
+$$
+f^{\ast}_{\text{ét}} : \widetilde{Y_{\text{ét}}} \to
+\widetilde{X_{\text{ét}}}
+$$
+extending\pageoriginale the one considered in $(\ast)$, and commuting with
+arbitrary $\varinjlim$ and with finite $\varprojlim$ \ie
+$f^{\ast}_{\text{ét}}$ defines a \emph{morphism of topoi}
+$$
+f_{\text{ét}} : \widetilde{X_{\text{ét}}} \to \widetilde{Y_{\text{ét}}}{\quoi}.
+$$
+
+Obviously, for a composite of two morphisms of schemes
+$$
+X \xrightarrow{f} Y \xrightarrow{g} Z
+$$
+one has canonical isomorphisms
+\begin{equation*}
+\begin{cases}
+(gf)^{\text{ét}}_{\ast} \simeq g_{\ast}^{\text{ét}}
+  f_{\ast}^{\text{ét}} &\quav \mbox{ whence}\\
+(gf)^{\ast}_{\text{ét}} \simeq f^{\ast}_{\text{ét}}
+  g^{\ast}_{\text{ét}} &\quav \mbox{ \ie one has
+    an isomorphism}\\
+(gf)_{\text{ét}} \simeq g_{\text{ét}} f_{\text{ét}}&\quav
+\end{cases}
+\end{equation*}
+(so that one obtains a ``pseudo-functor'' (\SGA 1 VI 8) from the
+category $(\Sch)$ to the category $(\Top)$ of topoi $\in 𝒰'$, where
+$𝒰'$ is the smallest universe such that $𝒰 \in
+𝒰'$; compare IV).
+
+\subsection{Notations}\etiquette[1.5]{VII.subsec1.5}
+
+In what follows we shall often write $f^{\ast}$, $f_{\ast}$ instead
+of $f^{\ast}_{\text{ét}}$, $f^{\text{ét}}_{\ast}$. If $f : X \to Y$
+is a morphism of schemes, the functors $R^{i}
+f_{\ast}^{\text{ét}}$ will therefore simply be denoted $R^{i} f_{\ast}$.
+Let us recall with these notations the Leray spectral sequence for $f$,
+and an abelian sheaf $F$ on $X$ (\hyperrefext[V][V.sec5]{5}):
+$$
+H^{\ast} (X, F) \Longleftarrow E^{p. q}_2 = H^{p}(Y, R^q f_\ast (F)){\quoi}. % source misprint: $E^{p. q}_2$ (period for comma), also in the next display
+$$
+Likewise if one has two morphisms $f : X \to Y$ and $g : Y \to Z$, one
+has a Leray spectral sequence (spectral sequence of composite
+functors)
+$$
+R^{\ast} (gf)_{\ast} (F) \Longleftarrow E^{p. q}_2 = R^{p} g_{\ast} (R^q
+f_\ast (F)){\quoi}.
+$$
+
+\subsection{}\etiquette[1.6]{VII.subsec1.6}
+
+When\pageoriginale $f : X \to Y$ is itself an étale morphism, one can
+consider $X$ as an object of $Y_{\text{ét}}$, and one has a canonical
+\emph{isomorphism of sites}
+$$
+X_{\text{ét}} \xrightarrow{\sim} (Y_{\text{ét}})_{/X}{\quoi}.
+$$
+By means of this isomorphism, the functor $f^{\ast}_{\text{ét}} : Y'\mapsto
+\fprod{Y'}{X}{Y}$ of $(\ast)$ is identified with the internal base change
+functor in the category $\Et_{/Y}$. It follows that the functor
+$$
+f^{\ast} : \widetilde{Y_{\text{ét}}} \to \widetilde{X_{\text{ét}}}
+$$
+is then isomorphic to the functor ``\emph{restriction} to $Y$'' % source misprint: presumably "restriction to $X$"
+$$
+f^{\ast} (F) \simeq F \circ i_{X/Y}{\quoi},
+$$
+where $F$ is a sheaf on $Y_{\text{ét}}$, and $i_{X/Y} =
+X_{\text{ét}} \to Y_{\text{ét}}$ % source misprint: "=" for ":" in $i_{X/Y} = X_{\text{ét}} \to Y_{\text{ét}}$
+is the obvious functor (consisting in regarding a scheme étale over
+$X$, $u : X'\to X$, as a scheme étale over $Y$ via $fu : X'\to Y$).
+
+\subsection{Universe questions}\etiquette[1.7]{VII.subsec1.7}
+
+One will note that if $X \neq ∅$, then $X_{\text{ét}}$
+\emph{is not} an element of the chosen universe $𝒰$. However,
+as we have pointed out, one sees easily (\hyperref[VII.prop3.1]{3.1}) that
+one can find a full subcategory $C$ of $X_{\text{ét}}$,
+\emph{element of} $𝒰$, satisfying the conditions of the ``comparison lemma'' (III), so that the restriction functor
+induces an equivalence $\widetilde{C} \to
+\widetilde{X_{\text{ét}}}$. Thus, the \emph{étale topos} is
+equivalent to a topos defined in terms of a site $C \in 𝒰$.
+In other words, $X_{\text{ét}}$ is a $U$-site so by virtue of % source misprint: $U$-site for $𝒰$-site
+\loccit the results of Exposés I to VI are applicable to this site.
+
+\section{Examples of sheaves}\etiquette[2]{VII.sec2}\pageoriginale
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\item Let $F \in \Ob (\Sch)_{/X}$ be a scheme over $X$, and
+  for every $X'$ over $X$, let us set
+$$
+F(X') = \Hom_X (X', F){\quoi}.
+$$
+The functor $(\Sch)^{\circ}_{/X} \to (\Ens)$ thus defined is a
+sheaf for the étale topology (and even for the finer
+fpqc topology studied in \SGA 3 IV). In other words the étale topology
+on $(\Sch)$ is coarser than the canonical topology. This is
+indeed, essentially, the content of \SGA 1 VIII 5.1 (\cf also
+\SGA 3 IV 6.3.1). A fortiori, the restriction of this sheaf to
+$X_{\text{ét}}$ is a sheaf. One will still denote it by $F$,
+when no confusion is to be feared \footnote{\etiquette[6]{page6}But
+one will take care that if $X \neq
+  ∅$, the functor $\varphi$ which associates with $F \in \Ob (\Sch)_{/X}$
+  the corresponding sheaf $\varphi(F)$ is \emph{not}
+  fully faithful, nor even faithful, and that one cannot reconstruct $F$
+(mod.\ isom.) knowing $\varphi(F)$. For example; if $S = \Spec k$, % source misprint: semicolon after "Par exemple"; $S$ for $X$
+  $k$ an alg.\ closed field, the knowledge of $\varphi(F)$ is equivalent to
+  that of the set underlying $F$ only (by virtue of
+  \hyperrefext[VIII][VIII.cor2.4]{2.4}).
+Compare IV}. Note also that the functor thus obtained
+\begin{equation*}
+(\Sch)_{/X} \to \widetilde{X_{\text{ét}}}\tag{$\ast$}
+\end{equation*}
+commutes with finite $\varprojlim$ (this is trivial). This implies for
+example that when $F$ is a group scheme (\resp\ldots) over $X$,
+then the sheaf that it defines is a sheaf of groups (\resp\ldots).
+ Let us note that the functor $\Et_{/X} \to \widetilde{X_{\text{ét}}}$
+induced by (*) is none other than the canonical functor, associating with
+every $X'\in \Ob \widetilde{X_{\text{ét}}}$ the functor on % source misprint: presumably $X'\in \Ob X_{\text{ét}}$
+$X_{\text{ét}}$ that it represents. It is therefore an isomorphism of the
+category $\Et_{/X}$ onto a full subcategory of the étale topos
+$\widetilde{X_{\text{ét}}}$, by which we
+generally identify an $X \in \Ob X_{\text{ét}}$  with the
+corresponding sheaf, which will be denoted $\widetilde{X}$ or simply $X$.
+
+Obviously one will have $H^{\circ}(X, F) = \Hom_{(\Sch)_{/X}} (X, F)$.
+
+Let us also give an interpretation of $H^1(X, F)$ when $F$ is
+a group prescheme over $X$ (commutative if one likes, so
+that the definition\pageoriginale of $H^{1}(X, F)$ comes under Exp. V;
+for the general case one may consult the thesis of J. Giraud
+\footnote{\etiquette[7]{page7}}). % source misprint: empty footnote, as in the French
+Then well-known arguments, which
+I refrain from repeating here, show that $H^1 (X, F)$ is
+canonically isomorphic to the group of classes (mod.\ isomorphism) of
+\emph{sheaves of sets on} $X_{\text{ét}}$
+  \emph{principal homogeneous under $F$\footnote{or $F$-torsors in the
+    terminology of \loccit.}}. When $F$ is \emph{affine} over
+$X$, then \SGA 1 VIII 2.1 implies (again by standard
+arguments, \cf thesis of J. \textsc{Giraud}) that $H^{1} (X, F)$ is also the
+group of classes of \emph{schemes} $P$ over $X$, on which $F$
+acts on the right and which are ``principal homogeneous bundles over $X$ in
+the sense of the étale topology'' \ie locally trivial in the sense of
+the étale topology \footnote{or \emph{representable} $F$-\emph{torsors}
+  in the terminology now accepted}.
+ \end{enumerate}
+
+\begin{enonce*}[remark]{Remarks 2.1}\etiquette[2.1]{VII.rem2.1}
+One will take care that if one denotes, for every scheme $Z$ over $X$,
+by $\varphi_{X} (Z)$ the associated sheaf on $X_{\text{ét}}$, and if $f : Y
+\to X$ is a morphism of schemes, one has an obvious homomorphism
+(functorial in $Z$)
+\begin{equation*}
+f^{\ast} (\varphi_X (Z)) \to \varphi_Y (Z_Y),\quad Z_y =
+\fprod{Z}{Y}{X}{\quoi},\tag{$\ast$} % source misprint: $Z_y$ for $Z_Y$
+\end{equation*}
+\ie an obvious homomorphism
+$$
+\varphi_X (Z) \to f_{\ast} (\varphi_Y (Z_Y)){\quoi},
+$$
+namely the homomorphism functorial in $X'\in \Ob X_{\text{ét}}$
+$$
+\Hom_X (X', Z) \to \Hom_Y (X'_{Y}, Z_{Y}){\quoi}.
+$$
+But one will take care that \emph{in general $(\ast)$ is not an
+isomorphism, \ie the formation of the étale sheaf associated with a
+relative scheme does not commute with inverse image functors}. However
+$(\ast)$ is an isomorphism in the particular case where $Z$ is étale
+over $X$. Likewise,\pageoriginale the functor
+$$
+\varphi_{X} : \Sch_{/X} \to \widetilde{X_{\text{ét}}}
+$$
+\emph{is not faithful} if $X \neq ∅$ \footnote{\Cf for this
+  the note at the bottom of page \pagehyperref[page6]{6}}; however its restriction to $X_{\text{ét}}$,
+which is none other than the canonical functor
+$X_{\text{ét}}\to \widetilde{X_{\text{ét}}}$, is \emph{fully
+  faithful}, because by virtue of a) the topology of $X_{\text{ét}}$ is
+coarser than its canonical topology.
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item Let us note that $(\ast)$ also commutes with direct sums
+  indexed by the $I \in 𝒰$, as one verifies easily. In
+  particular, if for every set $I$, one denotes by $I_{X}$ the constant
+  $X$-scheme defined by $I$ (\SGA 3 I 1.8), direct sum of I % source misprint: "I" not in math mode
+  copies of $X$, then the associated sheaf is none other than the
+  constant sheaf $I_{X_{\text{ét}}}$ (direct sum of $I$ copies of the
+  final sheaf on $X_{\text{ét}}$). As the functor $I \mapsto I_X$ also
+  commutes with finite $\varprojlim$, one sees that it transforms group
+  into group, commutative group into commutative group \etc If $G$ is
+  an ordinary commutative group, one will simply write $H^{i}(X, G)$
+  instead of $H^{i}(X, G_X)$. Suppose, for example, that $G$ is a
+  finite group, then $G_X$ is finite hence affine over $X$, so
+  using the final remark of a) one obtains an interpretation of
+  $H^{1} (X, G)$ as the set \emph{of classes of principal Galois
+  coverings with group $G$} (\SGA 1 V 2.7). When $X$ is
+  connected and endowed with a geometric point $a$, then in terms of the ``fundamental group'' $\pi_1 (X, a)$ (\SGA 1 V 7) one obtains
+  the canonical isomorphism
+\begin{equation*}
+H^1(X, G) \simeq \Hom(\pi_1(X, a), G){\quoi},\tag{${\ast}{\ast}$}
+\end{equation*}
+(where one has assumed $G$ commutative).
+
+One can say that in passing from Zariski cohomology to the étale
+topology, ``one has done what was needed'' to obtain ``the right''
+$H^1$ (which appears on the right-hand\pageoriginale side of $(\ast)$) for a finite constant group of % source misprint: presumably $({\ast}{\ast})$ for $(\ast)$
+coefficients $G$. \emph{It is a remarkable fact, which will be
+proved in the rest of this seminar, that this also suffices to
+find the ``right'' $H^{i} (X, G)$  for every torsion group
+of coefficients (at least if $G$ is prime to the residue
+characteristics of $X$)}.
+
+\item Let $F$ be an $\Oo_X$-Module on $X$, in the sense of the Zariski
+topology. Then (with the notations of \SGA 3 I 4.6) one defines a
+functor
+$$
+W(F) : (\Sch)_{/X}^\circ \to (\Ens)
+$$
+by
+$$
+W(F)(X') = \Gamma (X', F \otimes_{\Oo_{X}} \Oo_{X'}){\quoi}.
+$$
+This functor is again a sheaf for the étale topology (and even
+for the fpqc topology) as follows again from \SGA 1 VIII 1.6 and
+\SGA 3 IV 6.3.1. A fortiori, the restriction of $W(F)$ to $X_{\text{ét}}$ is
+again a sheaf, which one will again denote $W(F)$. By definition one will
+therefore have $H^{\circ} (X, W(F)) = \Gamma(F) = H^{\circ} (X, F)$. But one has
+better if $F$ is quasi-coherent, \cf \hyperref[VII.prop4.3]{4.3}
+\end{enumerate}
+\end{enonce*}
+
+\section{Generators of the étale topos. Cohomology of a
+  $\protect\varinjlim$ of
+  sheaves}\etiquette[3]{VII.sec3}
+
+\begin{enonce*}{Proposition 3.1}\etiquette[3.1]{VII.prop3.1}
+Let $X$ be a scheme, $C$ a full subcategory of $X_{\text{\rm
+    ét}}$, such
+that for every $X'$ étale over $X$ which is affine, $C$ contains an
+object isomorphic to $X'$. Then $C$ is a ``family of topological
+generators'' of the site $X_{\text{\rm ét}}$ hence a family of generators of the
+topos $\widetilde{X_{\text{\rm ét}}}$, and the restriction functor
+$\widetilde{X_{\text{\rm ét}}} \to \widetilde{C}$  is an equivalence of
+categories (where $C$ is endowed with the topology induced by that of
+    $X_{\text{\rm ét}}$).
+\end{enonce*}
+
+Trivial\pageoriginale using the ``comparison lemma''.
+
+\begin{enonce*}{Corollary 3.2}\etiquette[3.2]{VII.cor3.2}
+Suppose that $X$ is quasi-separated. Let us call restricted étale site
+of $X$ the full subcategory $C$ of $X_{\text{\rm ét}}$ formed
+by the schemes étale over $X$ which are of finite presentation over $X$,
+endowed with the topology induced by $X_{\text{\rm ét}}$. Then:
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item $C$ is stable under fibered products, and is a site of finite type
+if $X$ is quasi-compact.
+
+\item The restriction functor $\widetilde{X_{\text{\rm ét}}} \to
+\widetilde{C}$ is an equivalence of categories.
+\end{enumerate}
+\end{enonce*}
+
+Assertion (i) is trivial, and (ii) follows from \hyperref[VII.prop3.1]{3.1} since $C$ satisfies
+the condition of \hyperref[VII.prop3.1]{3.1} thanks to the fact that $X$ is quasi-separated, which
+implies that if $X'$ is quasi-compact, for example affine, it is
+quasi-compact \emph{over} $X$ (\EGA IV 1.2.4, where one takes $Z = \Spec
+\ZZ$), hence of finite presentation over $X$ if $X'$ is
+locally of finite type over $X$.
+
+\begin{enonce*}{Proposition 3.3}\etiquette[3.3]{VII.prop3.3}
+Suppose $X$ quasi-compact and quasi-separated. Then the functors
+$H^{q} (X_{\text{\rm ét}}, F)$ on the category of abelian
+sheaves on $X_{\text{\rm ét}}$ commute with $\varinjlim$.
+\end{enonce*}
+
+Indeed, one can replace $X_{\text{ét}}$ by $C$ by virtue of
+\hyperref[VII.cor3.2]{3.2} (ii), now as $X$ is quasi-compact one has $X \in
+\Ob C$, and the conclusion follows from \hyperref[VII.cor3.2]{3.2} (i) and
+\hyperrefext[VI][VI.subsubsec6.1.2]{6.1.2} (3) .
+
+\section{Comparison with other topologies}\etiquette[4]{VII.sec4}
+
+\setcounter{subsection}{-1}
+\subsection{}\etiquette[4.0]{VII.subsec4.0}
+
+First of all let us note that the examples of sheaves on
+$X_{\text{ét}}$ considered in no.~2 are in fact in a
+natural way \emph{restrictions} of sheaves\pageoriginale defined
+on $(\Sch)_{/X}$ endowed with its étale topology (or even with the
+fpqc topology). In a general way, let
+$$
+u^{\ast} : X_{\text{ét}} \to (\Sch)_{/X}
+$$
+be the inclusion functor, which is continuous (III) and commutes with
+finite $\varprojlim$, hence defines a \emph{morphism of sites}
+$$
+u : (\Sch)_{/X} \to X_{\text{ét}}{\quoi},
+$$
+whence a functor
+$$
+u_{\ast} : \widetilde{(\Sch)_{/X}} \to \widetilde{X_{\text{ét}}}
+$$
+on the associated categories of sheaves:
+$$
+u_{\ast} (F) \to F \circ u{\quoi}, % source misprint: presumably "=" for "\to"
+$$
+and a left adjoint functor\footnote{Strictly speaking, as
+$(\Sch)_{/X}$ is a $\Uu$-category but \emph{not} a
+$\Uu$-site one cannot invoke III for the existence of
+$u^{\ast}$; However, one easily constructs $u^{\ast}$ by
+$$
+u^{\ast} (F) (X') = (p_{X'})^{\ast}_{\text{ét}} (F) (X')\quad (X'\in \Ob \Sch_{/X}){\quoi},
+$$
+where $p_{X'}$ denotes the structure morphism $X'\to X$. On the other
+hand, to give a meaning to \hyperref[VII.prop4.1]{4.1} (ii) and justify the
+indicated proof of \hyperref[VII.prop4.1]{4.1}, it is appropriate
+to introduce a universe $\Vv$ such that $\Uu \in \Vv$, and to
+consider the sheaves occurring in the formulas
+\hyperref[VII.prop4.1]{4.1} (i) as sheaves with values in
+$\Vv\text{-}(\Ens)$. One can also, if one wants to work only with
+$U$-sites, replace $(\Sch)_{/X}$ by a full subcategory % source misprint: $U$ for $𝒰$ (twice in this sentence); the subcategory is also written $(\Sch)_{/X}$
+$(\Sch)_{/X}$ stable under finite $\varprojlim$, containing $C$ of
+\hyperref[VII.prop3.1]{3.1}, and which is $U$-small.} to the latter
+$$
+u^{\ast} : \widetilde{X_{\text{ét}}} \to \widetilde{\Sch_{/X}}
+$$
+This being so:
+
+\begin{enonce*}{Proposition 4.1}\etiquette[4.1]{VII.prop4.1}
+\begin{enumerate}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item The functor $u^{\ast}$ is fully faithful, hence for every
+sheaf $G$ on $X_{\text{\rm ét}}$, the canonical homomorphism $G
+\mapsto u_{\ast} u^{\ast} (G)$ is an isomorphism. % source misprint: presumably "\to" for "\mapsto"
+
+\item Let $G$ (\resp $F$) be an abelian sheaf on $X_{\text{\rm ét}}$ (\resp
+$(\Sch)_{/X}$). Then the following canonical homomorphisms (defined for
+example as edge homomorphisms of the Leray spectral sequence % source misprint: closing parenthesis missing
+are\pageoriginale isomorphisms:
+\begin{gather*}
+H^{\ast} (X_{\text{\rm ét}}, F \circ u) \xrightarrow{\sim} H^{\ast}((\Sch)_{/X}, F)\\
+H^{\ast} (X_{\text{\rm ét}}, F \circ u) \xrightarrow{\sim} H^{\ast}((\Sch)_{/X}, F){\quoi}.
+\end{gather*}
+% source misprint: the two displayed homomorphisms are printed identically ($G$ does not occur)
+\end{enumerate}
+
+\end{enonce*}
+
+Indeed, the functor $u$ is a comorphism and one can then
+apply (III).
+
+Thus, (i) shows that for the study of the cohomology of sheaves, % source misprint: presumably (ii) for (i)
+it is essentially equivalent to work with the
+``small'' étale site $X_{\text{ét}}$, or the ``big'' étale site
+$(\Sch)_{/X}$.
+
+\setcounter{subsection}{1}
+\subsection{}\etiquette[4.2]{VII.subsec4.2}
+
+On the other hand, it is appropriate to introduce in $(\Sch)$ (hence in the
+$(\Sch)_{/X}$) various topologies other than the étale topology, of which
+the most useful are defined in \SGA 3 IV 6.3. The coarsest
+among the latter is the \emph{Zariski topology} $(\Zar)$, defined
+by the pretopology where the covering families are the surjective
+families of open immersions; it is coarser than the
+étale topology. The finest of these topologies is the \emph{``faithfully flat quasi-compact'' topology}, abbreviated (fpqc), which is the coarsest
+of the topologies for which the covering families in the sense of
+Zariski, as well as the faithfully flat quasi-compact morphisms,
+are covering; the fpqc topology is finer than the étale
+topology. As we have already remarked, the various examples of
+sheaves on $(\Sch)/X$ considered in no.~2 are in fact already % source misprint: $(\Sch)/X$ for $(\Sch)_{/X}$
+sheaves for the fpqc topology.
+
+\subsubsection{}\etiquette[4.2.1]{VII.subsubsec4.2.1}
+
+One will take care however that for an abelian sheaf $F$ on
+$(\Sch)_{/X}$ for the topology (fpqc), (or a topology, such as % source misprint: this parenthesis is never closed
+fppf, considered in \SGA 3, the  cohomology groups of $F$ for
+the fpqc topology (\resp\ldots) are not always isomorphic to the
+cohomology groups for\pageoriginale the étale topology, and
+this even if $X$ is the spectrum of a field $k$, and $F$ is
+representable by an algebraic group over $k$, even as far as
+$H^{1}$ is concerned. In a general way, one can show that the
+étale topology gives the ``right'' cohomology groups for
+the groups of coefficients which are \emph{étale}, or more generally
+\emph{smooth}, group schemes over
+$X$\footnote{\Cf A Grothendieck, Le groupe de Brauer III th 11.7, in
+``Dix exposés sur la topologie des schémas'', North Holland Pub.
+Cie}, but it is no longer the same for group schemes such
+as the \emph{radicial} groups over $S$, for which it is appropriate % source misprint: $S$ for $X$
+to replace the étale topology, still too coarse, by the
+fpqc, or fppf, topology.
+
+\subsubsection{}\etiquette[4.2.2]{VII.subsubsec4.2.2}
+
+As an example of the relations between the cohomologies relative to
+different topologies, let us point out here the case of the Zariski
+topologies and of the étale topology. We shall denote by $X_{\Zar}$ the
+site of Zariski opens of $X$, so that one has a canonical inclusion
+functor
+$$
+u^{\ast} : X_{\Zar} \to X_{\text{ét}}
+$$
+which defines a morphism of sites
+$$
+u : X_{\text{ét}} \to X_{\Zar}{\quoi},
+$$
+whence corresponding direct image functors
+$$
+f_{\ast} : \widetilde{X_{\text{ét}}} \to \widetilde{X_{\Zar}}\quad
+(f_{\ast} (F) = F \circ u){\quoi},
+$$
+and inverse image
+$$
+f^{\ast} : \widetilde{X_{\Zar}} \to \widetilde{X_{\text{ét}}}{\quoi},
+$$
+adjoint to one another; geometrically, it is appropriate to interpret
+the pair $(f_{\ast}, f^{\ast})$ as a morphism of topoi
+$$
+f : \widetilde{X_{\text{ét}}} \to \widetilde{X_{Zar}}{\quoi}. % source misprint: $X_{Zar}$ for $X_{\Zar}$
+$$
+One deduces from it a homomorphism of cohomological functors
+$$
+H^{\ast} (X_{\Zar}, f_{\ast} (F)) \to H^{\ast} (X_{\text{ét}}, F)
+$$
+and\pageoriginale a Leray spectral sequence
+$$
+H^{\ast} (X_{\text{ét}}, F) \Longleftarrow H^{p} (X_{\Zar}, R^q
+f_{\ast} (F)){\quoi},
+$$
+where $F$ is an abelian sheaf on $X_{\text{ét}}$. This spectral sequence
+summarizes the general relations between étale cohomology and Zariski
+cohomology. Of course, for sheaves of coefficients $F$ such
+as sheaves of constant coefficients, this spectral sequence is in
+general far from trivial, \ie in general one will have $R^q f_{\ast}
+(F) \neq 0$  (take notably the case where $X$ is the spectrum of a
+field). However:
+
+\begin{enonce*}{Proposition 4.3}\etiquette[4.3]{VII.prop4.3}
+Let $F$ be a variable sheaf of modules on the prescheme $X$
+(sheaf in the sense of the Zariski topology), whence a sheaf
+$F_{\text{\rm ét}}$ on $X_{\text{\rm ét}}$ (\cf 2, c) and a
+homomorphism of cohomological functors
+$$
+H^{\ast} (X, F) \to H^{\ast} (X_{\text{\rm ét}}, F_{\text{\rm ét}}){\quoi}.
+$$
+When $F$ is quasi-coherent, the preceding homomorphism is an isomorphism.
+\end{enonce*}
+
+Indeed, the left-hand side is none other than $H^{\ast} (X_{\Zar'} % source misprint: prime for comma in $X_{\Zar'}$
+f_{\ast} (F_{\text{ét}}))$, and with the preceding notations, it
+suffices to prove that one has
+$$
+R^q f_{\ast} (F) = 0\quad \mbox{for}\quad q > 0{\quoi}.
+$$
+This follows at once, thanks to the procedure for computing the $R^q f_{\ast}$
+and thanks to the fact that the affine opens form a base of the
+topology of $X$, from the
+
+\begin{enonce*}{Corollary 4.4}\etiquette[4.4]{VII.cor4.4}
+If $X$ is affine, one has
+$$
+H^{q} (X_{\text{\rm ét}}, F_{\text{\rm ét}}) = 0\quad \mbox{for}\quad q > 0{\quoi}.
+$$
+\end{enonce*}
+
+To see this, let $C = X_{\text{ét}}$, and $C'$ the full subcategory
+formed by the \emph{affine} $X'$, then by virtue of \hyperref[VII.prop3.1]{3.1} one will have
+$$
+H^{q} (C, F_{\text{ét}}) \simeq H^{q} (C', F | C'){\quoi}.
+$$
+
+It suffices\pageoriginale therefore to prove that $F | C'$ is
+$C'$-acyclic \hyperrefext[V][V.def4.1]{4.1}, or again satisfies the condition of
+\hyperrefext[V][V.prop4.3]{4.3} \ie that for every $X'\in \Ob C'$ and every covering
+family $ℛ = (X'_{i} \to X')_i$ in $C'$, one has $H^{q}
+(ℛ, F) = 0$ for $q > 0$. Now one can suppose $(X'_{i})_{i}$
+finite, then, at the cost of replacing the $X'_{i}$ by their sum, that the
+covering family consists of one morphism $X'_{i} \to X'$ which is
+covering, \ie (étale and) surjective. Hence one is reduced to proving that
+if $f ; X \to Y$ is a surjective étale morphism of affine schemes % source misprint: semicolon for colon in $f ; X \to Y$
+and $F$ a quasi-coherent module on $X$, then
+\begin{equation*}
+H^q (X /Y, F) = 0\quad \mbox{for}\quad q > 0{\quoi}.\tag{$\ast$}
+\end{equation*}
+Now this is proved in TDTE I, B, \hyperref[VII.subsec1.1]{1.1}. (in FGA, \cf ref [4] of
+IX).
+
+\begin{enonce*}[remark]{Remarks 4.5}\etiquette[4.5]{VII.rem4.5}
+In fact, by \loccit, to have $(\ast)$ it suffices that $X \to Y$ be
+surjective, and flat (instead of étale). This makes it possible to show by the
+preceding proof, that one still has isomorphisms analogous
+to that of \hyperref[VII.prop3.3]{3.3}, on replacing in it the étale site $X_{\text{ét}}$ by % source misprint: presumably 4.3 for 3.3
+$(\Sch)_{/X'}$ endowed with any one of the topologies finer than that
+of Zariski considered in SGA 3 IV 6.3, for example the fpqc topology.
+\end{enonce*}
+
+\section{Cohomology of a projective limit of schemes}\etiquette[5]{VII.sec5}
+
+\subsection{}\etiquette[5.1]{VII.subsec5.1}
+
+Let $I$ be an increasing filtered preordered set,
+$$
+\mathfrak{X} = (X)_{i \in I} % source misprint: $(X)_{i \in I}$ for $(X_i)_{i \in I}$
+$$
+a projective system of schemes, the transition morphisms $u_i :
+X_i \to X_j$ $(i \geq j)$ being \emph{affine}. Let us recall (\EGA IV
+8\ldots) that under these conditions,\pageoriginale the projective limit
+$$
+X  = \varprojlim X_i
+$$
+exists in the category of schemes, (and even in the category of
+ringed spaces in local rings) and can be constructed as follows:  one
+chooses $i_{0} \in I$, so that for $i \geq i_0$, one has an
+$X_{i_0}$-isomorphism (\EGA II 1.2 and 1.3)
+$$
+X_i = \Spec 𝒜_{i}{\quoi},
+$$
+where $𝒜_i$ is a quasi-coherent Algebra on $X_i$, the % source misprint: presumably $X_{i_0}$ for $X_i$
+$𝒜_i$ $(i \geq i_0)$ thus forming an inductive system of
+such Algebras. Setting
+$$
+𝒜 = \varinjlim_{i} 𝒜_i{\quoi},
+$$
+one can take
+$$
+X = \Spec 𝒜{\quoi}.
+$$
+Moreover, denoting by esp $S$ the topological space underlying
+a scheme $S$, one shows (\EGA IV 8\ldots) that the canonical
+map
+$$
+\esp X \to \varprojlim \esp (X_i)
+$$
+is a \emph{homeomorphism} and that the canonical homomorphism of
+sheaves of rings
+$$
+\varinjlim_{i} \gamma^{-1}_{i} (\Oo_{X_i}) \to \Oo_X
+$$
+is bijective, where $\gamma_i : X \to X_i$ is the canonical continuous
+map.
+
+\subsection{}\etiquette[5.2]{VII.subsec5.2}
+
+Figuratively, one can summarize the content of \EGA IV 8, 9 by
+saying that, \emph{when $X_{i_0}$ is quasi-compact and
+quasi-separated}, then ``every datum of schematic nature over $X$,
+of finite presentation over $X$'', is equivalent\pageoriginale to a
+datum of the same
+nature over one of the $X_i$, ``for $i$ large enough''. Thus, one proves
+(\EGA IV 8 $\ldots$):
+
+\begin{enumerate}
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\item if $i_1 \in I$ and if $X'_{i_1}$, $X''_{i_1}$ are two
+schemes of finite presentation over $X_{i_1}$, then setting for every $i
+\geq i_1$
+$$
+X'_{i} = \fprod{X'_{i_1}}{X_i}{X_{i_1}},\quad X' = \fprod{X'_{i_1}}{X}{X_{i_1}}{\quoi},
+$$
+and defining likewise $X''_i$, $X''$, the canonical map
+$$
+\varinjlim_{i \geq i_1} \Hom_{X_i} (X'_i, X''_i) \to
+\Hom_X (X', X'')
+$$
+is bijective.
+
+\item For every scheme $X'$ of finite presentation over $X$, there exist
+an index $i_1 \in I$, a scheme $X'_{i_1}$ of finite presentation
+over $X_{i_1}$, and an $X$-isomorphism
+$$
+X'\simeq \fprod{X'_{i_1}}{X}{X_{i_1}}{\quoi}.
+$$
+\end{enumerate}
+
