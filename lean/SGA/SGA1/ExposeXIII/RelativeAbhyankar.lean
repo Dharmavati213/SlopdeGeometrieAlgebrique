@@ -38,7 +38,13 @@ on the geometric fibre is descended along a purely inseparable extension of frac
 (`IsTameAlgebra.of_isPurelyInseparable`). Over a regular base of characteristic `p` the local ring
 of the geometric generic fibre at the generic point of `div fⱼ` is ind-étale, then radicial, over
 `A_(fⱼ)`, and both descents must be combined; over a general `S` the proof needs SGA 2 XIV 1.20
-(étale depth) and the descent showing that the `nᵢ` are prime to `p`.
+(étale depth) and the descent showing that the `nᵢ` are prime to `p`. For a normal `S`, the finite
+étale form of XIV 1.20 is
+`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`
+(`SGA.Foundations.Etale.PurityRegularMorphism`), and the reduction of 5.5 to codimension one, at
+the level of the ring `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`, is
+`exists_etale_kummerAlgebra_of_ringChar_eq_of_flat` (`SGA.SGA1.ExposeXIII.RelativeAbhyankarNormal`);
+it still assumes that `A'` is a normal domain, regular over `𝒪_{S,s}`.
 
 ## Notation in the statement
 

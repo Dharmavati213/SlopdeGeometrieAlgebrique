@@ -540,19 +540,21 @@ theorem IsPartOfRegularSystemOfParameters.isDiscreteValuationRing_localization {
 
 set_option maxHeartbeats 1600000 in
 -- the instance problems on the localizations of `S ⊗_A B` are large
-/-- XIII.5.2, the input in codimension one: let `A` be a regular local ring, `f₁, …, f_r` part of
-a regular system of parameters, `B` a finite étale `A[1/∏ fᵢ]`-algebra tamely ramified along
-`Σ div fᵢ` with ramification indices above `(fᵢ)` dividing `nᵢ`, the `nᵢ` nonzero in the residue
-fields `κ((f_j))` (e.g. prime to the residue characteristic of `A`), and
-`S ≅ A' = A[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`. Then the normalization of `S` in `S ⊗_A B` is étale over `S`
-above the height-one primes of `V(∏ Tᵢ)` (its maximal points). Such a prime lies over `(f_j)`
-for some `j` (heights are preserved, `A → S` being integral with going down), and we apply X.3.6
-over the discrete valuation ring `R = A_(f_j)`, in which the other `fᵢ` are units, so that
-`A' ⊗_A R` is `R[T_j]/(T_j^{n_j} - f_j)` up to the finite étale factor
-`R[Tᵢ, i ≠ j]/(Tᵢ^{nᵢ} - fᵢ)` (`formallyEtale_integralClosure_of_forall_isTamelyRamifiedAt`). -/
-theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRing A]
-    [IsRegularLocalRing A] {r : ℕ} (f : Fin r → A)
-    (hf : IsPartOfRegularSystemOfParameters f) (B : Type u) [CommRing B] [Algebra A B]
+/-- XIII.5.2, the input in codimension one, for a noetherian normal domain `A` and nonzero
+`f₁, …, f_r` generating distinct prime ideals `(fᵢ)` (`fᵢ ∉ (f_j)` for `i ≠ j`): let `B` be a
+finite étale `A[1/∏ fᵢ]`-algebra tamely ramified along `Σ div fᵢ` with ramification indices
+above `(fᵢ)` dividing `nᵢ`, the `nᵢ` nonzero in the residue fields `κ((f_j))`, such that
+`A' = A[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)` is a domain, and `S ≅ A'`. Then the normalization of `S` in `S ⊗_A B`
+is étale over `S` above the height-one primes of `V(∏ Tᵢ)` (its maximal points). Such a prime
+lies over `(f_j)` for some `j` (heights are preserved, `A → S` being integral with going down),
+and we apply X.3.6 over the discrete valuation ring `R = A_(f_j)`, in which the other `fᵢ` are
+units, so that `A' ⊗_A R` is `R[T_j]/(T_j^{n_j} - f_j)` up to the finite étale factor
+`R[Tᵢ, i ≠ j]/(Tᵢ^{nᵢ} - fᵢ)` (`formallyEtale_integralClosure_of_forall_isTamelyRamifiedAt`).
+The case of a regular local ring is `isEtaleAt_integralClosure_of_isTamelyRamifiedAlong`. -/
+theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong_of_isPrime (A : Type u)
+    [CommRing A] [IsNoetherianRing A] [IsDomain A] [IsIntegrallyClosed A] {r : ℕ}
+    (f : Fin r → A) (hne : ∀ i, f i ≠ 0) (hfp : ∀ i, (Ideal.span {f i}).IsPrime)
+    (hff : ∀ i j, i ≠ j → f i ∉ Ideal.span {f j}) (B : Type u) [CommRing B] [Algebra A B]
     [Algebra (Localization.Away (∏ i, f i)) B]
     [IsScalarTower A (Localization.Away (∏ i, f i)) B]
     [Module.Finite (Localization.Away (∏ i, f i)) B]
@@ -560,7 +562,8 @@ theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRin
     (n : Fin r → ℕ)
     (hdvd : ∀ (i : Fin r) (Q : Ideal (integralClosure A (FractionRing A ⊗[A] B))) [Q.IsPrime],
       Q.LiesOver (Ideal.span {f i}) → Q.ramificationIdx A ∣ n i)
-    (hn0 : ∀ i j, (n i : A) ∉ Ideal.span {f j}) (S : Type u) [CommRing S] [Algebra A S]
+    (hn0 : ∀ i j, (n i : A) ∉ Ideal.span {f j}) (hdom : IsDomain (KummerAlgebra n f))
+    (S : Type u) [CommRing S] [Algebra A S]
     (σ₀ : S ≃ₐ[A] KummerAlgebra n f) (q : Ideal (integralClosure S (S ⊗[A] B)))
     [q.IsPrime]
     (hqt : algebraMap A S (∏ i, f i) ∈ q.comap (algebraMap S (integralClosure S (S ⊗[A] B))))
@@ -579,15 +582,14 @@ theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRin
     refine Ideal.IsPrime.prod_mem_iff.mp ?_
     rw [Ideal.mem_comap, IsScalarTower.algebraMap_apply A S]
     exact hqt
-  have hf0 : f j ≠ 0 := hf.ne_zero j
-  have hp : (Ideal.span {f j}).IsPrime := hf.isPrime_span_singleton j
+  have hf0 : f j ≠ 0 := hne j
+  have hp : (Ideal.span {f j}).IsPrime := hfp j
   -- `q` lies over `(f_j)`
   have hqA : q.comap (algebraMap A (integralClosure S (S ⊗[A] B))) = Ideal.span {f j} := by
     have hle : Ideal.span {f j} ≤ q.comap (algebraMap A (integralClosure S (S ⊗[A] B))) := by
       rw [Ideal.span_le, Set.singleton_subset_iff]
       exact hj
     -- `A → S` is integral with going down, so `ht (q ∩ A) ≤ ht (q ∩ S) = 1`
-    have : IsDomain (KummerAlgebra n f) := KummerAlgebra.isDomain hnpos hf
     have : IsDomain S := Function.Injective.isDomain σ₀.toRingEquiv.toRingHom σ₀.injective
     have : FaithfulSMul A S := (faithfulSMul_iff_algebraMap_injective A S).mpr fun a b hab ↦
       KummerAlgebra.injective_algebraMap f hnpos (by rw [← σ₀.commutes, ← σ₀.commutes, hab])
@@ -635,7 +637,7 @@ theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRin
   -- `E = Frac A ⊗_A B` is finite étale over `Frac A`
   have hπK : IsUnit (algebraMap A (FractionRing A) (∏ i, f i)) := isUnit_iff_ne_zero.mpr
     ((map_ne_zero_iff _ (IsFractionRing.injective A _)).mpr
-      (Finset.prod_ne_zero_iff.mpr fun i _ ↦ hf.ne_zero i))
+      (Finset.prod_ne_zero_iff.mpr fun i _ ↦ hne i))
   let : Algebra (Localization.Away (∏ i, f i)) (FractionRing A) :=
     (IsLocalization.Away.lift _ hπK).toAlgebra
   have : IsScalarTower A (Localization.Away (∏ i, f i)) (FractionRing A) :=
@@ -739,7 +741,7 @@ theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRin
   have hunitR (i : {i // i ≠ j}) :
       IsUnit (algebraMap A (Localization.AtPrime (Ideal.span {f j})) (f i)) :=
     (IsLocalization.AtPrime.isUnit_to_map_iff _ (Ideal.span {f j}) _).mpr
-      (hf.notMem_span_singleton i.2)
+      (hff i j i.2)
   have hnunitR (i : {i // i ≠ j}) :
       IsUnit ((n i : ℕ) : Localization.AtPrime (Ideal.span {f j})) := by
     rw [← map_natCast (algebraMap A (Localization.AtPrime (Ideal.span {f j})))]
@@ -927,6 +929,35 @@ theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRin
   change a ∈ q.comap (algebraMap A (integralClosure S (S ⊗[A] B)))
   rw [Ideal.mem_comap, IsScalarTower.algebraMap_apply A S]
   exact haq
+
+/-- XIII.5.2, the input in codimension one: let `A` be a regular local ring, `f₁, …, f_r` part of
+a regular system of parameters, `B` a finite étale `A[1/∏ fᵢ]`-algebra tamely ramified along
+`Σ div fᵢ` with ramification indices above `(fᵢ)` dividing `nᵢ`, the `nᵢ` nonzero in the residue
+fields `κ((f_j))` (e.g. prime to the residue characteristic of `A`), and
+`S ≅ A' = A[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`. Then the normalization of `S` in `S ⊗_A B` is étale over `S`
+above the height-one primes of `V(∏ Tᵢ)` (its maximal points)
+(`isEtaleAt_integralClosure_of_isTamelyRamifiedAlong_of_isPrime`). -/
+theorem isEtaleAt_integralClosure_of_isTamelyRamifiedAlong (A : Type u) [CommRing A]
+    [IsRegularLocalRing A] {r : ℕ} (f : Fin r → A)
+    (hf : IsPartOfRegularSystemOfParameters f) (B : Type u) [CommRing B] [Algebra A B]
+    [Algebra (Localization.Away (∏ i, f i)) B]
+    [IsScalarTower A (Localization.Away (∏ i, f i)) B]
+    [Module.Finite (Localization.Away (∏ i, f i)) B]
+    [Algebra.Etale (Localization.Away (∏ i, f i)) B] (hB : IsTamelyRamifiedAlong f B)
+    (n : Fin r → ℕ)
+    (hdvd : ∀ (i : Fin r) (Q : Ideal (integralClosure A (FractionRing A ⊗[A] B))) [Q.IsPrime],
+      Q.LiesOver (Ideal.span {f i}) → Q.ramificationIdx A ∣ n i)
+    (hn0 : ∀ i j, (n i : A) ∉ Ideal.span {f j}) (S : Type u) [CommRing S] [Algebra A S]
+    (σ₀ : S ≃ₐ[A] KummerAlgebra n f) (q : Ideal (integralClosure S (S ⊗[A] B)))
+    [q.IsPrime]
+    (hqt : algebraMap A S (∏ i, f i) ∈ q.comap (algebraMap S (integralClosure S (S ⊗[A] B))))
+    (hqh : (q.comap (algebraMap S (integralClosure S (S ⊗[A] B)))).height = 1) :
+    Algebra.IsEtaleAt S q := by
+  have hnpos : ∀ i, 0 < n i := fun i ↦ Nat.pos_of_ne_zero fun h ↦ hn0 i i (by
+    rw [h, Nat.cast_zero]; exact zero_mem _)
+  exact isEtaleAt_integralClosure_of_isTamelyRamifiedAlong_of_isPrime A f hf.ne_zero
+    hf.isPrime_span_singleton (fun _ _ h ↦ hf.notMem_span_singleton h) B hB n hdvd hn0
+    (KummerAlgebra.isDomain hnpos hf) S σ₀ q hqt hqh
 
 /-- XIII.5.2, existence part, for a regular local ring `A` and any number `r` of divisors: if
 `B` is a finite étale `A[1/∏ fᵢ]`-algebra tamely ramified along `Σ div fᵢ`, the ramification

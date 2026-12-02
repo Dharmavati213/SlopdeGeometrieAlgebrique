@@ -296,7 +296,8 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **VII.1.3** without local noetherianity
   - [ ] **VII.1.1–VII.1.2, VII.1.4–VII.1.7** vanishing criteria for `i < n`
   - [ ] **VII.2.1–VII.2.3** coherence for `i > n`
-- [ ] **VIII–XIV** not started
+- [ ] **VIII–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal base
+  (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
 
 
 ---

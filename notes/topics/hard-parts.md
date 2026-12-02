@@ -357,6 +357,18 @@ along `R → R'` integral with `Frac R'/Frac R` purely inseparable, no DVR hypot
 Regular bases of characteristic `p` still need a two-step descent at `(fⱼ)`: the local ring of the
 geometric generic fibre is ind-étale (separable part of `κ(η) ⊂ Ω`), then radicial, over
 `A_(fⱼ)`; see `../log/2026-12-02-axiom-abh4-relative-abhyankar-imperfect.md`.
+(2026-12-02, axiom-xiv120) SGA 2 XIV 1.20 in the finite étale form XIII.5.5 uses is proved for a
+normal base, for all covers (not only prime to `p`):
+`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`
+(`Foundations/Etale/PurityRegularMorphism.lean`, Stacks 0EY7 + 0BMA + 0EYC + 07NQ + 031E). The
+XIII.5.5 argument over a normal `A` (extension at the codimension-one points by X.3.6, then
+purity) is `exists_etale_kummerAlgebra_of_ringChar_eq_of_flat`
+(`ExposeXIII/RelativeAbhyankarNormal.lean`). What blocks `RelativeAbhyankarOver S` for normal `S`
+is now commutative algebra about `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`: `A'` is a normal domain
+and regular over `𝒪_{S,s}` (XIII.5.4 over a general base: `X' → S` smooth at `x'`, plus
+formal étaleness of the strict henselization), `𝒪^{sh}` normal with `(fᵢ)` distinct primes;
+plus the tameness transfer to `A_(fᵢ)` (char `p`) and TAME-8 (mixed characteristic). See
+`../log/2026-12-02-axiom-xiv120-xiv120-normal-base.md`.
 Already proved:
 - the characterization `isLocallyConstantConstructible_and_isTamelyRamifiedSheaf_iff`;
 - locally constant constructible sheaves ≌ FEt, as `fetEquivLocallyConstantFiniteSheaf`

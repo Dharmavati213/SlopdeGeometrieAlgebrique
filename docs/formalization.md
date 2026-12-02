@@ -613,8 +613,11 @@ is the definition, since stacks of torsors and their inverse images are not avai
 - 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` for every field `k`
   (`relativeAbhyankarOver_of_field`, `ExposeXIII/RelativeAbhyankarImperfect.lean`) and over a
   locally noetherian regular `S` with residue fields of characteristic 0
-  (`relativeAbhyankarOver_of_isRegular_of_charZero`). Regular bases of characteristic `p`, mixed
-  characteristic and non-regular `S` (SGA 2 XIV 1.20) remain.
+  (`relativeAbhyankarOver_of_isRegular_of_charZero`). Over a normal base it is reduced to
+  codimension one in ring form through SGA 2 XIV 1.20
+  (`exists_etale_kummerAlgebra_of_isTamelyRamifiedAlong_of_hasPurity`,
+  `ExposeXIII/RelativeAbhyankarNormal.lean`); XIII.5.4 over a general base, the tameness transfer in
+  characteristic `p` and mixed characteristic remain.
 
 **Out of scope**, with what is proved:
 
@@ -1322,6 +1325,18 @@ Entry point: `lean/SGA/SGA2/ExposeVII.lean`.
 ### Open
 
 - VII.1.3 without local noetherianity; VII.1.1–VII.1.2, VII.1.4–VII.1.7 and VII.2.1–VII.2.3.
+
+## SGA 2, Exposé XIV — Depth and Lefschetz theorems in étale cohomology
+
+Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
+
+- XIV 1.20 in the form for finite étale coverings, over a normal base
+  (`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`,
+  `lean/SGA/Foundations/Etale/PurityRegularMorphism.lean`, from Stacks 0EY7, 0BMA, 0EYC, 07NQ): for
+  `f : X ⟶ S` with `X` noetherian and `U ⊆ X` open, if at every `x ∉ U` the local ring
+  `𝒪_{S,f(x)}` is normal and `𝒪_{S,f(x)} → 𝒪_{X,x}` is flat with geometrically regular closed
+  fibre of dimension `≥ 1` (`≥ 2` over the maximal points of `S`), then every finite étale
+  covering of `U` extends to `X`. Coverings of every degree, not only of degree prime to `p`.
 
 ## Axiom verification
 

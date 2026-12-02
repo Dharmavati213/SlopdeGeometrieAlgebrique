@@ -170,9 +170,16 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     (`bijective_analytification_map_of_isHProjective`), by Serre's route through `ℙⁿ` (Čech–Laurent
     computation of `Hⁱ(ℙⁿ, 𝒪(d))^an`, acyclicity of `F^an` on the standard charts).
 - **Missing.**
-  - Cartan–Serre finiteness (`CartanSerreFinitenessStatement`) and Theorems A and B for coherent
-    analytic sheaves (`CoherentTheoremABStatement`), both in
-    `Foundations/Analytic/CoherentStatements.lean`.
+  - Cartan–Serre finiteness (`CartanSerreFinitenessStatement`; GAGA needs only its `H¹` case,
+    `CartanSerreFinitenessOneStatement`) and Theorems A and B for coherent analytic sheaves
+    (`CoherentTheoremABStatement`), both in `Foundations/Analytic/CoherentStatements.lean`. Toward
+    the `H¹` case (2026-12-02, axiom-cs): the open mapping and closed graph theorems for Fréchet
+    spaces and Schwartz's theorem (`Analytic/Frechet*`), `𝒪(W)` Fréchet and Montel in several
+    variables (`Analytic/HolomorphicFrechet*`), Theorem B on small boxes for modules of finite
+    presentation (`Analytic/CoherentTheoremBBox`), Fréchet topologies on sections over one chart
+    (`Analytic/CoherentFrechet*`), and Čech `H¹` from covers whose members are `H¹`-acyclic
+    (`Cohomology/CechOne`). Missing: compactness of restriction across charts, independence of the
+    chart, and the assembly on a compact space.
   - XII.4.1–4.2, which need `Rᵖf_*` on both sides.
   - XII.4.3 for proper non-projective `X` (Chow's lemma), the essential surjectivity in XII.4.4
     (needs `CoherentTheoremABStatement` on `ℙⁿ`), XII.4.5 and XII.4.6.
