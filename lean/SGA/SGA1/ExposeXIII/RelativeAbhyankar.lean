@@ -33,18 +33,23 @@ Proved for a fixed base `S` (`RelativeAbhyankarOver S`,
 algebraically closed cases are `relativeAbhyankarOver_of_perfectField` and
 `relativeAbhyankarOver_of_isAlgClosed`), and when `S` is locally noetherian with regular local rings
 and residue fields of characteristic `0` (`relativeAbhyankarOver_of_isRegular_of_charZero`,
-`SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero`). Over an imperfect field the tameness hypothesis
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero`), and more generally when `S` is locally noetherian
+with regular local rings of equal characteristic, e.g. of characteristic `p`
+(`relativeAbhyankarOver_of_isRegular_of_equalChar`, `relativeAbhyankarOver_of_isRegular_of_charP`,
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarEqualChar`). Over an imperfect field the tameness hypothesis
 on the geometric fibre is descended along a purely inseparable extension of fraction fields
 (`IsTameAlgebra.of_isPurelyInseparable`). Over a regular base of characteristic `p` the local ring
-of the geometric generic fibre at the generic point of `div fⱼ` is ind-étale, then radicial, over
-`A_(fⱼ)`, and both descents must be combined; over a general `S` the proof needs SGA 2 XIV 1.20
-(étale depth) and the descent showing that the `nᵢ` are prime to `p`. For a normal `S`, the finite
-étale form of XIV 1.20 is
-`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`
-(`SGA.Foundations.Etale.PurityRegularMorphism`), and the reduction of 5.5 to codimension one, at
-the level of the ring `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`, is
-`exists_etale_kummerAlgebra_of_ringChar_eq_of_flat` (`SGA.SGA1.ExposeXIII.RelativeAbhyankarNormal`);
-it still assumes that `A'` is a normal domain, regular over `𝒪_{S,s}`.
+of the geometric generic fibre at the generic point of `div fⱼ` is radicial over a local ring of
+`A_(fⱼ) ⊗_{K₀} K₀^{sep}`, which is ind-étale over `A_(fⱼ)`, and both descents are combined
+(`IsTameAlgebra.of_baseChange_of_isPurelyInseparable`); over a general `S` the proof needs SGA 2
+XIV 1.20 (étale depth) and, in mixed characteristic, the descent showing that the `nᵢ` are prime
+to `p`. Over a locally noetherian `S` with normal local rings of equal characteristic it is
+`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`
+(`SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalBase`): XIII.5.4 gives étale coordinates of
+`𝒪^{sh}_{X,x̄}` over `𝒪_{S,s}`, so `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)` is regular over
+`𝒪_{S,s}`, and the reduction to codimension one is the finite étale form of XIV 1.20
+(`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`,
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarNormal`).
 
 ## Notation in the statement
 
@@ -77,8 +82,10 @@ abbrev relativeAbhyankarRing (ξ : Spec (.of Ω) ⟶ X) {ι : Type} (f : ι → 
   KummerAlgebra n fun i : I ↦ toStrictLocalizationTop ξ (f i)
 
 /-- XIII.5.5, the relative Abhyankar lemma, existence part (statement; proved for `S` the spectrum
-of a field in `relativeAbhyankarOver_of_field`, and for `S` regular of characteristic `0` in
-`relativeAbhyankarOver_of_isRegular_of_charZero`). Let `p : X ⟶ S` be a
+of a field in `relativeAbhyankarOver_of_field`, for `S` regular of characteristic `0` in
+`relativeAbhyankarOver_of_isRegular_of_charZero`, for `S` regular of equal characteristic in
+`relativeAbhyankarOver_of_isRegular_of_equalChar` and for `S` normal of equal characteristic in
+`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`). Let `p : X ⟶ S` be a
 morphism of schemes and `f : ι → Γ(X, ⊤)` (finite `ι`) a family defining a divisor
 `D = ∑ div fᵢ` with strictly normal crossings relative to `S` (XIII.5.4), `Y = Supp D`,
 `U = X - Y = ⋂ D(fᵢ)`. Let `ξ : Spec Ω ⟶ X` be a geometric point (`Ω` separably closed) over a

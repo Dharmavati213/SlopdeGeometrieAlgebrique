@@ -610,14 +610,13 @@ is the definition, since stacks of torsors and their inverse images are not avai
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` for every field `k`
-  (`relativeAbhyankarOver_of_field`, `ExposeXIII/RelativeAbhyankarImperfect.lean`) and over a
-  locally noetherian regular `S` with residue fields of characteristic 0
-  (`relativeAbhyankarOver_of_isRegular_of_charZero`). Over a normal base it is reduced to
-  codimension one in ring form through SGA 2 XIV 1.20
-  (`exists_etale_kummerAlgebra_of_isTamelyRamifiedAlong_of_hasPurity`,
-  `ExposeXIII/RelativeAbhyankarNormal.lean`); XIII.5.4 over a general base, the tameness transfer in
-  characteristic `p` and mixed characteristic remain.
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over every locally noetherian normal
+  `S` of equal characteristic, 0 or `p` (`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`,
+  `ExposeXIII/RelativeAbhyankarNormalBase.lean`), through SGA 2 XIV 1.20, XIII.5.4 over a general base
+  (`exists_formallyEtale_aeval_germ_of_isStrictNormalCrossings`) and the transfer of tameness from
+  the geometric fibres; the earlier cases (every field, regular bases) are in
+  `ExposeXIII/RelativeAbhyankar{Imperfect,CharZero,EqualChar}.lean`. Mixed characteristic (the `nᵢ`
+  prime to `p`, as in XIII.5.2) and non-normal `S` remain.
 
 **Out of scope**, with what is proved:
 
@@ -697,7 +696,7 @@ stated.
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k` for every field `k` (`relativeAbhyankarOver_of_field`; earlier `k` perfect: `relativeAbhyankarOver_of_perfectField`), and over a locally noetherian regular `S` with residue fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`) (`ExposeXIII/RelativeAbhyankar{Field,Perfect,CharZero}.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over every locally noetherian normal `S` of equal characteristic, 0 or `p` (`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`, `ExposeXIII/RelativeAbhyankarNormalBase.lean`), with SGA 2 XIV 1.20 for finite étale coverings; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S` | Mixed characteristic (the `nᵢ` prime to `p`, as in XIII.5.2) and non-normal `S` |
 
 ### Corrections to SGA 1
 

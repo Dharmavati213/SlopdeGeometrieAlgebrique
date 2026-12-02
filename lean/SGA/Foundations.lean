@@ -206,6 +206,7 @@ import SGA.Foundations.Dimension.StalkKrullDim
 import SGA.Foundations.Etale.BaseChange
 import SGA.Foundations.Etale.ChangeOfGroup
 import SGA.Foundations.Etale.ConstantScheme
+import SGA.Foundations.Etale.FormallySmoothNoetherian
 import SGA.Foundations.Etale.Functoriality
 import SGA.Foundations.Etale.GabberDescent
 import SGA.Foundations.Etale.GabberFiniteCover
@@ -644,6 +645,7 @@ import SGA.Foundations.Semistable.NumericalType
 import SGA.Foundations.Semistable.NumericalTypeBound
 import SGA.Foundations.Semistable.SmoothCurve
 import SGA.Foundations.Semistable.Statements
+import SGA.Foundations.StrictHenselizationFormallyEtale
 import SGA.Foundations.SubschemeStalk
 import SGA.Foundations.Topology.FibreBundle
 import SGA.Foundations.Topology.FiniteCoveringBaseChange

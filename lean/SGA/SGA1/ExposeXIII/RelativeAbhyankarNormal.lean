@@ -35,12 +35,11 @@ provides (`AlgebraicGeometry.hasPurity_atPrime_of_flat_of_isGeometricallyRegular
 * `exists_etale_kummerAlgebra_of_ringChar_eq_of_flat`: the existence of the `nᵢ` (prime to the
   residue characteristic) when `A` has equal characteristic, e.g. residue characteristic `0`.
 
-Not proved here: that the strict localization `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)` of a
-scheme with a divisor with strictly normal crossings relative to a normal `S` satisfies these
-hypotheses (it is regular over `S`, XIII.5.4), nor the transfer of the tameness hypothesis of
-XIII.5.5 from the geometric fibres over the maximal points of `S` to the discrete valuation rings
-`A_(fᵢ)` when `S` is not a field, nor that the `nᵢ` can be taken prime to the residue
-characteristic in mixed characteristic.
+That the strict localization `A' = 𝒪^{sh}_{X,x̄}[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)` of a scheme with a divisor
+with strictly normal crossings relative to a normal `S` satisfies these hypotheses (it is regular
+over `S`, XIII.5.4) is in `SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalLocal`, and XIII.5.5 over a
+normal base of equal characteristic in `SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalBase`. Not
+proved: that the `nᵢ` can be taken prime to the residue characteristic in mixed characteristic.
 -/
 
 universe u

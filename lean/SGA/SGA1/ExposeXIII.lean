@@ -126,6 +126,13 @@ import SGA.SGA1.ExposeXIII.TameRamificationRadicial
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarRadicial
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarImperfect
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormal
+import SGA.SGA1.ExposeXIII.TameRamificationIndEtale
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarGeneric
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarReduced
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarEqualChar
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarCoordinates
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalLocal
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

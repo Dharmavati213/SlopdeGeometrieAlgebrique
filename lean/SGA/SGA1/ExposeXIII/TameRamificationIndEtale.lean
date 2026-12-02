@@ -1,0 +1,378 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.Foundations.CommAlg.RegularLocalRing
+import SGA.SGA1.ExposeI.Permanence
+import SGA.SGA1.ExposeXIII.TameRamificationRadicial
+
+/-!
+# SGA 1, Exposé XIII, 2.0: tame ramification descends along ind-étale, then radicial, extensions
+
+Let `B` be a discrete valuation ring containing a field `K₀`, and `E/K₀` a separable algebraic
+extension. The local rings of `B ⊗_{K₀} E` at the primes over `𝔪_B` are discrete valuation rings,
+with the uniformizer of `B` as uniformizer and separable residue extensions
+(`exists_isDiscreteValuationRing_localization_tensorProduct_of_isSeparable`). They are colimits of
+the local rings of `B ⊗_{K₀} F` (`F ⊆ E` finite over `K₀`), which are essentially étale over `B`,
+hence discrete valuation rings (I.9: regular of dimension one).
+
+This is the shape of the local ring of the geometric generic fibre of `X₁ = Spec A` over a base
+of characteristic `p` at the generic point of a component of `D` (XIII.5.5): it is radicial over
+such a ring `R₁ = (A_P ⊗_{K₀} K₀^{sep})_{Q₁}`. Tameness descends along both steps
+(`IsTameAlgebra.of_baseChange_of_isPurelyInseparable`): along `A_P → R₁` by XIII 2.0.2
+(`IsTameAlgebra.of_baseChange`), along `R₁ → 𝒪_{Z,y}` by `IsTameAlgebra.of_isPurelyInseparable`.
+
+* `IsTameAlgebra.of_baseChange_of_isPurelyInseparable`.
+* `exists_isDiscreteValuationRing_localization_tensorProduct`: the finite level.
+* `exists_mem_range_tensorProduct_map`: every element of `B ⊗_{K₀} E` comes from a finite level.
+* `exists_isDiscreteValuationRing_localization_tensorProduct_of_isSeparable`.
+-/
+
+universe u
+
+open IsLocalRing Polynomial
+open scoped TensorProduct
+
+namespace SGA.SGA1.ExposeXIII
+
+section Descent
+
+variable {R R₁ D : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [CommRing R₁]
+  [IsDomain R₁] [IsDiscreteValuationRing R₁] [Algebra R R₁] [IsLocalHom (algebraMap R R₁)]
+  [CommRing D] [IsLocalRing D] [Algebra R₁ D] [IsLocalHom (algebraMap R₁ D)]
+  [Algebra.IsIntegral R₁ D] {K K₁ K' : Type*} [Field K] [Field K₁] [Field K'] [Algebra R K]
+  [IsFractionRing R K] [Algebra R₁ K₁] [IsFractionRing R₁ K₁] [Algebra D K'] [Algebra K K₁]
+  [Algebra R K₁] [IsScalarTower R K K₁] [IsScalarTower R R₁ K₁] [Algebra K₁ K']
+  [IsPurelyInseparable K₁ K'] [Algebra R₁ K'] [IsScalarTower R₁ K₁ K'] [IsScalarTower R₁ D K']
+  [Algebra K K'] [IsScalarTower K K₁ K']
+
+include K₁ in
+/-- XIII 2.0, descent of tameness along an ind-étale, then radicial, extension. Let `R → R₁` be a
+local homomorphism of discrete valuation rings such that `𝔪_R` generates `𝔪_{R₁}` and the residue
+extension is separable, and `R₁ → D` an integral local homomorphism of local rings with `Frac D`
+(any field `K'` under `D`) purely inseparable over `K₁ = Frac R₁`. If a `K'`-algebra
+`E' ≅ K' ⊗_K L` is tamely ramified over `D`, then the étale `K`-algebra `L` is tamely ramified
+over `R` (`IsTameAlgebra.of_algEquiv_tensorProduct_of_isPurelyInseparable`, then
+`IsTameAlgebra.of_baseChange`). -/
+theorem IsTameAlgebra.of_baseChange_of_isPurelyInseparable
+    (hm : (maximalIdeal R).map (algebraMap R R₁) = maximalIdeal R₁)
+    [Algebra.IsSeparable (ResidueField R) (ResidueField R₁)] {L E' : Type*} [CommRing L]
+    [Algebra K L] [Algebra.Etale K L] [Algebra R L] [IsScalarTower R K L] [CommRing E']
+    [Algebra K' E'] [Algebra D E'] [IsScalarTower D K' E'] (Φ : E' ≃ₐ[K'] K' ⊗[K] L)
+    (h : IsTameAlgebra D (K := K') E') : IsTameAlgebra R (K := K) L := by
+  let Φ' : E' ≃ₐ[K'] K' ⊗[K₁] (K₁ ⊗[K] L) :=
+    Φ.trans (Algebra.TensorProduct.cancelBaseChange K K₁ K' K' L).symm
+  have h₁ : IsTameAlgebra R₁ (K := K₁) (K₁ ⊗[K] L) :=
+    IsTameAlgebra.of_algEquiv_tensorProduct_of_isPurelyInseparable (R' := D) (K' := K') Φ' h
+  exact IsTameAlgebra.of_baseChange (R' := R₁) (K' := K₁) hm h₁
+
+end Descent
+
+section IndEtale
+
+variable {B : Type u} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] {K₀ : Type u} [Field K₀]
+  [Algebra K₀ B]
+
+/-- The structure map `B → (B ⊗_{K₀} E)_Q` is local when `Q` lies over `𝔪_B`. -/
+lemma isLocalHom_algebraMap_localization_tensorProduct {E : Type u} [CommRing E] [Algebra K₀ E]
+    (Q : Ideal (B ⊗[K₀] E)) [Q.IsPrime]
+    (hQ : Q.comap (algebraMap B (B ⊗[K₀] E)) = maximalIdeal B) :
+    IsLocalHom (algebraMap B (Localization.AtPrime Q)) := by
+  refine ⟨fun b hb ↦ ?_⟩
+  by_contra h
+  have hbm : b ∈ maximalIdeal B := (mem_maximalIdeal _).mpr h
+  rw [← hQ, Ideal.mem_comap] at hbm
+  have hb' : IsUnit (algebraMap (B ⊗[K₀] E) (Localization.AtPrime Q)
+      (algebraMap B (B ⊗[K₀] E) b)) := hb
+  exact (IsLocalization.AtPrime.isUnit_to_map_iff (Localization.AtPrime Q) Q _).mp hb' hbm
+
+/-- The finite level: for `F/K₀` finite separable and `Q` a prime of `B ⊗_{K₀} F` over `𝔪_B`, the
+local ring `(B ⊗_{K₀} F)_Q` is essentially étale over `B`, hence a discrete valuation ring whose
+maximal ideal is generated by that of `B` (I.9.1 and I.9.5: flat with `𝔪_B` generating the maximal
+ideal, so regular of dimension one). -/
+theorem exists_isDiscreteValuationRing_localization_tensorProduct {F : Type u} [Field F]
+    [Algebra K₀ F] [Module.Finite K₀ F] [Algebra.IsSeparable K₀ F] (Q : Ideal (B ⊗[K₀] F))
+    [Q.IsPrime] (hQ : Q.comap (algebraMap B (B ⊗[K₀] F)) = maximalIdeal B) :
+    ∃ _ : IsDomain (Localization.AtPrime Q), IsDiscreteValuationRing (Localization.AtPrime Q) ∧
+      (maximalIdeal B).map (algebraMap B (Localization.AtPrime Q)) =
+        maximalIdeal (Localization.AtPrime Q) := by
+  have : Algebra.FormallyEtale K₀ F := Algebra.FormallyEtale.of_isSeparable K₀ F
+  have : Algebra.FinitePresentation K₀ F :=
+    Algebra.FinitePresentation.of_finiteType.mp inferInstance
+  have : Algebra.Etale K₀ F := { }
+  have := isLocalHom_algebraMap_localization_tensorProduct Q hQ
+  have h₁ : Algebra.FormallyUnramified B (Localization.AtPrime Q) :=
+    Algebra.FormallyUnramified.comp B (B ⊗[K₀] F) (Localization.AtPrime Q)
+  have h₂ : Algebra.EssFiniteType B (Localization.AtPrime Q) :=
+    Algebra.EssFiniteType.comp B (B ⊗[K₀] F) (Localization.AtPrime Q)
+  have : Module.Flat B (Localization.AtPrime Q) := Module.Flat.trans B (B ⊗[K₀] F) _
+  have : IsNoetherianRing (Localization.AtPrime Q) :=
+    Algebra.EssFiniteType.isNoetherianRing B (Localization.AtPrime Q)
+  -- (the instance arguments are given explicitly: instance search for them is slow here)
+  have hm := @Algebra.FormallyUnramified.map_maximalIdeal B (Localization.AtPrime Q) _ _ _ _ _ _
+    h₂ h₁
+  have : IsRegularLocalRing (Localization.AtPrime Q) :=
+    (SGA.SGA1.ExposeI.isRegularLocalRing_iff_of_flat (A := B) hm).mp inferInstance
+  have hdim := SGA.SGA1.ExposeI.ringKrullDim_eq_of_flat_of_map_maximalIdeal (A := B) hm
+  rw [IsDiscreteValuationRing.ringKrullDim_eq_one] at hdim
+  exact ⟨inferInstance, IsRegularLocalRing.isDiscreteValuationRing hdim.symm, hm⟩
+
+variable {E : Type u} [Field E] [Algebra K₀ E]
+
+-- The `K₀`-module structure of an intermediate field is taken from its algebra structure, so that
+-- the tensor products below agree with those of the lemmas over an arbitrary field `F`.
+attribute [-instance] IntermediateField.module'
+
+/-- The map `B ⊗_{K₀} F → B ⊗_{K₀} E` for an intermediate field `F` of `E/K₀`. -/
+noncomputable abbrev tensorIncl (F : IntermediateField K₀ E) : B ⊗[K₀] F →ₐ[B] B ⊗[K₀] E :=
+  Algebra.TensorProduct.map (AlgHom.id B B) F.val
+
+omit [IsDomain B] [IsDiscreteValuationRing B] in
+lemma range_tensorIncl_mono {F₁ F₂ : IntermediateField K₀ E} (h : F₁ ≤ F₂) :
+    (tensorIncl (B := B) F₁).range ≤ (tensorIncl F₂).range := by
+  rintro _ ⟨w, rfl⟩
+  refine ⟨Algebra.TensorProduct.map (AlgHom.id B B) (IntermediateField.inclusion h) w, ?_⟩
+  change tensorIncl F₂ (Algebra.TensorProduct.map (AlgHom.id B B)
+    (IntermediateField.inclusion h) w) = tensorIncl F₁ w
+  rw [← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp]
+  rfl
+
+omit [IsDomain B] [IsDiscreteValuationRing B] in
+/-- Every element of `B ⊗_{K₀} E` comes from `B ⊗_{K₀} F` for a subextension `F` finite over `K₀`
+(`E/K₀` algebraic). -/
+lemma exists_mem_range_tensorIncl [Algebra.IsAlgebraic K₀ E] (z : B ⊗[K₀] E) :
+    ∃ F : IntermediateField K₀ E, FiniteDimensional K₀ F ∧ z ∈ (tensorIncl F).range := by
+  induction z using TensorProduct.induction_on with
+  | zero => exact ⟨⊥, inferInstance, zero_mem _⟩
+  | tmul b e =>
+    refine ⟨IntermediateField.adjoin K₀ {e}, IntermediateField.adjoin.finiteDimensional
+      (Algebra.IsIntegral.isIntegral e), b ⊗ₜ ⟨e, IntermediateField.mem_adjoin_simple_self K₀ e⟩,
+      rfl⟩
+  | add x y hx hy =>
+    obtain ⟨F₁, h₁, hx⟩ := hx
+    obtain ⟨F₂, h₂, hy⟩ := hy
+    exact ⟨F₁ ⊔ F₂, IntermediateField.finiteDimensional_sup _ _,
+      add_mem (range_tensorIncl_mono le_sup_left hx) (range_tensorIncl_mono le_sup_right hy)⟩
+
+variable [Algebra.IsSeparable K₀ E] (Q : Ideal (B ⊗[K₀] E)) [Q.IsPrime]
+  (hQ : Q.comap (algebraMap B (B ⊗[K₀] E)) = maximalIdeal B)
+
+include hQ in
+/-- In `(B ⊗_{K₀} E)_Q`, every element is `0` or a unit times a power of the image of a
+uniformizer `ϖ` of `B`: it comes from a finite level, a discrete valuation ring with uniformizer
+`ϖ`. -/
+lemma eq_zero_or_exists_eq_unit_mul_pow {ϖ : B} (hϖ : Irreducible ϖ)
+    (x : Localization.AtPrime Q) :
+    x = 0 ∨ ∃ (v : (Localization.AtPrime Q)ˣ) (n : ℕ),
+      x = v * algebraMap B (Localization.AtPrime Q) ϖ ^ n := by
+  obtain ⟨z, w, rfl⟩ := IsLocalization.exists_mk'_eq Q.primeCompl x
+  have : Algebra.IsAlgebraic K₀ E := Algebra.IsSeparable.isAlgebraic K₀ E
+  obtain ⟨F₁, h₁, hz⟩ := exists_mem_range_tensorIncl (B := B) z
+  obtain ⟨F₂, h₂, hw⟩ := exists_mem_range_tensorIncl (B := B) (w : B ⊗[K₀] E)
+  -- a common finite level `F`, kept opaque
+  obtain ⟨F, hF₁, hF₂, _⟩ : ∃ F : IntermediateField K₀ E, F₁ ≤ F ∧ F₂ ≤ F ∧
+      FiniteDimensional K₀ F :=
+    ⟨F₁ ⊔ F₂, le_sup_left, le_sup_right, IntermediateField.finiteDimensional_sup _ _⟩
+  have : Algebra.IsSeparable K₀ F := Algebra.isSeparable_tower_bot_of_isSeparable K₀ F E
+  obtain ⟨z', hz'⟩ := range_tensorIncl_mono hF₁ hz
+  obtain ⟨w', hw'⟩ := range_tensorIncl_mono hF₂ hw
+  let ι : B ⊗[K₀] F →+* B ⊗[K₀] E := (tensorIncl F : B ⊗[K₀] F →ₐ[B] B ⊗[K₀] E)
+  let QF := Q.comap ι
+  have hQF : QF.comap (algebraMap B (B ⊗[K₀] F)) = maximalIdeal B := by
+    rw [← hQ, Ideal.comap_comap]
+    congr 1
+  obtain ⟨_, hdvr, hmF⟩ := exists_isDiscreteValuationRing_localization_tensorProduct QF hQF
+  let lamF := Localization.localRingHom QF Q ι rfl
+  have hlamB (b : B) : lamF (algebraMap B (Localization.AtPrime QF) b) =
+      algebraMap B (Localization.AtPrime Q) b := by
+    rw [IsScalarTower.algebraMap_apply B (B ⊗[K₀] F) (Localization.AtPrime QF),
+      Localization.localRingHom_to_map,
+      IsScalarTower.algebraMap_apply B (B ⊗[K₀] E) (Localization.AtPrime Q)]
+    congr 1
+  have hw'Q : w' ∈ QF.primeCompl := by
+    change ι w' ∉ Q
+    have : ι w' = w := hw'
+    rw [this]
+    exact w.2
+  have hx : IsLocalization.mk' (Localization.AtPrime Q) z w =
+      lamF (IsLocalization.mk' (Localization.AtPrime QF) z' ⟨w', hw'Q⟩) := by
+    rw [Localization.localRingHom_mk']
+    congr 1
+    · exact hz'.symm
+    · exact Subtype.ext hw'.symm
+  rw [hx]
+  -- the uniformizer of the finite level
+  have hirr : Irreducible (algebraMap B (Localization.AtPrime QF) ϖ) := by
+    have h1 : maximalIdeal B = Ideal.span {ϖ} :=
+      (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ
+    have h2 := congrArg (Ideal.map (algebraMap B (Localization.AtPrime QF))) h1
+    rw [Ideal.map_span, Set.image_singleton] at h2
+    have key : maximalIdeal (Localization.AtPrime QF) =
+        Ideal.span {algebraMap B (Localization.AtPrime QF) ϖ} := hmF.symm.trans h2
+    exact (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mpr key
+  by_cases h0 : IsLocalization.mk' (Localization.AtPrime QF) z' ⟨w', hw'Q⟩ = 0
+  · left
+    rw [h0, map_zero]
+  · right
+    obtain ⟨n, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible h0 hirr
+    refine ⟨Units.map lamF.toMonoidHom v, n, ?_⟩
+    rw [hv, map_mul, map_pow, hlamB]
+    rfl
+
+omit [IsDiscreteValuationRing B] in
+/-- The image of a uniformizer of `B` is a nonzerodivisor of `(B ⊗_{K₀} E)_Q`: `B ⊗_{K₀} E` is
+free over the domain `B`. -/
+lemma algebraMap_mul_eq_zero {ϖ : B} (hϖ : ϖ ≠ 0) {c : Localization.AtPrime Q}
+    (hc : algebraMap B (Localization.AtPrime Q) ϖ * c = 0) : c = 0 := by
+  obtain ⟨z, w, rfl⟩ := IsLocalization.exists_mk'_eq Q.primeCompl c
+  rw [IsScalarTower.algebraMap_apply B (B ⊗[K₀] E) (Localization.AtPrime Q),
+    ← IsLocalization.mk'_one (M := Q.primeCompl), ← IsLocalization.mk'_mul, one_mul,
+    IsLocalization.mk'_eq_zero_iff] at hc
+  obtain ⟨m, hm⟩ := hc
+  rw [IsLocalization.mk'_eq_zero_iff]
+  refine ⟨m, ?_⟩
+  have hreg : IsSMulRegular (B ⊗[K₀] E) ϖ :=
+    Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hϖ)
+  apply hreg
+  change ϖ • ((m : B ⊗[K₀] E) * z) = ϖ • 0
+  rw [smul_zero, Algebra.smul_def, ← hm]
+  ring
+
+include hQ in
+/-- The local rings of `B ⊗_{K₀} E` (`E/K₀` separable algebraic) at the primes over `𝔪_B` are
+discrete valuation rings whose maximal ideal is generated by that of `B`: every element is `0` or
+a unit times a power of the image `π` of a uniformizer of `B`
+(`eq_zero_or_exists_eq_unit_mul_pow`), and `π` is a nonzerodivisor
+(`algebraMap_mul_eq_zero`). -/
+theorem exists_isDiscreteValuationRing_localization_tensorProduct_of_isSeparable :
+    ∃ _ : IsDomain (Localization.AtPrime Q), IsDiscreteValuationRing (Localization.AtPrime Q) ∧
+      (maximalIdeal B).map (algebraMap B (Localization.AtPrime Q)) =
+        maximalIdeal (Localization.AtPrime Q) := by
+  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible B
+  have := isLocalHom_algebraMap_localization_tensorProduct Q hQ
+  have hreg (c : Localization.AtPrime Q)
+      (hc : algebraMap B (Localization.AtPrime Q) ϖ * c = 0) : c = 0 :=
+    algebraMap_mul_eq_zero Q hϖ.ne_zero hc
+  have hπu : ¬ IsUnit (algebraMap B (Localization.AtPrime Q) ϖ) :=
+    fun h ↦ hϖ.not_isUnit ((isUnit_map_iff _ _).mp h)
+  have hpow (n : ℕ) : algebraMap B (Localization.AtPrime Q) ϖ ^ n ≠ 0 := by
+    induction n with
+    | zero => exact one_ne_zero
+    | succ n ih =>
+      intro h
+      rw [pow_succ'] at h
+      exact ih (hreg _ h)
+  have hfac := eq_zero_or_exists_eq_unit_mul_pow Q hQ hϖ
+  have hdom : IsDomain (Localization.AtPrime Q) := by
+    refine @NoZeroDivisors.to_isDomain _ _ _ ⟨fun {x y} hxy ↦ ?_⟩
+    rcases hfac x with hx | ⟨u, n, rfl⟩
+    · exact Or.inl hx
+    rcases hfac y with hy | ⟨v, m, rfl⟩
+    · exact Or.inr hy
+    exfalso
+    apply hpow (n + m)
+    have h : ((u * v : (Localization.AtPrime Q)ˣ) : Localization.AtPrime Q) *
+        algebraMap B (Localization.AtPrime Q) ϖ ^ (n + m) = 0 := by
+      rw [← hxy, Units.val_mul, pow_add]
+      ring
+    exact (Units.mul_right_eq_zero _).mp h
+  have hirr : Irreducible (algebraMap B (Localization.AtPrime Q) ϖ) := by
+    refine ⟨hπu, fun a b hab ↦ ?_⟩
+    rcases hfac a with ha | ⟨u, n, rfl⟩
+    · exfalso
+      apply hpow 1
+      rw [pow_one, hab, ha, zero_mul]
+    rcases hfac b with hb | ⟨v, m, rfl⟩
+    · exfalso
+      apply hpow 1
+      rw [pow_one, hab, hb, mul_zero]
+    rcases n with _ | n
+    · left
+      simp
+    rcases m with _ | m
+    · right
+      simp
+    exfalso
+    apply hπu
+    have h1 : algebraMap B (Localization.AtPrime Q) ϖ *
+        (1 - (u * v : Localization.AtPrime Q) *
+          algebraMap B (Localization.AtPrime Q) ϖ ^ (n + m + 1)) = 0 := by
+      rw [mul_sub, mul_one]
+      nth_rewrite 1 [hab]
+      ring
+    have h2 := sub_eq_zero.mp (hreg _ h1)
+    refine IsUnit.of_mul_eq_one ((u * v : Localization.AtPrime Q) *
+      algebraMap B (Localization.AtPrime Q) ϖ ^ (n + m)) ?_
+    linear_combination -h2
+  have hdvr : IsDiscreteValuationRing (Localization.AtPrime Q) :=
+    IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization
+      ⟨_, hirr, fun {x} hx ↦ by
+        rcases hfac x with h | ⟨u, n, rfl⟩
+        · exact absurd h hx
+        · exact ⟨n, ⟨u, mul_comm _ _⟩⟩⟩
+  refine ⟨hdom, hdvr, ?_⟩
+  have h1 := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ
+  have h2 := (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp hirr
+  rw [h1, Ideal.map_span, Set.image_singleton]
+  exact h2.symm
+
+/-- The residue extensions of the local rings of `B ⊗_{K₀} E` (`E/K₀` separable algebraic) at the
+primes over `𝔪_B` are separable: the residue field is generated over `κ(B)` by images of elements
+of `E`, which are roots of separable polynomials over `K₀ ⊆ κ(B)`. -/
+theorem isSeparable_residueField_localization_tensorProduct
+    [IsLocalHom (algebraMap B (Localization.AtPrime Q))] :
+    Algebra.IsSeparable (ResidueField B) (ResidueField (Localization.AtPrime Q)) := by
+  let C := Localization.AtPrime Q
+  let ρ : B ⊗[K₀] E →+* ResidueField C := (residue C).comp (algebraMap _ C)
+  let φ : E →+* ResidueField C := ρ.comp Algebra.TensorProduct.includeRight.toRingHom
+  have hB (b : B) : ρ (algebraMap B _ b) =
+      algebraMap (ResidueField B) (ResidueField C) (residue B b) := by
+    change residue C (algebraMap (B ⊗[K₀] E) C (algebraMap B _ b)) = _
+    rw [← IsScalarTower.algebraMap_apply]
+    rfl
+  have hK₀ : (algebraMap (ResidueField B) (ResidueField C)).comp
+      ((residue B).comp (algebraMap K₀ B)) = φ.comp (algebraMap K₀ E) := by
+    ext k
+    change _ = ρ ((1 : B) ⊗ₜ algebraMap K₀ E k)
+    have e1 : algebraMap B (B ⊗[K₀] E) (algebraMap K₀ B k) = (1 : B) ⊗ₜ algebraMap K₀ E k := by
+      rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
+        Algebra.algebraMap_eq_smul_one (A := B), Algebra.algebraMap_eq_smul_one (A := E),
+        TensorProduct.smul_tmul]
+    rw [RingHom.comp_apply, RingHom.comp_apply, ← hB, e1]
+  have hρ (z : B ⊗[K₀] E) : ρ z ∈ separableClosure (ResidueField B) (ResidueField C) := by
+    induction z using TensorProduct.induction_on with
+    | zero => rw [map_zero]; exact zero_mem _
+    | tmul b e =>
+      have : (b ⊗ₜ[K₀] e : B ⊗[K₀] E) = algebraMap B _ b * ((1 : B) ⊗ₜ e) := by
+        rw [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_mul_tmul,
+          mul_one, one_mul]
+        rfl
+      rw [this, map_mul, hB]
+      refine mul_mem (IntermediateField.algebraMap_mem _ _) ?_
+      rw [mem_separableClosure_iff]
+      have hsep : ((minpoly K₀ e).map ((residue B).comp (algebraMap K₀ B))).Separable :=
+        Polynomial.Separable.map (Algebra.IsSeparable.isSeparable K₀ e)
+      refine hsep.of_dvd (minpoly.dvd _ _ ?_)
+      change eval₂ (algebraMap (ResidueField B) (ResidueField C)) (φ e)
+        ((minpoly K₀ e).map ((residue B).comp (algebraMap K₀ B))) = 0
+      rw [eval₂_map, hK₀, ← hom_eval₂, ← aeval_def, minpoly.aeval, map_zero]
+    | add x y hx hy => rw [map_add]; exact add_mem hx hy
+  refine ⟨fun x ↦ ?_⟩
+  rw [← mem_separableClosure_iff]
+  obtain ⟨c, rfl⟩ := residue_surjective x
+  obtain ⟨z, w, rfl⟩ := IsLocalization.exists_mk'_eq Q.primeCompl c
+  have hw : ρ w ≠ 0 := by
+    change residue C _ ≠ 0
+    rw [residue_ne_zero_iff_isUnit]
+    exact IsLocalization.map_units C w
+  have : residue C (IsLocalization.mk' C z w) = ρ z / ρ w := by
+    rw [eq_div_iff hw]
+    change residue C _ * residue C _ = residue C _
+    rw [← map_mul, IsLocalization.mk'_spec]
+  rw [this]
+  exact div_mem (hρ z) (hρ w)
+
+end IndEtale
+
+end SGA.SGA1.ExposeXIII
