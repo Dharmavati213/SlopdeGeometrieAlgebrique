@@ -38,8 +38,8 @@ primitive element (`PrimitiveElement`) whose lift generates `B` by Nakayama.
 For I.7.6–I.7.8 mathlib proves the Zariski-local form: an algebra of finite type unramified
 at `q` is, after inverting an element outside `q`, a quotient of a standard étale algebra
 `(A[t]/(F))[1/g]`, and an étale one is standard étale; SGA's statement about the local ring
-`B_q` follows by localizing. I.7.8 for schemes is in `LocalStructure`. The technical lemmas
-I.7.9–I.7.10 of SGA's proof are not formalized.
+`B_q` follows by localizing. I.7.8 for schemes is in `LocalStructure`. The lemmas I.7.9–I.7.10
+of SGA's proof are in `MonogenicLocalization`.
 -/
 
 universe u

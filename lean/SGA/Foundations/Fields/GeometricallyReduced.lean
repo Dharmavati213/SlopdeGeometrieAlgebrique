@@ -18,7 +18,7 @@ We show that this is equivalent to the definition of EGA IV 4.6.2 and Stacks 030
 
 ## Main results
 
-- `Algebra.IsGeometricallyReduced.isReduced_tensorProduct`: if `A` is geometrically reduced over
+- `Algebra.IsGeometricallyReduced.isReduced_tensorProduct'`: if `A` is geometrically reduced over
   `k`, then `L ⊗_k A` is reduced for every field `L` over `k` (the TODO of
   `Mathlib.RingTheory.Nilpotent.GeometricallyReduced`, for a base field).
 - `Algebra.isGeometricallyReduced_iff_isReduced_tensorProduct`: it suffices to test one field
@@ -213,7 +213,7 @@ theorem isReduced_tensorProduct_of_isReduced_tensorProduct (L₀ : Type*) [Field
 /-- If `A` is geometrically reduced over `k`, then `L ⊗_k A` is reduced for every field `L` over
 `k` (EGA IV 4.6.2, Stacks 030S; the TODO of `Mathlib.RingTheory.Nilpotent.GeometricallyReduced`
 for a base field). -/
-theorem IsGeometricallyReduced.isReduced_tensorProduct [IsGeometricallyReduced k A]
+theorem IsGeometricallyReduced.isReduced_tensorProduct' [IsGeometricallyReduced k A]
     (L : Type*) [Field L] [Algebra k L] : IsReduced (L ⊗[k] A) :=
   have := (isGeometricallyReduced_field_iff k A).mp ‹_›
   isReduced_tensorProduct_of_isReduced_tensorProduct (AlgebraicClosure k) (ringExpChar k)
@@ -223,7 +223,7 @@ theorem IsGeometricallyReduced.isReduced_tensorProduct [IsGeometricallyReduced k
 over `k`. -/
 theorem IsGeometricallyReduced.isReduced_tensorProduct_right [IsGeometricallyReduced k A]
     (L : Type*) [Field L] [Algebra k L] : IsReduced (A ⊗[k] L) :=
-  have := IsGeometricallyReduced.isReduced_tensorProduct (k := k) (A := A) L
+  have := IsGeometricallyReduced.isReduced_tensorProduct' (k := k) (A := A) L
   isReduced_of_injective (Algebra.TensorProduct.comm k A L).toAlgHom
     (Algebra.TensorProduct.comm k A L).injective
 
@@ -232,7 +232,7 @@ containing the `p`-th roots of the elements of `k`, e.g. `L = k^{1/p}` (Stacks 0
 theorem isGeometricallyReduced_iff_isReduced_tensorProduct (L : Type*) [Field L] [Algebra k L]
     (p : ℕ) [ExpChar k p] (hL : ∀ c : k, ∃ e : L, e ^ p = algebraMap k L c) :
     IsGeometricallyReduced k A ↔ IsReduced (L ⊗[k] A) :=
-  ⟨fun _ ↦ IsGeometricallyReduced.isReduced_tensorProduct L, fun _ ↦
+  ⟨fun _ ↦ IsGeometricallyReduced.isReduced_tensorProduct' L, fun _ ↦
     (isGeometricallyReduced_field_iff k A).mpr
       (isReduced_tensorProduct_of_isReduced_tensorProduct L p hL _)⟩
 
@@ -245,10 +245,10 @@ theorem isGeometricallyReduced_iff_isReduced_tensorProduct_of_perfectField (L : 
 
 /-- A `k`-algebra `A` is geometrically reduced iff `L ⊗_k A` is reduced for every field `L`
 over `k` (in the universe of `k`). -/
-theorem isGeometricallyReduced_iff_forall_isReduced_tensorProduct {k : Type u_1} [Field k]
+theorem isGeometricallyReduced_iff_forall_isReduced_tensorProduct' {k : Type u_1} [Field k]
     [Algebra k A] :
     IsGeometricallyReduced k A ↔ ∀ (L : Type u_1) [Field L] [Algebra k L], IsReduced (L ⊗[k] A) :=
-  ⟨fun _ L _ _ ↦ IsGeometricallyReduced.isReduced_tensorProduct L,
+  ⟨fun _ L _ _ ↦ IsGeometricallyReduced.isReduced_tensorProduct' L,
     fun h ↦ (isGeometricallyReduced_field_iff k A).mpr (h _)⟩
 
 variable (k A) in
@@ -271,7 +271,7 @@ theorem IsGeometricallyReduced.of_charZero [CharZero k] [IsReduced A] :
   .of_perfectField k A
 
 /-- If `A` is geometrically reduced over `k`, so is every localization of `A`. -/
-theorem IsGeometricallyReduced.of_isLocalization [IsGeometricallyReduced k A] (M : Submonoid A)
+theorem IsGeometricallyReduced.of_isLocalization' [IsGeometricallyReduced k A] (M : Submonoid A)
     (B : Type u) [CommRing B] [Algebra A B] [Algebra k B] [IsScalarTower k A B]
     [IsLocalization M B] : IsGeometricallyReduced k B := by
   have : IsReduced (A ⊗[k] AlgebraicClosure k) :=

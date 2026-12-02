@@ -71,10 +71,6 @@ theorem extClass_augmentation (hS : S.ShortExact) :
       (hS.map_of_exact (HomologicalComplex.single C (ComplexShape.up ℤ) 0)) := by
     rw [ShortComplex.ShortExact.extClass_hom]
     dsimp [ShortComplex.ShortExact.singleδ, SingleFunctors.evaluation]
-    rw [DerivedCategory.singleFunctorsPostcompQIso_hom_hom,
-      DerivedCategory.singleFunctorsPostcompQIso_inv_hom]
-    simp only [NatTrans.id_app, Category.id_comp]
-    erw [CategoryTheory.Functor.map_id, Category.comp_id]
   rw [hd]
   simpa [injectiveResolutionDerivedIso, DerivedCategory.singleFunctorIsoCompQ, augmentation]
     using hn

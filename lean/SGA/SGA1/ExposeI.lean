@@ -26,6 +26,11 @@ import SGA.SGA1.ExposeI.SeparableDegreeFibre
 import SGA.SGA1.ExposeI.CompletionCriteria
 import SGA.SGA1.ExposeI.EtaleSiteInvariance
 import SGA.SGA1.ExposeI.GeometricPoints
+import SGA.SGA1.ExposeI.DiagonalAtPoint
+import SGA.SGA1.ExposeI.MonogenicLocalization
+import SGA.SGA1.ExposeI.NormalCoveringsScheme
+import SGA.SGA1.ExposeI.NormalCoveringsSorites
+import SGA.SGA1.ExposeI.NormalCoveringsEquivalence
 
 /-!
 # SGA 1, Exposé I — Étale morphisms
@@ -36,9 +41,12 @@ This module is the barrel for the Lean formalization of the exposé.
 * §1 `Differentials`: `Ω¹` as the conormal module of the diagonal.
 * §2 `QuasiFinite`: quasi-finite algebras and morphisms; I.2.2 over a complete base.
 * §3 `Unramified`: unramified (net) morphisms, the local definition I.3.2 b), the
-  unramified locus of a scheme morphism (I.3.3), and I.3.7 in truncated form (the completed
-  form is in `CompletionCriteria`).
-* §4 `Etale`: étale morphisms, local definition, I.4.4, the étale locus (I.4.5);
+  unramified locus of a scheme morphism (I.3.3), I.3.6 (iv) for the product of two morphisms,
+  and I.3.7 in truncated form (the completed form is in `CompletionCriteria`);
+  `DiagonalAtPoint`: I.3.1 at a point (unramified at `x` iff the diagonal is an open immersion
+  near `x`).
+* §4 `Etale`: étale morphisms, local definition, I.4.4, the étale locus (I.4.5), I.4.7 for the
+  product of two morphisms;
   `Discriminant`: the discriminant criterion I.4.10.
 * §5 `Fundamental`: I.5.1–I.5.6 in full (étale + radicial = open immersion, sections,
   and extension of morphisms along surjective closed immersions); `Fibrewise`: I.5.7–I.5.9
@@ -47,7 +55,9 @@ This module is the barrel for the Lean formalization of the exposé.
   are equivalent to finite étale algebras over its residue field.
 * §7 `StandardEtale`: the algebras `A[t]/(F)`: I.7.1–I.7.4, I.7.5 (for `B` local, and for an
   infinite residue field, using `PrimitiveElement`), I.7.6–I.7.7 in Zariski-local form;
-  `LocalStructure`: I.7.8 for schemes.
+  `LocalStructure`: I.7.8 for schemes; `MonogenicLocalization`: the lemmas I.7.9 (with the
+  hypothesis `u ∉ 𝔫`, which SGA omits and without which it is false) and I.7.10 (over any base
+  ring).
 * §8 `Infinitesimal`: I.8.1 (affine), I.8.2 (local base), I.8.3 (affine, nilpotent ideal, and
   full faithfulness in general), I.8.4 for an adic noetherian ring (`Spf A`);
   `EtaleSiteInvariance`: I.8.3 in general and the invariance statement of I.11 (from IX).
@@ -57,8 +67,16 @@ This module is the barrel for the Lean formalization of the exposé.
   connected scheme to a normal one is étale, and its source is normal and irreducible);
   `TraceFormulas`: I.9.6–I.9.8 over an arbitrary base ring.
 * §10 `NormalCoverings`: normalization and étale coverings (I.10.1–I.10.6, affine forms),
-  geometric number of points; `GeometricPoints` (with `SGA.Foundations.Limits`, EGA IV
-  15.5.1, and the strict henselization): I.10.7–I.10.12;
+  geometric number of points. For an integral normal scheme, without noetherian hypotheses
+  (Stacks 0BQL, 0BQK, from Axiom's Stacks library): `NormalCoveringsScheme`: I.10.3 for
+  connected coverings on objects and morphisms, and I.10.4 (i); `NormalCoveringsEquivalence`:
+  I.10.3 for connected coverings as an equivalence of categories
+  (`connectedEtaleCoveringEquivalence`; non-connected coverings are not treated);
+  `NormalCoveringsSorites`: I.10.4 (ii) (with `Y'` integral over `Y`, without which SGA's
+  statement is false), I.10.4 (iii), I.10.5 in SGA's affine form, I.10.6, and the normalization
+  in a finite product of fields;
+  `GeometricPoints` (with `SGA.Foundations.Limits`, EGA IV 15.5.1, and the strict
+  henselization): I.10.7–I.10.12;
   `SeparableDegreeFibre`: I.10.12 for an infinite residue field, by SGA's argument.
 * §11 `Unibranch`: geometrically unibranch local rings; a connected unramified scheme of
   finite type dominating a geometrically unibranch one is étale and irreducible (EGA IV 18.10:

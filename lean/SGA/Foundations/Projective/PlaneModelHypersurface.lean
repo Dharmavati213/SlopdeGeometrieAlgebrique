@@ -37,7 +37,7 @@ stays integral.
 
 universe u
 
-open CategoryTheory MvPolynomial TensorProduct AlgebraicGeometry ProjectiveSpace
+open CategoryTheory MvPolynomial TensorProduct AlgebraicGeometry IndexedProjectiveSpace
 
 noncomputable section
 
@@ -212,9 +212,9 @@ def baseChangeProjIso :
       Proj (baseChangeGrading R' G hG) :=
   have := Proj.isIso_map_of_bijective (baseChangeGradedHom R' G hG)
     (baseChangeEquiv R' G hG).bijective
-    (Proj.irrelevant_le_map_of_surjective _ (baseChangeEquiv R' G hG).bijective)
+    (Proj.irrelevant_le_map_of_surjective' _ (baseChangeEquiv R' G hG).bijective)
   asIso (Proj.map (baseChangeGradedHom R' G hG)
-    (Proj.irrelevant_le_map_of_surjective _ (baseChangeEquiv R' G hG).bijective))
+    (Proj.irrelevant_le_map_of_surjective' _ (baseChangeEquiv R' G hG).bijective))
 
 lemma baseChangeProjIso_hom_toSpecBase :
     (baseChangeProjIso R' G hG).hom ≫ Proj.toSpecBase (baseChangeGrading R' G hG) =

@@ -81,6 +81,15 @@ Apparent slips in the corrected French TeX, kept as printed per
 | XI.6.11 | `T^•(Pic_{X/k})` | `Pic_{S/k}` is meant. |
 | French slips | “plus faut” for “plus haut” (XI.4.6); “Soient `S` un préschéma, on a” (XI.6.4) | These do not affect the English. |
 
+### Found during the Lean formalization (2026-12)
+
+Found while formalizing the exposé in `lean/SGA/SGA1/ExposeXI/`; the Lean statements use the
+corrected forms.
+
+| Location | Source wording | Point |
+| --- | --- | --- |
+| XI.2, before XI.2.1 | A principal covering `A'` of `A` with commutative group `G`, with a point over the origin, has a unique group structure making `A' → A` a homomorphism. | The uniqueness needs `G` to act on `A'` by translations, which SGA leaves implicit. For disconnected `A'` it fails otherwise: on `A × G`, any group law on the set `G` with the same unit works. The Lean statement (`SGA.SGA1.ExposeXI.existsUnique_grpObj_principalCovering`) includes the condition. |
+
 ## Validation
 
 `source/SGA1/check_chunk.py` (a local script, not in the repository)

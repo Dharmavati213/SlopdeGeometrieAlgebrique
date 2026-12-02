@@ -51,7 +51,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A scheme smooth over a field `k` is smooth of relative dimension `n` (over `k`) on a
 neighbourhood of every point where its local dimension is `n`. -/
 theorem isSmoothOfRelativeDimensionAt_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] (x : X) (n : ℕ) (hx : topologicalKrullDimAt X x = n) :
+    (f : X ⟶ Spec (.of k)) [Smooth f] (x : X) (n : ℕ) (hx : localTopologicalKrullDim X x = n) :
     IsSmoothOfRelativeDimensionAt f n x := by
   obtain ⟨U, hU, V, hV, hxV, e, hst⟩ := Smooth.exists_isStandardSmooth f x
   algebraize [(f.appLE U V e).hom]
@@ -74,10 +74,10 @@ theorem isSmoothOfRelativeDimensionAt_of_smooth {k : Type u} [Field k] {X : Sche
   have hVf : SmoothOfRelativeDimension P.dimension (V.ι ≫ f) := by
     rw [← Scheme.Hom.resLE_comp_ι f e]
     exact (inferInstance : SmoothOfRelativeDimension (P.dimension + 0) (f.resLE U V e ≫ U.ι))
-  have hdim := topologicalKrullDimAt_eq_of_smoothOfRelativeDimension (Field.toIsField k) (V.ι ≫ f)
-    P.dimension ⟨x, hxV⟩
-  have hdim' : topologicalKrullDimAt V.toScheme ⟨x, hxV⟩ = topologicalKrullDimAt X x :=
-    V.2.topologicalKrullDimAt_eq ⟨x, hxV⟩
+  have hdim := localTopologicalKrullDim_eq_of_smoothOfRelativeDimension (Field.toIsField k)
+    (V.ι ≫ f) P.dimension ⟨x, hxV⟩
+  have hdim' : localTopologicalKrullDim V.toScheme ⟨x, hxV⟩ = localTopologicalKrullDim X x :=
+    V.2.localTopologicalKrullDim_eq ⟨x, hxV⟩
   have heq : P.dimension = n := by
     have h := hdim.symm.trans (hdim'.trans hx)
     exact_mod_cast h
@@ -211,11 +211,11 @@ theorem exists_chart_of_ne_genericPoint {X : Scheme.{u}} [IsIntegral X] [IsLocal
 `x` other than its generic point, has dimension `1` at every point. -/
 lemma topologicalKrullDimAt_eq_one {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X]
     (g : X ⟶ Spec (.of k)) [LocallyOfFiniteType g] (hX : topologicalKrullDim X ≤ 1) {x : X}
-    (hx : x ≠ genericPoint X) (y : X) : topologicalKrullDimAt X y = 1 := by
-  have hall (z : X) : topologicalKrullDimAt X z = topologicalKrullDimAt X y :=
-    topologicalKrullDimAt_eq_of_isIntegral g z y
-  have hsup : topologicalKrullDim X = topologicalKrullDimAt X y := by
-    rw [topologicalKrullDim_eq_iSup_topologicalKrullDimAt]
+    (hx : x ≠ genericPoint X) (y : X) : localTopologicalKrullDim X y = 1 := by
+  have hall (z : X) : localTopologicalKrullDim X z = localTopologicalKrullDim X y :=
+    localTopologicalKrullDim_eq_of_isIntegral g z y
+  have hsup : topologicalKrullDim X = localTopologicalKrullDim X y := by
+    rw [topologicalKrullDim_eq_iSup_localTopologicalKrullDim]
     exact le_antisymm (iSup_le fun z ↦ (hall z).le) (le_iSup_of_le y le_rfl)
   refine le_antisymm (hsup ▸ hX) ?_
   rw [← hsup]
@@ -377,7 +377,7 @@ theorem isStronglyDesingularizable_of_topologicalKrullDim_le_one {k : Type u} [F
         isStrictNormalCrossings_of_isMaximal (e y ≫ (η).fromNormalization ≫ p) _ hmax'
           fun v hv ↦ ?_, ?_⟩
       · refine isSmoothOfRelativeDimensionAt_of_smooth _ v 1 ?_
-        rw [← (e y).isOpenEmbedding.topologicalKrullDimAt_eq v]
+        rw [← (e y).isOpenEmbedding.localTopologicalKrullDim_eq v]
         exact topologicalKrullDimAt_eq_one ((η).fromNormalization ≫ p) hdim' (hne y) _
       · change e y ⁻¹' Y = _
         rw [hpre, ← hzl', Set.iUnion_const]

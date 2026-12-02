@@ -31,7 +31,9 @@ content of SGA's proof. For `X = Spec A`, `Y = Spec B`, `Y₀ = Spec (B ⧸ J)` 
   identity on `B ⧸ J` form a group isomorphic to `Der_R(B, J)` (`autReductionEquivDerivation`).
   No smoothness is needed for this.
 
-The sheaf-theoretic statements (the sheaf `𝒫(g₀)` and its class in `H¹`) are not formalized.
+The sheaf-theoretic statement III.5.1 (the action of `𝒢` on the sheaf `𝒫(g₀)`, for arbitrary
+schemes) is in `ExtensionPseudoTorsor.lean`, and III.6.1 on global sections for arbitrary schemes in
+`AutomorphismsThickening.lean`; the class of `𝒫(g₀)` in `H¹` is not formalized.
 -/
 
 universe u v w
@@ -270,7 +272,13 @@ lemma derivation_apply_coe_eq_zero (d : Derivation R B (I.map (algebraMap R B)))
 
 /-- III.6.1 (affine case): the automorphisms of `B` over `R` inducing the identity modulo a
 square-zero ideal `J = I B` coming from the base form a group isomorphic to the additive group
-`Der_R(B, J)`; in particular it is commutative. -/
+`Der_R(B, J)`; in particular it is commutative.
+
+SGA's statement is an isomorphism of sheaves of groups on `X₀`, for any `X_{n+1}`, with
+`𝒢 = 𝔤_{X₀/S₀} ⊗ gr^{n+1}_𝓘(𝒪_S)`. This is only its group of sections over an affine
+`X_{n+1} = Spec B` over an affine `S_{n+1} = Spec R`: the compatibility with restriction to opens
+is not stated, and `Der_R(B, I B)` is not identified with the sections of `𝒢`. For arbitrary
+schemes, see `autThickeningEquivHom` in `AutomorphismsThickening.lean`. -/
 noncomputable def autReductionEquivDerivation :
     autReduction (B := B) I ≃* Multiplicative (Derivation R B (I.map (algebraMap R B))) where
   toFun σ := Multiplicative.ofAdd (derivationToSquareZeroOfLift _ hI σ.1.toAlgHom

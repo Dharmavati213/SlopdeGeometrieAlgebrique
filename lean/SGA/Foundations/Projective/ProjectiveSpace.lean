@@ -15,20 +15,20 @@ of `Proj ℤ[xᵢ : i ∈ σ]`, as mathlib's affine space `𝔸(σ; S)` is the b
 
 ## Main definitions and results
 
-- `AlgebraicGeometry.ProjectiveSpace.grading σ R`: the grading of `R[xᵢ : i ∈ σ]` by total
+- `AlgebraicGeometry.IndexedProjectiveSpace.grading σ R`: the grading of `R[xᵢ : i ∈ σ]` by total
   degree, with the `GradedAlgebra` instance.
-- `AlgebraicGeometry.ProjectiveSpace σ S`, with notation `ℙ(σ; S)`, and its structure morphism
-  `ℙ(σ; S) ↘ S`, which is separated, and proper for finite `σ` (EGA II 5.5.4 (i)).
-- `AlgebraicGeometry.ProjectiveSpace.basicOpen S i`: the standard open subset `D₊(xᵢ)`, affine
-  over `S` (EGA II 2.3.1); these cover `ℙ(σ; S)`.
-- `AlgebraicGeometry.ProjectiveSpace.twistingSheaf σ S`: the line bundle `𝒪(1)` on `ℙ(σ; S)`,
-  with the sections `xᵢ` (`ProjectiveSpace.coord`) whose non-vanishing loci are the `D₊(xᵢ)`,
+- `AlgebraicGeometry.IndexedProjectiveSpace σ S`, with notation `ℙ(σ; S)`, and its structure
+  morphism `ℙ(σ; S) ↘ S`, which is separated, and proper for finite `σ` (EGA II 5.5.4 (i)).
+- `AlgebraicGeometry.IndexedProjectiveSpace.basicOpen S i`: the standard open subset `D₊(xᵢ)`,
+  affine over `S` (EGA II 2.3.1); these cover `ℙ(σ; S)`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.twistingSheaf σ S`: the line bundle `𝒪(1)` on `ℙ(σ; S)`,
+  with the sections `xᵢ` (`IndexedProjectiveSpace.coord`) whose non-vanishing loci are the `D₊(xᵢ)`,
   and more generally the sections of `𝒪(d)` defined by homogeneous polynomials of degree `d`.
-- `AlgebraicGeometry.ProjectiveSpace.isRelativelyAmple_twistingSheaf`: `𝒪(1)` is ample relative
-  to `ℙ(σ; S) ↘ S` when the latter is quasi-compact (EGA II 4.6.18); hence
+- `AlgebraicGeometry.IndexedProjectiveSpace.isRelativelyAmple_twistingSheaf`: `𝒪(1)` is ample
+  relative to `ℙ(σ; S) ↘ S` when the latter is quasi-compact (EGA II 4.6.18); hence
   `ℙ(σ; S) ↘ S` is quasi-projective for finite `σ` (EGA II 5.3.1).
-- `AlgebraicGeometry.ProjectiveSpace.map` and `ProjectiveSpace.isPullback_map`: projective space
-  commutes with base change.
+- `AlgebraicGeometry.IndexedProjectiveSpace.map` and `IndexedProjectiveSpace.isPullback_map`:
+  projective space commutes with base change.
 -/
 
 universe u
@@ -39,7 +39,7 @@ noncomputable section
 
 namespace AlgebraicGeometry
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 section grading
 
@@ -90,7 +90,7 @@ lemma iSup_basicOpen_X :
 
 end grading
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 variable (σ : Type u) (S : Scheme.{u})
 
@@ -98,14 +98,18 @@ set_option hygiene false in
 local notation3 "ℤ'" => ULift.{u} ℤ
 
 /-- The projective space `ℙ(σ; S)` over a scheme `S`: the base change to `S` of
-`Proj ℤ[xᵢ : i ∈ σ]` (EGA II 4.1.1; `ℙⁿ_S` is `ℙ(Fin (n + 1); S)`). -/
-def ProjectiveSpace : Scheme.{u} :=
-  pullback (terminal.from S) (terminal.from (Proj (ProjectiveSpace.grading σ ℤ')))
+`Proj ℤ[xᵢ : i ∈ σ]` (EGA II 4.1.1; `ℙⁿ_S` is `ℙ(Fin (n + 1); S)`).
 
-namespace ProjectiveSpace
+The Stacks Project in Lean has `AlgebraicGeometry.ProjectiveSpace n S`, indexed by the dimension
+`n : ℕ`; this is the repo's own definition, indexed by the type of homogeneous coordinates, kept
+separate until they are compared. -/
+def IndexedProjectiveSpace : Scheme.{u} :=
+  pullback (terminal.from S) (terminal.from (Proj (IndexedProjectiveSpace.grading σ ℤ')))
+
+namespace IndexedProjectiveSpace
 
 /-- `ℙ(σ; S)` is the projective space with homogeneous coordinates indexed by `σ` over `S`. -/
-scoped[AlgebraicGeometry] notation "ℙ(" σ "; " S ")" => ProjectiveSpace σ S
+scoped[AlgebraicGeometry] notation "ℙ(" σ "; " S ")" => IndexedProjectiveSpace σ S
 
 @[simps -isSimp]
 instance over : ℙ(σ; S).CanonicallyOver S where
@@ -234,7 +238,7 @@ theorem isRelativelyAmple_twistingSheaf [QuasiCompact (ℙ(σ; S) ↘ S)] :
 variable (σ)
 
 /-- For finite `σ`, the projective space `ℙ(σ; S) ↘ S` is quasi-projective (EGA II 5.3.1). -/
-instance [Finite σ] : IsQuasiProjective (ℙ(σ; S) ↘ S) :=
+instance [Finite σ] : IsQuasiProjectiveMorphism (ℙ(σ; S) ↘ S) :=
   ⟨inferInstance, inferInstance, ⟨_, isRelativelyAmple_twistingSheaf S⟩⟩
 
 end twistingSheaf
@@ -270,6 +274,6 @@ lemma map_preimage_basicOpen (f : S' ⟶ S) (i : σ) :
 
 end map
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 end AlgebraicGeometry

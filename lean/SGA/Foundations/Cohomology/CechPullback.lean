@@ -239,7 +239,6 @@ lemma cohomologyPullbackMap_H'δ
     have e₁ : Ext.mapExactFunctor (abPullback f) (y.comp hS.extClass rfl) =
         (Ext.mapExactFunctor (abPullback f) y).comp hS₁.extClass rfl := by
       rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass]
-      rfl
     rw [e₁]
     exact ext_comp_extClass_naturality hS₁ hS' α _ _
   exact key x
@@ -422,7 +421,6 @@ lemma globalCohomologyPullbackMap_comp_extClass
   have e₁ : Ext.mapExactFunctor (abPullback f) (x.comp hS.extClass rfl) =
       (Ext.mapExactFunctor (abPullback f) x).comp hS₁.extClass rfl := by
     rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass]
-    rfl
   change (Ext.mk₀ (constZToPullback f)).comp
       ((Ext.mapExactFunctor (abPullback f) (x.comp hS.extClass rfl)).comp
         (Ext.mk₀ α.τ₁) (add_zero (p + 1))) (zero_add (p + 1)) =

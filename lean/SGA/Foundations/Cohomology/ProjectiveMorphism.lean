@@ -99,7 +99,7 @@ Hartshorne III.5.2 (a)): let `A` be noetherian, `j : X ⟶ ℙʳ_A` a closed imm
 `X`, and `f = j ≫ toSpec A r : X ⟶ Spec A`. Then every `Hᵖ(X, M)` is a finitely generated `A`-module
 for the `A`-module structure given by `f`. -/
 theorem finite_H_moduleOver_of_isClosedImmersion (A : CommRingCat.{u}) [IsNoetherianRing A]
-    (r : ℕ) {X : Scheme.{u}} (j : X ⟶ projectiveSpace A r) [hj : IsClosedImmersion j]
+    (r : ℕ) {X : Scheme.{u}} (j : X ⟶ projectiveSpaceOfRing A r) [hj : IsClosedImmersion j]
     (M : X.Modules) [M.IsCoherent] (p : ℕ) :
     letI := M.moduleOver (j ≫ toSpec A r) p ⊤
     Module.Finite A (M.H p) :=

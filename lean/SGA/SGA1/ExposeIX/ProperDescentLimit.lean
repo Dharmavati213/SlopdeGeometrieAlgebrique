@@ -49,7 +49,7 @@ lemma isPullback_pullbackMap_fst_of_isPullback {W Wj S' Sj B Bj : Scheme.{u}} {w
 /-! ### The descent datum at a finite level
 
 Let `E : I ⥤ Scheme`, `g_j : S_j ⟶ E j` and `a_j : X_j ⟶ S_j`. For `k : Over j` we write
-`X_j ×_{E j} E k` etc. for the base changes (the objects of `Scheme.baseChangeDiagram`). Given a
+`X_j ×_{E j} E k` etc. for the base changes (the objects of `Scheme.baseChangeDiagramOver`). Given a
 morphism `b : P_j ×_{E j} E k ⟶ X_j` (`P_j = X_j ×_{E j} S_j`) satisfying, after base change to
 some `l ⟶ k`, the identities of a descent datum, we build a descent datum at level `l`. -/
 
@@ -186,7 +186,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma baseChangeDiagram_map_fst {X : Scheme.{u}} (p : X ⟶ E.obj j) {k k' : Over j}
     (g : k ⟶ k') :
-    (Scheme.baseChangeDiagram E p).map g ≫ pullback.fst p (E.map k'.hom) =
+    (Scheme.baseChangeDiagramOver E p).map g ≫ pullback.fst p (E.map k'.hom) =
       pullback.fst p (E.map k.hom) := by
   simp [pullback.map]
 
@@ -194,7 +194,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma baseChangeDiagram_map_snd {X : Scheme.{u}} (p : X ⟶ E.obj j) {k k' : Over j}
     (g : k ⟶ k') :
-    (Scheme.baseChangeDiagram E p).map g ≫ pullback.snd p (E.map k'.hom) =
+    (Scheme.baseChangeDiagramOver E p).map g ≫ pullback.snd p (E.map k'.hom) =
       pullback.snd p (E.map k.hom) ≫ E.map g.left := by
   simp [pullback.map]
 
@@ -305,12 +305,12 @@ variable {k l : Over j} (g : l ⟶ k) (b : pullback (spreadP E gj aj) (E.map k.h
 set_option backward.isDefEq.respectTransparency false in
 /-- The action at level `l`, `(x, s) ↦ b(x, s)`. -/
 noncomputable def spreadAct
-    (h1 : (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ b ≫ aj =
-      (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ pullback.fst _ _ ≫
+    (h1 : (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ b ≫ aj =
+      (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ pullback.fst _ _ ≫
         pullback.snd (aj ≫ gj) gj) :
     pullback (pullback.snd aj (pullback.fst gj (E.map l.hom)) ≫ pullback.snd gj (E.map l.hom))
         (pullback.snd gj (E.map l.hom)) ⟶ pullback aj (pullback.fst gj (E.map l.hom)) :=
-  pullback.lift (spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ b)
+  pullback.lift (spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ b)
     (pullback.snd _ _) (by
       rw [Category.assoc, Category.assoc, h1, baseChangeDiagram_map_fst_assoc,
         spreadCompP_fst_assoc, DescentDatum.baseChangeAux_snd])
@@ -320,7 +320,7 @@ variable {g b}
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma spreadAct_fst (h1) : spreadAct g b h1 ≫ pullback.fst _ _ =
-    spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ b :=
+    spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ b :=
   pullback.lift_fst _ _ _
 
 set_option backward.isDefEq.respectTransparency false in
@@ -332,8 +332,8 @@ variable (g) in
 set_option backward.isDefEq.respectTransparency false in
 lemma spread_unit_key :
     pullback.lift (𝟙 _) (pullback.snd aj (pullback.fst gj (E.map l.hom))) (by simp) ≫
-        spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g =
-      spreadCompX l ≫ (Scheme.baseChangeDiagram E (aj ≫ gj)).map g ≫ spreadDiag E gj aj k := by
+        spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g =
+      spreadCompX l ≫ (Scheme.baseChangeDiagramOver E (aj ≫ gj)).map g ≫ spreadDiag E gj aj k := by
   apply pullback.hom_ext
   · simp only [Category.assoc, baseChangeDiagram_map_fst, spreadCompP_fst, spreadDiag_fst,
       baseChangeDiagram_map_fst_assoc, spreadCompX_fst_assoc]
@@ -350,8 +350,8 @@ lemma spread_pr12_key :
     pullback.fst (pullback.snd (pullback.snd aj (pullback.fst gj (E.map l.hom)) ≫
         pullback.snd gj (E.map l.hom)) (pullback.snd gj (E.map l.hom)) ≫
           pullback.snd gj (E.map l.hom)) (pullback.snd gj (E.map l.hom)) ≫
-        spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g =
-      spreadCompQ l ≫ (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map g ≫
+        spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g =
+      spreadCompQ l ≫ (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map g ≫
         spreadPr12 E gj aj k := by
   apply pullback.hom_ext
   · simp
@@ -370,8 +370,8 @@ lemma spread_actPr12_key (hb : b ≫ aj ≫ gj = pullback.snd _ _ ≫ E.map k.ho
           (lvlG E gj l) ≫ spreadAct g b h1)
         (pullback.snd (pullback.snd (lvlA E gj aj l ≫ lvlG E gj l) (lvlG E gj l) ≫ lvlG E gj l)
           (lvlG E gj l)) (by rw [Category.assoc, spreadAct_snd_assoc]; exact pullback.condition) ≫
-        spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g =
-      spreadCompQ l ≫ (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map g ≫
+        spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g =
+      spreadCompQ l ≫ (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map g ≫
         spreadActPr12 b hb := by
   apply pullback.hom_ext
   · simp only [Category.assoc, baseChangeDiagram_map_fst, spreadCompP_fst, spreadActPr12_fst]
@@ -393,8 +393,8 @@ lemma spread_pr13_key :
           (lvlG E gj l) ≫ pullback.fst (lvlA E gj aj l ≫ lvlG E gj l) (lvlG E gj l))
         (pullback.snd (pullback.snd (lvlA E gj aj l ≫ lvlG E gj l) (lvlG E gj l) ≫ lvlG E gj l)
           (lvlG E gj l)) (by simp only [Category.assoc, pullback.condition]) ≫
-        spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g =
-      spreadCompQ l ≫ (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map g ≫
+        spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g =
+      spreadCompQ l ≫ (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map g ≫
         spreadPr13 E gj aj k := by
   apply pullback.hom_ext
   · simp only [Category.assoc, baseChangeDiagram_map_fst, spreadCompP_fst, spreadPr13_fst,
@@ -409,13 +409,13 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The descent datum at level `l`, given the identities of a descent datum for `b` after base
 change to `l`. -/
 noncomputable def spreadDatum (hb : b ≫ aj ≫ gj = pullback.snd _ _ ≫ E.map k.hom)
-    (h1 : (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ b ≫ aj =
-      (Scheme.baseChangeDiagram E (spreadP E gj aj)).map g ≫ pullback.fst _ _ ≫
+    (h1 : (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ b ≫ aj =
+      (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map g ≫ pullback.fst _ _ ≫
         pullback.snd (aj ≫ gj) gj)
-    (h2 : (Scheme.baseChangeDiagram E (aj ≫ gj)).map g ≫ spreadDiag E gj aj k ≫ b =
-      (Scheme.baseChangeDiagram E (aj ≫ gj)).map g ≫ pullback.fst _ _)
-    (h3 : (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map g ≫ spreadActPr12 b hb ≫ b =
-      (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map g ≫ spreadPr13 E gj aj k ≫ b) :
+    (h2 : (Scheme.baseChangeDiagramOver E (aj ≫ gj)).map g ≫ spreadDiag E gj aj k ≫ b =
+      (Scheme.baseChangeDiagramOver E (aj ≫ gj)).map g ≫ pullback.fst _ _)
+    (h3 : (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map g ≫ spreadActPr12 b hb ≫ b =
+      (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map g ≫ spreadPr13 E gj aj k ≫ b) :
     DescentDatum (lvlG E gj l) (lvlA E gj aj l) where
   act := spreadAct g b h1
   act_comp := spreadAct_snd h1
@@ -482,8 +482,8 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
         exact pullback.condition) (by
       rw [reassoc_of% hbc, hX.w, reassoc_of% D.act_comp]
       simp [heP])
-  have e₂ : (Scheme.baseChangeCone hXg).π.app k ≫ spreadDiag E gj aj k =
-      pullback.lift (𝟙 X') a (by simp) ≫ (Scheme.baseChangeCone hP).π.app k := by
+  have e₂ : (Scheme.baseChangeConeOver hXg).π.app k ≫ spreadDiag E gj aj k =
+      pullback.lift (𝟙 X') a (by simp) ≫ (Scheme.baseChangeConeOver hP).π.app k := by
     apply pullback.hom_ext
     · apply pullback.hom_ext
       · simp [heP]
@@ -496,17 +496,17 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
     pullback.condition (by
       rw [reassoc_of% e₂, hbc, reassoc_of% D.unit]
       simp)
-  have e₃ : (Scheme.baseChangeCone hQ).π.app k ≫ spreadPr12 E gj aj k =
-      pullback.fst _ _ ≫ (Scheme.baseChangeCone hP).π.app k := by
+  have e₃ : (Scheme.baseChangeConeOver hQ).π.app k ≫ spreadPr12 E gj aj k =
+      pullback.fst _ _ ≫ (Scheme.baseChangeConeOver hP).π.app k := by
     apply pullback.hom_ext
     · simp [heP]
     · simp [pullback_fst_comp_comp_assoc]
-  have e₄ : (Scheme.baseChangeCone hQ).π.app k ≫ spreadActPr12 b hb =
+  have e₄ : (Scheme.baseChangeConeOver hQ).π.app k ≫ spreadActPr12 b hb =
       pullback.lift (f := a ≫ g) (g := g)
         (pullback.fst (pullback.snd (a ≫ g) g ≫ g) g ≫ D.act)
         (pullback.snd (pullback.snd (a ≫ g) g ≫ g) g)
         (by rw [Category.assoc, reassoc_of% D.act_comp, pullback.condition]) ≫
-        (Scheme.baseChangeCone hP).π.app k := by
+        (Scheme.baseChangeConeOver hP).π.app k := by
     apply pullback.hom_ext
     · apply pullback.hom_ext
       · simp only [Category.assoc, spreadActPr12_fst, pullback.lift_fst]
@@ -514,12 +514,12 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
         simp [heP]
       · simp [heP]
     · simp [pullback_fst_comp_comp_assoc]
-  have e₅ : (Scheme.baseChangeCone hQ).π.app k ≫ spreadPr13 E gj aj k =
+  have e₅ : (Scheme.baseChangeConeOver hQ).π.app k ≫ spreadPr13 E gj aj k =
       pullback.lift (f := a ≫ g) (g := g)
         (pullback.fst (pullback.snd (a ≫ g) g ≫ g) g ≫ pullback.fst (a ≫ g) g)
         (pullback.snd (pullback.snd (a ≫ g) g ≫ g) g)
         (by simp only [Category.assoc, pullback.condition]) ≫
-        (Scheme.baseChangeCone hP).π.app k := by
+        (Scheme.baseChangeConeOver hP).π.app k := by
     apply pullback.hom_ext
     · apply pullback.hom_ext
       · simp [heP]
@@ -533,16 +533,17 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
   -- a common level `l`
   obtain ⟨m, i₁, i₂, hi⟩ := IsCofiltered.cospan g₁ g₂
   obtain ⟨l, i, i₃, hi'⟩ := IsCofiltered.cospan (i₁ ≫ g₁) g₃
-  have H₁ : (Scheme.baseChangeDiagram E (spreadP E gj aj)).map (i ≫ i₁ ≫ g₁) ≫ b ≫ aj =
-      (Scheme.baseChangeDiagram E (spreadP E gj aj)).map (i ≫ i₁ ≫ g₁) ≫ pullback.fst _ _ ≫
+  have H₁ : (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map (i ≫ i₁ ≫ g₁) ≫ b ≫ aj =
+      (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map (i ≫ i₁ ≫ g₁) ≫ pullback.fst _ _ ≫
         pullback.snd (aj ≫ gj) gj := by
     simp only [Functor.map_comp, Category.assoc, h₁]
-  have H₂ : (Scheme.baseChangeDiagram E (aj ≫ gj)).map (i ≫ i₁ ≫ g₁) ≫ spreadDiag E gj aj k ≫ b =
-      (Scheme.baseChangeDiagram E (aj ≫ gj)).map (i ≫ i₁ ≫ g₁) ≫ pullback.fst _ _ := by
+  have H₂ :
+      (Scheme.baseChangeDiagramOver E (aj ≫ gj)).map (i ≫ i₁ ≫ g₁) ≫ spreadDiag E gj aj k ≫ b =
+      (Scheme.baseChangeDiagramOver E (aj ≫ gj)).map (i ≫ i₁ ≫ g₁) ≫ pullback.fst _ _ := by
     rw [hi]
     simp only [Functor.map_comp, Category.assoc, h₂]
-  have H₃ : (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map (i ≫ i₁ ≫ g₁) ≫
-      spreadActPr12 b hb ≫ b = (Scheme.baseChangeDiagram E (spreadQ E gj aj)).map
+  have H₃ : (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map (i ≫ i₁ ≫ g₁) ≫
+      spreadActPr12 b hb ≫ b = (Scheme.baseChangeDiagramOver E (spreadQ E gj aj)).map
         (i ≫ i₁ ≫ g₁) ≫ spreadPr13 E gj aj k ≫ b := by
     rw [hi']
     simp only [Functor.map_comp, Category.assoc, h₃]
@@ -555,7 +556,7 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
   obtain ⟨Xl, bl, vl, hbl, hvl, hactl⟩ := (isEffectiveDescentMorphism_of_isProper
     (lvlG E gj l)).2 (lvlA E gj aj l) (spreadDatum hb H₁ H₂ H₃) ⟨inferInstance, inferInstance⟩
   -- base change of the descended covering to `c.pt`
-  set eSl := (Scheme.baseChangeCone hS).π.app l with heSl
+  set eSl := (Scheme.baseChangeConeOver hS).π.app l with heSl
   have hSl : IsPullback eSl g (lvlG E gj l) (c.π.app l.left) :=
     Scheme.isPullback_baseChangeCone hS l
   have heSl₁ : eSl ≫ pullback.fst gj (E.map l.hom) = eS := by simp [heSl]
@@ -583,8 +584,8 @@ theorem DescentDatum.isEffective_of_isLimit_of_isPullback (hc : IsLimit c)
         pullback (lvlA E gj aj l ≫ lvlG E gj l) (lvlG E gj l) :=
       pullback.map _ _ _ _ κ eSl (c.π.app l.left)
         (by rw [Category.assoc, reassoc_of% hκ₂, hSl.w]) hSl.w.symm
-    have hκP : κP ≫ spreadCompP l ≫ (Scheme.baseChangeDiagram E (spreadP E gj aj)).map G =
-        (Scheme.baseChangeCone hP).π.app k := by
+    have hκP : κP ≫ spreadCompP l ≫ (Scheme.baseChangeDiagramOver E (spreadP E gj aj)).map G =
+        (Scheme.baseChangeConeOver hP).π.app k := by
       apply pullback.hom_ext
       · apply pullback.hom_ext
         · simp [κP, heP, hκ₁, DescentDatum.baseChangeAux_fst, pullback.map]
@@ -617,11 +618,11 @@ theorem DescentDatum.isEffective_of_isLimit (hc : IsLimit c) [∀ i, IsLocallyNo
   have := Scheme.compactSpace_baseChangeDiagram (E := E) gj
   have := Scheme.quasiSeparatedSpace_baseChangeDiagram (E := E) gj
   -- the étale covering `X'` comes from some `S_j ×_{E j} E k` (EGA IV 8.8.2, 17.7.8)
-  let a' : X' ⟶ (Scheme.baseChangeCone hS).pt := a
+  let a' : X' ⟶ (Scheme.baseChangeConeOver hS).pt := a
   have : IsFinite a' := ‹IsFinite a›
   have : Etale a' := ‹Etale a›
   obtain ⟨k, Xk, qk, e, hqf, hqe, hpb⟩ := Scheme.exists_isPullback_of_isLimit_of_isFinite_of_etale
-    (Scheme.isLimitBaseChangeCone hc hS) a'
+    (Scheme.isLimitBaseChangeConeOver hc hS) a'
   have : IsProper (pullback.snd gj (E.map k.hom)) :=
     MorphismProperty.pullback_snd _ _ inferInstance
   have : Surjective (pullback.snd gj (E.map k.hom)) :=

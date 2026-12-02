@@ -31,7 +31,8 @@ Let's build the future of slop, together. 🌟
 
 Unofficial English translations of Grothendieck's *Séminaire de Géométrie
 Algébrique du Bois Marie* (SGA), with a Lean 4 formalization built on
-[mathlib](https://github.com/leanprover-community/mathlib4).
+[mathlib](https://github.com/leanprover-community/mathlib4) and Axiom Math's
+[Stacks Project in Lean](https://github.com/AxiomMath/Stacks).
 
 This is a working tree, not a finished edition.
 
@@ -92,6 +93,9 @@ cd lean
 lake exe cache get
 lake build
 ```
+
+There is no such cache for the Stacks library: the first `lake build` compiles
+the Stacks modules that SGA imports, with their dependencies, which takes hours.
 
 Open `lean/` in VS Code (Lean 4 extension) or Neovim (`lean.nvim`).
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),

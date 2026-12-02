@@ -170,18 +170,18 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- `Hom_{𝒪_X}(Ω_{X/Y}, J) ≃ Der_Y(𝒪_X, J)`: the global sections of `ℋom(Ω_{X/Y}, J)` are the
 `f⁻¹ 𝒪_Y`-derivations of `𝒪_X` into `J` (EGA IV 16.5.3). -/
 def sheafHomRelativeDifferentialsTopEquiv (J : X.Modules) :
-    Γ(sheafHom f.relativeDifferentials J, ⊤) ≃ J.Derivation f :=
+    Γ(sheafHom f.kaehlerDifferentials J, ⊤) ≃ J.Derivation f :=
   sheafHomTopEquiv.trans (f.relativeDifferentialsHomEquiv J)
 
 /-- The sections of `ℋom(Ω_{X/Y}, J)` over an open `U` are the derivations of `𝒪_U` into
 `J|_U` relative to `U ⟶ Y`. -/
 def sheafHomRelativeDifferentialsSectionsEquiv (J : X.Modules) (U : X.Opens) :
-    Γ(sheafHom f.relativeDifferentials J, U) ≃ (J.restrict U.ι).Derivation (U.ι ≫ f) :=
+    Γ(sheafHom f.kaehlerDifferentials J, U) ≃ (J.restrict U.ι).Derivation (U.ι ≫ f) :=
   (homOnEquivRestrict U).trans ((f.isUniversal.restrict U.ι).homEquiv _)
 
 /-- The tangent sheaf `𝒯_{X/Y} = ℋom(Ω_{X/Y}, 𝒪_X)` (EGA IV 16.5.7). -/
 def tangentSheaf : X.Modules :=
-  sheafHom f.relativeDifferentials (SheafOfModules.unit X.ringCatSheaf)
+  sheafHom f.kaehlerDifferentials (SheafOfModules.unit X.ringCatSheaf)
 
 /-- The global sections of `𝒯_{X/Y}` are the `f⁻¹ 𝒪_Y`-derivations of `𝒪_X`. -/
 def tangentSheafTopEquiv :

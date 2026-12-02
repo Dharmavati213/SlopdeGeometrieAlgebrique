@@ -239,7 +239,7 @@ theorem height_add_coheight_eq (q : PrimeSpectrum (MvPolynomial (Fin n) k)) :
     rw [ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
       Nat.card_eq_fintype_card, Fintype.card_fin]
   refine le_antisymm ?_ ?_
-  · have h := Order.height_add_coheight_le_krullDim q
+  · have h := Order.height_add_coheight_le_krullDim' q
     rw [← ringKrullDim, hdim] at h
     exact_mod_cast h
   by_cases hq : q.asIdeal = ⊥

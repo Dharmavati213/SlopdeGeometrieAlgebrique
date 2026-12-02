@@ -1055,7 +1055,7 @@ variable {S S' : Scheme.{u}} (g : S' ⟶ S) [Flat g] [Surjective g] [QuasiCompac
 image is an epimorphism is an epimorphism. -/
 theorem epi_of_epi_pullback_map {G M : S.Modules} [G.IsQuasicoherent] [M.IsQuasicoherent]
     (q : G ⟶ M) [Epi ((Scheme.Modules.pullback g).map q)] : Epi q := by
-  have : (cokernel q).IsQuasicoherent := isQuasicoherent_cokernel q
+  have : (cokernel q).IsQuasicoherent := isQuasicoherent_cokernel' q
   apply Abelian.epi_of_cokernel_π_eq_zero
   have h0 : (Scheme.Modules.pullback g).map (cokernel.π q) = 0 := by
     apply (cancel_epi ((Scheme.Modules.pullback g).map q)).1

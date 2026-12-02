@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-03
+updated: 2026-12-02
 ---
 
 # Priorities
@@ -96,6 +96,16 @@ SGA 2 `CONVENTIONS` (or extend SGA 1's to cover SGA 2).
 EGA IV 8.8.2/8.10.5 are proved, and with them IX.2.6, IX.4.6, IX.4.9, IX.4.12, IX.6.8, IX.6.11
 and X.3.8 over every locally noetherian base. The current list is the Open statements table in
 `docs/formalization.md`. The text below is the 2026-10-03 analysis.)
+
+(docs-1202, 2026-12-02: with Axiom Math's Stacks library as a dependency, further rows are
+closed: IX.1.10 = X.2.1 for proper `X` and X.2.2–X.2.4 (Stacks 0A48, without
+`GrothendieckExistenceStatement`), and `IntegralBaseChangeStatement` (Stacks 0EYP); out of
+scope, XIII 1.4 for sheaves of sets and XI.2.1 too. Of the table below, only
+`GrothendieckExistenceStatement` itself (done from Stacks 088F, axiom-gex 2026-12-02:
+`AlgebraicGeometry.grothendieckExistenceStatement`) and the relative Abhyankar row were left; now
+only the latter remains; of the one-offs, IX.6.5, mixed-characteristic XIII.5.2 and IX.6.1 without
+quasi-separatedness. Before attacking an open statement, check whether the Stacks library already
+proves it: `grep` its tag in `lean/.lake/packages/Stacks`.)
 
 17 in-scope statements are open (table in `docs/formalization.md`). Most
 share a missing prerequisite, so attack the prerequisite, not the row:

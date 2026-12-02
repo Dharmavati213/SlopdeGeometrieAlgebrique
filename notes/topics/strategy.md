@@ -31,6 +31,65 @@ hard mathematically, see [`hard-parts.md`](hard-parts.md).
   `SpecializationSurjectiveStatement` from IX.1.10. The authoritative open list is the table in
   `docs/formalization.md`.
 
+## Using the Axiom Math libraries (2026-12-02, axiom-1202)
+
+The lakefile requires AxiomMath/Stacks (Stacks Project in Lean, ~64k modules, declarations tagged
+`@[sga "1 X 2.1"]`, `@[ega …]`, `@[stacks TAG]`) at 012108f and AxiomMath/Weil at 27cdb20, both on
+Lean v4.34.0-rc2 with mathlib 16edf57. Stacks `main` is on v4.36.0; moving there means a large
+mathlib bump of this repo. Before proving anything, grep Stacks for the SGA/EGA number and the
+Stacks tag of the result: much of what this repo marked open is there.
+
+- **No olean cache for Stacks.** Its modules compile locally into `lean/.lake/packages/Stacks/.lake`.
+  The 16k-module closure needed in December took about 3 hours on 32 cores. Compile the union of
+  every agent's targets in one `lake build` run owned by one agent; others wait for its `EXIT` line
+  or for the `.olean` of the module they import (it is written only after all its imports). Never
+  let two lake processes build the same Stacks module.
+- **Name clashes.** Lean refuses to import two modules that declare the same full name, and ~70
+  repo declarations (QuasiAffine, Ample, Projective, Differentials, Fields, Dimension, …) clashed
+  with Stacks. They were renamed on the repo side (log
+  `2026-12-02-dedupe-names-stacks-name-clashes.md`; e.g. `IsQuasiAffineHom` →
+  `IsQuasiAffineMorphism`, `ProjectiveSpace` → `IndexedProjectiveSpace`). Before adding a
+  Foundations declaration, grep Stacks for the name too. To detect clashes exactly, dump the
+  constants of each side from the oleans and intersect; ignore lazily realized `.eq_1`, `.eq_def`,
+  `.congr_simp` lemmas of mathlib declarations, which do not block imports.
+- **Namespace traps once Stacks is imported** (axiom-xiii-pbc): `open Scheme (…)` is ambiguous
+  because Stacks has a root namespace `Scheme` — write `open AlgebraicGeometry.Scheme (…)`. Inside
+  `namespace AlgebraicGeometry`, short names can resolve to Stacks declarations — qualify them.
+  Passing `hsq.flip.w` where a Stacks statement has `sq.w.symm` made the kernel time out; match
+  Stacks' exact terms.
+- **Same category, no bridge.** Stacks' `finiteEtale` and this repo's `ExposeIX.etaleCovering` and
+  `ExposeV.finiteEtaleHom` are all `@IsFinite ⊓ @Etale` over `MorphismProperty.Over.pullback`, so
+  Stacks' 0A48 proved IX.1.10 by `exact`. Look for definitional agreement before writing bridges.
+- **Universes.** Stacks' étale sheaf results are for `Type (u+1)`-valued sheaves; this repo's XIII
+  uses `Type u`. The comparison is `Foundations/Etale/UniverseLift.lean` and `StacksComparison.lean`.
+- **π₁ dictionary** (axiom-ixx, 2026-12-02). `ExposeV/FundamentalGroupStacks.lean`:
+  `etaleFundamentalGroupEquivStacks Ω s : etaleFundamentalGroup Ω s ≃ₜ* EtaleFundamentalGroup X ⟨Ω, s⟩`
+  (`Ω` algebraically closed), natural for morphisms (`etaleFundamentalGroupEquivStacks_map`), with
+  `surjective_/injective_/bijective_etaleFundamentalGroupMap_iff`. When Stacks states a result on
+  the categories of coverings (full faithfulness, equivalence) as well as on π₁, transfer the
+  category form: it needs no dictionary and gives every separably closed base point
+  (`ExposeX/RestrictionFullyFaithful.lean`: V.6.9–6.10 for schemes).
+- **The kernel cannot evaluate `FEt.fiberEquiv`** (axiom-ixx). `FEt.fiberInclIso` ends with an
+  `eqToIso` whose equation is not `rfl` for the kernel (my reading of the symptoms, not profiled:
+  it tries to see `Spec.map (algebraMap Ω Ω) ≫ s = s` by unfolding). Any proof that makes the kernel compare
+  `(FEt.fiberEquiv Ω s V a).left` with a term which is not syntactically the same one (a `rfl`,
+  an `exact` up to defeq, `Subtype.val ⟨(fiberEquiv a).left, _⟩ = (fiberEquiv a).left`, the same
+  expression at two defeq coverings) runs for tens of minutes: the elaborator accepts, then
+  `(kernel) deterministic timeout`. What works: a definition of its own for the map out of the
+  fibre (`FEt.fiberLift`, so that the kernel compares `fiberLift … a` with `fiberLift … a'`
+  argument by argument); lemmas about it obtained by instantiating a lemma proved for a *variable*
+  in place of `fiberEquiv a`; `Equiv.ofBijective` instead of an explicit inverse; proofs as chains
+  of `Eq.trans`/`congrArg` of the lemmas of `FundamentalGroupFunctoriality` (`fiberEquiv_map_left`,
+  `fiberEquiv_pullbackFiberIso_hom_left`, `fiber_ext`). To find the slow declaration in a minute
+  instead of an hour, compile a scratch copy with `set_option maxHeartbeats 20000`.
+- **`FEt X` versus `FiniteEtaleOver X`.** Definitionally equal, but `finiteEtaleHom` is a `def`, so
+  instance search and `rw` do not identify them (`PreGaloisCategory (FEt X)` is not found for a
+  functor typed over `FiniteEtaleOver X`). Give the Stacks object a name with the repo's type
+  (`FEt.fiberStacks Ω s : FEt X ⥤ FintypeCat`) rather than fight the unifier.
+- **`lake env lean` ignores the lakefile's `leanOptions`** (`maxSynthPendingDepth = 3`, the mathlib
+  linter set). Pass `-DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false
+  -Dweak.linter.mathlibStandardSet=true` to see what `lake build` will see.
+
 ## Running many agents in parallel
 
 - **Concurrency.** Wave 1 ran 18 work streams in parallel. On 2026-09-25 the user capped the
@@ -764,6 +823,15 @@ Checked against the code on 2026-10-04. Paths under `lean/SGA/`.
     A `1` or `+` coming from `X.presheaf` (a `CommRingCat`) blocks `one_smul`/`add_smul`:
     restate the scalar with `show X.ringCatSheaf.obj.obj U from …` first
     (`Foundations/Analytic/CoherentCohomology.lean`).
+- **GAGA on `ℙⁿ`, technique** (2026-12-02, axiom-gaga2): to compare two Čech complexes whose terms
+  embed in one group `T` with projectors `Pⱼ`, use `R m = (1 - P₀)⋯(1 - P_{m-1})` and the
+  telescoping `1 = R k + Σⱼ R j Pⱼ` (no commutation needed): `R j Pⱼ c` is the coboundary of the
+  cone on `j` (`TopCat.Presheaf.bijective_homologyMap_cechPullbackComplexMap_of_projectors`).
+  Theorem B for coherent `F^an` on affine charts needs no analytic coherence: syzygies by acyclic
+  sheaves plus finite global dimension (Stacks) give a projective, hence summand-of-free, syzygy.
+  Kernel trap: lemmas about `affineAnalytification`/`affineSpaceIso` applied directly at
+  `X = Proj …` cost 7–13 s of kernel time each (it unfolds `Proj` to compare `ℂ`-instance
+  paths); prove for a general `X` and instantiate.
 - **Holomorphic functions of several variables, technique** (2026-10-04, an-cohom):
   - **Differentiating under the integral when the integrand is only measurable in the
     integration variable** (`DolbeaultOffSupport.lean`).

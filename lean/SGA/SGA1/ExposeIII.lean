@@ -47,6 +47,16 @@ import SGA.SGA1.ExposeIII.CurveLiftFlat
 import SGA.SGA1.ExposeIII.CurveLiftSmooth
 import SGA.SGA1.ExposeIII.CurveLiftStage
 import SGA.SGA1.ExposeIII.CurveLiftSystem
+import SGA.SGA1.ExposeIII.ProjectiveAlgebraization
+import SGA.SGA1.ExposeIII.FlatColon
+import SGA.SGA1.ExposeIII.PicardLifting
+import SGA.SGA1.ExposeIII.ExtensionPseudoTorsor
+import SGA.SGA1.ExposeIII.AutomorphismsThickening
+import SGA.SGA1.ExposeIII.FormalIsomorphismAlgebraization
+import SGA.SGA1.ExposeIII.CohomologyFlatTensor
+import SGA.SGA1.ExposeIII.TorsorOfAction
+import SGA.SGA1.ExposeIII.ExtensionObstruction
+import SGA.SGA1.ExposeIII.SmoothProjectiveLift
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 
@@ -109,6 +119,18 @@ This module is the barrel for the Lean formalization of the exposé:
 * `RelativeExtension`: III.5.3–5.4 in Čech form for a non-affine thickening;
 * `CurveLift*`: III.7.4 (`smoothProperCurveLiftStatement`), by a finite flat map to `ℙ¹`.
 
-The remaining global statements of §§6–7 need coherent cohomology and formal schemes. See
-`docs/formalization.md`.
+Files using the Stacks Project in Lean:
+* `ExtensionPseudoTorsor`: III.5.1 for arbitrary schemes, and III.5.2–III.5.4 in part (Stacks 0CK2);
+* `TorsorOfAction`, `ExtensionObstruction`: the obstruction class of III.5.4 for `f` smooth, which
+  vanishes iff the morphism extends;
+* `AutomorphismsThickening`: III.6.1 and III.6.2 on global sections, for arbitrary schemes;
+* `CohomologyFlatTensor`: III.6.9 for an affine base and flat `G` (Stacks 0GN5);
+* `FlatColon`, `PicardLifting`: the case of III.7.1 for invertible sheaves used by III.7.2;
+* `ProjectiveAlgebraization`: III.7.2 (Stacks 089A, EGA III 5.4.5);
+* `SmoothProjectiveLift`: III.7.3 when `X₀` is the union of two affine opens with affine
+  intersection;
+* `FormalIsomorphismAlgebraization`: the EGA III 5.4.1 step of III.5.9 (Stacks 0A42).
+
+Still missing: the identification `𝒢ₙ = g₀^*𝔤 ⊗ grⁿ` for non-affine schemes, hence III.5.6, III.5.8
+and III.5.9 for non-affine formal schemes, and III.6.3 in general. See `docs/formalization.md`.
 -/

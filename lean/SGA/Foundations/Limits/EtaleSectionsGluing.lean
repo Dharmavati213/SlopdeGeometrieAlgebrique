@@ -74,10 +74,10 @@ lemma exists_forall_pullback_fst_notMem (hc : IsLimit c) {j : I} {T : Scheme.{u}
     ∃ (k : I) (g : k ⟶ j), ∀ x, pullback.fst q (E.map g) x ∉ Z := by
   by_contra! H
   have hpb := IsPullback.of_hasPullback q (c.π.app j)
-  have (k : Over j) : CompactSpace ((baseChangeDiagram E q).obj k) :=
+  have (k : Over j) : CompactSpace ((baseChangeDiagramOver E q).obj k) :=
     compactSpace_baseChangeDiagram q k
-  obtain ⟨x, hx⟩ := exists_mem_of_isClosed_of_nonempty (baseChangeDiagram E q)
-    (baseChangeCone hpb) (isLimitBaseChangeCone hc hpb)
+  obtain ⟨x, hx⟩ := exists_mem_of_isClosed_of_nonempty (baseChangeDiagramOver E q)
+    (baseChangeConeOver hpb) (isLimitBaseChangeConeOver hc hpb)
     (fun k ↦ pullback.fst q (E.map k.hom) ⁻¹' Z)
     (fun k ↦ hZ.preimage (pullback.fst q (E.map k.hom)).continuous)
     (fun k ↦ by
@@ -85,14 +85,14 @@ lemma exists_forall_pullback_fst_notMem (hc : IsLimit c) {j : I} {T : Scheme.{u}
       exact ⟨x, hx⟩)
     (fun k ↦ (hZ.preimage (pullback.fst q (E.map k.hom)).continuous).isCompact)
     (fun {k k'} g x hx ↦ by
-      have e : (baseChangeDiagram E q).map g ≫ pullback.fst q (E.map k'.hom) =
+      have e : (baseChangeDiagramOver E q).map g ≫ pullback.fst q (E.map k'.hom) =
           pullback.fst q (E.map k.hom) := by
         simp [pullback.map]
       have e' := congrArg (fun φ ↦ φ x) e
       simp only [Scheme.Hom.comp_apply] at e'
       exact (congrArg (· ∈ Z) e').mpr hx)
   apply h x
-  have e : (baseChangeCone hpb).π.app (Over.mk (𝟙 j)) ≫ pullback.fst q (E.map (𝟙 j)) =
+  have e : (baseChangeConeOver hpb).π.app (Over.mk (𝟙 j)) ≫ pullback.fst q (E.map (𝟙 j)) =
       pullback.fst q (c.π.app j) :=
     pullback.lift_fst _ _ _
   have := hx (Over.mk (𝟙 j))

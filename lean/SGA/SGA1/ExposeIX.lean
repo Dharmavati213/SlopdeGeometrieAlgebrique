@@ -47,6 +47,18 @@ import SGA.SGA1.ExposeIX.ProperDescentGeneralModel
 import SGA.SGA1.ExposeIX.QuasiSection
 import SGA.SGA1.ExposeIX.StrictlyLocalDescentGeneral
 import SGA.SGA1.ExposeIX.SubmersiveValuative
+import SGA.SGA1.ExposeIX.EtaleCoveringsClosedFibreProper
+import SGA.SGA1.ExposeIX.AffineLineBaseField
+import SGA.SGA1.ExposeIX.SteinFactorizationCompleteLocal
+import SGA.SGA1.ExposeIX.SteinFactorizationLocalIso
+import SGA.SGA1.ExposeIX.GeometricallyTrivialLocus
+import SGA.SGA1.ExposeIX.LocalProperDescentNecessity
+import SGA.SGA1.ExposeIX.SteinFactorizationCompletion
+import SGA.SGA1.ExposeIX.SteinFactorizationLocalIsoProof
+import SGA.SGA1.ExposeIX.LocalProperDescentNoetherian
+import SGA.SGA1.ExposeIX.LocalProperDescentModel
+import SGA.SGA1.ExposeIX.LocalProperDescentLimit
+import SGA.SGA1.ExposeIX.LocalProperDescentGeneral
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 
@@ -84,15 +96,37 @@ This module is the barrel for the Lean formalization of the exposé.
 * IX.6.7, IX.6.8 and IX.6.11 over a locally noetherian base: `ProperDescentRigidity`,
   `ProperDescentLocal`, `ProperDescentGeometricFibres`; IX.6.9 over an arbitrary base:
   `ProperDescentLimit`;
-* IX.1.10 (with `SGA.Foundations.Cohomology`, the Grothendieck existence theorem):
-  `EtaleCoveringsClosedFibre`, for `X` projective, and full faithfulness for `X` proper (for `X`
-  integral and normal it is proved as X.2.1 in `SGA.SGA1.ExposeX.NormalCompleteLocalBase`);
-  IX.4.12 over a locally noetherian base: `ProperEffectiveDescent`.
+* IX.1.10 for every proper `X`, and more generally over any henselian local ring
+  (`etaleCoveringsOfClosedFibreStatement`,
+  `isEquivalence_pullback_closedFibre_of_henselianLocalRing`): `EtaleCoveringsClosedFibreProper`,
+  from Stacks 0A48 in Axiom's Stacks library. The earlier proofs, with
+  `SGA.Foundations.Cohomology` (the Grothendieck existence theorem): `EtaleCoveringsClosedFibre`,
+  for `X` projective, and full faithfulness for `X` proper (for `X` integral and normal it is
+  proved as X.2.1 in `SGA.SGA1.ExposeX.NormalCompleteLocalBase`);
+* IX.4.12 over a locally noetherian base: `ProperEffectiveDescent`;
+* the remark IX.6.3 (`π₁` of the affine line changes under an extension of algebraically closed
+  fields of characteristic `p`): `AffineLineBaseField`, from Stacks 0A47;
+* IX.6.6 over a complete noetherian local base, with the Stein factorization as mathlib's
+  relative normalization (Stacks 03H0): `SteinFactorizationCompleteLocal`
+  (`etale_fromNormalization_and_isIso_steinComparison_iff`, both directions for the whole closed
+  fibre); `SteinFactorizationLocalIso`: IX.6.6 stated (`SteinFactorizationLocalIsoStatement`),
+  its sufficiency over a complete local base at the points over the closed point
+  (`exists_opens_isIso_steinComparisonOver_of_completeLocal`), IX.6.6 ⇒ the sufficiency in IX.6.5
+  for `S` locally noetherian and `f_* 𝒪_X = 𝒪_S`
+  (`exists_iso_pullback_of_steinFactorizationLocalIsoStatement`), and that sufficiency over a
+  complete local base (`exists_iso_pullback_of_completeLocal`);
+* the remark IX.6.12 for `X'` proper over `X`, `S` locally noetherian (the locus of geometrically
+  trivial fibres is open, `isOpen_setOf_isGeometricallyTrivial`; over a noetherian base the
+  closed points suffice in IX.6.7–IX.6.8 and IX.6.11): `GeometricallyTrivialLocus`;
+* IX.6.6 (`steinFactorizationLocalIsoStatement`): `SteinFactorizationCompletion`,
+  `SteinFactorizationLocalIsoProof`, by base change to `Spec 𝒪̂_{S,s}` (Stacks 03GY);
+* IX.6.5 over an arbitrary base (`localProperDescentStatement`): `LocalProperDescentNecessity`,
+  `LocalProperDescentNoetherian` (`S` locally noetherian), `LocalProperDescentModel`,
+  `LocalProperDescentLimit` (a noetherian model by EGA IV 8), `LocalProperDescentGeneral`.
 
 Not formalized: IX.5.1 when `S'` or `S''` is not connected, IX.5.3, IX.5.4 itself (the
 presentation of `π₁(S)`), IX.5.5 and IX.5.7; of IX.5.8 only the group-theoretic translation;
-IX.6.6 (only its case for an étale covering over `Spec 𝒪̂_{S,s}`, a step of the proof of IX.6.7,
-is proved: `exists_isActAt_fromSpecCompletedStalk`); the remarks IX.6.3 and IX.6.12 and the
-counterexample IX.6.10.
+IX.6.12 for `X'` étale and not proper over `X`, and for a Jacobson base; the counterexample
+IX.6.10.
 The items still stated as `…Statement` are listed in `docs/formalization.md`.
 -/

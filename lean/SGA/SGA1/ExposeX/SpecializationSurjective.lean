@@ -328,13 +328,13 @@ theorem exists_continuous_surjective_specialization_of_isClosedImmersion {X Y : 
   refine exists_continuous_surjective_specialization f Ω₀ Ω₁ b₀ b₁ hsp ?_ a₀ a₁
   set c := ExposeIX.fromSpecCompletedStalk Y (b₀ (closedPoint Ω₀))
   -- the closed immersion `X ×_Y S' ⟶ ℙ(τ; S')`
-  have hmap := ProjectiveSpace.isPullback_map (σ := τ) c
+  have hmap := IndexedProjectiveSpace.isPullback_map (σ := τ) c
   have hw : (pullback.fst f c ≫ κ) ≫ ℙ(τ; Y) ↘ Y = pullback.snd f c ≫ c := by
     rw [Category.assoc, ← hf, pullback.condition]
   let κ' := hmap.lift _ _ hw
-  have hκ'₁ : κ' ≫ ProjectiveSpace.map Y c = pullback.fst f c ≫ κ := hmap.lift_fst _ _ _
+  have hκ'₁ : κ' ≫ IndexedProjectiveSpace.map Y c = pullback.fst f c ≫ κ := hmap.lift_fst _ _ _
   have hκ'₂ : κ' ≫ ℙ(τ; _) ↘ _ = pullback.snd f c := hmap.lift_snd _ _ _
-  have hsq : IsPullback (pullback.fst f c) κ' κ (ProjectiveSpace.map Y c) := by
+  have hsq : IsPullback (pullback.fst f c) κ' κ (IndexedProjectiveSpace.map Y c) := by
     refine IsPullback.of_bot ?_ hκ'₁.symm hmap
     rw [hκ'₂, ← hf]
     exact IsPullback.of_hasPullback f c

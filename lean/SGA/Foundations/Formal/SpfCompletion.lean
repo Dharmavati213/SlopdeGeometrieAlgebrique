@@ -24,7 +24,7 @@ namespace AdicCompletion
 
 variable {A : Type u} [CommRing A] (I : Ideal A)
 
-lemma factor_evalₐ {m n : ℕ} (h : m ≤ n) (x : AdicCompletion I A) :
+lemma factor_evalₐ' {m n : ℕ} (h : m ≤ n) (x : AdicCompletion I A) :
     Ideal.Quotient.factor (Ideal.pow_le_pow_right h) (evalₐ I n x) = evalₐ I m x := by
   induction x using AdicCompletion.induction_on with
   | h f =>
@@ -120,7 +120,7 @@ noncomputable def toCompletion : Spf A I ⟶ Spf (AdicCompletion I A) (completio
       rw [Spec_map_fromSpec]
       refine (fromSpec_congr ?_ _ _ ?_).trans (fromSpec_eq _ _ _ _ _)
       · ext x
-        exact factor_evalₐ I (Nat.le_succ (n + 1)) x
+        exact factor_evalₐ' I (Nat.le_succ (n + 1)) x
       · exact (Ideal.pow_le_pow_right (Nat.le_succ (n + 1))).trans (pow_le_ker_evalₐ I (n + 1)))
 
 lemma ι_toCompletion (n : ℕ) :

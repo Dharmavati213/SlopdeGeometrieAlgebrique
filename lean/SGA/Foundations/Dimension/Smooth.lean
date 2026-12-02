@@ -58,11 +58,11 @@ theorem IsStandardSmoothOfRelativeDimension.height_add_coheight_eq
 
 /-- A standard smooth algebra of relative dimension `n` over a field has dimension `n` at every
 point of its spectrum. -/
-theorem IsStandardSmoothOfRelativeDimension.topologicalKrullDimAt_eq
+theorem IsStandardSmoothOfRelativeDimension.localTopologicalKrullDim_eq
     [IsStandardSmoothOfRelativeDimension n K S] (Q : PrimeSpectrum S) :
-    topologicalKrullDimAt (PrimeSpectrum S) Q = n := by
+    localTopologicalKrullDim (PrimeSpectrum S) Q = n := by
   have := finiteType K n (S := S)
-  rw [FiniteType.topologicalKrullDimAt_eq K, height_add_coheight_eq K n]
+  rw [FiniteType.localTopologicalKrullDim_eq K, height_add_coheight_eq K n]
   rfl
 
 /-- A nonzero standard smooth algebra of relative dimension `n` over a field has Krull
@@ -92,7 +92,7 @@ theorem IsStandardSmoothOfRelativeDimension.ringKrullDim_add_trdeg_residueField
     [IsStandardSmoothOfRelativeDimension n K S] (Q : Ideal S) [Q.IsPrime] :
     ringKrullDim (Localization.AtPrime Q) + (trdeg K Q.ResidueField).toENat = n := by
   have := finiteType K n (S := S)
-  rw [← FiniteType.topologicalKrullDimAt_eq_ringKrullDim_add_trdeg K,
-    topologicalKrullDimAt_eq K n]
+  rw [← FiniteType.localTopologicalKrullDim_eq_ringKrullDim_add_trdeg K,
+    localTopologicalKrullDim_eq K n]
 
 end Algebra

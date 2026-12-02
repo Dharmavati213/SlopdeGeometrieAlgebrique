@@ -11,17 +11,18 @@ import SGA.Foundations.Projective.ProjectiveSpaceSpec
 # The standard charts of `ℙ¹_R` and their pull-backs
 
 On `ℙ¹_R = Proj R[x₀, x₁]` the standard affine charts are `D₊(x₀)` and `D₊(x₁)`, with coordinates
-`x₁ / x₀` and `x₀ / x₁` (`ProjectiveSpace.lineCoord₀`, `ProjectiveSpace.lineCoord₁`). This file
-records:
+`x₁ / x₀` and `x₀ / x₁` (`IndexedProjectiveSpace.lineCoord₀`, `IndexedProjectiveSpace.lineCoord₁`).
+This file records:
 
-* `ProjectiveSpace.lineCoord_mul`: `(x₁ / x₀)(x₀ / x₁) = 1` on `D₊(x₀) ∩ D₊(x₁)`;
-* `ProjectiveSpace.basicOpen_lineCoord₀`: the coordinate `x₁ / x₀` is invertible exactly on
+* `IndexedProjectiveSpace.lineCoord_mul`: `(x₁ / x₀)(x₀ / x₁) = 1` on `D₊(x₀) ∩ D₊(x₁)`;
+* `IndexedProjectiveSpace.basicOpen_lineCoord₀`: the coordinate `x₁ / x₀` is invertible exactly on
   `D₊(x₀) ∩ D₊(x₁)`;
-* `ProjectiveSpace.bijective_eval₂Hom_lineCoord₀`: `R[t] → Γ(D₊(x₀), 𝒪)`, `t ↦ x₁ / x₀`, is an
-  isomorphism (EGA II 2.3.1, through `Proj.awayToSection` and the dehomogenization `awayEquiv`);
-* `ProjectiveSpace.finite_eval₂Hom_app_lineCoord₀`, `ProjectiveSpace.flat_eval₂Hom_app_lineCoord₀`:
-  for a finite (resp. flat) morphism `g : Y ⟶ ℙ¹_R`, the ring homomorphism
-  `R[t] → Γ(g⁻¹ D₊(x₀), 𝒪_Y)`, `t ↦ g^*(x₁ / x₀)`, is finite (resp. flat); likewise for `D₊(x₁)`.
+* `IndexedProjectiveSpace.bijective_eval₂Hom_lineCoord₀`: `R[t] → Γ(D₊(x₀), 𝒪)`, `t ↦ x₁ / x₀`, is
+  an isomorphism (EGA II 2.3.1, through `Proj.awayToSection` and the dehomogenization `awayEquiv`);
+* `IndexedProjectiveSpace.finite_eval₂Hom_app_lineCoord₀`,
+  `IndexedProjectiveSpace.flat_eval₂Hom_app_lineCoord₀`: for a finite (resp. flat) morphism
+  `g : Y ⟶ ℙ¹_R`, the ring homomorphism `R[t] → Γ(g⁻¹ D₊(x₀), 𝒪_Y)`, `t ↦ g^*(x₁ / x₀)`, is finite
+  (resp. flat); likewise for `D₊(x₁)`.
 
 ## References
 
@@ -34,7 +35,7 @@ open CategoryTheory Limits MvPolynomial HomogeneousLocalization AlgebraicGeometr
 
 noncomputable section
 
-namespace AlgebraicGeometry.ProjectiveSpace
+namespace AlgebraicGeometry.IndexedProjectiveSpace
 
 variable (R : Type u) [CommRing R]
 
@@ -271,6 +272,6 @@ theorem flat_eval₂Hom_app_lineCoord₁ [IsAffineHom g] [Flat g] :
 
 end Pullback
 
-end AlgebraicGeometry.ProjectiveSpace
+end AlgebraicGeometry.IndexedProjectiveSpace
 
 end

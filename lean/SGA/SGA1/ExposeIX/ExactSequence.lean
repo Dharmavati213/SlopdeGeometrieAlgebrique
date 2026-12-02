@@ -523,13 +523,14 @@ noncomputable def fiberMap {X' : Scheme.{u}} (p : X' ⟶ X) (f : X ⟶ S) (s : S
     (p ≫ f).fiber s ⟶ f.fiber s :=
   pullback.map _ _ _ _ p (𝟙 _) (𝟙 _) (by simp) (by simp)
 
-/-- IX.6.5 (statement only). Let `f : X ⟶ S` be proper, surjective, of finite presentation, with
-geometrically connected fibres, `p : X' ⟶ X` proper and of finite presentation, `s ∈ S`, and `F'₁`
-the connected component of a point `x'` in the fibre `X'_s`. There exist an open neighbourhood
-`X'₁` of `F'₁` in `X'`, an étale `S`-scheme `S'₁` and an `X`-isomorphism `X'₁ ≅ S'₁ ×_S X` if and
-only if `X'` is étale over `X` at the points of `F'₁` and `F'₁` is a geometrically trivial covering
-of `F = X_s`. The last condition is expressed by an open subscheme `W` of the fibre `X'_s` with
-underlying set `F'₁`, finite étale and geometrically trivial over `X_s`. -/
+/-- IX.6.5. Let `f : X ⟶ S` be proper, surjective, of finite presentation, with geometrically
+connected fibres, `p : X' ⟶ X` proper and of finite presentation, `s ∈ S`, and `F'₁` the connected
+component of a point `x'` in the fibre `X'_s`. There exist an open neighbourhood `X'₁` of `F'₁` in
+`X'`, an étale `S`-scheme `S'₁` and an `X`-isomorphism `X'₁ ≅ S'₁ ×_S X` if and only if `X'` is
+étale over `X` at the points of `F'₁` and `F'₁` is a geometrically trivial covering of `F = X_s`.
+The last condition is expressed by an open subscheme `W` of the fibre `X'_s` with underlying set
+`F'₁`, finite étale and geometrically trivial over `X_s`. Proved in
+`SGA.SGA1.ExposeIX.LocalProperDescentGeneral` (`localProperDescentStatement`). -/
 def LocalProperDescentStatement : Prop :=
   ∀ (X X' S : Scheme.{u}) (f : X ⟶ S) (p : X' ⟶ X) [IsProper f] [Surjective f]
     [LocallyOfFinitePresentation f] [GeometricallyConnected f] [IsProper p]
@@ -548,10 +549,10 @@ def LocalProperDescentStatement : Prop :=
 surjective, of finite presentation, with geometrically connected fibres. Then `f` is an effective
 descent morphism for finite étale coverings, and the inverse image `f^*` is an equivalence of the
 category of finite étale `S`-schemes with the full subcategory of finite étale `X`-schemes whose
-restriction to every fibre `X_s` is geometrically trivial over `κ(s)`. Proved for `S` locally
-noetherian (`properDescentStatement_of_isLocallyNoetherian`, in
-`SGA.SGA1.ExposeIX.ProperDescentLocal`); SGA's statement over an arbitrary base needs the reduction
-of `f` itself to a noetherian base (EGA IV 8.8.2, 8.10.5, 9.7.7), which is not done. -/
+restriction to every fibre `X_s` is geometrically trivial over `κ(s)`. Proved over an arbitrary
+base (`properDescentStatement`, in `SGA.SGA1.ExposeIX.ProperDescentGeneral`), from the locally
+noetherian case (`properDescentStatement_of_isLocallyNoetherian`, in
+`SGA.SGA1.ExposeIX.ProperDescentLocal`). -/
 def ProperDescentStatement : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S) [IsProper f] [Surjective f] [LocallyOfFinitePresentation f]
     [GeometricallyConnected f],

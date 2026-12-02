@@ -29,8 +29,9 @@ cohomologically proper for `f` in dimension `≤ 0`: the base change morphism
   represented by separated étale schemes, by a more elementary argument, is
   `SGA.SGA1.ExposeXIII.ProperBaseChangeRepresentable`.
 
-The full `ProperBaseChangeStatement` (every `Y`) needs the reduction to a noetherian base
-(EGA IV 8 and constructible sheaves), which is not done.
+The full `ProperBaseChangeStatement` (every `Y`) is proved in
+`SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral` (`properBaseChangeStatement`), from
+[Stacks, Tag 0A3U] in Axiom's Stacks Project library.
 
 This file states the proper base change theorem in degree `≤ 1` for finite étale coverings over a
 henselian local base (`HenselianEtaleCoveringsOfClosedFibreStatement`; SGA 4 XII 5.5,

@@ -58,7 +58,7 @@ noncomputable def _root_.AlgebraicGeometry.tildeMapIso {A : CommRingCat.{u}} {M 
 open neighbourhood of every point (EGA IV 17.2.3; Stacks Project, Tag 02G1). -/
 theorem exists_relativeDifferentials_restrict_iso_free (n : ℕ) [SmoothOfRelativeDimension n f]
     (x : X) : ∃ (U : X.Opens) (hU : IsAffineOpen U), x ∈ U ∧
-      Nonempty (f.relativeDifferentials.restrict hU.fromSpec ≅
+      Nonempty (f.kaehlerDifferentials.restrict hU.fromSpec ≅
         SheafOfModules.free (ULift.{u} (Fin n))) := by
   obtain ⟨V, hV, U, hU, hx, e, h⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := n) (f := f) x
@@ -78,7 +78,7 @@ theorem exists_relativeDifferentials_restrict_iso_free (n : ℕ) [SmoothOfRelati
 every point (Stacks Project, Tag 02G1). -/
 theorem exists_relativeDifferentials_restrict_iso_free_of_smooth [Smooth f] (x : X) :
     ∃ (U : X.Opens) (hU : IsAffineOpen U) (ι : Type u), x ∈ U ∧ Finite ι ∧
-      Nonempty (f.relativeDifferentials.restrict hU.fromSpec ≅ SheafOfModules.free ι) := by
+      Nonempty (f.kaehlerDifferentials.restrict hU.fromSpec ≅ SheafOfModules.free ι) := by
   obtain ⟨V, hV, U, hU, hx, e, h⟩ := Smooth.exists_isStandardSmooth f x
   let φ := f.appLE V U e
   let := φ.hom.toAlgebra
@@ -92,7 +92,7 @@ theorem exists_relativeDifferentials_restrict_iso_free_of_smooth [Smooth f] (x :
 open Scheme.Modules in
 /-- The sheaf of differentials of a smooth morphism is locally free (Stacks Project, Tag 02G1). -/
 instance isLocallyFree_relativeDifferentials [Smooth f] :
-    f.relativeDifferentials.IsLocallyFree := by
+    f.kaehlerDifferentials.IsLocallyFree := by
   choose U hU ι hx _ e using f.exists_relativeDifferentials_restrict_iso_free_of_smooth
   refine isLocallyFree_of_forall_pullback (fun x ↦ (hU x).fromSpec)
     (fun x ↦ ⟨x, by rw [(hU x).range_fromSpec]; exact hx x⟩) fun x ↦ ?_

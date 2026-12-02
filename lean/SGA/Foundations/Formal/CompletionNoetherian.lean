@@ -15,7 +15,7 @@ import SGA.Foundations.Formal.SpfCompletion
 
 Let `A` be a noetherian ring and `I = (a₁, …, aᵣ)` an ideal. The `I`-adic completion `Â` is a
 quotient of the power series ring `A⟦X₁, …, Xᵣ⟧` via `Xᵢ ↦ aᵢ`, hence is noetherian
-(`AdicCompletion.isNoetherianRing`; Atiyah–Macdonald, Thm. 10.26; EGA 0_I, §7.2).
+(`AdicCompletion.isNoetherianRing'`; Atiyah–Macdonald, Thm. 10.26; EGA 0_I, §7.2).
 The map `A⟦X⟧ → Â` is the limit of the maps
 `f ↦ f(a) mod Iⁿ` evaluating the truncation of `f` in total degree `< n`; it is surjective by the
 Nakayama lemma for complete rings.
@@ -153,7 +153,7 @@ theorem powerSeriesEval_surjective (ha : ∀ i, a i ∈ I) (hspan : Ideal.span (
   simpa using this
 
 /-- The completion of a noetherian ring is noetherian (Atiyah–Macdonald, Thm. 10.26). -/
-instance isNoetherianRing [IsNoetherianRing A] : IsNoetherianRing (AdicCompletion I A) := by
+instance isNoetherianRing' [IsNoetherianRing A] : IsNoetherianRing (AdicCompletion I A) := by
   obtain ⟨r, a, hspan⟩ :=
     Submodule.fg_iff_exists_fin_generating_family.mp (IsNoetherian.noetherian I)
   have ha (i : Fin r) : a i ∈ I := hspan ▸ Ideal.subset_span ⟨i, rfl⟩

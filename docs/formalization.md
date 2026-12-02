@@ -24,6 +24,10 @@ In short:
   are out of scope, and why, are listed in
   [`lean/SGA/Foundations/README.md`](../lean/SGA/Foundations/README.md) (below, "the Foundations
   README").
+- Besides mathlib, the library depends on two libraries of Axiom Math, pinned in
+  `lean/lakefile.toml` on the same mathlib commit: the Stacks Project in Lean (`Stacks`,
+  `012108f`) and the Weil conjectures in Lean (`Weil`, `27cdb20`). Results deduced from the
+  Stacks library cite their Stacks tags in the module docstrings; no SGA module imports `Weil` yet.
 
 ### Coverage by exposé
 
@@ -37,12 +41,43 @@ README); not formalized or not stated. What is missing for the in-scope open `�
 
 Every numbered statement is proved, with these qualifications:
 
-- I.3.1 is stated with global diagonals.
-- I.3.6 (iv) and I.4.7 are proved for base change along one projection only.
+- I.3.1 is proved with global diagonals, and at a point: the stalk map at `x` is formally
+  unramified iff the diagonal is an open immersion on a neighbourhood of `x`
+  (`formallyUnramified_stalkMap_iff_exists_isOpenImmersion_ι_comp_diagonal`,
+  `ExposeI/DiagonalAtPoint.lean`).
+- I.3.6 (iv) and I.4.7 are proved for the cartesian product of two morphisms
+  (`formallyUnramified_pullbackMap`, `etale_pullbackMap`).
+- I.7.9 adds the hypothesis `u ∉ 𝔫`, which SGA's proof uses and without which the statement is
+  false (`bijective_localRingHom_adjoin_singleton`; counterexample in
+  `translation/SGA1/ExposeI/README.md`). I.7.10 is proved over any base ring and at any prime
+  (`exists_monic_aeval_eq_zero_and_aeval_derivative_notMem`). Both in
+  `ExposeI/MonogenicLocalization.lean`.
+- I.10.3–I.10.6 are proved in affine noetherian form (module `NormalCoverings`). For schemes,
+  with `Y` integral and normal and no noetherian hypothesis (from Stacks 0BQL and 0BQK;
+  `ExposeI/NormalCoveringsScheme.lean`, `NormalCoveringsEquivalence.lean`,
+  `NormalCoveringsSorites.lean`; "`L` unramified over `Y`" is `IsUnramifiedOverScheme Y L`, the
+  normalization of `Y` in `L` is unramified):
+  - I.10.3 for connected coverings, as an equivalence
+    `connectedEtaleCoveringEquivalence : (ConnectedEtaleCovering Y)ᵒᵖ ≌ UnramifiedExtension Y`,
+    whose inverse is the normalization (`nonempty_functionFieldFunctor_obj_normalization_iso`).
+    For a finite product of fields only the objects are treated: the normalization of `Y` in
+    `∏ Lᵢ` is étale iff each normalization in `Lᵢ` is (`etale_fromNormalization_pi_iff`,
+    `isUnramifiedOverScheme_pi`). The equivalence for coverings that are not connected is not
+    proved.
+  - I.10.4 (i) (`isUnramifiedOverScheme_functionField`).
+  - I.10.4 (ii) with `Y'` integral over `Y` (`isUnramifiedOverScheme_trans` for a connected étale
+    covering `Y'`, `isUnramifiedOverScheme_trans_of_isIntegralHom`,
+    `isUnramifiedOverScheme_trans_normalization`). SGA allows any normal `Y'` with field `L`
+    dominating `Y`; the statement is then false (`Y' = Spec L`).
+  - I.10.4 (iii) for `L` a field algebraic over `K` (`isUnramifiedOverScheme_tensorProduct`), and,
+    phrased as "the normalization is étale", for any integral `K`-algebra `L`, for instance a
+    finite product of fields (`etale_fromNormalization_tensorProduct`).
+  - I.10.5 in SGA's affine form, for `A'` an integrally closed domain and `L` an integral
+    `K`-algebra: the normalization of `A'` in `K' ⊗_K L` is `A' ⊗_A Ā`
+    (`exists_integralClosure_tensorProduct_algEquiv`).
+  - I.10.6 (`isUnramifiedOverScheme_of_adjoin_eq_top`).
 - I.10.7–I.10.12 go through EGA IV 15.5.1 and the strict henselization (module
   `GeometricPoints`). I.10.11 adds SGA's standing locally noetherian hypothesis.
-- Not stated: I.7.9–I.7.10 (lemmas of the proof of I.7.6), and the scheme forms of
-  I.10.3–I.10.6.
 
 #### II — Smooth morphisms
 
@@ -56,16 +91,45 @@ II.2.6 need multiplicity theory and are not stated.
 - III.2.1, without completeness.
 - III.3.1–III.3.2, at scheme level.
 - III.4.
-- III.5.1–III.5.4, in Čech form over an affine base.
+- III.5.1 for arbitrary schemes (`exists_simplyTransitive_addAction_extensions`,
+  `ExposeIII/ExtensionPseudoTorsor.lean`, from Stacks 0CK2), and in Čech form over an affine base.
+- III.5.2–III.5.4 in Čech form over an affine base; for arbitrary schemes, III.5.2 as local
+  existence of lifts for `f` smooth everywhere (`exists_mem_nonempty_liftsOverBase`), III.5.3 with a
+  base-compatible conormal map as hypothesis (`exists_simplyTransitive_addAction_relativeExtensions`)
+  and the last assertion of III.5.4 (`exists_simplyTransitive_addAction_globalRelativeExtensions`).
+  For `f` smooth, the obstruction class of III.5.4 (`extensionObstruction`,
+  `ExposeIII/ExtensionObstruction.lean`): it vanishes iff `g₀` extends
+  (`extensionObstruction_eq_zero_iff`), so an extension exists when `H¹ = 0`
+  (`exists_extension_of_isZero_sheafCohomologyOne`). The class lies in `H¹(Y, i_*𝒢)` (as
+  `sheafCohomologyOne`); its comparison with `H¹(Y₀, 𝒢)` is not made. The group is `ℋom(g^*Ω, 𝒞)`
+  throughout; it is not rewritten as `g₀^*𝔤 ⊗ gr^{n+1}`.
+- III.5.6 and III.5.7, for affine formal schemes.
 - III.5.8, for affine formal schemes.
+- III.6.1 and III.6.2 for arbitrary schemes, on global sections (`autThickeningEquivHom`,
+  `thickeningHomEquivHom`, `ExposeIII/AutomorphismsThickening.lean`), with the group `ℋom(g^*Ω, 𝒞)`.
 - III.6.7 and III.6.10, when `X₀` is the union of two affine opens.
 - III.6.8.
+- III.6.9, for `S` affine, `f` quasi-compact and quasi-separated and `G` flat quasi-coherent
+  (`nonempty_tensorSections_cohomology_iso`, `ExposeIII/CohomologyFlatTensor.lean`, Stacks 0GN5);
+  SGA's locally free case is not derived separately.
+- III.7.2 (`exists_isProjectiveMorphism_algebraization`, `ExposeIII/ProjectiveAlgebraization.lean`,
+  from Stacks 089A = EGA III 5.4.5), with "projective" read as Stacks' `IsProjectiveMorphism`. Its
+  input, the case of III.7.1 for invertible sheaves flat over an affine base with
+  `H²(X₀, 𝒪) = 0` (existence only), is `surjective_schemePullbackClass_of_flat`
+  (`ExposeIII/PicardLifting.lean`).
+- III.7.3, when `X₀` is the union of two affine opens with affine intersection, in place of SGA's
+  `H²(X₀, 𝔤) = 0` (`exists_smooth_isProjectiveMorphism_lift`, `ExposeIII/SmoothProjectiveLift.lean`).
 - III.7.4: `smoothProperCurveLiftStatement` proves `SmoothProperCurveLiftStatement`
   (`ExposeIII/CurveLiftCurve.lean`), through a finite flat map to `ℙ¹`
   (`smoothProperCurveFiniteFlatStatement`).
 
-**Not formalized:** III.5.8 for non-affine formal schemes, III.5.9, III.6.3 in general, III.6.9,
-III.7.1–III.7.3.
+**Partial:** III.5.9: its EGA III 5.4.1 step, the algebraization of an isomorphism of completions
+(`existsUnique_iso_of_adicBaseChange`, `ExposeIII/FormalIsomorphismAlgebraization.lean`, Stacks
+0A42).
+
+**Not formalized:** the identification `𝒢ₙ = g₀^*𝔤 ⊗ grⁿ` for non-affine schemes, hence III.5.6
+and III.5.8 for non-affine formal schemes and III.5.9; III.6.3 in general; III.7.1 beyond the case
+above; III.7.3 under SGA's hypothesis `H²(X₀, 𝔤) = 0`.
 
 #### IV — Flat morphisms
 
@@ -73,9 +137,25 @@ Every numbered statement is proved.
 
 #### V — The fundamental group: generalities
 
-Every numbered statement is proved, with these restrictions: V.2.2 in ring form (`B`
-noetherian); V.5.9 and V.5.11 for small Galois categories; V.8.2 for `Spec R`; V.9 for finitely
-many connected components. The second assertion of V.6.12 is false and is not formalized.
+Every numbered statement is proved, with these qualifications:
+
+- V.2.2 for schemes, with `Y` locally noetherian as in SGA (`exists_etale_of_inertiaGroup_subset`,
+  `bijective_completionMap_of_decompositionGroup_subset`, `ExposeV/InertiaEtaleScheme.lean`). The
+  ring form needs `B` noetherian.
+- V.5.9 and V.5.11 for essentially small Galois categories, which is SGA's generality
+  (`proEquivalenceProfiniteLocalSystemsAt`, `fundamentalProGroupOfEssentiallySmall`,
+  `ExposeV/GaloisCategoriesEssentiallySmall.lean`). In mathlib's universe-polymorphic setting
+  essential smallness cannot be dropped: there are Galois categories with no small fundamental
+  pro-object.
+- V.8.2 for normal integral schemes, with no noetherian hypothesis and `Ω` separably closed:
+  `π₁(S) ≃ₜ* Gal(K^nr/K)` (`etaleFundamentalGroupEquivGalMaximalUnramified`,
+  `ExposeV/NormalBaseScheme.lean`). The earlier ring form for `Spec R` is not formally compared
+  with it.
+- V.9 for schemes whose connected components are open, arbitrarily many of them, hence for every
+  locally noetherian scheme (`FEt.isMultiGalois_of_isLocallyNoetherian`,
+  `ExposeV/MultiGaloisLocallyConnected.lean`). Openness of the components is needed: the
+  statement fails for the spectrum of an infinite product of fields.
+- The second assertion of V.6.12 is false and is not formalized.
 
 #### VI — Fibered categories and descent
 
@@ -92,6 +172,15 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 **Proved:**
 
 - IX.1.2–IX.1.9, over any base.
+- IX.1.10 (= X.2.1) for every proper `X`, and more generally over any henselian local ring `A`
+  (`etaleCoveringsOfClosedFibreStatement` proves `EtaleCoveringsOfClosedFibreStatement`;
+  `isEquivalence_pullback_closedFibre_of_henselianLocalRing`,
+  `ExposeIX/EtaleCoveringsClosedFibreProper.lean`). This is Stacks 0A48, from the Stacks library,
+  which goes through Grothendieck's existence theorem for finite algebras (Stacks 088C). The
+  earlier special cases remain: `X` projective
+  (`ExposeX.isEquivalence_pullback_closedFibreInclusion_of_isClosedImmersion`), `X` integral
+  and normal (`ExposeX.isEquivalence_pullback_closedFibreInclusion_of_isNormalScheme`), and full
+  faithfulness for every proper `X` (`full_pullback_closedFibre`, `faithful_pullback_closedFibre`).
 - IX.2, over any base.
 - IX.2.6, in both directions, with `g` quasi-compact; SGA's finite-type hypothesis is not used.
   The sufficiency half, `UniversallySubmersiveValuativeCriterionStatement`, is proved as
@@ -109,6 +198,20 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   `EffectiveDescentOfProperStatement` (`ExposeIX/EffectiveDescentGeneral.lean`), from EGA IV
   8.8.2 and 8.10.5 for proper morphisms (`spreadingOutStatement`, `properLimitStatement`).
 - IX.6.2, IX.6.4 and IX.6.7.
+- IX.6.3: in IX.6.1, `k̄` cannot be replaced by an arbitrary algebraically closed extension. For
+  algebraically closed fields `k ⊊ k'` of characteristic `p > 0`, `π₁(𝔸¹_{k'}) → π₁(𝔸¹_k)` is
+  surjective but not injective (`not_bijective_etaleFundamentalGroup_map_affineLine`,
+  `not_injective_etaleFundamentalGroup_map_affineLine`, `ExposeIX/AffineLineBaseField.lean`, from
+  Stacks 0A47).
+- IX.6.6 (`steinFactorizationLocalIsoStatement` proves `SteinFactorizationLocalIsoStatement`,
+  `ExposeIX/SteinFactorizationLocalIsoProof.lean`), by base change to `Spec 𝒪̂_{S,s}` (Stacks 03GY)
+  and the complete local case.
+- IX.6.5 over an arbitrary base, as in SGA (`localProperDescentStatement` proves
+  `LocalProperDescentStatement`, `ExposeIX/LocalProperDescentGeneral.lean`): the locally noetherian
+  case (`localProperDescent_iff_of_isLocallyNoetherian`) through the Stein factorization and IX.4.10,
+  then a noetherian model by EGA IV 8 (`ExposeIX/LocalProperDescent{Limit,Model}.lean`), keeping the
+  connected component `F'₁` by spreading out open neighbourhoods of `F'₁` and of its complement in
+  the fibre.
 - IX.6.8 and IX.6.11, over an arbitrary base: `properDescentStatement` and
   `geometricFibresStatement` prove `ProperDescentStatement` and `GeometricFibresStatement`
   (`ExposeIX/ProperDescentGeneral.lean`).
@@ -116,14 +219,6 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 
 **Partial:**
 
-- IX.1.10 (= X.2.1; `EtaleCoveringsOfClosedFibreStatement`, `CompleteLocalBaseStatement`):
-  - for `X` projective over `A` (`isEquivalence_pullback_closedFibreInclusion_of_isClosedImmersion`);
-  - for `X` integral and normal, as X.2.1
-    (`ExposeX.isEquivalence_pullback_closedFibreInclusion_of_isNormalScheme`);
-  - full faithfulness for every proper `X` (`ExposeIX.full_pullback_closedFibre`,
-    `ExposeIX.faithful_pullback_closedFibre`); fullness also over a noetherian henselian local
-    base (`ExposeXIII.full_pullback_closedFibre_of_henselianLocalRing`) and faithfulness over any
-    local base (`ExposeXIII.faithful_pullback_closedFibre_of_isLocalRing`).
 - IX.5.2, for a descent morphism `g` with `S'` and `S''` connected, only in the abstract form of
   Galois categories (`DescentDiagram.DiagonalPoint.exists_finite_topologicalClosure_eq_top`).
 - IX.5.2 for schemes, without IX.5.1 and with `S'` and `S''` possibly disconnected, when `S` is
@@ -143,13 +238,17 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 - IX.5.6, for proper coverings.
 - IX.5.8, in its group-theoretic form only.
 - IX.6.1 (`ExactSequenceStatement`), with the closed fibre also quasi-separated.
-
-**Stated, not proved:** IX.6.5 (`LocalProperDescentStatement`).
+- IX.6.12 for `X'` proper over `X` (an étale covering of `X`), `S` locally noetherian: the set of
+  `s` where the covering of `X_s` is geometrically trivial is open
+  (`isOpen_setOf_isGeometricallyTrivial`), so over a noetherian base the conditions of IX.6.7–IX.6.8
+  and IX.6.11 need only be checked at the closed points
+  (`mem_essImage_iff_forall_isClosed_isGeometricallyTrivial`,
+  `ker_autMap_eq_geometricFibres_isClosed`; `ExposeIX/GeometricallyTrivialLocus.lean`). The proof
+  goes through IX.6.7, not IX.6.6.
 
 **Not formalized:** IX.5.1 when `S'` or `S''` is not connected; IX.5.3; IX.5.4 apart from the
-consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.3; IX.6.6, except for an
-étale covering over `Spec 𝒪̂_{S,s}`, a step of the proof of IX.6.7
-(`exists_isActAt_fromSpecCompletedStalk`); IX.6.10; IX.6.12.
+consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.10; IX.6.12 for `X'` étale
+and not proper over `X` (constructibility of the locus) and for a Jacobson base.
 
 #### X — Specialization of the fundamental group
 
@@ -174,20 +273,46 @@ consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.3; IX.6.6, 
   (`SGA.Foundations.CommAlg.DominatingDVR`).
 - X.3.9 over the same bases, from X.3.8 (`exists_primeToQuotientEquiv_of_tameSpecialization`; an
   isomorphism when `κ(y₀)` has characteristic 0, `exists_bijective_of_tameSpecialization`).
+- X.2.1–X.2.4 for every proper `X`, from IX.1.10 (`ExposeX/SpecializationProper.lean`):
+  - X.2.1: `completeLocalBaseStatement` proves `CompleteLocalBaseStatement`; on fundamental
+    groups, `bijective_map_closedFibreInclusion` and
+    `bijective_autWhiskerLeft_closedFibreInclusion`;
+  - X.2.2, as "`π₁(X̄₀) → π₁(X)` is injective with image the kernel of `π₁(X) → π₁(Y)`"
+    (`exactSequence_of_completeLocal_of_isProper`);
+  - X.2.3, with `f_* 𝒪_X = 𝒪_Y` in place of "`X̄₀` connected" (equivalent by X.1.2):
+    `exists_continuous_surjective_specialization_of_completeLocal` with the lifting hypothesis
+    supplied by `ExposeIX.liftsFiniteEtale_fiberι_closedPoint_of_statement`; there is no
+    separate theorem for it;
+  - X.2.4: `specializationSurjectiveStatement` proves `SpecializationSurjectiveStatement`.
+
+  The earlier proofs for `X` projective
+  (`exists_continuous_surjective_specialization_of_isClosedImmersion` for X.2.4) and for `X`
+  integral and normal (`isEquivalence_pullback_closedFibreInclusion_of_isNormalScheme`) remain.
 
 **Partial:**
 
 - X.1.7, for a rational base point and `X` reduced (`bijective_map_prod`).
-- X.2.1–X.2.4, for `X` projective over the base. For X.2.4 (`SpecializationSurjectiveStatement`)
-  this is `exists_continuous_surjective_specialization_of_isClosedImmersion`.
-- X.2.1, also for `X` integral and normal
-  (`isEquivalence_pullback_closedFibreInclusion_of_isNormalScheme`).
-- X.2.2–X.2.3, also over a complete local base.
-
-**Conditional:**
-
-- X.2.1–X.2.4 for `X` proper, from IX.1.10; for X.2.4 this is
-  `specializationSurjectiveStatement_of_etaleCoveringsOfClosedFibreStatement`.
+- X.2.10, X.2.11 and X.2.13 (Lefschetz for π₁), with the hyperplane section `X ×_{ℙʳ} H` replaced
+  by the zero scheme `Y = Z(s)` of a section `s` of an ample invertible sheaf on `X` proper over
+  a field (`ExposeX/LefschetzAmpleSection.lean`, Stacks 0ELC and 0ELE; ampleness and zero schemes
+  are the Stacks library's notions). For `X` normal integral of dimension `≥ 2`: étale coverings
+  restrict fully faithfully to `Y`, `Y` is connected and connected coverings stay connected
+  (X.2.11; `fullyFaithful_pullback_zeroScheme`, `connectedSpace_pullback_zeroScheme`), and
+  `π₁(Y) → π₁(X)` is surjective (X.2.10; `surjective_map_zeroScheme`). For `X` integral with
+  regular local rings of dimension `≥ 3`: restriction is an equivalence and `π₁(Y) ≅ π₁(X)`
+  (X.2.13; `isEquivalence_pullback_zeroScheme`, `bijective_map_zeroScheme`). SGA's case of a
+  finite `g : X → ℙʳ` is the case `L = g^*𝒪(1)`, `s = g^*ℓ`, but the identification of
+  `X ×_{ℙʳ} H` with `Z(g^*ℓ)` is not formalized, nor is `g` non-finite.
+- X.2.14 (remark), only the sentence "`R ≅ κ⟦T⟧`": a complete discrete valuation ring of
+  characteristic `p > 0` is isomorphic to the power series ring over its residue field
+  (`nonempty_ringEquiv_powerSeries_of_charP`, `ExposeX/EqualCharacteristicDVR.lean`, Cohen's
+  structure theorem from the Stacks library). Tamagawa's theorem quoted there is not formalized.
+- X.3.10 for `g = 0`: a proper smooth curve of genus 0 over an algebraically closed field is
+  simply connected (`subsingleton_etaleFundamentalGroup_of_genus_eq_zero`), so `π₁(X₀)^(p)` is
+  trivial (`subsingleton_primeToQuotient_of_genus_eq_zero`; `ExposeX/GenusZero.lean`). Curves and
+  the genus are the Stacks library's `IsCurve` and `genus`; the proof is that library's
+  (Riemann–Hurwitz), transported along `etaleFundamentalGroupEquivStacks`, not SGA's
+  transcendental one.
 
 **Out of scope**, with what is proved:
 
@@ -206,8 +331,14 @@ consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.3; IX.6.6, 
   `ExposeX/TopologicallyFiniteBertini.lean`).
 - X.2.12 follows from X.2.9 (`finite_principalH1_of_topologicallyFiniteStatement`).
 
-**Not stated:** X.1.6, X.2.5–X.2.8, X.2.10–X.2.11 in SGA's form (the existence form used for
-X.2.9 is above), X.2.13–X.2.14, X.3.5, X.3.7, X.3.10–X.3.11.
+**Not stated:** X.1.6, X.2.5–X.2.8, X.2.10, X.2.11 and X.2.13 in SGA's hyperplane form (see
+Partial), X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for `g ≥ 1`, X.3.11.
+
+The scheme forms of V.6.9–V.6.10 used here (restriction fully faithful ⇒ connectedness and
+surjectivity on π₁, equivalence ⇒ isomorphism) are in `ExposeX/RestrictionFullyFaithful.lean`. The
+fundamental group of Exposé V agrees with the Stacks library's, naturally in the scheme
+(`etaleFundamentalGroupEquivStacks`, `etaleFundamentalGroupEquivStacks_map`,
+`ExposeV/FundamentalGroupStacks.lean`).
 
 #### XI — Examples and complements
 
@@ -222,17 +353,50 @@ X.2.9 is above), X.2.13–X.2.14, X.3.5, X.3.7, X.3.10–X.3.11.
   étale covering `A' → A` with a marked point over the origin has a unique group law with the
   marked point as origin making it a homomorphism (`existsUnique_grpObj_coveringOver`), and is
   then an isogeny (`isFinite_coveringHom`, `surjective_coveringHom`).
+- XI.2, the disconnected principal coverings: for `A` as above and an ordinary finite commutative
+  group `G`, a principal covering `A' → A` with group `G`, not necessarily connected, with a
+  rational point over the origin, has a unique group structure with that point as origin for
+  which `A' → A` is a homomorphism and `G` acts by translations
+  (`existsUnique_grpObj_principalCovering`, `ExposeXI/AbelianVarietyExtension.lean`); it is
+  commutative (`PointedPrincipalCovering.isCommMonObj`). SGA leaves the condition on the action of
+  `G` implicit; without it the uniqueness fails for disconnected `A'`. Hence
+  `Ext(A, G) → H¹(A, G)` is bijective (`extEquivPrincipalH1 : CommExt A G ≃ PrincipalH1 …`,
+  `ExposeXI/AbelianVarietyExtensionClasses.lean`), as a map of sets: the group structures on both
+  sides are not defined. Serre's theorem behind it, for `G` a commutative group scheme of finite
+  type, is not stated; only the case of a finite constant `G`, the one SGA uses, is treated.
 - XI.2.1, key step (Serre–Lang): every connected étale covering of an abelian variety is
   dominated by multiplication by some `n` (`serreLangStatement`), without abelian-variety
   theory.
+- XI.2, the fact SGA recalls before XI.2.1: `n_A` is an isogeny for every `n > 0`, in every
+  characteristic (`mulNIsogenyStatement` proves `MulNIsogenyStatement`; more precisely `n_A` is
+  finite locally free of rank `n^{2g}`, `isFiniteLocallyFreeOfRank_mulN_left`). It is taken from
+  the Stacks library (theorem of the cube, Stacks 0BFG and 03RP) through
+  `isAbelianVariety_of_smooth` and `mulN_eq_zpow` (`ExposeXI/MulNIsogeny.lean`).
+- XI.2.1 (`π₁(A) ≅ lim_n K_n`, the Tate module) in every characteristic
+  (`abelianVarietyFundamentalGroupStatement`), and its `ℓ`-primary clause for every prime `ℓ`,
+  including `ℓ = char k` (`abelianVarietyPrimaryComponentStatement`), from `MulNIsogenyStatement`
+  by `abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`. Without the Stacks library the
+  repository proves XI.2.1 in characteristic 0 (`exists_tateModule_equiv_of_charZero`) and the
+  `ℓ`-primary clause for `ℓ ≠ char k` (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`).
+- Weil's results recalled after XI.2.1, from the Stacks library: `K_n ≅ (ℤ/n)^{2g}` for `n`
+  invertible in `k` (`nonempty_torsionPoints_addEquiv`), `T_ℓ(A) ≅ ℤ_ℓ^{2g}` for `ℓ ≠ char k`
+  (`nonempty_tateModuleAt_linearEquiv`), and in characteristic `p > 0` one `ν ≤ g` with
+  `K_{p^m} ≅ (ℤ/p^m)^ν` for all `m` and `T_p(A) ≅ ℤ_p^ν`
+  (`exists_torsionPoints_char_pow_addEquiv`).
 - XI.4–XI.6: torsors, non-abelian `H¹`, `H¹(S, G) ≅ H¹(π₁, G(s̄))` for finite étale `G`, Kummer
   and Artin–Schreier theory, `Pic`.
+- After XI.5.3: `H¹(S, GL(n)_S)` is in bijection with the set of isomorphism classes of locally
+  free Modules of rank `n` (`h1GLnEquivLocallyFree`, and with the Stacks library's
+  `IsFiniteLocallyFreeOfRank`, Tag 01C6, `h1GLnEquivFiniteLocallyFreeOfRank`;
+  `ExposeXI/GeneralLinearLocallyFree*.lean`). As everywhere in XI §4–5, `H¹(S, GL(n)_S)` is the
+  set of classes of fpqc sheaf torsors under `T ↦ GL_n(Γ(T, 𝒪_T))`; the bijection is one of sets,
+  with no functoriality in `S`.
 
 **Partial:**
 
-- XI.2, SGA's "every isogeny is a quotient of some `n_A`": for the coverings above, when the
-  `n_A` are surjective (`exists_surjective_isMonHom_comp_eq_mulN`), in particular in
-  characteristic 0 (`exists_surjective_isMonHom_comp_eq_mulN_of_charZero`).
+- XI.2, SGA's "every isogeny is a quotient of some `n_A`": for the connected étale coverings
+  above, in every characteristic (`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`); SGA
+  states it for every isogeny `A' → A`.
 
 **Out of scope**, with what is proved:
 
@@ -243,26 +407,34 @@ X.2.9 is above), X.2.13–X.2.14, X.3.5, X.3.7, X.3.10–X.3.11.
   field: unirational curves are simply connected
   (`isSimplyConnected_of_isUnirational_of_trdeg_eq_one`), and `#π₁` divides the separable degree
   of a unirational parametrization (`natCard_etaleFundamentalGroup_dvd_finSepDegree`).
-- XI.2.1 (`π₁(A) ≅ lim_n K_n`, the Tate module):
-  - in characteristic 0 (`exists_tateModule_equiv_of_charZero`);
-  - its `ℓ`-primary clause, for every prime `ℓ ≠ char k`
-    (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`);
-  - all of it from SGA's cited "`n_A` is an isogeny"
-    (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`, from `MulNIsogenyStatement`).
 
-  In characteristic `p`, XI.2.1 is open and equivalent to its `p`-primary clause
-  (`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`).
-
-**Not formalized:** the disconnected principal coverings in XI.2 (`Ext(A, G) ≅ H¹(A, G)`); the
-identification of `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `n`.
+**Not formalized:** the group structures in XI.2's `Ext(A, G) ≅ H¹(A, G)` (Baer sum, contracted
+product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes of extensions of
+`𝒪_S` by itself.
 
 #### XII — Algebraic geometry and analytic geometry
 
 **Proved:**
 
-- XII.1–XII.2.1: affine analytification and local rings.
-- XII.2.3, through Rückert's Nullstellensatz (proved in `SGA.Foundations.Analytic`), as is XII.2.2
-  in the forms below.
+- XII.1: affine analytification.
+- XII.2.1 (ii)–(viii) for the local rings at every point `x` of `X^an`, `X` affine or separated:
+  `𝒪_{X,φ(x)}` and `𝒪_{X^an,x}` are together Cohen–Macaulay, `(Sₙ)`, regular, `(Rₙ)`, normal,
+  reduced, and have the same dimension (`ExposeXII/LocalRings.lean`, `LocalRingsExcellent.lean`,
+  `LocalRingsSerre.lean`; for instance `IsComparisonHom.isReduced_iff`,
+  `IsComparisonHom.hasSerreCondition_iff`). As in SGA, the ascent reads the property on the
+  completion, using that `𝒪_{X,φ(x)}` is excellent (Stacks 07QW, from the Stacks library). For
+  `X` itself, `X` separated: (iv), (vi), (vii), (viii)
+  (`AnalyticGluing.forall_isRegularLocalRing_stalk_iff_forall_stalk_analyticSpace`,
+  `AnalyticGluing.isNormal_iff_forall_stalk_analyticSpace`,
+  `AnalyticGluing.isReduced_iff_forall_isReduced_stalk_analyticSpace`,
+  `AnalyticGluing.topologicalKrullDim_eq_iSup_ringKrullDim_stalk_analyticSpace`,
+  `ExposeXII/LocalRingsScheme.lean`), with the property of `X^an` stated on its local rings. The
+  reduction to closed points uses only that `X` is a Jacobson scheme, not the openness of the
+  loci that SGA uses.
+- XII.2.2: affine form in every universe (`Points.closureComparisonStatement`,
+  `ExposeXII/ClosureComparisonUniverse.lean`, from the case `A : Type` by a presentation of `A`);
+  scheme form for `X : Scheme.{0}` (`SchemePoints.closureComparison`).
+- XII.2.3, through Rückert's Nullstellensatz (proved in `SGA.Foundations.Analytic`), as is XII.2.2.
 - XII.2.4 and XII.2.6 (connectedness), without GAGA.
 
 **Partial:**
@@ -271,9 +443,6 @@ identification of `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `
   `φ : X^an → X` and `f^an` (`AnalyticGluing.analyticSpace`, `AnalyticGluing.analyticMap`), with
   underlying space `X(ℂ)` (`AnalyticGluing.pointsHomeomorph`). SGA's universal property of
   `X^an` is proved only for affine `X`.
-- XII.2.2: for schemes, `SchemePoints.closureComparison` (for `X : Scheme.{0}`); the affine form,
-  `Points.ClosureComparisonStatement`, for `A : Type` only
-  (`Points.closureComparisonStatement_zero`).
 
 **§3, on the spaces of points `X(ℂ)`:**
 
@@ -290,6 +459,16 @@ identification of `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `
   a local isomorphism (`etale_iff_forall_analyticMap`).
 - XII.3.1 (iv), with "`f^an` smooth" read as flat with regular fibres
   (`smooth_iff_forall_analyticMap`).
+- XII.3.1 (v), (vi), on fibre local rings only: at each point `x` of `X^an`, the local ring
+  `𝒪_{X,φ(x)}/𝔪_{f(φ(x))}𝒪_{X,φ(x)}` of the fibre of `f` is reduced (resp. a normal domain) iff
+  that of `f^an` at `x` is (`isReduced_fibre_analyticMap_iff`,
+  `isDomain_and_isIntegrallyClosed_fibre_analyticMap_iff`); so `f` is flat with reduced (resp.
+  normal) fibre local rings at the closed points of `X` iff `f^an` is flat with reduced (resp.
+  normal) fibre local rings at all points (`flat_and_forall_isReduced_fibre_iff_forall_analyticMap`,
+  `flat_and_forall_isIntegrallyClosed_fibre_iff_forall_analyticMap`;
+  `ExposeXII/MorphismComparisonFibres.lean`). SGA's statement ("`f` reduced, resp. normal") also
+  needs EGA IV 12.1.6 for `f` not proper and the identification of
+  `𝒪_{X,x}/𝔪_{f(x)}𝒪_{X,x}` with the local ring of the fibre `X_{f(x)}`; neither is formalized.
 - XII.3.1 (vii), the direct implication (`injective_analyticMap_of_injective`).
 - XII.3.1 (ix) and (xi), for `f` quasi-compact (`isIso_iff_isIso_analyticMap`,
   `isOpenImmersion_iff_isOpenImmersion_analyticMap`); the direct implications need no
@@ -303,8 +482,23 @@ identification of `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `
 **Out of scope**, with what is proved:
 
 - The rest of XII.3.1 for `f^an`.
-- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`), not proved; XII.4.1–XII.4.2 are
-  not stated.
+- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`); XII.4.1–XII.4.2 are not stated.
+  Proved, for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), by Serre's route
+  (`ExposeXII/GAGASerre.lean` and the `GAGA*` files it imports):
+  - XII.4.3, `Hⁱ(X, F) ≅ Hⁱ(X^an, F^an)` for coherent `F`
+    (`projectiveCohomologyComparisonStatement`), from the case of `𝒪(d)` on `ℙⁿ` by a Čech–Laurent
+    computation (`projectiveSpaceTwistComparisonStatement`) and the acyclicity of `F^an` on the
+    standard charts (`projectiveSpaceAnalyticLerayStatement`, from syzygies by twisting sheaves and
+    the finite global dimension of the chart rings);
+  - the full faithfulness in XII.4.4, `Hom(F, G) ≅ Hom(F^an, G^an)` for coherent `F`, `G`
+    (`bijective_analytification_map_of_isHProjective`), and for every separated `X` locally of
+    finite type, that `F^an` is of finite presentation
+    (`AnalyticGluing.isFinitePresentation_analytification`, `ExposeXII/GAGAHom.lean`).
+
+  Not proved: XII.4.3 for `X` proper and not projective (Chow's lemma and the relative projective
+  case), the essential surjectivity in XII.4.4 (Theorems A and B for coherent analytic sheaves on
+  `ℙⁿ`), XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as
+  coherent algebras).
 - XII.5.1 (Riemann existence) is proved:
   - when `X(ℂ)` is simply connected
     (`isEquivalence_schemePointsFunctor_of_simplyConnectedSpace`);
@@ -329,7 +523,8 @@ identification of `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `
   an abstract isomorphism, with no generators identified with loops or inertia).
 
 **Not formalized:** XII.1.3.1 (only the functor `F ↦ F^an` is defined,
-`AnalyticGluing.analytification`); XII.2.5; `X^an` for non-separated `X`; the uniqueness of
+`AnalyticGluing.analytification`); XII.2.1 (ii), (iii), (v) for `X` and `X^an` as a whole (they
+are proved at each local ring); XII.2.5; `X^an` for non-separated `X`; the uniqueness of
 `f^an`; fibre products of analytic spaces (XII.1.2 is compared on points only); XII.3.2 (iii),
 (iv) and the converses of (v), (vi) for `f^an`; XII.5.3–XII.5.5 (normal analytic spaces).
 
@@ -341,6 +536,23 @@ is the definition, since stacks of torsors and their inverse images are not avai
 **Proved:**
 
 - SGA 4 VIII 5.2 (degree 0), 5.5 and 5.8.
+- SGA 4 VIII 5.6 for étale sheaves of sets (`IntegralBaseChangeStatement`, used in 1.9):
+  `integralBaseChangeStatement` (`ExposeXIII/IntegralBaseChange.lean`), from Stacks 0EYP (Gabber)
+  through `Scheme.isIso_etaleBaseChangeMap_of_isIntegralHom` (Foundations). Hence 1.9 for sheaves
+  of sets: in dimension `≤ 0` (`isCohomologicallyProperLEZero_pushforward_iff_of_isIntegralHom`)
+  and in dimension `≤ -1` (`isCohomologicallyProperLENegOne_pushforward_iff_of_isIntegralHom`).
+- 1.4 for sheaves of sets, over every base: `properBaseChangeStatement` proves
+  `ProperBaseChangeStatement` (`isCohomologicallyProperLEZero_of_isProper`,
+  `ExposeXIII/ProperBaseChangeGeneral.lean`), from proper base change in degree 0 (Stacks 0A3U)
+  through `Scheme.isIso_etaleBaseChangeMap_of_isProper` (Foundations). Hence 1.8 for sheaves of
+  sets, in dimension `≤ 0` over every base (`IsCohomologicallyProperLEZero.comp_isProper`) and in
+  dimension `≤ -1` (`IsCohomologicallyProperLENegOne.comp_of_universallyClosed`). Over a locally
+  noetherian base 1.4 also has a proof by SGA 4's argument, from Gabber's theorem
+  (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`).
+- SGA 4 XII 5.5 for étale coverings, the form of 1.4 used in §§2–4
+  (`HenselianEtaleCoveringsOfClosedFibreStatement`): `henselianEtaleCoveringsOfClosedFibreStatement`
+  (`ExposeXIII/ProperBaseChangeFiniteEtale.lean`), which is IX.1.10 over a henselian local ring
+  (Stacks 0A48).
 - 2.0–2.0.3 and 2.1.1 (locally constant sheaves).
 - 3.2 1), for every field (`fieldCohomologicalPropernessStatement`).
 - 4.0.
@@ -350,43 +562,31 @@ is the definition, since stacks of torsors and their inverse images are not avai
 
 **Partial:**
 
-- SGA 4 VIII 5.6 (`IntegralBaseChangeStatement`, used in 1.9): for finite morphisms
-  (`isCohomologicallyProperLEZero_of_isFinite`), and in dimension `≤ -1` for every integral `f`
-  (`isCohomologicallyProperLENegOne_of_universallyClosed`). The limit theorems it uses are proved
-  in degree 0: SGA 4 VII 5.7, surjectivity (`Scheme.exists_toLimitSections_eq`), and VIII 5.2
-  (`Scheme.pushforwardStalkStrictLocalizationStatement`).
-- 1.4 in dimension `≤ -1`, for every universally closed `f`, for sheaves of sets
-  (`isCohomologicallyProperLENegOne_of_universallyClosed`) and of groups
-  (`isCohomologicallyProperLENegOneGroup_of_universallyClosed`); hence 1.8 for sheaves of sets
-  and 1.9, in dimension `≤ -1`.
+- 1.4 for sheaves of groups, in dimension `≤ -1`, for every universally closed `f`
+  (`isCohomologicallyProperLENegOneGroup_of_universallyClosed`); hence 1.9 for sheaves of groups
+  in dimension `≤ -1` (`isCohomologicallyProperLENegOneGroup_pushforward_iff_of_isIntegralHom`).
 - 1.7 for sheaves of groups, in dimension `≤ -1`
   (`IsCohomologicallyProperLENegOneGroup.pushforward`).
-- 1.9 for sheaves of sets in dimension `≤ 0`, for finite morphisms
-  (`isCohomologicallyProperLEZero_pushforward_iff_of_isFinite`).
-- 2.3 b), for Galois coverings of degree prime to `p` of an open `U` with finite complement in a
-  proper smooth connected curve over a separably closed field (`galoisCoveringsTameStatement`).
+- 2.3 b), for Galois étale coverings of a connected `U` whose group has order prime to the residue
+  characteristics of `S`, for every `X/S`, `Y` and `U` (`isTamelyRamifiedCovering_of_isGalois`,
+  `ExposeXIII/GaloisCoveringsTame.lean`); SGA states it for torsors under a sheaf of groups. The
+  case of a curve over a separably closed field, used in 2.12, is `galoisCoveringsTameStatement`.
 - 4.7–4.8: the group theory, without closures.
 - 5.2 (`AbsoluteAbhyankarStatement`), except in mixed characteristic over a ring that is not
   strictly henselian: the existence of the extension for every regular local ring, and the
   statement in equal characteristic and in dimension 1.
 
-**Conditional:**
-
-- 1.9 for sheaves of sets in dimension `≤ 0`, for integral morphisms, given
-  `IntegralBaseChangeStatement` (`isCohomologicallyProperLEZero_pushforward_iff`).
-
 **Stated, not proved:**
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`).
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` with `k` perfect
+  (`relativeAbhyankarOver_of_perfectField`) and over a locally noetherian regular `S` with residue
+  fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`). Imperfect fields,
+  characteristic `p` bases and non-regular `S` (SGA 2 XIV 1.20) remain.
 
 **Out of scope**, with what is proved:
 
-- 1.4 for sheaves of sets over an arbitrary base. Over a locally noetherian base it is proved
-  (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`, through Gabber's theorem),
-  hence 1.8 for sheaves of sets in dimension `≤ 0` over such a base
-  (`IsCohomologicallyProperLEZero.comp_of_isProper_of_isLocallyNoetherian`).
 - 2.12: its "in other words" form on `ℙ¹` over an algebraically closed `k`, with the inertia
   conditions, for `(g, n) = (0, 0)`, `(0, 1)` at the point `∞` and `(0, 2)` at the points
   `0, ∞`, without Riemann existence (`tameCurvePrimeToPConclusion_projectiveLine_zero`,
@@ -402,8 +602,16 @@ is the definition, since stacks of torsors and their inverse images are not avai
     `S₃` for `p = 2` and `A₄` for `p = 3` (`exists_surjective_of_mulEquiv_perm_fin_three`,
     `exists_surjective_of_mulEquiv_alternatingGroup_fin_four`), and Serre's theorem on `p`-group
     kernels (`SerrePKernel.affineLinePExtension`), with which the conjecture is reduced to
-    Raynaud's cases A and B (`SerrePKernel.abhyankarAffineLine_of_patching_of_caseB`).
+    Raynaud's cases A and B (`SerrePKernel.abhyankarAffineLine_of_patching_of_caseB`);
+  - the remark that, for an extension `k ⊆ k'` of algebraically closed fields,
+    `π₁(𝔸¹_{k'}) → π₁(𝔸¹_k)` is surjective, and in characteristic `p > 0` not bijective when
+    `k' ≠ k` (`surjective_etaleFundamentalGroup_map_affineLine`,
+    `not_bijective_etaleFundamentalGroup_map_affineLine`,
+    `ExposeXIII/AffineLineScalarExtension.lean`; Stacks 0A47).
 - §3, apart from 3.2 1). 3.1 1), 3.3, 3.4 and 3.5 are stated.
+  - Of the inputs, SGA 4 XV 4.1 is proved in base-change form (Stacks 0EYS,
+    `Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`, Foundations); the
+    Milnor-fibre form used here, `LocalAcyclicityFlatReducedStatement`, is not deduced from it.
   - 3.3 and 3.4 for étale `f` (`exists_isUniversallyLocallyOneAspherical_of_etale`), and for
     smooth `f` given SGA 4 XV 2.1 (`exists_isUniversallyLocallyOneAspherical_of_smooth`).
   - Over a field, every morphism is locally, not universally, `1`-aspherical
@@ -435,7 +643,7 @@ is the definition, since stacks of torsors and their inverse images are not avai
   dimension `≤ 0`; dimension `≤ 1`; 2.4 1).
 - The equivalences of 1.3.1, 1.5 b), 1.13 2)–3) and 1.10–1.17 apart from 1.13 1) (see the module
   docstring of `ExposeXIII/CohomologicalProperness.lean`).
-- 2.3 b) beyond the Galois coverings of curves above.
+- 2.3 b) for torsors that are not Galois coverings with constant group.
 - The items of §2 on sheaves of groups and stacks (2.1.3–2.1.6, 2.2, 2.5–2.9), 2.4 2) and 2.11.
 - 3.1.1–3.1.3, 3.1 2) and 3.2 2).
 - 4.3 as stated (its hypotheses are not defined).
@@ -451,25 +659,20 @@ stated.
 
 | Statement | Item | Proved | Missing |
 | --- | --- | --- | --- |
-| `GrothendieckExistenceStatement` (Foundations) | EGA III 5.1.4 | Full faithfulness for proper `X`; essential surjectivity for finite étale coverings of projective `X`, and its Chow/Stein descent step | Essential surjectivity for proper `X` (gluing along the conductor, noetherian induction) |
-| `EtaleCoveringsOfClosedFibreStatement`, `CompleteLocalBaseStatement` | IX.1.10 = X.2.1 | `X` projective over `A`; `X` integral and normal; full faithfulness for every proper `X` (see IX) | Essential surjectivity for proper `X` that is neither projective nor integral and normal (the existence theorem for proper morphisms) |
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
-| `LocalProperDescentStatement` | IX.6.5 | — | Stein factorization and its compatibility with completion |
-| `SpecializationSurjectiveStatement` | X.2.4 | `X` projective over `Y`; every proper `X`, given IX.1.10 (see X) | IX.1.10 for proper `X` |
-| `Points.ClosureComparisonStatement` | XII.2.2, affine form | `A : Type`; the scheme form for `X : Scheme.{0}` (see XII) | Universes above 0 |
-| `IntegralBaseChangeStatement` | SGA 4 VIII 5.6 (used in XIII 1.9) | Finite morphisms; dimension `≤ -1` for every integral `f`; the limit theorems it uses, in degree 0 (see XIII) | Gabber's theorem for `B` integral over a strictly henselian local ring `A`: restriction of sections from `Spec B` to `Spec (B/𝔪_A B)` is bijective |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | — | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k` with `k` perfect (`relativeAbhyankarOver_of_perfectField`; `k` algebraically closed: `relativeAbhyankarOver_of_isAlgClosed`), and over a locally noetherian regular `S` with residue fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`) (`ExposeXIII/RelativeAbhyankar{Field,Perfect,CharZero}.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
 
 ### Corrections to SGA 1
 
 The exposé READMEs under `translation/SGA1/` record, in a table "Found during the Lean
 formalization", the points where SGA 1 is wrong or needs an extra hypothesis, with the Lean
-declaration that proves or records the corrected form. They concern I.9.8, I.10.7 and I.10.9,
-V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, X.1.10, and the proof of XIII.1.3.1
-(recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs list misprints
-found by the translators (for example IX.2.5, `S'' → S`).
+declaration that proves or records the corrected form. They concern I.7.9, I.9.8, I.10.4 (ii),
+I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, X.1.10, the uniqueness
+of the group structure on a principal covering of an abelian variety in XI.2, and the proof of
+XIII.1.3.1 (recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs
+list misprints found by the translators (for example IX.2.5, `S'' → S`).
 
 ### Foundations
 
@@ -512,6 +715,18 @@ mathlib lacks. The module docstring of `SGA/Foundations.lean` lists the areas:
   - for a proper scheme over a noetherian henselian local ring, every clopen subset of the closed
     fibre is the trace of a clopen subset
     (`exists_isClopen_preimage_closedFibre_of_henselianLocalRing`).
+- Base change theorems of the Stacks library, for étale sheaves of sets, transported from sheaves
+  with values in `Type (u + 1)` to the repository's `Type u` (`Etale/UniverseLift`,
+  `Etale/StacksComparison`: `Scheme.isIso_etaleBaseChangeMap_app_iff_ulift`,
+  `Scheme.isIso_etaleBaseChangeMap_app_iff_smallEtaleSetBaseChange`):
+  - integral base change, SGA 4 VIII 5.6 (Stacks 0EYP,
+    `Scheme.isIso_etaleBaseChangeMap_of_isIntegralHom`, `Etale/IntegralBaseChange`);
+  - proper base change in degree 0 over every base, SGA 4 XII 5.1 (i) (Stacks 0A3U,
+    `Scheme.isIso_etaleBaseChangeMap_of_isProper`, `Etale/ProperBaseChange`);
+  - base change along a flat morphism, locally of finite presentation, with geometrically reduced
+    fibres, SGA 4 XV 4.1 in base-change form (Stacks 0EYS,
+    `Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`,
+    `Etale/LocalAcyclicityFlatReduced`).
 - Local acyclicity (`Etale/LocalAcyclicity*`): locally acyclic morphisms through Milnor fibres
   (SGA 4 XV 1.11), the base change form of Stacks 0A3H and 0EZX, base change morphisms on stalks
   through strict localizations; a connected scheme integral over a strictly henselian local ring
@@ -1045,7 +1260,7 @@ in abelian groups and sheaves (`moduleSupportedExtFunctor`, `moduleLocallyClosed
 | VI.1.5 | `ModuleOpenSubpresheaf.lean`, `ModuleHomInjectiveFlasque.lean`, `ModuleSupportedSheafInjective.lean`, `ModuleLocallyClosedSupportedSheafInjective.lean` | for injective `G`, local linear maps extend globally, so `ℋom(F, G)` is flasque with no positive closed or locally closed supported cohomology (forgetting scalars need not preserve injectives); `Γ̲_Z` preserves injectives (closed `Z` by a mono-preserving left adjoint; locally closed `Z` through closed support, restriction and direct image) |
 | VI.1.6 | `VI_1_6_1_locallyClosed_spectralFunctor`, `VI_1_6_2_spectralFunctor`, `VI_1_6_3_locallyClosed_spectralFunctor` (`SpectralFunctors.lean`) | locally closed `Z`: spectral functors in `G` with E₂ terms `H^p_Z(X, ℰxt^q(F,G))`, `H^p(X, ℰxt^q_Z(F,G))`, `Ext^p(F, ℋ^q_Z(G))`, abutment `Ext_Z(X; F, G)`, and a finite filtration whose graded pieces are the stable pages |
 | VI.1.6.3, naturality | `ModuleLocallyClosedSupportSpectralSequence.lean`, `ModuleLocallyClosedSupportSpectralNaturality.lean`, `ModuleEndofunctorSpectralAbutmentNaturality.lean` | the E₂ and abutment identifications are natural in `G` |
-| VI.1.7 | `moduleNestedSupportObjectSequence_shortExact`, `moduleNestedTensorSupportSequence_shortExact` (`ModuleSupportObjectSequence.lean`, `TensorSupportObjectSequence.lean`, `SheafTensorFunctor.lean`, `ExposeI/RepresentedFunctorSequence.lean`) | (VI.1.7.1) and (VI.1.7.2) are short exact with SGA's maps: `Z` locally closed, `Z' ⊆ Z` closed, any `F` |
+| VI.1.7 | `moduleNestedSupportObjectSequence_shortExact`, `moduleNestedTensorSupportSequence_shortExact` (`ModuleSupportObjectSequence.lean`, `TensorSupportObjectSequence.lean`, `ExposeI/RepresentedFunctorSequence.lean`) | (VI.1.7.1) and (VI.1.7.2) are short exact with SGA's maps: `Z` locally closed, `Z' ⊆ Z` closed, any `F` |
 | VI.1.8 | `VI_1_8_exact`, `VI_1_8_sheaf_exact` (`SupportExactSequences.lean`, `LocallyClosedExtSequences.lean`, `LocallyClosedSheafExtSequences.lean`, `ExtSequenceFirstVariable.lean`) | the long exact sequences of `Ext` and of `ℰxt`, same hypotheses; degree-zero maps are inclusion and restriction of supported Hom; natural in `F` and `G` |
 | VI.1.9 | `moduleRelativeExtRestriction_zero_standard`, `moduleRelativeExtRestriction_eq_functor` (`ModuleRelativeExtSequence.lean`, `ModuleRelativeExtCompatibility.lean`, `ExposeI/ExtRightDerivedMap.lean`) | exact `… → Extⁱ_Y(F,G) → Extⁱ(F,G) → Extⁱ(F_U,G_U) → Ext^{i+1}_Y(F,G) → …`, `U = X ∖ Y`; the restriction is `Hom` restriction in degree zero and the map of the exact restriction functor in every degree |
 | VI.2.1, `ℋom` | `affineInternalHomIso` (`AffineInternalHom.lean`, `AffineInternalHomNaturality.lean`), `SchemeInternalHomRestriction.lean`, `coherent_internalHom_isQuasicoherent` (`CoherentInternalHom.lean`) | `ℋom(M~, N~) ≅ Hom_R(M,N)~` for finitely presented `M`, any commutative ring, natural in both; `ℋom` commutes with open restriction and is quasi-coherent for coherent `F`, quasi-coherent `G`, `X` locally noetherian |

@@ -49,9 +49,9 @@ lemma isQuasicoherent_of_restrict_fromSpec (M : X.Modules)
   exact (SheafOfModules.isQuasicoherent U.1.toScheme.ringCatSheaf).prop_of_iso iso this
 
 /-- **Cokernels of morphisms of quasi-coherent modules are quasi-coherent** (EGA I 2.2.2 (iii);
-Stacks Tag 01LA). Alias of the canonical `Scheme.Modules.isQuasicoherent_cokernel`
+Stacks Tag 01LA). Alias of the canonical `Scheme.Modules.isQuasicoherent_cokernel'`
 (`SGA.Foundations.QuasiCoherent.Cokernel`). -/
-alias isQuasicoherent_cokernel := Scheme.Modules.isQuasicoherent_cokernel
+alias isQuasicoherent_cokernel := Scheme.Modules.isQuasicoherent_cokernel'
 
 /-- **Images of morphisms of quasi-coherent modules are quasi-coherent.** -/
 theorem isQuasicoherent_image {E F : X.Modules} [E.IsQuasicoherent] [F.IsQuasicoherent]

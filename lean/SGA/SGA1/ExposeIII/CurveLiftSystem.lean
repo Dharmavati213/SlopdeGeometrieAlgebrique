@@ -24,7 +24,7 @@ applies.
 
 universe u
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.ProjectiveSpace
+open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.IndexedProjectiveSpace
   AlgebraicGeometry.AmpleLift
 
 namespace SGA.SGA1.ExposeIII.CurveLift

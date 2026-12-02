@@ -132,9 +132,9 @@ set_option backward.isDefEq.respectTransparency false in
 with proper base change to the limit, and `h : X' ⟶ Y` proper with `X'` H-quasi-projective over
 `T`. Then the base change of `X' ×_T E j ⟶ X_j` to `X_j ×_{E j} E m` is universally closed over
 `E m` for all `m` below some `k`. -/
-theorem Scheme.exists_universallyClosed_of_isHQuasiProjective (hc : IsLimit c) {j : I}
+theorem Scheme.exists_universallyClosed_of_isHQuasiProjectiveMorphism (hc : IsLimit c) {j : I}
     {T : Scheme.{u}} [IsLocallyNoetherian T] (t : E.obj j ⟶ T) {Y : Scheme.{u}} (p : Y ⟶ T)
-    {X' : Scheme.{u}} (h : X' ⟶ Y) [IsProper h] (hq : IsHQuasiProjective (h ≫ p))
+    {X' : Scheme.{u}} (h : X' ⟶ Y) [IsProper h] (hq : IsHQuasiProjectiveMorphism (h ≫ p))
     (hX : IsProper (pullback.snd (pullback.snd p t) (c.π.app j))) :
     ∃ k : Over j, ∀ (m : Over j) (_ : m ⟶ k),
       UniversallyClosed (pullback.snd (pullback.snd h (pullback.fst p t))
@@ -195,7 +195,7 @@ theorem Scheme.exists_isProper_of_isNoetherian_model (hc : IsLimit c) {j : I} {T
   have : IsNoetherian Y := {}
   -- Chow's lemma on each irreducible component of `Y`
   have chow (C : irreducibleComponents Y) : ∃ (X' : Scheme.{u}) (h : X' ⟶ Y),
-      IsProper h ∧ Set.range h = (C : Set Y) ∧ IsHQuasiProjective (h ≫ p) := by
+      IsProper h ∧ Set.range h = (C : Set Y) ∧ IsHQuasiProjectiveMorphism (h ≫ p) := by
     obtain ⟨Z, ι, hι, hZ, hrange⟩ := CohomologyAux.exists_integral_closedImmersion (C : Set Y)
       (isClosed_of_mem_irreducibleComponents _ C.2)
       C.2.1
@@ -205,8 +205,8 @@ theorem Scheme.exists_isProper_of_isNoetherian_model (hc : IsLimit c) {j : I} {T
       Set.image_univ, hrange]
   choose X' h hhp hrange hq using chow
   have piece (C : irreducibleComponents Y) :=
-    @Scheme.exists_universallyClosed_of_isHQuasiProjective I _ _ E _ _ _ c hc j T _ t Y p (X' C)
-      (h C) (hhp C) (hq C) hX
+    @Scheme.exists_universallyClosed_of_isHQuasiProjectiveMorphism I _ _ E _ _ _ c hc j T _ t Y p
+      (X' C) (h C) (hhp C) (hq C) hX
   choose k hk using piece
   have : Finite (irreducibleComponents Y) :=
     (TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype

@@ -22,7 +22,7 @@ and we obtain the dimension formula (EGA IV §6.1, SGA 1 II (3.1))
 `dim S_r + trdeg_{κ(p)} κ(q) = dim R_p + dim_q (Spec (κ(p) ⊗_R S))`
 (`ringKrullDim_localization_comap_add_trdeg_eq_of_flat`), where the last term is the dimension of
 the fibre at the point, which may equally be computed in the fibre `Spec S ×_{Spec R} {p}`
-of `Spec S → Spec R` (`topologicalKrullDimAt_preimage_eq_fiber`).
+of `Spec S → Spec R` (`localTopologicalKrullDim_preimage_eq_fiber`).
 -/
 
 open Order PrimeSpectrum IsLocalRing Algebra.TensorProduct
@@ -87,8 +87,8 @@ theorem ringKrullDim_localization_comap_add_trdeg_eq_of_flat [IsNoetherianRing R
     ringKrullDim (Localization.AtPrime (q.comap includeRight : Ideal S)) +
         (Algebra.trdeg p.ResidueField q.ResidueField).toENat =
       ringKrullDim (Localization.AtPrime p) +
-        topologicalKrullDimAt (PrimeSpectrum (p.Fiber S)) ⟨q, ‹_›⟩ := by
-  rw [Algebra.FiniteType.topologicalKrullDimAt_eq_ringKrullDim_add_trdeg p.ResidueField q,
+        localTopologicalKrullDim (PrimeSpectrum (p.Fiber S)) ⟨q, ‹_›⟩ := by
+  rw [Algebra.FiniteType.localTopologicalKrullDim_eq_ringKrullDim_add_trdeg p.ResidueField q,
     ringKrullDim_localization_comap_eq_add_of_flat, add_assoc]
   have h := Ideal.Fiber.algebra_residueField_eq p q
   congr 4
@@ -99,11 +99,11 @@ theorem ringKrullDim_localization_comap_add_trdeg_eq_of_flat [IsNoetherianRing R
 
 /-- The dimension at a point of the fibre `Spec (κ(p) ⊗_R S)` equals the dimension at the
 corresponding point of the set-theoretic fibre of `Spec S → Spec R` over `p`. -/
-theorem topologicalKrullDimAt_preimage_eq_fiber :
-    topologicalKrullDimAt (comap (algebraMap R S) ⁻¹' {⟨p, ‹_›⟩})
+theorem localTopologicalKrullDim_preimage_eq_fiber :
+    localTopologicalKrullDim (comap (algebraMap R S) ⁻¹' {⟨p, ‹_›⟩})
       ((preimageHomeomorphFiber R S ⟨p, ‹_›⟩).symm ⟨q, ‹_›⟩) =
-      topologicalKrullDimAt (PrimeSpectrum (p.Fiber S)) ⟨q, ‹_›⟩ := by
-  rw [(preimageHomeomorphFiber R S ⟨p, ‹_›⟩).symm.topologicalKrullDimAt_eq]
+      localTopologicalKrullDim (PrimeSpectrum (p.Fiber S)) ⟨q, ‹_›⟩ := by
+  rw [(preimageHomeomorphFiber R S ⟨p, ‹_›⟩).symm.localTopologicalKrullDim_eq]
 
 /-- **Dimension of a flat extension**, order-theoretic form: for a flat homomorphism of
 noetherian rings `R → S` and a prime `r` of `S` over `p`, `ht r = ht p + ht_{fibre}(r)`, the last

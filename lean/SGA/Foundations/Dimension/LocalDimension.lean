@@ -14,18 +14,18 @@ import SGA.Foundations.Dimension.FiniteType
 # The dimension of a space at a point
 
 For a topological space `X` and `x ∈ X`, the *dimension of `X` at `x`*,
-`topologicalKrullDimAt X x`, is the infimum of the Krull dimensions of the open neighbourhoods
+`localTopologicalKrullDim X x`, is the infimum of the Krull dimensions of the open neighbourhoods
 of `x` (EGA 0_IV §14.1). It only depends on a neighbourhood of `x`
-(`Topology.IsOpenEmbedding.topologicalKrullDimAt_eq`), and may be computed on a basis of open
+(`Topology.IsOpenEmbedding.localTopologicalKrullDim_eq`), and may be computed on a basis of open
 sets.
 
 For `Spec A` it is the infimum of `dim A_f` over `f ∉ q`. When `A` is of finite type over a field
 `k` we prove (EGA IV §5.2; Stacks Project, section "Dimension of finite type algebras over fields"):
 
-* `Algebra.FiniteType.topologicalKrullDimAt_eq`: `dim_q (Spec A) = ht q + dim A/q`;
-* `Algebra.FiniteType.topologicalKrullDimAt_eq_iSup`: `dim_q (Spec A)` is the maximal dimension of
-  an irreducible component of `Spec A` through `q`;
-* `Algebra.FiniteType.topologicalKrullDimAt_eq_height_add_trdeg`:
+* `Algebra.FiniteType.localTopologicalKrullDim_eq`: `dim_q (Spec A) = ht q + dim A/q`;
+* `Algebra.FiniteType.localTopologicalKrullDim_eq_iSup`: `dim_q (Spec A)` is the maximal dimension
+  of an irreducible component of `Spec A` through `q`;
+* `Algebra.FiniteType.localTopologicalKrullDim_eq_height_add_trdeg`:
   `dim_q (Spec A) = dim A_q + trdeg_k κ(q)`.
 
 The key algebraic input is that for `A` of finite type over `k`, localizing at an element does
@@ -42,8 +42,11 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (X) in
 /-- The dimension of a topological space `X` at a point `x`: the infimum of the Krull dimensions
-of the open neighbourhoods of `x` (EGA 0_IV §14.1). -/
-noncomputable def topologicalKrullDimAt (x : X) : WithBot ℕ∞ :=
+of the open neighbourhoods of `x` (EGA 0_IV §14.1).
+
+The Stacks Project in Lean has `topologicalKrullDimAt` (Stacks 0055 (4)); this is the repo's own
+definition, kept separate until they are compared. -/
+noncomputable def localTopologicalKrullDim (x : X) : WithBot ℕ∞ :=
   ⨅ (U : Opens X) (_ : x ∈ U), topologicalKrullDim U
 
 theorem topologicalKrullDim_mono {s t : Set X} (h : s ⊆ t) :
@@ -58,56 +61,56 @@ theorem Topology.IsEmbedding.topologicalKrullDim_image {f : Y → X} (hf : IsEmb
   rw [← h]
   exact ((hf.comp IsEmbedding.subtypeVal).toHomeomorph.isHomeomorph.topologicalKrullDim_eq).symm
 
-theorem topologicalKrullDimAt_le {x : X} {U : Opens X} (hx : x ∈ U) :
-    topologicalKrullDimAt X x ≤ topologicalKrullDim U :=
+theorem localTopologicalKrullDim_le {x : X} {U : Opens X} (hx : x ∈ U) :
+    localTopologicalKrullDim X x ≤ topologicalKrullDim U :=
   iInf₂_le U hx
 
-theorem le_topologicalKrullDimAt_iff {x : X} {d : WithBot ℕ∞} :
-    d ≤ topologicalKrullDimAt X x ↔ ∀ U : Opens X, x ∈ U → d ≤ topologicalKrullDim U :=
+theorem le_localTopologicalKrullDim_iff {x : X} {d : WithBot ℕ∞} :
+    d ≤ localTopologicalKrullDim X x ↔ ∀ U : Opens X, x ∈ U → d ≤ topologicalKrullDim U :=
   le_iInf₂_iff
 
-theorem topologicalKrullDimAt_le_topologicalKrullDim (x : X) :
-    topologicalKrullDimAt X x ≤ topologicalKrullDim X :=
-  (topologicalKrullDimAt_le (U := ⊤) trivial).trans (topologicalKrullDim_subspace_le X _)
+theorem localTopologicalKrullDim_le_topologicalKrullDim (x : X) :
+    localTopologicalKrullDim X x ≤ topologicalKrullDim X :=
+  (localTopologicalKrullDim_le (U := ⊤) trivial).trans (topologicalKrullDim_subspace_le X _)
 
 /-- The dimension at a point can be computed on the members of a basis of open sets. -/
-theorem topologicalKrullDimAt_eq_iInf_of_isBasis {B : Set (Opens X)} (hB : Opens.IsBasis B)
-    (x : X) : topologicalKrullDimAt X x = ⨅ U ∈ B, ⨅ (_ : x ∈ U), topologicalKrullDim U := by
-  refine le_antisymm (le_iInf₂ fun U _ ↦ le_iInf fun hx ↦ topologicalKrullDimAt_le hx) ?_
-  rw [le_topologicalKrullDimAt_iff]
+theorem localTopologicalKrullDim_eq_iInf_of_isBasis {B : Set (Opens X)} (hB : Opens.IsBasis B)
+    (x : X) : localTopologicalKrullDim X x = ⨅ U ∈ B, ⨅ (_ : x ∈ U), topologicalKrullDim U := by
+  refine le_antisymm (le_iInf₂ fun U _ ↦ le_iInf fun hx ↦ localTopologicalKrullDim_le hx) ?_
+  rw [le_localTopologicalKrullDim_iff]
   intro U hU
   obtain ⟨V, hVB, hxV, hVU⟩ := Opens.isBasis_iff_nbhd.mp hB hU
   exact ((iInf₂_le V hVB).trans (iInf_le _ hxV)).trans (topologicalKrullDim_mono hVU)
 
 /-- The dimension at a point only depends on an open neighbourhood of the point. -/
-theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_eq {f : Y → X} (hf : IsOpenEmbedding f)
-    (y : Y) : topologicalKrullDimAt X (f y) = topologicalKrullDimAt Y y := by
+theorem Topology.IsOpenEmbedding.localTopologicalKrullDim_eq {f : Y → X} (hf : IsOpenEmbedding f)
+    (y : Y) : localTopologicalKrullDim X (f y) = localTopologicalKrullDim Y y := by
   refine le_antisymm (le_iInf₂ fun U hU ↦ ?_) (le_iInf₂ fun W hW ↦ ?_)
-  · refine (topologicalKrullDimAt_le (U := ⟨f '' U, hf.isOpenMap _ U.2⟩)
+  · refine (localTopologicalKrullDim_le (U := ⟨f '' U, hf.isOpenMap _ U.2⟩)
       ⟨y, hU, rfl⟩).trans_eq ?_
     exact hf.isEmbedding.topologicalKrullDim_image (U : Set Y)
-  · refine (topologicalKrullDimAt_le (U := ⟨f ⁻¹' W, W.2.preimage hf.continuous⟩) hW).trans ?_
+  · refine (localTopologicalKrullDim_le (U := ⟨f ⁻¹' W, W.2.preimage hf.continuous⟩) hW).trans ?_
     change topologicalKrullDim (f ⁻¹' (W : Set X)) ≤ topologicalKrullDim (W : Set X)
     rw [← hf.isEmbedding.topologicalKrullDim_image]
     exact topologicalKrullDim_mono (Set.image_preimage_subset f _)
 
-theorem Homeomorph.topologicalKrullDimAt_eq (e : Y ≃ₜ X) (y : Y) :
-    topologicalKrullDimAt X (e y) = topologicalKrullDimAt Y y :=
-  e.isOpenEmbedding.topologicalKrullDimAt_eq y
+theorem Homeomorph.localTopologicalKrullDim_eq (e : Y ≃ₜ X) (y : Y) :
+    localTopologicalKrullDim X (e y) = localTopologicalKrullDim Y y :=
+  e.isOpenEmbedding.localTopologicalKrullDim_eq y
 
 /-- The dimension of an open subset at a point is the dimension of the space at that point. -/
-theorem IsOpen.topologicalKrullDimAt_eq {s : Set X} (hs : IsOpen s) (x : s) :
-    topologicalKrullDimAt s x = topologicalKrullDimAt X x :=
-  (hs.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq x).symm
+theorem IsOpen.localTopologicalKrullDim_eq {s : Set X} (hs : IsOpen s) (x : s) :
+    localTopologicalKrullDim s x = localTopologicalKrullDim X x :=
+  (hs.isOpenEmbedding_subtypeVal.localTopologicalKrullDim_eq x).symm
 
 /-- Fibres and open embeddings: let `ι : Z → X` be an open embedding and `φ : Z → W`,
 `f : X → V` maps with the same fibres along `ι`. Then the fibre of `φ` through `z` and the fibre
 of `f` through `ι z` have the same dimension at these points. -/
-theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_preimage_singleton {Z W V : Type*}
+theorem Topology.IsOpenEmbedding.localTopologicalKrullDim_preimage_singleton {Z W V : Type*}
     [TopologicalSpace Z] {ι : Z → X} (hι : IsOpenEmbedding ι) {φ : Z → W} {f : X → V}
     (h : ∀ z₁ z₂, φ z₁ = φ z₂ ↔ f (ι z₁) = f (ι z₂)) (z : Z) :
-    topologicalKrullDimAt (φ ⁻¹' {φ z}) ⟨z, rfl⟩ =
-      topologicalKrullDimAt (f ⁻¹' {f (ι z)}) ⟨ι z, rfl⟩ := by
+    localTopologicalKrullDim (φ ⁻¹' {φ z}) ⟨z, rfl⟩ =
+      localTopologicalKrullDim (f ⁻¹' {f (ι z)}) ⟨ι z, rfl⟩ := by
   set F := f ⁻¹' {f (ι z)}
   have hset : φ ⁻¹' {φ z} = ι ⁻¹' F := by
     ext w
@@ -115,23 +118,23 @@ theorem Topology.IsOpenEmbedding.topologicalKrullDimAt_preimage_singleton {Z W V
   let j := (F.restrictPreimage ι) ∘ (Homeomorph.setCongr hset)
   have hj : IsOpenEmbedding j :=
     (Set.restrictPreimage_isOpenEmbedding F hι).comp (Homeomorph.setCongr hset).isOpenEmbedding
-  exact (hj.topologicalKrullDimAt_eq ⟨z, rfl⟩).symm
+  exact (hj.localTopologicalKrullDim_eq ⟨z, rfl⟩).symm
 
 /-- The dimension of `s ∩ t` at a point, for `t` open, is the dimension of `s` there. -/
-theorem topologicalKrullDimAt_inter_of_isOpen {s t : Set X} (ht : IsOpen t) (x : ↥(s ∩ t)) :
-    topologicalKrullDimAt ↥(s ∩ t) x = topologicalKrullDimAt s ⟨x.1, x.2.1⟩ := by
+theorem localTopologicalKrullDim_inter_of_isOpen {s t : Set X} (ht : IsOpen t) (x : ↥(s ∩ t)) :
+    localTopologicalKrullDim ↥(s ∩ t) x = localTopologicalKrullDim s ⟨x.1, x.2.1⟩ := by
   have h : IsOpen (Subtype.val ⁻¹' (s ∩ t) : Set s) := by
     have : (Subtype.val ⁻¹' (s ∩ t) : Set s) = Subtype.val ⁻¹' t := by
       ext a
       simp
     rw [this]
     exact ht.preimage continuous_subtype_val
-  exact ((IsOpenEmbedding.inclusion Set.inter_subset_left h).topologicalKrullDimAt_eq x).symm
+  exact ((IsOpenEmbedding.inclusion Set.inter_subset_left h).localTopologicalKrullDim_eq x).symm
 
 /-- The dimension of a subspace at a point is at most the dimension of the space there. -/
-theorem topologicalKrullDimAt_subtype_le (s : Set X) (x : s) :
-    topologicalKrullDimAt s x ≤ topologicalKrullDimAt X x := by
-  refine le_iInf₂ fun U hU ↦ (topologicalKrullDimAt_le (U := ⟨Subtype.val ⁻¹' (U : Set X),
+theorem localTopologicalKrullDim_subtype_le (s : Set X) (x : s) :
+    localTopologicalKrullDim s x ≤ localTopologicalKrullDim X x := by
+  refine le_iInf₂ fun U hU ↦ (localTopologicalKrullDim_le (U := ⟨Subtype.val ⁻¹' (U : Set X),
     U.2.preimage continuous_subtype_val⟩) hU).trans ?_
   change topologicalKrullDim (Subtype.val ⁻¹' (U : Set X) : Set s) ≤ topologicalKrullDim (U : Set X)
   rw [← IsEmbedding.subtypeVal.topologicalKrullDim_image]
@@ -140,10 +143,10 @@ theorem topologicalKrullDimAt_subtype_le (s : Set X) (x : s) :
 /-- The Krull dimension of a space is the supremum of its dimensions at its points: a chain of
 irreducible closed subsets `Z₀ ⊊ ⋯ ⊊ Zᵣ` induces a chain of the same length in every open
 neighbourhood of a point of `Z₀`. -/
-theorem topologicalKrullDim_eq_iSup_topologicalKrullDimAt :
-    topologicalKrullDim X = ⨆ x, topologicalKrullDimAt X x := by
+theorem topologicalKrullDim_eq_iSup_localTopologicalKrullDim :
+    topologicalKrullDim X = ⨆ x, localTopologicalKrullDim X x := by
   refine le_antisymm (iSup_le fun l ↦ ?_)
-    (iSup_le fun x ↦ topologicalKrullDimAt_le_topologicalKrullDim x)
+    (iSup_le fun x ↦ localTopologicalKrullDim_le_topologicalKrullDim x)
   obtain ⟨z, hz⟩ := l.head.2.nonempty
   refine le_iSup_of_le z (le_iInf₂ fun U hU ↦ ?_)
   let e := IrreducibleCloseds.orderIsoOfIsOpenEmbedding (Subtype.val : U → X) U.isOpenEmbedding'
@@ -154,22 +157,22 @@ theorem topologicalKrullDim_eq_iSup_topologicalKrullDimAt :
   exact (l'.map e.symm e.symm.strictMono).length_le_krullDim
 
 /-- If `X` has dimension `n` at every point of a subspace `s`, then `dim s ≤ n`. -/
-theorem topologicalKrullDim_le_of_forall_topologicalKrullDimAt_le {s : Set X} {n : WithBot ℕ∞}
-    (h : ∀ x ∈ s, topologicalKrullDimAt X x ≤ n) : topologicalKrullDim s ≤ n := by
-  rw [topologicalKrullDim_eq_iSup_topologicalKrullDimAt]
-  exact iSup_le fun x ↦ (topologicalKrullDimAt_subtype_le s x).trans (h x x.2)
+theorem topologicalKrullDim_le_of_forall_localTopologicalKrullDim_le {s : Set X} {n : WithBot ℕ∞}
+    (h : ∀ x ∈ s, localTopologicalKrullDim X x ≤ n) : topologicalKrullDim s ≤ n := by
+  rw [topologicalKrullDim_eq_iSup_localTopologicalKrullDim]
+  exact iSup_le fun x ↦ (localTopologicalKrullDim_subtype_le s x).trans (h x x.2)
 
 /-- In a noetherian space of dimension `n` at every point, every irreducible component has
 dimension `n`. -/
 theorem topologicalKrullDim_eq_of_mem_irreducibleComponents [NoetherianSpace X]
-    {n : WithBot ℕ∞} (h : ∀ x, topologicalKrullDimAt X x = n) {C : Set X}
+    {n : WithBot ℕ∞} (h : ∀ x, localTopologicalKrullDim X x = n) {C : Set X}
     (hC : C ∈ irreducibleComponents X) : topologicalKrullDim C = n := by
-  refine le_antisymm (topologicalKrullDim_le_of_forall_topologicalKrullDimAt_le fun x _ ↦
+  refine le_antisymm (topologicalKrullDim_le_of_forall_localTopologicalKrullDim_le fun x _ ↦
     (h x).le) ?_
   obtain ⟨o, ho, ⟨x, hx⟩, hoC⟩ :=
     NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent C hC
   rw [← h x]
-  exact (topologicalKrullDimAt_le (U := ⟨o, ho⟩) hx).trans (topologicalKrullDim_mono hoC)
+  exact (localTopologicalKrullDim_le (U := ⟨o, ho⟩) hx).trans (topologicalKrullDim_mono hoC)
 
 end Topology
 
@@ -186,10 +189,10 @@ theorem topologicalKrullDim_basicOpen (f : R) :
   rfl
 
 /-- The dimension of `Spec R` at `q` is the infimum of `dim R_f` over `f ∉ q`. -/
-theorem topologicalKrullDimAt_eq_iInf (q : PrimeSpectrum R) :
-    topologicalKrullDimAt (PrimeSpectrum R) q =
+theorem localTopologicalKrullDim_eq_iInf (q : PrimeSpectrum R) :
+    localTopologicalKrullDim (PrimeSpectrum R) q =
       ⨅ (f : R) (_ : f ∉ q.asIdeal), ringKrullDim (Localization.Away f) := by
-  rw [topologicalKrullDimAt_eq_iInf_of_isBasis isBasis_basic_opens, iInf_range]
+  rw [localTopologicalKrullDim_eq_iInf_of_isBasis isBasis_basic_opens, iInf_range]
   simp_rw [mem_basicOpen, topologicalKrullDim_basicOpen]
 
 end PrimeSpectrum
@@ -273,7 +276,7 @@ theorem height_add_coheight_le_ringKrullDim_localization_away [Algebra.FiniteTyp
     rw [localization_away_comap_range (Localization.Away f) f]
     exact hf
   rw [← hP, height_add_coheight_comap_localization_away k]
-  exact Order.height_add_coheight_le_krullDim P
+  exact Order.height_add_coheight_le_krullDim' P
 
 /-- For `A` of finite type over a field, if `f ∉ q` lies in every minimal prime not contained in
 `q`, then `dim A_f ≤ ht q + dim A/q`. -/
@@ -322,38 +325,38 @@ theorem iInf_ringKrullDim_localization_away [Algebra.FiniteType k A] (q : PrimeS
 
 /-- For `A` of finite type over a field, the dimension of `Spec A` at `q` is `ht q + dim A/q`
 (EGA IV §5.2). -/
-theorem topologicalKrullDimAt_eq [Algebra.FiniteType k A] (q : PrimeSpectrum A) :
-    topologicalKrullDimAt (PrimeSpectrum A) q = ((height q + coheight q : ℕ∞) : WithBot ℕ∞) := by
-  rw [topologicalKrullDimAt_eq_iInf, iInf_ringKrullDim_localization_away k]
+theorem localTopologicalKrullDim_eq [Algebra.FiniteType k A] (q : PrimeSpectrum A) :
+    localTopologicalKrullDim (PrimeSpectrum A) q = ((height q + coheight q : ℕ∞) : WithBot ℕ∞) := by
+  rw [localTopologicalKrullDim_eq_iInf, iInf_ringKrullDim_localization_away k]
 
 /-- For `A` of finite type over a field, the dimension of `Spec A` at `q` is the maximal
 dimension of an irreducible component `V(p)` (`p` a minimal prime) through `q`
 (EGA IV §5.2). -/
-theorem topologicalKrullDimAt_eq_iSup [Algebra.FiniteType k A] (q : PrimeSpectrum A) :
-    topologicalKrullDimAt (PrimeSpectrum A) q =
+theorem localTopologicalKrullDim_eq_iSup [Algebra.FiniteType k A] (q : PrimeSpectrum A) :
+    localTopologicalKrullDim (PrimeSpectrum A) q =
       ((⨆ (p : PrimeSpectrum A) (_ : IsMin p) (_ : p ≤ q), coheight p : ℕ∞) : WithBot ℕ∞) := by
-  rw [topologicalKrullDimAt_eq k, height_add_coheight_eq_iSup k]
+  rw [localTopologicalKrullDim_eq k, height_add_coheight_eq_iSup k]
 
 /-- **`dim_x X = dim 𝒪_x + trdeg_k κ(x)`** (EGA IV §5.2), affine form:
 for a prime `q` of an algebra `A` of finite type over a field `k`,
 `dim_q (Spec A) = ht q + trdeg_k κ(q)`. -/
-theorem topologicalKrullDimAt_eq_height_add_trdeg [Algebra.FiniteType k A] (q : Ideal A)
-    [q.IsPrime] : topologicalKrullDimAt (PrimeSpectrum A) ⟨q, ‹_›⟩ =
+theorem localTopologicalKrullDim_eq_height_add_trdeg [Algebra.FiniteType k A] (q : Ideal A)
+    [q.IsPrime] : localTopologicalKrullDim (PrimeSpectrum A) ⟨q, ‹_›⟩ =
       ((q.height + (trdeg k q.ResidueField).toENat : ℕ∞) : WithBot ℕ∞) := by
-  rw [topologicalKrullDimAt_eq_iSup k, height_add_trdeg_residueField_eq_iSup k]
+  rw [localTopologicalKrullDim_eq_iSup k, height_add_trdeg_residueField_eq_iSup k]
   rfl
 
 /-- **`dim_x X = dim 𝒪_x + trdeg_k κ(x)`**, with the local ring `A_q`. -/
-theorem topologicalKrullDimAt_eq_ringKrullDim_add_trdeg [Algebra.FiniteType k A] (q : Ideal A)
-    [q.IsPrime] : topologicalKrullDimAt (PrimeSpectrum A) ⟨q, ‹_›⟩ =
+theorem localTopologicalKrullDim_eq_ringKrullDim_add_trdeg [Algebra.FiniteType k A] (q : Ideal A)
+    [q.IsPrime] : localTopologicalKrullDim (PrimeSpectrum A) ⟨q, ‹_›⟩ =
       ringKrullDim (Localization.AtPrime q) + (trdeg k q.ResidueField).toENat := by
-  rw [topologicalKrullDimAt_eq_height_add_trdeg k,
+  rw [localTopologicalKrullDim_eq_height_add_trdeg k,
     IsLocalization.AtPrime.ringKrullDim_eq_height q (Localization.AtPrime q), WithBot.coe_add]
 
 /-- The spectrum of a domain of finite type over a field has the same dimension `dim A` at every
 point. -/
-theorem topologicalKrullDimAt_eq_ringKrullDim [IsDomain A] [Algebra.FiniteType k A]
-    (q : PrimeSpectrum A) : topologicalKrullDimAt (PrimeSpectrum A) q = ringKrullDim A := by
-  rw [topologicalKrullDimAt_eq k, height_add_coheight_eq k]
+theorem localTopologicalKrullDim_eq_ringKrullDim [IsDomain A] [Algebra.FiniteType k A]
+    (q : PrimeSpectrum A) : localTopologicalKrullDim (PrimeSpectrum A) q = ringKrullDim A := by
+  rw [localTopologicalKrullDim_eq k, height_add_coheight_eq k]
 
 end Algebra.FiniteType

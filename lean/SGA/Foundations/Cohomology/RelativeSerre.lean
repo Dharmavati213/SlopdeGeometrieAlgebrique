@@ -16,15 +16,15 @@ Let `S` be a locally noetherian scheme, `σ` a finite type numbered by `e : Fin 
 `F` a coherent module on `ℙ(σ; S) ≅ ℙʳ_S` (the projective space of `SGA.Foundations.Projective`,
 with its twisting sheaf `𝒪(1)`).
 
-* `ProjectiveSpace.affineChart e hW : Proj Γ(W)[x₀, …, x_r] ⟶ ℙ(σ; S)`: the chart over an affine
-  open `W ⊆ S`, an open immersion with image `ℙ(σ; W)` (`opensRange_affineChart`) under which the
-  standard opens and the twisting sheaves correspond (`affineChart_preimage_basicOpen`,
+* `IndexedProjectiveSpace.affineChart e hW : Proj Γ(W)[x₀, …, x_r] ⟶ ℙ(σ; S)`: the chart over an
+  affine open `W ⊆ S`, an open immersion with image `ℙ(σ; W)` (`opensRange_affineChart`) under which
+  the standard opens and the twisting sheaves correspond (`affineChart_preimage_basicOpen`,
   `affineChart_cocycle`, using `CohomologyAux.proj_map_appLE_fracSection`).
-* `ProjectiveSpace.exists_twist_H'_preimage_subsingleton`: `Hᵖ(ℙ(σ; W), F(n)) = 0` for `p > 0` and
-  `n ≫ 0` (Serre's vanishing theorem on `Proj Γ(W)[xᵢ]`, transported along the chart by Čech
-  complexes).
-* `ProjectiveSpace.exists_twist_H'_preimage_cechOpen_subsingleton`: the same, uniformly over the
-  finite intersections of a finite affine family of opens of `S`; this is the vanishing of
+* `IndexedProjectiveSpace.exists_twist_H'_preimage_subsingleton`: `Hᵖ(ℙ(σ; W), F(n)) = 0` for
+  `p > 0` and `n ≫ 0` (Serre's vanishing theorem on `Proj Γ(W)[xᵢ]`, transported along the chart by
+  Čech complexes).
+* `IndexedProjectiveSpace.exists_twist_H'_preimage_cechOpen_subsingleton`: the same, uniformly over
+  the finite intersections of a finite affine family of opens of `S`; this is the vanishing of
   `Rᵖ π_* F(n)` for `n ≫ 0` (EGA III 2.2.1 (ii), relative form).
 -/
 
@@ -77,41 +77,41 @@ lemma appLE_of_eq {X Y : Scheme.{u}} {f f' : X ⟶ Y} (h : f = f') (U : Y.Opens)
 
 end CohomologyAux
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 variable {S : Scheme.{u}} {r : ℕ} {σ : Type u} (e : Fin (r + 1) ≃ σ) {W : S.Opens}
   (hW : IsAffineOpen W)
 
 /-- The chart `Proj Γ(W)[x₀, …, x_r] ≅ ℙ(σ; W) ⊆ ℙ(σ; S)` over an affine open `W` of `S`, for a
 numbering `e : Fin (r + 1) ≃ σ` of the variables. -/
-noncomputable def ProjectiveSpace.affineChart :
+noncomputable def IndexedProjectiveSpace.affineChart :
     Proj (grading (Fin (r + 1)) Γ(S, W)) ⟶ ℙ(σ; S) :=
   (projRenameIso (R := Γ(S, W)) e).hom ≫ (isoProj σ Γ(S, W)).hom ≫ map S hW.fromSpec
 
-instance : IsOpenImmersion (ProjectiveSpace.affineChart e hW) := by
+instance : IsOpenImmersion (IndexedProjectiveSpace.affineChart e hW) := by
   have : IsOpenImmersion (map (σ := σ) S hW.fromSpec) :=
     MorphismProperty.of_isPullback (P := @IsOpenImmersion) (isPullback_map hW.fromSpec).flip
       inferInstance
-  unfold ProjectiveSpace.affineChart
+  unfold IndexedProjectiveSpace.affineChart
   infer_instance
 
-lemma ProjectiveSpace.affineChart_preimage_basicOpen (k : Fin (r + 1)) :
-    ProjectiveSpace.affineChart e hW ⁻¹ᵁ basicOpen S (e k) =
+lemma IndexedProjectiveSpace.affineChart_preimage_basicOpen (k : Fin (r + 1)) :
+    IndexedProjectiveSpace.affineChart e hW ⁻¹ᵁ basicOpen S (e k) =
       Proj.basicOpen (grading (Fin (r + 1)) Γ(S, W)) (X k) := by
-  rw [ProjectiveSpace.affineChart, Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage,
+  rw [IndexedProjectiveSpace.affineChart, Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage,
     map_preimage_basicOpen, isoProj_hom_preimage_basicOpen]
   change Proj.map _ _ ⁻¹ᵁ _ = _
   rw [Proj.map_preimage_basicOpen]
   congr 1
   simp
 
-lemma ProjectiveSpace.affineChart_toProj :
-    ProjectiveSpace.affineChart e hW ≫ toProj σ S =
+lemma IndexedProjectiveSpace.affineChart_toProj :
+    IndexedProjectiveSpace.affineChart e hW ≫ toProj σ S =
       (projRenameIso (R := Γ(S, W)) e).hom ≫ projToProjInt σ Γ(S, W) := by
-  simp [ProjectiveSpace.affineChart]
+  simp [IndexedProjectiveSpace.affineChart]
 
-lemma ProjectiveSpace.opensRange_affineChart :
-    (ProjectiveSpace.affineChart e hW).opensRange = (ℙ(σ; S) ↘ S) ⁻¹ᵁ W := by
+lemma IndexedProjectiveSpace.opensRange_affineChart :
+    (IndexedProjectiveSpace.affineChart e hW).opensRange = (ℙ(σ; S) ↘ S) ⁻¹ᵁ W := by
   have : IsOpenImmersion (map (σ := σ) S hW.fromSpec) :=
     MorphismProperty.of_isPullback (P := @IsOpenImmersion) (isPullback_map hW.fromSpec).flip
       inferInstance
@@ -131,14 +131,14 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {S : Scheme.{u}} {r : ℕ} {σ : Type u} (e : Fin (r + 1) ≃ σ) {W : S.Opens}
   (hW : IsAffineOpen W)
 
-lemma ProjectiveSpace.affineChart_cocycle (i j : Fin (r + 1))
+lemma IndexedProjectiveSpace.affineChart_cocycle (i j : Fin (r + 1))
     (h : Proj.basicOpen (homogeneousSubmodule (Fin (r + 1)) Γ(S, W)) (X i) ⊓
         Proj.basicOpen (homogeneousSubmodule (Fin (r + 1)) Γ(S, W)) (X j) ≤
       ((twistingSheaf σ S).pullback (affineChart e hW)).U (e i) ⊓
@@ -167,7 +167,7 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -181,7 +181,7 @@ lemma CohomologyAux.exists_equiv_fin_succ (σ : Type*) [Finite σ] [Nonempty σ]
 /-- **Relative Serre vanishing over an affine open** (EGA III 2.2.1 (ii) over `W`): for `F`
 coherent on `ℙ(σ; S)` (`S` locally noetherian, `σ` numbered by `e : Fin (r + 1) ≃ σ`) and
 `W ⊆ S` affine, `Hᵖ(ℙ(σ; W), F(n)) = 0` for `p > 0` and `n ≫ 0`. -/
-theorem ProjectiveSpace.exists_twist_H'_preimage_subsingleton [IsLocallyNoetherian S]
+theorem IndexedProjectiveSpace.exists_twist_H'_preimage_subsingleton [IsLocallyNoetherian S]
     [Finite σ] [Nonempty σ] (F : ℙ(σ; S).Modules) [hF : F.IsCoherent] {W : S.Opens}
     (hW : IsAffineOpen W) :
     ∃ n₀ : ℤ, ∀ n ≥ n₀, ∀ q : ℕ, Subsingleton
@@ -270,8 +270,9 @@ lemma CohomologyAux.cechOpen_eq_iInf_image {T : Type*} [TopologicalSpace T] {ι 
 noetherian, `V₁, …, V_N` affine opens of `S` all of whose finite intersections are affine, and `F`
 coherent on `ℙʳ_S`. Then there is `n₀` with `Hᵖ(ℙʳ_{V_x}, F(n)) = 0` for all `p > 0`, `n ≥ n₀` and
 all finite intersections `V_x` of the `Vᵢ`; i.e. `Rᵖ π_* F(n) = 0` over `⋃ Vᵢ`. -/
-theorem ProjectiveSpace.exists_twist_H'_preimage_cechOpen_subsingleton [IsLocallyNoetherian S]
-    [Finite σ] [Nonempty σ] (F : ℙ(σ; S).Modules) [F.IsCoherent] {N : ℕ} (V : Fin N → S.Opens)
+theorem IndexedProjectiveSpace.exists_twist_H'_preimage_cechOpen_subsingleton
+    [IsLocallyNoetherian S] [Finite σ] [Nonempty σ] (F : ℙ(σ; S).Modules) [F.IsCoherent] {N : ℕ}
+    (V : Fin N → S.Opens)
     (hV : ∀ {m : ℕ} (x : Fin (m + 1) → Fin N), IsAffineOpen (TopCat.Presheaf.cechOpen V x)) :
     ∃ n₀ : ℤ, ∀ n ≥ n₀, ∀ {m : ℕ} (x : Fin (m + 1) → Fin N) (q : ℕ), Subsingleton
       (((twistingSheaf σ S).twist F n).H' (q + 1)
@@ -283,7 +284,7 @@ theorem ProjectiveSpace.exists_twist_H'_preimage_cechOpen_subsingleton [IsLocall
           ((ℙ(σ; S) ↘ S) ⁻¹ᵁ TopCat.Presheaf.cechOpen V x)) := by
     by_cases hT : ∃ (m : ℕ) (x : Fin (m + 1) → Fin N), Finset.univ.image x = T
     · obtain ⟨m, x, hx⟩ := hT
-      obtain ⟨n₀, hn₀⟩ := ProjectiveSpace.exists_twist_H'_preimage_subsingleton F (hV x)
+      obtain ⟨n₀, hn₀⟩ := IndexedProjectiveSpace.exists_twist_H'_preimage_subsingleton F (hV x)
       refine ⟨n₀.toNat, fun y hy n hn q ↦ ?_⟩
       have e : TopCat.Presheaf.cechOpen V y = TopCat.Presheaf.cechOpen V x := by
         rw [CohomologyAux.cechOpen_eq_iInf_image, CohomologyAux.cechOpen_eq_iInf_image, hx, hy]

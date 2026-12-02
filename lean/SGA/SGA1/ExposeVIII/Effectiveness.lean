@@ -1008,9 +1008,9 @@ theorem isEffective_of_isQuasiAffine_of_isAffine [IsAffine S] [IsAffine S'] [Fla
     (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp ⟨‹_›, ‹_›⟩
   have hP := isPushout_appTop_of_isPullback (IsPullback.of_hasPullback g g)
   have : QuasiCompact D.a := (quasiCompact_iff_compactSpace D.a).mpr inferInstance
-  have : IsQuasiAffineHom D.a := isQuasiAffineHom_of_isQuasiAffine D.a
-  have : IsQuasiAffineHom D.b := MorphismProperty.of_isPullback D.isPullback₁ ‹_›
-  have : D.X''.IsQuasiAffine := isQuasiAffine_of_isQuasiAffineHom D.b
+  have : IsQuasiAffineMorphism D.a := isQuasiAffineMorphism_of_isQuasiAffine D.a
+  have : IsQuasiAffineMorphism D.b := MorphismProperty.of_isPullback D.isPullback₁ ‹_›
+  have : D.X''.IsQuasiAffine := isQuasiAffine_of_isQuasiAffineMorphism D.b
   have hR₁ := isPushout_appTop_of_isPullback_of_flat D.isPullback₁
   have hR₂ := isPushout_appTop_of_isPullback_of_flat D.isPullback₂
   obtain ⟨r, hr₁, hr₂⟩ := D.refl (𝟙 D.X')
@@ -1271,7 +1271,7 @@ descent datum on `X'` relative to a faithfully flat quasi-compact `g` is effecti
 `S'` by an affine `S₁` covering it (`isEffective_of_isEffective_pullbackBase`) and applies
 `isEffective_of_isQuasiAffine_of_isAffine`. -/
 theorem isEffective_of_isQuasiAffineHom_of_isAffine [IsAffine S] [Surjective g] [Flat g]
-    [QuasiCompact g] [IsQuasiAffineHom D.a] : D.IsEffective := by
+    [QuasiCompact g] [IsQuasiAffineMorphism D.a] : D.IsEffective := by
   have : CompactSpace S' := QuasiCompact.compactSpace_of_compactSpace g
   obtain ⟨S₁, π, hπs, hπ, hS₁⟩ := S'.exists_hom_isAffine_of_isZariskiLocalAtSource @IsLocalIso
   have : Flat π := IsLocalIso.le_of_isZariskiLocalAtSource @Flat _ _ π hπ
@@ -1281,10 +1281,10 @@ theorem isEffective_of_isQuasiAffineHom_of_isAffine [IsAffine S] [Surjective g] 
   have : Surjective π := hπs
   refine D.isEffective_of_isEffective_pullbackBase π ?_
   have : IsAffine S₁ := hS₁
-  have : IsQuasiAffineHom (D.pullbackBase π).a :=
-    inferInstanceAs (IsQuasiAffineHom (pullback.snd D.a π))
+  have : IsQuasiAffineMorphism (D.pullbackBase π).a :=
+    inferInstanceAs (IsQuasiAffineMorphism (pullback.snd D.a π))
   have : (D.pullbackBase π).X'.IsQuasiAffine :=
-    isQuasiAffine_of_isQuasiAffineHom (D.pullbackBase π).a
+    isQuasiAffine_of_isQuasiAffineMorphism (D.pullbackBase π).a
   exact (D.pullbackBase π).isEffective_of_isQuasiAffine_of_isAffine
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1292,14 +1292,14 @@ set_option backward.isDefEq.respectTransparency false in
 quasi-affine over `S'` is effective. SGA deduces this from VIII.7.8; here VIII.7.3 reduces it to
 an affine base (`isEffective_of_isQuasiAffineHom_of_isAffine`). -/
 theorem isEffective_of_isQuasiAffineHom [Surjective g] [Flat g] [QuasiCompact g]
-    [IsQuasiAffineHom D.a] : D.IsEffective := by
+    [IsQuasiAffineMorphism D.a] : D.IsEffective := by
   refine (D.isEffective_iff_forall_isEffective_restrictBase (fun V : S.affineOpens ↦ V.1)
     (iSup_affineOpens_eq_top S)).mpr fun V ↦ ?_
   have : IsAffine V.1 := V.2
   have : Flat (g ∣_ V.1) := IsZariskiLocalAtTarget.restrict ‹_› _
   have : Surjective (g ∣_ V.1) := IsZariskiLocalAtTarget.restrict ‹_› _
   have : QuasiCompact (g ∣_ V.1) := IsZariskiLocalAtTarget.restrict ‹_› _
-  have : IsQuasiAffineHom (D.restrictBase V.1).a := IsZariskiLocalAtTarget.restrict ‹_› _
+  have : IsQuasiAffineMorphism (D.restrictBase V.1).a := IsZariskiLocalAtTarget.restrict ‹_› _
   exact (D.restrictBase V.1).isEffective_of_isQuasiAffineHom_of_isAffine
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1307,11 +1307,11 @@ set_option backward.isDefEq.respectTransparency false in
 quasi-affine over `S'` is effective, and the descended scheme is quasi-affine over `S`
 (VIII.5.9). -/
 theorem exists_isPullback_isQuasiAffineHom [Surjective g] [Flat g] [QuasiCompact g]
-    [IsQuasiAffineHom D.a] :
+    [IsQuasiAffineMorphism D.a] :
     ∃ (X : Scheme.{u}) (f : X ⟶ S) (h : D.X' ⟶ X),
-      IsPullback h D.a f g ∧ D.q₁ ≫ h = D.q₂ ≫ h ∧ IsQuasiAffineHom f := by
+      IsPullback h D.a f g ∧ D.q₁ ≫ h = D.q₂ ≫ h ∧ IsQuasiAffineMorphism f := by
   obtain ⟨X, f, h, hX, hq⟩ := D.isEffective_of_isQuasiAffineHom
-  exact ⟨X, f, h, hX, hq, of_isPullback_of_descendsAlong (P := @IsQuasiAffineHom)
+  exact ⟨X, f, h, hX, hq, of_isPullback_of_descendsAlong (P := @IsQuasiAffineMorphism)
     (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hX.flip ⟨⟨‹_›, ‹_›⟩, ‹_›⟩ ‹_›⟩
 
 section Saturation
@@ -1444,7 +1444,7 @@ theorem isEffective_of_forall_orbit_subset_isQuasiAffine [IsAffine S] [IsFinite 
     have : CompactSpace W := isCompact_iff_compactSpace.mp hWc
     have : (W : Scheme).IsQuasiAffine := .of_isImmersion (D.X'.homOfLE hWU)
     have : QuasiCompact (D.restrict hWs).a := (quasiCompact_iff_compactSpace _).mpr ‹_›
-    have : IsQuasiAffineHom (D.restrict hWs).a := isQuasiAffineHom_of_isQuasiAffine _
+    have : IsQuasiAffineMorphism (D.restrict hWs).a := isQuasiAffineMorphism_of_isQuasiAffine _
     exact ⟨W, hxW, hWs, (D.restrict hWs).isEffective_of_isQuasiAffineHom⟩
   choose W hxW hWs hWe using hW
   refine (D.isEffective_iff_forall_isEffective_restrict W hWs ?_).mpr hWe
@@ -1515,9 +1515,9 @@ is effective, and the descended `S`-scheme is quasi-projective over `S`. Proved 
 `effectiveOfQuasiProjectiveStatement`. -/
 def EffectiveOfQuasiProjectiveStatement : Prop :=
   ∀ ⦃S S' : Scheme.{u}⦄ (g : S' ⟶ S) [IsFinite g] [Flat g] [LocallyOfFinitePresentation g]
-    [Surjective g] (D : DescentDatum g), IsQuasiProjective D.a →
+    [Surjective g] (D : DescentDatum g), IsQuasiProjectiveMorphism D.a →
       ∃ (X : Scheme.{u}) (f : X ⟶ S) (h : D.X' ⟶ X),
-        IsPullback h D.a f g ∧ D.q₁ ≫ h = D.q₂ ≫ h ∧ IsQuasiProjective f
+        IsPullback h D.a f g ∧ D.q₁ ≫ h = D.q₂ ≫ h ∧ IsQuasiProjectiveMorphism f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- VIII.7.7, effectiveness: for `g : S' ⟶ S` finite, locally free and surjective, a descent
@@ -1528,7 +1528,7 @@ over which `X'` has an ample line bundle, and a finite subset of a scheme with a
 bundle is contained in an affine open subset (EGA II 4.5.4). The quasi-projectivity of the
 descended scheme is `effectiveOfQuasiProjectiveStatement`. -/
 theorem isEffective_of_isQuasiProjective [IsFinite g] [Flat g] [LocallyOfFinitePresentation g]
-    [Surjective g] (hD : IsQuasiProjective D.a) : D.IsEffective := by
+    [Surjective g] (hD : IsQuasiProjectiveMorphism D.a) : D.IsEffective := by
   rw [D.isEffective_iff_forall_exists_isAffineOpen_orbit_subset]
   intro x
   obtain ⟨L, hL⟩ := hD.exists_isRelativelyAmple
@@ -1569,7 +1569,7 @@ theorem effectiveOfQuasiProjectiveStatement :
   intro S S' g _ _ _ _ D hD
   obtain ⟨X, f, h, hpb, hq⟩ := D.isEffective_of_isQuasiProjective hD
   refine ⟨X, f, h, hpb, hq, ?_⟩
-  have : IsQuasiProjective D.a := hD
+  have : IsQuasiProjectiveMorphism D.a := hD
   have : IsFinite h := MorphismProperty.of_isPullback hpb.flip ‹IsFinite g›
   have : Flat h := MorphismProperty.of_isPullback hpb.flip ‹Flat g›
   have : LocallyOfFinitePresentation h := MorphismProperty.of_isPullback hpb.flip ‹_›
@@ -1582,10 +1582,10 @@ theorem effectiveOfQuasiProjectiveStatement :
     DescendsAlong.of_isPullback (P := @QuasiCompact) hpb.flip hg inferInstance
   have : QuasiSeparated f :=
     DescendsAlong.of_isPullback (P := @QuasiSeparated) hpb.flip hg inferInstance
-  have : IsQuasiProjective (h ≫ f) := by
+  have : IsQuasiProjectiveMorphism (h ≫ f) := by
     rw [hpb.w]
-    exact IsQuasiProjective.comp_isFinite D.a g
-  exact IsQuasiProjective.of_isFinite_comp h f
+    exact IsQuasiProjectiveMorphism.comp_isFinite D.a g
+  exact IsQuasiProjectiveMorphism.of_isFinite_comp h f
 
 section LineBundleDatum
 

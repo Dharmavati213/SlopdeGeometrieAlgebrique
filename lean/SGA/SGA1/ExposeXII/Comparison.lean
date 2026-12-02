@@ -460,10 +460,11 @@ universe u
 /-- XII.2.2 (statement), affine case: for a constructible subset `T` of `X = Spec A`, with
 `A` of finite type over `ℂ`, the closure of `T(ℂ)` in `X(ℂ)` is the set of `ℂ`-points of the
 Zariski closure of `T`. SGA deduces it from the analytic Nullstellensatz. (On the noetherian
-space `X`, locally constructible and constructible agree.) Proved in universe `0`, from Rückert's
-Nullstellensatz (`Points.closureComparisonStatement_zero`,
-`SGA.SGA1.ExposeXII.StatementCorollaries`); other universes are not derived. The scheme form is
-`SchemePoints.closureComparison`. -/
+space `X`, locally constructible and constructible agree.) Proved from Rückert's Nullstellensatz,
+in universe `0` (`Points.closureComparisonStatement_zero`,
+`SGA.SGA1.ExposeXII.StatementCorollaries`) and then in every universe
+(`Points.closureComparisonStatement`, `SGA.SGA1.ExposeXII.ClosureComparisonUniverse`). The scheme
+form is `SchemePoints.closureComparison`. -/
 def ClosureComparisonStatement : Prop :=
   ∀ (A : Type u) [CommRing A] [Algebra ℂ A] [Algebra.FiniteType ℂ A]
     (T : Set (PrimeSpectrum A)), IsConstructible T →

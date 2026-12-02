@@ -21,7 +21,7 @@ Let `R` be a commutative ring and `G ∈ R[xᵢ : i ∈ σ]` homogeneous. The hy
 * is a closed subscheme of `ℙ(σ; Spec R)` (`ProjHypersurface.embedding`,
   `ProjHypersurface.isClosedImmersion_embedding`, `ProjHypersurface.embedding_over`), hence
   proper for `σ` finite (`ProjHypersurface.isProper_toSpec`); more generally `Proj` of a
-  surjective graded homomorphism is a closed immersion (`Proj.isClosedImmersion_map`);
+  surjective graded homomorphism is a closed immersion (`Proj.isClosedImmersion_map'`);
 * is integral when `R[xᵢ] ⧸ (G)` is a domain with a nonzero element of positive degree
   (`Proj.isIntegral_of_isDomain`);
 * is flat over a Dedekind domain `R` when `R → R[xᵢ] ⧸ (G)` is injective and the quotient is a
@@ -36,7 +36,7 @@ Let `R` be a commutative ring and `G ∈ R[xᵢ : i ∈ σ]` homogeneous. The hy
 universe u
 
 open CategoryTheory Limits MvPolynomial HomogeneousLocalization AlgebraicGeometry
-  ProjectiveSpace
+  IndexedProjectiveSpace
 
 noncomputable section
 
@@ -73,7 +73,7 @@ variable {R R' A B : Type u} [CommRing R] [CommRing R'] [CommRing A] [CommRing B
 set_option backward.isDefEq.respectTransparency false in
 /-- **`Proj` of a surjective graded homomorphism is a closed immersion** (EGA II 2.9.2 (i)):
 over `D₊(s)` it is `Spec` of the surjection `A_(s) → B_(ψ s)`. -/
-theorem isClosedImmersion_map (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Surjective ψ)
+theorem isClosedImmersion_map' (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Surjective ψ)
     (hirr : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map ψ) :
     IsClosedImmersion (Proj.map ψ hirr) := by
   refine IsZariskiLocalAtTarget.of_openCover (Proj.affineOpenCover 𝒜).openCover fun i ↦ ?_
@@ -178,7 +178,7 @@ def embedding : projHypersurface G hG ⟶ ℙ(σ; Spec (.of R)) :=
   Proj.map (ideal G hG).quotientGradedRingHom (irrelevant_le_map G hG) ≫ (isoProj σ R).hom
 
 instance isClosedImmersion_embedding : IsClosedImmersion (embedding G hG) := by
-  have := Proj.isClosedImmersion_map _ Ideal.Quotient.mk_surjective (irrelevant_le_map G hG)
+  have := Proj.isClosedImmersion_map' _ Ideal.Quotient.mk_surjective (irrelevant_le_map G hG)
   rw [embedding]
   infer_instance
 

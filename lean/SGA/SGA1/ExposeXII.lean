@@ -105,6 +105,28 @@ import SGA.SGA1.ExposeXII.RiemannHigherSmooth
 import SGA.SGA1.ExposeXII.RiemannHigherTransport
 import SGA.SGA1.ExposeXII.RiemannReductionNoether
 import SGA.SGA1.ExposeXII.RiemannReductionProduct
+import SGA.SGA1.ExposeXII.LocalRingsExcellent
+import SGA.SGA1.ExposeXII.LocalRingsSerre
+import SGA.SGA1.ExposeXII.LocalRingsScheme
+import SGA.SGA1.ExposeXII.ClosureComparisonUniverse
+import SGA.SGA1.ExposeXII.MorphismComparisonFibres
+import SGA.SGA1.ExposeXII.GAGAAffineSpace
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceChart
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceCohomology
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceModel
+import SGA.SGA1.ExposeXII.GAGAClosedImmersion
+import SGA.SGA1.ExposeXII.GAGAClosedImmersionStalk
+import SGA.SGA1.ExposeXII.GAGAHom
+import SGA.SGA1.ExposeXII.GAGAHomProjective
+import SGA.SGA1.ExposeXII.GAGAProjectiveChart
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartAlgebra
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartData
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartSections
+import SGA.SGA1.ExposeXII.GAGAProjectiveSpaceProof
+import SGA.SGA1.ExposeXII.GAGAProjectiveTwist
+import SGA.SGA1.ExposeXII.GAGARegularAffine
+import SGA.SGA1.ExposeXII.GAGASerre
+import SGA.SGA1.ExposeXII.GAGAValues
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -133,7 +155,7 @@ is glued from the affine charts:
   reduction of `X^an`. SGA's universal property of `X^an` is proved only for affine `X`, tested
   on local models, and the uniqueness of `f^an` is not proved;
 * §§2–3 (`Comparison`, `SchemePoints`, `Separated`, `Etale`, `SimpleRoot`,
-  `JacobsonConstructible`, `ProperMapLocal`, `Smooth`, `ProjectiveSpace`, `Proper`,
+  `JacobsonConstructible`, `ProperMapLocal`, `Smooth`, `IndexedProjectiveSpace`, `Proper`,
   `AnalyticAffine`, `HenselianQuotient`, `LocalRings`, `Nullstellensatz`, `ClosureComparison`,
   `Connected` with `RootLocus`, `PrimitiveElement`, `EntirePolynomial`, `PolynomialLines`,
   `RootFunctions`): the comparison statements that concern points and topology: surjectivity,
@@ -144,15 +166,24 @@ is glued from the affine charts:
   `ℙⁿ(K)` and Chow's lemma); the local rings of `X^an` (affine `X`): noetherian henselian with
   residue field `K`, the same jets and completions as those of `X`, the same dimension, regular
   together, normality and reducedness descending (XII.2.1); XII.2.2 and XII.2.3 (Rückert's
-  Nullstellensatz; XII.2.2 is `SchemePoints.closureComparison`, and for affine `X` with `A : Type`
-  `Points.closureComparisonStatement_zero`), XII.2.4 (connectedness, via Noether normalization,
-  removable singularities and Liouville, without GAGA) and XII.2.6 (`π₀`);
+  Nullstellensatz; XII.2.2 is `SchemePoints.closureComparison`, and for affine `X`
+  `Points.closureComparisonStatement_zero`, `A : Type`, and `Points.closureComparisonStatement`,
+  every universe, in `ClosureComparisonUniverse`), XII.2.4 (connectedness, via Noether
+  normalization, removable singularities and Liouville, without GAGA) and XII.2.6 (`π₀`);
+* XII.2.1 with the Stacks library (`LocalRingsExcellent`, `LocalRingsSerre`, `LocalRingsScheme`):
+  `𝒪_{X,φ(x)}` is excellent, so (ii)–(vii) (Cohen–Macaulay, `(Sₙ)`, regular, `(Rₙ)`, normal,
+  reduced) hold for `𝒪_{X,φ(x)}` iff for `𝒪_{X^an,x}`, for affine and for separated `X`; for `X`
+  separated, (iv), (vi), (vii), (viii) for `X` and `X^an` as a whole, the properties of `X^an`
+  being stated on its local rings (`AnalyticGluing.isNormal_iff_forall_stalk_analyticSpace`, …);
 * §3 for `f^an` (`MorphismComparison`, `MorphismComparisonScheme`, `MorphismComparisonGlobal`,
   `MorphismComparisonSmooth`, `MorphismComparisonPoints`, `MorphismComparisonIso`,
-  `MorphismComparisonOpenImmersion`), for `X`, `Y` separated: XII.3.1 (i), (ii) (flat,
-  unramified), (iii) (étale, with "`f^an` étale" read as flat and unramified at every point, not
-  shown to be a local isomorphism; `AnalyticGluing.etale_iff_forall_analyticMap`) and (iv)
-  (smooth, with "`f^an` smooth" read as flat with regular fibres), also for affine `X`, `Y`;
+  `MorphismComparisonOpenImmersion`, `MorphismComparisonFibres`), for `X`, `Y` separated:
+  XII.3.1 (i), (ii) (flat, unramified), (iii) (étale, with "`f^an` étale" read as flat and
+  unramified at every point, not shown to be a local isomorphism;
+  `AnalyticGluing.etale_iff_forall_analyticMap`) and (iv) (smooth, with "`f^an` smooth" read as
+  flat with regular fibres), also for affine `X`, `Y`; (v), (vi) for the local rings of the
+  fibres only (`AnalyticGluing.flat_and_forall_isReduced_fibre_iff_forall_analyticMap`,
+  `AnalyticGluing.flat_and_forall_isIntegrallyClosed_fibre_iff_forall_analyticMap`);
   XII.3.1 (ix) and (xi), the converse implications for `f` quasi-compact
   (`isIso_iff_isIso_analyticMap`, `isOpenImmersion_iff_isOpenImmersion_analyticMap`); the direct
   implications of XII.3.1 (vii) and of XII.3.2 (v) (topological part) and (vi) (`f^an` proper
@@ -207,13 +238,22 @@ contractibility of `X(ℂ)` for singular `X` of dimension `≥ 2` (`LocallyContr
 needed for XII.5.2); the proofs of XII.4.3–XII.4.6 (they need, among others, Theorem B on
 polydiscs, Oka's coherence theorem and Cartan–Serre finiteness; the first two are stated in
 `SGA.Foundations.Analytic`); XII.4.1–XII.4.2 (not stated: no `Rᵖf_*` on both sides); XII.3.1
-(iii) with "`f^an` étale" meaning a local isomorphism; XII.3.1 (v), (vi), (viii), (x) and the
-converse of (vii) for `f^an`; XII.3.2 (iii), (iv) and the converses of (v), (vi) for `f^an`;
-`(X^an)_red` at sheaf level for non-affine `X`; XII.2.2 for affine `X` in universes other than `0`
-(`Points.ClosureComparisonStatement`; the scheme form is proved). Not formalized: `X^an` for
+(iii) with "`f^an` étale" meaning a local isomorphism; XII.3.1 (v), (vi) in SGA's form (they need
+EGA IV 12.1.6 for `f` not proper), (viii), (x) and the converse of (vii) for `f^an`; XII.3.2
+(iii), (iv) and the converses of (v), (vi) for `f^an`; `(X^an)_red` at sheaf level for non-affine
+`X`; XII.2.1 (ii), (iii), (v) for `X` and `X^an` as a whole. Not formalized: `X^an` for
 non-separated `X`; the universal property of `X^an` for non-affine `X` and the uniqueness of
 `f^an`; XII.1.2 for analytic spaces (fibre products are compared on points only, `SchemeLimits`);
 XII.1.3.1 (`F ↦ F^an` exact, faithful, conservative; only the functor
 `AnalyticGluing.analytification` is defined); XII.2.5 and XII.5.3–XII.5.5 (normal analytic
 spaces). `lean/SGA/Foundations/README.md` lists what each out-of-scope item still needs.
+
+GAGA (§4) for `X` H-projective, by Serre's route (`GAGASerre` and the `GAGA*` files it imports;
+`SGA.Foundations.Analytic.CechLaurent*`, `ModulesBaseChange*`, `ModulesHomAnalytification*`):
+XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
+(`projectiveSpaceTwistComparisonStatement`) and the acyclicity of `F^an` on the standard charts
+(`projectiveSpaceAnalyticLerayStatement`); the full faithfulness in XII.4.4
+(`bijective_analytification_map_of_isHProjective`); `F^an` of finite presentation for separated
+`X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`). Still statements: XII.4.3
+for proper non-projective `X`, the essential surjectivity in XII.4.4, XII.4.5, XII.4.6.
 -/

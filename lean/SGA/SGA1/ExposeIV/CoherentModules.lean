@@ -34,15 +34,15 @@ namespace SGA.SGA1.ExposeIV
 
 variable {X Y : Scheme.{u}}
 
-lemma _root_.AlgebraicGeometry.IsAffineOpen.fromSpec_mem {V : X.Opens} (hV : IsAffineOpen V)
+lemma _root_.AlgebraicGeometry.IsAffineOpen.fromSpec_mem' {V : X.Opens} (hV : IsAffineOpen V)
     (P : PrimeSpectrum Γ(X, V)) : hV.fromSpec P ∈ V := by
   rw [← SetLike.mem_coe, ← hV.range_fromSpec]
   exact ⟨P, rfl⟩
 
-lemma _root_.AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec {V : X.Opens}
+lemma _root_.AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec' {V : X.Opens}
     (hV : IsAffineOpen V) (P : PrimeSpectrum Γ(X, V)) :
-    hV.primeIdealOf ⟨hV.fromSpec P, hV.fromSpec_mem P⟩ = P :=
-  hV.fromSpec.isOpenEmbedding.injective (hV.fromSpec_primeIdealOf ⟨_, hV.fromSpec_mem P⟩)
+    hV.primeIdealOf ⟨hV.fromSpec P, hV.fromSpec_mem' P⟩ = P :=
+  hV.fromSpec.isOpenEmbedding.injective (hV.fromSpec_primeIdealOf ⟨_, hV.fromSpec_mem' P⟩)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- For `F = 𝒪_X`, flatness of `F` over `Y` at `x` is flatness of the stalk map of `f` at `x`. -/
@@ -81,8 +81,8 @@ theorem isOpen_setOf_flatAt (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFini
   refine ⟨hV.fromSpec '' O, ?_, hV.fromSpec.isOpenEmbedding.isOpenMap _ hO,
     ⟨_, (key x hxV).1 hx, hV.fromSpec_primeIdealOf ⟨x, hxV⟩⟩⟩
   rintro _ ⟨P, hP, rfl⟩
-  refine (key _ (hV.fromSpec_mem P)).2 ?_
-  rw [hV.primeIdealOf_fromSpec]
+  refine (key _ (hV.fromSpec_mem' P)).2 ?_
+  rw [hV.primeIdealOf_fromSpec']
   exact hP
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -110,8 +110,8 @@ theorem isOpenMap_of_flatAt (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFini
   -- the localizations of `Γ(F, V)` are flat over `Γ(Y, U)`
   have hloc (P : PrimeSpectrum Γ(X, V)) :
       Module.Flat Γ(Y, U) (LocalizedModule P.asIdeal.primeCompl Γ(F, V)) := by
-    have := (flatAt_iff f F hU hV hVU ⟨_, hV.fromSpec_mem P⟩).1 (hflat _)
-    rwa [hV.primeIdealOf_fromSpec] at this
+    have := (flatAt_iff f F hU hV hVU ⟨_, hV.fromSpec_mem' P⟩).1 (hflat _)
+    rwa [hV.primeIdealOf_fromSpec'] at this
   have hflatM : Module.Flat Γ(Y, U) Γ(F, V) :=
     Module.flat_of_isLocalized_maximal Γ(X, V) Γ(F, V)
       (fun P _ ↦ LocalizedModule P.primeCompl Γ(F, V))
@@ -120,8 +120,8 @@ theorem isOpenMap_of_flatAt (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFini
   have hsuppM : Module.support Γ(X, V) Γ(F, V) = Set.univ := by
     refine Set.eq_univ_of_forall fun P ↦ ?_
     rw [Module.mem_support_iff]
-    have e := F.stalkLinearEquiv hV ⟨_, hV.fromSpec_mem P⟩
-    rw [hV.primeIdealOf_fromSpec] at e
+    have e := F.stalkLinearEquiv hV ⟨_, hV.fromSpec_mem' P⟩
+    rw [hV.primeIdealOf_fromSpec'] at e
     have := hsupp (hV.fromSpec P)
     exact e.toEquiv.symm.nontrivial
   have hopen := isOpenMap_comap_of_flat (A := Γ(Y, U)) (B := Γ(X, V)) (M := Γ(F, V)) hsuppM

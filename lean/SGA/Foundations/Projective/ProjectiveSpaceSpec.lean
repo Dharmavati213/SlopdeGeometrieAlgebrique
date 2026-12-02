@@ -18,13 +18,14 @@ cartesian. This is checked on the standard affine charts `D₊(xᵢ)`, using tha
 
 ## Main results
 
-- `AlgebraicGeometry.ProjectiveSpace.isPullback_proj`: the cartesian square.
-- `AlgebraicGeometry.ProjectiveSpace.isoProj`: `Proj R[σ] ≅ ℙ(σ; Spec R)`, compatible with the
-  projections to `Spec R` and to `Proj ℤ[σ]`, and with the standard open subsets `D₊(xᵢ)`.
-- `AlgebraicGeometry.ProjectiveSpace.projFinIso`: `Proj k[x₀, …, x_r] ≅ ℙ(Fin (r + 1); Spec k)`
-  (index type lifted to the universe of `k`), relating the projective space of SGA 1 XI.
-- `AlgebraicGeometry.ProjectiveSpace.basicOpenIsoAffineSpace`, `ProjectiveSpace.affineSpaceι`:
-  `D₊(xᵢ) ≅ 𝔸(σ ∖ {i}; S)` for any base `S` (EGA II 2.3.1).
+- `AlgebraicGeometry.IndexedProjectiveSpace.isPullback_proj`: the cartesian square.
+- `AlgebraicGeometry.IndexedProjectiveSpace.isoProj`: `Proj R[σ] ≅ ℙ(σ; Spec R)`, compatible with
+  the projections to `Spec R` and to `Proj ℤ[σ]`, and with the standard open subsets `D₊(xᵢ)`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.projFinIso`:
+  `Proj k[x₀, …, x_r] ≅ ℙ(Fin (r + 1); Spec k)` (index type lifted to the universe of `k`), relating
+  the projective space of SGA 1 XI.
+- `AlgebraicGeometry.IndexedProjectiveSpace.basicOpenIsoAffineSpace`,
+  `IndexedProjectiveSpace.affineSpaceι`: `D₊(xᵢ) ≅ 𝔸(σ ∖ {i}; S)` for any base `S` (EGA II 2.3.1).
 
 Since `grading σ R` is by definition `MvPolynomial.homogeneousSubmodule σ R` with the grading
 `MvPolynomial.gradedAlgebra`, `Proj (grading σ R)` is definitionally the scheme
@@ -36,7 +37,7 @@ universe u
 
 open CategoryTheory Limits MvPolynomial HomogeneousLocalization
 
-namespace AlgebraicGeometry.ProjectiveSpace
+namespace AlgebraicGeometry.IndexedProjectiveSpace
 
 section irrelevant
 
@@ -259,4 +260,4 @@ lemma opensRange_affineSpaceι (i : σ) : (affineSpaceι S i).opensRange = basic
 
 end affineSpace
 
-end AlgebraicGeometry.ProjectiveSpace
+end AlgebraicGeometry.IndexedProjectiveSpace

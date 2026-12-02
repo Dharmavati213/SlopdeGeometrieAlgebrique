@@ -45,7 +45,7 @@ closed residue field lies in `R` (`IsAdicComplete.mem_range_algebraMap_of_aeval_
 universe u
 
 open CategoryTheory Limits MvPolynomial HomogeneousLocalization AlgebraicGeometry
-  ProjectiveSpace TensorProduct
+  IndexedProjectiveSpace TensorProduct
 
 noncomputable section
 
@@ -130,7 +130,7 @@ lemma isReduced_quotient_map_of_isPrime {L K : Type u} [Field L] [PerfectField L
   have : Algebra.IsGeometricallyReduced L (MvPolynomial σ L ⧸ (ideal F' hF').toIdeal) :=
     .of_perfectField L _
   have : _root_.IsReduced (K ⊗[L] (MvPolynomial σ L ⧸ (ideal F' hF').toIdeal)) :=
-    Algebra.IsGeometricallyReduced.isReduced_tensorProduct K
+    Algebra.IsGeometricallyReduced.isReduced_tensorProduct' K
   exact isReduced_of_injective (baseChangeEquiv K F' hF').symm.toRingHom
     (baseChangeEquiv K F' hF').symm.injective
 
@@ -240,7 +240,7 @@ theorem injective_algebraMap_chart [IsLocalRing R] [UniqueFactorizationMonoid R]
   have hs : chartElem G hG i₀ ≠ 0 := mk_X_ne_zero φ hG hX
   intro r r' h
   have h' := congrArg HomogeneousLocalization.val h
-  rw [HomogeneousLocalization.val_algebraMap, HomogeneousLocalization.val_algebraMap,
+  rw [HomogeneousLocalization.val_algebraMap', HomogeneousLocalization.val_algebraMap',
     IsScalarTower.algebraMap_apply R (MvPolynomial σ R ⧸ (ideal G hG).toIdeal),
     IsScalarTower.algebraMap_apply R (MvPolynomial σ R ⧸ (ideal G hG).toIdeal)
       (Localization.Away (chartElem G hG i₀)) r'] at h'

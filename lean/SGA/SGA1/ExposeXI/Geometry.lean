@@ -129,7 +129,7 @@ theorem IsSimplyConnected.hasFiniteFundamentalGroup {X : Scheme.{u}} (h : IsSimp
 
 end FundamentalGroup
 
-section ProjectiveSpace
+section IndexedProjectiveSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -144,7 +144,7 @@ generic line through a point (`ProjectiveSpace.isSimplyConnected_projectiveSpace
 def ProjectiveSpaceSimplyConnectedStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (r : ℕ), IsSimplyConnected (projectiveSpace k r)
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 section Point
 
@@ -305,7 +305,10 @@ key step of SGA's proof that `π₁(A) = lim_n K_n` (the Tate module), where `K_
 (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`), with its `ℓ`-primary clause proved for
 every prime `ℓ ≠ char k` (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`). In characteristic
 `p > 0` it is equivalent to its `p`-primary clause
-(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`), which is open. -/
+(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`). Both are proved in every
+characteristic in `MulNIsogeny` (`abelianVarietyFundamentalGroupStatement`,
+`abelianVarietyPrimaryComponentStatement`), `n_A` being an isogeny by Axiom's Stacks Project in
+Lean (`mulNIsogenyStatement`). -/
 def SerreLangStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [GrpObj A]
     [IsProper A.hom] [Smooth A.hom] [ConnectedSpace A.left] ⦃Y : Scheme.{u}⦄ (f : Y ⟶ A.left)

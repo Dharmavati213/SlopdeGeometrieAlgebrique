@@ -30,7 +30,7 @@ noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology Set MvPolynomial
 open HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpace
+open AlgebraicGeometry.IndexedProjectiveSpace
 
 namespace SGA.SGA1.ExposeXII
 
@@ -313,7 +313,7 @@ is proper (`ℙ(σ; Y) = ℙ(σ; K) ×_K Y` and `ℙ(σ; K)(K)` is compact). -/
 theorem isProperMap_map_projectiveSpace [Finite σ] [ProperSpace K] (Y : Scheme.{u})
     [Y.Over (Spec (.of K))] [ℙ(σ; Y).Over (Spec (.of K))] [(ℙ(σ; Y) ↘ Y).IsOver (Spec (.of K))] :
     IsProperMap (SchemePoints.map (K := K) (ℙ(σ; Y) ↘ Y)) := by
-  have : (ProjectiveSpace.map (Spec (.of K)) (Y ↘ Spec (.of K)) :
+  have : (IndexedProjectiveSpace.map (Spec (.of K)) (Y ↘ Spec (.of K)) :
       ℙ(σ; Y) ⟶ ℙ(σ; Spec (.of K))).IsOver (Spec (.of K)) := ⟨by
     rw [map_over, comp_over]⟩
   exact SchemePoints.isProperMap_map_of_isPullback _ _ (isPullback_map (Y ↘ Spec (.of K)))

@@ -216,13 +216,13 @@ variable {X Y : Scheme.{u}} (p : Y ⟶ X) [IsAffineHom p]
 an affine open. -/
 def pushforwardDifferentialsEquiv {U : X.Opens} (hU : IsAffineOpen U) :
     letI := (p.appLE U (p ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-    Γ((Scheme.Modules.pushforward p).obj p.relativeDifferentials, U) ≃ₗ[Γ(X, U)]
+    Γ((Scheme.Modules.pushforward p).obj p.kaehlerDifferentials, U) ≃ₗ[Γ(X, U)]
       Ω[Γ(Y, p ⁻¹ᵁ U)⁄Γ(X, U)] :=
   letI := (p.appLE U (p ⁻¹ᵁ U) le_rfl).hom.toAlgebra
   { (p.relativeDifferentialsAppEquiv (hU.preimage p) hU le_rfl).toAddEquiv with
     map_smul' r x := by
       let e := p.relativeDifferentialsAppEquiv (hU.preimage p) hU le_rfl
-      have h1 := e.map_smul (p.app U r) (show Γ(p.relativeDifferentials, p ⁻¹ᵁ U) from x)
+      have h1 := e.map_smul (p.app U r) (show Γ(p.kaehlerDifferentials, p ⁻¹ᵁ U) from x)
       refine h1.trans ?_
       rw [Scheme.Hom.app_eq_appLE]
       exact algebraMap_smul (A := Γ(Y, p ⁻¹ᵁ U)) r (show Ω[Γ(Y, p ⁻¹ᵁ U)⁄Γ(X, U)] from e x) }
@@ -260,7 +260,7 @@ vanishes by the uniqueness half of the existence theorem. -/
 theorem etale_relativeSpecHom_of_reduction : Etale algB.relativeSpecHom := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let p := algB.relativeSpecHom
-  let Q := (Scheme.Modules.pushforward p).obj p.relativeDifferentials
+  let Q := (Scheme.Modules.pushforward p).obj p.kaehlerDifferentials
   have hQq : Q.IsQuasicoherent := isQuasicoherent_pushforward p _
   -- the algebra isomorphism `Γ(p⁻¹ U) ≅ Γ(B, U)`
   have hfin : ∀ U : X.AffineZariskiSite,

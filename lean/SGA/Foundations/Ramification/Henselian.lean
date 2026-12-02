@@ -102,7 +102,7 @@ theorem inertia_eq_top_of_isSepClosed [IsDomain A] [Module.Flat A B]
     [P.LiesOver (maximalIdeal A)] :
     P.inertia G = ⊤ := by
   have : IsSepClosed (maximalIdeal A).ResidueField :=
-    IsSepClosed.of_ringEquiv (IsLocalRing.residueFieldEquivResidueFieldMaximalIdeal A)
+    IsSepClosed.of_ringEquiv' (IsLocalRing.residueFieldEquivResidueFieldMaximalIdeal A)
   let := Localization.AtPrime.algebraOfLiesOver (maximalIdeal A) P
   have h := card_stabilizer_eq_card_inertia_mul_finSepDegree (G := G) (maximalIdeal A) P
   rw [stabilizer_eq_top_of_henselian (A := A) P, IsPurelyInseparable.finSepDegree_eq_one, mul_one,

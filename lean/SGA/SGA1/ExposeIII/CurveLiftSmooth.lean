@@ -13,8 +13,9 @@ import Mathlib.RingTheory.RingHom.Smooth
 # SGA 1, Exposé III, 7.4: smoothness of a flat proper lift with smooth closed fibre
 
 Let `A` be a local ring and `f : Y ⟶ Spec A` flat, proper and of finite presentation, whose closed
-fibre `Y₀ = Y ×_A A / 𝔪` is smooth of relative dimension `n` over the field `A / 𝔪`. Then `f` is
-smooth of relative dimension `n` (`CurveLift.smoothOfRelativeDimension_of_isPullback`). This is the
+fibre `Y₀ = Y ×_A A / 𝔪` is smooth (of relative dimension `n`) over the field `A / 𝔪`. Then `f` is
+smooth (of relative dimension `n`): `CurveLift.smooth_of_isPullback`,
+`CurveLift.smoothOfRelativeDimension_of_isPullback`. This is the
 last step of the proof of SGA 1 III.7.4 in this formalization: the algebraization `Y` of the formal
 lifts is only known to be flat and proper with closed fibre `X₀` (SGA 1 III.7.2 states that the
 algebraization of a smooth formal scheme is smooth, which is the same argument).
@@ -250,8 +251,8 @@ theorem fiberDimAt_eq_of_isPullback (f : Y ⟶ Spec R) (ψ : R ⟶ R₀) (hψ : 
   let e : Y₀ ≃ₜ (f ⁻¹' {f (j y)}) :=
     j.isClosedEmbedding.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hr)
   have he : e y = ⟨j y, rfl⟩ := rfl
-  rw [Scheme.Hom.fiberDimAt_eq, ← he, e.topologicalKrullDimAt_eq]
-  exact topologicalKrullDimAt_eq_of_smoothOfRelativeDimension (isField_of_isMaximal ψ hψ hmax)
+  rw [Scheme.Hom.fiberDimAt_eq, ← he, e.localTopologicalKrullDim_eq]
+  exact localTopologicalKrullDim_eq_of_smoothOfRelativeDimension (isField_of_isMaximal ψ hψ hmax)
     f₀ n y
 
 set_option backward.isDefEq.respectTransparency false in
@@ -300,46 +301,58 @@ theorem smoothOfRelativeDimension_of_forall_specializes {S : Scheme.{u}} (f : X 
   rw [← hdn]
   exact hV x
 
+/-- Over a local ring `R`, for `ψ : R ⟶ R₀` surjective with maximal kernel and `Y₀ = Y ×_R R₀`, the
+points of `Y` over the closed point of `Spec R` are the points of `Y₀`. -/
+lemma mem_range_of_apply_eq_closedPoint [IsLocalRing R] (f : Y ⟶ Spec R) (ψ : R ⟶ R₀)
+    (hψ : Function.Surjective ψ) (hmax : (RingHom.ker ψ.hom).IsMaximal) {j : Y₀ ⟶ Y}
+    {f₀ : Y₀ ⟶ Spec R₀} (H : IsPullback j f₀ f (Spec.map ψ)) {z : Y}
+    (hz : f z = IsLocalRing.closedPoint R) : z ∈ Set.range j := by
+  have : Nontrivial R₀ := (isField_of_isMaximal ψ hψ hmax).nontrivial
+  obtain ⟨s⟩ : Nonempty (Spec R₀) := inferInstanceAs (Nonempty (PrimeSpectrum R₀))
+  have hmaxR : RingHom.ker ψ.hom = IsLocalRing.maximalIdeal R :=
+    IsLocalRing.eq_maximalIdeal hmax
+  have hs : Spec.map ψ s = IsLocalRing.closedPoint R := by
+    refine PrimeSpectrum.ext ?_
+    change _ = IsLocalRing.maximalIdeal R
+    rw [← hmaxR]
+    refine (hmax.eq_of_le (Spec.map ψ s).2.ne_top fun a ha ↦ ?_).symm
+    change ψ.hom a ∈ s.asIdeal
+    rw [RingHom.mem_ker.mp ha]
+    exact zero_mem _
+  obtain ⟨w, hw₁, -⟩ := Scheme.Pullback.exists_preimage_pullback z s (hz.trans hs.symm)
+  refine ⟨H.isoPullback.inv w, ?_⟩
+  rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw₁]
+
 /-- **A flat proper morphism to a local scheme with smooth closed fibre is smooth** (SGA 1 III.7.2,
 smoothness of the algebraization; SGA 1 II.2.1 and Stacks 00TF at the closed fibre, then
 properness): let `R` be a local ring, `f : Y ⟶ Spec R` flat, universally closed and locally of
-finite presentation, `ψ : R ⟶ R₀` surjective with maximal kernel, and `Y₀ = Y ×_R R₀` smooth of
-relative dimension `n` over `R₀`. Then `f` is smooth of relative dimension `n`. -/
+finite presentation, `ψ : R ⟶ R₀` surjective with maximal kernel, and `Y₀ = Y ×_R R₀` smooth over
+`R₀`. Then `f` is smooth: its smooth locus is open and contains the closed fibre, and every point
+of `Y` specializes to a point of the closed fibre. -/
+theorem smooth_of_isPullback [IsLocalRing R] (f : Y ⟶ Spec R)
+    [LocallyOfFinitePresentation f] [Flat f] [UniversallyClosed f] (ψ : R ⟶ R₀)
+    (hψ : Function.Surjective ψ) (hmax : (RingHom.ker ψ.hom).IsMaximal) {j : Y₀ ⟶ Y}
+    {f₀ : Y₀ ⟶ Spec R₀} (H : IsPullback j f₀ f (Spec.map ψ)) [Smooth f₀] : Smooth f := by
+  rw [← Scheme.Hom.smoothLocus_eq_top_iff, eq_top_iff]
+  intro z _
+  obtain ⟨z', hzz', hz'⟩ := exists_specializes_closedPoint f z
+  obtain ⟨y, rfl⟩ := mem_range_of_apply_eq_closedPoint f ψ hψ hmax H hz'
+  exact hzz'.mem_open f.smoothLocus.2
+    (mem_smoothLocus_of_isPullback_of_isMaximal f ψ hψ hmax H y)
+
+/-- The same with relative dimensions: under the hypotheses of `smooth_of_isPullback`, if
+`Y₀ = Y ×_R R₀` is smooth of relative dimension `n` over `R₀`, then `f` is smooth of relative
+dimension `n`. -/
 theorem smoothOfRelativeDimension_of_isPullback [IsLocalRing R] (f : Y ⟶ Spec R)
     [LocallyOfFinitePresentation f] [Flat f] [UniversallyClosed f] (ψ : R ⟶ R₀)
     (hψ : Function.Surjective ψ) (hmax : (RingHom.ker ψ.hom).IsMaximal) {j : Y₀ ⟶ Y}
     {f₀ : Y₀ ⟶ Spec R₀} (H : IsPullback j f₀ f (Spec.map ψ)) (n : ℕ)
     [SmoothOfRelativeDimension n f₀] : SmoothOfRelativeDimension n f := by
   have : Smooth f₀ := SmoothOfRelativeDimension.smooth n f₀
-  -- the closed fibre is the fibre over the closed point
-  have hcl : ∀ z : Y, f z = IsLocalRing.closedPoint R → z ∈ Set.range j := by
-    intro z hz
-    have : Nontrivial R₀ := (isField_of_isMaximal ψ hψ hmax).nontrivial
-    obtain ⟨s⟩ : Nonempty (Spec R₀) := inferInstanceAs (Nonempty (PrimeSpectrum R₀))
-    have hmaxR : RingHom.ker ψ.hom = IsLocalRing.maximalIdeal R :=
-      IsLocalRing.eq_maximalIdeal hmax
-    have hs : Spec.map ψ s = IsLocalRing.closedPoint R := by
-      refine PrimeSpectrum.ext ?_
-      change _ = IsLocalRing.maximalIdeal R
-      rw [← hmaxR]
-      refine (hmax.eq_of_le (Spec.map ψ s).2.ne_top fun a ha ↦ ?_).symm
-      change ψ.hom a ∈ s.asIdeal
-      rw [RingHom.mem_ker.mp ha]
-      exact zero_mem _
-    obtain ⟨w, hw₁, -⟩ := Scheme.Pullback.exists_preimage_pullback z s (hz.trans hs.symm)
-    refine ⟨H.isoPullback.inv w, ?_⟩
-    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hw₁]
-  -- smooth: the smooth locus contains the closed fibre, hence everything
-  have hsm : Smooth f := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff, eq_top_iff]
-    intro z _
-    obtain ⟨z', hzz', hz'⟩ := exists_specializes_closedPoint f z
-    obtain ⟨y, rfl⟩ := hcl z' hz'
-    exact hzz'.mem_open f.smoothLocus.2
-      (mem_smoothLocus_of_isPullback_of_isMaximal f ψ hψ hmax H y)
+  have hsm : Smooth f := smooth_of_isPullback f ψ hψ hmax H
   refine smoothOfRelativeDimension_of_forall_specializes f n fun z ↦ ?_
   obtain ⟨z', hzz', hz'⟩ := exists_specializes_closedPoint f z
-  obtain ⟨y, rfl⟩ := hcl z' hz'
+  obtain ⟨y, rfl⟩ := mem_range_of_apply_eq_closedPoint f ψ hψ hmax H hz'
   exact ⟨j y, hzz', fiberDimAt_eq_of_isPullback f ψ hψ hmax H n y⟩
 
 end Scheme

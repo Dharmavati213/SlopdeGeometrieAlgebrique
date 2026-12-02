@@ -9,17 +9,17 @@ import SGA.SGA1.ExposeIII.CurveLiftFinite
 # SGA 1, Exposé III, 7.4: the lifted morphisms to `ℙ¹` are flat
 
 The `n`-th thickening `ℙ¹_A ×_A Aₙ` of `ℙ¹_A = Proj A[x₀, x₁]` is `ℙ¹_{Aₙ} = Proj Aₙ[x₀, x₁]`
-(`CurveLift.isPullback_projBaseChange`, from `ProjectiveSpace.isPullback_proj`), and the morphism
-`qₙ : Xₙ ⟶ ℙ¹_A ×_A Aₙ` of a stage is the morphism `Xₙ ⟶ ℙ¹_{Aₙ}` of its chart data over `Aₙ`
-followed by this identification (`CurveLift.Stage.thickeningHom_eq`). On the charts of `ℙ¹_{Aₙ}`
-the latter is `Aₙ[t] → Γ(Uₙ)`, `t ↦ tₙ`, which is flat if it is at level `0`
+(`CurveLift.isPullback_projBaseChange`, from `IndexedProjectiveSpace.isPullback_proj`), and the
+morphism `qₙ : Xₙ ⟶ ℙ¹_A ×_A Aₙ` of a stage is the morphism `Xₙ ⟶ ℙ¹_{Aₙ}` of its chart data over
+`Aₙ` followed by this identification (`CurveLift.Stage.thickeningHom_eq`). On the charts of
+`ℙ¹_{Aₙ}` the latter is `Aₙ[t] → Γ(Uₙ)`, `t ↦ tₙ`, which is flat if it is at level `0`
 (`CurveLift.chartHom_finite_flat_of_isPullback`). Hence `qₙ` is flat
 (`CurveLift.Stage.flat_thickeningHom`).
 -/
 
 universe u
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.ProjectiveSpace
+open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.IndexedProjectiveSpace
   AlgebraicGeometry.AmpleLift MvPolynomial
 
 namespace SGA.SGA1.ExposeIII.CurveLift

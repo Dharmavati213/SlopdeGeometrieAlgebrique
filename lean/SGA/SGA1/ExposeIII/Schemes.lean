@@ -404,13 +404,8 @@ noetherian local ring `A` is the closed fibre of a smooth proper curve over `A`.
 from III.6.10 (the obstructions lie in `H²` of coherent sheaves on a curve, which vanish) and
 Grothendieck's existence theorem (III.7.2).
 
-The formal lift is available for curves which are the union of two affine opens with affine
-intersection (`exists_smooth_lift_seq_of_isUnionOfTwoAffines`, `TwoChartLift.lean`). Still
-missing: that a smooth proper curve over `k` is projective and such a union; the lifting of an
-ample line bundle to the `Xₙ` (III.7.1); the essential surjectivity of Grothendieck's existence
-theorem for coherent sheaves on `ℙⁿ_A` (only the fully faithful half and the locally free case
-are in `SGA.Foundations.Cohomology`), needed to algebraize the formal curve embedded in the
-formal completion of `ℙⁿ_A` (III.7.2); and the smoothness and properness of the algebraization. -/
+Proved as `smoothProperCurveLiftStatement` (`ExposeIII/CurveLiftCurve.lean`), through a finite
+flat map to `ℙ¹` (`smoothProperCurveFiniteFlatStatement`) rather than SGA's route. -/
 def SmoothProperCurveLiftStatement : Prop :=
   ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A] (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Spec (.of (ResidueField A)))

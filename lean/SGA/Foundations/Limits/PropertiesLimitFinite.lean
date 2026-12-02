@@ -47,13 +47,13 @@ theorem Scheme.limitDescends_isAffineHom : Scheme.LimitDescendsStatement.{u} @Is
   have : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
   have : IsAffineHom q := hq
   have : IsAffine X := isAffine_of_isAffineHom q
-  have (k : Over j) : CompactSpace ((Scheme.baseChangeDiagram E qj).obj k) :=
+  have (k : Over j) : CompactSpace ((Scheme.baseChangeDiagramOver E qj).obj k) :=
     Scheme.compactSpace_baseChangeDiagram qj k
-  have (k : Over j) : QuasiSeparatedSpace ((Scheme.baseChangeDiagram E qj).obj k) :=
+  have (k : Over j) : QuasiSeparatedSpace ((Scheme.baseChangeDiagramOver E qj).obj k) :=
     Scheme.quasiSeparatedSpace_baseChangeDiagram qj k
-  have : IsAffine (Scheme.baseChangeCone h).pt := ‹IsAffine X›
-  obtain ⟨k, hk⟩ := Scheme.exists_isAffine_of_isLimit (Scheme.baseChangeDiagram E qj)
-    (Scheme.baseChangeCone h) (Scheme.isLimitBaseChangeCone hc h)
+  have : IsAffine (Scheme.baseChangeConeOver h).pt := ‹IsAffine X›
+  obtain ⟨k, hk⟩ := Scheme.exists_isAffine_of_isLimit (Scheme.baseChangeDiagramOver E qj)
+    (Scheme.baseChangeConeOver h) (Scheme.isLimitBaseChangeConeOver hc h)
   have : IsAffine (pullback qj (E.map k.hom)) := hk
   exact ⟨k.left, k.hom, isAffineHom_of_isAffine _⟩
 

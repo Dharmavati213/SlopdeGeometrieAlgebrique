@@ -169,7 +169,7 @@ theorem equidimensional_of_isStandardSmoothOfRelativeDimension_appLE [IsLocallyN
       NoetherianSpace.of_subset (W := (V : Set X)) Set.inter_subset_right
     refine topologicalKrullDim_eq_of_mem_irreducibleComponents (fun z ↦ ?_) hC
     obtain ⟨z, hzy, hzV⟩ := z
-    rw [topologicalKrullDimAt_inter_of_isOpen (s := f ⁻¹' {y}) V.isOpen ⟨z, hzy, hzV⟩]
+    rw [localTopologicalKrullDim_inter_of_isOpen (s := f ⁻¹' {y}) V.isOpen ⟨z, hzy, hzV⟩]
     obtain rfl : f z = y := hzy
     exact (fiberDimAt_eq f z).symm.trans
       (fiberDimAt_eq_of_isStandardSmoothOfRelativeDimension_appLE f hU hV e n h hzV)

@@ -40,8 +40,11 @@ Application 2 and §8) with an effective divisor in place of an ample line bundl
   `abelianVarietyPrimaryComponentStatement_of_cubeOpenness`, and the `…_of_theoremOfTheCube`
   versions).
 
-Status: XI.2.1 is proved modulo `AlgebraicGeometry.CubeOpennessStatement` (the infinitesimal and
-formal step of the theorem of the cube), which is open.
+Status: this route proves XI.2.1 modulo `AlgebraicGeometry.CubeOpennessStatement` (the
+infinitesimal and formal step of the theorem of the cube), which is open in this repository.
+XI.2.1 itself no longer depends on it: `MulNIsogenyStatement` is proved in `MulNIsogeny` from the
+theorem of the cube of Axiom's Stacks Project in Lean (`mulNIsogenyStatement`), hence
+`abelianVarietyFundamentalGroupStatement` and `abelianVarietyPrimaryComponentStatement` there.
 -/
 
 universe u

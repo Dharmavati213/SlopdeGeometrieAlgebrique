@@ -30,12 +30,12 @@ Also: `ℙ(σ; A) = Proj A[σ]` is flat (`CurveLift.flat_projToSpec`) and, for f
 
 universe u
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.ProjectiveSpace
+open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.IndexedProjectiveSpace
   AlgebraicGeometry.AmpleLift MvPolynomial IsLocalRing
 
 namespace SGA.SGA1.ExposeIII.CurveLift
 
-section ProjectiveSpace
+section IndexedProjectiveSpace
 
 variable (σ R : Type u) [CommRing R]
 
@@ -72,7 +72,7 @@ theorem isProper_projToSpec [Finite σ] : IsProper (projToSpec σ R) := by
   rw [projToSpec]
   infer_instance
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 

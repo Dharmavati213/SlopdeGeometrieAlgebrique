@@ -27,7 +27,7 @@ as the notion of separability; we show it has the expected properties:
   separable.
 - `Algebra.FormallySmooth.isGeometricallyReduced`: formally smooth extensions are separable
   (Cartier).
-- `Algebra.isGeometricallyReduced_tfae`: MacLane's theorem. For `K / k` finitely generated, the
+- `Algebra.isGeometricallyReduced_tfae'`: MacLane's theorem. For `K / k` finitely generated, the
   following are equivalent: `K / k` separable; `L ⊗_k K` reduced for all `L`; MacLane's condition
   (`k`-linearly independent elements have `k`-linearly independent `p`-th powers); `K` separably
   generated; `K` formally smooth over `k`; `dim_K Ω[K⁄k] = trdeg_k K`; `dim_K Ω[K⁄k] ≤ trdeg_k K`
@@ -84,7 +84,7 @@ theorem IsGeometricallyReduced.of_linearIndepOn_pow (p : ℕ) [ExpChar k p]
     (isReduced_tensorProduct_of_linearIndepOn_pow p H _)
 
 /-- If `K / k` is separable, then `L ⊗_k K` is reduced for every field `L` over `k`
-(EGA IV 4.6.1). See `Algebra.IsGeometricallyReduced.isReduced_tensorProduct` for arbitrary
+(EGA IV 4.6.1). See `Algebra.IsGeometricallyReduced.isReduced_tensorProduct'` for arbitrary
 `k`-algebras. -/
 theorem IsGeometricallyReduced.isReduced_tensorProduct_of_field [IsGeometricallyReduced k K]
     (L : Type*) [Field L] [Algebra k L] : IsReduced (L ⊗[k] K) :=
@@ -155,9 +155,9 @@ theorem FormallySmooth.isGeometricallyReduced [FormallySmooth k K] :
   .of_linearIndepOn_pow (ringExpChar k) fun _ hs ↦ FormallySmooth.linearIndependent_pow _ hs
 
 /-- A separable finitely generated extension is separably generated (MacLane). -/
-theorem IsGeometricallyReduced.isSeparablyGenerated [IsGeometricallyReduced k K]
-    [EssFiniteType k K] : IsSeparablyGenerated k K :=
-  IsSeparablyGenerated.of_linearIndepOn_pow (ringExpChar k)
+theorem IsGeometricallyReduced.hasSeparatingTranscendenceBasis [IsGeometricallyReduced k K]
+    [EssFiniteType k K] : HasSeparatingTranscendenceBasis k K :=
+  HasSeparatingTranscendenceBasis.of_linearIndepOn_pow (ringExpChar k)
     (IsGeometricallyReduced.linearIndepOn_pow _)
 
 end MacLane
@@ -166,8 +166,8 @@ section Algebraic
 
 /-- A separably generated algebraic extension is separable (its separating transcendence basis
 is empty). -/
-theorem IsSeparablyGenerated.isSeparable [Algebra.IsAlgebraic k K]
-    (h : IsSeparablyGenerated k K) : Algebra.IsSeparable k K := by
+theorem HasSeparatingTranscendenceBasis.isSeparable [Algebra.IsAlgebraic k K]
+    (h : HasSeparatingTranscendenceBasis k K) : Algebra.IsSeparable k K := by
   obtain ⟨s, hs, hsep⟩ := h
   obtain rfl : s = ∅ :=
     Set.isEmpty_coe_sort.mp (hs.isEmpty_iff_isAlgebraic.mpr inferInstance)
@@ -179,12 +179,13 @@ theorem IsSeparablyGenerated.isSeparable [Algebra.IsAlgebraic k K]
 mathlib's `Algebra.IsSeparable`. -/
 theorem isGeometricallyReduced_iff_isSeparable [Algebra.IsAlgebraic k K] :
     IsGeometricallyReduced k K ↔ Algebra.IsSeparable k K := by
-  refine ⟨fun h ↦ ⟨fun x ↦ ?_⟩, fun _ ↦ IsSeparablyGenerated.of_isSeparable.isGeometricallyReduced⟩
+  refine ⟨fun h ↦ ⟨fun x ↦ ?_⟩,
+    fun _ ↦ HasSeparatingTranscendenceBasis.of_isSeparable.isGeometricallyReduced⟩
   let E := IntermediateField.adjoin k {x}
   have : IsGeometricallyReduced k E := .of_injective E.val E.val.injective
   have : FiniteDimensional k E :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral x)
-  have := (IsGeometricallyReduced.isSeparablyGenerated (k := k) (K := E)).isSeparable
+  have := (IsGeometricallyReduced.hasSeparatingTranscendenceBasis (k := k) (K := E)).isSeparable
   exact (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable k K).mp this
 
 /-- An algebraic extension is formally smooth iff it is separable. For instance a finite
@@ -193,7 +194,7 @@ inseparable extension `K / k` is not smooth over `k`, although `Ω[K⁄k]` is fr
 theorem formallySmooth_iff_isSeparable [Algebra.IsAlgebraic k K] :
     FormallySmooth k K ↔ Algebra.IsSeparable k K :=
   ⟨fun _ ↦ isGeometricallyReduced_iff_isSeparable.mp FormallySmooth.isGeometricallyReduced,
-    fun _ ↦ IsSeparablyGenerated.of_isSeparable.formallySmooth⟩
+    fun _ ↦ HasSeparatingTranscendenceBasis.of_isSeparable.formallySmooth⟩
 
 end Algebraic
 
@@ -202,25 +203,25 @@ section FiniteType
 variable [EssFiniteType k K]
 
 /-- A finitely generated extension is separable iff it is separably generated. -/
-theorem isGeometricallyReduced_iff_isSeparablyGenerated :
-    IsGeometricallyReduced k K ↔ IsSeparablyGenerated k K :=
-  ⟨fun _ ↦ IsGeometricallyReduced.isSeparablyGenerated, fun h ↦ h.isGeometricallyReduced⟩
+theorem isGeometricallyReduced_iff_hasSeparatingTranscendenceBasis :
+    IsGeometricallyReduced k K ↔ HasSeparatingTranscendenceBasis k K :=
+  ⟨fun _ ↦ IsGeometricallyReduced.hasSeparatingTranscendenceBasis, fun h ↦ h.isGeometricallyReduced⟩
 
 /-- A finitely generated extension is separable iff it is formally smooth (EGA 0_IV 19.6.1). -/
 theorem formallySmooth_iff_isGeometricallyReduced :
     FormallySmooth k K ↔ IsGeometricallyReduced k K :=
   ⟨fun _ ↦ FormallySmooth.isGeometricallyReduced, fun _ ↦
-    IsGeometricallyReduced.isSeparablyGenerated.formallySmooth⟩
+    IsGeometricallyReduced.hasSeparatingTranscendenceBasis.formallySmooth⟩
 
 /-- MacLane's theorem and the differential criterion for finitely generated field extensions
 (EGA 0_IV 21.4.2, Matsumura Thm 26.2 and 26.9, Stacks 030W). Here `p` is the exponential
 characteristic and `L` ranges over all field extensions of `k` in the universe of `k`. -/
-theorem isGeometricallyReduced_tfae (p : ℕ) [ExpChar k p] :
+theorem isGeometricallyReduced_tfae' (p : ℕ) [ExpChar k p] :
     List.TFAE [
       IsGeometricallyReduced k K,
       ∀ (L : Type v) [Field L] [Algebra k L], IsReduced (L ⊗[k] K),
       ∀ s : Finset K, LinearIndepOn k _root_.id (s : Set K) → LinearIndepOn k (· ^ p) (s : Set K),
-      IsSeparablyGenerated k K,
+      HasSeparatingTranscendenceBasis k K,
       FormallySmooth k K,
       Module.rank K Ω[K⁄k] = trdeg k K,
       Module.rank K Ω[K⁄k] ≤ trdeg k K] := by
@@ -229,11 +230,11 @@ theorem isGeometricallyReduced_tfae (p : ℕ) [ExpChar k p] :
     have := h (AlgebraicClosure k)
     linearIndepOn_pow_of_isReduced_tensorProduct (AlgebraicClosure k) p
       (exists_pow_eq_algebraMap_of_isAlgClosed _ p)
-  tfae_have 3 → 4 := IsSeparablyGenerated.of_linearIndepOn_pow p
-  tfae_have 4 → 5 := IsSeparablyGenerated.formallySmooth
+  tfae_have 3 → 4 := HasSeparatingTranscendenceBasis.of_linearIndepOn_pow p
+  tfae_have 4 → 5 := HasSeparatingTranscendenceBasis.formallySmooth
   tfae_have 5 → 1 := fun _ ↦ FormallySmooth.isGeometricallyReduced
-  tfae_have 4 ↔ 6 := isSeparablyGenerated_iff_rank_kaehlerDifferential_eq
-  tfae_have 4 ↔ 7 := isSeparablyGenerated_iff_rank_kaehlerDifferential_le
+  tfae_have 4 ↔ 6 := hasSeparatingTranscendenceBasis_iff_rank_kaehlerDifferential_eq
+  tfae_have 4 ↔ 7 := hasSeparatingTranscendenceBasis_iff_rank_kaehlerDifferential_le
   tfae_finish
 
 end FiniteType

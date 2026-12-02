@@ -49,7 +49,7 @@ instance algebraOfGradedAlgebra : Algebra R (HomogeneousLocalization 𝒜 x) whe
     rw [val_smul, val_mul, Algebra.smul_def]
     rfl
 
-lemma val_algebraMap (r : R) :
+lemma val_algebraMap' (r : R) :
     (algebraMap R (HomogeneousLocalization 𝒜 x) r).val = algebraMap R (Localization x) r :=
   rfl
 

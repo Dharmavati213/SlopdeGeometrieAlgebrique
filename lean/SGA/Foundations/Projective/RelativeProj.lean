@@ -39,7 +39,7 @@ variable {R R' A B : Type u} [CommRing R] [CommRing R'] [CommRing A] [CommRing B
   [Algebra R' B] {𝒜 : ℕ → Submodule R A} {ℬ : ℕ → Submodule R' B} [GradedAlgebra 𝒜]
   [GradedAlgebra ℬ]
 
-lemma map_congr {ψ₁ ψ₂ : 𝒜 →+*ᵍ ℬ} (e : ψ₁ = ψ₂) (h₁ : HomogeneousIdeal.irrelevant ℬ ≤
+lemma map_congr' {ψ₁ ψ₂ : 𝒜 →+*ᵍ ℬ} (e : ψ₁ = ψ₂) (h₁ : HomogeneousIdeal.irrelevant ℬ ≤
     (HomogeneousIdeal.irrelevant 𝒜).map ψ₁) (h₂ : HomogeneousIdeal.irrelevant ℬ ≤
       (HomogeneousIdeal.irrelevant 𝒜).map ψ₂) : Proj.map ψ₁ h₁ = Proj.map ψ₂ h₂ := by
   subst e
@@ -83,7 +83,7 @@ noncomputable def invOfBijective (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Biject
   map_mem {_ b} hb := mem_of_bijective ψ hψ hb
     ((RingEquiv.ofBijective ψ.toRingHom hψ).apply_symm_apply b)
 
-lemma irrelevant_le_map_of_surjective (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Bijective ψ) :
+lemma irrelevant_le_map_of_surjective' (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Bijective ψ) :
     HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map ψ := by
   intro b hb
   obtain ⟨a, rfl⟩ := hψ.2 b
@@ -104,9 +104,9 @@ theorem isIso_map_of_bijective (ψ : 𝒜 →+*ᵍ ℬ) (hψ : Function.Bijectiv
     (RingEquiv.ofBijective ψ.toRingHom hψ).symm_apply_apply a
   have e₂ : ψ.comp ψ' = GradedRingHom.id ℬ := GradedRingHom.ext fun b ↦
     (RingEquiv.ofBijective ψ.toRingHom hψ).apply_symm_apply b
-  refine ⟨Proj.map ψ' (irrelevant_le_map_of_surjective ψ' hψ'), ?_, ?_⟩
-  · rw [← Proj.map_comp, map_congr e₂ _ (by simp), Proj.map_id]
-  · rw [← Proj.map_comp, map_congr e₁ _ (by simp), Proj.map_id]
+  refine ⟨Proj.map ψ' (irrelevant_le_map_of_surjective' ψ' hψ'), ?_, ?_⟩
+  · rw [← Proj.map_comp, map_congr' e₂ _ (by simp), Proj.map_id]
+  · rw [← Proj.map_comp, map_congr' e₁ _ (by simp), Proj.map_id]
 
 end Functoriality
 
@@ -197,7 +197,7 @@ lemma irrelevant_le_map_res : HomogeneousIdeal.irrelevant (d.grading V) ≤
   obtain ⟨E, hE, hEbc, -⟩ := d.exists_baseChange_gradedHom h
   rw [← hEbc]
   exact HomogeneousIdeal.irrelevant_le_map_comp (Proj.irrelevant_baseChange_le _)
-    (Proj.irrelevant_le_map_of_surjective E hE)
+    (Proj.irrelevant_le_map_of_surjective' E hE)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `Proj A(V)` is the base change of `Proj A(U)` along `Spec Γ(S, V) ⟶ Spec Γ(S, U)`. -/
@@ -206,12 +206,12 @@ theorem isPullback_map_res :
       (Proj.toSpecBase (d.grading U)) (Spec.map (resΓ h)) := by
   let : Algebra Γ(S, U.1) Γ(S, V.1) := (resΓ h).hom.toAlgebra
   obtain ⟨E, hE, hEbc, hEalg⟩ := d.exists_baseChange_gradedHom h
-  have hirrE := Proj.irrelevant_le_map_of_surjective E hE
+  have hirrE := Proj.irrelevant_le_map_of_surjective' E hE
   have : IsIso (Proj.map E hirrE) := Proj.isIso_map_of_bijective E hE hirrE
   have hmap : Proj.map (d.res h) (d.irrelevant_le_map_res h) =
       Proj.map E hirrE ≫ Proj.map _ (Proj.irrelevant_baseChange_le (d.grading U)) := by
     rw [← Proj.map_comp]
-    exact Proj.map_congr hEbc.symm _ _
+    exact Proj.map_congr' hEbc.symm _ _
   have hbase : Proj.toSpecBase (d.grading V) =
       Proj.map E hirrE ≫ Proj.toSpecBase (fun n ↦ (d.grading U n).baseChange Γ(S, V.1)) := by
     have := Proj.map_toSpecBase (RingHom.id Γ(S, V.1)) E hEalg hirrE
@@ -239,10 +239,10 @@ lemma SpecMap_resΓ_isoSpec_inv {U V : S.affineOpens} (h : V ≤ U) :
 noncomputable def projFunctor : S.affineOpens ⥤ Scheme.{u} where
   obj U := Proj (d.grading U)
   map {V U} f := Proj.map (d.res (leOfHom f)) (d.irrelevant_le_map_res _)
-  map_id U := (Proj.map_congr (GradedRingHom.ext (d.res_id U)) _ _).trans Proj.map_id
+  map_id U := (Proj.map_congr' (GradedRingHom.ext (d.res_id U)) _ _).trans Proj.map_id
   map_comp {W V U} f g := by
     rw [← Proj.map_comp]
-    exact Proj.map_congr (GradedRingHom.ext fun a ↦ (d.res_comp _ _ a).symm) _ _
+    exact Proj.map_congr' (GradedRingHom.ext fun a ↦ (d.res_comp _ _ a).symm) _ _
 
 /-- The structure morphisms `Proj A(U) ⟶ U`. -/
 noncomputable def projNatTrans :

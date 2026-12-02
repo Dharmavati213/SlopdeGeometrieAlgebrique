@@ -32,7 +32,9 @@ change theorem) for every universally closed `f`
 in dimension `≤ -1` unconditionally (`IsCohomologicallyProperLENegOne.comp_of_universallyClosed`,
 `isCohomologicallyProperLENegOne_pushforward_iff_of_isIntegralHom`). In dimension `≤ 0`, 1.8 and
 1.9 are deduced from the proper and integral base change theorems (SGA 4 XII 5.1, VIII 5.6),
-which are recorded as statements (`ProperBaseChangeStatement`, `IntegralBaseChangeStatement`).
+which are hypotheses here (`ProperBaseChangeStatement`, `IntegralBaseChangeStatement`) and are
+proved in `SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral` and `SGA.SGA1.ExposeXIII.IntegralBaseChange`
+from Axiom's Stacks Project library, where 1.8 and 1.9 are stated without hypothesis.
 For `f` finite, the base change theorem (SGA 4 VIII 5.6 for finite morphisms) is proved in
 `SGA.Foundations.EtaleStalkBaseChange`, and 1.9 holds unconditionally
 (`isCohomologicallyProperLEZero_pushforward_iff_of_isFinite`). The local triviality of torsors
@@ -497,34 +499,30 @@ section ProperAndIntegral
 
 /-! ### XIII 1.4, 1.8, 1.9: proper and integral morphisms -/
 
-/-- XIII 1.4 (statement only for an arbitrary base), case of sheaves of sets: for a proper morphism
-`f : X ⟶ Y`, every sheaf of sets `F` on `X` is cohomologically proper for `f` in dimension `≤ 0`
-(relative to `Y`). This is the proper base change theorem for `f_*` (SGA 4 XII 5.1, Giraud VII
-2.2.2); only sections of étale sheaves are involved, no higher cohomology. Proved cases: the
-injectivity half (dimension `≤ -1`) for every universally closed `f`
-(`isCohomologicallyProperLENegOne_of_universallyClosed`), and the whole statement for every sheaf
-of sets when `Y` is locally noetherian
-(`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`, in
-`SGA.SGA1.ExposeXIII.ProperBaseChangeNoetherian`, from Gabber's theorem). Open: an arbitrary `Y`,
-which needs the reduction to a noetherian base (EGA IV 8 and constructible sheaves). -/
+/-- XIII 1.4, case of sheaves of sets: for a proper morphism `f : X ⟶ Y`, every sheaf of sets `F`
+on `X` is cohomologically proper for `f` in dimension `≤ 0` (relative to `Y`). This is the proper
+base change theorem for `f_*` (SGA 4 XII 5.1, Giraud VII 2.2.2); only sections of étale sheaves
+are involved, no higher cohomology. It is proved in `SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral`
+(`properBaseChangeStatement`, from [Stacks, Tag 0A3U] in Axiom's Stacks Project library, through
+`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_isProper`); that file imports this one, so
+the results below keep it as a hypothesis and their forms without hypothesis are there. Proved
+without that library: the injectivity half (dimension `≤ -1`) for every universally closed `f`
+(`isCohomologicallyProperLENegOne_of_universallyClosed`), and the whole statement when `Y` is
+locally noetherian (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`, in
+`SGA.SGA1.ExposeXIII.ProperBaseChangeNoetherian`, from Gabber's theorem). -/
 def ProperBaseChangeStatement : Prop :=
   ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [IsProper f] (F : Sheaf X.smallEtaleTopology (Type u)),
     IsCohomologicallyProperLEZero (𝟙 Y) f F
 
 /-- The base change theorem for integral morphisms (SGA 4 VIII 5.6), used in the proof of
-XIII 1.9 (statement only): for `f` integral, the formation of `f_* F` commutes with every
-change of base. Proved cases: `f` finite (`isCohomologicallyProperLEZero_of_isFinite`), and the
-injectivity half (dimension `≤ -1`) for every integral `f`
-(`isCohomologicallyProperLENegOne_of_universallyClosed`). The limit theorems used by SGA are
-proved in degree `0`, in the generality needed, in `SGA.Foundations.Limits.EtaleSectionsGluing`:
-the sections of the inverse image of a sheaf over a cofiltered limit come from a finite level
-(SGA 4 VII 5.7, surjectivity, `AlgebraicGeometry.Scheme.exists_toLimitSections_eq`), and the
-stalks of direct images are the sections over the strict localizations (SGA 4 VIII 5.2,
-`AlgebraicGeometry.Scheme.pushforwardStalkStrictLocalizationStatement`). With them and the criterion
-`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_forall_bijective_of_quasiSeparated`, the
-main missing input is Gabber's theorem for `B` integral over a strictly henselian local ring `A`:
-the restriction of sections from `Spec B` to `Spec (B ⧸ 𝔪_A B)` is bijective (`(B, 𝔪_A B)` is a
-henselian pair). -/
+XIII 1.9: for `f` integral, the formation of `f_* F` commutes with every change of base. It is
+proved in `SGA.SGA1.ExposeXIII.IntegralBaseChange` (`integralBaseChangeStatement`, from
+[Stacks, Tag 0EYP] in Axiom's Stacks Project library, through
+`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_isIntegralHom`); that file imports this one,
+so the results below keep it as a hypothesis and their forms without hypothesis are there. Proved
+here: `f` finite (`isCohomologicallyProperLEZero_of_isFinite`), and the injectivity half
+(dimension `≤ -1`) for every integral `f`
+(`isCohomologicallyProperLENegOne_of_universallyClosed`). -/
 def IntegralBaseChangeStatement : Prop :=
   ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [IsIntegralHom f] (F : Sheaf X.smallEtaleTopology (Type u)),
     IsCohomologicallyProperLEZero (𝟙 Y) f F
@@ -574,8 +572,8 @@ theorem IsCohomologicallyProperLENegOne.comp_of_isProper (_hPBC : ProperBaseChan
 /-- XIII 1.8 for sheaves of sets, dimension `≤ 0`, deduced from 1.6 1) and the proper base change
 theorem 1.4: if `(F, f)` is cohomologically proper relative to `S` in dimension `≤ 0` and `g` is
 proper, then `(F, f ≫ g)` is cohomologically proper relative to `S` in dimension `≤ 0`.
-(`IsCohomologicallyProperLEZero.comp_of_isProper_of_isLocallyNoetherian` proves it without the
-hypothesis when the target of `g` is locally noetherian.) -/
+(`IsCohomologicallyProperLEZero.comp_isProper`, in `SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral`,
+is the form without the hypothesis.) -/
 theorem IsCohomologicallyProperLEZero.comp_of_isProper (hPBC : ProperBaseChangeStatement.{u})
     [IsProper g] (hf : IsCohomologicallyProperLEZero (g ≫ sZ) f F) :
     IsCohomologicallyProperLEZero sZ (f ≫ g) F :=
@@ -613,7 +611,8 @@ theorem isCohomologicallyProperLENegOne_pushforward_iff (_hInt : IntegralBaseCha
 
 /-- XIII 1.9 for sheaves of sets, dimension `≤ 0`, deduced from 1.6 and the base change theorem
 for integral morphisms: for `f` integral, `(f_* F, g)` is cohomologically proper relative to `S`
-if and only if `(F, f ≫ g)` is. -/
+if and only if `(F, f ≫ g)` is. (`isCohomologicallyProperLEZero_pushforward_iff_of_isIntegralHom`,
+in `SGA.SGA1.ExposeXIII.IntegralBaseChange`, is the form without the hypothesis.) -/
 theorem isCohomologicallyProperLEZero_pushforward_iff (hInt : IntegralBaseChangeStatement.{u})
     [IsIntegralHom f] :
     IsCohomologicallyProperLEZero sZ g ((etalePushforward f).obj F) ↔

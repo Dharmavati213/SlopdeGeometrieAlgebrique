@@ -753,7 +753,7 @@ lemma ramificationIdx_eq_finrank_of_isTameExtension (E : Type*) [Field E] [Algeb
   rw [isTamelyRamifiedAt_iff_of_liesOver R p] at ht
   let := Localization.AtPrime.algebraOfLiesOver p Q
   have : IsSepClosed p.ResidueField :=
-    IsSepClosed.of_ringEquiv (IsLocalRing.residueFieldEquivResidueFieldMaximalIdeal R)
+    IsSepClosed.of_ringEquiv' (IsLocalRing.residueFieldEquivResidueFieldMaximalIdeal R)
   have := ht.2
   have hf : Q.inertiaDeg R = 1 := by
     rw [Ideal.inertiaDeg_eq p Q, ← Field.finSepDegree_mul_finInsepDegree,

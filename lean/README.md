@@ -1,12 +1,18 @@
 # Lean 4 library
 
-A Lake project on mathlib `v4.34.0-rc2`; the Lean version is pinned in
-[`lean-toolchain`](lean-toolchain).
+A Lake project on Lean `v4.34.0-rc2`, pinned in [`lean-toolchain`](lean-toolchain). It depends
+on mathlib (commit `16edf57`) and on two libraries of Axiom Math built on that commit, the
+[Stacks Project in Lean](https://github.com/AxiomMath/Stacks) (`012108f`) and the
+[Weil conjectures in Lean](https://github.com/AxiomMath/Weil) (`27cdb20`), all pinned in
+[`lakefile.toml`](lakefile.toml). No SGA module imports `Weil` yet.
 
 ```bash
 lake exe cache get    # first time: download mathlib's compiled files
 lake build
 ```
+
+`lake exe cache get` covers mathlib only. The Stacks modules that SGA imports, with their
+dependencies, are compiled locally by `lake build`, which takes hours the first time.
 
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
 `SGA.Foundations` (prerequisites of SGA 1 that mathlib lacks), and `SGA.SGA2.ExposeI` …
@@ -26,8 +32,11 @@ Every exposé (I–VI, VIII–XIII) is formalized, following
 [`SGA/SGA1/CONVENTIONS.md`](SGA/SGA1/CONVENTIONS.md): mathlib naming, and the SGA number at the
 start of each docstring. In Exposés I, II, IV–VI, VIII and XI every numbered statement is
 proved, up to the restrictions recorded in `docs/formalization.md`. III, IX, X and XIII are
-mostly proved. XII covers §§1–2 and §3 on the spaces of points `X(ℂ)`, but not GAGA (§4) or the
-comparisons that need coherent analytic sheaves. A statement that is not proved is kept as a
+mostly proved. Some results are deduced from theorems of the Stacks library, whose tags the module
+docstrings cite: IX.1.10 for every proper `X` (hence X.2.1–X.2.4), XI.2.1 in every
+characteristic, XIII 1.4 for sheaves of sets over every base, SGA 4 VIII 5.6, and I.10.3 for
+connected coverings of normal integral schemes. XII covers §§1–2 and §3 on the spaces of points
+`X(ℂ)`, but not GAGA (§4) or the comparisons that need coherent analytic sheaves. A statement that is not proved is kept as a
 faithful `Prop`-valued `…Statement` definition, and the consequences SGA draws from it are
 proved with it as a hypothesis.
 

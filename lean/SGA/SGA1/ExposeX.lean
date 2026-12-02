@@ -56,15 +56,20 @@ import SGA.SGA1.ExposeX.TopologicallyFiniteBertini
 import SGA.SGA1.ExposeX.TopologicallyFiniteCharZeroDescent
 import SGA.SGA1.ExposeX.TopologicallyFiniteHyperplane
 import SGA.SGA1.ExposeX.TopologicallyFiniteHyperplaneCovers
+import SGA.SGA1.ExposeX.SpecializationProper
+import SGA.SGA1.ExposeX.RestrictionFullyFaithful
+import SGA.SGA1.ExposeX.LefschetzAmpleSection
+import SGA.SGA1.ExposeX.GenusZero
+import SGA.SGA1.ExposeX.EqualCharacteristicDVR
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 
 English translation: `translation/SGA1/ExposeX/` (repo root).
 This module is the barrel for the Lean formalization of the exposé.
 
-The inputs of the exposé that are not proved in general are recorded as `…Statement`
-propositions: X.2.1 = IX.1.10 (Grothendieck's existence theorem), X.2.4, X.2.9 and X.3.8; each
-is proved in special cases, listed below. What is proved:
+Four statements of the exposé are recorded as `…Statement` propositions: X.2.1 = IX.1.10
+(Grothendieck's existence theorem), X.2.4, X.2.9 and X.3.8. X.2.1, X.2.4 and X.3.8 are proved;
+X.2.9 only in the cases listed below. What is proved:
 
 * `GaloisFunctors`: the dictionary of Exposé V, §6 between functors of Galois categories and
   homomorphisms of fundamental groups (surjectivity, triviality and exactness criteria), which
@@ -110,7 +115,8 @@ is proved in special cases, listed below. What is proved:
 * `TameSpecialization`: statement X.3.8 over a locally noetherian base
   (`TameSpecializationStatement`) and X.3.9 from it
   (`exists_primeToQuotientEquiv_of_tameSpecialization`, and
-  `exists_bijective_of_tameSpecialization` in residue characteristic `0`);
+  `exists_bijective_of_tameSpecialization` in residue characteristic `0`); `TameLiftingGeneral`:
+  X.3.8 over every locally noetherian base (`tameSpecializationStatement`);
 * `TameLifting`, `TameLiftingProof`, with `TameLiftingReduction`, `TameLiftingAlgebra`,
   `TameLiftingBaseChange`, `TameLiftingKummer`, `TameLiftingPurity`, `TameLiftingGalois`,
   `TameLiftingLocal`, `TameLiftingNormalization`, `TameLiftingExtension`, `TameLiftingDescent`
@@ -127,15 +133,33 @@ is proved in special cases, listed below. What is proved:
 * `BaseChangeAlgClosed` (with `SGA.Foundations.Limits`): X.1.8;
 * `ConstantFamily`: X.1.9, from X.1.7, X.1.4 and X.1.8 by an argument with classes of paths;
 * `SpecializationGeometric`, `SpecializationSurjective`: X.2.2–X.2.4 (for `X` projective over
-  `Y`, and for `X` proper from IX.1.10), X.1.4 at algebraically closed geometric points.
+  `Y`, and for `X` proper from IX.1.10), X.1.4 at algebraically closed geometric points;
+* `SpecializationProper`: X.2.1–X.2.4 for every proper `X`, from IX.1.10
+  (`ExposeIX.etaleCoveringsOfClosedFibreStatement`, Stacks 0A48):
+  `completeLocalBaseStatement`, `bijective_map_closedFibreInclusion`,
+  `bijective_autWhiskerLeft_closedFibreInclusion` (X.2.1),
+  `exactSequence_of_completeLocal_of_isProper` (X.2.2), `specializationSurjectiveStatement`
+  (X.2.4); X.2.3 is `exists_continuous_surjective_specialization_of_completeLocal` with
+  `ExposeIX.liftsFiniteEtale_fiberι_closedPoint_of_statement`;
+* `RestrictionFullyFaithful`: V.6.9–V.6.10 for schemes (restriction of étale coverings fully
+  faithful ⇒ connectedness and surjectivity on `π₁`);
+* `LefschetzAmpleSection`: X.2.10, X.2.11 and X.2.13 for the zero scheme of a section of an ample
+  invertible sheaf on `X` proper over a field (Stacks 0ELC, 0ELE), in place of SGA's hyperplane
+  section `X ×_{ℙʳ} H`;
+* `GenusZero`: X.3.10 for `g = 0`, in the stronger form that a proper smooth curve of genus 0
+  over an algebraically closed field is simply connected
+  (`subsingleton_etaleFundamentalGroup_of_genus_eq_zero`,
+  `subsingleton_primeToQuotient_of_genus_eq_zero`), from the Stacks library (Riemann–Hurwitz)
+  through `ExposeV.etaleFundamentalGroupEquivStacks`;
+* `EqualCharacteristicDVR`: of the remark X.2.14, only "`R ≅ κ⟦T⟧`" for a complete discrete
+  valuation ring of characteristic `p > 0` (`nonempty_ringEquiv_powerSeries_of_charP`, Cohen's
+  structure theorem from the Stacks library).
 
-Open: X.2.1 (IX.1.10) for every proper `X`, and X.2.4, which follows from it; X.2.9 in
-characteristic `p`, for `#k > 𝔠` and in universes other than `0`; X.2.10–X.2.11 (Bertini's
-theorem); X.3.8 over a general base, which needs a discrete valuation ring dominating a
-noetherian local domain (EGA II 7.1.7) and its completed strict henselization.
+Open: X.2.9 in characteristic `p`, for `#k > 𝔠` and in universes other than `0`; X.2.10–X.2.11
+in SGA's hyperplane form.
 
-Not formalized: X.1.6 (the homotopy sequence with `π₀`); the remarks X.2.5, X.2.7, X.2.8, X.2.13,
-X.2.14, X.3.5 and X.3.11; the theorem X.2.6 (the transcendental computation of `π₁` of a smooth
-proper curve); X.3.7 as a criterion (the case of X.3.8 it reduces to is `tameLiftingDVRStatement`);
-X.3.10 (it needs X.2.6).
+Not formalized: X.1.6 (the homotopy sequence with `π₀`); the remarks X.2.5, X.2.7, X.2.8,
+X.3.5 and X.3.11, and X.2.14 apart from `R ≅ κ⟦T⟧` (Tamagawa's theorem); the theorem X.2.6 (the
+transcendental computation of `π₁` of a smooth proper curve); X.3.7 as a criterion (the case of
+X.3.8 it reduces to is `tameLiftingDVRStatement`); X.3.10 for `g ≥ 1` (it needs X.2.6).
 -/

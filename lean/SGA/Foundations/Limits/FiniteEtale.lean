@@ -228,9 +228,13 @@ section BaseChange
 
 set_option backward.isDefEq.respectTransparency false in
 variable (E) in
-/-- For `p : X ⟶ E.obj j`, the diagram `k ↦ X ×_{E j} E k` over `Over j`. -/
+/-- For `p : X ⟶ E.obj j`, the diagram `k ↦ X ×_{E j} E k` over `Over j`.
+
+The Stacks Project in Lean has `AlgebraicGeometry.Scheme.baseChangeDiagram` (with
+`baseChangeCone`, `isLimitBaseChangeCone`); these are the repo's own definitions, kept separate
+until they are compared. -/
 @[simps]
-noncomputable def Scheme.baseChangeDiagram {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j) :
+noncomputable def Scheme.baseChangeDiagramOver {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j) :
     Over j ⥤ Scheme.{u} where
   obj k := pullback p (E.map k.hom)
   map {k k'} g := pullback.map p (E.map k.hom) p (E.map k'.hom) (𝟙 X) (E.map g.left) (𝟙 _)
@@ -245,17 +249,17 @@ noncomputable def Scheme.baseChangeDiagram {j : I} {X : Scheme.{u}} (p : X ⟶ E
 /-- The projections `X ×_{E j} E k ⟶ E k`. -/
 @[simps]
 noncomputable def Scheme.baseChangeDiagramSnd {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j) :
-    Scheme.baseChangeDiagram E p ⟶ Over.forget j ⋙ E where
+    Scheme.baseChangeDiagramOver E p ⟶ Over.forget j ⋙ E where
   app _ := pullback.snd _ _
   naturality _ _ _ := pullback.lift_snd _ _ _
 
 set_option backward.isDefEq.respectTransparency false in
 lemma Scheme.isPullback_baseChangeDiagram_map {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j)
     {k k' : Over j} (g : k ⟶ k') :
-    IsPullback ((Scheme.baseChangeDiagram E p).map g) (pullback.snd p (E.map k.hom))
+    IsPullback ((Scheme.baseChangeDiagramOver E p).map g) (pullback.snd p (E.map k.hom))
       (pullback.snd p (E.map k'.hom)) (E.map g.left) := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
-  have h₁ : (Scheme.baseChangeDiagram E p).map g ≫ pullback.fst p (E.map k'.hom) =
+  have h₁ : (Scheme.baseChangeDiagramOver E p).map g ≫ pullback.fst p (E.map k'.hom) =
       pullback.fst p (E.map k.hom) := by
     simp [pullback.map]
   have h₂ : E.map g.left ≫ E.map k'.hom = E.map k.hom := by rw [← E.map_comp, Over.w g]
@@ -263,35 +267,36 @@ lemma Scheme.isPullback_baseChangeDiagram_map {j : I} {X : Scheme.{u}} (p : X �
   exact IsPullback.of_hasPullback _ _
 
 instance [∀ {i j} (f : i ⟶ j), IsAffineHom (E.map f)] {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j)
-    {k k' : Over j} (g : k ⟶ k') : IsAffineHom ((Scheme.baseChangeDiagram E p).map g) :=
+    {k k' : Over j} (g : k ⟶ k') : IsAffineHom ((Scheme.baseChangeDiagramOver E p).map g) :=
   MorphismProperty.of_isPullback (Scheme.isPullback_baseChangeDiagram_map p g).flip inferInstance
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The cone over `k ↦ X ×_{E j} E k` defined by a cartesian square `Y ⟶ X` over
 `c.pt ⟶ E j`. -/
 @[simps]
-noncomputable def Scheme.baseChangeCone {j : I} {X Y : Scheme.{u}} {p : X ⟶ E.obj j}
+noncomputable def Scheme.baseChangeConeOver {j : I} {X Y : Scheme.{u}} {p : X ⟶ E.obj j}
     {e : Y ⟶ X} {q : Y ⟶ c.pt} (h : IsPullback e q p (c.π.app j)) :
-    Cone (Scheme.baseChangeDiagram E p) where
+    Cone (Scheme.baseChangeDiagramOver E p) where
   pt := Y
   π.app k := pullback.lift e (q ≫ c.π.app k.left) (by rw [h.w, Category.assoc, c.w k.hom])
   π.naturality k k' g := by
     apply pullback.hom_ext
     · simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp,
-        baseChangeDiagram_map, pullback.map, Category.assoc, pullback.lift_fst, Category.comp_id]
+        baseChangeDiagramOver_map, pullback.map, Category.assoc, pullback.lift_fst,
+        Category.comp_id]
     · simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp,
-        baseChangeDiagram_map, pullback.map, Category.assoc, pullback.lift_snd,
+        baseChangeDiagramOver_map, pullback.map, Category.assoc, pullback.lift_snd,
         pullback.lift_snd_assoc, c.w g.left]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Restricting a cartesian square to a lower level of the diagram. -/
 lemma Scheme.isPullback_baseChangeCone {j : I} {X Y : Scheme.{u}} {p : X ⟶ E.obj j}
     {e : Y ⟶ X} {q : Y ⟶ c.pt} (h : IsPullback e q p (c.π.app j)) (k : Over j) :
-    IsPullback ((Scheme.baseChangeCone h).π.app k) q (pullback.snd p (E.map k.hom))
+    IsPullback ((Scheme.baseChangeConeOver h).π.app k) q (pullback.snd p (E.map k.hom))
       (c.π.app k.left) := by
   have s : IsPullback e q p (c.π.app k.left ≫ E.map k.hom) := by rwa [c.w k.hom]
   have t := IsPullback.of_right' s (IsPullback.of_hasPullback _ _)
-  have key : (Scheme.baseChangeCone h).π.app k =
+  have key : (Scheme.baseChangeConeOver h).π.app k =
       (IsPullback.of_hasPullback p (E.map k.hom)).lift e (q ≫ c.π.app k.left)
         (by rw [s.w, Category.assoc]) := by
     apply pullback.hom_ext <;> simp
@@ -300,10 +305,10 @@ lemma Scheme.isPullback_baseChangeCone {j : I} {X Y : Scheme.{u}} {p : X ⟶ E.o
 
 attribute [local instance] CategoryTheory.isConnected_of_hasTerminal in
 /-- The limit of `k ↦ X ×_{E j} E k` is `X ×_{E j} c.pt`. -/
-noncomputable def Scheme.isLimitBaseChangeCone [IsCofiltered I] (hc : IsLimit c) {j : I}
+noncomputable def Scheme.isLimitBaseChangeConeOver [IsCofiltered I] (hc : IsLimit c) {j : I}
     {X Y : Scheme.{u}} {p : X ⟶ E.obj j} {e : Y ⟶ X} {q : Y ⟶ c.pt}
-    (h : IsPullback e q p (c.π.app j)) : IsLimit (Scheme.baseChangeCone h) :=
-  isLimitOfIsPullbackOfIsConnected (Scheme.baseChangeDiagramSnd p) (Scheme.baseChangeCone h)
+    (h : IsPullback e q p (c.π.app j)) : IsLimit (Scheme.baseChangeConeOver h) :=
+  isLimitOfIsPullbackOfIsConnected (Scheme.baseChangeDiagramSnd p) (Scheme.baseChangeConeOver h)
     (c.whisker (Over.forget j))
     { hom := q
       w _ := (pullback.lift_snd _ _ _).symm }
@@ -314,22 +319,22 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The projections `X ×_{E j} E k ⟶ E j`. -/
 @[simps]
 noncomputable def Scheme.baseChangeDiagramToBase {j : I} {X : Scheme.{u}} (p : X ⟶ E.obj j) :
-    Scheme.baseChangeDiagram E p ⟶ (Functor.const _).obj (E.obj j) where
+    Scheme.baseChangeDiagramOver E p ⟶ (Functor.const _).obj (E.obj j) where
   app k := pullback.snd _ _ ≫ E.map k.hom
   naturality k k' g := by
-    simp only [Functor.const_obj_obj, baseChangeDiagram_map, Functor.const_obj_map,
+    simp only [Functor.const_obj_obj, baseChangeDiagramOver_map, Functor.const_obj_map,
       Category.comp_id, pullback.map, pullback.lift_snd_assoc,
       Category.assoc, ← E.map_comp, Over.w g]
 
 lemma Scheme.compactSpace_baseChangeDiagram [∀ i, CompactSpace (E.obj i)] {j : I}
     {X : Scheme.{u}} (p : X ⟶ E.obj j) [QuasiCompact p] (k : Over j) :
-    CompactSpace ((Scheme.baseChangeDiagram E p).obj k) :=
+    CompactSpace ((Scheme.baseChangeDiagramOver E p).obj k) :=
   @QuasiCompact.compactSpace_of_compactSpace _ _ (pullback.snd p (E.map k.hom))
     (MorphismProperty.of_isPullback (IsPullback.of_hasPullback p (E.map k.hom)) ‹_›) _
 
 lemma Scheme.quasiSeparatedSpace_baseChangeDiagram [∀ i, QuasiSeparatedSpace (E.obj i)] {j : I}
     {X : Scheme.{u}} (p : X ⟶ E.obj j) [QuasiSeparated p] (k : Over j) :
-    QuasiSeparatedSpace ((Scheme.baseChangeDiagram E p).obj k) :=
+    QuasiSeparatedSpace ((Scheme.baseChangeDiagramOver E p).obj k) :=
   @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd p (E.map k.hom)) _
     (MorphismProperty.of_isPullback (IsPullback.of_hasPullback p (E.map k.hom)) ‹_›)
 
@@ -341,10 +346,10 @@ noncomputable def Scheme.baseChangeDiagramMapHom {j : I} {X₁ X₂ : Scheme.{u}
     (θ : pullback p₁ (E.map k.hom) ⟶ pullback p₂ (E.map k.hom))
     (hθ : θ ≫ pullback.snd _ _ = pullback.snd _ _) :
     pullback p₁ (E.map l.hom) ⟶ pullback p₂ (E.map l.hom) :=
-  pullback.lift ((Scheme.baseChangeDiagram E p₁).map g ≫ θ ≫ pullback.fst _ _)
+  pullback.lift ((Scheme.baseChangeDiagramOver E p₁).map g ≫ θ ≫ pullback.fst _ _)
     (pullback.snd _ _) (by
       rw [Category.assoc, Category.assoc, pullback.condition, reassoc_of% hθ]
-      simp only [baseChangeDiagram_map, pullback.map, pullback.lift_snd_assoc]
+      simp only [baseChangeDiagramOver_map, pullback.map, pullback.lift_snd_assoc]
       rw [Category.assoc, ← E.map_comp, Over.w g])
 
 set_option backward.isDefEq.respectTransparency false in
@@ -354,7 +359,7 @@ lemma Scheme.baseChangeDiagramMapHom_fst {j : I} {X₁ X₂ : Scheme.{u}} {p₁ 
     (θ : pullback p₁ (E.map k.hom) ⟶ pullback p₂ (E.map k.hom))
     (hθ : θ ≫ pullback.snd _ _ = pullback.snd _ _) :
     Scheme.baseChangeDiagramMapHom g θ hθ ≫ pullback.fst _ _ =
-      (Scheme.baseChangeDiagram E p₁).map g ≫ θ ≫ pullback.fst _ _ :=
+      (Scheme.baseChangeDiagramOver E p₁).map g ≫ θ ≫ pullback.fst _ _ :=
   pullback.lift_fst _ _ _
 
 set_option backward.isDefEq.respectTransparency false in
@@ -372,11 +377,11 @@ lemma Scheme.baseChangeDiagramMapHom_comp_map {j : I} {X₁ X₂ : Scheme.{u}} {
     {p₂ : X₂ ⟶ E.obj j} {k l : Over j} (g : l ⟶ k)
     (θ : pullback p₁ (E.map k.hom) ⟶ pullback p₂ (E.map k.hom))
     (hθ : θ ≫ pullback.snd _ _ = pullback.snd _ _) :
-    Scheme.baseChangeDiagramMapHom g θ hθ ≫ (Scheme.baseChangeDiagram E p₂).map g =
-      (Scheme.baseChangeDiagram E p₁).map g ≫ θ := by
+    Scheme.baseChangeDiagramMapHom g θ hθ ≫ (Scheme.baseChangeDiagramOver E p₂).map g =
+      (Scheme.baseChangeDiagramOver E p₁).map g ≫ θ := by
   apply pullback.hom_ext
   · simp [baseChangeDiagramMapHom, pullback.map]
-  · simp only [baseChangeDiagramMapHom, baseChangeDiagram_map, pullback.map, Category.assoc,
+  · simp only [baseChangeDiagramMapHom, baseChangeDiagramOver_map, pullback.map, Category.assoc,
       pullback.lift_snd, pullback.lift_snd_assoc, hθ]
 
 variable [IsCofiltered I] [∀ {i j} (f : i ⟶ j), IsAffineHom (E.map f)]
@@ -392,12 +397,12 @@ theorem Scheme.exists_hom_of_isPullback (hc : IsLimit c) {j : I} {X₁ X₂ Y : 
     (h : IsPullback e₁ q p₁ (c.π.app j)) (e₂ : Y ⟶ X₂) (he₂ : e₂ ≫ p₂ = q ≫ c.π.app j) :
     ∃ (k : Over j) (b : pullback p₁ (E.map k.hom) ⟶ X₂),
       b ≫ p₂ = pullback.snd p₁ (E.map k.hom) ≫ E.map k.hom ∧
-        (Scheme.baseChangeCone h).π.app k ≫ b = e₂ := by
+        (Scheme.baseChangeConeOver h).π.app k ≫ b = e₂ := by
   have := Scheme.compactSpace_baseChangeDiagram p₁
   have := Scheme.quasiSeparatedSpace_baseChangeDiagram p₁
   obtain ⟨k, b, hb, hb'⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
-    (Scheme.baseChangeDiagram E p₁) (Scheme.baseChangeDiagramToBase p₁) p₂
-    (Scheme.baseChangeCone h) (Scheme.isLimitBaseChangeCone hc h) e₂ (by
+    (Scheme.baseChangeDiagramOver E p₁) (Scheme.baseChangeDiagramToBase p₁) p₂
+    (Scheme.baseChangeConeOver h) (Scheme.isLimitBaseChangeConeOver hc h) e₂ (by
       ext k
       simp [he₂, c.w k.hom])
   exact ⟨k, b, hb', hb⟩
@@ -412,14 +417,16 @@ theorem Scheme.exists_map_comp_eq_of_isPullback (hc : IsLimit c) {j : I} {X₁ X
     (h : IsPullback e₁ q p₁ (c.π.app j)) {k : Over j} (b b' : pullback p₁ (E.map k.hom) ⟶ X₂)
     (hb : b ≫ p₂ = pullback.snd p₁ (E.map k.hom) ≫ E.map k.hom)
     (hb' : b' ≫ p₂ = pullback.snd p₁ (E.map k.hom) ≫ E.map k.hom)
-    (hbb' : (Scheme.baseChangeCone h).π.app k ≫ b = (Scheme.baseChangeCone h).π.app k ≫ b') :
+    (hbb' :
+      (Scheme.baseChangeConeOver h).π.app k ≫ b = (Scheme.baseChangeConeOver h).π.app k ≫ b') :
     ∃ (l : Over j) (g : l ⟶ k),
-      (Scheme.baseChangeDiagram E p₁).map g ≫ b = (Scheme.baseChangeDiagram E p₁).map g ≫ b' := by
+      (Scheme.baseChangeDiagramOver E p₁).map g ≫ b =
+        (Scheme.baseChangeDiagramOver E p₁).map g ≫ b' := by
   have := Scheme.compactSpace_baseChangeDiagram p₁
   have := Scheme.quasiSeparatedSpace_baseChangeDiagram p₁
-  exact Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType (Scheme.baseChangeDiagram E p₁)
-    (Scheme.baseChangeDiagramToBase p₁) p₂ (Scheme.baseChangeCone h)
-    (Scheme.isLimitBaseChangeCone hc h) b b' hb.symm hb'.symm hbb'
+  exact Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType (Scheme.baseChangeDiagramOver E p₁)
+    (Scheme.baseChangeDiagramToBase p₁) p₂ (Scheme.baseChangeConeOver h)
+    (Scheme.isLimitBaseChangeConeOver hc h) b b' hb.symm hb'.symm hbb'
 
 set_option backward.isDefEq.respectTransparency false in
 /-- EGA IV 8.8.2 (i) for isomorphisms: two finitely presented `E j`-schemes `X₁`, `X₂` whose
@@ -432,7 +439,8 @@ theorem Scheme.exists_iso_of_isPullback (hc : IsLimit c) {j : I} {X₁ X₂ Y : 
     (h₁ : IsPullback e₁ q p₁ (c.π.app j)) (h₂ : IsPullback e₂ q p₂ (c.π.app j)) :
     ∃ (k : Over j) (θ : pullback p₁ (E.map k.hom) ≅ pullback p₂ (E.map k.hom)),
       θ.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
-        (Scheme.baseChangeCone h₁).π.app k ≫ θ.hom = (Scheme.baseChangeCone h₂).π.app k := by
+        (Scheme.baseChangeConeOver h₁).π.app k ≫ θ.hom =
+          (Scheme.baseChangeConeOver h₂).π.app k := by
   obtain ⟨k₁, b₁, hb₁, hb₁'⟩ := Scheme.exists_hom_of_isPullback hc p₂ h₁ e₂ h₂.w
   obtain ⟨k₂, b₂, hb₂, hb₂'⟩ := Scheme.exists_hom_of_isPullback hc p₁ h₂ e₁ h₁.w
   let k₃ := IsCofiltered.min k₁ k₂
@@ -440,24 +448,25 @@ theorem Scheme.exists_iso_of_isPullback (hc : IsLimit c) {j : I} {X₁ X₂ Y : 
   let g₂ : k₃ ⟶ k₂ := IsCofiltered.minToRight k₁ k₂
   -- the two morphisms at level `k₃`
   let θ₀ : pullback p₁ (E.map k₃.hom) ⟶ pullback p₂ (E.map k₃.hom) :=
-    pullback.lift ((Scheme.baseChangeDiagram E p₁).map g₁ ≫ b₁) (pullback.snd _ _) (by
+    pullback.lift ((Scheme.baseChangeDiagramOver E p₁).map g₁ ≫ b₁) (pullback.snd _ _) (by
       rw [Category.assoc, hb₁]
-      simp only [baseChangeDiagram_map, pullback.map, pullback.lift_snd_assoc]
+      simp only [baseChangeDiagramOver_map, pullback.map, pullback.lift_snd_assoc]
       rw [Category.assoc, ← E.map_comp, Over.w g₁])
   let θ₀' : pullback p₂ (E.map k₃.hom) ⟶ pullback p₁ (E.map k₃.hom) :=
-    pullback.lift ((Scheme.baseChangeDiagram E p₂).map g₂ ≫ b₂) (pullback.snd _ _) (by
+    pullback.lift ((Scheme.baseChangeDiagramOver E p₂).map g₂ ≫ b₂) (pullback.snd _ _) (by
       rw [Category.assoc, hb₂]
-      simp only [baseChangeDiagram_map, pullback.map, pullback.lift_snd_assoc]
+      simp only [baseChangeDiagramOver_map, pullback.map, pullback.lift_snd_assoc]
       rw [Category.assoc, ← E.map_comp, Over.w g₂])
   have hθ₀ : θ₀ ≫ pullback.snd _ _ = pullback.snd _ _ := pullback.lift_snd _ _ _
   have hθ₀' : θ₀' ≫ pullback.snd _ _ = pullback.snd _ _ := pullback.lift_snd _ _ _
-  have hπθ₀ : (Scheme.baseChangeCone h₁).π.app k₃ ≫ θ₀ = (Scheme.baseChangeCone h₂).π.app k₃ := by
+  have hπθ₀ :
+      (Scheme.baseChangeConeOver h₁).π.app k₃ ≫ θ₀ = (Scheme.baseChangeConeOver h₂).π.app k₃ := by
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, Cone.w, hb₁']
       simp
     · simp [θ₀]
-  have hπθ₀' : (Scheme.baseChangeCone h₂).π.app k₃ ≫ θ₀' =
-      (Scheme.baseChangeCone h₁).π.app k₃ := by
+  have hπθ₀' : (Scheme.baseChangeConeOver h₂).π.app k₃ ≫ θ₀' =
+      (Scheme.baseChangeConeOver h₁).π.app k₃ := by
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, Cone.w, hb₂']
       simp
@@ -496,10 +505,10 @@ theorem Scheme.exists_iso_of_isPullback (hc : IsLimit c) {j : I} {X₁ X₂ Y : 
   refine ⟨k, ⟨θ, θ', hθθ', hθ'θ⟩, pullback.lift_snd _ _ _, ?_⟩
   apply pullback.hom_ext
   · rw [Category.assoc, Scheme.baseChangeDiagramMapHom_fst, ← Category.assoc, Cone.w]
-    have e₁ : (Scheme.baseChangeCone h₁).π.app k₃ ≫ θ₀ ≫ pullback.fst _ _ = e₂ := by
+    have e₁ : (Scheme.baseChangeConeOver h₁).π.app k₃ ≫ θ₀ ≫ pullback.fst _ _ = e₂ := by
       simp only [θ₀, pullback.lift_fst]
       rw [← Category.assoc, Cone.w, hb₁']
-    have e₂' : (Scheme.baseChangeCone h₂).π.app k ≫ pullback.fst _ _ = e₂ := by simp
+    have e₂' : (Scheme.baseChangeConeOver h₂).π.app k ≫ pullback.fst _ _ = e₂ := by simp
     exact e₁.trans e₂'.symm
   · simp [θ]
 
@@ -752,8 +761,8 @@ theorem Scheme.finiteEtaleDescends_of_sup_eq_top (hc : IsLimit c) {i : I}
   have : Etale qW₀ := MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _) ‹_›
   have hV₀ := Scheme.isPullback_baseChangeCone (E := EV) (c := opensCone E c i V) hV kV
   have hW₀ := Scheme.isPullback_baseChangeCone (E := EW) (c := opensCone E c i W) hW kW
-  let eV₀ := (Scheme.baseChangeCone (E := EV) (c := opensCone E c i V) hV).π.app kV
-  let eW₀ := (Scheme.baseChangeCone (E := EW) (c := opensCone E c i W) hW).π.app kW
+  let eV₀ := (Scheme.baseChangeConeOver (E := EV) (c := opensCone E c i V) hV).π.app kV
+  let eW₀ := (Scheme.baseChangeConeOver (E := EW) (c := opensCone E c i W) hW).π.app kW
   -- their restrictions over `V ⊓ W`
   let ιV₀ : EM.obj j₀ ⟶ EV.obj j₀ := (E.obj j₀.left).homOfLE
     (Scheme.Hom.preimage_mono _ inf_le_left)
@@ -844,10 +853,10 @@ theorem Scheme.finiteEtaleDescends_of_sup_eq_top (hc : IsLimit c) {i : I}
     rw [← Scheme.Hom.comp_preimage, c.w]
   have hVl := Scheme.isPullback_baseChangeCone (E := EV) (c := opensCone E c i V) hV₀ k
   have hWl := Scheme.isPullback_baseChangeCone (E := EW) (c := opensCone E c i W) hW₀ k
-  let eVl := (Scheme.baseChangeCone (E := EV) (c := opensCone E c i V) hV₀).π.app k
-  let eWl := (Scheme.baseChangeCone (E := EW) (c := opensCone E c i W) hW₀).π.app k
-  let eM := (Scheme.baseChangeCone (E := EM) (c := opensCone E c i (V ⊓ W)) hM₁).π.app k
-  let eMB := (Scheme.baseChangeCone (E := EM) (c := opensCone E c i (V ⊓ W)) hMW₁).π.app k
+  let eVl := (Scheme.baseChangeConeOver (E := EV) (c := opensCone E c i V) hV₀).π.app k
+  let eWl := (Scheme.baseChangeConeOver (E := EW) (c := opensCone E c i W) hW₀).π.app k
+  let eM := (Scheme.baseChangeConeOver (E := EM) (c := opensCone E c i (V ⊓ W)) hM₁).π.app k
+  let eMB := (Scheme.baseChangeConeOver (E := EM) (c := opensCone E c i (V ⊓ W)) hMW₁).π.app k
   have heVl : eVl ≫ pullback.fst _ _ = eV₀ := by simp [eVl, eV₀]
   have heWl : eWl ≫ pullback.fst _ _ = eW₀ := by simp [eWl, eW₀]
   have heVl' : eVl ≫ pV = q ∣_ XV ≫ (opensCone E c i V).π.app l := by

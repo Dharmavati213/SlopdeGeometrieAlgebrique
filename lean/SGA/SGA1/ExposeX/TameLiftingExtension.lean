@@ -132,7 +132,7 @@ private theorem isEtaleAt_chart (hn : (n : V) ∉ maximalIdeal V) {X : Scheme.{u
         = (Scheme.ΓSpecIso (.of V)).inv ≫ (pr ≫ f).appLE ⊤ (pr ⁻¹ᵁ V') le_top :=
           congrArg _ hcomp1
       _ = (Scheme.ΓSpecIso (.of V)).inv ≫ (fn ≫ gn).appLE ⊤ (pr ⁻¹ᵁ V') le_top :=
-          congrArg _ (Scheme.Hom.appLE_congr_hom hcond.symm _ _ _ _)
+          congrArg _ (Scheme.Hom.appLE_congr_hom' hcond.symm _ _ _ _)
       _ = (Scheme.ΓSpecIso (.of V)).inv ≫ (gn).appTop ≫ fn.appLE ⊤ (pr ⁻¹ᵁ V') le_top :=
           congrArg _ hcomp2.symm
       _ = ((Scheme.ΓSpecIso (.of V)).inv ≫ (gn).appTop) ≫ fn.appLE ⊤ (pr ⁻¹ᵁ V') le_top :=
@@ -166,7 +166,7 @@ private theorem isEtaleAt_chart (hn : (n : V) ∉ maximalIdeal V) {X : Scheme.{u
   have : IsNoetherianRing Γ(X, V') := IsLocallyNoetherian.component_noetherian ⟨V', hV'⟩
   have : IsRegularRing Γ(X, V') :=
     ExposeII.isRegularRing_of_isRegularLocalRing_stalk hV' fun x ↦ hreg x
-  have : IsIntegrallyClosed Γ(X, V') := IsRegularRing.isIntegrallyClosed
+  have : IsIntegrallyClosed Γ(X, V') := IsRegularRing.isIntegrallyClosed'
   -- the chart `A'π = Γ(U, U ∩ V') = A'[1/π]` of the generic fibre
   have hUV' : U.ι ''ᵁ U.ι ⁻¹ᵁ V' = X.basicOpen (algebraMap V Γ(X, V') π) := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, hU]
@@ -269,7 +269,7 @@ private theorem isEtaleAt_chart (hn : (n : V) ∉ maximalIdeal V) {X : Scheme.{u
       simp only [Category.assoc]
       exact hmor.symm
     exact (e1.trans (congrArg (fun φ ↦ pr.app V' ≫ φ) e4)).symm.trans
-      ((Scheme.Hom.appLE_congr_hom hmor' _ _ _ _).trans
+      ((Scheme.Hom.appLE_congr_hom' hmor' _ _ _ _).trans
         (e2.trans (congrArg (fun φ ↦ U.ι.app V' ≫ φ) e3)))
   have : IsScalarTower Γ(X, V') Γ(Z.left, Z.hom ⁻¹ᵁ U.ι ⁻¹ᵁ V')
       Γ(W, (w ≫ (pr ⁻¹ᵁ U).ι) ⁻¹ᵁ pr ⁻¹ᵁ V') := .of_algebraMap_eq fun a ↦

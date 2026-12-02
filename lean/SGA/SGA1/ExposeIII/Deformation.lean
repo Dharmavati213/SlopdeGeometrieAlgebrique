@@ -163,7 +163,13 @@ lemma isNilpotent_map (hJ : IsNilpotent J) (T : Type*) [CommRing T] [Algebra R T
 
 /-- III.6.2 (affine case), via III.4.2: a lift `B → B'` of an isomorphism
 `B ⧸ J B ≃ B' ⧸ J B'` is an isomorphism when `B'` is flat. Hence the isomorphisms lifting a
-given one are the lifts of `B → B' ⧸ J B'`, which form a torsor by III.5.1. -/
+given one are the lifts of `B → B' ⧸ J B'`, which form a torsor by III.5.1.
+
+SGA's statement is that the sheaf on `X₀` of isomorphisms `X_{n+1} ≅ X'_{n+1}` inducing the
+identity on `Xₙ` is a principal homogeneous sheaf under `𝒢`. Only this ring-level step, for affine
+`X_{n+1} = Spec B`, `X'_{n+1} = Spec B'` over an affine base, is proved here; the sheaf and its
+action are not constructed. For arbitrary schemes, see `thickeningHomEquivHom` in
+`AutomorphismsThickening.lean`. -/
 theorem bijective_of_comp_eq [Module.Flat R B'] (hJ : IsNilpotent J)
     (e₀ : (B ⧸ J.map (algebraMap R B)) ≃ₐ[R] (B' ⧸ J.map (algebraMap R B'))) (φ : B →ₐ[R] B')
     (hφ : ∀ x, Ideal.Quotient.mk _ (φ x) = e₀ (Ideal.Quotient.mk _ x)) :
@@ -194,7 +200,11 @@ theorem exists_algEquiv_lift [Algebra.FormallySmooth R B] [Module.Flat R B'] (hJ
 and `I` an ideal of `R`. A morphism `Yₙ → Xₙ` over `Sₙ = Spec (R ⧸ Iⁿ)`, i.e. an
 `R ⧸ Iⁿ`-algebra map `u : (R ⧸ Iⁿ) ⊗ A → (R ⧸ Iⁿ) ⊗ C`, is an isomorphism as soon as its
 reduction modulo `I` is one. "Proceeding as in III.4.2": `(R ⧸ Iⁿ) ⊗ C` is flat over `R ⧸ Iⁿ`
-and `I ⧸ Iⁿ` is nilpotent. -/
+and `I ⧸ Iⁿ` is nilpotent.
+
+SGA's statement is about the morphism `ĝ : Ŷ → X̂` of formal schemes of III.5.6, for any `Y` flat
+over an affine `S`. Here `X`, `Y` and `S` are affine, and the statement is for one `n` at a time
+(not for `ĝ`). -/
 theorem bijective_baseChange_iff {R A C : Type u} [CommRing R] [CommRing A] [CommRing C]
     [Algebra R A] [Algebra R C] [Module.Flat R C] (I : Ideal R) (n : ℕ)
     (u : (R ⧸ I ^ n) ⊗[R] A →ₐ[R ⧸ I ^ n] (R ⧸ I ^ n) ⊗[R] C) :
@@ -217,7 +227,12 @@ lemma sq_map_pow_succ_eq_bot (I : Ideal C) (n : ℕ) :
   exact Ideal.map_mono (Ideal.pow_le_pow_right (by omega))
 
 /-- III.5.4 and III.5.6 (affine case): if `A` is formally smooth over `R`, every map
-`A → C ⧸ Iⁿ⁺¹` extends to a map `A → Ĉ` into the `I`-adic completion. -/
+`A → C ⧸ Iⁿ⁺¹` extends to a map `A → Ĉ` into the `I`-adic completion.
+
+SGA's III.5.6 is for any `Y` flat over an affine `S` with locally free `𝓘ⁿ/𝓘ⁿ⁺¹`: the obstruction
+lies in `H¹(Y₀, 𝒢₀) ⊗ gr^{n+1}`, and `gₙ` extends to `ĝ : Ŷ → X̂` when `H¹(Y₀, 𝒢₀) = 0`. Here
+`X = Spec A`, `Y = Spec C` and `S = Spec R` are affine, so that no cohomological hypothesis (and no
+flatness of `C`) is needed; the obstruction class is not constructed. -/
 theorem exists_lift_adicCompletion [Algebra.FormallySmooth R A] (I : Ideal C) (n : ℕ)
     (g : A →ₐ[R] C ⧸ I ^ (n + 1)) :
     ∃ ĝ : A →ₐ[R] AdicCompletion I C,

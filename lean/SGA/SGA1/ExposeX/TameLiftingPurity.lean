@@ -115,7 +115,7 @@ theorem etale_integralClosure_of_isRegularRing (ht : t ≠ 0)
       t ∈ q.comap (algebraMap S (integralClosure S C)) →
       (q.comap (algebraMap S (integralClosure S C))).height = 1 → Algebra.IsEtaleAt S q) :
     Module.Finite S (integralClosure S C) ∧ Algebra.Etale S (integralClosure S C) := by
-  have : IsIntegrallyClosed S := IsRegularRing.isIntegrallyClosed
+  have : IsIntegrallyClosed S := IsRegularRing.isIntegrallyClosed'
   have hfin : Module.Finite S (integralClosure S C) := finite_integralClosure_of_etale_away ht C
   refine ⟨hfin, ?_⟩
   have : Algebra.FinitePresentation S (integralClosure S C) :=

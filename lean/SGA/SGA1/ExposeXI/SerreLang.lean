@@ -20,8 +20,10 @@ in `AbelianVarietyMulN`) and from SGA's cited fact that `n_A` is an isogeny
 `ℓ`-primary clause is proved for every prime `ℓ ≠ char k`
 (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`, in `TateModulePrimeToP`). In characteristic
 `p > 0`, XI.2.1 for `A` is equivalent to its `p`-primary clause
-(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`, in `TateModuleProduct`),
-which is open; it follows from `p_A` being an isogeny (`exists_tateModule_equiv_of_charP`).
+(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`, in `TateModuleProduct`);
+it follows from `p_A` being an isogeny (`exists_tateModule_equiv_of_charP`), which is proved in
+`MulNIsogeny` from Axiom's Stacks Project in Lean (`mulNIsogenyStatement`), so XI.2.1 holds in
+every characteristic (`abelianVarietyFundamentalGroupStatement`, in `MulNIsogeny`).
 
 SGA derives it from the fact that a pointed connected principal covering of `A` with commutative
 group is an isogeny, and every isogeny is a quotient of some `n_A`. We use instead only the

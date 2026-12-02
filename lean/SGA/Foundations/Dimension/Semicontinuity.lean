@@ -48,7 +48,7 @@ namespace PrimeSpectrum
 variable (R) in
 /-- The dimension at `q` of the fibre of `Spec S → Spec R` through `q` (EGA IV §13.1). -/
 noncomputable def fiberDimAt (q : PrimeSpectrum S) : WithBot ℕ∞ :=
-  topologicalKrullDimAt (comap (algebraMap R S) ⁻¹' {comap (algebraMap R S) q}) ⟨q, rfl⟩
+  localTopologicalKrullDim (comap (algebraMap R S) ⁻¹' {comap (algebraMap R S) q}) ⟨q, rfl⟩
 
 /-- For `S` of finite type over `R`, the dimension of the fibre at `q` is the height plus the
 coheight of `q` in the fibre (the fibre being ordered by inclusion of primes). -/
@@ -57,8 +57,8 @@ theorem fiberDimAt_eq [Algebra.FiniteType R S] (q : PrimeSpectrum S) :
       coheight (⟨q, rfl⟩ : comap (algebraMap R S) ⁻¹' {comap (algebraMap R S) q}) : ℕ∞) :
         WithBot ℕ∞) := by
   set p := comap (algebraMap R S) q
-  rw [fiberDimAt, ← (preimageHomeomorphFiber R S p).topologicalKrullDimAt_eq,
-    Algebra.FiniteType.topologicalKrullDimAt_eq p.asIdeal.ResidueField,
+  rw [fiberDimAt, ← (preimageHomeomorphFiber R S p).localTopologicalKrullDim_eq,
+    Algebra.FiniteType.localTopologicalKrullDim_eq p.asIdeal.ResidueField,
     ← height_orderIso (preimageOrderIsoFiber R S p),
     ← coheight_orderIso (preimageOrderIsoFiber R S p)]
   rfl
@@ -104,14 +104,16 @@ open Algebra.TensorProduct
 variable {P T : Type*} [CommRing P] [CommRing T] [Algebra R P] [Algebra P T] [Algebra R T]
   [IsScalarTower R P T]
 
-/-- The map of fibres over `p` induced by `P → T`, as a `κ(p)`-algebra map. -/
-noncomputable abbrev fiberMap (p : Ideal R) [p.IsPrime] : p.Fiber P →ₐ[p.ResidueField] p.Fiber T :=
+/-- The map of fibres over `p` induced by `P → T`, as a `κ(p)`-algebra map. (Not called
+`fiberMap`: the Stacks Project in Lean has a root-level `fiberMap R S p : S →+* p.Fiber S`.) -/
+noncomputable abbrev fiberAlgHom (p : Ideal R) [p.IsPrime] :
+    p.Fiber P →ₐ[p.ResidueField] p.Fiber T :=
   map (AlgHom.id p.ResidueField p.ResidueField) (IsScalarTower.toAlgHom R P T)
 
 /-- If the map of fibres `κ(p) ⊗ P → κ(p) ⊗ T` over `p` is integral and `T` is of finite type
 over `P`, then `T` is quasi-finite over `P` at every prime lying over `p`. -/
 theorem Algebra.quasiFiniteAt_of_isIntegral_fiberMap [Algebra.FiniteType P T]
-    (pp : PrimeSpectrum R) (hΨ : (fiberMap (P := P) (T := T) pp.asIdeal).toRingHom.IsIntegral)
+    (pp : PrimeSpectrum R) (hΨ : (fiberAlgHom (P := P) (T := T) pp.asIdeal).toRingHom.IsIntegral)
     (x : PrimeSpectrum T) (hx : comap (algebraMap R T) x = pp) :
     Algebra.QuasiFiniteAt P x.asIdeal := by
   set P₀ := comap (algebraMap P T) x
@@ -129,7 +131,7 @@ theorem Algebra.quasiFiniteAt_of_isIntegral_fiberMap [Algebra.FiniteType P T]
     simp [h1, h2]
   -- compatibility of the fibre map with contraction
   have hcompat : ∀ z : PrimeSpectrum (p.Fiber T),
-      (eP.symm (comap (fiberMap (P := P) (T := T) p).toRingHom z) : PrimeSpectrum P) =
+      (eP.symm (comap (fiberAlgHom (P := P) (T := T) p).toRingHom z) : PrimeSpectrum P) =
         comap (algebraMap P T) (eT.symm z) := by
     intro z
     ext1
@@ -143,8 +145,8 @@ theorem Algebra.quasiFiniteAt_of_isIntegral_fiberMap [Algebra.FiniteType P T]
     let z₁ := eT ⟨y₁, hover y₁ h₁⟩
     let z₂ := eT ⟨y₂, hover y₂ h₂⟩
     have hz : z₁ ≤ z₂ := eT.monotone hle
-    have hc : comap (fiberMap (P := P) (T := T) p).toRingHom z₁ =
-        comap (fiberMap (P := P) (T := T) p).toRingHom z₂ := by
+    have hc : comap (fiberAlgHom (P := P) (T := T) p).toRingHom z₁ =
+        comap (fiberAlgHom (P := P) (T := T) p).toRingHom z₂ := by
       apply eP.symm.injective
       ext1
       rw [hcompat, hcompat]
@@ -153,7 +155,7 @@ theorem Algebra.quasiFiniteAt_of_isIntegral_fiberMap [Algebra.FiniteType P T]
     by_contra hne
     have hlt : z₁ < z₂ := lt_of_le_of_ne hz fun h ↦ hne
       (congrArg Subtype.val (eT.injective h))
-    algebraize [(fiberMap (P := P) (T := T) p).toRingHom]
+    algebraize [(fiberAlgHom (P := P) (T := T) p).toRingHom]
     exact (comap_strictMono_of_isIntegral (R := p.Fiber P) hlt).ne hc
   -- hence `x` is isolated in its fibre over `P₀`
   rw [Algebra.quasiFiniteAt_iff_isOpen_singleton_fiber x]
@@ -223,7 +225,7 @@ theorem fiberDimAt_comap_of_isOpenEmbedding (h : Topology.IsOpenEmbedding (comap
   let ι := (F.restrictPreimage φ) ∘ (Homeomorph.setCongr hset)
   have hι : Topology.IsOpenEmbedding ι :=
     (Set.restrictPreimage_isOpenEmbedding F h).comp (Homeomorph.setCongr hset).isOpenEmbedding
-  have := hι.topologicalKrullDimAt_eq ⟨Q, rfl⟩
+  have := hι.localTopologicalKrullDim_eq ⟨Q, rfl⟩
   exact this
 
 end PrimeSpectrum
@@ -304,16 +306,16 @@ theorem exists_quasiFiniteAt_mvPolynomial [Algebra.FiniteType R S] (q : PrimeSpe
   refine Algebra.quasiFiniteAt_of_isIntegral_fiberMap pp ?_ Q ?_
   · let θ : MvPolynomial (Fin m) κ →ₐ[κ] pp.asIdeal.Fiber (MvPolynomial (Fin m) R) :=
       MvPolynomial.aeval fun i ↦ (algebraMap R κ (r i))⁻¹ • (1 ⊗ₜ MvPolynomial.X i)
-    have hθ : (fiberMap (P := MvPolynomial (Fin m) R) (T := T) pp.asIdeal).comp θ = φ := by
+    have hθ : (fiberAlgHom (P := MvPolynomial (Fin m) R) (T := T) pp.asIdeal).comp θ = φ := by
       refine MvPolynomial.algHom_ext fun i ↦ ?_
       have hri : algebraMap R κ (r i) ≠ 0 := fun h ↦
         hr i (Ideal.algebraMap_residueField_eq_zero.mp h)
       simp only [AlgHom.comp_apply, θ, MvPolynomial.aeval_X, map_smul]
-      rw [fiberMap, map_tmul]
+      rw [fiberAlgHom, map_tmul]
       change (algebraMap R κ (r i))⁻¹ • (1 ⊗ₜ[R] ψ (MvPolynomial.X i)) = _
       rw [MvPolynomial.aeval_X, ← hy i, ← algebraMap_smul κ (r i), smul_smul,
         inv_mul_cancel₀ hri, one_smul]
-    have h : ((fiberMap (P := MvPolynomial (Fin m) R) (T := T) pp.asIdeal).comp
+    have h : ((fiberAlgHom (P := MvPolynomial (Fin m) R) (T := T) pp.asIdeal).comp
         θ).toRingHom.IsIntegral := hθ ▸ hφint
     exact RingHom.IsIntegral.tower_top θ.toRingHom _ h
   · rw [IsScalarTower.algebraMap_eq R S T, comap_comp_apply, hQ]

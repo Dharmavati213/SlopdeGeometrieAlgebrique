@@ -16,7 +16,7 @@ relative to `f` (`Scheme.Modules.Derivation M f`) is a family of additive maps
 `Γ(X, U) → Γ(M, U)`, compatible with restrictions, satisfying the Leibniz rule and vanishing on
 the sections `f^♯ s`; these are the `f⁻¹ 𝒪_Y`-linear derivations of EGA IV 16.5 and of the
 Stacks Project, Tag 01UM. The sheaf of relative differentials `Ω_{X/Y}`
-(`Scheme.Hom.relativeDifferentials f`) is the sheafification of the presheaf of relative
+(`Scheme.Hom.kaehlerDifferentials f`) is the sheafification of the presheaf of relative
 differentials `U ↦ Ω_{𝒪_X(U)/(f⁻¹𝒪_Y)(U)}`; it carries a universal derivation
 `Scheme.Hom.universalDerivation f` (Stacks Project, Tag 01UP; EGA IV 16.5.3):
 
@@ -197,26 +197,29 @@ noncomputable abbrev relativeDifferentialsPresheaf : X.PresheafOfModules :=
   DifferentialsConstruction.relativeDifferentials (F := Opens.map f.base) (R := X.presheaf) f.c
 
 /-- The sheaf of relative differentials `Ω_{X/Y}` of a morphism of schemes `f : X ⟶ Y`: the
-sheafification of the presheaf `U ↦ Ω_{𝒪_X(U) / (f⁻¹𝒪_Y)(U)}` (Stacks Project, Tag 01UM). -/
-noncomputable def relativeDifferentials : X.Modules :=
+sheafification of the presheaf `U ↦ Ω_{𝒪_X(U) / (f⁻¹𝒪_Y)(U)}` (Stacks Project, Tag 01UM).
+
+The Stacks Project in Lean has `AlgebraicGeometry.Scheme.Hom.relativeDifferentials`; this is the
+repo's own definition, kept separate until they are compared. -/
+noncomputable def kaehlerDifferentials : X.Modules :=
   (sheafification (𝟙 X.ringCatSheaf.obj)).obj f.relativeDifferentialsPresheaf
 
 /-- The unit `Ω^{pre}_{X/Y} ⟶ Ω_{X/Y}` of the sheafification. -/
-noncomputable def toRelativeDifferentials :
-    f.relativeDifferentialsPresheaf ⟶ f.relativeDifferentials.val :=
+noncomputable def toKaehlerDifferentials :
+    f.relativeDifferentialsPresheaf ⟶ f.kaehlerDifferentials.val :=
   (sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app _
 
 /-- The universal derivation `d : 𝒪_X → Ω_{X/Y}`. -/
-noncomputable def universalDerivation : f.relativeDifferentials.Derivation f :=
+noncomputable def universalDerivation : f.kaehlerDifferentials.Derivation f :=
   (DifferentialsConstruction.derivation (F := Opens.map f.base) (R := X.presheaf) f.c).postcomp
-    f.toRelativeDifferentials
+    f.toKaehlerDifferentials
 
-lemma universalDerivation_postcomp {N : X.Modules} (α : f.relativeDifferentials ⟶ N) :
+lemma universalDerivation_postcomp {N : X.Modules} (α : f.kaehlerDifferentials ⟶ N) :
     f.universalDerivation.postcomp α =
       (DifferentialsConstruction.derivation (F := Opens.map f.base) (R := X.presheaf) f.c).postcomp
         ((sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).homEquiv _ N α) := by
   have : (sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).homEquiv _ N α =
-      f.toRelativeDifferentials ≫ α.val :=
+      f.toKaehlerDifferentials ≫ α.val :=
     Adjunction.homEquiv_unit _ _ _ _
   rw [this]
   rfl
@@ -237,7 +240,7 @@ noncomputable def isUniversal : f.universalDerivation.Universal where
 /-- The universal property of `Ω_{X/Y}`: `Hom_{𝒪_X}(Ω_{X/Y}, M) ≃ Der_Y(𝒪_X, M)`
 (Stacks Project, Tag 01UP; EGA IV 16.5.3). -/
 noncomputable def relativeDifferentialsHomEquiv (M : X.Modules) :
-    (f.relativeDifferentials ⟶ M) ≃ M.Derivation f :=
+    (f.kaehlerDifferentials ⟶ M) ≃ M.Derivation f :=
   f.isUniversal.homEquiv M
 
 end Scheme.Hom

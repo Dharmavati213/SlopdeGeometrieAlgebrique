@@ -186,7 +186,7 @@ namespace Scheme.Modules
 
 variable {X : Scheme.{u}} {M N : X.Modules}
 
-lemma Hom.app_presheaf_map (φ : M ⟶ N) {U V : X.Opens} (i : U ⟶ V) (x : Γ(M, V)) :
+lemma Hom.app_presheaf_map' (φ : M ⟶ N) {U V : X.Opens} (i : U ⟶ V) (x : Γ(M, V)) :
     φ.app U (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app V x) :=
   congr($(φ.mapPresheaf.naturality i.op) x)
 
@@ -206,7 +206,7 @@ lemma isIso_of_isIso_restrictFunctor_map (φ : M ⟶ N)
   have hinj (W : X.Opens) (s : Γ(M, W)) (hs : φ.app W s = 0) : s = 0 := by
     refine eq_zero_of_locally s fun x hxW ↦ ⟨_, (k x).image_preimage_le W, hmem x W hxW, ?_⟩
     apply (hbij x W).1
-    rw [map_zero, Hom.app_presheaf_map, hs, map_zero]
+    rw [map_zero, Hom.app_presheaf_map', hs, map_zero]
   rw [Hom.isIso_iff_isIso_app]
   intro V
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -226,12 +226,12 @@ lemma isIso_of_isIso_restrictFunctor_map (φ : M ⟶ N)
         refine hinj _ _ ?_
         change φ.app (U x ⊓ U y) (M.presheaf.map (homOfLE inf_le_left).op (sf x) -
           M.presheaf.map (homOfLE inf_le_right).op (sf y)) = 0
-        rw [map_sub, sub_eq_zero, Hom.app_presheaf_map, Hom.app_presheaf_map, hsf, hsf]
+        rw [map_sub, sub_eq_zero, Hom.app_presheaf_map', Hom.app_presheaf_map', hsf, hsf]
         exact presheaf_map_map N _ _ _ _ t)
     refine ⟨s, ?_⟩
     rw [← sub_eq_zero]
     refine eq_zero_of_locally _ fun x hx ↦ ⟨U ⟨x, hx⟩, hUV ⟨x, hx⟩, hmem x V hx, ?_⟩
-    rw [map_sub, sub_eq_zero, ← Hom.app_presheaf_map]
+    rw [map_sub, sub_eq_zero, ← Hom.app_presheaf_map']
     change φ.app (U ⟨x, hx⟩) (M.presheaf.map (homOfLE (hUV ⟨x, hx⟩)).op s) = _
     rw [hs ⟨x, hx⟩, hsf]
 
@@ -258,7 +258,7 @@ lemma baseChangeDerivation_app {M : X'.Modules} (D : M.Derivation f') (T : X.Ope
 /-- The canonical map `g'^* Ω_{X/Y} ⟶ Ω_{X'/Y'}` for a cartesian square, adjoint to
 `Ω_{X/Y} ⟶ g'_* Ω_{X'/Y'}`, `d a ↦ d (g'^♯ a)`. -/
 def relativeDifferentialsBaseChange :
-    (Scheme.Modules.pullback g').obj f.relativeDifferentials ⟶ f'.relativeDifferentials :=
+    (Scheme.Modules.pullback g').obj f.kaehlerDifferentials ⟶ f'.kaehlerDifferentials :=
   ((pullbackPushforwardAdjunction g').homEquiv _ _).symm
     (f.isUniversal.desc (baseChangeDerivation h f'.universalDerivation))
 
@@ -280,7 +280,7 @@ abbrev restrictBaseChangeDerivation {N : S.Modules} (D : N.Derivation (k ≫ f')
 /-- The map `Hom(k^* g'^* Ω_{X/Y}, N) → Der_f(𝒪_X, g'_* k_* N)` given by adjunction. -/
 def restrictPullbackHomDerivation {N : S.Modules}
     (u : (Scheme.Modules.restrictFunctor k).obj
-      ((Scheme.Modules.pullback g').obj f.relativeDifferentials) ⟶ N) :
+      ((Scheme.Modules.pullback g').obj f.kaehlerDifferentials) ⟶ N) :
     ((pushforward g').obj ((pushforward k).obj N)).Derivation f :=
   f.universalDerivation.postcomp ((pullbackPushforwardAdjunction g').homEquiv _ _
     ((Scheme.Modules.restrictAdjunction k).homEquiv _ _ u))
@@ -293,7 +293,7 @@ lemma restrictPullbackHomDerivation_injective {N : S.Modules} :
 
 lemma restrictPullbackHomDerivation_comp {N N' : S.Modules}
     (u : (Scheme.Modules.restrictFunctor k).obj
-      ((Scheme.Modules.pullback g').obj f.relativeDifferentials) ⟶ N) (v : N ⟶ N') :
+      ((Scheme.Modules.pullback g').obj f.kaehlerDifferentials) ⟶ N) (v : N ⟶ N') :
     restrictPullbackHomDerivation k (u ≫ v) =
       (restrictPullbackHomDerivation k u).postcomp
         ((pushforward g').map ((pushforward k).map v)) := by
@@ -311,7 +311,7 @@ lemma restrictBaseChangeDerivation_postcomp {N N' : S.Modules} (D : N.Derivation
 
 set_option backward.isDefEq.respectTransparency false in
 lemma restrictPullbackHomDerivation_restrict_map {N : S.Modules}
-    (β : f'.relativeDifferentials.restrict k ⟶ N) :
+    (β : f'.kaehlerDifferentials.restrict k ⟶ N) :
     restrictPullbackHomDerivation k
         ((Scheme.Modules.restrictFunctor k).map (relativeDifferentialsBaseChange h) ≫ β) =
       restrictBaseChangeDerivation k w ((f'.universalDerivation.restrict k).postcomp β) := by
@@ -335,7 +335,7 @@ theorem isIso_restrictFunctor_map_relativeDifferentialsBaseChange
   set c := (Scheme.Modules.restrictFunctor k).map (relativeDifferentialsBaseChange h)
   obtain ⟨DQ, hDQ⟩ := (hk _).2 (restrictPullbackHomDerivation k
     (𝟙 ((Scheme.Modules.restrictFunctor k).obj
-      ((Scheme.Modules.pullback g').obj f.relativeDifferentials))))
+      ((Scheme.Modules.pullback g').obj f.kaehlerDifferentials))))
   let e := (f'.isUniversal.restrict k).desc DQ
   have he : (f'.universalDerivation.restrict k).postcomp e = DQ :=
     (f'.isUniversal.restrict k).fac DQ
@@ -377,7 +377,7 @@ instance isIso_relativeDifferentialsBaseChange : IsIso (relativeDifferentialsBas
 /-- Base change for the sheaf of differentials: `g'^* Ω_{X/Y} ≅ Ω_{X'/Y'}` for a cartesian
 square (EGA IV 16.4.5; Stacks Project, Tag 01V0). -/
 def relativeDifferentialsBaseChangeIso :
-    (Scheme.Modules.pullback g').obj f.relativeDifferentials ≅ f'.relativeDifferentials :=
+    (Scheme.Modules.pullback g').obj f.kaehlerDifferentials ≅ f'.kaehlerDifferentials :=
   asIso (relativeDifferentialsBaseChange h)
 
 end Scheme.Hom

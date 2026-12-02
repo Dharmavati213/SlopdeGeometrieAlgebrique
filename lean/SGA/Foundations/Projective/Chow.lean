@@ -17,21 +17,21 @@ of `X`, such that `X'` is H-quasi-projective over `S` (H-projective if `X` is pr
 
 The proof follows Hartshorne: cover `X` by finitely many non-empty affine open subsets `Vₖ`,
 embed each `Vₖ` as a closed subscheme of a standard chart `D₊(xᵢ) ≅ 𝔸ⁿ_S` of a projective space
-`Pₖ` over `S` (`ProjectiveSpace.exists_isClosedImmersion_basicOpen`), let `U = ⋂ Vₖ` (non-empty
-since `X` is irreducible, affine since `X` is separated), `Q = ∏_S Pₖ`, and let `X'` be the
-scheme-theoretic closure of the graph of `U ⟶ Q` in `X ×_S Q`. Over `U`, this closure is the graph
-itself; over the open subset of `Q` where the `k`-th coordinate lies in `D₊(xᵢ)`, it is contained
-in the graph of `Q ⊇ Oₖ ⟶ Pₖ ⊇ Vₖ`, which gives that `X' ⟶ Q` is an immersion.
+`Pₖ` over `S` (`IndexedProjectiveSpace.exists_isClosedImmersion_basicOpen`), let `U = ⋂ Vₖ`
+(non-empty since `X` is irreducible, affine since `X` is separated), `Q = ∏_S Pₖ`, and let `X'` be
+the scheme-theoretic closure of the graph of `U ⟶ Q` in `X ×_S Q`. Over `U`, this closure is the
+graph itself; over the open subset of `Q` where the `k`-th coordinate lies in `D₊(xᵢ)`, it is
+contained in the graph of `Q ⊇ Oₖ ⟶ Pₖ ⊇ Vₖ`, which gives that `X' ⟶ Q` is an immersion.
 
 ## Main results
 
 - `AlgebraicGeometry.exists_isHProjective_isIso_morphismRestrict`: Chow's lemma.
 - `AlgebraicGeometry.exists_isHProjective_of_isProper`: the version for proper morphisms.
-- `AlgebraicGeometry.IsHProjective.of_isHQuasiProjective`: a proper H-quasi-projective morphism
-  is H-projective.
-- `AlgebraicGeometry.ProjectiveSpace.exists_isClosedImmersion_basicOpen`: an affine scheme of
+- `AlgebraicGeometry.IsHProjective.of_isHQuasiProjectiveMorphism`: a proper H-quasi-projective
+  morphism is H-projective.
+- `AlgebraicGeometry.IndexedProjectiveSpace.exists_isClosedImmersion_basicOpen`: an affine scheme of
   finite type over an affine scheme `S` is a closed subscheme of `𝔸ⁿ_S ⊆ ℙⁿ_S`.
-- `AlgebraicGeometry.Scheme.Hom.isSchemeTheoreticallyDominant_toImage`: a quasi-compact morphism
+- `AlgebraicGeometry.Scheme.Hom.isSchemeTheoreticallyDominant_toImage'`: a quasi-compact morphism
   is scheme-theoretically dominant onto its scheme-theoretic image.
 
 The noetherian hypothesis of EGA is not needed here; on the other hand `X` is assumed integral (the
@@ -47,7 +47,7 @@ namespace AlgebraicGeometry
 variable {X Y S : Scheme.{u}}
 
 /-- The scheme-theoretic image of a quasi-compact morphism is scheme-theoretically dense. -/
-instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [QuasiCompact f] :
+instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage' (f : X ⟶ Y) [QuasiCompact f] :
     IsSchemeTheoreticallyDominant f.toImage := by
   constructor
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
@@ -67,14 +67,15 @@ lemma IsClosedImmersion.of_isImmersion_of_universallyClosed (f : X ⟶ Y) [IsImm
   infer_instance
 
 /-- A proper H-quasi-projective morphism is H-projective. -/
-lemma IsHProjective.of_isHQuasiProjective (f : X ⟶ S) [h : IsHQuasiProjective f] [IsProper f] :
+lemma IsHProjective.of_isHQuasiProjectiveMorphism (f : X ⟶ S) [h : IsHQuasiProjectiveMorphism f]
+    [IsProper f] :
     IsHProjective f := by
   obtain ⟨σ, _, i, _, _, rfl⟩ := h
   have : IsProper i := IsProper.of_comp i (ℙ(σ; S) ↘ S)
   have := IsClosedImmersion.of_isImmersion_of_universallyClosed i
   exact ⟨σ, inferInstance, i, inferInstance, rfl⟩
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- An affine scheme of finite type over an affine scheme `S` is a closed subscheme of a standard
@@ -113,7 +114,7 @@ theorem exists_isClosedImmersion_basicOpen [IsAffine X] [IsAffine S] (g : X ⟶ 
   rw [Category.assoc, ← basicOpenIsoAffineSpace_hom_over, Iso.inv_hom_id_assoc,
     AffineSpace.homOfVector_over]
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 lemma exists_finite_affine_cover (X : Scheme.{u}) [CompactSpace X] :
     ∃ (n : ℕ) (V : Fin n → X.Opens), (∀ k, IsAffineOpen (V k)) ∧
@@ -176,7 +177,8 @@ an H-projective surjective morphism `π : X' ⟶ X` such that `X'` is H-quasi-pr
 theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [IsSeparated f]
     [LocallyOfFiniteType f] [QuasiCompact f] [IsIntegral X] :
     ∃ (X' : Scheme.{u}) (π : X' ⟶ X) (U : X.Opens), IsHProjective π ∧ Surjective π ∧
-      IsHQuasiProjective (π ≫ f) ∧ (U : Set X).Nonempty ∧ IsIso (π ∣_ U) ∧ IsIntegral X' := by
+      IsHQuasiProjectiveMorphism (π ≫ f) ∧ (U : Set X).Nonempty ∧ IsIso (π ∣_ U) ∧
+        IsIntegral X' := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : IsSeparated (terminal.from X) := by
     rw [← terminal.comp_from f]
@@ -185,7 +187,7 @@ theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [
   obtain ⟨n, V, hVa, hVn, hVc⟩ := exists_finite_affine_cover X
   choose σ hσ i c hc hco using fun k ↦
     have : IsAffine (V k) := hVa k
-    ProjectiveSpace.exists_isClosedImmersion_basicOpen ((V k).ι ≫ f)
+    IndexedProjectiveSpace.exists_isClosedImmersion_basicOpen ((V k).ι ≫ f)
   have : Nonempty (Fin n) := by
     obtain ⟨x⟩ := (inferInstance : Nonempty X)
     obtain ⟨k, -⟩ := TopologicalSpace.Opens.mem_iSup.mp (hVc.ge (Set.mem_univ x))
@@ -199,7 +201,7 @@ theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [
   have hπk : ∀ k, IsHProjective (ℙ(σ k; S) ↘ S) := fun k ↦ have := hσ k; inferInstance
   obtain ⟨Q, πQ, hQ, p, j, hp, hj, hju⟩ := exists_isHProjective_of_forall U (U.ι ≫ f) n
     (fun k ↦ ℙ(σ k; S)) (fun k ↦ ℙ(σ k; S) ↘ S)
-    (fun k ↦ X.homOfLE (hUV k) ≫ c k ≫ (ProjectiveSpace.basicOpen S (i k)).ι)
+    (fun k ↦ X.homOfLE (hUV k) ≫ c k ≫ (IndexedProjectiveSpace.basicOpen S (i k)).ι)
     (fun k ↦ by rw [Category.assoc, Category.assoc, hco, X.homOfLE_ι_assoc])
   have := hQ
   have : IsAffine U := hUa
@@ -240,7 +242,7 @@ theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [
         Scheme.IdealSheafData.map_bot]
     have : MorphismProperty.RespectsRight @IsImmersion @IsOpenImmersion :=
       ⟨fun i hi f hf ↦ by have := hi; have := hf; infer_instance⟩
-    let O : Fin n → Q.Opens := fun k ↦ p k ⁻¹ᵁ ProjectiveSpace.basicOpen S (i k)
+    let O : Fin n → Q.Opens := fun k ↦ p k ⁻¹ᵁ IndexedProjectiveSpace.basicOpen S (i k)
     have : IsImmersion q := by
       refine IsZariskiLocalAtTarget.of_range_subset_iSup (P := @IsImmersion) O ?_ fun k ↦ ?_
       · -- `q` maps `π⁻¹(Vₖ)` into `Oₖ`: on `π⁻¹(Vₖ)`, `pₖ ∘ q = cₖ ∘ π`, as both agree on the
@@ -265,7 +267,7 @@ theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [
           exact QuasiCompact.of_comp tZ Z.ι
         have hσk := hσ k
         have hab : Z.ι ≫ q ≫ p k =
-            (π ∣_ V k) ≫ c k ≫ (ProjectiveSpace.basicOpen S (i k)).ι := by
+            (π ∣_ V k) ≫ c k ≫ (IndexedProjectiveSpace.basicOpen S (i k)).ι := by
           refine ext_of_isDominant_of_isSeparated (ℙ(σ k; S) ↘ S) ?_ tZ ?_
           · simp only [Category.assoc, hco, hp]
             rw [← hπq, morphismRestrict_ι_assoc]
@@ -277,14 +279,14 @@ theorem exists_isHProjective_isIso_morphismRestrict [IsAffine S] (f : X ⟶ S) [
         have hx : x ∈ Z := hk
         have := congr($hab ⟨x, hx⟩)
         simp only [Scheme.Hom.comp_apply] at this
-        change p k (q x) ∈ ProjectiveSpace.basicOpen S (i k)
+        change p k (q x) ∈ IndexedProjectiveSpace.basicOpen S (i k)
         rw [show q x = q (Z.ι ⟨x, hx⟩) from rfl, this]
-        have := Set.mem_range_self (f := (ProjectiveSpace.basicOpen S (i k)).ι)
+        have := Set.mem_range_self (f := (IndexedProjectiveSpace.basicOpen S (i k)).ι)
           (c k ((π ∣_ V k) ⟨x, hx⟩))
         rwa [Scheme.Opens.range_ι] at this
       · -- over `Oₖ`, `q` factors through the closed subscheme `Γₖ = Vₖ ×_{D₊(xᵢ)} Oₖ`.
         have hσk := hσ k
-        let D := ProjectiveSpace.basicOpen S (i k)
+        let D := IndexedProjectiveSpace.basicOpen S (i k)
         let pk : (O k).toScheme ⟶ D.toScheme := p k ∣_ D
         let γ : pullback (c k) pk ⟶ pullback f πQ :=
           pullback.lift (pullback.fst (c k) pk ≫ (V k).ι) (pullback.snd (c k) pk ≫ (O k).ι) (by
@@ -403,6 +405,6 @@ theorem exists_isHProjective_of_isProper [IsAffine S] (f : X ⟶ S) [IsProper f]
     ∃ (X' : Scheme.{u}) (π : X' ⟶ X) (U : X.Opens), IsHProjective π ∧ Surjective π ∧
       IsHProjective (π ≫ f) ∧ (U : Set X).Nonempty ∧ IsIso (π ∣_ U) ∧ IsIntegral X' := by
   obtain ⟨X', π, U, h₁, h₂, h₃, h₄, h₅, h₆⟩ := exists_isHProjective_isIso_morphismRestrict f
-  exact ⟨X', π, U, h₁, h₂, IsHProjective.of_isHQuasiProjective (π ≫ f), h₄, h₅, h₆⟩
+  exact ⟨X', π, U, h₁, h₂, IsHProjective.of_isHQuasiProjectiveMorphism (π ≫ f), h₄, h₅, h₆⟩
 
 end AlgebraicGeometry

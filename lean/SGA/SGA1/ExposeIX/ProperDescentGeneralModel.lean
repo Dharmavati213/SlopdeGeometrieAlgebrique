@@ -93,11 +93,11 @@ theorem nonempty_properFEtModel {A : CommRingCat.{u}} {X' : Scheme.{u}} (q : X' 
   let M₁ := M₀.lower g₁
   have : IsProper M₁.hom := hp
   -- the étale covering descends (EGA IV 17.7.8) over the diagram `k ↦ X₁ ×_{B₁} Spec B_k`
-  let c' := Scheme.baseChangeCone M₁.isPullback
-  have hc' : IsLimit c' := Scheme.isLimitBaseChangeCone hcD M₁.isPullback
-  have (k : Over B₁) : CompactSpace ((Scheme.baseChangeDiagram D M₁.hom).obj k) :=
+  let c' := Scheme.baseChangeConeOver M₁.isPullback
+  have hc' : IsLimit c' := Scheme.isLimitBaseChangeConeOver hcD M₁.isPullback
+  have (k : Over B₁) : CompactSpace ((Scheme.baseChangeDiagramOver D M₁.hom).obj k) :=
     Scheme.compactSpace_baseChangeDiagram M₁.hom k
-  have (k : Over B₁) : QuasiSeparatedSpace ((Scheme.baseChangeDiagram D M₁.hom).obj k) :=
+  have (k : Over B₁) : QuasiSeparatedSpace ((Scheme.baseChangeDiagramOver D M₁.hom).obj k) :=
     Scheme.quasiSeparatedSpace_baseChangeDiagram M₁.hom k
   have : IsFinite Y'.hom := Y'.prop.1
   have : Etale Y'.hom := Y'.prop.2
@@ -108,7 +108,7 @@ theorem nonempty_properFEtModel {A : CommRingCat.{u}} {X' : Scheme.{u}} (q : X' 
     B := CommRingCat.of l.left.unop.1
     isNoetherianRing := inferInstanceAs (IsNoetherianRing l.left.unop.1)
     π := cD.π.app l.left
-    X₂ := (Scheme.baseChangeDiagram D M₁.hom).obj l
+    X₂ := (Scheme.baseChangeDiagramOver D M₁.hom).obj l
     f₂ := pullback.snd M₁.hom (D.map l.hom)
     isProper := MorphismProperty.pullback_snd _ _ inferInstance
     e₂ := c'.π.app l

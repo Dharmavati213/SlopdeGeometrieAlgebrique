@@ -27,7 +27,7 @@ import SGA.SGA1.ExposeVIII.TopologicalDescent
   the base change of `X ⟶ Spec Γ(X, 𝒪_X)` is `X' ⟶ Spec Γ(X', 𝒪_{X'})`
   (`isPullback_toSpecΓ_of_flat`), and isomorphisms descend.
 * VIII.5.7: integral, finite, and finite locally free morphisms descend.
-* VIII.5.9: quasi-affine morphisms (`AlgebraicGeometry.IsQuasiAffineHom`, in
+* VIII.5.9: quasi-affine morphisms (`AlgebraicGeometry.IsQuasiAffineMorphism`, in
   `SGA.Foundations.QuasiAffine`) descend. SGA deduces this from VIII.5.8; we argue as for
   VIII.5.6, with open immersions instead of isomorphisms: over affine bases, the base change of
   `X ⟶ Spec Γ(X, 𝒪_X)` is `X' ⟶ Spec Γ(X', 𝒪_{X'})`.
@@ -254,7 +254,7 @@ theorem isQuasiAffine_of_isQuasiAffine_pullback [Flat h] [Surjective h]
 set_option backward.isDefEq.respectTransparency false in
 /-- VIII.5.9: quasi-affine morphisms descend along faithfully flat quasi-compact morphisms. -/
 instance isQuasiAffineHom_descendsAlong_fpqc :
-    DescendsAlong @IsQuasiAffineHom (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    DescendsAlong @IsQuasiAffineMorphism (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact
   · rw [inf_comm]
     exact inf_le_inf le_rfl (IsLocalIso.le_of_isZariskiLocalAtSource _)
@@ -262,18 +262,18 @@ instance isQuasiAffineHom_descendsAlong_fpqc :
   have : Surjective (Spec.map φ) := hφ.1
   have : Flat (Spec.map φ) := hφ.2
   have : (pullback (Spec.map φ) g).IsQuasiAffine :=
-    isQuasiAffine_of_isQuasiAffineHom (pullback.fst _ g)
+    isQuasiAffine_of_isQuasiAffineMorphism (pullback.fst _ g)
   have := isQuasiAffine_of_isQuasiAffine_pullback (Spec.map φ) g
-  exact (isQuasiAffineHom_iff_isQuasiAffine g).mpr this
+  exact (isQuasiAffineMorphism_iff_isQuasiAffine g).mpr this
 
 set_option backward.isDefEq.respectTransparency false in
 /-- VIII.5.9: for a faithfully flat quasi-compact change of base `g : S' ⟶ S` and an `S`-morphism
 `f`, `f` is quasi-affine iff `f' : X ×_S S' ⟶ Y ×_S S'` is. -/
 theorem isQuasiAffineHom_pullback_map_iff {X Y S S' : Scheme.{u}} (f : X ⟶ Y) (p : Y ⟶ S)
     (g : S' ⟶ S) [Surjective g] [Flat g] [QuasiCompact g] :
-    IsQuasiAffineHom (pullback.map (f ≫ p) g p g f (𝟙 S') (𝟙 S) (by simp) (by simp)) ↔
-      IsQuasiAffineHom f :=
-  pullback_map_iff_of_descendsAlong (P := @IsQuasiAffineHom)
+    IsQuasiAffineMorphism (pullback.map (f ≫ p) g p g f (𝟙 S') (𝟙 S) (by simp) (by simp)) ↔
+      IsQuasiAffineMorphism f :=
+  pullback_map_iff_of_descendsAlong (P := @IsQuasiAffineMorphism)
     (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) f p ⟨⟨‹_›, ‹_›⟩, ‹_›⟩
 
 /-- VIII.5.8, for "ample" (proved in `isRelativelyAmpleDescentStatement`): let `g : Y' ⟶ Y` be
@@ -482,12 +482,12 @@ theorem isAmple_of_isAmple_pullback (H : IsPullback fst snd f g) [IsAffine Y] [I
     simp only [W, secLocus, coeFam_ofIsSection, famLocus_famPullback, top_inf_eq]
   have hqa := hL.isQuasiAffine_secLocus (ofIsSection_mem (R := Γ(X', ⊤)) _ hs') hd
   rw [← hW] at hqa
-  have hsnd' : IsQuasiAffineHom ((fst ⁻¹ᵁ W).ι ≫ snd) :=
-    (isQuasiAffineHom_iff_isQuasiAffine _).mpr hqa
+  have hsnd' : IsQuasiAffineMorphism ((fst ⁻¹ᵁ W).ι ≫ snd) :=
+    (isQuasiAffineMorphism_iff_isQuasiAffine _).mpr hqa
   have sq : IsPullback (fst ∣_ W) ((fst ⁻¹ᵁ W).ι ≫ snd) (W.ι ≫ f) g :=
     (isPullback_morphismRestrict fst W).paste_vert H
-  have : IsQuasiAffineHom (W.ι ≫ f) := of_isPullback_of_descendsAlong sq.flip hg hsnd'
-  exact (isQuasiAffineHom_iff_isQuasiAffine _).mp this
+  have : IsQuasiAffineMorphism (W.ι ≫ f) := of_isPullback_of_descendsAlong sq.flip hg hsnd'
+  exact (isQuasiAffineMorphism_iff_isQuasiAffine _).mp this
 
 set_option backward.isDefEq.respectTransparency false in
 /-- VIII.5.8 (EGA IV 2.7.2), the implication `⇒` of `IsRelativelyAmpleDescentStatement`: for

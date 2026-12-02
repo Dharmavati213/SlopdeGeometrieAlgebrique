@@ -25,7 +25,7 @@ and its non-vanishing locus `X_s` is the union of the `D(sᵢ)`.
   some `L^{⊗n}` with `n ≥ 1`, cover `X` (EGA II 4.5.3, Stacks 01PS).
 - `Scheme.LineBundle.IsRelativelyAmple`: `L` is ample relative to a quasi-compact `f : X ⟶ Y` if
   its restriction to the inverse image of every affine open subset of `Y` is ample (EGA II 4.6.1).
-- `IsQuasiProjective`: a morphism of finite type admitting a relatively ample line bundle
+- `IsQuasiProjectiveMorphism`: a morphism of finite type admitting a relatively ample line bundle
   (EGA II 5.3.1).
 
 ## Main results
@@ -187,9 +187,9 @@ def IsRelativelyAmple (f : X ⟶ Y) : Prop :=
 /-- EGA II 5.1.6: the trivial line bundle `𝒪_X` is ample relative to `f` iff `f` is
 quasi-affine. -/
 theorem isRelativelyAmple_trivial_iff (f : X ⟶ Y) :
-    (trivial X).IsRelativelyAmple f ↔ IsQuasiAffineHom f := by
-  simp_rw [IsRelativelyAmple, isAmple_pullback_trivial_iff, isQuasiAffineHom_iff]
-  exact ⟨fun h ↦ h.2, fun h ↦ ⟨have : IsQuasiAffineHom f := ⟨h⟩; inferInstance, h⟩⟩
+    (trivial X).IsRelativelyAmple f ↔ IsQuasiAffineMorphism f := by
+  simp_rw [IsRelativelyAmple, isAmple_pullback_trivial_iff, isQuasiAffineMorphism_iff]
+  exact ⟨fun h ↦ h.2, fun h ↦ ⟨have : IsQuasiAffineMorphism f := ⟨h⟩; inferInstance, h⟩⟩
 
 section Tensor
 
@@ -254,17 +254,21 @@ end Scheme
 variable {X Y : Scheme.{u}}
 
 /-- A morphism `f : X ⟶ Y` is quasi-projective if it is of finite type and there is a line bundle
-on `X` ample relative to `f` (EGA II 5.3.1). -/
-class IsQuasiProjective (f : X ⟶ Y) : Prop where
+on `X` ample relative to `f` (EGA II 5.3.1).
+
+The Stacks Project in Lean has `AlgebraicGeometry.IsQuasiProjective` (Stacks 01VW); this is the
+repo's own definition, kept separate until they are compared. -/
+class IsQuasiProjectiveMorphism (f : X ⟶ Y) : Prop where
   locallyOfFiniteType : LocallyOfFiniteType f
   quasiCompact : QuasiCompact f
   exists_isRelativelyAmple : ∃ L : X.LineBundle, L.IsRelativelyAmple f
 
-attribute [instance] IsQuasiProjective.locallyOfFiniteType IsQuasiProjective.quasiCompact
+attribute [instance] IsQuasiProjectiveMorphism.locallyOfFiniteType
+  IsQuasiProjectiveMorphism.quasiCompact
 
 /-- A quasi-affine morphism of finite type is quasi-projective, `𝒪_X` being relatively ample. -/
-instance (priority := 900) (f : X ⟶ Y) [IsQuasiAffineHom f] [LocallyOfFiniteType f] :
-    IsQuasiProjective f :=
+instance (priority := 900) (f : X ⟶ Y) [IsQuasiAffineMorphism f] [LocallyOfFiniteType f] :
+    IsQuasiProjectiveMorphism f :=
   ⟨inferInstance, inferInstance,
     ⟨Scheme.LineBundle.trivial X, (Scheme.LineBundle.isRelativelyAmple_trivial_iff f).mpr ‹_›⟩⟩
 

@@ -164,7 +164,7 @@ theorem exists_liftsEndos_of_isLimit (hc : IsLimit c) (Y : FEt c.pt) [Finite (Y 
   -- each endomorphism descends to some level
   have hτ (τ : Y ⟶ Y) : ∃ (k : Over j) (b : pullback qj (E.map k.hom) ⟶ Yj),
       b ≫ qj = pullback.snd qj (E.map k.hom) ≫ E.map k.hom ∧
-        (Scheme.baseChangeCone hY).π.app k ≫ b = τ.left ≫ e :=
+        (Scheme.baseChangeConeOver hY).π.app k ≫ b = τ.left ≫ e :=
     Scheme.exists_hom_of_isPullback hc qj hY (τ.left ≫ e) (by
       rw [Category.assoc, hY.w, ← Category.assoc, MorphismProperty.Over.w τ])
   choose k b hb hb' using hτ
@@ -173,13 +173,13 @@ theorem exists_liftsEndos_of_isLimit (hc : IsLimit c) (Y : FEt c.pt) [Finite (Y 
   obtain ⟨ℓ, hℓ⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image k)
   have g (τ : Y ⟶ Y) : ℓ ⟶ k τ := (hℓ (Finset.mem_image_of_mem k (Finset.mem_univ τ))).some
   let b' (τ : Y ⟶ Y) : pullback qj (E.map ℓ.hom) ⟶ Yj :=
-    (Scheme.baseChangeDiagram E qj).map (g τ) ≫ b τ
+    (Scheme.baseChangeDiagramOver E qj).map (g τ) ≫ b τ
   have hb'' (τ : Y ⟶ Y) :
       b' τ ≫ qj = pullback.snd qj (E.map ℓ.hom) ≫ E.map ℓ.hom := by
-    simp only [b', Category.assoc, hb, Scheme.baseChangeDiagram_map, pullback.map,
+    simp only [b', Category.assoc, hb, Scheme.baseChangeDiagramOver_map, pullback.map,
       pullback.lift_snd_assoc, ← E.map_comp, Over.w (g τ)]
-  have hπ (τ : Y ⟶ Y) : (Scheme.baseChangeCone hY).π.app ℓ ≫ b' τ = τ.left ≫ e := by
-    rw [← hb' τ, ← (Scheme.baseChangeCone hY).w (g τ), Category.assoc]
+  have hπ (τ : Y ⟶ Y) : (Scheme.baseChangeConeOver hY).π.app ℓ ≫ b' τ = τ.left ≫ e := by
+    rw [← hb' τ, ← (Scheme.baseChangeConeOver hY).w (g τ), Category.assoc]
   -- the covering at level `ℓ` and its endomorphisms
   let Yjo : FEt (E.obj j) := MorphismProperty.Over.mk ⊤ qj ⟨hfin, het⟩
   let Yℓ : FEt (E.obj ℓ.left) := (FEt.pullback (E.map ℓ.hom)).obj Yjo
@@ -188,7 +188,7 @@ theorem exists_liftsEndos_of_isLimit (hc : IsLimit c) (Y : FEt c.pt) [Finite (Y 
   let ψ (τ : Y ⟶ Y) : Yℓ ⟶ Yℓ :=
     MorphismProperty.Over.homMk (ψ' τ) (pullback.lift_snd _ _ _)
   -- the comparison with `Y`
-  have hsq : IsPullback ((Scheme.baseChangeCone hY).π.app ℓ) Y.hom Yℓ.hom (c.π.app ℓ.left) :=
+  have hsq : IsPullback ((Scheme.baseChangeConeOver hY).π.app ℓ) Y.hom Yℓ.hom (c.π.app ℓ.left) :=
     Scheme.isPullback_baseChangeCone hY ℓ
   let Φ : (FEt.pullback (c.π.app ℓ.left)).obj Yℓ ≅ Y :=
     (MorphismProperty.Over.isoMk hsq.isoPullback (IsPullback.isoPullback_hom_snd _)).symm
@@ -198,13 +198,13 @@ theorem exists_liftsEndos_of_isLimit (hc : IsLimit c) (Y : FEt c.pt) [Finite (Y 
   suffices key : (FEt.pullback (c.π.app ℓ.left)).map (ψ τ) = Φ.hom ≫ τ ≫ Φ.inv by
     rw [key]
     simp [τ]
-  have key₂ : (Scheme.baseChangeCone hY).π.app ℓ ≫ ψ' τ =
-      τ.left ≫ (Scheme.baseChangeCone hY).π.app ℓ := by
+  have key₂ : (Scheme.baseChangeConeOver hY).π.app ℓ ≫ ψ' τ =
+      τ.left ≫ (Scheme.baseChangeConeOver hY).π.app ℓ := by
     apply pullback.hom_ext
     · rw [Category.assoc, Category.assoc, pullback.lift_fst, hπ]
-      simp only [Scheme.baseChangeCone_π_app, pullback.lift_fst]
+      simp only [Scheme.baseChangeConeOver_π_app, pullback.lift_fst]
     · rw [Category.assoc, Category.assoc, pullback.lift_snd]
-      simp only [Scheme.baseChangeCone_π_app, pullback.lift_snd]
+      simp only [Scheme.baseChangeConeOver_π_app, pullback.lift_snd]
       rw [← Category.assoc τ.left, MorphismProperty.Over.w τ]
   ext : 1
   change _ = hsq.isoPullback.inv ≫ τ.left ≫ hsq.isoPullback.hom

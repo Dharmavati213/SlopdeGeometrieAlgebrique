@@ -185,7 +185,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The structure morphism `ℙʳ_A ⟶ Spec A`: the morphism to `Spec A₀` followed by the
 identification `A₀ = A`. -/
-noncomputable def toSpec (A : CommRingCat.{u}) (r : ℕ) : projectiveSpace A r ⟶ Spec A :=
+noncomputable def toSpec (A : CommRingCat.{u}) (r : ℕ) : projectiveSpaceOfRing A r ⟶ Spec A :=
   toSpecZero A r ≫ Spec.map (CommRingCat.ofHom
     (algebraMap A (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A 0)))
 
@@ -208,10 +208,10 @@ lemma surjective_specStructureRingHom_toSpec (A : CommRingCat.{u}) (r : ℕ) :
 noetherian and `M` coherent on `ℙʳ_A`, every `Hᵖ(ℙʳ_A, M)` is a finitely generated `A`-module, for
 the `A`-module structure given by the structure morphism `ℙʳ_A ⟶ Spec A`. -/
 theorem finite_H_moduleOver (A : CommRingCat.{u}) [IsNoetherianRing A] (r : ℕ)
-    (M : (projectiveSpace A r).Modules) [hM : M.IsCoherent] (p : ℕ) :
+    (M : (projectiveSpaceOfRing A r).Modules) [hM : M.IsCoherent] (p : ℕ) :
     letI := M.moduleOver (toSpec A r) p ⊤
     Module.Finite A (M.H p) := by
-  have : Module.Finite Γ(projectiveSpace A r, ⊤) (M.H' p ⊤) :=
+  have : Module.Finite Γ(projectiveSpaceOfRing A r, ⊤) (M.H' p ⊤) :=
     finite_H (A := A) (r := r) (@IsStdFinite.of_isCoherent (Fin (r + 1)) A _ M hM) p
   exact CohomologyAux.finite_moduleOver_of_surjective (toSpec A r)
     (surjective_specStructureRingHom_toSpec A r) M p ⊤

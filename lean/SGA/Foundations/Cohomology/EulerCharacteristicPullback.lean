@@ -17,7 +17,7 @@ exact, and it preserves monomorphisms of quasi-coherent modules, since over an a
 `Γ(Y, π⁻¹ U)` is flat over `Γ(X, U)`.
 
 * `Scheme.Modules.pullbackSectionsEquiv_map`: naturality of `pullbackSectionsEquiv`;
-* `Scheme.Modules.mono_pullback_map_of_flat`: `π^*` preserves monomorphisms of quasi-coherent
+* `Scheme.Modules.mono_pullback_map_of_flat'`: `π^*` preserves monomorphisms of quasi-coherent
   modules;
 * `Scheme.Modules.shortExact_map_pullback_of_flat`: `π^*` preserves short exact sequences of
   quasi-coherent modules;
@@ -106,7 +106,7 @@ lemma pullback_map_app_injective_of_flat [Flat π] {M N : X.Modules} [M.IsQuasic
 
 /-- **Inverse images along flat affine morphisms preserve monomorphisms of quasi-coherent
 modules** (EGA IV 2.1.1). -/
-theorem mono_pullback_map_of_flat [Flat π] [IsAffineHom π] {M N : X.Modules} [M.IsQuasicoherent]
+theorem mono_pullback_map_of_flat' [Flat π] [IsAffineHom π] {M N : X.Modules} [M.IsQuasicoherent]
     [N.IsQuasicoherent] (φ : M ⟶ N) [Mono φ] : Mono ((pullback π).map φ) := by
   have : (kernel ((pullback π).map φ)).IsQuasicoherent := CohomologyAux.isQuasicoherent_kernel _
   have hzero : ∀ (V : Y.Opens) (s : Γ(kernel ((pullback π).map φ), V)), s = 0 := by
@@ -132,7 +132,7 @@ theorem shortExact_map_pullback_of_flat [Flat π] [IsAffineHom π] {S : ShortCom
     (S.map (pullback π)).ShortExact := by
   have := hS.mono_f
   have := hS.epi_g
-  have : Mono (S.map (pullback π)).f := mono_pullback_map_of_flat π S.f
+  have : Mono (S.map (pullback π)).f := mono_pullback_map_of_flat' π S.f
   have : Epi (S.map (pullback π)).g := inferInstanceAs (Epi ((pullback π).map S.g))
   exact ⟨hS.exact.map_of_epi_of_preservesCokernel (pullback π) hS.epi_g inferInstance⟩
 

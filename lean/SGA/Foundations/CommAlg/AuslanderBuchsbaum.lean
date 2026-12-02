@@ -98,7 +98,7 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
 local notation "𝕜" => ModuleCat.of R (R ⧸ maximalIdeal R)
 
 /-- `Ext^n(R/𝔪, N)` is killed by `𝔪`. -/
-theorem ext_residueField_smul_eq_zero {N : ModuleCat.{u} R} {n : ℕ} {r : R}
+theorem ext_residueField_smul_eq_zero' {N : ModuleCat.{u} R} {n : ℕ} {r : R}
     (hr : r ∈ maximalIdeal R) (e : Ext 𝕜 N n) : r • e = 0 := by
   have h0 : (r • 𝟙 𝕜 : 𝕜 ⟶ 𝕜) = 0 := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_)
@@ -145,7 +145,7 @@ theorem ext_comp_mk₀_eq_zero_of_range_le [IsNoetherianRing R] {K F : Type u} [
   rw [hsum, map_sum]
   refine Finset.sum_eq_zero fun g hg ↦ ?_
   rw [map_smul]
-  exact ext_residueField_smul_eq_zero (hs ▸ Submodule.subset_span hg) _
+  exact ext_residueField_smul_eq_zero' (hs ▸ Submodule.subset_span hg) _
 
 variable [IsNoetherianRing R]
 

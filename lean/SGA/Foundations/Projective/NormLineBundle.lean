@@ -30,7 +30,7 @@ line bundle `N_h(L)` on `X` (EGA II 6.5), and the norms of sections of `L^{⊗n}
 - `Scheme.LineBundle.isAmple_pullback_normBundle`,
   `Scheme.LineBundle.IsRelativelyAmple.exists_of_isFinite`: the norm of an ample (relatively
   ample) line bundle along a finite locally free surjective morphism is ample (relatively ample).
-- `IsQuasiProjective.of_isFinite_comp`: if `h` is finite locally free surjective, `f` is of
+- `IsQuasiProjectiveMorphism.of_isFinite_comp`: if `h` is finite locally free surjective, `f` is of
   finite type and quasi-separated and `h ≫ f` is quasi-projective, then `f` is quasi-projective
   (EGA II 6.6.4).
 -/
@@ -511,9 +511,9 @@ theorem IsRelativelyAmple.exists_of_isFinite {L : X'.LineBundle}
 /-- EGA II 6.6.4: let `h : X' ⟶ X` be finite, locally free and surjective, and `f : X ⟶ S` of
 finite type and quasi-separated. If `h ≫ f` is quasi-projective, so is `f`: the norm of a line
 bundle on `X'` ample relative to `h ≫ f` is ample relative to `f`. -/
-theorem _root_.AlgebraicGeometry.IsQuasiProjective.of_isFinite_comp [LocallyOfFiniteType f]
-    [IsQuasiProjective (h ≫ f)] : IsQuasiProjective f := by
-  obtain ⟨L, hL⟩ := IsQuasiProjective.exists_isRelativelyAmple (f := h ≫ f)
+theorem _root_.AlgebraicGeometry.IsQuasiProjectiveMorphism.of_isFinite_comp [LocallyOfFiniteType f]
+    [IsQuasiProjectiveMorphism (h ≫ f)] : IsQuasiProjectiveMorphism f := by
+  obtain ⟨L, hL⟩ := IsQuasiProjectiveMorphism.exists_isRelativelyAmple (f := h ≫ f)
   exact ⟨inferInstance, inferInstance, IsRelativelyAmple.exists_of_isFinite h f hL⟩
 
 end Relative

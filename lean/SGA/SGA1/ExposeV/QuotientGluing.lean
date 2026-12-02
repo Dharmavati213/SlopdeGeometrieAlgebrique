@@ -672,8 +672,8 @@ variable {Y : Scheme.{u}}
 `Y`-automorphisms, then `G` acts admissibly: every orbit lies in a fibre, hence in the inverse
 image of an affine open of `Y`, which is quasi-affine; so V.1.8 applies. This is the argument of
 SGA for V.3.1, with "quasi-affine" in place of "quasi-projective". -/
-theorem isAdmissible_of_isQuasiAffineHom (hT : IsRightAction T) (f : X ⟶ Y) [IsQuasiAffineHom f]
-    (hTf : ∀ g, T g ≫ f = f) : IsAdmissible T := by
+theorem isAdmissible_of_isQuasiAffineHom (hT : IsRightAction T) (f : X ⟶ Y)
+    [IsQuasiAffineMorphism f] (hTf : ∀ g, T g ≫ f = f) : IsAdmissible T := by
   refine (isAdmissible_iff_forall_exists_isAffineOpen_orbit hT).mpr fun x ↦ ?_
   obtain ⟨V, hV, hxV⟩ := exists_isAffineOpen_mem (f x)
   have := hV.isQuasiAffine_preimage f

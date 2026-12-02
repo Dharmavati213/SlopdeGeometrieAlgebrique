@@ -29,7 +29,7 @@ compatible with change of the base ring (`TwoChartData.toProj_comp_map`).
 universe u
 
 open CategoryTheory Limits TopologicalSpace Opposite MvPolynomial HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpace
+open AlgebraicGeometry.IndexedProjectiveSpace
 
 noncomputable section
 

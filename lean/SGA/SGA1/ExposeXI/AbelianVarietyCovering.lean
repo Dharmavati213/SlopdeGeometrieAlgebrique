@@ -25,7 +25,8 @@ for which `p` is a homomorphism. `A'` is then an abelian variety (proper, smooth
 hence commutative), and `p` is an isogeny: finite and surjective
 (`isFinite_coveringHom`, `surjective_coveringHom`). (A connected étale covering of `A` is
 principal with commutative group, `π₁(A)` being commutative; the disconnected principal
-coverings, i.e. SGA's `Ext(A, G) ≅ H¹(A, G)`, are not treated.)
+coverings, i.e. SGA's `Ext(A, G) ≅ H¹(A, G)`, are treated in `AbelianVarietyExtension` and
+`AbelianVarietyExtensionClasses`.)
 
 The proof follows SGA's argument through the lifting criterion, without Serre's theorem on
 extensions:
@@ -50,8 +51,10 @@ surjective, `g` is surjective (i.e. `A'` is the quotient `A / ker g`) exactly wh
 `p` for the other. So SGA's remark is proved when the multiplications `n_A` are surjective
 (`exists_surjective_isMonHom_comp_eq_mulN`), in particular in characteristic `0`
 (`exists_surjective_isMonHom_comp_eq_mulN_of_charZero`, from `mulNIsogeny_of_ne_zero`). In
-characteristic `p > 0` the `n` given by Serre–Lang may be divisible by `p`, and the surjectivity
-of `p_A` is the open case of `MulNIsogenyStatement`.
+characteristic `p > 0` the `n` given by Serre–Lang may be divisible by `p`; the surjectivity
+of `p_A` is the case of `MulNIsogenyStatement` proved in `MulNIsogeny` (from Axiom's Stacks
+Project in Lean), where the remark is deduced in every characteristic
+(`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`).
 -/
 
 universe u
@@ -547,8 +550,9 @@ This does not say that `g` is surjective, which is what "`A'` is a quotient of `
 means. Since `p` is surjective, `g` is surjective iff `n_A = g ≫ p` is
 (`surjective_of_comp_eq_mulN` for `⇐`); see `exists_surjective_isMonHom_comp_eq_mulN` and, in
 characteristic `0`, `exists_surjective_isMonHom_comp_eq_mulN_of_charZero`. In characteristic
-`p > 0` the `n` given here may be divisible by `p`, and `p_A` surjective is the open case of
-`MulNIsogenyStatement`. -/
+`p > 0` the `n` given here may be divisible by `p`, and `p_A` is surjective by
+`mulNIsogenyStatement`: `exists_surjective_isMonHom_coveringOver_comp_eq_mulN` (both in
+`MulNIsogeny`). -/
 theorem exists_isMonHom_comp_eq_mulN (o : Spec (.of k) ⟶ Y.left)
     (ho : o ≫ Y.hom = unitSection A) (G : GrpObj (coveringOver A Y))
     (hG1 : G.one = coveringUnit o ho)
@@ -585,7 +589,9 @@ theorem exists_isMonHom_comp_eq_mulN (o : Spec (.of k) ⟶ Y.left)
 
 /-- XI.2: "every isogeny `A' ⟶ A` is a quotient of an isogeny `n_A`", for the connected étale
 coverings, assuming that the multiplications `n_A` are surjective (SGA's cited fact
-`MulNIsogenyStatement` gives this). With any group-scheme structure on `A'` as in
+`MulNIsogenyStatement` gives this; the form without this assumption is
+`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`, in `MulNIsogeny`). With any group-scheme
+structure on `A'` as in
 `existsUnique_grpObj_coveringOver`, there are `n > 0` and a surjective homomorphism
 `g : A ⟶ A'` with `g ≫ p = n_A` (`exists_isMonHom_comp_eq_mulN`, `surjective_of_comp_eq_mulN`). -/
 theorem exists_surjective_isMonHom_comp_eq_mulN

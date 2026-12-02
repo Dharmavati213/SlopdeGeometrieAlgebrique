@@ -33,7 +33,7 @@ lemma subsingleton_kaehlerDifferential_iff {R A : CommRingCat.{u}} (φ : R ⟶ A
 /-- `Ω_{X/Y} = 0` if and only if `f` is formally unramified (EGA IV 17.4.2; Stacks Project,
 Tag 02GE). -/
 theorem isZero_relativeDifferentials_iff :
-    IsZero f.relativeDifferentials ↔ FormallyUnramified f := by
+    IsZero f.kaehlerDifferentials ↔ FormallyUnramified f := by
   rw [Scheme.Modules.isZero_iff_forall_subsingleton, formallyUnramified_iff]
   constructor
   · intro h V hV U hU e
@@ -54,11 +54,11 @@ theorem isZero_relativeDifferentials_iff :
     exact Subsingleton.elim _ _
 
 /-- `Ω_{X/Y} = 0` for a formally unramified morphism. -/
-theorem isZero_relativeDifferentials [FormallyUnramified f] : IsZero f.relativeDifferentials :=
+theorem isZero_relativeDifferentials [FormallyUnramified f] : IsZero f.kaehlerDifferentials :=
   (f.isZero_relativeDifferentials_iff).mpr ‹_›
 
 /-- `Ω_{X/Y} = 0` for an étale morphism. -/
-theorem isZero_relativeDifferentials_of_etale [Etale f] : IsZero f.relativeDifferentials :=
+theorem isZero_relativeDifferentials_of_etale [Etale f] : IsZero f.kaehlerDifferentials :=
   f.isZero_relativeDifferentials
 
 end Scheme.Hom

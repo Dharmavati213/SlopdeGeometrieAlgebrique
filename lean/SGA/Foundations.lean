@@ -6,6 +6,8 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.Foundations.Ample
 import SGA.Foundations.Analytic.AnalyticSpace
 import SGA.Foundations.Analytic.Analytification
+import SGA.Foundations.Analytic.CechLaurent
+import SGA.Foundations.Analytic.CechLaurentDefs
 import SGA.Foundations.Analytic.CompactPerturbation
 import SGA.Foundations.Analytic.Completion
 import SGA.Foundations.Analytic.ConvergentPowerSeries
@@ -61,8 +63,10 @@ import SGA.Foundations.Cohomology.CechComparison
 import SGA.Foundations.Cohomology.CechFinite
 import SGA.Foundations.Cohomology.CechLocalization
 import SGA.Foundations.Cohomology.CechMonomial
+import SGA.Foundations.Cohomology.CechProjector
 import SGA.Foundations.Cohomology.CechTransport
 import SGA.Foundations.Cohomology.CechVanishing
+import SGA.Foundations.Cohomology.ClosedEmbeddingCohomology
 import SGA.Foundations.Cohomology.ClosedFibre
 import SGA.Foundations.Cohomology.ClosedImmersionSections
 import SGA.Foundations.Cohomology.Coherent
@@ -190,6 +194,7 @@ import SGA.Foundations.Dimension.FlatLocal
 import SGA.Foundations.Dimension.FlatScheme
 import SGA.Foundations.Dimension.Integral
 import SGA.Foundations.Dimension.LocalDimension
+import SGA.Foundations.Dimension.PointClosure
 import SGA.Foundations.Dimension.QuasiFinite
 import SGA.Foundations.Dimension.Scheme
 import SGA.Foundations.Dimension.Semicontinuity
@@ -206,21 +211,25 @@ import SGA.Foundations.Etale.GabberProper
 import SGA.Foundations.Etale.GabberZariski
 import SGA.Foundations.Etale.GroupObjectTorsor
 import SGA.Foundations.Etale.HigherDirectImage
+import SGA.Foundations.Etale.IntegralBaseChange
 import SGA.Foundations.Etale.LocalAcyclicity
 import SGA.Foundations.Etale.LocalAcyclicityBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityComparison
 import SGA.Foundations.Etale.LocalAcyclicityConstant
+import SGA.Foundations.Etale.LocalAcyclicityFlatReduced
 import SGA.Foundations.Etale.LocalAcyclicityHenselian
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.NonabelianExact
 import SGA.Foundations.Etale.Picard
 import SGA.Foundations.Etale.Points
+import SGA.Foundations.Etale.ProperBaseChange
 import SGA.Foundations.Etale.ProperBaseChangeClopen
 import SGA.Foundations.Etale.ProperBaseChangeClosure
 import SGA.Foundations.Etale.Representable
 import SGA.Foundations.Etale.RepresentableGluing
 import SGA.Foundations.Etale.Restriction
+import SGA.Foundations.Etale.StacksComparison
 import SGA.Foundations.Etale.StructureSheaf
 import SGA.Foundations.Etale.Torsor
 import SGA.Foundations.Etale.TorsorCech
@@ -232,6 +241,7 @@ import SGA.Foundations.Etale.TorsorPullback
 import SGA.Foundations.Etale.TorsorPushforward
 import SGA.Foundations.Etale.TorsorStack
 import SGA.Foundations.Etale.TorsorTwist
+import SGA.Foundations.Etale.UniverseLift
 import SGA.Foundations.EtaleSpreadingOut
 import SGA.Foundations.EtaleStalk
 import SGA.Foundations.EtaleStalkBaseChange
@@ -334,6 +344,7 @@ import SGA.Foundations.Projective.Segre
 import SGA.Foundations.Projective.ToProj
 import SGA.Foundations.Projective.TwistingSheaf
 import SGA.Foundations.QuasiAffine
+import SGA.Foundations.QuasiCoherent.AffineSplitting
 import SGA.Foundations.QuasiCoherent.Cokernel
 import SGA.Foundations.QuasiCoherent.Descent
 import SGA.Foundations.QuasiCoherent.DescentChart
@@ -435,16 +446,25 @@ import SGA.Foundations.Analytic.DolbeaultParam
 import SGA.Foundations.Analytic.DolbeaultPartial
 import SGA.Foundations.Analytic.Hartogs
 import SGA.Foundations.Analytic.HartogsLaurent
+import SGA.Foundations.Analytic.LaurentEval
+import SGA.Foundations.Analytic.ModulesBaseChange
+import SGA.Foundations.Analytic.ModulesBaseChangeCohomology
+import SGA.Foundations.Analytic.ModulesBaseChangeStalk
 import SGA.Foundations.Analytic.ModulesCohomology
 import SGA.Foundations.Analytic.ModulesExactness
+import SGA.Foundations.Analytic.ModulesGenerator
 import SGA.Foundations.Analytic.ModulesHom
+import SGA.Foundations.Analytic.ModulesHomAnalytification
+import SGA.Foundations.Analytic.ModulesHomAnalytificationIso
 import SGA.Foundations.Analytic.ModulesHomExact
 import SGA.Foundations.Analytic.ModulesHomFree
 import SGA.Foundations.Analytic.ModulesHomLocal
 import SGA.Foundations.Analytic.ModulesHomPresentation
 import SGA.Foundations.Analytic.ModulesHomPullback
+import SGA.Foundations.Analytic.ModulesHomPullbackComparison
 import SGA.Foundations.Analytic.ModulesHomRestriction
 import SGA.Foundations.Analytic.ModulesHomStalk
+import SGA.Foundations.Analytic.ModulesRetractCohomology
 import SGA.Foundations.Analytic.ModulesStalk
 import SGA.Foundations.Analytic.ModulesStalkFree
 import SGA.Foundations.Analytic.Oka
@@ -462,6 +482,7 @@ import SGA.Foundations.Analytic.OkaStalkPolynomial
 import SGA.Foundations.Analytic.OkaWeierstrass
 import SGA.Foundations.Analytic.Osgood
 import SGA.Foundations.Analytic.OsgoodWeierstrass
+import SGA.Foundations.Analytic.PresentationSurjective
 import SGA.Foundations.Analytic.RungeBox
 import SGA.Foundations.Analytic.RungeLaurent
 import SGA.Foundations.Analytic.RungeLaurentProjector
@@ -483,6 +504,8 @@ import SGA.Foundations.Blowup.Quadratic
 import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
 import SGA.Foundations.Cohomology.FormalAlgebraization
+import SGA.Foundations.Cohomology.GrothendieckExistenceProper
+import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
 import SGA.Foundations.Cohomology.RestrictOpen
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral
@@ -497,6 +520,7 @@ import SGA.Foundations.CommAlg.FlatResidueExtensionPBasis
 import SGA.Foundations.CommAlg.FlatResidueExtensionRealize
 import SGA.Foundations.CommAlg.FlatResidueExtensionSeparable
 import SGA.Foundations.CommAlg.FlatResidueExtensionTranscendental
+import SGA.Foundations.CommAlg.FlatSurjectiveBaseChange
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
 import SGA.Foundations.CommAlg.QuasiSection
@@ -562,6 +586,7 @@ import SGA.Foundations.Picard.PoleDivisor
 import SGA.Foundations.Picard.ProductSections
 import SGA.Foundations.Picard.Seesaw
 import SGA.Foundations.Projective.AmpleAffine
+import SGA.Foundations.Projective.AwayGlobalDimension
 import SGA.Foundations.Projective.BertiniConnected
 import SGA.Foundations.Projective.BertiniCovers
 import SGA.Foundations.Projective.BertiniDimension
@@ -583,6 +608,7 @@ import SGA.Foundations.Semistable.NumericalType
 import SGA.Foundations.Semistable.NumericalTypeBound
 import SGA.Foundations.Semistable.SmoothCurve
 import SGA.Foundations.Semistable.Statements
+import SGA.Foundations.SubschemeStalk
 import SGA.Foundations.Topology.FibreBundle
 import SGA.Foundations.Topology.FiniteCoveringBaseChange
 import SGA.Foundations.Topology.SurfaceBranchedCovering
@@ -640,9 +666,21 @@ restates a mathlib result.
   meromorphic functions (Forster);
 * `Cohomology` also: Euler characteristics of coherent sheaves on proper schemes over a field and
   their multiplicativity in finite étale coverings (Stacks 0BEJ);
+* `Cohomology/GrothendieckExistenceProper`: Grothendieck's existence theorem for coherent sheaves
+  on a proper scheme over a noetherian adically complete ring (EGA III 5.1.4), from Stacks 088F;
+* `Dimension/PointClosure`: `trdeg_k κ(x) ≤ dim {x}‾` and `dim X ≤ dim 𝒪_{X,x} + dim {x}‾` for
+  schemes locally of finite type over a field (EGA IV 5.2.1);
 * `Etale` also: Gabber's theorem over a noetherian henselian base and proper base change in
   degree 0 over a locally noetherian base (Stacks 0A3S, 09Z0); local acyclicity and asphericity
   (SGA 4 XV); `Limits/EtaleSections`: étale sheaves on cofiltered limits (SGA 4 VII 5.7, VIII 5.2);
+* `Etale/UniverseLift`, `Etale/StacksComparison`: raising étale sheaves of sets to
+  `Type (u + 1)` commutes with inverse images, and the base change maps of Axiom Math's Stacks
+  Project in Lean are the ones used here; with them, from that library, for étale sheaves of
+  sets: integral base change (SGA 4 VIII 5.6, Stacks 0EYP; `Etale/IntegralBaseChange`), proper
+  base change in degree 0 over every base (SGA 4 XII 5.1 (i), Stacks 0A3U;
+  `Etale/ProperBaseChange`), and base change along flat morphisms locally of finite presentation
+  with geometrically reduced fibres (SGA 4 XV 4.1 in base-change form, Stacks 0EYS;
+  `Etale/LocalAcyclicityFlatReduced`);
 * `GroupScheme`: points and local endomorphisms of group schemes, multiplication by `n` on the
   cotangent space;
 * `Patching`: Harbater–Hartmann field patching and patching of Galois algebras over `k⟦t⟧`;

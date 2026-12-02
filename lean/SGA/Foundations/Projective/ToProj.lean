@@ -61,7 +61,7 @@ lemma ι_glueOpens {J : Type*} (W : J → X.Opens) (hW : IsOpenCover W)
   (X.openCoverOfIsOpenCover W hW).ι_glueMorphisms _ _ j
 
 /-- Two restrictions of a section to the same open subset agree. -/
-lemma presheaf_map_map_apply {U V W : X.Opens} (i : U ⟶ V) (j : W ⟶ U) (k : W ⟶ V)
+lemma presheaf_map_map_apply' {U V W : X.Opens} (i : U ⟶ V) (j : W ⟶ U) (k : W ⟶ V)
     (s : Γ(X, V)) : X.presheaf.map j.op (X.presheaf.map i.op s) = X.presheaf.map k.op s := by
   rw [← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
@@ -288,8 +288,8 @@ lemma chart_compat_aux (a b : L.ι) {d : ℕ} {x : A} (hx : x ∈ 𝒜 d) (hd : 
   have e1 : X.homOfLE h1 ≫ Proj.chartHom (φ.app b) hx hd = Proj.chartHom ψ hx hd := by
     refine Proj.homOfLE_chartHom _ _ hx hd h1 1 fun m P _ ↦ ?_
     rw [Units.val_one, one_pow, one_mul]
-    exact (X.presheaf_map_map_apply _ _ (homOfLE (h1.trans (X.basicOpen_le _))) _).trans
-      (X.presheaf_map_map_apply _ _ _ _).symm
+    exact (X.presheaf_map_map_apply' _ _ (homOfLE (h1.trans (X.basicOpen_le _))) _).trans
+      (X.presheaf_map_map_apply' _ _ _ _).symm
   let u : Γ(X, X.basicOpen (ψ x))ˣ :=
     Units.map (X.presheaf.map (homOfLE hVb).op).hom (L.g a b)⁻¹
   have e2 : X.homOfLE h2 ≫ Proj.chartHom (φ.app a) hx hd = Proj.chartHom ψ hx hd := by
@@ -301,8 +301,8 @@ lemma chart_compat_aux (a b : L.ι) {d : ℕ} {x : A} (hx : x ∈ 𝒜 d) (hd : 
     have ha' : X.presheaf.map (homOfLE h2).op (Proj.resBasicOpen (φ.app a) x P) =
         X.presheaf.map (homOfLE hVb).op
           (X.presheaf.map (homOfLE (inf_le_left : L.U a ⊓ L.U b ≤ L.U a)).op (φ.app a P)) :=
-      (X.presheaf_map_map_apply _ _ (homOfLE (h2.trans (X.basicOpen_le _))) _).trans
-        (X.presheaf_map_map_apply _ _ _ _).symm
+      (X.presheaf_map_map_apply' _ _ (homOfLE (h2.trans (X.basicOpen_le _))) _).trans
+        (X.presheaf_map_map_apply' _ _ _ _).symm
     rw [hb', ha', this, map_mul, map_pow, ← mul_assoc, ← mul_pow]
     simp only [u, Units.coe_map, MonoidHom.coe_coe]
     rw [← map_mul, Units.inv_mul, map_one, one_pow, one_mul]

@@ -290,7 +290,7 @@ end Charts
 
 section FiniteToProj
 
-open MvPolynomial AlgebraicGeometry.ProjectiveSpace AlgebraicGeometry.AmpleLift
+open MvPolynomial AlgebraicGeometry.IndexedProjectiveSpace AlgebraicGeometry.AmpleLift
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : Base I}
 

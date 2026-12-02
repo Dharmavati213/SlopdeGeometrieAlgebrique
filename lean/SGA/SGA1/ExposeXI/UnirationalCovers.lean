@@ -120,7 +120,7 @@ end Lift
 
 section Unirational
 
-open AlgebraicGeometry.ProjectiveSpace
+open AlgebraicGeometry.IndexedProjectiveSpace
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
   (f : X ⟶ Spec (.of k))

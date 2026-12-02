@@ -18,9 +18,10 @@ The curve case of X.2.9 is X.2.6 for smooth projective curves; the reduction of 
   `SGA.Foundations.Dimension.StalkKrullDim`; alias
   `isPrincipalIdealRing_of_isIntegrallyClosed_of_ringKrullDim_le_one`): a noetherian integrally
   closed local domain of dimension `≤ 1` is a principal ideal ring (a field or a discrete
-  valuation ring), hence regular; with `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim`
-  (alias `ringKrullDim_stalk_le_topologicalKrullDim`) this applies to the local rings of a normal
-  scheme of dimension `≤ 1`;
+  valuation ring), hence regular; with
+  `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim'` (alias
+  `ringKrullDim_stalk_le_topologicalKrullDim`) this applies to the local rings of a normal scheme of
+  dimension `≤ 1`;
 * `smooth_of_forall_isRegularLocalRing_stalk`: a scheme locally of finite type over a perfect
   field whose local rings are regular is smooth (the scheme form of the converse of II.5.4,
   `ExposeII.smooth_of_isRegularLocalRing`);
@@ -62,10 +63,10 @@ theorem smooth_of_forall_isRegularLocalRing_stalk {k : Type u} [Field k] [Perfec
   exact this
 
 /-- The local rings of a scheme have dimension at most the dimension of the scheme (moved to
-Foundations as `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim`; this name is kept
+Foundations as `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim'`; this name is kept
 for its callers). -/
 alias ringKrullDim_stalk_le_topologicalKrullDim :=
-  _root_.AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim
+  _root_.AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim'
 
 /-- A normal scheme of dimension `≤ 1`, locally of finite type over a perfect field `k` (e.g. a
 normal curve over an algebraically closed field), is smooth over `k`: its local rings are fields
@@ -77,7 +78,7 @@ theorem smooth_of_isNormalScheme_of_topologicalKrullDim_le_one {k : Type u} [Fie
   refine smooth_of_forall_isRegularLocalRing_stalk f fun x ↦ ?_
   obtain ⟨_, _⟩ := hX x
   have := IsPrincipalIdealRing.of_isIntegrallyClosed_of_ringKrullDim_le_one
-    ((AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x).trans hd)
+    ((AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim' x).trans hd)
   infer_instance
 
 end SGA.SGA1.ExposeX

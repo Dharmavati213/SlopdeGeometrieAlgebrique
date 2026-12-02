@@ -30,7 +30,7 @@ Auxiliary definitions:
   noetherian scheme, this is coherence);
 * `AlgebraicGeometry.Scheme.Hom.specStructureRingHom`: for `f : X ⟶ Spec A`, the ring map
   `A → Γ(X, 𝒪_X)`, and `Scheme.Modules.moduleOver`, the resulting `A`-module structure on `Hⁿ`;
-* `AlgebraicGeometry.projectiveSpace A r = Proj A[x₀, …, x_r]`;
+* `AlgebraicGeometry.projectiveSpaceOfRing A r = Proj A[x₀, …, x_r]`;
 * `AlgebraicGeometry.Scheme.Modules.quotientIdealPow`: `F / I^{n+1} F` for an ideal `I` of the
   base ring, with its transition maps, and the inverse limit `formalLimit` of the cohomology
   groups `Hⁱ(X, F / I^{n+1} F)`;
@@ -51,9 +51,12 @@ The statements, in the order in which they should be proved:
    `SGA.Foundations.Cohomology.ZariskiConnectedness` and
    `AlgebraicGeometry.steinFactorizationStatement` in
    `SGA.Foundations.Cohomology.SteinFactorization`.
-5. `GrothendieckExistenceStatement` (EGA III 5.1.4; Stacks 088C): the fully faithful half is
-   proved, `AlgebraicGeometry.grothendieckExistence_fullyFaithful` in
-   `SGA.Foundations.Cohomology.ExistenceFullyFaithful`; essential surjectivity remains.
+5. `GrothendieckExistenceStatement` (EGA III 5.1.4; Stacks 088C, 088F): proved,
+   `AlgebraicGeometry.grothendieckExistenceStatement` in
+   `SGA.Foundations.Cohomology.GrothendieckExistenceProper`. The fully faithful half is
+   `AlgebraicGeometry.grothendieckExistence_fullyFaithful` in
+   `SGA.Foundations.Cohomology.ExistenceFullyFaithful`; essential surjectivity is Stacks Tag 088F
+   in Axiom Math's Stacks library.
 
 The comparison of Čech cohomology with cohomology (Stacks 01XD) is proved, `Γ(X, 𝒪_X)`-linearly,
 in `SGA.Foundations.Cohomology.AffineOpenVanishing` (`Scheme.Modules.cechHomologyLinearEquiv`).
@@ -97,15 +100,18 @@ end Preliminaries
 
 attribute [local instance] MvPolynomial.gradedAlgebra in
 /-- Projective space `ℙʳ_A = Proj A[x₀, …, x_r]` over a commutative ring `A`, for the grading by
-total degree. -/
-noncomputable def projectiveSpace (A : CommRingCat.{u}) (r : ℕ) : Scheme.{u} :=
+total degree.
+
+Named so because the Stacks Project in Lean has `AlgebraicGeometry.projectiveSpace n`, projective
+`n`-space over `ℤ`. -/
+noncomputable def projectiveSpaceOfRing (A : CommRingCat.{u}) (r : ℕ) : Scheme.{u} :=
   Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A)
 
 attribute [local instance] MvPolynomial.gradedAlgebra in
 /-- The structure morphism `ℙʳ_A ⟶ Spec A₀`, where `A₀ ≅ A` is the degree-zero part of
 `A[x₀, …, x_r]`. -/
 noncomputable def projectiveSpace.toSpecZero (A : CommRingCat.{u}) (r : ℕ) :
-    projectiveSpace A r ⟶ Spec (.of (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A 0)) :=
+    projectiveSpaceOfRing A r ⟶ Spec (.of (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) A 0)) :=
   Proj.toSpecZero _
 
 /-- **Cohomology of the structure sheaf of projective space** (Stacks Tag 01XT for `d = 0`;
@@ -117,7 +123,7 @@ def ProjectiveSpaceStructureSheafStatement : Prop :=
   ∀ (A : CommRingCat.{u}) (r : ℕ),
     IsIso (projectiveSpace.toSpecZero A r).appTop ∧
       ∀ p : ℕ, Subsingleton
-        (Scheme.Modules.H (SheafOfModules.unit (projectiveSpace A r).ringCatSheaf) (p + 1))
+        (Scheme.Modules.H (SheafOfModules.unit (projectiveSpaceOfRing A r).ringCatSheaf) (p + 1))
 
 /-- **Finiteness of cohomology of coherent sheaves under proper morphisms** (EGA III 3.2.1, in the
 form of EGA III 3.2.3 over an affine base; Stacks Tag 02O5), statement only: if `A` is noetherian,
@@ -274,8 +280,11 @@ and compatible systems of coherent `𝒪_{X_n}`-modules:
 * (essentially surjective) every compatible system `(G_n, G_{n+1}|_{X_n} ≅ G_n)` of coherent
   modules is isomorphic, compatibly, to `(F|_{X_n})_n` for a coherent `F`.
 
-The first half is proved as `AlgebraicGeometry.grothendieckExistence_fullyFaithful`
-(`SGA.Foundations.Cohomology.ExistenceFullyFaithful`). -/
+Proved as `AlgebraicGeometry.grothendieckExistenceStatement`
+(`SGA.Foundations.Cohomology.GrothendieckExistenceProper`): the first half is
+`AlgebraicGeometry.grothendieckExistence_fullyFaithful`
+(`SGA.Foundations.Cohomology.ExistenceFullyFaithful`), the second half is Stacks Tag 088F in Axiom
+Math's Stacks library (`AlgebraicGeometry.grothendieckExistence_essSurj`). -/
 def GrothendieckExistenceStatement : Prop :=
   ∀ (A : CommRingCat.{u}) [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     (X : Scheme.{u}) (f : X ⟶ Spec A) [IsProper f],

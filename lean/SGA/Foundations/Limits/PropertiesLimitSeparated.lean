@@ -142,14 +142,14 @@ theorem Scheme.limitDescends_relative {P : MorphismProperty Scheme.{u}} [P.Respe
     ∃ k : Over j, P (pullback.snd u (pullback.fst pZ (E.map k.hom))) := by
   have := Scheme.compactSpace_baseChangeDiagram (E := E) pZ
   have := Scheme.quasiSeparatedSpace_baseChangeDiagram (E := E) pZ
-  let D := Scheme.baseChangeDiagram E pZ
-  let C := Scheme.baseChangeCone hZ
+  let D := Scheme.baseChangeDiagramOver E pZ
+  let C := Scheme.baseChangeConeOver hZ
   let o : Over j := Over.mk (𝟙 j)
   let fo := pullback.fst pZ (E.map o.hom)
   have hCo : C.π.app o ≫ fo = eZ := by simp [C, fo]
   have hY' : IsPullback eY u' u (C.π.app o ≫ fo) := by rwa [hCo]
   have sq := IsPullback.of_right' hY' (IsPullback.of_hasPullback u fo)
-  obtain ⟨k, g, hk⟩ := hP D C (Scheme.isLimitBaseChangeCone hc hZ) (j := o)
+  obtain ⟨k, g, hk⟩ := hP D C (Scheme.isLimitBaseChangeConeOver hc hZ) (j := o)
     (pullback.snd u fo) _ u' sq hu
   refine ⟨k, ?_⟩
   have h1 := (MorphismProperty.arrow_mk_iso_iff P

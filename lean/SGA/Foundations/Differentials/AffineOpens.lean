@@ -79,7 +79,7 @@ lemma appIso_fromSpec_top_inv (h : hU.fromSpec ''ᵁ ⊤ ≤ U) (a : Γ(X, U)) :
   rw [← hU.appIso_fromSpec_top_hom_map h, ← CommRingCat.comp_apply, Iso.hom_inv_id,
     CommRingCat.id_apply]
 
-lemma fromSpec_image_top : hU.fromSpec ''ᵁ ⊤ = U := by
+lemma fromSpec_image_top' : hU.fromSpec ''ᵁ ⊤ = U := by
   rw [Scheme.Hom.image_top_eq_opensRange, hU.opensRange_fromSpec]
 
 end IsAffineOpen
@@ -92,7 +92,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens} (hU : IsAf
 /-- The universal derivation of `Ω_{X/Y}|_U`, for `U ⊆ f⁻¹ V` affine opens, as a derivation
 relative to `Spec Γ(X, U) ⟶ Spec Γ(Y, V)`. -/
 def fromSpecDerivation :
-    (f.relativeDifferentials.restrict hU.fromSpec).Derivation (Spec.map (f.appLE V U e)) :=
+    (f.kaehlerDifferentials.restrict hU.fromSpec).Derivation (Spec.map (f.appLE V U e)) :=
   ((f.universalDerivation.restrict hU.fromSpec).congrHom
     (IsAffineOpen.SpecMap_appLE_fromSpec f hV hU e).symm).ofRestrictScalars _ _
 
@@ -110,7 +110,7 @@ lemma fromSpecDerivation_app (W : (Spec Γ(X, U)).Opens) (a : Γ(Spec Γ(X, U), 
 /-- `Ω_{X/Y}|_U ≅ Ω_{A/R}^~` for affine opens `U ⊆ f⁻¹ V`, `A = Γ(X, U)`, `R = Γ(Y, V)`
 (Stacks Project, Tag 01UQ). -/
 def relativeDifferentialsFromSpecIso :
-    f.relativeDifferentials.restrict hU.fromSpec ≅
+    f.kaehlerDifferentials.restrict hU.fromSpec ≅
       tilde (CommRingCat.KaehlerDifferential (f.appLE V U e)) :=
   (f.isUniversalFromSpecDerivation hU hV e).iso
     (isUniversalTildeKaehlerDerivation (f.appLE V U e))
@@ -125,11 +125,11 @@ lemma relativeDifferentialsFromSpecIso_hom_app_top (a : Γ(Spec Γ(X, U), ⊤)) 
 /-- The additive isomorphism `Γ(U, Ω_{X/Y}) ≅ Ω_{A/R}` underlying
 `relativeDifferentialsAppEquiv`. -/
 def relativeDifferentialsAppAddEquiv :
-    Γ(f.relativeDifferentials, U) ≃+ CommRingCat.KaehlerDifferential (f.appLE V U e) :=
-  let e₁ : Γ(f.relativeDifferentials, U) ≃+ Γ(f.relativeDifferentials, hU.fromSpec ''ᵁ ⊤) :=
-    (f.relativeDifferentials.presheaf.mapIso
-      (eqToIso (hU.fromSpec_image_top)).op).addCommGroupIsoToAddEquiv
-  let e₂ : Γ(f.relativeDifferentials.restrict hU.fromSpec, ⊤) ≃+
+    Γ(f.kaehlerDifferentials, U) ≃+ CommRingCat.KaehlerDifferential (f.appLE V U e) :=
+  let e₁ : Γ(f.kaehlerDifferentials, U) ≃+ Γ(f.kaehlerDifferentials, hU.fromSpec ''ᵁ ⊤) :=
+    (f.kaehlerDifferentials.presheaf.mapIso
+      (eqToIso (hU.fromSpec_image_top')).op).addCommGroupIsoToAddEquiv
+  let e₂ : Γ(f.kaehlerDifferentials.restrict hU.fromSpec, ⊤) ≃+
       Γ(tilde (CommRingCat.KaehlerDifferential (f.appLE V U e)), ⊤) :=
     ((Scheme.Modules.toPresheaf _).mapIso
       (f.relativeDifferentialsFromSpecIso hU hV e)).app (op ⊤) |>.addCommGroupIsoToAddEquiv
@@ -142,14 +142,14 @@ set_option backward.isDefEq.respectTransparency false in
 lemma relativeDifferentialsAppAddEquiv_universalDerivation (a : Γ(X, U)) :
     f.relativeDifferentialsAppAddEquiv hU hV e (f.universalDerivation.app U a) =
       CommRingCat.KaehlerDifferential.d a := by
-  have h₁ : f.relativeDifferentials.presheaf.map (eqToHom (hU.fromSpec_image_top)).op
+  have h₁ : f.kaehlerDifferentials.presheaf.map (eqToHom (hU.fromSpec_image_top')).op
       (f.universalDerivation.app U a) =
         (f.fromSpecDerivation hU hV e).app ⊤ ((Scheme.ΓSpecIso Γ(X, U)).inv a) := by
     rw [fromSpecDerivation_app, IsAffineOpen.appIso_fromSpec_top_inv hU
-      (hU.fromSpec_image_top).le, ← Derivation.app_map]
+      (hU.fromSpec_image_top').le, ← Derivation.app_map]
     rfl
   change (tilde.isoTop _).inv ((f.relativeDifferentialsFromSpecIso hU hV e).hom.app ⊤
-    (f.relativeDifferentials.presheaf.map (eqToHom (hU.fromSpec_image_top)).op
+    (f.kaehlerDifferentials.presheaf.map (eqToHom (hU.fromSpec_image_top')).op
       (f.universalDerivation.app U a))) = _
   rw [h₁, relativeDifferentialsFromSpecIso_hom_app_top, ← CommRingCat.comp_apply, Iso.inv_hom_id,
     CommRingCat.id_apply]
@@ -160,16 +160,16 @@ set_option backward.isDefEq.respectTransparency false in
 `R = Γ(Y, V)` (Stacks Project, Tag 01UQ; EGA IV 16.5.4). It sends `d a` to `d a`
 (`relativeDifferentialsAppEquiv_universalDerivation`). -/
 def relativeDifferentialsAppEquiv :
-    Γ(f.relativeDifferentials, U) ≃ₗ[Γ(X, U)] CommRingCat.KaehlerDifferential (f.appLE V U e) :=
+    Γ(f.kaehlerDifferentials, U) ≃ₗ[Γ(X, U)] CommRingCat.KaehlerDifferential (f.appLE V U e) :=
   { f.relativeDifferentialsAppAddEquiv hU hV e with
     map_smul' a y := by
       change (tilde.isoTop _).inv ((f.relativeDifferentialsFromSpecIso hU hV e).hom.app ⊤
-        (f.relativeDifferentials.presheaf.map (eqToHom hU.fromSpec_image_top).op (a • y))) =
+        (f.kaehlerDifferentials.presheaf.map (eqToHom hU.fromSpec_image_top').op (a • y))) =
           a • (tilde.isoTop _).inv ((f.relativeDifferentialsFromSpecIso hU hV e).hom.app ⊤
-            (f.relativeDifferentials.presheaf.map (eqToHom hU.fromSpec_image_top).op y))
-      have ha : X.presheaf.map (eqToHom hU.fromSpec_image_top).op a =
+            (f.kaehlerDifferentials.presheaf.map (eqToHom hU.fromSpec_image_top').op y))
+      have ha : X.presheaf.map (eqToHom hU.fromSpec_image_top').op a =
           (hU.fromSpec.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv a) :=
-        (IsAffineOpen.appIso_fromSpec_top_inv hU hU.fromSpec_image_top.le a).symm
+        (IsAffineOpen.appIso_fromSpec_top_inv hU hU.fromSpec_image_top'.le a).symm
       rw [Scheme.Modules.map_smul, ha]
       change (tilde.isoTop _).inv ((f.relativeDifferentialsFromSpecIso hU hV e).hom.app ⊤
         ((Scheme.ΓSpecIso Γ(X, U)).inv a • _)) = _

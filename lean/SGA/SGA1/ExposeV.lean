@@ -41,6 +41,11 @@ import SGA.SGA1.ExposeV.FundamentalGroupLimit
 import SGA.SGA1.ExposeV.FundamentalGroupNormal
 import SGA.SGA1.ExposeV.NormalBase
 import SGA.SGA1.ExposeV.MultiGalois
+import SGA.SGA1.ExposeV.FundamentalGroupStacks
+import SGA.SGA1.ExposeV.NormalBaseScheme
+import SGA.SGA1.ExposeV.InertiaEtaleScheme
+import SGA.SGA1.ExposeV.MultiGaloisLocallyConnected
+import SGA.SGA1.ExposeV.GaloisCategoriesEssentiallySmall
 
 /-!
 # SGA 1, Exposé V — The fundamental group: generalities
@@ -52,21 +57,32 @@ This module is the barrel for the Lean formalization of the exposé.
   `QuotientResidueField`, `QuotientGluing`, `RelativeQuotient`, `FiniteQuotientBaseChange`,
   `QuotientBaseChange`, `QuotientDescent`, `SumOfCopies`;
 * §2, decomposition and inertia groups, principal coverings: `DecompositionInertia`,
-  `InertiaGroups`, `InertiaEtale`, `PrincipalCovering`, `QuotientPrincipal`;
+  `InertiaGroups`, `InertiaEtale`, `PrincipalCovering`, `QuotientPrincipal`; V.2.2 for schemes
+  (`Y` locally noetherian, as in SGA): `InertiaEtaleScheme`;
 * §3, quotients of étale coverings and their automorphisms: `QuotientEtale`,
   `QuotientComponents`, `QuotientFiniteEtale`, `QuotientHasQuotients`,
   `EtaleCoveringAutomorphisms`;
 * §§4–6, Galois categories (built on mathlib's `PreGaloisCategory`): `GaloisAxioms`,
-  `GaloisCategories`, `GaloisEquivalence`, `ExactFunctors`, `OverCategories`;
+  `GaloisCategories`, `GaloisEquivalence`, `ExactFunctors`, `OverCategories`; V.5.9 and V.5.11
+  for essentially small Galois categories: `GaloisCategoriesEssentiallySmall`;
 * §7, the fundamental group of a connected prescheme: `FiniteEtaleAlgebra`, `FiniteEtaleSpec`,
   `FiniteEtaleGalois`, `SchemeGaloisCategory`, `FundamentalGroup`, `FundamentalGroupBasePoint`,
   `FundamentalGroupFunctoriality`, `FundamentalGroupCovering`, `FundamentalGroupArtinian`;
 * §8, fields and normal bases: `FundamentalGroupField`, `FundamentalGroupLimit`,
-  `FundamentalGroupNormal`, `NormalBase`;
-* §9, non-connected preschemes: `MultiGalois`.
+  `FundamentalGroupNormal`, `NormalBase` (for `Spec R`); V.8.2 for a normal integral scheme,
+  `π₁(S) ≃ₜ* Gal(K^nr/K)`: `NormalBaseScheme`;
+* §9, non-connected preschemes: `MultiGalois` (finitely many components);
+  `MultiGaloisLocallyConnected` (open connected components, arbitrarily many, hence every
+  locally noetherian scheme);
+* comparison with the Stacks Project in Lean: `FundamentalGroupStacks`, a continuous isomorphism
+  between the fundamental group of §7 and the Stacks library's, natural in the scheme
+  (`etaleFundamentalGroupEquivStacks`).
 
-No numbered statement of the exposé is left as a `…Statement`. Restrictions:
-V.5.9 and V.5.11 are proved for a small Galois category, with the pro-group structure of `Π`
-given by the group-valued functor it represents (`fundamentalProGroupRepresentableBy`); V.2.2 is
-proved in ring form, for `B` noetherian.
+No numbered statement of the exposé is left as a `…Statement`. Restrictions: V.5.9 and V.5.11
+are proved for an essentially small Galois category (SGA's Galois categories are essentially
+small), with the pro-group structure of `Π` given by the group-valued functor it represents
+(`fundamentalProGroupRepresentableBy`, `fundamentalProGroupOfEssentiallySmallRepresentableBy`);
+V.2.2 in ring form needs `B` noetherian, and for schemes `Y` locally noetherian, as in SGA; V.9
+needs the connected components to be open (it fails for the spectrum of an infinite product of
+fields); the second assertion of V.6.12 is false and is not formalized.
 -/

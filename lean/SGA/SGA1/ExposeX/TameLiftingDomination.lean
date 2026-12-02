@@ -62,7 +62,7 @@ theorem exists_isAdicComplete_isDiscreteValuationRing (R : Type u) [CommRing R] 
       IsDiscreteValuationRing.ringKrullDim_eq_one]
   have : IsDiscreteValuationRing R' := IsRegularLocalRing.isDiscreteValuationRing hdim
   have : IsSepClosed (ResidueField R') :=
-    IsSepClosed.of_ringEquiv (ExposeIX.residueFieldCompletionEquiv S)
+    IsSepClosed.of_ringEquiv' (ExposeIX.residueFieldCompletionEquiv S)
   have : Module.FaithfullyFlat S R' := .of_flat_of_isLocalHom
   refine ⟨R', inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     (algebraMap S R').comp (algebraMap R S), ?_, inferInstance⟩
@@ -93,7 +93,7 @@ theorem exists_isAdicComplete_isDiscreteValuationRing_unramified (R : Type u) [C
       IsDiscreteValuationRing.ringKrullDim_eq_one]
   have : IsDiscreteValuationRing R' := IsRegularLocalRing.isDiscreteValuationRing hdim
   have : IsSepClosed (ResidueField R') :=
-    IsSepClosed.of_ringEquiv (ExposeIX.residueFieldCompletionEquiv S)
+    IsSepClosed.of_ringEquiv' (ExposeIX.residueFieldCompletionEquiv S)
   have : Module.FaithfullyFlat S R' := .of_flat_of_isLocalHom
   have : IsScalarTower R S R' := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have hloc : IsLocalHom (algebraMap R R') := by

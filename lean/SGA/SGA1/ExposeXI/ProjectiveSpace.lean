@@ -37,7 +37,7 @@ invariance X.3.4 (SGA's second proof):
 universe u
 
 open CategoryTheory Limits AlgebraicGeometry MvPolynomial HomogeneousLocalization
-  AlgebraicGeometry.ProjectiveSpace
+  AlgebraicGeometry.IndexedProjectiveSpace
 
 namespace SGA.SGA1.ExposeXI.ProjectiveSpace
 

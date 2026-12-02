@@ -25,7 +25,8 @@ by `G⁻¹` then descends (`exists_basicOpen_section_GLn_of_faithfullyFlat`).
 * `isLocallyTrivial_GLn`: XI.5.1 for `GL_n`;
 * `h1GLnEquivZariski`: XI.5.3 for `GL_n`, `H¹(S, GL_n) ≅ H¹(S_Zar, GL_n(𝒪_S))`. The further
   identification of the Zariski cohomology set with isomorphism classes of locally free
-  `𝒪_S`-Modules of rank `n` is not formalized.
+  `𝒪_S`-Modules of rank `n` is `h1GLnEquivFiniteLocallyFreeOfRank`
+  (`GeneralLinearLocallyFreeStacks`).
 -/
 
 universe u

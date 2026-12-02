@@ -25,7 +25,7 @@ namespace AlgebraicGeometry
 variable {X Y S S' : Scheme.{u}}
 
 /-- A quasi-compact morphism is scheme-theoretically dominant onto its scheme-theoretic image. -/
-instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [QuasiCompact f] :
+instance Scheme.Hom.isSchemeTheoreticallyDominant_toImage' (f : X ⟶ Y) [QuasiCompact f] :
     IsSchemeTheoreticallyDominant f.toImage := by
   rw [isSchemeTheoreticallyDominant_iff]
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
