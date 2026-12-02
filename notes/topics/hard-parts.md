@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-04
+updated: 2026-12-02
 ---
 
 # Hard parts
@@ -16,7 +16,7 @@ Seeded 2026-10-03 (handle `claude-1003`) from the agent reports of the SGA 1 Lea
 everything that matters from them is copied here. Paths are repo-relative.
 
 What is proved and what is open: [`docs/formalization.md`](../../docs/formalization.md) (the
-"Open statements" table lists the 17 in-scope ones) and
+"Open statements" table lists the in-scope ones) and
 [`lean/SGA/Foundations/README.md`](../../lean/SGA/Foundations/README.md) (out of scope). On
 2026-10-03, every `…Statement` named as open below was checked to still be an unproved `def`;
 the out-of-scope ones were checked again on 2026-10-04 (sga1-oos-coord).
@@ -33,6 +33,24 @@ Routes that solved problems which had looked hard are in [`strategy.md`](strateg
   which is X.2.1 (`CompleteLocalBaseStatement`, `lean/SGA/SGA1/ExposeX/Semicontinuity.lean`). Through
   them it also blocks X.2.2–X.2.4 for proper `X` (proved for projective `X`), and it is an input to
   X.3.8 (section 5).
+- **RESOLVED for IX.1.10** (2026-12-02, docs-1202, from axiom-1202's integration). IX.1.10 holds
+  for every proper `X`, and over every henselian local ring:
+  `ExposeIX.etaleCoveringsOfClosedFibreStatement`,
+  `ExposeIX.isEquivalence_pullback_closedFibre_of_henselianLocalRing`
+  (`lean/SGA/SGA1/ExposeIX/EtaleCoveringsClosedFibreProper.lean`), from Stacks 0A48 in Axiom's
+  Stacks library, which uses Grothendieck existence for finite algebras (088C) only. X.2.1–X.2.4
+  for proper `X` follow (`lean/SGA/SGA1/ExposeX/SpecializationProper.lean`). The coherent
+  `GrothendieckExistenceStatement` is still open and no longer blocks IX or X; the rest of this
+  item is about it.
+- **RESOLVED** (2026-12-02, axiom-gex). `GrothendieckExistenceStatement` is proved:
+  `AlgebraicGeometry.grothendieckExistenceStatement`
+  (`lean/SGA/Foundations/Cohomology/GrothendieckExistenceProper.lean`). Full faithfulness is the
+  in-house `grothendieckExistence_fullyFaithful`; essential surjectivity is Stacks 088F
+  (`isEquivalence_adicThickeningCompletionFunctor`) from Axiom's Stacks library, transported to
+  `thickening`/`thickening.pullbackIso`. The in-house roadmap below (Chow, Milnor gluing,
+  noetherian induction) is no longer needed for it; what follows is history. Trap met on the way:
+  on fibre products, never let Lean unify `(F ⋙ G).obj M` with `G.obj (F.obj M)` or unfold
+  `pullbackComp`-built isomorphisms; see `notes/log/2026-12-02-axiom-gex-grothendieck-existence.md`.
 - **Why hard.** Mathlib has abstract sheaf cohomology but none of the quasi-coherent theory:
   no Čech comparison, Serre vanishing or finiteness, no coherent theory of proper morphisms, no
   relative `Spec` of a quasi-coherent algebra, and no formal schemes. EGA III §§1–4 had to be
@@ -281,8 +299,20 @@ F-Limits-2).
   3. In mixed characteristic, descend through the strict henselization (TAME-5 to TAME-8).
 - **Cost.** About 5000 lines over `Abhyankar*.lean`, with ten `maxHeartbeats` overrides, each
   with a comment. Before it was split, one 3500-line file took 130–140 s to compile.
+- **Stacks 0EYG does not shorten it** (2026-12-02, docs-1202, from
+  `../log/2026-12-02-axiom-xiii-pbc-remaining-xiii-items.md`). Axiom's Stacks library has the
+  local structure of tamely ramified covers (0EYG), but with tameness as
+  `IsTamelyRamifiedInCodimensionOne` and the conclusion as an étale-local isomorphism with Kummer
+  covers. Extracting the repo's statement (l.c.m. of ramification indices prime to `p`) needs the
+  comparison of tameness notions and the invariance of ramification indices under étale base
+  change, neither available; estimated at 1500+ lines, the size of TAME-8.
 
 ### XIII.2.3 a) and XIII.2.4 1)
+
+(2026-12-02, docs-1202) 2.3 b) is proved for Galois coverings with constant group over every
+`X/S`: `ExposeXIII.isTamelyRamifiedCovering_of_isGalois`
+(`lean/SGA/SGA1/ExposeXIII/GaloisCoveringsTame.lean`); the curve proof was already general. 2.3 a)
+and 2.4 1) are still open, as below.
 
 `TameRamificationAtMaximalPointsStatement` and `TameBaseChangeStatement`
 (`lean/SGA/SGA1/ExposeXIII/NormalCrossings.lean`) need the relative Abhyankar lemma XIII.5.5,
@@ -379,7 +409,7 @@ Already proved:
 
 - **Not formalized and not tracked as statements** (see the module docstring of
   `lean/SGA/SGA1/ExposeXIII/CohomologicalProperness.lean`):
-  - XIII 1.7 and 1.9 in dimension ≤ 0;
+  - XIII 1.7 and 1.9 in dimension ≤ 0, for sheaves of groups;
   - dimension ≤ 1 for sheaves of groups;
   - XIII 1.13 2)–3);
   - XIII 1.10–1.17, apart from 1.13 1).
@@ -392,6 +422,14 @@ Already proved:
   docstring of `IsCohomologicallyProperLEZeroGroup`). The cases in dimension ≤ 0 need `Q ↦ P` to
   be compatible with base change, and 1.13 2)–3) need quotient sheaves `Q/F` (F-Etale-5).
   F-Etale-4 estimated about 1000 lines.
+- **RESOLVED** (2026-12-02, docs-1202, from axiom-xiii-pbc's work):
+  `ExposeXIII.integralBaseChangeStatement` (`lean/SGA/SGA1/ExposeXIII/IntegralBaseChange.lean`),
+  from Stacks 0EYP through `Scheme.isIso_etaleBaseChangeMap_of_isIntegralHom`
+  (`lean/SGA/Foundations/Etale/IntegralBaseChange.lean`). Stacks proves it for sheaves with values
+  in `Type (u + 1)`; `Foundations/Etale/UniverseLift.lean` and `StacksComparison.lean` transfer
+  any such Stacks base change theorem to the repo's `Type u` sheaves. XIII 1.4 for sheaves of sets
+  over every base (Stacks 0A3U) came the same way (`ExposeXIII.properBaseChangeStatement`). The
+  route below was not needed.
 - **`IntegralBaseChangeStatement`** (SGA 4 VIII 5.6). The finite case is
   `isIso_etaleBaseChangeMap_of_isFinite` (`lean/SGA/Foundations/EtaleStalkBaseChange.lean`). The
   integral case needs SGA 4 VII 5.7, étale sheaves on a limit of schemes. The algebraic input,
@@ -562,12 +600,15 @@ Below, for each item: the main results, and what is hard in the rest.
   no abelian-variety theory. Proved: characteristic 0 (`exists_tateModule_equiv_of_charZero`), the
   `ℓ`-primary clause for every prime `ℓ ≠ char k` (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`),
   and all of XI.2.1 from "`n_A` is an isogeny" (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`).
-  Open: the `p`-primary clause in characteristic `p`, to which XI.2.1 is equivalent there
-  (`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`). It follows from `p_A`
-  finite and surjective, which needs the theorem of the cube and an ample line bundle. No
-  elementary route is known: `𝔾_a` is killed by `p`, so properness must enter, and excluding an
-  abelian subvariety `B` killed by `p` needs `T_ℓ(B) ≠ 0`, i.e. degree theory. XI.2's disconnected
-  principal coverings (`Ext(A, G) ≅ H¹(A, G)`) are not done.
+  RESOLVED in every characteristic (2026-12-02, axiom-xi2): `mulNIsogenyStatement`,
+  `abelianVarietyFundamentalGroupStatement`, `abelianVarietyPrimaryComponentStatement`
+  (`ExposeXI/MulNIsogeny.lean`). `p_A` finite and surjective, which needs the theorem of the cube,
+  is taken from Axiom's Stacks library (`Stacks.Groupoids.isFiniteLocallyFreeOfRank_zpow_id`,
+  `surjective_zpow_id`); the bridge is `isAbelianVariety_of_smooth` and `mulN_eq_zpow`. No
+  elementary route was found before that: `𝔾_a` is killed by `p`, so properness must enter, and
+  excluding an abelian subvariety `B` killed by `p` needs `T_ℓ(B) ≠ 0`, i.e. degree theory. The
+  repository's own cube route (`AbelianVarietyKernel`, modulo `CubeOpennessStatement`) is no longer
+  needed for XI.2.1. XI.2's disconnected principal coverings (`Ext(A, G) ≅ H¹(A, G)`) are not done.
 - **XII.3.1, XII.4 (GAGA).** See §8. Hard: Theorem B on polydiscs and Oka coherence
   (`PolydiscProductVanishingStatement`, `OkaCoherenceStatement`), Cartan–Serre finiteness, and
   `Rᵖf_*` on both sides before XII.4.1–4.2 can be stated.
@@ -615,11 +656,17 @@ Below, for each item: the main results, and what is hard in the rest.
   geometry. The literal statement (a basis of contractible neighbourhoods) is open for singular `X`
   of dimension `≥ 2`, needs the local conic structure (Hardt triviality or triangulation), and is
   not used; classical local contractibility does not imply it (Borsuk's example).
-- **XIII 1.4** (`ProperBaseChangeStatement`). Proved for every sheaf of sets over a locally
-  noetherian base (`ExposeXIII.isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`),
-  through Gabber's theorem over a noetherian henselian base (`properHenselianSectionsStatement`).
-  Hard: an arbitrary base (EGA IV 8 spreading out plus constructible sheaves, or Gabber over
-  non-noetherian henselian rings, which needs Stacks 09Z0 and clopen lifting without noetherian
+- **XIII 1.4** (`ProperBaseChangeStatement`). RESOLVED for sheaves of sets over every base
+  (2026-12-02, docs-1202, from axiom-xiii-pbc's work): `ExposeXIII.properBaseChangeStatement`
+  (Stacks 0A3U), and `HenselianEtaleCoveringsOfClosedFibreStatement` by
+  `ExposeXIII.henselianEtaleCoveringsOfClosedFibreStatement` (Stacks 0A48), both from Axiom's
+  Stacks library; `IntegralBaseChangeStatement` likewise (§6). Sheaves of groups and stacks
+  remain; axiom-xiii-pbc found nothing for them in that library. Before that (2026-10-04): proved
+  for every sheaf of sets over a locally noetherian base
+  (`ExposeXIII.isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`), through
+  Gabber's theorem over a noetherian henselian base (`properHenselianSectionsStatement`). What
+  was then hard: an arbitrary base (EGA IV 8 spreading out plus constructible sheaves, or Gabber
+  over non-noetherian henselian rings, which needs Stacks 09Z0 and clopen lifting without noetherian
   hypotheses); essential surjectivity in `HenselianEtaleCoveringsOfClosedFibreStatement` (no route
   short of Grothendieck existence plus Artin approximation); `IntegralBaseChangeStatement` (§6).
   Handoff: `../log/2026-10-04-xiii14-round3-gabber-xiii14-noetherian.md`.
@@ -641,6 +688,11 @@ Below, for each item: the main results, and what is hard in the rest.
   the connected component along a section, EGA IV 15.6); degree-1 proper base change for 3.1 2). The
   converse comparison (base-change form ⇒ Milnor form) is a few hundred lines on top of registry
   A31. Handoff: `../log/2026-10-04-xiii3-round3.md`.
+  (2026-12-02, docs-1202) XV 4.1 in base-change form is now proved from Axiom's Stacks library
+  (0EYS): `Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`,
+  `Scheme.Hom.isUniversallyZeroAcyclicBaseChange_of_flat_of_geometricallyReduced`
+  (`lean/SGA/Foundations/Etale/LocalAcyclicityFlatReduced.lean`). What is left for
+  `LocalAcyclicityFlatReducedStatement` is exactly that converse comparison.
 - **XIII.4.6 in characteristic 0** (`KunnethCharZeroStatement`). The surjectivity half holds in
   every characteristic (`surjective_map_prod_of_isAlgClosed`); a resolution-free route reduces
   normal schemes of finite type to `AffineLineOpenInvarianceStatement` (invariance for opens of

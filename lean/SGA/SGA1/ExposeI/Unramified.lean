@@ -310,12 +310,20 @@ theorem formallyUnramified_of_comp {Z : Scheme.{u}} (g : Y ⟶ Z)
   FormallyUnramified.of_comp f g
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- I.3.6(iv), special case: base change along the other projection. SGA's cartesian product
-`X₁ ×_S X₂ ⟶ Y₁ ×_S Y₂` of two unramified morphisms is not stated here; it follows from
-I.3.5 (ii) and (iii). -/
+/-- I.3.6(iv), special case: base change along the other projection. The general cartesian
+product is `formallyUnramified_pullbackMap`. -/
 instance formallyUnramified_snd {X' : Scheme.{u}} (g : X' ⟶ Y) [FormallyUnramified f] :
     FormallyUnramified (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g ‹_›
+
+/-- I.3.6(iv): if `i₁ : X₁ ⟶ Y₁` and `i₂ : X₂ ⟶ Y₂` are unramified `S`-morphisms, so is their
+cartesian product `X₁ ×_S X₂ ⟶ Y₁ ×_S Y₂`. -/
+theorem formallyUnramified_pullbackMap {S X₁ X₂ Y₁ Y₂ : Scheme.{u}} {f₁ : X₁ ⟶ S} {f₂ : X₂ ⟶ S}
+    {g₁ : Y₁ ⟶ S} {g₂ : Y₂ ⟶ S} (i₁ : X₁ ⟶ Y₁) (i₂ : X₂ ⟶ Y₂) [FormallyUnramified i₁]
+    [FormallyUnramified i₂] (e₁ : f₁ = i₁ ≫ g₁) (e₂ : f₂ = i₂ ≫ g₂) :
+    FormallyUnramified (pullback.map f₁ f₂ g₁ g₂ i₁ i₂ (𝟙 S)
+      ((Category.comp_id _).trans e₁) ((Category.comp_id _).trans e₂)) :=
+  MorphismProperty.pullbackMap (P := @FormallyUnramified) ‹_› ‹_› e₁ e₂
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- I.3.6(vi): if `f` is unramified, so is `f_red`. More generally, if `iX : X' ⟶ X` is a

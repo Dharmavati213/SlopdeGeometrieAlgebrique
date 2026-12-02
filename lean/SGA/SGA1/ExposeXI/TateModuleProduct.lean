@@ -33,8 +33,9 @@ So the two parts of XI.2.1 are equivalent
 (`abelianVarietyFundamentalGroupStatement_iff_primaryComponentStatement`). Since the `ℓ`-primary
 clauses for `ℓ` invertible in `k` are proved (`TateModulePrimeToP`), in characteristic `p > 0`
 the first part is equivalent to the `p`-primary clause alone
-(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`). That clause, or
-`MulNIsogenyStatement` for `n = p`, is what remains open.
+(`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`). That clause and
+`MulNIsogenyStatement` for `n = p` are proved in `MulNIsogeny`
+(`abelianVarietyPrimaryComponentStatement`, `mulNIsogenyStatement`).
 -/
 
 universe u v

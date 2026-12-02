@@ -18,8 +18,10 @@ cohomologically proper for `f` in dimension `≤ 0`
 every cartesian square `X' = X ×_Y Y'`, `Y'` arbitrary, the base change morphism
 `g^* f_* F ⟶ f'_* h^* F` is an isomorphism (`isIso_etaleBaseChangeMap_of_isProper`). This is
 XIII 1.4 (the proper base change theorem for `f_*`, SGA 4 XII 5.1) for a locally noetherian `Y`;
-SGA states it for every `Y` (`ProperBaseChangeStatement`), which needs the reduction to the
-noetherian case by the limit theorems of EGA IV 8 (not done).
+SGA states it for every `Y` (`ProperBaseChangeStatement`); that is proved in
+`SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral` from Axiom's Stacks Project library
+([Stacks, Tag 0A3U]). This file is SGA 4's argument over a locally noetherian base and does not
+use that library.
 
 The proof is SGA 4's. By the criterion of xiii3
 (`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_forall_bijective_of_quasiSeparated`, a

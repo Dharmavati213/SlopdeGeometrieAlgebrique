@@ -33,7 +33,8 @@ This file states it and derives it from the first part (`AbelianVarietyFundament
 * `abelianVarietyPrimaryComponent_of_conclusion`: the first part of XI.2.1 implies its
   `ℓ`-primary form. Hence the `ℓ`-primary form in characteristic `0`
   (`abelianVarietyPrimaryComponent_of_charZero`) and from SGA's cited fact that `n_A` is an
-  isogeny (`abelianVarietyPrimaryComponentStatement_of_mulNIsogeny`).
+  isogeny (`abelianVarietyPrimaryComponentStatement_of_mulNIsogeny`), which is proved in
+  `MulNIsogeny` (hence `abelianVarietyPrimaryComponentStatement` there, for every prime `ℓ`).
 
 The `ℓ`-primary form for `ℓ` invertible in `k` is proved with no further input in
 `TateModulePrimeToP`. The converse (all the `ℓ`-primary clauses imply the first part) and SGA's
@@ -624,8 +625,10 @@ It is equivalent to the first part of XI.2.1: it follows from it
 Proved in characteristic `0` (`abelianVarietyPrimaryComponent_of_charZero`), for every `ℓ`
 invertible in `k` with no further input (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`,
 `TateModulePrimeToP`), and from SGA's cited fact that `n_A` is an isogeny
-(`abelianVarietyPrimaryComponentStatement_of_mulNIsogeny`). Open: `ℓ = p = char k > 0`, which by
-`TateModuleProduct` is equivalent to the first part of XI.2.1 in characteristic `p`. -/
+(`abelianVarietyPrimaryComponentStatement_of_mulNIsogeny`). That fact is `mulNIsogenyStatement`
+(`MulNIsogeny`), so the statement is proved for every `ℓ`, including `ℓ = p = char k > 0` (which
+by `TateModuleProduct` is equivalent to the first part of XI.2.1 in characteristic `p`):
+`abelianVarietyPrimaryComponentStatement` (`MulNIsogeny`). -/
 def AbelianVarietyPrimaryComponentStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [GrpObj A]
     [IsProper A.hom] [Smooth A.hom] [ConnectedSpace A.left] (ℓ : ℕ), ℓ.Prime →

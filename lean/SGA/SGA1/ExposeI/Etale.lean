@@ -150,11 +150,20 @@ instance etale_fst {X' : Scheme.{u}} (g : X' ⟶ Y) [Etale g] : Etale (pullback.
   inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- I.4.7, special case: base change along the other projection. SGA's cartesian product
-`X₁ ×_S X₂ ⟶ Y₁ ×_S Y₂` of two étale morphisms is not stated here; it follows from I.4.6 (ii)
-and (iii). -/
+/-- I.4.7, special case: base change along the other projection. The general cartesian product
+is `etale_pullbackMap`. -/
 instance etale_snd {X' : Scheme.{u}} (g : X' ⟶ Y) [Etale f] : Etale (pullback.snd f g) :=
   inferInstance
+
+set_option backward.isDefEq.respectTransparency.types false in
+/-- I.4.7: if `i₁ : X₁ ⟶ Y₁` and `i₂ : X₂ ⟶ Y₂` are étale `S`-morphisms, so is their cartesian
+product `X₁ ×_S X₂ ⟶ Y₁ ×_S Y₂`. -/
+theorem etale_pullbackMap {S X₁ X₂ Y₁ Y₂ : Scheme.{u}} {f₁ : X₁ ⟶ S} {f₂ : X₂ ⟶ S}
+    {g₁ : Y₁ ⟶ S} {g₂ : Y₂ ⟶ S} (i₁ : X₁ ⟶ Y₁) (i₂ : X₂ ⟶ Y₂) [Etale i₁] [Etale i₂]
+    (e₁ : f₁ = i₁ ≫ g₁) (e₂ : f₂ = i₂ ≫ g₂) :
+    Etale (pullback.map f₁ f₂ g₁ g₂ i₁ i₂ (𝟙 S)
+      ((Category.comp_id _).trans e₁) ((Category.comp_id _).trans e₂)) :=
+  MorphismProperty.pullbackMap (P := @Etale) ‹_› ‹_› e₁ e₂
 
 /-- I.4.8: if `X'` is unramified over `Y` and `X` is étale over `Y`, then a
 `Y`-morphism `X ⟶ X'` is étale. -/

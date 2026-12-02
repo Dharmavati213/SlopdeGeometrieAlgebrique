@@ -1,5 +1,5 @@
 ---
-updated: 2026-10-04
+updated: 2026-12-02
 ---
 
 # Out-of-scope SGA 1 items: who owns what
@@ -34,6 +34,14 @@ Theorems A and B for coherent sheaves, Cartan–Serre finiteness), `xii4` (gluin
 itself), `xii51` (Riemann existence for curves), `ret-hd` (Riemann existence in higher dimension),
 `hodge` (analytic Hodge theory for XI.1.4), `semistable` (semistable reduction of curves, for
 XIII.2.13 case B). Rows C10, C19, C20, A21, A47, A48 below record the split.
+
+(2026-12-02, docs-1202) The decision not to do the SGA 4 material is superseded where Axiom Math's
+Stacks Project in Lean, now a dependency, proves it: XIII 1.4 for sheaves of sets (Stacks 0A3U),
+`IntegralBaseChangeStatement` (SGA 4 VIII 5.6, Gabber, 0EYP) and SGA 4 XV 4.1 in base-change form
+(0EYS) are proved from it, through the universe bridge `Foundations/Etale/UniverseLift.lean`.
+The rest of the SGA 4 material (sheaves of groups and stacks, `R¹f_*`, XV 2.1, the Milnor-fibre
+form of XV 4.1) stays as decided; the frozen rows below are not updated. XI.2.1 in
+characteristic `p` is also proved from the Stacks library. See the Foundations README.
 
 ## Background
 

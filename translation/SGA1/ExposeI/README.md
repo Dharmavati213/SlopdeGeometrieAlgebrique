@@ -124,6 +124,7 @@ corrected forms.
 
 | Location | Source wording | Point |
 | --- | --- | --- |
+| I.7.9 | `u` generates `B_𝔫/𝔪B_𝔫` and lies in every maximal ideal of `B` other than `𝔫`; no condition on `u` at `𝔫`. | It also needs `u ∉ 𝔫`, so that `𝔫` is the only maximal ideal of `B` over `𝔫'`: for `A = k`, `B = k[x]/(x²) × k[y]/(y³)`, `𝔫 = (x) × k[y]/(y³)` and `u = (x, y)`, `A[u] ≅ k[t]/(t³)` has length 3 while `B_𝔫 = k[x]/(x²)` has length 2. SGA's proof uses the condition without stating it. The Lean statement (`SGA.SGA1.ExposeI.bijective_localRingHom_adjoin_singleton`) adds it. |
 | I.9.8 | The trace formula is stated for `F` monic separable with no restriction on its coefficients. | It needs `F ∈ A[t]`: for `F = t² + t/2` over `ℤ ⊆ ℚ` the conclusion fails. The Lean statement (`SGA.SGA1.ExposeI.forall_trace_mul_root_pow_mem_iff`) adds this hypothesis. |
 | I.10.7 and I.10.9 | “upper semicontinuous” | With `n(y)` the number of geometric points of the fiber, the function is lower semicontinuous: `n(y) ≤ n(y')` for `y'` near `y` (an open immersion gives `n = 1` on the open set and `0` off it). The Lean statements use this direction (`SGA.SGA1.ExposeI.geometricFiberCard_upperSemicontinuous_Statement`). |
 

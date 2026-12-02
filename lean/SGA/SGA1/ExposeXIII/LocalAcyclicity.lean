@@ -148,7 +148,10 @@ XIII.3.3. XIII.1.17 quotes the non-universal form for `f` flat with separable fi
 locally noetherian `X` and `S`, *without* a finite-presentation hypothesis; this statement covers
 1.17 only for `f` locally of finite presentation. The base change form
 (`AlgebraicGeometry.Scheme.Hom.IsUniversallyZeroAcyclicBaseChange`) under the hypotheses of this
-statement is Stacks 0EYS. -/
+statement is Stacks 0EYS; it is proved, from Axiom's Stacks Project library, in
+`SGA.Foundations.Etale.LocalAcyclicityFlatReduced`
+(`AlgebraicGeometry.Scheme.Hom.isUniversallyZeroAcyclicBaseChange_of_flat_of_geometricallyReduced`).
+The Milnor fibre form stated here is not proved. -/
 def LocalAcyclicityFlatReducedStatement : Prop :=
   ∀ ⦃X S : Scheme.{u}⦄ (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
     [GeometricallyReduced f], f.IsUniversallyLocallyZeroAcyclic

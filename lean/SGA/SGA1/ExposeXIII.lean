@@ -111,6 +111,11 @@ import SGA.SGA1.ExposeXIII.SemistableReductionGood
 import SGA.SGA1.ExposeXIII.SemistableReductionQuadratic
 import SGA.SGA1.ExposeXIII.SemistableReductionRationalPoint
 import SGA.SGA1.ExposeXIII.SemistableReductionSmooth
+import SGA.SGA1.ExposeXIII.ProperBaseChangeFiniteEtale
+import SGA.SGA1.ExposeXIII.IntegralBaseChange
+import SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral
+import SGA.SGA1.ExposeXIII.GaloisCoveringsTame
+import SGA.SGA1.ExposeXIII.AffineLineScalarExtension
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
@@ -122,24 +127,32 @@ This module is the barrel for the Lean formalization of the exposé.
   XIII 1.4 in dimension `≤ -1` holds for every universally closed `f`, for sheaves of sets and of
   groups (`isCohomologicallyProperLENegOne_of_universallyClosed`,
   `isCohomologicallyProperLENegOneGroup_of_universallyClosed`), and with it 1.8 (sheaves of sets)
-  and 1.9 in dimension `≤ -1`; 1.9 in dimension `≤ 0` holds for `f` finite
-  (`isCohomologicallyProperLEZero_pushforward_iff_of_isFinite`) and for `f` integral given SGA 4
-  VIII 5.6 (`IntegralBaseChangeStatement`, `isCohomologicallyProperLEZero_pushforward_iff`).
-  XIII 1.4 for sheaves of sets holds over a locally noetherian base, for every sheaf, from Gabber's
-  theorem (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`,
-  `ProperBaseChangeNoetherian`, which also gives 1.8 in dimension `≤ 0` over such a base), and
-  by a more elementary argument for sheaves represented by separated étale schemes
-  (`ProperBaseChangeRepresentable`, `ProperBaseChangeField`, `ProperBaseChangeHenselian`);
+  and 1.9 in dimension `≤ -1`. SGA 4 VIII 5.6 for sheaves of sets is proved
+  (`integralBaseChangeStatement`, `IntegralBaseChange`, from Stacks 0EYP in Axiom's Stacks
+  library), so 1.9 for sheaves of sets holds in dimension `≤ 0` for every integral `f`
+  (`isCohomologicallyProperLEZero_pushforward_iff_of_isIntegralHom`; the finite case,
+  `isCohomologicallyProperLEZero_pushforward_iff_of_isFinite`, does not need it). XIII 1.4 for
+  sheaves of sets holds over every base (`properBaseChangeStatement`, `ProperBaseChangeGeneral`,
+  from Stacks 0A3U), with 1.8 in dimension `≤ 0` (`IsCohomologicallyProperLEZero.comp_isProper`);
+  over a locally noetherian base it is also proved from Gabber's theorem by SGA 4's argument
+  (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`,
+  `ProperBaseChangeNoetherian`), and by a more elementary argument for sheaves represented by
+  separated étale schemes (`ProperBaseChangeRepresentable`, `ProperBaseChangeField`,
+  `ProperBaseChangeHenselian`);
   cohomological properness in dimension `≤ 0` passes to subsheaves for `f` universally closed,
   and to finite limits (`ProperBaseChangeClosure`). `ProperBaseChange` states proper base change
   in degree `≤ 1` for étale coverings over a henselian local base (SGA 4 XII 5.5, which contains
-  IX.1.10; `HenselianEtaleCoveringsOfClosedFibreStatement`); faithfulness is proved over every
-  local base and fullness over a noetherian henselian base (`ProperBaseChangeHenselian`).
+  IX.1.10; `HenselianEtaleCoveringsOfClosedFibreStatement`), proved in
+  `ProperBaseChangeFiniteEtale` (`henselianEtaleCoveringsOfClosedFibreStatement`, Stacks 0A48);
+  without the Stacks library, faithfulness is proved over every local base and fullness over a
+  noetherian henselian base (`ProperBaseChangeHenselian`).
 * §2, tame ramification and divisors with normal crossings: `TameRamification`,
   `NormalCrossings`, `ProLQuotient`; XIII.2.3 b) for Galois coverings of degree prime to `p` of
   `X` minus finitely many points, `X` a proper smooth connected curve over a separably closed
   field, the case used in 2.12 (`galoisCoveringsTameStatement`, `primeToPCoveringsTameStatement`,
-  `CurveFundamentalGroupTame`).
+  `CurveFundamentalGroupTame`); XIII.2.3 b) for Galois coverings with constant group of order
+  prime to the residue characteristics, for every `X/S` (`isTamelyRamifiedCovering_of_isGalois`,
+  `GaloisCoveringsTame`).
 * XIII.2.12, the tame fundamental group of a curve minus `n` points: the statement and its
   "in other words" form (`CurveFundamentalGroup`, `CurveFundamentalGroupPresentation`), and the
   proof that the first implies the second (`CurveFundamentalGroupTame`). The cases
@@ -160,9 +173,14 @@ This module is the barrel for the Lean formalization of the exposé.
   `SerrePKernelCounting`, `SerrePKernelFrobenius`, `SerrePKernelLift`, `SerrePKernelProper`,
   `SerrePKernelVector`), and with it the reduction of the conjecture to Raynaud's cases A
   (patching) and B, which are stated (`SerrePKernel.abhyankarAffineLine_of_patching_of_caseB`,
-  `AbhyankarAffineLine`).
+  `AbhyankarAffineLine`). For an extension `k ⊆ k'` of algebraically closed fields of
+  characteristic `p`, `π₁(𝔸¹_{k'}) → π₁(𝔸¹_k)` is surjective and, for `k' ≠ k`, not bijective
+  (`not_bijective_etaleFundamentalGroup_map_affineLine`, `AffineLineScalarExtension`, from
+  Stacks 0A47).
 * §3, generic cohomological properness and local acyclicity: `LocalAcyclicity` states 3.1 1),
-  3.3, 3.4, 3.5 and their inputs SGA 4 XV 2.1 and 4.1, and proves 3.3 and 3.4 for étale `f`, and
+  3.3, 3.4, 3.5 and their inputs SGA 4 XV 2.1 and 4.1 (4.1 is proved in base-change form in
+  `SGA.Foundations.Etale.LocalAcyclicityFlatReduced`, from Stacks 0EYS; the Milnor-fibre form
+  stated here is not deduced from it), and proves 3.3 and 3.4 for étale `f`, and
   for smooth `f` given SGA 4 XV 2.1 (`exists_isUniversallyLocallyOneAspherical_of_etale`,
   `exists_isUniversallyLocallyOneAspherical_of_smooth`); 3.2 1) is proved for every field
   (`fieldCohomologicalPropernessStatement`; `LocalAcyclicityField`, `LocalAcyclicityFieldStalks`);
@@ -191,10 +209,7 @@ This module is the barrel for the Lean formalization of the exposé.
   relative lemma 5.5 is stated, existence part only (`RelativeAbhyankar`).
 * Appendix II, finiteness of direct images of stacks: `DirectImageFiniteness`.
 
-Open, stated as `…Statement`: 1.4 for sheaves of sets over an arbitrary base
-(`ProperBaseChangeStatement`); SGA 4 VIII 5.6 (`IntegralBaseChangeStatement`); SGA 4 XII 5.5
-(`HenselianEtaleCoveringsOfClosedFibreStatement`: essential surjectivity, and fullness over a
-non-noetherian base); 2.3 a) and 2.4 1) (`TameRamificationAtMaximalPointsStatement`,
+Open, stated as `…Statement`: 2.3 a) and 2.4 1) (`TameRamificationAtMaximalPointsStatement`,
 `TameBaseChangeStatement`); 2.12 (`TameCurveFundamentalGroupStatement`); 2.13
 (`AbhyankarAffineLineStatement`, through `AffineLinePatchingStatement` and
 `AffineLineCaseBStatement`; Raynaud's proof of case B uses `SemistableReductionStatement`); §3
@@ -204,14 +219,14 @@ non-noetherian base); 2.3 a) and 2.4 1) (`TameRamificationAtMaximalPointsStateme
 `LocalAcyclicityFlatReducedStatement`); 4.4, second and third parts
 (`ProperSmoothHomotopyExactSequenceStatement`, `ProperSmoothHomotopyExactSequenceRegularStatement`,
 `NormalCrossingsHomotopyExactSequenceStatement`, `NormalCrossingsShortExactSequenceStatement`);
-4.6 in characteristic `0` (`KunnethCharZeroStatement`, `InvarianceCharZeroStatement`,
-`AffineLineOpenInvarianceStatement`); 5.2 and 5.5, existence parts
+4.6 in characteristic `0` (`KunnethCharZeroStatement`, `InvarianceCharZeroStatement`; the input
+`AffineLineOpenInvarianceStatement` is proved); 5.2 and 5.5, existence parts
 (`AbsoluteAbhyankarStatement`, `RelativeAbhyankarStatement`). Not formalized: stacks of torsors
 and their inverse images; 1.4 for sheaves of groups in dimension `≤ 0`
 (`IsCohomologicallyProperLEZeroGroup` is defined; no theorem proves it for proper `f`); 1.8 for
 sheaves of groups, in any dimension;
 cohomological properness in dimension `≤ 1` for sheaves of groups and 1-constructible stacks,
-hence 3.1 2), 3.2 2), 4.3 as stated and 6.1–6.3; 2.3 b) beyond the Galois coverings of curves
-above; 5.6–5.7. `docs/formalization.md` and `lean/SGA/Foundations/README.md` discuss what the
-in-scope and the out-of-scope items still need.
+hence 3.1 2), 3.2 2), 4.3 as stated and 6.1–6.3; 2.3 b) for torsors that are not Galois
+coverings with constant group; 5.6–5.7. `docs/formalization.md` and
+`lean/SGA/Foundations/README.md` discuss what the in-scope and the out-of-scope items still need.
 -/

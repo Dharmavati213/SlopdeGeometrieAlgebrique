@@ -16,7 +16,8 @@ import SGA.SGA1.ExposeXI.AbelianVarietyMulN
 SGA recalls (XI.2) that multiplication by `n > 0` on an abelian variety `A` over an algebraically
 closed field `k` is an isogeny (`MulNIsogenyStatement`), and deduces XI.2.1 from it together with
 Serre–Lang. We prove this deduction (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`):
-`MulNIsogenyStatement` implies `AbelianVarietyFundamentalGroupStatement`.
+`MulNIsogenyStatement` implies `AbelianVarietyFundamentalGroupStatement`. (`MulNIsogenyStatement`
+itself is proved in `MulNIsogeny`, from Axiom's Stacks Project in Lean.)
 
 What `exists_tateModule_equiv_of_isogeny` (`AbelianVarietyIsogeny`) still needs is, for every `n`,
 an étale covering of `A` through which `n_A` lifts injectively on `K_n`. When `p ∣ n` in

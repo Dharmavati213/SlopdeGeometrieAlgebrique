@@ -190,6 +190,7 @@ import SGA.Foundations.Dimension.FlatLocal
 import SGA.Foundations.Dimension.FlatScheme
 import SGA.Foundations.Dimension.Integral
 import SGA.Foundations.Dimension.LocalDimension
+import SGA.Foundations.Dimension.PointClosure
 import SGA.Foundations.Dimension.QuasiFinite
 import SGA.Foundations.Dimension.Scheme
 import SGA.Foundations.Dimension.Semicontinuity
@@ -206,21 +207,25 @@ import SGA.Foundations.Etale.GabberProper
 import SGA.Foundations.Etale.GabberZariski
 import SGA.Foundations.Etale.GroupObjectTorsor
 import SGA.Foundations.Etale.HigherDirectImage
+import SGA.Foundations.Etale.IntegralBaseChange
 import SGA.Foundations.Etale.LocalAcyclicity
 import SGA.Foundations.Etale.LocalAcyclicityBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityComparison
 import SGA.Foundations.Etale.LocalAcyclicityConstant
+import SGA.Foundations.Etale.LocalAcyclicityFlatReduced
 import SGA.Foundations.Etale.LocalAcyclicityHenselian
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.NonabelianExact
 import SGA.Foundations.Etale.Picard
 import SGA.Foundations.Etale.Points
+import SGA.Foundations.Etale.ProperBaseChange
 import SGA.Foundations.Etale.ProperBaseChangeClopen
 import SGA.Foundations.Etale.ProperBaseChangeClosure
 import SGA.Foundations.Etale.Representable
 import SGA.Foundations.Etale.RepresentableGluing
 import SGA.Foundations.Etale.Restriction
+import SGA.Foundations.Etale.StacksComparison
 import SGA.Foundations.Etale.StructureSheaf
 import SGA.Foundations.Etale.Torsor
 import SGA.Foundations.Etale.TorsorCech
@@ -232,6 +237,7 @@ import SGA.Foundations.Etale.TorsorPullback
 import SGA.Foundations.Etale.TorsorPushforward
 import SGA.Foundations.Etale.TorsorStack
 import SGA.Foundations.Etale.TorsorTwist
+import SGA.Foundations.Etale.UniverseLift
 import SGA.Foundations.EtaleSpreadingOut
 import SGA.Foundations.EtaleStalk
 import SGA.Foundations.EtaleStalkBaseChange
@@ -483,6 +489,7 @@ import SGA.Foundations.Blowup.Quadratic
 import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
 import SGA.Foundations.Cohomology.FormalAlgebraization
+import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.RestrictOpen
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral
@@ -640,9 +647,21 @@ restates a mathlib result.
   meromorphic functions (Forster);
 * `Cohomology` also: Euler characteristics of coherent sheaves on proper schemes over a field and
   their multiplicativity in finite étale coverings (Stacks 0BEJ);
+* `Cohomology/GrothendieckExistenceProper`: Grothendieck's existence theorem for coherent sheaves
+  on a proper scheme over a noetherian adically complete ring (EGA III 5.1.4), from Stacks 088F;
+* `Dimension/PointClosure`: `trdeg_k κ(x) ≤ dim {x}‾` and `dim X ≤ dim 𝒪_{X,x} + dim {x}‾` for
+  schemes locally of finite type over a field (EGA IV 5.2.1);
 * `Etale` also: Gabber's theorem over a noetherian henselian base and proper base change in
   degree 0 over a locally noetherian base (Stacks 0A3S, 09Z0); local acyclicity and asphericity
   (SGA 4 XV); `Limits/EtaleSections`: étale sheaves on cofiltered limits (SGA 4 VII 5.7, VIII 5.2);
+* `Etale/UniverseLift`, `Etale/StacksComparison`: raising étale sheaves of sets to
+  `Type (u + 1)` commutes with inverse images, and the base change maps of Axiom Math's Stacks
+  Project in Lean are the ones used here; with them, from that library, for étale sheaves of
+  sets: integral base change (SGA 4 VIII 5.6, Stacks 0EYP; `Etale/IntegralBaseChange`), proper
+  base change in degree 0 over every base (SGA 4 XII 5.1 (i), Stacks 0A3U;
+  `Etale/ProperBaseChange`), and base change along flat morphisms locally of finite presentation
+  with geometrically reduced fibres (SGA 4 XV 4.1 in base-change form, Stacks 0EYS;
+  `Etale/LocalAcyclicityFlatReduced`);
 * `GroupScheme`: points and local endomorphisms of group schemes, multiplication by `n` on the
   cotangent space;
 * `Patching`: Harbater–Hartmann field patching and patching of Galois algebras over `k⟦t⟧`;

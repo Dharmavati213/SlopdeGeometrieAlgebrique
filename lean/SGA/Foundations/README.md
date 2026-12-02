@@ -14,6 +14,14 @@ faithful `Prop`-valued `…Statement` definitions, and every consequence SGA dra
 proved from the statement. The working plan is in
 [`notes/topics/out-of-scope-plan.md`](../../../notes/topics/out-of-scope-plan.md).
 
+Where Axiom Math's [Stacks Project in Lean](https://github.com/AxiomMath/Stacks) proves a quoted
+result, it is used, and the statement is proved from it: XI.2.1 in characteristic `p` (from its
+theorem of the cube), XIII 1.4 for sheaves of sets over every base and SGA 4 XII 5.5 for étale
+coverings (Stacks 0A3U, 0A48), SGA 4 VIII 5.6 (Gabber, Stacks 0EYP), and SGA 4 XV 4.1 in
+base-change form (Stacks 0EYS). The SGA 4 results are proved for étale sheaves with values in
+`Type (u + 1)` there and transported to the `Type u` sheaves used here
+(`Etale/UniverseLift.lean`, `Etale/StacksComparison.lean`).
+
 Some routes avoid the theory SGA quotes:
 
 - X.2.9 in characteristic 0 (for `#k ≤ 𝔠`, in universe 0) is proved without Riemann existence.
@@ -22,12 +30,14 @@ Some routes avoid the theory SGA quotes:
   quasi-separated, without resolution of singularities, through the case of the open subsets of
   the affine line (`AffineLineOpenInvarianceStatement`, proved).
 
-Of the statements in the Lean entries below, only XIII.3.2 1)
+Of the statements in the Lean entries below, these are proved in full: XI.2.1
+(`AbelianVarietyFundamentalGroupStatement`, `AbelianVarietyPrimaryComponentStatement`,
+`MulNIsogenyStatement`), XIII 1.4 for sheaves of sets (`ProperBaseChangeStatement`,
+`HenselianEtaleCoveringsOfClosedFibreStatement`), XIII.3.2 1)
 (`FieldCohomologicalPropernessStatement`) and `AffineLineOpenInvarianceStatement` (an input of
-XIII.4.6) are proved in full. The Proved entries list partial and
-conditional results with their hypotheses. Every open `…Statement` not in a Lean entry
-(`RelativeAbhyankarStatement`, for example) is in-scope work, not out of scope;
-[`docs/formalization.md`](../../../docs/formalization.md) lists them.
+XIII.4.6). The Proved entries list partial and conditional results with their hypotheses. Every
+open `…Statement` not in a Lean entry (`RelativeAbhyankarStatement`, for example) is in-scope
+work, not out of scope; [`docs/formalization.md`](../../../docs/formalization.md) lists them.
 
 Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the path starts with
 `Foundations/`.
@@ -86,18 +96,26 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
 - **Lean.** `AbelianVarietyFundamentalGroupStatement` and `MulNIsogenyStatement`
   (`ExposeXI/TateModule.lean`); `AbelianVarietyPrimaryComponentStatement`
   (`ExposeXI/TateModulePrimary.lean`).
-- **Proved** (none of it uses the theorem of the cube).
-  - The key step `SerreLangStatement` (`serreLangStatement`, `ExposeXI/SerreLang.lean`).
-  - XI.2.1 in characteristic 0 (`exists_tateModule_equiv_of_charZero`).
-  - The `ℓ`-primary clause of XI.2.1 for every prime `ℓ ≠ char k`
-    (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`).
-  - All of XI.2.1 from SGA's cited "`n_A` is an isogeny"
-    (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`).
-  - `n_A` is an isogeny for `n` invertible in `k` (`mulNIsogeny_of_ne_zero`).
-- **Missing.** In characteristic `p`, the `p`-primary clause, to which XI.2.1 is equivalent there
-  (`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`). It follows from `p_A`
-  finite and surjective (`exists_tateModule_equiv_of_charP`), the open case `n = p` of
-  `MulNIsogenyStatement`, whose proof needs the theorem of the cube and an ample line bundle.
+- **Proved.**
+  - In every characteristic, all three statements: `mulNIsogenyStatement`,
+    `abelianVarietyFundamentalGroupStatement`, `abelianVarietyPrimaryComponentStatement`
+    (`ExposeXI/MulNIsogeny.lean`). That `n_A` is finite locally free of rank `n^{2g}` and
+    surjective (Stacks 0BFG, 03RP; the theorem of the cube) is taken from the Stacks library;
+    the bridge is `isAbelianVariety_of_smooth` and `mulN_eq_zpow`.
+  - Weil's results recalled after XI.2.1, from the same library: `nonempty_torsionPoints_addEquiv`,
+    `nonempty_tateModuleAt_linearEquiv`, `exists_torsionPoints_char_pow_addEquiv`.
+  - Without the Stacks library (none of it uses the theorem of the cube):
+    - the key step `SerreLangStatement` (`serreLangStatement`, `ExposeXI/SerreLang.lean`);
+    - XI.2.1 in characteristic 0 (`exists_tateModule_equiv_of_charZero`);
+    - the `ℓ`-primary clause of XI.2.1 for every prime `ℓ ≠ char k`
+      (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`);
+    - all of XI.2.1 from SGA's cited "`n_A` is an isogeny"
+      (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`);
+    - `n_A` is an isogeny for `n` invertible in `k` (`mulNIsogeny_of_ne_zero`).
+- **Missing.** Nothing of XI.2.1. In XI.2, SGA's "every isogeny is a quotient of some `n_A`" is
+  proved for connected étale coverings only
+  (`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`), and the disconnected principal
+  coverings (`Ext(A, G) ≅ H¹(A, G)`) are not formalized.
 
 ### XII.3.1, XII.4
 
@@ -202,6 +220,19 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
   `HenselianEtaleCoveringsOfClosedFibreStatement` (SGA 4 XII 5.5,
   `ExposeXIII/ProperBaseChange.lean`).
 - **Proved.**
+  - XIII 1.4 for every sheaf of sets over every base: `properBaseChangeStatement`
+    (`ExposeXIII/ProperBaseChangeGeneral.lean`), from proper base change in degree 0 in the Stacks
+    library (Stacks 0A3U; `Scheme.isIso_etaleBaseChangeMap_of_isProper`,
+    `Foundations/Etale/ProperBaseChange.lean`). Hence XIII 1.8 for sheaves of sets in dimension
+    `≤ 0` over every base (`IsCohomologicallyProperLEZero.comp_isProper`).
+  - SGA 4 XII 5.5 for étale coverings: `henselianEtaleCoveringsOfClosedFibreStatement`
+    (`ExposeXIII/ProperBaseChangeFiniteEtale.lean`), from Stacks 0A48
+    (`ExposeIX.isEquivalence_pullback_closedFibre_of_henselianLocalRing`).
+  - SGA 4 VIII 5.6, used in XIII 1.9: `integralBaseChangeStatement`
+    (`ExposeXIII/IntegralBaseChange.lean`), from Stacks 0EYP (Gabber;
+    `Scheme.isIso_etaleBaseChangeMap_of_isIntegralHom`,
+    `Foundations/Etale/IntegralBaseChange.lean`). Hence XIII 1.9 for sheaves of sets in dimension
+    `≤ 0` (`isCohomologicallyProperLEZero_pushforward_iff_of_isIntegralHom`).
   - Dimension `≤ -1` for every universally closed `f`, for sheaves of sets and of groups
     (`isCohomologicallyProperLENegOne_of_universallyClosed`,
     `isCohomologicallyProperLENegOneGroup_of_universallyClosed`). This makes the following
@@ -210,24 +241,21 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     - XIII 1.9, for sheaves of sets and of groups
       (`isCohomologicallyProperLENegOne_pushforward_iff_of_isIntegralHom`,
       `isCohomologicallyProperLENegOneGroup_pushforward_iff_of_isIntegralHom`).
-  - XIII 1.4 for every sheaf of sets over a locally noetherian base
-    (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`,
+  - Without the Stacks library, by SGA 4's argument: XIII 1.4 for every sheaf of sets over a
+    locally noetherian base (`isCohomologicallyProperLEZero_of_isProper_of_isLocallyNoetherian`,
     `ExposeXIII/ProperBaseChangeNoetherian.lean`), through:
     - Gabber's theorem over a noetherian henselian base (`properHenselianSectionsStatement`,
       `Foundations/Etale/GabberHenselian.lean`);
     - SGA 4 VII 5.7 / VIII 5.2 in degree 0 (`Scheme.exists_toLimitSections_eq`,
       `Scheme.pushforwardStalkStrictLocalizationStatement`,
       `Foundations/Limits/EtaleSectionsGluing.lean`).
-  - For étale coverings of `X` proper over `Spec A`, restriction to the closed fibre is faithful
-    for every local `A` (`faithful_pullback_closedFibre_of_isLocalRing`) and full for `A`
-    henselian and noetherian (`full_pullback_closedFibre_of_henselianLocalRing`), both in
+  - Also without it: for étale coverings of `X` proper over `Spec A`, restriction to the closed
+    fibre is faithful for every local `A` (`faithful_pullback_closedFibre_of_isLocalRing`) and full
+    for `A` henselian and noetherian (`full_pullback_closedFibre_of_henselianLocalRing`), both in
     `ExposeXIII/ProperBaseChangeHenselian.lean`.
 - **Missing.**
-  - For sheaves of sets, an arbitrary base (EGA IV 8 spreading out and constructible sheaves, or
-    Gabber over a non-noetherian base).
-  - For étale coverings, essential surjectivity, and fullness for non-noetherian `A`.
   - For sheaves of groups, 1.4 in dimension `≤ 0` is not stated, and dimension `≤ 1` is not
-    defined.
+    defined; ind-finite stacks are not formalized.
 
 ### XIII.2.12
 
@@ -270,7 +298,11 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     (`SerrePKernel.abhyankarAffineLine_of_patching_of_caseB`). Field patching over `k⟦t⟧` is in
     `Foundations/Patching/`.
   - The necessity half (`sylowSup_eq_top_of_affineLine`) and the other assertions of XIII.2.13
-    (`not_isTopologicallyFG_fundamentalGroup_affineLine`, `affineLineArtinSchreier`).
+    (`not_isTopologicallyFG_fundamentalGroup_affineLine`, `affineLineArtinSchreier`), including
+    that `π₁(𝔸¹_{k'}) → π₁(𝔸¹_k)` is surjective, and not bijective in characteristic `p` for an
+    extension `k ⊊ k'` of algebraically closed fields
+    (`not_bijective_etaleFundamentalGroup_map_affineLine`,
+    `ExposeXIII/AffineLineScalarExtension.lean`, from Stacks 0A47).
 - **Missing.**
   - Case A: `AffineLinePatchingStatement` (formal or rigid patching).
   - Case B: `AffineLineCaseBStatement`, which needs XIII.2.12 in characteristic 0 from Riemann
@@ -300,8 +332,16 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
   - The desingularization hypotheses in dimension `≤ 1` over a perfect field
     (`desingularizableUpTo_one`, `stronglyDesingularizableUpTo_one`). So 3.3 and 3.4 for relative
     curves follow from the statements without them.
+  - SGA 4 XV 4.1 in base-change form, from Stacks 0EYS: for `f : X ⟶ S` flat, locally of finite
+    presentation, with geometrically reduced fibres, every `g : T ⟶ S` and every étale sheaf of
+    sets `F` on `T`, the base change morphism `f^* g_* F ⟶ h_* e^* F` of the cartesian square
+    `X ×_S T` is an isomorphism
+    (`Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`,
+    `Scheme.Hom.isUniversallyZeroAcyclicBaseChange_of_flat_of_geometricallyReduced`,
+    `Foundations/Etale/LocalAcyclicityFlatReduced.lean`).
 - **Missing.**
-  - SGA 4 XV 2.1 and 4.1 (local acyclicity); proper base change in degree 1.
+  - SGA 4 XV 2.1; SGA 4 XV 4.1 in the Milnor-fibre form of `LocalAcyclicityFlatReducedStatement`,
+    which is not deduced from the base-change form; proper base change in degree 1.
   - 3.1 2), 3.1.1–3.1.3 and 3.2 2) are not stated: they need cohomological properness in dimension
     `≤ 1` for sheaves of groups and 1-constructibility of stacks, neither of which is defined.
 

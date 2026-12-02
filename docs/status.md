@@ -39,7 +39,7 @@ out-of-scope items in [`lean/SGA/Foundations/README.md`](../lean/SGA/Foundations
 | VIII | Faithfully flat descent | full draft in tree | proved |
 | IX | Descent of étale morphisms; application to the fundamental group | full draft in tree | partial |
 | X | Specialization of the fundamental group | full draft in tree | partial |
-| XI | Examples and complements | full draft in tree | proved (out of scope: XI.1.4, reduced to Hodge symmetry; XI.2.1 in characteristic p) |
+| XI | Examples and complements | full draft in tree | proved (out of scope: XI.1.4, reduced to Hodge symmetry) |
 | XII | Algebraic geometry and analytic geometry | full draft in tree | partial |
 | XIII | Cohomological properness (sets and non-commutative groups) | full draft in tree | partial |
 
@@ -90,7 +90,8 @@ Barrels `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` and `SGA.Foundations`, all 
 every numbered statement is proved, possibly with the restrictions listed in
 [`formalization.md`](formalization.md).
 
-- [x] Lake project + mathlib pin (`lean/lean-toolchain`, `lean/lakefile.toml`)
+- [x] Lake project, with mathlib and Axiom Math's Stacks and Weil libraries pinned
+  (`lean/lean-toolchain`, `lean/lakefile.toml`)
 - [x] Foundations: prerequisites missing from mathlib (`lean/SGA/Foundations/`)
 - [x] **I** Étale morphisms
 - [x] **II** Smooth morphisms (II.2.5 and the sufficiency half of II.2.6 not stated)
@@ -104,19 +105,20 @@ every numbered statement is proved, possibly with the restrictions listed in
 - [x] **VIII** Faithfully flat descent
 - [ ] **IX** Descent of étale morphisms
   - proved over an arbitrary base: IX.2.6, IX.4.6, IX.4.9, IX.4.12, IX.6.8, IX.6.11
-  - partial: IX.1.10 for projective and for integral normal `X`; IX.5.2 in abstract form for
-    connected `S'`, `S''`, and for schemes when `S` is noetherian and connected and `g` proper
-    surjective; of IX.5.4, only a consequence, under replacement hypotheses
+  - IX.1.10 for every proper `X`, and over every henselian local ring (Stacks 0A48)
+  - partial: IX.5.2 in abstract form for connected `S'`, `S''`, and for schemes when `S` is
+    noetherian and connected and `g` proper surjective; of IX.5.4, only a consequence, under
+    replacement hypotheses; IX.6.1 with a quasi-separated closed fibre
+  - stated, not proved: IX.6.5
   - not formalized: IX.5.1 for disconnected `S'` or `S''`, IX.5.3, IX.5.5, IX.5.7
 - [ ] **X** Specialization of the fundamental group
-  - X.2.1–X.2.4 for projective `X`; X.2.1 also for integral normal `X`
+  - X.2.1–X.2.4 for every proper `X`, from IX.1.10
   - X.2.9 and X.2.12 for `k` of characteristic 0 with `#k ≤ 𝔠`, in universe 0; out of scope
     otherwise
   - X.3.8 and X.3.9 over every locally noetherian base
-- [x] **XI** Examples and complements. Out of scope (see the Foundations README):
+- [x] **XI** Examples and complements. XI.2.1 in every characteristic, from the Stacks library's
+  "`n_A` is an isogeny". Out of scope (see the Foundations README):
   - XI.1.4, reduced to Hodge symmetry `h^{0,q} = h^{q,0}`, which is open
-  - XI.2.1 in characteristic `p`, where it is equivalent to its `p`-primary clause; XI.2.1 is
-    proved in characteristic 0, and its `ℓ`-primary clauses for `ℓ ≠ p`
 - [ ] **XII** Algebraic geometry and analytic geometry
   - §1 for separated `X`, with the universal property of `X^an` for affine `X` only;
     XII.1.3.1 not formalized
@@ -130,9 +132,13 @@ every numbered statement is proved, possibly with the restrictions listed in
     minus finitely many points, and a few other cases, open in higher dimension;
     XII.5.3–XII.5.5 not formalized
 - [ ] **XIII** Cohomological properness
-  - §1–§4 and Appendix I in part, including XIII 1.4 for sheaves of sets over a locally
-    noetherian base, and 3.2 1)
-  - the rest of 1.4, 2.12, 2.13, §3, 4.4 and 4.6: see the Foundations README
+  - §1–§4 and Appendix I in part, including, for sheaves of sets over every base, XIII 1.4,
+    1.8 in dimension `≤ 0` and 1.9 (with SGA 4 VIII 5.6); SGA 4 XII 5.5 for étale coverings;
+    2.3 b) for Galois coverings with constant group; 3.2 1)
+  - open in scope: 2.3 a), 2.4 1), 5.2 in mixed characteristic, 5.5
+  - not formalized: for sheaves of groups, 1.8, and 1.4, 1.7, 1.9 in dimensions `≤ 0` and `≤ 1`;
+    1.4 for stacks
+  - 2.12, 2.13, §3, 4.4 and 4.6: see the Foundations README
 
 ---
 

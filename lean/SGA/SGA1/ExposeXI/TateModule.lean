@@ -48,6 +48,9 @@ characteristic `0`: `exists_tateModule_equiv_of_charZero`) and `AbelianVarietyQu
 étale covering `A / K_n` descended along the radicial `A / K_n ⟶ A`, hence XI.2.1 from SGA's
 cited fact that `n_A` is an isogeny: `abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`; in
 characteristic `p > 0` only `p_A` needs to be an isogeny: `exists_tateModule_equiv_of_charP`).
+That fact is proved in `MulNIsogeny` (`mulNIsogenyStatement`, from the theorem of the cube of
+Axiom's Stacks Project in Lean), which gives XI.2.1 in every characteristic
+(`abelianVarietyFundamentalGroupStatement`).
 
 SGA's consequence that the `ℓ`-primary component of `π₁(A)` is `T_ℓ(A)` is stated in
 `TateModulePrimary` (`AbelianVarietyPrimaryComponentStatement`) and proved for `ℓ` invertible in
@@ -55,9 +58,10 @@ SGA's consequence that the `ℓ`-primary component of `π₁(A)` is `T_ℓ(A)` i
 XI.2.1 are in `TateModuleProduct`, the functoriality in `A` (SGA's remark after XI.2.1) in
 `TateModuleFunctoriality`.
 
-Missing: in characteristic `p > 0`, the `p`-primary clause, which by `TateModuleProduct` is
-equivalent to the first part. It follows from `p_A` being an isogeny (`MulNIsogenyStatement` for
-`n = p`, from the theorem of the cube and an ample line bundle; SGA only recalls it).
+Nothing of XI.2.1 is missing: in characteristic `p > 0`, the `p`-primary clause, which by
+`TateModuleProduct` is equivalent to the first part, follows from `p_A` being an isogeny
+(`MulNIsogenyStatement` for `n = p`, from the theorem of the cube; SGA only recalls it), and this
+is proved in `MulNIsogeny` (`abelianVarietyPrimaryComponentStatement`).
 -/
 
 universe u
@@ -446,7 +450,9 @@ characteristic `p > 0` it holds for `A` as soon as `p_A` is an isogeny
 (`exists_tateModule_equiv_of_charP`), and it is equivalent to the `p`-primary clause for `A`
 (`abelianVarietyFundamentalGroupConclusion_iff_primaryComponent_charP`, `TateModuleProduct`): the
 `ℓ`-primary clauses for `ℓ ≠ p` are proved (`abelianVarietyPrimaryComponent_of_natCast_ne_zero`,
-`TateModulePrimeToP`). Open: that `p`-primary clause, or `p_A` an isogeny. -/
+`TateModulePrimeToP`). That `p_A` is an isogeny is `mulNIsogenyStatement` (`MulNIsogeny`, from
+Axiom's Stacks Project in Lean), so the statement is proved in every characteristic:
+`abelianVarietyFundamentalGroupStatement` (`MulNIsogeny`). -/
 def AbelianVarietyFundamentalGroupStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [GrpObj A]
     [IsProper A.hom] [Smooth A.hom] [ConnectedSpace A.left],
@@ -461,13 +467,14 @@ def MulNEtaleStatement : Prop :=
     [IsProper A.hom] [Smooth A.hom] [ConnectedSpace A.left] (n : ℕ), (n : k) ≠ 0 →
     Etale (mulN A n).left
 
-/-- XI.2 (statement only; recalled by SGA, Mumford, *Abelian varieties*, §4, Application 2 and
+/-- XI.2 (recalled by SGA, Mumford, *Abelian varieties*, §4, Application 2 and
 §6, Application 2): for an abelian variety `A` over an algebraically closed field `k` and an
 integer `n > 0`, multiplication by `n` is an isogeny: surjective with finite kernel, i.e. (`A`
 being proper) finite and surjective. Its proof needs the theorem of the cube and an ample line
 bundle on `A`. The case `n` invertible in `k` is `mulNIsogeny_of_ne_zero` (`AbelianVarietyMulN`),
-so only `p_A` in characteristic `p > 0` is open. It implies XI.2.1
-(`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`). -/
+proved without it; the general case, i.e. `p_A` in characteristic `p > 0`, is
+`mulNIsogenyStatement` (`MulNIsogeny`), from the theorem of the cube of Axiom's Stacks Project in
+Lean. It implies XI.2.1 (`abelianVarietyFundamentalGroupStatement_of_mulNIsogeny`). -/
 def MulNIsogenyStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [GrpObj A]
     [IsProper A.hom] [Smooth A.hom] [ConnectedSpace A.left] (n : ℕ), 0 < n →

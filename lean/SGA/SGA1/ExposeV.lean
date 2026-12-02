@@ -41,6 +41,7 @@ import SGA.SGA1.ExposeV.FundamentalGroupLimit
 import SGA.SGA1.ExposeV.FundamentalGroupNormal
 import SGA.SGA1.ExposeV.NormalBase
 import SGA.SGA1.ExposeV.MultiGalois
+import SGA.SGA1.ExposeV.FundamentalGroupStacks
 
 /-!
 # SGA 1, Exposé V — The fundamental group: generalities
@@ -63,7 +64,10 @@ This module is the barrel for the Lean formalization of the exposé.
   `FundamentalGroupFunctoriality`, `FundamentalGroupCovering`, `FundamentalGroupArtinian`;
 * §8, fields and normal bases: `FundamentalGroupField`, `FundamentalGroupLimit`,
   `FundamentalGroupNormal`, `NormalBase`;
-* §9, non-connected preschemes: `MultiGalois`.
+* §9, non-connected preschemes: `MultiGalois`;
+* comparison with the Stacks Project in Lean: `FundamentalGroupStacks`, a continuous isomorphism
+  between the fundamental group of §7 and the Stacks library's, natural in the scheme
+  (`etaleFundamentalGroupEquivStacks`).
 
 No numbered statement of the exposé is left as a `…Statement`. Restrictions:
 V.5.9 and V.5.11 are proved for a small Galois category, with the pro-group structure of `Π`
