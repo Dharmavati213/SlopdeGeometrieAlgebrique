@@ -70,7 +70,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: X | Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.3 (noetherian `X`), X.3.6–X.3.10 and more proved on SGA 1's foundations and the Stacks library; X.3.5 in part |
 | SGA 2, Lean: XIV | XIV 1.20 for finite étale coverings over a normal base |
 | SGA 2, Lean: XI | Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, XI.3.13, XI.3.16–3.17 proved; the global theorems stated |
-| SGA 2, Lean: VIII | the finiteness theorem VIII.2.3, VIII.2.5 and VIII.3.1 |
+| SGA 2, Lean: VIII | every numbered statement of §§2–3 (the finiteness theorem and its applications); §1 not formalized |
 | SGA 2, Lean: IX | comparison and algebraization: IX.1.1–1.3, IX.1.5, IX.2.3, IX.2.2 for `T ⊆ V(t)` |
 | SGA 2, Lean: XII | over a field: XII.3.4, XII.3.5 (π₀, π₁), XII.4.9 a), parts of XII.1.4, 2.2, 2.4–2.6 |
 | SGA 2, Lean: XIII | XIII.1.1 for `J = 𝔪`, Varbaro's connectedness theorem (XIII.2.1) |

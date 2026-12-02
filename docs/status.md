@@ -300,7 +300,7 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   `X` proved; X.3.5 in part (`docs/formalization.md`)
 - [ ] **XI** Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, 3.10, 3.11, 3.13, 3.16, 3.17 and the
   first assertion of XI.2.1 proved; the rest stated
-- [ ] **VIII** the finiteness theorem VIII.2.3, VIII.2.5 and VIII.3.1 proved; VIII.2.1, 2.2, 2.4, 3.2 stated
+- [ ] **VIII** every numbered statement of §§2–3 proved; §1 (VIII.1.1–1.4) not formalized
 - [ ] **IX** IX.1.1–1.3, IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved, with IX.1.4 for the maps `φ'`; IX.2.1 stated
 - [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field and XII.5.1 proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
 - [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)

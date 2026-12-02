@@ -73,6 +73,13 @@ import SGA.SGA1.ExposeIII.SmoothLiftExistence
 import SGA.SGA1.ExposeIII.LiftBandSheafHom
 import SGA.SGA1.ExposeIII.LiftBandModuleAdic
 import SGA.SGA1.ExposeIII.SmoothFormalLift
+import SGA.SGA1.ExposeIII.CechObstructionClass
+import SGA.SGA1.ExposeIII.LiftGlueCharts
+import SGA.SGA1.ExposeIII.LiftObstruction
+import SGA.SGA1.ExposeIII.LiftTorsor
+import SGA.SGA1.ExposeIII.GradedConormal
+import SGA.SGA1.ExposeIII.GradedFormalLift
+import SGA.SGA1.ExposeIII.GradedExtension
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 

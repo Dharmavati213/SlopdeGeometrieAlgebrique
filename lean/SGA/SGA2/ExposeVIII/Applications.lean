@@ -69,7 +69,8 @@ theorem isCoherent_pushforward_comp_of_le_depth {X S : Scheme.{u}} [IsLocallyNoe
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     ((Scheme.Modules.pushforwardComp U.ι f).app F).symm
 
-/-- SGA 2 VIII.3.2 (statement only): let `X` be locally noetherian and locally immersible in a
+/-- SGA 2 VIII.3.2 (proved as `cohenMacaulayFinitenessStatement` in
+`SGA.SGA2.ExposeVIII.CohenMacaulay`): let `X` be locally noetherian and locally immersible in a
 regular scheme, `U ⊆ X` open with inclusion `i`, `n ≥ 0` and `F` a coherent Cohen–Macaulay
 `𝒪_U`-module (`depth F_x = dim F_x` at every `x ∈ Supp F`). The following are equivalent:
 (a) `R^p i_* F` is coherent for every `p < n`;

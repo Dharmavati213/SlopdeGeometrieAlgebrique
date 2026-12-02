@@ -45,11 +45,12 @@ directly (`lt_depth_add_codimInClosure_of_le_depth`), and (iv) under local immer
 coherent module on `U` only (`lt_depth_add_codimInClosure_of_le_depth_of_opens`,
 `forall_isCoherent_rightDerived_of_le_depth_of_opens`), the form used in VIII.3.
 
-The single-degree theorem VIII.2.1 and its corollary VIII.2.2 need the local duality of
-SGA 2 V and the biduality spectral sequence VIII.1.1; they are recorded as statements
+The single-degree theorem VIII.2.1 and its corollary VIII.2.2 are stated here
 (`FinitenessTheoremStatement`, `FinitenessTheoremCodimOneStatement`), with the trivial half of
-VIII.2.2 proved. VIII.2.4 (bounded projective dimension on a regular scheme) is recorded as
-`ProjectiveDimensionBoundedStatement`; it is not needed here.
+VIII.2.2 proved; they are proved, through local duality, in `SGA.SGA2.ExposeVIII.SingleDegree` and
+`SGA.SGA2.ExposeVIII.CodimOne`. VIII.2.4 (bounded projective dimension on a regular scheme) is
+stated as `ProjectiveDimensionBoundedStatement`, and proved in
+`SGA.SGA2.ExposeVIII.ProjectiveDimension`; it is not needed here.
 
 §1 of the exposé (the biduality spectral sequence VIII.1.1–1.2, and the generalities 1.3–1.4 on
 injective resolutions of complexes, which are Mathlib's `InjectiveResolution` and Stacks'
@@ -70,7 +71,8 @@ variable {X : Scheme.{u}}
 
 /-! ### VIII.2.1 and VIII.2.2 (statements) -/
 
-/-- SGA 2 VIII.2.1 (statement only): let `X` be locally noetherian and locally immersible in a
+/-- SGA 2 VIII.2.1 (proved as `finitenessTheoremStatement` in
+`SGA.SGA2.ExposeVIII.SingleDegree`): let `X` be locally noetherian and locally immersible in a
 regular scheme, `Y ⊆ X` closed with complement `U`, `F` a coherent `𝒪_X`-module and `i ≥ 0`. If
 `H^{i - c(x)}_{𝔪_x}(F_x) = 0` for every `x ∈ U` (a condition only when `c(x) ≤ i`), then
 `ℋⁱ_Y(F)` is coherent. Local cohomology of `F_x` is Mathlib's `localCohomology` of the
@@ -84,7 +86,8 @@ def FinitenessTheoremStatement : Prop :=
           (ModuleCat.of (X.presheaf.stalk x) (F.presheaf.stalk x)))) →
       ((Scheme.Modules.localCohomology (U : Set X)ᶜ i).obj F).IsCoherent
 
-/-- SGA 2 VIII.2.2 (statement only): under the hypotheses of VIII.2.1 (with `i ≥ 1`), condition
+/-- SGA 2 VIII.2.2 (proved as `finitenessTheoremCodimOneStatement` in
+`SGA.SGA2.ExposeVIII.CodimOne`): under the hypotheses of VIII.2.1 (with `i ≥ 1`), condition
 a) of VIII.2.1 is equivalent to: c) `H^{i-1}_{𝔪_x}(F_x) = 0` for every `x ∈ U` with `c(x) = 1`.
 The direction a) ⇒ c) is `vanishing_of_codimInClosure_eq_one`; c) ⇒ a) is proved in SGA through
 local duality. -/
@@ -110,9 +113,10 @@ theorem vanishing_of_codimInClosure_eq_one (U : X.Opens) (F : X.Modules) (i : �
 
 /-! ### VIII.2.4 (statement) -/
 
-/-- SGA 2 VIII.2.4 (statement only): let `X` be a noetherian scheme whose local rings are regular
-and `F` a coherent `𝒪_X`-module. Then the projective dimension of `F_x` over `𝒪_{X,x}` is bounded
-above as `x` runs over `X`. SGA's proof: the projective dimension is finite at each point
+/-- SGA 2 VIII.2.4 (proved as `projectiveDimensionBoundedStatement` in
+`SGA.SGA2.ExposeVIII.ProjectiveDimension`): let `X` be a noetherian scheme whose local rings are
+regular and `F` a coherent `𝒪_X`-module. Then the projective dimension of `F_x` over `𝒪_{X,x}` is
+bounded above as `x` runs over `X`. SGA's proof: the projective dimension is finite at each point
 (regular local rings have finite global dimension), upper semicontinuous, and `X` is
 quasi-compact. The affine case is proved in the Stacks Project in Lean only as a private lemma
 (`StacksDraft.Perfect.exists_hasProjectiveDimensionLE`, used for [Stacks, Tag 066Z]). VIII.2.4

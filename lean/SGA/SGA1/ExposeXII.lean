@@ -282,7 +282,8 @@ XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
 `X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`); XII.4.4 in full for
 H-projective `X` (`projectiveCoherentEquivalenceStatement`, `GAGASerreEssSurj`), with the
 Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanSerreOne`). Still
-statements: XII.4.3, XII.4.4 and XII.4.6 for proper non-projective `X`, and XII.4.5. XII.4.6 for H-projective
-`X` is `finiteAnalyticEquivalenceAt_of_isHProjective` (`GAGAFiniteEquivalence`), from Grauert's
+statements: XII.4.3, XII.4.4 and XII.4.6 for proper non-projective `X`, and XII.4.5. XII.4.6 for
+H-projective `X` is `finiteAnalyticEquivalenceAt_of_isHProjective` (`GAGAFiniteEquivalence`),
+from Grauert's
 finite mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`).
 -/

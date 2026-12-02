@@ -153,9 +153,19 @@ the finiteness of the S₂-ification of a quotient of a regular local ring (EGA 
   (`ExposeIII/CurveLiftCurve.lean`), through a finite flat map to `ℙ¹`
   (`smoothProperCurveFiniteFlatStatement`).
 
-**Not formalized:** III.5.6 and III.6.10 for an ideal other than a maximal one; III.6.3 as
-stated, i.e. the obstruction class in `H²` and the torsor under `H¹` (existence and uniqueness are
-proved, as above); III.7.1 beyond invertible sheaves (non-abelian `GL_r` torsors).
+- III.6.3: the obstruction class in `H²(X, 𝒢)`, zero iff a smooth lift exists (`liftObstruction`,
+  `liftObstruction_eq_zero_iff`, for `X` with affine diagonal) and equal to the class of every affine
+  family of lifts (`AffineLiftFamily.obstruction_eq_liftObstruction`); the isomorphism classes of
+  lifts are a torsor under `H¹(X, 𝒢)` (`smoothLiftClassesAddTorsor`)
+  (`ExposeIII/LiftObstruction.lean`, `LiftTorsor.lean`). For any first order thickening, with
+  `𝒢 = ℋom(Ω, f^*𝒞)` on `Xₙ` in place of SGA's `𝔤 ⊗ gr` on `X₀`.
+- III.5.6 and III.6.10 for a general ideal with projective graded pieces
+  (`exists_homTower_of_projective`, `exists_smooth_tower_of_projective`,
+  `exists_isoTower_of_projective`; `ExposeIII/GradedExtension.lean`, `GradedFormalLift.lean`). The
+  sentence of III.5.6 saying which group contains the obstruction is not stated.
+
+**Not formalized:** III.7.1 beyond invertible sheaves; III.6.3 without a diagonal condition (SGA's
+footnote); III.6.9 as an isomorphism for general `gr`.
 
 #### IV — Flat morphisms
 
@@ -1378,14 +1388,18 @@ Barrel `SGA.SGA2.ExposeVIII`, on the same footing as Exposés X and XI.
 - VIII.2.5 (`exists_ringKrullDim_pointClosureStalk_eq_one`, Stacks 02IM).
 - VIII.3.1 (`properFinitenessStatement`, `ExposeVIII/ProperFiniteness.lean`), by the truncated Leray
   argument `isCoherent_rightDerived_comp_of_isProper` (`Foundations/Cohomology/TruncatedLeray.lean`).
-- The half a) ⇒ c) of VIII.2.2.
+- VIII.2.1 (`finitenessTheoremStatement`, `ExposeVIII/SingleDegree.lean`) and VIII.2.2
+  (`finitenessTheoremCodimOneStatement`, `ExposeVIII/CodimOne.lean`; c) ⇒ b) is
+  `isCoherent_localCohomology_of_codimOne`), through local duality, with `i` a natural number (`i ≥ 1`
+  in 2.2); VIII.2.4 (`projectiveDimensionBoundedStatement`) and VIII.3.2
+  (`cohenMacaulayFinitenessStatement`).
 - Dictionaries in `SGA.Foundations`: locally immersible in a regular scheme
   (`Dimension/LocallyImmersibleRegular`), SGA's `c(x)` (`Dimension/CodimDepth`), `ℋⁱ_Z` of an
   `X.Modules` (`Cohomology/LocalCohomologySheaf`), and the agreement of the three notions of depth
   (`CommAlg/DepthStacks`).
 
-**Stated, not proved:** VIII.2.1, VIII.2.2, VIII.2.4, VIII.3.2. Missing: SGA 2 V's local duality
-for the single-degree forms, Cohen–Macaulay dimension theory for VIII.3.2.
+**Not formalized:** VIII.1.1–1.4 (biduality, resolutions of complexes), which these proofs do not
+use.
 
 ## SGA 2, Exposé IX — Algebraization of formal coherent sheaves
 
