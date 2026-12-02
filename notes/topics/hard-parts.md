@@ -568,13 +568,15 @@ Already proved:
     0579 and Jacobson, (vi) for quasi-compact `f` looks reachable (a few hundred lines of fibre
     bookkeeping); nothing comparable for normal fibres.
     Still open: the converse of (vii), (viii) and (x) (fibre products of analytic spaces),
-    XII.3.2 (iii), (iv), converse of (v), (vi), XII.5.3–XII.5.5; (iii) with "étale" as local
-    isomorphism: local homeomorphism (XII.3.3 a)) plus bijective stalk maps would give it
-    (`SheafedSpace.IsOpenImmersion.of_stalk_iso`), and the stalk map of `f^an` at a point where
-    `f` is étale is a comparison homomorphism, so injective with bijective completion; its
-    surjectivity is the missing piece (finiteness of `𝒪_{X^an,x}` over `𝒪_{Y^an,y}`, i.e.
-    Weierstrass for quasi-finite analytic algebras, or the henselian lifting
-    `𝒪_{X,x} → 𝒪_{Y^an,y}` followed by substitution into convergent series);
+    XII.3.2 (iii), (iv), converse of (v), (vi), XII.5.3–XII.5.5. RESOLVED (2026-12-02,
+    axiom-xii4): (iii) with "étale" as local isomorphism
+    (`AnalyticGluing.etale_iff_isLocalIsomorphism_analyticMap`, `EtaleLocalIsomorphism.lean`), by
+    the henselian route: a root in `𝒪_{Y^an,y}` of the standard étale presentation, spread to a
+    small local model `W ⊆ Y^an`, gives `B → Γ(W)` and, by the universal property of affine
+    `Spec(B)^an` on local models, a section `σ` of `f^an`; `σ^♯ ∘ (f^an)^♯ = id` plus
+    unramifiedness and Nakayama give bijective stalk maps (no Weierstrass finiteness needed).
+    Consequences: XII.4.6 étale case for H-projective `X` (`GAGAFiniteEtale.lean`; note the
+    statement needed `T2Space Y`), faithfulness of `X ↦ X^an` (`AnalyticFaithful.lean`);
   - RESOLVED (2026-10-04, xii4): the analytic heart of curve RET, Forster 14.13
     (`AnalyticGeometry.exists_meromorphic_single_pole`; `compactRiemannSurfaceMeromorphic :
     CompactRiemannSurfaceMeromorphicStatement`). Forster 14.9 with sup norms instead of `L²`:

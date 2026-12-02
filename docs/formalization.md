@@ -1366,6 +1366,37 @@ X.3.5, X.3.6 and X.3.9 in SGA's form. Missing: the translation of SGA's depth hy
 VIII.2.3, the finite flat coverings `P_U` of X.2.3–X.2.4, and full faithfulness on non-affine
 opens.
 
+## SGA 2, Exposé XI — Lefschetz theorems for the Picard group
+
+Barrel `SGA.SGA2.ExposeXI`, on the same footing as Exposé X (SGA 1 conventions, `SGA.Foundations`,
+SGA 2 X's `Lef`/`Leff`, the Stacks library).
+
+**Proved:**
+
+- Parafactorial pairs and rings (XI.3.1, XI.3.2); XI.3.4 (ii) ⇒ (i)
+  (`bijective_pullback_map_of_forall_isIso`, Stacks 0C5L); XI.3.5, "⇐"
+  (`isParafactorial_of_depth`) and the `Pic` part of "⇒"; XI.3.7 with depth `≥ 2`
+  (`isParafactorial_of_isParafactorial_adicCompletion`, Stacks 0F2G); XI.3.8 for integral `X`
+  (`ExposeXI/Parafactorial.lean`).
+- XI.3.10 (i) ⇒ (ii) (`isParafactorial_of_uniqueFactorizationMonoid`), XI.3.11 (Stacks 031S), XI.3.13
+  (i) and (ii) (Stacks 0AG0, 0F2H, 0F2I; complete intersections in the Stacks sense)
+  (`ExposeXI/Factorial.lean`).
+- XI.3.16 (`injective_schemePullbackClass_puncturedClosedFibre`, Stacks 0FIX), more general than SGA
+  (no completeness, no "quotient of a regular ring"), and XI.3.17
+  (`bijective_schemePullbackClass_puncturedClosedFibre`), with e) read as `y ∉ Y`: SGA, and the
+  French, print `y ∈ Y` (recorded in `translation/SGA2/ExposeXI/README.md`)
+  (`ExposeXI/LocalLefschetz.lean`).
+- XI.2.1, first assertion: under `Lef`, `𝐏(U) → 𝐏(X̂)` is fully faithful and `Pic(U) → Pic(X̂)`
+  injective (`ExposeXI/FormalPicard.lean`).
+
+**Conditional:** XI.3.14 (Samuel) from `FactorialCriterionStatement`; XI.3.18 from
+`PicardLefschetzStatement` and XI.3.13.
+
+**Stated, not proved:** XI.1.1, the `Leff` part of XI.2.1, XI.2.2, XI.3.3, XI.3.4, XI.3.5 in full,
+XI.3.6, XI.3.7.1, XI.3.9, XI.3.10, XI.3.12, XI.3.14, XI.3.15, XI.3.18. Missing: depth `≥ 2` from
+`Γ(U, 𝒪) = A` (for "parafactorial ⇒ depth `≥ 2`"), Serre's criterion lemmas that are private in
+the Stacks library (XI.3.10 "⇐"), and a theory of `Pic(X̂)`.
+
 ## SGA 2, Exposé XIV — Depth and Lefschetz theorems in étale cohomology
 
 Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:

@@ -25,6 +25,14 @@ definitions, plus 49 `add_to_sga` index entries); most matches below were found 
 | **XIII** problems | 2.1 (0ECR, Varbaro, more general); 1.1 for `J = 𝔪` (0DX0); parts of 2.2, 2.4 | §§3–6 (π₁ finiteness of punctured spectra, local Bertini, local Picard schemes, analytic homotopy); 1.1/1.2 are false as stated | theorem part ≈5k; rest XL or not formalizable |
 | **XIV** étale depth | no notion of étale or homotopical depth anywhere. FEt layer well covered: 0BMA, 0BPD, 0EY7, 0BQF, 0BLR (= 1.12), 0EYB, 0EYC, 0BQB. Abelian pieces on Stacks' bounded étale site: 09XR, 0A45, 03Q9, Artin vanishing over a field in all dimensions (0F0V–0F0X, = 3.1 special case), SGA 4 XVI 3.7 purity over `k̄`; 3.4 = 02LF | abelian étale cohomology in the repo; dualizing complexes / local duality (SGA 5 I); SGA 4 XIX; truncated local acyclicity; non-abelian local 1-asphericity | FEt layer M (0.8–1.5k); sets/groups M–L; abelian L (2–4k); §4, 1.16, 2.3, 3.5–3.7, 5.6–5.7 XL |
 
+**XI status (sga2-xi, 2026-12-02)**: `lean/SGA/SGA2/ExposeXI/` (Parafactorial, LocalLefschetz,
+Factorial, FormalPicard). Proved: XI.3.1/3.2 definitions, XI.3.4 (ii)⇒(i), XI.3.5 except
+"parafactorial ⇒ depth ≥ 2", XI.3.7 (with depth ≥ 2 assumed), XI.3.8 (integral X), XI.3.10 (i)⇒(ii),
+XI.3.11, XI.3.13 (i)/(ii), XI.3.16, XI.3.17 (e) read at `y ∉ Y`), XI.2.1 first assertion; XI.3.14 and
+XI.3.18 derived from statements of XI.3.10 (+ CI localization) and XI.3.12. Statements only: XI.1.1,
+XI.2.1 (Leff), XI.2.2, XI.3.3, 3.4, 3.6, 3.7.1, 3.9, 3.10, 3.12, 3.14, 3.15, 3.18. Missing tools:
+`Γ(U, 𝒪) = A ⇒ depth A ≥ 2`; Serre's criterion pieces (private in Stacks) for XI.3.10 "⇐".
+
 **SGA 2 XIV 1.20 and SGA 1 XIII.5.5** (details in Part 4). XIII.5.5 uses 1.20 only through 1.4, in
 FEt form: for `X` the Kummer cover of a strict localization of a smooth `S`-scheme, flat over a noetherian
 local `S` with geometrically regular fibres, and `Z ⊆ X` of fibre codimension ≥ 2 over maximal points of
@@ -43,7 +51,9 @@ non-normal base was not settled. 0EYB does not apply (it needs `Z_s = ∅` over 
   (fails for Nagata's infinite-dimensional regular ring); use 0BJY's hypotheses via 0FIX (1) and 0AWY.
 - Stacks' `HasPurity` is only essential surjectivity of FEt restriction; SGA's "pure" is an equivalence
   (they agree at depth ≥ 2, by the repo's III.3.5).
-- The translation of XI.3.17 e) reads "`y ∈ Y`"; the proof needs `y ∉ Y` (check against the French).
+- The translation of XI.3.17 e) reads "`y ∈ Y`"; the proof needs `y ∉ Y`. Checked (sga2-xi,
+  2026-12-02): the French (arXiv:math/0511279, p. 107) also reads "`y ∈ Y`", so it is a slip of the
+  source, recorded in `translation/SGA2/ExposeXI/README.md`; the Lean statement uses `y ∉ Y`.
 - Stacks tags "XII 5.11 (6)", but the translated XII.5.11 has only remarks 1°–3°.
 - The gluing step of X.3.9 (i) in Stacks is a `private` lemma; it must be reproved or exposed upstream.
 - The repo's EGA III 4.1.5 proof (`Foundations/Cohomology/FormalFunctions.lean`) uses properness only

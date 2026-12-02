@@ -15,5 +15,12 @@ Build: `make -C translation/SGA2/ExposeXI`.
 
 ## Source points retained as printed
 
-None recorded yet. Apparent slips in the French that the translation keeps
-belong here, with their location.
+Apparent slips in the French that the translation keeps belong here, with their location.
+
+- XI.3.17 e) (`en-body.tex`, Lemma XI.3.17; French p. 107 of arXiv:math/0511279): "for every
+  closed `y` of `X`, `y ∈ Y`, the ring `O_{X,y}` is parafactorial" — the French reads the same.
+  The proof applies XI.3.12 3) at the points of `X − U`, `U` an open neighbourhood of `Y`, which
+  are closed points of `X` *not* in `Y`; the hypothesis must be read `y ∉ Y` (as in Stacks Tag
+  0F2F, condition (2): the maximal ideals of `A_f`). The Lean statement
+  (`SGA.SGA2.ExposeXI.bijective_schemePullbackClass_puncturedClosedFibre`) uses `y ∉ Y`.
+  (sga2-xi, 2026-12-02)

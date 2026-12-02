@@ -298,7 +298,9 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **VII.2.1–VII.2.3** coherence for `i > n`
 - [ ] **X** Lefschetz theorems for π₁: X.1.1, X.2.3–X.2.5, X.3.4, X.3.7, X.3.8, X.3.10 proved; X.2.1,
   X.2.2 and the rest stated (`docs/formalization.md`)
-- [ ] **VIII, IX, XI–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
+- [ ] **XI** Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, 3.10, 3.11, 3.13, 3.16, 3.17 and the
+  first assertion of XI.2.1 proved; the rest stated
+- [ ] **VIII, IX, XII–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
 
 

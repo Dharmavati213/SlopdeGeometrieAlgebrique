@@ -192,7 +192,7 @@ lemma Hom.app_presheaf_map' (φ : M ⟶ N) {U V : X.Opens} (i : U ⟶ V) (x : Γ
 
 /-- A morphism of `𝒪_X`-modules whose restrictions along a family of open immersions covering `X`
 are isomorphisms is an isomorphism. -/
-lemma isIso_of_isIso_restrictFunctor_map (φ : M ⟶ N)
+lemma isIso_of_isIso_restrictFunctor_map' (φ : M ⟶ N)
     (H : ∀ x : X, ∃ (S : Scheme.{u}) (k : S ⟶ X) (_ : IsOpenImmersion k), x ∈ Set.range k ∧
       IsIso ((restrictFunctor k).map φ)) : IsIso φ := by
   choose S k hk hx hiso using H
@@ -353,7 +353,7 @@ end restrict
 /-- Base change for the sheaf of differentials: for a cartesian square, the canonical map
 `g'^* Ω_{X/Y} ⟶ Ω_{X'/Y'}` is an isomorphism (EGA IV 16.4.5; Stacks Project, Tag 01V0). -/
 instance isIso_relativeDifferentialsBaseChange : IsIso (relativeDifferentialsBaseChange h) := by
-  refine isIso_of_isIso_restrictFunctor_map _ fun x ↦ ?_
+  refine isIso_of_isIso_restrictFunctor_map' _ fun x ↦ ?_
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f (g' x))) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
