@@ -131,8 +131,8 @@ every numbered statement is proved, possibly with the restrictions listed in
   - §3 on the spaces of points `X(ℂ)`; for `f^an`, XII.3.1 (i)–(iv), with étale read as flat
     and unramified and smooth as flat with regular fibres, XII.3.1 (v), (vi) for the fibre local
     rings only, and XII.3.1 (ix), (xi) and XII.3.2 (i), (ii) for quasi-compact `f`
-  - §4 (GAGA): XII.4.3–XII.4.6 stated, not proved; Oka coherence and Theorem B for `𝒪` on
-    `Δ × ℂᵃ × (ℂ*)ᵇ` proved
+  - §4 (GAGA): XII.4.3, XII.4.4 and XII.4.6 proved for projective `X` (with Grauert's finite mapping
+    theorem for the structure sheaf); XII.4.5 surjectivity and non-projective proper `X` open
   - §5: XII.5.2 from XII.5.1 alone; XII.5.1 for schemes over `ℂ` of dimension `≤ 1`, for `ℂ`
     minus finitely many points, and a few other cases, open in higher dimension;
     XII.5.3–XII.5.5 not formalized
@@ -314,6 +314,8 @@ restrictions noted; details in [`formalization.md`](formalization.md).
 
 - [x] SGA 3 English — Group schemes (three tomes): foreword, introduction and Exposés I–XXVI, translated from the Gille–Polo recomposition; individual PDFs and a combined volume build with `make tex`. Indexes not included; not yet independently reviewed. See [`translation/SGA3/README.md`](../translation/SGA3/README.md).
 - [x] SGA 4 English — Theory of topoi and étale cohomology of schemes: Exposés I–XIX and Vbis, translated from F. Orgogozo's TeX recomposition (commit `71766d9`) and checked against the French by a second reader; individual PDFs and a combined volume build with `make tex` (LuaLaTeX). See [`translation/SGA4/README.md`](../translation/SGA4/README.md).
+- [ ] SGA 3 Lean (barrels `SGA.SGA3.Expose*`, plan in `notes/topics/sga3-plan.md`): first parts of
+  I, IV, V and VI_A; the rest not started
 - [ ] SGA 4 Lean (barrels `SGA.SGA4.Expose*`, plan in `notes/topics/sga4-plan.md`):
   - [ ] **VII** 3.3, 4.1 (ii), 4.3, 5.7, 5.8
   - [ ] **VIII** 1.1, 1.2, 2.2–2.4, 4.7, 4.8, 5.2, 5.5, 5.6, 6.3
@@ -323,7 +325,8 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **XIV** 3.1, 3.2 (Artin vanishing)
   - [ ] **I–VI, Vbis** mostly mathlib and Stacks results under SGA's numbers; Giraud, gluing, coherent
     topoi and Deligne's theorem in topos form not proved
-  - [ ] IX, XI, XIII, XV–XIX not started
+  - [ ] **IX, XI, XIV–XVIII** in part: XI 3.3, XVI 1.2 (smooth base change, abelian), `Rf_!` and
+    `Rf^!`, Kummer theory; XIII and XIX not started
 - [ ] SGA 4½ — Étale cohomology (Deligne)
 - [ ] SGA 5 — ℓ-adic cohomology and L-functions
 - [ ] SGA 6 — Intersection theory and the Riemann–Roch theorem

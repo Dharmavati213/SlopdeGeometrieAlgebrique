@@ -178,7 +178,9 @@ def analyticMapOver (g : {g : X' ⟶ X'' // g ≫ f'' = f'}) :
 
 end AnalyticGluing
 
-/-- XII.4.6 (statement only): for a proper `ℂ`-scheme `X`, `X' ↦ X'^an` is an equivalence between
+/-- XII.4.6 (statement only; proved for `X` H-projective as
+`finiteAnalyticEquivalenceAt_of_isHProjective` in `SGA.SGA1.ExposeXII.GAGAFiniteEquivalence`): for
+a proper `ℂ`-scheme `X`, `X' ↦ X'^an` is an equivalence between
 finite (resp. finite étale) `X`-schemes and finite (resp. finite étale) analytic spaces over `X^an`.
 Stated, for each of the two cases, as: `f'^an : X'^an → X^an` is finite (resp. finite and a local
 isomorphism) for `f' : X' → X` finite (resp. finite étale); `g ↦ g^an` is bijective on

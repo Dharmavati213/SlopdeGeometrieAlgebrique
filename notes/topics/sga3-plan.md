@@ -4,6 +4,10 @@ updated: 2026-12-02
 
 # SGA 3: plan against mathlib and the Axiom Math libraries
 
+Status (sga3-0, 2026-12-02): 0a, 0c (a), (b), (d), (e) and the groupoid half of (c) are done; of
+phase 1, parts of I §§1, 2, 4, IV §§1–5.1 and 6.1–6.3, V 4.1 and VI_A. Details and what is left:
+`notes/log/2026-12-02-sga3-0-group-scheme-layer.md`. Quotients use `IsFppfCoequalizer`.
+
 Condensed from a read-only scoping run (axiom-1202's agents, 2026-12-02) that mapped SGA 3
 Exposés I–XXVI to mathlib, the Stacks Project in Lean at 012108f61 and Weil at 27cdb20.
 Re-check matches against the code before relying on them; the per-exposé tables with signatures

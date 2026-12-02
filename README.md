@@ -77,8 +77,9 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
 | SGA 4, Lean: I–VI | mostly mathlib and Stacks results under SGA's numbers; localization of topoi (IV 5.1–5.2, 9.2.1) |
-| SGA 4, Lean: VII, VIII, X, XII, XIV | first transfers: proper base change (XII 5.1), Artin vanishing (XIV 3.1, 3.2), cohomology of fields and strictly local schemes (VIII), on mathlib's étale site and the Stacks library |
-| SGA 3 Lean, SGA 4½–7 | not started |
+| SGA 4, Lean: VII–XI, XII, XIV–XVIII | first transfers: proper base change (XII 5.1), Artin vanishing (XIV 3.1, 3.2), cohomology of fields and strictly local schemes (VIII), on mathlib's étale site and the Stacks library |
+| SGA 3, Lean: I, IV, V, VI_A | first group-scheme layer; V 4.1 (iv) (quotients by equivalence relations), VI_A over a field, in part |
+| SGA 4½–7 | not started |
 
 Per-exposé detail: [`docs/status.md`](docs/status.md) (checklist) and
 [`docs/formalization.md`](docs/formalization.md) (what the Lean proves, with
@@ -107,13 +108,13 @@ the Stacks modules that SGA imports, with their dependencies, which takes hours.
 
 Open `lean/` in VS Code (Lean 4 extension) or Neovim (`lean.nvim`).
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
-`SGA.Foundations`, `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXI`, and
+`SGA.Foundations`, `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXIII`, `SGA.SGA3.ExposeI`, `IV`, `V`, `VIA`, and
 `SGA.SGA4.ExposeI` … `SGA.SGA4.ExposeXIV`.
 
 To check that no declaration depends on an axiom beyond `propext`,
 `Classical.choice` and `Quot.sound`, run `lake env lean CheckSGA1Axioms.lean`
-(SGA 1 and Foundations), `lake env lean CheckSGA2Axioms.lean` (SGA 2) or
-`lake env lean CheckSGA4Axioms.lean` (SGA 4) from `lean/`.
+(SGA 1 and Foundations), `lake env lean CheckSGA2Axioms.lean` (SGA 2),
+`lake env lean CheckSGA3Axioms.lean` (SGA 3) or `lake env lean CheckSGA4Axioms.lean` (SGA 4) from `lean/`.
 
 There is no CI: the full Lean build is too large for GitHub's hosted runners.
 Run `make lean`, and `make tex` if you changed TeX, before opening a pull

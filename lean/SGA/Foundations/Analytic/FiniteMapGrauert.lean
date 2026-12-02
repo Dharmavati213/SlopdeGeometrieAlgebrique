@@ -1,0 +1,413 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.Foundations.Analytic.FiniteMapWeierstrass
+import SGA.Foundations.Analytic.FiniteMapClosedImmersion
+import SGA.Foundations.Analytic.FiniteMapCoherenceTransport
+import SGA.Foundations.Analytic.FiniteMapStalkFinite
+import SGA.Foundations.Analytic.FiniteMapStatements
+import SGA.Foundations.Analytic.AnalyticResidueExtension
+import SGA.Foundations.Analytic.LocalModelCoordinates
+
+/-!
+# Grauert's finite mapping theorem for the structure sheaf
+
+Let `p : Y → X` be a finite morphism (proper with finite fibres) of Hausdorff analytic spaces over
+an algebraically closed, locally compact field `𝕜` (e.g. `ℂ`). Then `p_* 𝒪_Y` is of finite
+presentation (`AnalyticGeometry.isFinitePresentation_pushforward_unit`). This is Grauert's finite
+mapping theorem for the structure sheaf ([Grauert–Remmert, *Coherent analytic sheaves*, 2.4];
+H. Cartan, Séminaire 1960/61, exp. 19 §5). The statement for every coherent `𝒪_Y`-module
+(`AnalyticGeometry.FiniteMappingStatement`) is not proved here.
+
+Proof. Work near `x₀ ∈ X`, in a local model `Z(D)`.
+* `∏_{p(y) = x₀} 𝒪_{Y,y}` is a finite `𝒪_{X,x₀}`-module (`IsAnalyticSpaceOver.finite_fiberHom`).
+  Take finitely many generators. They are germs of sections `τᵢ` of `p_* 𝒪_Y` near `x₀`, and each
+  one is a root of a monic polynomial `ωᵢ` with coefficients in `𝒪_X` near `x₀`.
+* Induction on the number of generators
+  (`isDirectImageCoherentAt_of_generators`): the section `τ₁` gives a morphism `Y → Z(ω₁)` over
+  `Z(D)` (`exists_hom_weierstrassModel`). At the points of `Z(ω₁)` over `x₀`, one generator less is
+  needed. As `Z(ω₁) → Z(D)` has a coherent direct image, so has `Y → Z(D)`
+  (`IsDirectImageCoherentAt.comp`).
+* Without generators, `𝒪_{X,x₀} → ∏ 𝒪_{Y,y}` is onto, which is the case of closed immersions
+  (`isDirectImageCoherentAt_of_surjective`).
+-/
+
+noncomputable section
+
+open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry Topology Filter
+open scoped Polynomial
+
+namespace AnalyticGeometry
+
+open LocalModelData AlgebraicGeometry.LocallyRingedSpace
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+
+namespace LocalModelData
+
+variable {σ : Type} [Fintype σ] {D : LocalModelData 𝕜 (σ → 𝕜)} {b : ℕ}
+  {c : Fin b → (σ → 𝕜) → 𝕜} {hc : ∀ k, ∀ z ∈ D.U, AnalyticAt 𝕜 (c k) z}
+
+/-- The global section `τ` of `𝒪_Y` is a root of the monic polynomial `tᵇ + ∑ c_k tᵏ`, whose
+coefficients are pulled back along `p : Y → Z(D)`. -/
+def IsWeierstrassRoot {Y : LocallyRingedSpace.{0}} (p : Y ⟶ D.toLocallyRingedSpace)
+    (τ : Y.presheaf.obj (op ⊤)) (c : Fin b → (σ → 𝕜) → 𝕜)
+    (hc : ∀ k, ∀ z ∈ D.U, AnalyticAt 𝕜 (c k) z) : Prop :=
+  τ ^ b + ∑ k : Fin b, (show Y.presheaf.obj (op ⊤) from
+    p.c.app (op ⊤) (D.weierstrassCoefficient c hc k)) * τ ^ (k : ℕ) = 0
+
+lemma IsWeierstrassRoot.sectionEval_eq_zero {Y : LocallyRingedSpace.{0}}
+    {p : Y ⟶ D.toLocallyRingedSpace} {τ : Y.presheaf.obj (op ⊤)}
+    (h : IsWeierstrassRoot p τ c hc) (W : Opens D.toLocallyRingedSpace) :
+    sectionEval p τ W (D.weierstrassSectionPolynomial c hc W) = 0 := by
+  have hres := congrArg
+    (Y.presheaf.map (homOfLE (le_top : (Opens.map p.base).obj W ≤ ⊤)).op) h
+  rw [map_zero, map_add, map_pow, map_sum] at hres
+  rw [weierstrassSectionPolynomial, map_add, map_pow, sectionEval_X, map_sum]
+  refine Eq.trans ?_ hres
+  congr 1
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [map_mul, map_mul, map_pow, map_pow, sectionEval_C, sectionEval_X]
+  congr 1
+  exact congrArg (fun f ↦ f.hom (D.weierstrassCoefficient c hc k))
+    (p.c.naturality (homOfLE (le_top : W ≤ ⊤)).op)
+
+/-- A root over `Z(D)` is a root over every local model over it. -/
+lemma IsWeierstrassRoot.comp {Y : LocallyRingedSpace.{0}} {b' : ℕ} {c' : Fin b' → (σ → 𝕜) → 𝕜}
+    {hc' : ∀ k, ∀ z ∈ D.U, AnalyticAt 𝕜 (c' k) z}
+    {h : Y ⟶ (D.weierstrassModel c' hc').toLocallyRingedSpace} {τ : Y.presheaf.obj (op ⊤)}
+    (H : IsWeierstrassRoot (h ≫ D.weierstrassHom c' hc') τ c hc) :
+    IsWeierstrassRoot h τ (fun k z ↦ c k (baseCoordinates z))
+      (fun k _ hz ↦ analyticAt_comp_baseCoordinates (hc k _ hz)) := by
+  have hcoef (k : Fin b) :
+      (D.weierstrassHom c' hc').c.app (op ⊤) (D.weierstrassCoefficient c hc k) =
+      (D.weierstrassModel c' hc').weierstrassCoefficient (fun k z ↦ c k (baseCoordinates z))
+        (fun k _ hz ↦ analyticAt_comp_baseCoordinates (hc k _ hz)) k :=
+    Subtype.ext (funext fun y ↦ (D.weierstrassProjection c' hc').fiberMap_classOf y.1 (c k)
+      (hc k _ y.1.2.1))
+  refine Eq.trans ?_ H
+  refine congrArg (τ ^ b + ·) (Finset.sum_congr rfl fun k _ ↦ ?_)
+  refine congrArg (fun u : Y.presheaf.obj (op ⊤) ↦ u * τ ^ (k : ℕ)) ?_
+  exact congrArg (h.c.app (op ⊤)) (hcoef k).symm
+
+end LocalModelData
+
+/-- The fibre algebra over `x` is generated by finitely many global sections of `𝒪_Y`. -/
+def GeneratesFiber {X Y : LocallyRingedSpace.{0}} (p : Y ⟶ X) {m : ℕ}
+    (τ : Fin m → Y.presheaf.obj (op ⊤)) (x : X) : Prop :=
+  Subring.closure (Set.range (LocallyRingedSpace.fiberHom p x) ∪
+    Set.range fun i ↦ fiberGerm p (W := ⊤) (x := x) trivial (τ i)) = ⊤
+
+/-- Over a point of `Z(ω₁)`, one generator less is needed. -/
+private lemma GeneratesFiber.succ {X Y S : LocallyRingedSpace.{0}} {h : Y ⟶ S} {π : S ⟶ X} {m : ℕ}
+    {τ : Fin (m + 1) → Y.presheaf.obj (op ⊤)} {x : X} (H : GeneratesFiber (h ≫ π) τ x)
+    (T : S.presheaf.obj (op ⊤))
+    (hT : ∀ y : Y, (h.stalkMap y).hom (S.presheaf.germ ⊤ (h.base y) trivial T) =
+      Y.presheaf.germ ⊤ y trivial (τ 0)) (s : S) (hs : s ∈ π.base ⁻¹' {x}) :
+    GeneratesFiber h (fun i ↦ τ i.succ) s := by
+  classical
+  let s' : π.base ⁻¹' {x} := ⟨s, hs⟩
+  -- restriction to the points over `s`
+  let R : (∀ y : (h ≫ π).base ⁻¹' {x}, Y.presheaf.stalk y.1) →+*
+      ∀ y : h.base ⁻¹' {s}, Y.presheaf.stalk y.1 :=
+    RingHom.pi fun y ↦ Pi.evalRingHom (fun y : (h ≫ π).base ⁻¹' {x} ↦ Y.presheaf.stalk y.1)
+      ⟨y.1, mem_fiber_comp h π s' y⟩
+  have hR : Function.Surjective R := by
+    intro g
+    refine ⟨fun y ↦ if hy : y.1 ∈ h.base ⁻¹' {s} then g ⟨y.1, hy⟩ else 0, funext fun y ↦ ?_⟩
+    exact dite_eq_left y.2
+  refine eq_top_iff.mpr fun g _ ↦ ?_
+  obtain ⟨g', rfl⟩ := hR g
+  have hg' : g' ∈ Subring.closure (Set.range (LocallyRingedSpace.fiberHom (h ≫ π) x) ∪
+      Set.range fun i ↦ fiberGerm (h ≫ π) (W := ⊤) (x := x) trivial (τ i)) := by
+    rw [H]
+    trivial
+  have hmap : R g' ∈ Subring.map R (Subring.closure (Set.range
+      (LocallyRingedSpace.fiberHom (h ≫ π) x) ∪
+      Set.range fun i ↦ fiberGerm (h ≫ π) (W := ⊤) (x := x) trivial (τ i))) := ⟨g', hg', rfl⟩
+  rw [RingHom.map_closure] at hmap
+  refine Subring.closure_mono ?_ hmap
+  rintro _ ⟨u, hu | hu, rfl⟩
+  · obtain ⟨a, rfl⟩ := hu
+    refine Or.inl ⟨LocallyRingedSpace.fiberHom π x a s', funext fun y ↦ ?_⟩
+    exact (fiberHom_comp h π x a s' y).symm
+  · obtain ⟨i, rfl⟩ := hu
+    refine Fin.cases ?_ (fun i ↦ ?_) i
+    · refine Or.inl ⟨S.presheaf.germ ⊤ s trivial T, ?_⟩
+      funext y
+      obtain ⟨y, rfl⟩ := y
+      have h₁ := congrFun (fiberHom_germ h (W := ⊤) (x := h.base y) trivial T) ⟨y, rfl⟩
+      refine h₁.trans ?_
+      exact (LocallyRingedSpace.stalkMap_germ_apply h ⊤ y trivial T).symm.trans (hT y)
+    · exact Or.inr ⟨i, rfl⟩
+
+variable [IsAlgClosed 𝕜] [ProperSpace 𝕜]
+
+/-- **Grauert's theorem near a point, given generators**: let `p : Y → Z(D)` be finite, `Y` a
+Hausdorff analytic space, and let the fibre algebra over `x₀` be generated by finitely many global
+sections of `𝒪_Y`, each a root of a monic polynomial over `Z(D)`. Then `p_* 𝒪_Y` is coherent at
+`x₀`, in the sense of fibres. -/
+theorem isDirectImageCoherentAt_of_generators (m : ℕ) : ∀ {σ : Type} [Fintype σ]
+    {D : LocalModelData 𝕜 (σ → 𝕜)} {Y : LocallyRingedSpace.{0}} [T2Space Y.toPresheafedSpace]
+    {p : Y ⟶ D.toLocallyRingedSpace} (_ : IsFiniteMap p)
+    (_ : IsAnalyticSpaceOver 𝕜 Y (p ≫ D.toSpecField))
+    (τ : Fin m → Y.presheaf.obj (op ⊤)) (N : Fin m → ℕ)
+    (c : ∀ i, Fin (N i) → (σ → 𝕜) → 𝕜) (hc : ∀ i k, ∀ z ∈ D.U, AnalyticAt 𝕜 (c i k) z)
+    (_ : ∀ i, IsWeierstrassRoot p (τ i) (c i) (hc i)) (x₀ : D.toLocallyRingedSpace)
+    (_ : GeneratesFiber p τ x₀), IsDirectImageCoherentAt p x₀ := by
+  induction m with
+  | zero =>
+    intro σ _ D Y _ p hp hY τ N c hc _ x₀ hgen
+    -- move to coordinates indexed by `Fin n`
+    let e := Fintype.equivFin σ
+    let D₁ := D.reindex e
+    let E := D.reindexIso e
+    obtain ⟨d, rfl⟩ : ∃ d, E.hom.base d = x₀ := ⟨E.inv.base x₀, by
+      exact LocallyRingedSpace.iso_inv_base_hom_base_apply E x₀⟩
+    have hsq : IsOpenSquare p (p ≫ E.inv) E.hom (𝟙 Y) :=
+      ⟨by rw [Category.assoc, E.inv_hom_id, Category.comp_id, Category.id_comp],
+        fun y _ ↦ ⟨y, rfl⟩⟩
+    refine hsq.isDirectImageCoherentAt ?_
+    have hlin : E.inv ≫ D₁.toSpecField = D.toSpecField :=
+      (isKLinear_iff_comp_toSpecField E.inv).mp (AnalyticMap.isKLinear_toHom (D.reindexInvMap e))
+    refine isDirectImageCoherentAt_of_surjective (D := D₁) ?_
+      (hsq.isClosedMap Topology.IsOpenEmbedding.id hp.1.isClosedMap) d fun g ↦ ?_
+    · rw [Category.assoc, hlin]
+      exact hY
+    · obtain ⟨g', rfl⟩ := (hsq.bijective_fiberMap d).2 g
+      have hg' : g' ∈ (LocallyRingedSpace.fiberHom p (E.hom.base d)).range := by
+        have h : Subring.closure (Set.range (LocallyRingedSpace.fiberHom p (E.hom.base d)) ∪
+            Set.range fun i ↦ fiberGerm p (W := ⊤) (x := E.hom.base d) trivial (τ i)) ≤
+            (LocallyRingedSpace.fiberHom p (E.hom.base d)).range := by
+          refine Subring.closure_le.mpr ?_
+          rintro u (⟨a, rfl⟩ | ⟨i, rfl⟩)
+          · exact ⟨a, rfl⟩
+          · exact i.elim0
+        exact h (hgen.symm ▸ Subring.mem_top g')
+      obtain ⟨a, rfl⟩ := hg'
+      exact ⟨_, (hsq.fiberMap_fiberHom d a).symm⟩
+  | succ m ih =>
+    intro σ _ D Y _ p hp hY τ N c hc hτ x₀ hgen
+    have hres : HasTrivialResidueExtensions p := hY.hasTrivialResidueExtensions_of_comp
+    obtain ⟨h, rfl, hT⟩ := exists_hom_weierstrassModel (c := c 0) (hc := hc 0) hres (τ 0)
+      fun W ↦ (hτ 0).sectionEval_eq_zero W
+    let S := D.weierstrassModel (c 0) (hc 0)
+    let π := D.weierstrassHom (c 0) (hc 0)
+    have hlin : π ≫ D.toSpecField = S.toSpecField :=
+      (isKLinear_iff_comp_toSpecField π).mp
+        (AnalyticMap.isKLinear_toHom (D.weierstrassProjection (c 0) (hc 0)))
+    -- `h` is finite
+    have hh : IsFiniteMap h := by
+      refine ⟨isProperMap_of_comp_of_t2 h.base.hom.continuous π.base.hom.continuous hp.1,
+        fun s ↦ (hp.2 (π.base s)).subset fun y hy ↦ ?_⟩
+      change π.base (h.base y) = π.base s
+      rw [show h.base y = s from hy]
+    refine IsDirectImageCoherentAt.comp isClosedMap_weierstrassProjection
+      (finite_weierstrassProjection_fiber x₀) (fun s hs ↦ ?_)
+      (isDirectImageCoherentAt_weierstrassProjection x₀)
+    refine ih (D := S) hh ?_ (fun i ↦ τ i.succ) (fun i ↦ N i.succ)
+      (fun i k z ↦ c i.succ k (baseCoordinates z))
+      (fun i k _ hz ↦ analyticAt_comp_baseCoordinates (hc i.succ k _ hz)) (fun i ↦ ?_) s
+      (hgen.succ _ hT s hs)
+    · rw [← hlin, ← Category.assoc]
+      exact hY
+    · exact (hτ i.succ).comp
+
+/-- **Grauert's theorem near a point of a local model**, in the sense of fibres: let `p : Y → Z(D)`
+be finite, with `Y` a Hausdorff analytic space and `D` a local model in `𝕜ⁿ`. Then `p_* 𝒪_Y` is
+coherent at every point. -/
+theorem isDirectImageCoherentAt_localModel {n : ℕ} {D₀ : LocalModelData 𝕜 (Fin n → 𝕜)}
+    {Y : LocallyRingedSpace.{0}} [T2Space Y.toPresheafedSpace] {p : Y ⟶ D₀.toLocallyRingedSpace}
+    (hp : IsFiniteMap p) (hY : IsAnalyticSpaceOver 𝕜 Y (p ≫ D₀.toSpecField))
+    (x₀ : D₀.toLocallyRingedSpace) : IsDirectImageCoherentAt p x₀ := by
+  classical
+  let X := D₀.toLocallyRingedSpace
+  let A := X.presheaf.stalk x₀
+  let B := ∀ y : p.base ⁻¹' {x₀}, Y.presheaf.stalk y.1
+  let f : A →+* B := LocallyRingedSpace.fiberHom p x₀
+  have hfin : f.Finite := hY.finite_fiberHom x₀ (hp.2 x₀)
+  -- finitely many generators of the fibre algebra
+  obtain ⟨m, g, hg⟩ : ∃ (m : ℕ) (g : Fin m → B),
+      Subring.closure (Set.range f ∪ Set.range g) = ⊤ := by
+    let _ : Algebra A B := f.toAlgebra
+    have hmod : Module.Finite A B := hfin
+    obtain ⟨m, g, hg⟩ := Module.Finite.exists_fin (R := A) (M := B)
+    refine ⟨m, g, eq_top_iff.mpr fun b _ ↦ ?_⟩
+    have hb : b ∈ Submodule.span A (Set.range g) := hg ▸ Submodule.mem_top
+    induction hb using Submodule.span_induction with
+    | mem x hx => exact Subring.subset_closure (Or.inr hx)
+    | zero => exact zero_mem _
+    | add x y _ _ hx hy => exact add_mem (hx trivial) (hy trivial)
+    | smul a x _ hx =>
+      exact mul_mem (Subring.subset_closure (Or.inl ⟨a, rfl⟩)) (hx trivial)
+  -- monic equations of the generators
+  have hint (i : Fin m) : ∃ P : A[X], P.Monic ∧ P.eval₂ f (g i) = 0 := hfin.to_isIntegral (g i)
+  choose P hPm hP using hint
+  -- sections with these germs
+  have hsec (i : Fin m) : ∃ (W : Opens X) (hx : x₀ ∈ W)
+      (s : Y.presheaf.obj (op ((Opens.map p.base).obj W))), fiberGerm p hx s = g i := by
+    obtain ⟨t, ht⟩ := TopCat.Presheaf.surjective_stalkPushforwardToPi p.base Y.presheaf x₀
+      hp.1.isClosedMap (hp.2 x₀) Y.IsSheaf (g i)
+    obtain ⟨W, hx, s, rfl⟩ := (p.base _* Y.presheaf).exists_germ_eq t
+    refine ⟨W, hx, s, funext fun y ↦ ?_⟩
+    have h := congrFun ht y
+    rw [TopCat.Presheaf.stalkPushforwardToPi_germ'] at h
+    exact h
+  choose V hV s hs using hsec
+  -- sections of the base with the germs of the coefficients
+  let N (i : Fin m) : ℕ := (P i).natDegree
+  choose U hU α hα using fun ik : Σ i, Fin (N i) ↦
+    X.presheaf.exists_germ_eq (x := x₀) ((P ik.1).coeff ik.2)
+  have hWx : x₀ ∈ (⨅ i, V i) ⊓ ⨅ ik, U ik := by
+    refine ⟨?_, ?_⟩
+    · have : x₀ ∈ ⨅ i, V i := by
+        rw [← SetLike.mem_coe, Opens.coe_iInf, Set.mem_iInter]
+        exact hV
+      exact this
+    · have : x₀ ∈ ⨅ ik, U ik := by
+        rw [← SetLike.mem_coe, Opens.coe_iInf, Set.mem_iInter]
+        exact hU
+      exact this
+  let W : Opens X := (⨅ i, V i) ⊓ ⨅ ik, U ik
+  have hWV (i : Fin m) : W ≤ V i := inf_le_left.trans (iInf_le _ i)
+  have hWU (ik) : W ≤ U ik := inf_le_right.trans (iInf_le _ ik)
+  let s₁ (i : Fin m) : Y.presheaf.obj (op ((Opens.map p.base).obj W)) :=
+    Y.presheaf.map ((Opens.map p.base).map (homOfLE (hWV i))).op (s i)
+  let α₁ (ik : Σ i, Fin (N i)) : X.presheaf.obj (op W) :=
+    X.presheaf.map (homOfLE (hWU ik)).op (α ik)
+  have hs₁ (i : Fin m) : fiberGerm p hWx (s₁ i) = g i :=
+    (fiberGerm_map p (hWV i) hWx (s i)).trans (hs i)
+  have hα₁ (ik) : X.presheaf.germ W x₀ hWx (α₁ ik) = (P ik.1).coeff ik.2 :=
+    (X.presheaf.germ_res_apply (homOfLE (hWU ik)) x₀ hWx (α ik)).trans (hα ik)
+  -- the equations hold near `x₀`
+  let E (i : Fin m) : Y.presheaf.obj (op ((Opens.map p.base).obj W)) :=
+    s₁ i ^ N i + ∑ k : Fin (N i), (show Y.presheaf.obj (op ((Opens.map p.base).obj W)) from
+      p.c.app (op W) (α₁ ⟨i, k⟩)) * s₁ i ^ (k : ℕ)
+  have hE (i : Fin m) : fiberGerm p hWx (E i) = fiberGerm p hWx 0 := by
+    rw [map_zero, map_add, map_pow, map_sum, hs₁]
+    have h := hP i
+    rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, (hPm i).coeff_natDegree, map_one,
+      one_mul, add_comm, Finset.sum_range] at h
+    refine Eq.trans ?_ h
+    congr 1
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [map_mul, map_pow, hs₁, ← hα₁ ⟨i, k⟩]
+    exact congrArg (· * g i ^ (k : ℕ)) (fiberHom_germ p hWx (α₁ ⟨i, k⟩)).symm
+  choose O j hxO hO using fun i ↦ exists_map_eq_of_fiberGerm_eq hp.1.isClosedMap hWx (E i) 0 (hE i)
+  have hW'x : x₀ ∈ W ⊓ ⨅ i, O i := by
+    refine ⟨hWx, ?_⟩
+    have : x₀ ∈ ⨅ i, O i := by
+      rw [← SetLike.mem_coe, Opens.coe_iInf, Set.mem_iInter]
+      exact hxO
+    exact this
+  let W' : Opens X := W ⊓ ⨅ i, O i
+  have hW'W : W' ≤ W := inf_le_left
+  have hW'O (i) : W' ≤ O i := inf_le_right.trans (iInf_le _ i)
+  let r : Y.presheaf.obj (op ((Opens.map p.base).obj W)) →+*
+      Y.presheaf.obj (op ((Opens.map p.base).obj W')) :=
+    (Y.presheaf.map ((Opens.map p.base).map (homOfLE hW'W)).op).hom
+  have hEW' (i : Fin m) : r (E i) = 0 := by
+    have h := congrArg (Y.presheaf.map ((Opens.map p.base).map (homOfLE (hW'O i))).op) (hO i)
+    rw [map_zero, map_zero] at h
+    refine Eq.trans ?_ h
+    rw [← CommRingCat.comp_apply, ← Functor.map_comp]
+    rfl
+  let α₂ (ik : Σ i, Fin (N i)) : X.presheaf.obj (op W') :=
+    X.presheaf.map (homOfLE hW'W).op (α₁ ik)
+  -- a chart of the base on which the coefficients are analytic functions
+  have hX : IsAnalyticSpaceOver 𝕜 X D₀.toSpecField :=
+    isAnalyticSpaceOver_of_forall_exists_isOpenImmersion fun x ↦
+      ⟨n, D₀, 𝟙 _, inferInstance, ⟨x, rfl⟩, Category.id_comp _⟩
+  obtain ⟨n', D, jD, d, cc, hcc, hDW, hjD, hd, hjs, hcα⟩ :=
+    hX.exists_chart_sections (x := x₀) (W := W') hW'x α₂
+  subst hd
+  obtain ⟨Y', p', jY, hjY, H⟩ := exists_isOpenSquare p jD
+  refine H.isDirectImageCoherentAt ?_
+  have : T2Space Y'.toPresheafedSpace := hjY.base_open.isEmbedding.t2Space
+  have hcl' : IsClosedMap p'.base := H.isClosedMap hjY.base_open hp.1.isClosedMap
+  have hfin' (e : D.zeroSet) : (p'.base ⁻¹' {e}).Finite := H.finite_fiber (hp.2 (jD.base e))
+  have hp' : IsFiniteMap p' := ⟨isProperMap_iff_isClosedMap_and_compact_fibers.mpr
+    ⟨p'.base.hom.continuous, hcl', fun e ↦ (hfin' e).isCompact⟩, hfin'⟩
+  have hY' : IsAnalyticSpaceOver 𝕜 Y' (p' ≫ D.toSpecField) := by
+    have hloc : IsLocalIsomorphism jY := fun y ↦ ⟨⊤, trivial, inferInstance⟩
+    have h := hY.of_isLocalIsomorphism hloc
+    rwa [← Category.assoc, ← H.w, Category.assoc, hjs] at h
+  -- the sections over `p⁻¹ W'` as global sections of `Y'`
+  have htop : (⊤ : Opens Y') ≤ (Opens.map p'.base).obj ((Opens.map jD.base).obj W') :=
+    fun y _ ↦ hDW (p'.base y)
+  have htopD : (⊤ : Opens D.toLocallyRingedSpace) ≤ (Opens.map jD.base).obj W' :=
+    fun e _ ↦ hDW e
+  let Θ : Y.presheaf.obj (op ((Opens.map p.base).obj W')) →+* Y'.presheaf.obj (op ⊤) :=
+    (Y'.presheaf.map (homOfLE htop).op).hom.comp (H.restrictSections W')
+  let τ (i : Fin m) : Y'.presheaf.obj (op ⊤) := Θ (r (s₁ i))
+  -- the coefficients
+  have hcoef (i : Fin m) (k : Fin (N i)) : D.toLocallyRingedSpace.presheaf.map (homOfLE htopD).op
+      (jD.c.app (op W') (α₂ ⟨i, k⟩)) =
+      D.weierstrassCoefficient (fun k ↦ cc ⟨i, k⟩) (fun k ↦ hcc ⟨i, k⟩) k :=
+    Subtype.ext (funext fun e ↦ hcα ⟨i, k⟩ e.1)
+  have hΘ (i : Fin m) (k : Fin (N i)) : Θ (r (show Y.presheaf.obj (op ((Opens.map p.base).obj W))
+      from p.c.app (op W) (α₁ ⟨i, k⟩))) = (show Y'.presheaf.obj (op ⊤) from p'.c.app (op ⊤)
+        (D.weierstrassCoefficient (fun k ↦ cc ⟨i, k⟩) (fun k ↦ hcc ⟨i, k⟩) k)) := by
+    have h₁ : r (show Y.presheaf.obj (op ((Opens.map p.base).obj W)) from
+        p.c.app (op W) (α₁ ⟨i, k⟩)) = p.c.app (op W') (α₂ ⟨i, k⟩) :=
+      (congrArg (fun f ↦ f.hom (α₁ ⟨i, k⟩)) (p.c.naturality (homOfLE hW'W).op)).symm
+    rw [h₁, ← hcoef]
+    change Y'.presheaf.map (homOfLE htop).op
+      (H.restrictSections W' (p.c.app (op W') (α₂ ⟨i, k⟩))) = _
+    rw [H.restrictSections_c_app]
+    exact (congrArg (fun f ↦ f.hom (jD.c.app (op W') (α₂ ⟨i, k⟩)))
+      (p'.c.naturality (homOfLE htopD).op)).symm
+  refine isDirectImageCoherentAt_of_generators m hp' hY' τ N (fun i k ↦ cc ⟨i, k⟩)
+    (fun i k ↦ hcc ⟨i, k⟩) (fun i ↦ ?_) d ?_
+  · -- the equations
+    have h := congrArg Θ (hEW' i)
+    rw [map_zero] at h
+    refine Eq.trans ?_ h
+    simp only [E, map_add, map_pow, map_sum, map_mul, hΘ]
+    rfl
+  · -- the generators
+    refine eq_top_iff.mpr fun u _ ↦ ?_
+    obtain ⟨u, rfl⟩ := (H.bijective_fiberMap d).2 u
+    have hu : u ∈ Subring.closure (Set.range f ∪ Set.range g) := by
+      rw [hg]
+      trivial
+    have hmap : H.fiberMap d u ∈ Subring.map (H.fiberMap d)
+        (Subring.closure (Set.range f ∪ Set.range g)) := ⟨u, hu, rfl⟩
+    rw [RingHom.map_closure] at hmap
+    refine Subring.closure_mono ?_ hmap
+    rintro _ ⟨v, ⟨a, rfl⟩ | ⟨i, rfl⟩, rfl⟩
+    · exact Or.inl ⟨_, (H.fiberMap_fiberHom d a).symm⟩
+    · refine Or.inr ⟨i, ?_⟩
+      rw [← hs₁ i]
+      have h₁ : fiberGerm p hWx (s₁ i) = fiberGerm p hW'x (r (s₁ i)) :=
+        (fiberGerm_map p hW'W hW'x (s₁ i)).symm
+      rw [h₁, H.fiberMap_fiberGerm]
+      funext y
+      exact Y'.presheaf.germ_res_apply (homOfLE htop) y.1 trivial (H.restrictSections W' (r (s₁ i)))
+
+/-- **Grauert's finite mapping theorem for the structure sheaf**: for a finite morphism `p : Y → X`
+(proper with finite fibres) of Hausdorff analytic spaces over an algebraically closed, locally
+compact field `𝕜` (e.g. `ℂ`), the `𝒪_X`-module `p_* 𝒪_Y` is of finite presentation. -/
+theorem isFinitePresentation_pushforward_unit {X Y : LocallyRingedSpace.{0}} {s : X ⟶ specField 𝕜}
+    {p : Y ⟶ X} (hX : IsAnalyticSpaceOver 𝕜 X s) (hY : IsAnalyticSpaceOver 𝕜 Y (p ≫ s))
+    [T2Space Y.toPresheafedSpace] (hp : IsFiniteMap p) :
+    SheafOfModules.IsFinitePresentation.{0} ((LocallyRingedSpace.Modules.pushforward p).obj
+      (SheafOfModules.unit Y.ringCatSheaf)) := by
+  have hcoh : Stacks.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+    isCoherent_unit_of_isAnalyticSpace hX.isAnalyticSpace
+  refine isFinitePresentation_pushforward_unit_of_fibers hp.1.isClosedMap fun x ↦ ?_
+  obtain ⟨n, D, j, hj, ⟨d, rfl⟩, hs⟩ := hX.exists_isOpenImmersion x
+  obtain ⟨Y', p', j', hj', H⟩ := exists_isOpenSquare p j
+  refine H.isDirectImageCoherentAt ?_
+  have : T2Space Y'.toPresheafedSpace := hj'.base_open.isEmbedding.t2Space
+  have hcl' : IsClosedMap p'.base := H.isClosedMap hj'.base_open hp.1.isClosedMap
+  have hfin' (e : D.zeroSet) : (p'.base ⁻¹' {e}).Finite := H.finite_fiber (hp.2 (j.base e))
+  refine isDirectImageCoherentAt_localModel ⟨isProperMap_iff_isClosedMap_and_compact_fibers.mpr
+    ⟨p'.base.hom.continuous, hcl', fun e ↦ (hfin' e).isCompact⟩, hfin'⟩ ?_ d
+  have hloc : IsLocalIsomorphism j' := fun y ↦ ⟨⊤, trivial, inferInstance⟩
+  have h := hY.of_isLocalIsomorphism hloc
+  rwa [← Category.assoc, ← H.w, Category.assoc, hs] at h
+
+end AnalyticGeometry

@@ -1,0 +1,16 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA3.ExposeVIA.OverField
+
+/-!
+# SGA 3, Exposé VIA: group schemes over a field
+
+* `OverField`: VI_A 0.2, 0.3, 0.5.1, 0.5.2, 1.3.1 (2), 2.6.5, 6.9 over a field, with the
+  restrictions in the docstrings.
+
+Built on `SGA.Foundations.GroupScheme`; see `notes/topics/sga3-plan.md`. The docstrings say how each
+statement differs from SGA 3.
+-/

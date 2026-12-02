@@ -4,13 +4,15 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXIV.AffineLefschetz
+import SGA.SGA4.ExposeXIV.Finiteness
 
 /-!
-# SGA 4, Exposé XIV: the affine Lefschetz theorem
+# SGA 4, Exposé XIV: finiteness and the affine Lefschetz theorem
 
 * `AffineLefschetz`: XIV 3.1 (`R^q f_*` of an affine morphism over a field) and XIV 3.2 (Artin
   vanishing, `cd X ≤ dim X` for `X` affine of finite type over a separably closed field), also over
-  an arbitrary field (Stacks 0F0V, 0F0X).
+  an arbitrary field (Stacks 0F0V, 0F0X);
+* `Finiteness`: XIV 1.1 for sheaves of modules.
 
 Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
 dictionaries in `SGA.Foundations.Etale` (`AbelianSheaves`, `BoundedSite`, `CoefficientUniverse`,

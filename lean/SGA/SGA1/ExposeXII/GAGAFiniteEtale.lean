@@ -36,11 +36,9 @@ This is SGA's route backwards: SGA deduces XII.5.1 from XII.4.6; here XII.5.1 (p
 without analytic spectra, `RiemannProjective.lean`) and XII.3.1 (iii) give the étale case of
 XII.4.6.
 
-Not proved: the open parts of the finite (ramified) case. They need the
-coherence of `p_* 𝒪_Y` for `p : Y → X^an` finite (Grauert's direct image theorem in the finite
-case, from the Weierstrass preparation theorem for quasi-finite morphisms of analytic algebras)
-and the analytic spectrum of a finite coherent `𝒪_{X^an}`-algebra (or another way of comparing
-`Y` with `X'^an`).
+The finite (ramified) case is proved for `X` H-projective in
+`SGA.SGA1.ExposeXII.GAGAFiniteEquivalence`. Not proved: XII.4.6 for `X` proper and not
+H-projective.
 -/
 
 noncomputable section

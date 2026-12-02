@@ -541,14 +541,20 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     (`bijective_analyticMapOver_of_isFinite`, `ExposeXII/GAGAFinite.lean`), from
     `(f_*𝒪_{X'})^an ≅ (f^an)_*𝒪_{X'^an}` for `f` finite
     (`isIso_directImageComparison_analyticMap`, `ExposeXII/AnalyticFiniteDirectImage.lean`). The
-    finite case is thereby reduced to essential surjectivity, which is not proved
-    (`finiteAnalyticEquivalenceAt_false_iff_of_isHProjective`).
+    finite case is thereby reduced to essential surjectivity
+    (`finiteAnalyticEquivalenceAt_false_iff_of_isHProjective`), which is proved.
+  - XII.4.6 for `X` H-projective, finite (ramified) and finite étale cases
+    (`finiteAnalyticEquivalenceAt_of_isHProjective`, `ExposeXII/GAGAFiniteEquivalence.lean`): every
+    Hausdorff analytic space finite over `X^an` is `X'^an` for a finite `X'`
+    (`AnalyticGluing.exists_iso_analyticSpace_of_isFiniteMap`), from Grauert's finite mapping theorem
+    for the structure sheaf, for any Hausdorff spaces and finite `p`
+    (`AnalyticGeometry.isFinitePresentation_pushforward_unit`,
+    `Foundations/Analytic/FiniteMapGrauert.lean`).
 
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
   (`CartanSerreFinitenessStatement`; GAGA does not need it); XII.4.3 and XII.4.4 for `X` proper and not projective (Chow's lemma and the relative projective case over an analytic base);
-  XII.4.5 surjectivity (fibre products of analytic spaces); essential surjectivity in XII.4.6 for
-  ramified finite morphisms (Grauert's finite direct images, an analytic Spec), and XII.4.6 for
-  `X` proper and not projective.
+  XII.4.5 surjectivity (fibre products of analytic spaces); XII.4.6 for `X` proper and not
+  projective; Grauert's theorem for modules other than the structure sheaf.
 - XII.5.1 (Riemann existence) is proved:
   - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
     (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,
@@ -1535,9 +1541,27 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
   fibre of dimension `≥ 1` (`≥ 2` over the maximal points of `S`), then every finite étale
   covering of `U` extends to `X`. Coverings of every degree, not only of degree prime to `p`.
 
+## SGA 3 — Group schemes (first exposés)
+
+Barrels `SGA.SGA3.Expose{I,IV,V,VIA}`, on the conventions of the SGA 3 section of
+`lean/SGA/SGA1/CONVENTIONS.md`: mathlib's `GrpObj` in `Over S`, group functors
+`(Over S)ᵒᵖ ⥤ GrpCat`, fppf quotients by a universal property (`IsFppfCoequalizer`). The shared layer
+is `SGA.Foundations.GroupScheme` (the four spellings of a group scheme, group functors and their
+actions, diagonalizable groups `D_S(M)`, fppf quotients). Plan: `notes/topics/sga3-plan.md`. Many
+entries of I and IV are aliases of mathlib or Stacks results.
+
+**Proved:** V 4.1 (iv) for equivalence relations (`exists_quotient_of_isEquivalenceRelation`, existence
+from Stacks 07S6), with the fppf sheaf property and base change, and for descent data; V 4.1 for affine
+groupoids and for finite groups, (iii) only on pairs of points of `X₀`; V 4.1.1–4.1.3 and 4.2; from
+I, §1, §2 and §4.1–4.4; from IV, parts of §§1–3, 4.1–4.5, 5.1 and 6.1–6.3; VI_A over a field, in
+part (0.2, 0.3, 0.5.1, 0.5.2, 1.3.1 (2), 2.6.5, 6.9, with the restrictions in the docstrings).
+
+**Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, Lie algebras of
+group schemes, Hochschild cohomology, quotients `G/H` as schemes, reductive groups.
+
 ## SGA 4 — Étale cohomology (first exposés)
 
-Barrels `SGA.SGA4.Expose{I–VI,Vbis,VII,VIII,X,XII,XIV}`, on SGA 1's conventions (section "SGA 2 VIII–XIV and
+Barrels `SGA.SGA4.Expose{I–VI,Vbis,VII–XII,XIV–XVIII}`, on SGA 1's conventions (section "SGA 2 VIII–XIV and
 SGA 4" of `lean/SGA/SGA1/CONVENTIONS.md`). Built on mathlib's small étale site with the Stacks
 library's abelian layer (sheaves in `AddCommGrpCat.{u + 1}`, `Sheaf.H`, `DerivedCategory.Plus`),
 through the dictionaries in `SGA.Foundations.Etale`: `AbelianSheaves` (direct and inverse image,
@@ -1567,17 +1591,29 @@ matches: `notes/topics/sga4-plan.md`.
 - XIV 3.1 and 3.2 (Artin vanishing, also as `cd_ℓ X ≤ dim X`, and over an arbitrary field)
   (`ExposeXIV/AffineLefschetz.lean`; Stacks 0F0V, 0F0X).
 
+- IX, for sheaves of `Λ`-modules: parts of 2.3–2.14 (`ExposeIX/Constructible.lean`); 3.2, 3.3, 3.5
+  (Kummer and Artin–Schreier); 5.2, 5.7.
+- XI 3.1, 3.2, and 3.3 (`exists_isGoodNeighbourhood`: good neighbourhoods exist).
+- XIV 1.1 for modules (`ExposeXIV/Finiteness.lean`).
+- XV 2.1 and 4.1 for abelian coefficients (2.1 in the Stacks library's derived form, not shown
+  equivalent to SGA's definition).
+- XVI 1.2 (smooth base change) for abelian sheaves (Stacks 0EYU), 1.6, 2.2 for modules, 2.3 for
+  smooth proper morphisms, 3.7 over `k̄` with `ℤ/ℓ` coefficients.
+- XVII 3.2.6 (ii), 5.1.8 in part, 5.1.16, 5.2.6, 5.2.8, 5.2.9 (`Rf_!`); XVIII 3.1.4 (`Rf^!`), 3.1.10,
+  and 3.1.7 (i) with an unspecified bound.
+
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
 `φ^q` identified with the derived one; Giraud's theorem, the subtopos–topology correspondence,
 gluing of topoi and Deligne's theorem in topos form (stated: `GiraudStatement`,
 `SubtoposTopologyStatement`, `GluingStatement`, `DeligneStatement`); coherent topoi (VI 1–3), fibred
-topoi and general cohomological descent; Exposés IX, XI, XIII, XV–XIX.
+topoi and general cohomological descent; the rest of IX, XI and XIV–XVIII (among others Poincaré
+duality XVIII 3.2.5, constructibility XVII 5.3.6, the non-abelian cases); Exposés XIII and XIX.
 
 ## Axiom verification
 
-Three scripts in `lean/`, run from that directory, collect the axioms each audited declaration depends on,
+Four scripts in `lean/`, run from that directory, collect the axioms each audited declaration depends on,
 transitively, and fail on any axiom other than `propext`, `Classical.choice` and `Quot.sound` (so on
 `sorryAx`, added mathematical axioms and native evaluation) or if they find no declarations. They check
 axioms, not coverage of SGA.
@@ -1586,5 +1622,7 @@ axioms, not coverage of SGA.
   `SGA.Foundations`, selected by module because the foundation files use mathlib namespaces.
 - `lake env lean CheckSGA2Axioms.lean`: every declaration named in the `SGA.SGA2` namespace, including
   private ones, selected by name.
+- `lake env lean CheckSGA3Axioms.lean`: every declaration defined in a module under `SGA.SGA3` or
+  named in the `SGA.SGA3` namespace.
 - `lake env lean CheckSGA4Axioms.lean`: every declaration defined in a module under `SGA.SGA4` or
   named in the `SGA.SGA4` namespace.

@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeIX.Constructible
+import SGA.SGA4.ExposeIX.KummerTheory
+import SGA.SGA4.ExposeIX.TraceMethod
+
+/-!
+# SGA 4, Exposé IX: constructible sheaves; cohomology of curves
+
+* `Constructible`: constructible sheaves of `Λ`-modules (parts of IX 2.3–2.14);
+* `KummerTheory`: IX 3.2, 3.3, 3.5 (Kummer and Artin–Schreier theory);
+* `TraceMethod`: IX 5.2, 5.7.
+
+Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
+dictionaries in `SGA.Foundations.Etale`; see `notes/topics/sga4-plan.md`. The docstrings say how
+each statement differs from SGA's.
+-/

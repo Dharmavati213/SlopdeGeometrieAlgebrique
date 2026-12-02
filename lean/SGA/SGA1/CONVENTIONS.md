@@ -164,3 +164,55 @@ SGA 4. Only the layout and the étale vocabulary are specific.
   `HasColimitsOfSize (Sheaf J (Type w))` can time out; name the instance
   (`Sheaf.instHasColimitsOfSize`) and give `HasSheafify J (Type w)` as
   `inferInstanceAs (HasSheafify J (Type (max w w)))`.
+
+## SGA 3
+
+The rules on statements, names, `Statement` props, proofs, missing
+prerequisites and documentation apply unchanged. The plan, with the reasons for
+the choices below, is `notes/topics/sga3-plan.md` (§1.4).
+
+### Layout
+
+- `SGA/SGA3/Expose<N>/`, namespace `SGA.SGA3.Expose<N>`, barrel
+  `SGA/SGA3/Expose<N>.lean`, audited by `CheckSGA3Axioms.lean`. The exposés
+  with letters are `ExposeVIA`, `ExposeVIB`, `ExposeVIIA`, `ExposeVIIB`.
+  Docstrings use SGA 3 numbers with the exposé: `/-- VI_A 2.6.5: … -/`,
+  `/-- IV 4.3.9: … -/`.
+- The shared group-scheme layer is `SGA/Foundations/GroupScheme/` (mathlib
+  namespaces). SGA 3 files may import Stacks (`StacksFrontier.*`), never its
+  `Quot/` or `KeelMori` modules, and never Weil. Foundations may not import
+  SGA 1, so bridges to SGA 1 objects (`ExposeVIII.DescentDatum`,
+  `ExposeV.IsQuotient`) live in the SGA 3 exposé that uses them.
+
+### Group schemes and group functors
+
+- **Group schemes** are mathlib group objects in `Over S`: write
+  `(G : Over S) [GrpObj G]` in statements, bundled `Grp (Over S)` for categories
+  and subgroups; commutative is `[IsCommMonObj G]`, homomorphisms are
+  `IsMonHom`, base change is Stacks' `GroupScheme.baseChange f =
+  (Over.pullback f).mapGrp`. Stacks also writes `GrpObj (Over.mk f)` and
+  `GrpObj (X.asOver S)`; these are the same objects, and
+  `Foundations/GroupScheme/Basic.lean` converts. Do not build on Stacks'
+  `GroupSchemeOverPoints`.
+- **Group functors** (SGA's Ĉ-groups) are `Cᵒᵖ ⥤ GrpCat.{w}`, with
+  `C = Over S` for group functors over `S`; the functor of points of a group
+  scheme is mathlib's `yonedaGrpObj G` (`yonedaGrp` is fully faithful with
+  representable image). Subgroup, kernel, centralizer, normalizer, invariant and
+  Hom functors are defined objectwise
+  (`Foundations/GroupScheme/GroupFunctor.lean`, `GroupFunctorAction.lean`), not
+  through an internal Hom.
+- **Diagonalizable groups** `D_S(M)` are defined once, in
+  `Foundations/GroupScheme/Diagonalizable.lean`, with their points
+  `Hom(M, Γ(T, 𝒪_T)ˣ)`.
+- **Sheaves and quotients.** fppf and fpqc sheaves are mathlib's
+  `Scheme.fppfTopology.over S` / `fpqcTopology.over S` at `Type u`, as in SGA 1
+  XI; nothing is sheafified. A quotient of a pair `d₀, d₁ : R ⇉ X` is a
+  morphism `q : X ⟶ Q` with `IsFppfCoequalizer d₀ d₁ q`
+  (`Foundations/GroupScheme/Quotient.lean`): `q` is an fppf covering and
+  `R ≅ X ×_Q X`. For an action of `H` on `X`, write `IsFppfQuotient H q`.
+  Existence theorems (V 4.1, VI_A 3.2) are stated as existence of such a `q`.
+  Stacks' bounded fppf site and its algebraic-space quotients enter only through
+  scheme-level fields of Stacks' results (`FiniteFlatQuotient`).
+- **Groupoids** are Stacks' `Stacks.Groupoids.GroupoidScheme S`. `X₀` is `objects`, `X₁` is
+  `arrows`, `d₀` is `target`, `d₁` is `source`. For a bare equivalence pair use
+  `SGA.SGA3.ExposeV.exists_quotient_of_pair`.

@@ -19,6 +19,10 @@ SGA 1 XII.4.6 in the ramified case: a finite analytic space `Y` over `X^an` give
 `𝒪_{X^an}`-algebra `p_* 𝒪_Y`, which by GAGA (XII.4.4) is algebraic.
 
 Proved cases:
+* the structure sheaf, `M = 𝒪_Y`, for every finite morphism of Hausdorff analytic spaces:
+  `AnalyticGeometry.isFinitePresentation_pushforward_unit` (`SGA.Foundations.Analytic.
+  FiniteMapGrauert`),
+  which is what SGA 1 XII.4.6 needs;
 * Weierstrass maps, for the structure sheaf: `AnalyticGeometry.LocalModelData.
   isFinitePresentation_weierstrassDirectImage` (the projection `Z(ω) → Z(D)` of the zero set of a
   monic polynomial `ω` in one variable over a local model `D`; its direct image is free of rank
@@ -56,7 +60,7 @@ namespace AnalyticGeometry
 Hausdorff complex analytic spaces (`X` with structure morphism `s : X ⟶ Spec ℂ`, `Y` with
 `p ≫ s`) which is finite (proper with finite fibres, `IsFiniteMap`). Then for every `𝒪_Y`-module
 `M` of finite presentation, the direct image `p_* M` is an `𝒪_X`-module of finite presentation.
-The case of Weierstrass maps and `M = 𝒪_Y` is
+The case `M = 𝒪_Y` is `isFinitePresentation_pushforward_unit`; that of Weierstrass maps is
 `LocalModelData.isFinitePresentation_weierstrassDirectImage`, that of closed subspaces of
 Weierstrass models `LocalModelData.isFinitePresentation_weierstrassSubspaceDirectImage`. -/
 def FiniteMappingStatement : Prop :=
