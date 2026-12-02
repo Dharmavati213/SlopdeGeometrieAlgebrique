@@ -25,7 +25,7 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 # Regular local rings are factorial
 
 The theorem of Auslander–Buchsbaum: a regular local ring is a unique factorization domain
-(`IsRegularLocalRing.uniqueFactorizationMonoid`, Stacks 0AG0; Matsumura, *Commutative Ring
+(`IsRegularLocalRing.uniqueFactorizationMonoid'`, Stacks 0AG0; Matsumura, *Commutative Ring
 Theory*, Th. 20.3). The proof is by induction on the dimension:
 
 * choose `x ∈ 𝔪 \ 𝔪²`; `R/(x)` is regular, hence a domain, so `x` is prime, and by Nagata's
@@ -533,6 +533,6 @@ theorem IsRegularLocalRing.uniqueFactorizationMonoid_of_ringKrullDim_eq (d : ℕ
   exact Ideal.isPrincipal_of_prod_linearEquiv Q eQ'
 
 /-- **Auslander–Buchsbaum**: a regular local ring is factorial (Stacks 0AG0). -/
-instance IsRegularLocalRing.uniqueFactorizationMonoid (R : Type u) [CommRing R]
+instance IsRegularLocalRing.uniqueFactorizationMonoid' (R : Type u) [CommRing R]
     [IsRegularLocalRing R] : UniqueFactorizationMonoid R :=
   uniqueFactorizationMonoid_of_ringKrullDim_eq _ R ringKrullDim_eq_spanFinrank

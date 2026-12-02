@@ -12,9 +12,9 @@ import SGA.Foundations.QuasiCoherent.Tilde
 # Stalks of quasi-coherent modules as modules
 
 For an `𝒪_X`-module `F` and `x ∈ X`, the stalk `F_x` is an `𝒪_{X,x}`-module
-(`Scheme.Modules.moduleStalk`, from mathlib's `PresheafOfModules` stalks), and for `x` in an open
-`U` a `Γ(X, U)`-module through the germ map; `germₗ` is the germ map `Γ(F, U) → F_x` as a linear
-map.
+(`Scheme.Modules.instModuleStalkPresheaf`, from mathlib's `PresheafOfModules` stalks), and for
+`x` in an open `U` a `Γ(X, U)`-module through the germ map; `germₗ` is the germ map
+`Γ(F, U) → F_x` as a linear map.
 
 For `F` quasi-coherent and `V` an affine open:
 
@@ -163,12 +163,16 @@ section Stalk
 
 variable {Y : Scheme.{u}} (G : Y.Modules)
 
-/-- The stalk `G_y` of an `𝒪_Y`-module is a module over the local ring `𝒪_{Y,y}`. -/
-noncomputable instance moduleStalk (y : Y) : Module (Y.presheaf.stalk y) (G.presheaf.stalk y) :=
+/-- The stalk `G_y` of an `𝒪_Y`-module is a module over the local ring `𝒪_{Y,y}`.
+
+The Stacks Project in Lean has `AlgebraicGeometry.Scheme.Modules.moduleStalk`; this is the repo's
+own instance, kept separate until they are compared. -/
+noncomputable instance instModuleStalkPresheaf (y : Y) :
+    Module (Y.presheaf.stalk y) (G.presheaf.stalk y) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := Y.presheaf) G.val y
 
-lemma germ_smul (U : Y.Opens) (y : Y) (hy : y ∈ U) (r : Γ(Y, U)) (m : Γ(G, U)) :
+lemma germ_smul' (U : Y.Opens) (y : Y) (hy : y ∈ U) (r : Γ(Y, U)) (m : Γ(G, U)) :
     G.presheaf.germ U y hy (r • m) = Y.presheaf.germ U y hy r • G.presheaf.germ U y hy m :=
   PresheafOfModules.germ_smul (R := Y.presheaf) G.val y U hy r m
 
@@ -188,7 +192,7 @@ lemma smul_stalk_def {U : Y.Opens} (y : U) (r : Γ(Y, U)) (z : G.presheaf.stalk 
 noncomputable def germₗ {U : Y.Opens} (y : U) : Γ(G, U) →ₗ[Γ(Y, U)] G.presheaf.stalk (y : Y) where
   toFun := G.presheaf.germ U y y.2
   map_add' := map_add _
-  map_smul' r m := G.germ_smul U y y.2 r m
+  map_smul' r m := G.germ_smul' U y y.2 r m
 
 lemma germₗ_apply {U : Y.Opens} (y : U) (m : Γ(G, U)) :
     G.germₗ y m = G.presheaf.germ U y y.2 m := rfl
@@ -239,7 +243,7 @@ theorem isLocalizedModule_germₗ (x : V) :
     refine ⟨⟨m, ⟨f ^ k, (hV.primeIdealOf x).asIdeal.primeCompl.pow_mem hf k⟩⟩, ?_⟩
     change (f ^ k) • F.presheaf.germ U x hxU t = F.presheaf.germ V x x.2 m
     have e := congrArg (F.presheaf.germ (X.basicOpen f) x hxf) hmk
-    rw [germ_smul, TopCat.Presheaf.germ_res_apply, TopCat.Presheaf.germ_res_apply,
+    rw [germ_smul', TopCat.Presheaf.germ_res_apply, TopCat.Presheaf.germ_res_apply,
       TopCat.Presheaf.germ_res_apply] at e
     exact e
   exists_of_eq {m₁ m₂} h := by

@@ -109,7 +109,7 @@ noncomputable def residueFieldCompletionEquiv (R : Type u) [CommRing R] [IsLocal
     (AdicCompletion.residueField_map_bijective_of_fg (maximalIdeal R).fg_of_isNoetherianRing)
 
 instance [IsLocallyNoetherian S] : IsSepClosed (ResidueField (completedStrictLocalRing S x)) :=
-  IsSepClosed.of_ringEquiv (residueFieldCompletionEquiv (strictLocalRing S x))
+  IsSepClosed.of_ringEquiv' (residueFieldCompletionEquiv (strictLocalRing S x))
 
 /-- If `κ(x)` is perfect, the residue field of `(𝒪^{sh}_{S,x})^` is algebraically closed. -/
 lemma isAlgClosed_residueField_completedStrictLocalRing [IsLocallyNoetherian S]

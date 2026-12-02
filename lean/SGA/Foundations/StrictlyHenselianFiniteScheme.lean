@@ -50,10 +50,10 @@ lemma isSepClosed_residueField_Spec_closedPoint (A : CommRingCat.{u}) [IsStrictl
   have e₁ : ResidueField A ≃+* (maximalIdeal A).ResidueField :=
     RingEquiv.ofBijective (algebraMap (A ⧸ maximalIdeal A) (maximalIdeal A).ResidueField)
       (Ideal.bijective_algebraMap_quotient_residueField _)
-  have : IsSepClosed (maximalIdeal A).ResidueField := IsSepClosed.of_ringEquiv e₁
+  have : IsSepClosed (maximalIdeal A).ResidueField := IsSepClosed.of_ringEquiv' e₁
   let e₂ : (maximalIdeal A).ResidueField ≃+* (Spec A).residueField (closedPoint A) :=
     (Scheme.Spec.residueFieldIso A (closedPoint A)).commRingCatIsoToRingEquiv.symm
-  exact IsSepClosed.of_ringEquiv e₂
+  exact IsSepClosed.of_ringEquiv' e₂
 
 variable {O : CommRingCat.{u}} [IsStrictlyHenselian O] {X' : Scheme.{u}} (g : X' ⟶ Spec O)
   [IsFinite g]

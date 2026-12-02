@@ -31,7 +31,7 @@ dimension is `trdeg_k K`:
 
 universe u
 
-open CategoryTheory MvPolynomial HomogeneousLocalization AlgebraicGeometry ProjectiveSpace
+open CategoryTheory MvPolynomial HomogeneousLocalization AlgebraicGeometry IndexedProjectiveSpace
 
 namespace AlgebraicGeometry
 

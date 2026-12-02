@@ -115,7 +115,7 @@ theorem depth_stalk_eq_add_ringKrullDim_of_mem_smoothLocus :
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := isRegularLocalRing_stalk_fiber_of_mem_smoothLocus f hx
   rw [depth_stalk_eq_add_of_flat f x (flat_stalkMap_of_mem_smoothLocus f hx), WithBot.coe_add,
-    IsRegularLocalRing.depth_eq_ringKrullDim (R := (f.fiber (f x)).presheaf.stalk (f.asFiber x))]
+    IsRegularLocalRing.depth_eq_ringKrullDim' (R := (f.fiber (f x)).presheaf.stalk (f.asFiber x))]
 
 /-- II, formula (3.1), depth part, as stated in SGA: if `f` is smooth at `x`, `y = f(x)`, `n` is
 the dimension of the fibre `f⁻¹(y)` at `x` and `d = trdeg_{κ(y)} κ(x)`, then
@@ -173,9 +173,9 @@ private theorem codepth_aux (c : ℕ) :
   have hs := ExposeI.stalkMap_fiberι_surjective f y z
   have hk := ExposeI.ker_stalkMap_fiberι f y z
   refine ⟨ringKrullDim_eq_depth_add_iff_of_flat hs hk
-    IsRegularLocalRing.depth_eq_ringKrullDim c, ?_⟩
+    IsRegularLocalRing.depth_eq_ringKrullDim' c, ?_⟩
   rw [depth_eq_ringKrullDim_iff_of_flat hs hk]
-  exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, IsRegularLocalRing.depth_eq_ringKrullDim⟩⟩
+  exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, IsRegularLocalRing.depth_eq_ringKrullDim'⟩⟩
 
 /-- II, formula (3.2): if `f` is smooth at `x` and `y = f(x)`, then `coprof 𝒪_x = coprof 𝒪_y`:
 for every `c : ℕ`, `dim 𝒪_x = depth 𝒪_x + c` iff `dim 𝒪_y = depth 𝒪_y + c`. -/

@@ -38,7 +38,7 @@ finite flat morphism to `ℙ¹` (`CurveLift.exists_lift_of_finite_flat`), hence
 
 universe u
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.ProjectiveSpace
+open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.IndexedProjectiveSpace
   AlgebraicGeometry.AmpleLift MvPolynomial IsLocalRing
 
 namespace SGA.SGA1.ExposeIII.CurveLift

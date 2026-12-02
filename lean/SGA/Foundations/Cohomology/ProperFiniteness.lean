@@ -174,7 +174,7 @@ end Comparison
 
 section Integral
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 /-- On `ℙ(σ; S)`, the intersection of a standard open with the inverse image of an affine open of
 `S` is affine. -/

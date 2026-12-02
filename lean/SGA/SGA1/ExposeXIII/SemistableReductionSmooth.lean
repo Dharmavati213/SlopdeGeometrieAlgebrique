@@ -19,7 +19,7 @@ A step towards "a smooth special fibre is a semistable curve" (`IsSemistableCurv
 smooth curve over an algebraically closed field at a closed point is a discrete valuation ring
 (`SGA.SGA1.ExposeXIII.isDiscreteValuationRing_stalk_of_smooth`). It is regular by II.5.3
 (`ExposeII.isRegularLocalRing_stalk_of_smooth_field`) and of dimension `1`
-(`AlgebraicGeometry.ringKrullDim_stalk_eq_one`).
+(`AlgebraicGeometry.ringKrullDim_stalk_eq_one'`).
 
 Its completion is `k⟦t⟧` (`SGA.SGA1.ExposeXIII.nonempty_ringEquiv_powerSeries_of_smooth`): with
 a uniformizer `π` (a regular sequence of length one, hence a regular system of generators of
@@ -45,7 +45,7 @@ theorem isDiscreteValuationRing_stalk_of_smooth {k : Type u} [Field k] [IsAlgClo
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have := ExposeII.isRegularLocalRing_stalk_of_smooth_field k f y
   exact ⟨inferInstance,
-    IsRegularLocalRing.isDiscreteValuationRing (ringKrullDim_stalk_eq_one f y hy)⟩
+    IsRegularLocalRing.isDiscreteValuationRing (ringKrullDim_stalk_eq_one' f y hy)⟩
 
 /-- The completed local ring of a smooth curve over an algebraically closed field `k` at a closed
 point is isomorphic to `k⟦t⟧` as a ring (only a ring isomorphism is asserted, as in

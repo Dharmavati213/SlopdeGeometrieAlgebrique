@@ -62,10 +62,10 @@ projective integral scheme `X₁` with unirational function field over a countab
 closed subfield `k₁ ⊆ K` (EGA IV 8.8.2, 8.10.5, 17.7.8). -/
 def SerreLefschetzDescentStatement : Prop :=
   ∀ (K : Type u) [Field K] [IsAlgClosed K] [CharZero K] (X : Scheme.{u}) [IsIntegral X]
-    (f : X ⟶ Spec (.of K)) [IsProper f] [IsQuasiProjective f] [Smooth f],
+    (f : X ⟶ Spec (.of K)) [IsProper f] [IsQuasiProjectiveMorphism f] [Smooth f],
     (letI := (functionFieldMap f).toAlgebra; IsUnirational K X.functionField) →
     ∃ (k₁ : Subfield K) (X₁ : Scheme.{u}) (_ : IsIntegral X₁) (f₁ : X₁ ⟶ Spec (.of k₁))
-      (e : X ⟶ X₁), IsAlgClosed k₁ ∧ Countable k₁ ∧ IsProper f₁ ∧ IsQuasiProjective f₁ ∧
+      (e : X ⟶ X₁), IsAlgClosed k₁ ∧ Countable k₁ ∧ IsProper f₁ ∧ IsQuasiProjectiveMorphism f₁ ∧
         Smooth f₁ ∧ (letI := (functionFieldMap f₁).toAlgebra; IsUnirational k₁ X₁.functionField) ∧
         IsPullback e f f₁ (Spec.map (CommRingCat.ofHom k₁.subtype))
 

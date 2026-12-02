@@ -52,7 +52,7 @@ lemma toImage_app_injective' (V : f.image.Opens) : Function.Injective (f.toImage
   simp
 
 /-- The scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced. -/
-lemma isReduced_image [IsReduced X] : IsReduced f.image :=
+lemma isReduced_image' [IsReduced X] : IsReduced f.image :=
   ⟨fun V ↦ isReduced_of_injective _ (f.toImage_app_injective' V)⟩
 
 end AlgebraicGeometry.Scheme.Hom
@@ -110,7 +110,7 @@ noncomputable abbrev W : Scheme.{u} := (genericSection s hk hxy).image
 noncomputable abbrev toBase : W s hk hxy ⟶ Spec (.of (K₀ k)) :=
   (genericSection s hk hxy).imageι ≫ pullback.snd s (baseMap k)
 
-instance : IsReduced (W s hk hxy) := Scheme.Hom.isReduced_image _
+instance : IsReduced (W s hk hxy) := Scheme.Hom.isReduced_image' _
 
 instance [IsProper s] : IsProper (toBase s hk hxy) := by
   dsimp only [toBase]

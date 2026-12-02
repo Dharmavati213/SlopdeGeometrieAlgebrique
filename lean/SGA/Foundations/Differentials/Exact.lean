@@ -54,7 +54,7 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 /-- The adjoint `Ω_{Y/Z} ⟶ f_* Ω_{X/Z}` of the canonical map `f^* Ω_{Y/Z} ⟶ Ω_{X/Z}`: it sends
 `d s` to `d (f^♯ s)`. -/
 def relativeDifferentialsToPushforward :
-    g.relativeDifferentials ⟶ (pushforward f).obj (f ≫ g).relativeDifferentials :=
+    g.kaehlerDifferentials ⟶ (pushforward f).obj (f ≫ g).kaehlerDifferentials :=
   g.isUniversal.desc (f ≫ g).universalDerivation.pushforward
 
 @[simp]
@@ -65,21 +65,21 @@ lemma relativeDifferentialsToPushforward_app (V : Y.Opens) (s : Γ(Y, V)) :
 
 /-- The canonical map `f^* Ω_{Y/Z} ⟶ Ω_{X/Z}`. -/
 def pullbackRelativeDifferentialsMap :
-    (Scheme.Modules.pullback f).obj g.relativeDifferentials ⟶ (f ≫ g).relativeDifferentials :=
+    (Scheme.Modules.pullback f).obj g.kaehlerDifferentials ⟶ (f ≫ g).kaehlerDifferentials :=
   ((pullbackPushforwardAdjunction f).homEquiv _ _).symm (relativeDifferentialsToPushforward f g)
 
 /-- The canonical map `Ω_{X/Z} ⟶ Ω_{X/Y}`, sending `d a` to `d a`. -/
-def relativeDifferentialsMap : (f ≫ g).relativeDifferentials ⟶ f.relativeDifferentials :=
+def kaehlerDifferentialsMap : (f ≫ g).kaehlerDifferentials ⟶ f.kaehlerDifferentials :=
   (f ≫ g).isUniversal.desc (f.universalDerivation.restrictScalars f g)
 
 @[simp]
 lemma relativeDifferentialsMap_app (U : X.Opens) (a : Γ(X, U)) :
-    (relativeDifferentialsMap f g).app U ((f ≫ g).universalDerivation.app U a) =
+    (kaehlerDifferentialsMap f g).app U ((f ≫ g).universalDerivation.app U a) =
       f.universalDerivation.app U a :=
   (f ≫ g).isUniversal.desc_app_app _ U a
 
 lemma relativeDifferentialsToPushforward_comp_eq_zero {M : X.Modules}
-    (α : (f ≫ g).relativeDifferentials ⟶ M) :
+    (α : (f ≫ g).kaehlerDifferentials ⟶ M) :
     relativeDifferentialsToPushforward f g ≫ (pushforward f).map α = 0 ↔
       ∀ (V : Y.Opens) (s : Γ(Y, V)),
         ((f ≫ g).universalDerivation.postcomp α).app (f ⁻¹ᵁ V) (f.app V s) = 0 := by
@@ -95,7 +95,7 @@ lemma relativeDifferentialsToPushforward_comp_eq_zero {M : X.Modules}
     exact h V s
 
 lemma pullbackRelativeDifferentialsMap_comp_eq_zero_iff {M : X.Modules}
-    (α : (f ≫ g).relativeDifferentials ⟶ M) :
+    (α : (f ≫ g).kaehlerDifferentials ⟶ M) :
     pullbackRelativeDifferentialsMap f g ≫ α = 0 ↔
       ∀ (V : Y.Opens) (s : Γ(Y, V)),
         ((f ≫ g).universalDerivation.postcomp α).app (f ⁻¹ᵁ V) (f.app V s) = 0 := by
@@ -106,7 +106,7 @@ lemma pullbackRelativeDifferentialsMap_comp_eq_zero_iff {M : X.Modules}
 
 @[reassoc (attr := simp)]
 lemma pullbackRelativeDifferentialsMap_comp_relativeDifferentialsMap :
-    pullbackRelativeDifferentialsMap f g ≫ relativeDifferentialsMap f g = 0 := by
+    pullbackRelativeDifferentialsMap f g ≫ kaehlerDifferentialsMap f g = 0 := by
   rw [pullbackRelativeDifferentialsMap_comp_eq_zero_iff]
   intro V s
   rw [Derivation.postcomp_app, relativeDifferentialsMap_app, Derivation.app_app]
@@ -136,10 +136,10 @@ def relativeDifferentialsMapIsCokernel :
 /-- The first fundamental exact sequence `f^* Ω_{Y/Z} ⟶ Ω_{X/Z} ⟶ Ω_{X/Y} ⟶ 0`
 (EGA IV 16.4.19; Stacks Project, Tag 01UW). -/
 theorem relativeDifferentialsShortComplex_exact :
-    (relativeDifferentialsShortComplex f g).Exact ∧ Epi (relativeDifferentialsMap f g) :=
+    (relativeDifferentialsShortComplex f g).Exact ∧ Epi (kaehlerDifferentialsMap f g) :=
   (ShortComplex.exact_and_epi_g_iff_g_is_cokernel _).mpr ⟨relativeDifferentialsMapIsCokernel f g⟩
 
-instance : Epi (relativeDifferentialsMap f g) :=
+instance : Epi (kaehlerDifferentialsMap f g) :=
   (relativeDifferentialsShortComplex_exact f g).2
 
 end Scheme.Hom

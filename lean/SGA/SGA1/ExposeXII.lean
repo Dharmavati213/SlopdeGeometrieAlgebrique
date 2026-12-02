@@ -133,7 +133,7 @@ is glued from the affine charts:
   reduction of `X^an`. SGA's universal property of `X^an` is proved only for affine `X`, tested
   on local models, and the uniqueness of `f^an` is not proved;
 * §§2–3 (`Comparison`, `SchemePoints`, `Separated`, `Etale`, `SimpleRoot`,
-  `JacobsonConstructible`, `ProperMapLocal`, `Smooth`, `ProjectiveSpace`, `Proper`,
+  `JacobsonConstructible`, `ProperMapLocal`, `Smooth`, `IndexedProjectiveSpace`, `Proper`,
   `AnalyticAffine`, `HenselianQuotient`, `LocalRings`, `Nullstellensatz`, `ClosureComparison`,
   `Connected` with `RootLocus`, `PrimitiveElement`, `EntirePolynomial`, `PolynomialLines`,
   `RootFunctions`): the comparison statements that concern points and topology: surjectivity,

@@ -336,7 +336,7 @@ end Dominant
 
 section Unirational
 
-open AlgebraicGeometry.ProjectiveSpace
+open AlgebraicGeometry.IndexedProjectiveSpace
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] (sX : X ⟶ Spec (.of k))
 

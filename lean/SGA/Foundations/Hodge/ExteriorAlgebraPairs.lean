@@ -22,7 +22,7 @@ positivity of `i^{p²} θ ∧ θ̄ ∧ ωᵐ` for forms `θ` of type `(p, 0)` an
 (`Foundations/Hodge/KahlerPositivity.lean`).
 
 Main results:
-* `ExteriorAlgebra.ιMulti_mem_exteriorPower`, `ExteriorAlgebra.mul_mem_exteriorPower`,
+* `ExteriorAlgebra.ιMulti_mem_exteriorPower`, `ExteriorAlgebra.mul_mem_exteriorPower'`,
   `ExteriorAlgebra.pow_mem_exteriorPower`: membership in the exterior powers;
 * `ExteriorAlgebra.ιMulti_mul_ι_self`: `(v₀ ∧ ⋯ ∧ v_{k-1}) ∧ vᵢ = 0`;
 * `ExteriorAlgebra.pairCenter R a b j = Pⱼ`, as an element of the center;
@@ -44,7 +44,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 lemma ιMulti_mem_exteriorPower {k : ℕ} (v : Fin k → M) : ιMulti R k v ∈ ⋀[R]^k M :=
   ιMulti_range R k (Set.mem_range_self v)
 
-lemma mul_mem_exteriorPower {a b : ℕ} {x y : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^a M)
+lemma mul_mem_exteriorPower' {a b : ℕ} {x y : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^a M)
     (hy : y ∈ ⋀[R]^b M) : x * y ∈ ⋀[R]^(a + b) M := by
   change x * y ∈ LinearMap.range (ι R : M →ₗ[R] ExteriorAlgebra R M) ^ (a + b)
   rw [pow_add]
@@ -60,7 +60,7 @@ lemma pow_mem_exteriorPower {a : ℕ} {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[
   | zero => simp
   | succ m ih =>
     rw [pow_succ, Nat.mul_succ]
-    exact mul_mem_exteriorPower ih hx
+    exact mul_mem_exteriorPower' ih hx
 
 /-! ### Vanishing -/
 

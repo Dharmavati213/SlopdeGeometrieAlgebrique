@@ -46,7 +46,7 @@ open CategoryTheory Limits
 
 namespace AlgebraicGeometry
 
-open AmpleLift ProjectiveSpace
+open AmpleLift IndexedProjectiveSpace
 
 /-- **A smooth proper curve over a field is finite and flat over `ℙ¹`** (Hartshorne II.6.8 and
 III.9.7, EGA II 7.4): for every field `k` and every smooth proper `f : X ⟶ Spec k` of relative

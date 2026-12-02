@@ -51,14 +51,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- `Hᵖ(ℙʳ_A, F) = 0` for `p > r` and every quasi-coherent `F` on `ℙʳ_A = Proj A[x₀, …, x_r]`
 (Hartshorne III.4.5 and Exercise III.4.8; the cover by the `r + 1` affines `D₊(xᵢ)`). -/
-theorem H_subsingleton_of_lt (A : CommRingCat.{u}) (r : ℕ) (F : (projectiveSpace A r).Modules)
+theorem H_subsingleton_of_lt (A : CommRingCat.{u}) (r : ℕ) (F : (projectiveSpaceOfRing A r).Modules)
     [F.IsQuasicoherent] {p : ℕ} (hp : r ≤ p) : Subsingleton (F.H (p + 1)) := by
   have h := F.H'_subsingleton_of_card_le (stdCover (Fin (r + 1)) A) (fun {m} x ↦ by
     have := Proj.isAffineOpen_basicOpen _ _ (prodX_mem (A := A) (Finset.univ.image x))
       (image_nonempty x).card_pos
     rwa [← cechOpen_stdCover] at this)
     (p := p) (by omega)
-  have e : (⊤ : (projectiveSpace A r).Opens) = ⨆ i, stdCover (Fin (r + 1)) A i :=
+  have e : (⊤ : (projectiveSpaceOfRing A r).Opens) = ⨆ i, stdCover (Fin (r + 1)) A i :=
     (iSup_stdCover _ _).symm
   change Subsingleton (F.H' (p + 1) ⊤)
   rw [e]

@@ -26,7 +26,7 @@ functoriality of sections and of non-vanishing loci, and with the permanence pro
 - `Scheme.LineBundle.isRelativelyAmple_of_isAffineHom`: `L` is `f`-ample as soon as the
   non-vanishing loci of global sections of positive powers of `L`, affine over the base, cover
   `X` (EGA II 4.6.6, sufficiency, in the form of Stacks 01VJ).
-- `IsQuasiProjective.comp_of_isAffineHom`: an affine morphism of finite type followed by a
+- `IsQuasiProjectiveMorphism.comp_of_isAffineHom`: an affine morphism of finite type followed by a
   quasi-projective morphism is quasi-projective; in particular closed subschemes of
   quasi-projective schemes are quasi-projective (EGA II 5.3.4 (i)).
 -/
@@ -141,9 +141,9 @@ variable {X Y Z : Scheme.{u}}
 
 /-- EGA II 5.3.4 (i), for affine morphisms: an affine morphism of finite type (for example a
 closed immersion) followed by a quasi-projective morphism is quasi-projective. -/
-theorem IsQuasiProjective.comp_of_isAffineHom (g : Z ⟶ X) (f : X ⟶ Y) [IsAffineHom g]
-    [LocallyOfFiniteType g] [IsQuasiProjective f] : IsQuasiProjective (g ≫ f) := by
-  obtain ⟨L, hL⟩ := IsQuasiProjective.exists_isRelativelyAmple (f := f)
+theorem IsQuasiProjectiveMorphism.comp_of_isAffineHom (g : Z ⟶ X) (f : X ⟶ Y) [IsAffineHom g]
+    [LocallyOfFiniteType g] [IsQuasiProjectiveMorphism f] : IsQuasiProjectiveMorphism (g ≫ f) := by
+  obtain ⟨L, hL⟩ := IsQuasiProjectiveMorphism.exists_isRelativelyAmple (f := f)
   exact ⟨inferInstance, inferInstance, ⟨_, hL.pullback g⟩⟩
 
 end AlgebraicGeometry

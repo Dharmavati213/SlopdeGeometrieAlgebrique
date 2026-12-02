@@ -144,7 +144,7 @@ the local rings at the points of the open are. -/
 lemma isIntegrallyClosed_of_isAffineOpen {V : Z.Opens} (hV : IsAffineOpen V) [Nonempty V]
     (h : ∀ z ∈ V, IsIntegrallyClosed (Z.presheaf.stalk z)) : IsIntegrallyClosed Γ(Z, V) := by
   refine IsIntegrallyClosed.of_localization_maximal fun P _ hP ↦ ?_
-  have := h _ (hV.fromSpec_mem ⟨P, hP.isPrime⟩)
+  have := h _ (hV.fromSpec_mem' ⟨P, hP.isPrime⟩)
   exact IsIntegrallyClosed.of_equiv (hV.localizationAtPrimeEquivStalk ⟨P, hP.isPrime⟩).symm
 
 /-- The normalization of an integral scheme is an isomorphism over every open subset whose local

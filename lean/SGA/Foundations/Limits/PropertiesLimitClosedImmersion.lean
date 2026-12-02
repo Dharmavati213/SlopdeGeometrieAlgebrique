@@ -88,12 +88,12 @@ theorem Scheme.limitDescendsAffine_isClosedImmersion :
   have : IsAffine X := isAffine_of_isAffineHom q
   have := Scheme.compactSpace_baseChangeDiagram (E := E) qj
   have := Scheme.quasiSeparatedSpace_baseChangeDiagram (E := E) qj
-  have : IsAffine (Scheme.baseChangeCone h).pt := ‹IsAffine X›
+  have : IsAffine (Scheme.baseChangeConeOver h).pt := ‹IsAffine X›
   -- the model becomes affine at some level `k₀`
-  obtain ⟨k₀, hk₀⟩ := Scheme.exists_isAffine_of_isLimit (Scheme.baseChangeDiagram E qj)
-    (Scheme.baseChangeCone h) (Scheme.isLimitBaseChangeCone hc h)
+  obtain ⟨k₀, hk₀⟩ := Scheme.exists_isAffine_of_isLimit (Scheme.baseChangeDiagramOver E qj)
+    (Scheme.baseChangeConeOver h) (Scheme.isLimitBaseChangeConeOver hc h)
   let qk := pullback.snd qj (E.map k₀.hom)
-  let pk := (Scheme.baseChangeCone h).π.app k₀
+  let pk := (Scheme.baseChangeConeOver h).π.app k₀
   have hk : IsPullback pk q qk (c.π.app k₀.left) := Scheme.isPullback_baseChangeCone h k₀
   have : IsAffine (pullback qj (E.map k₀.hom)) := hk₀
   suffices H : ∃ l : Over k₀.left, IsClosedImmersion (pullback.snd qk (E.map l.hom)) by
@@ -102,9 +102,9 @@ theorem Scheme.limitDescendsAffine_isClosedImmersion :
     have h' := (MorphismProperty.arrow_mk_iso_iff @IsClosedImmersion
       (Scheme.pullbackSndCompArrowIso qj (E.map l.hom) (E.map k₀.hom))).mpr hl
     exact Scheme.of_pullback_snd_eq (E.map_comp l.hom k₀.hom).symm h'
-  let D := Scheme.baseChangeDiagram E qk
-  let C := Scheme.baseChangeCone hk
-  have hC := Scheme.isLimitBaseChangeCone hc hk
+  let D := Scheme.baseChangeDiagramOver E qk
+  let C := Scheme.baseChangeConeOver hk
+  have hC := Scheme.isLimitBaseChangeConeOver hc hk
   have := Scheme.compactSpace_baseChangeDiagram (E := E) qk
   have hsurj := (IsClosedImmersion.isAffine_surjective_of_isAffine q).2
   -- transition maps of `D`

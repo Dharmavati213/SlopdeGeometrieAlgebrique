@@ -18,10 +18,10 @@ non-vanishing locus of `sᵢ` (EGA II 4.2.3, Hartshorne II.7.1, Stacks 01NE).
   `d`.
 - `AlgebraicGeometry.Scheme.LineBundle.gradedHomOfSections`: the graded homomorphism
   `ℤ[xᵢ : i ∈ σ] → ⊕ₙ Γ(X, L^{⊗n})` sending `xᵢ` to `sᵢ`.
-- `AlgebraicGeometry.ProjectiveSpace.homOfSections`: the `S`-morphism `X ⟶ ℙ(σ; S)` defined by
-  sections of a line bundle without common zero, with
-  `ProjectiveSpace.homOfSections_preimage_basicOpen` and, more generally,
-  `ProjectiveSpace.homOfSections_preimage_nonvanishingLocus`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.homOfSections`: the `S`-morphism `X ⟶ ℙ(σ; S)` defined
+  by sections of a line bundle without common zero, with
+  `IndexedProjectiveSpace.homOfSections_preimage_basicOpen` and, more generally,
+  `IndexedProjectiveSpace.homOfSections_preimage_nonvanishingLocus`.
 -/
 
 universe u
@@ -49,7 +49,7 @@ end MvPolynomial
 
 namespace AlgebraicGeometry
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 set_option hygiene false in
 local notation3 "ℤ'" => ULift.{u} ℤ
@@ -97,7 +97,7 @@ lemma gradedHomOfSections_sec_X (s : σ → L.sections 1) (i : σ) :
 
 end Scheme.LineBundle
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 variable {X S : Scheme.{u}} {σ : Type u}
 
@@ -144,6 +144,6 @@ lemma homOfSections_preimage_basicOpen (i : σ) :
   rw [basicOpen, homOfSections_preimage_toProj_preimage f L s hs (X_mem_grading i) one_pos,
     L.gradedHomOfSections_sec_X]
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 end AlgebraicGeometry

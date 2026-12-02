@@ -42,7 +42,7 @@ lemma isStrictlyHenselian_iff (R : Type*) [CommRing R] :
   ⟨fun h ↦ ⟨h.toHenselianLocalRing, h.isSepClosed_residueField⟩, fun ⟨_, h'⟩ ↦ ⟨h'⟩⟩
 
 /-- A field is separably closed if it is isomorphic to a separably closed field. -/
-lemma IsSepClosed.of_ringEquiv {k k' : Type*} [Field k] [Field k'] [IsSepClosed k]
+lemma IsSepClosed.of_ringEquiv' {k k' : Type*} [Field k] [Field k'] [IsSepClosed k]
     (e : k ≃+* k') : IsSepClosed k' := by
   refine IsSepClosed.of_exists_root _ fun p _ hirr hsep ↦ ?_
   have hsep' : (p.map (e.symm : k' →+* k)).Separable := hsep.map
@@ -193,7 +193,7 @@ henselian (Stacks 0BSK; EGA IV 18.8). -/
 instance isStrictlyHenselian [IsSepClosed K] : IsStrictlyHenselian (StrictHenselization R K) where
   isSepClosed_residueField :=
     haveI := IsSepClosure.sep_closed (ResidueField R) (K := separableClosure (ResidueField R) K)
-    IsSepClosed.of_ringEquiv (residueFieldEquivSeparableClosure R K).symm
+    IsSepClosed.of_ringEquiv' (residueFieldEquivSeparableClosure R K).symm
 
 section IsSeparable
 

@@ -17,13 +17,14 @@ EGA II 5.5.2 calls `f` projective if `X` is isomorphic to a closed subscheme of 
 quasi-coherent `𝒪_S`-module of finite type `ℰ`; over an affine base the two notions agree, and
 over a quasi-compact base EGA-projective means proper and quasi-projective (EGA II 5.5.3). We do
 not have `ℙ(ℰ)`; we prove that H-projective morphisms are proper and quasi-projective
-(`IsHProjective.isProper`, `IsHProjective.isQuasiProjective`, the easy half of EGA II 5.5.3).
+(`IsHProjective.isProper`, `IsHProjective.isQuasiProjectiveMorphism`, the easy half of EGA II
+5.5.3).
 
 ## Main results
 
 - `IsHProjective.isProper`: H-projective morphisms are proper (EGA II 5.5.3).
-- `IsHProjective.isQuasiProjective`: H-projective morphisms are quasi-projective, `𝒪(1)` being
-  relatively ample (EGA II 5.5.3, 4.6.18).
+- `IsHProjective.isQuasiProjectiveMorphism`: H-projective morphisms are quasi-projective, `𝒪(1)`
+  being relatively ample (EGA II 5.5.3, 4.6.18).
 - `IsHProjective.comp_isClosedImmersion`: a closed immersion followed by an H-projective morphism
   is H-projective.
 - `IsHProjective.isStableUnderBaseChange`: H-projective morphisms are stable under base change
@@ -48,9 +49,12 @@ class IsHProjective (f : X ⟶ S) : Prop where
     IsClosedImmersion i ∧ i ≫ ℙ(σ; S) ↘ S = f
 
 /-- A morphism `f : X ⟶ S` is H-quasi-projective (Stacks 01W8) if it factors as a quasi-compact
-immersion `X ⟶ ℙ(σ; S)` followed by the projection, for some finite type `σ`. -/
+immersion `X ⟶ ℙ(σ; S)` followed by the projection, for some finite type `σ`.
+
+The Stacks Project in Lean has `AlgebraicGeometry.IsHQuasiProjective`; this is the repo's own
+definition, kept separate until they are compared. -/
 @[mk_iff]
-class IsHQuasiProjective (f : X ⟶ S) : Prop where
+class IsHQuasiProjectiveMorphism (f : X ⟶ S) : Prop where
   exists_isImmersion : ∃ (σ : Type u) (_ : Finite σ) (i : X ⟶ ℙ(σ; S)),
     IsImmersion i ∧ QuasiCompact i ∧ i ≫ ℙ(σ; S) ↘ S = f
 
@@ -67,13 +71,13 @@ instance (priority := 900) isProper (f : X ⟶ S) [h : IsHProjective f] : IsProp
 
 /-- EGA II 5.5.3, 4.6.18: H-projective morphisms are quasi-projective; the inverse image of
 `𝒪(1)` is relatively ample. -/
-instance (priority := 900) isQuasiProjective (f : X ⟶ S) [h : IsHProjective f] :
-    IsQuasiProjective f := by
+instance (priority := 900) isQuasiProjectiveMorphism (f : X ⟶ S) [h : IsHProjective f] :
+    IsQuasiProjectiveMorphism f := by
   obtain ⟨σ, _, i, _, rfl⟩ := h
-  exact IsQuasiProjective.comp_of_isAffineHom i _
+  exact IsQuasiProjectiveMorphism.comp_of_isAffineHom i _
 
-instance (priority := 900) isHQuasiProjective (f : X ⟶ S) [h : IsHProjective f] :
-    IsHQuasiProjective f := by
+instance (priority := 900) isHQuasiProjectiveMorphism (f : X ⟶ S) [h : IsHProjective f] :
+    IsHQuasiProjectiveMorphism f := by
   obtain ⟨σ, _, i, _, rfl⟩ := h
   exact ⟨σ, inferInstance, i, inferInstance, inferInstance, rfl⟩
 
@@ -89,9 +93,9 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- EGA II 5.5.5 (iii): H-projective morphisms are stable under base change. -/
 theorem of_isPullback (H : IsPullback fst snd f g) [h : IsHProjective f] : IsHProjective snd := by
   obtain ⟨σ, _, i, hi, rfl⟩ := h
-  have hpb := ProjectiveSpace.isPullback_map (σ := σ) (S := S) g
+  have hpb := IndexedProjectiveSpace.isPullback_map (σ := σ) (S := S) g
   let i' : P ⟶ ℙ(σ; T) := hpb.lift (fst ≫ i) snd (by simp [H.w])
-  have top : IsPullback fst i' i (ProjectiveSpace.map S g) :=
+  have top : IsPullback fst i' i (IndexedProjectiveSpace.map S g) :=
     IsPullback.of_bot (by simpa [i'] using H) (hpb.lift_fst _ _ _).symm hpb
   exact ⟨σ, inferInstance, i', MorphismProperty.of_isPullback top hi, hpb.lift_snd _ _ _⟩
 
@@ -100,19 +104,20 @@ instance isStableUnderBaseChange : MorphismProperty.IsStableUnderBaseChange @IsH
 
 end IsHProjective
 
-namespace IsHQuasiProjective
+namespace IsHQuasiProjectiveMorphism
 
-instance (priority := 900) (f : X ⟶ S) [h : IsHQuasiProjective f] : LocallyOfFiniteType f := by
+instance (priority := 900) (f : X ⟶ S) [h : IsHQuasiProjectiveMorphism f] :
+    LocallyOfFiniteType f := by
   obtain ⟨σ, _, i, _, _, rfl⟩ := h
   infer_instance
 
-instance (priority := 900) (f : X ⟶ S) [h : IsHQuasiProjective f] : IsSeparated f := by
+instance (priority := 900) (f : X ⟶ S) [h : IsHQuasiProjectiveMorphism f] : IsSeparated f := by
   obtain ⟨σ, _, i, _, _, rfl⟩ := h
   infer_instance
 
 /-- A quasi-compact immersion followed by an H-quasi-projective morphism is H-quasi-projective. -/
 instance comp_isImmersion (i : Y ⟶ X) (f : X ⟶ S) [IsImmersion i] [QuasiCompact i]
-    [h : IsHQuasiProjective f] : IsHQuasiProjective (i ≫ f) := by
+    [h : IsHQuasiProjectiveMorphism f] : IsHQuasiProjectiveMorphism (i ≫ f) := by
   obtain ⟨σ, _, j, _, _, rfl⟩ := h
   exact ⟨σ, inferInstance, i ≫ j, inferInstance, inferInstance, Category.assoc _ _ _⟩
 
@@ -120,20 +125,20 @@ variable {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ T} {f : X ⟶ S} {g : T �
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- H-quasi-projective morphisms are stable under base change. -/
-theorem of_isPullback (H : IsPullback fst snd f g) [h : IsHQuasiProjective f] :
-    IsHQuasiProjective snd := by
+theorem of_isPullback (H : IsPullback fst snd f g) [h : IsHQuasiProjectiveMorphism f] :
+    IsHQuasiProjectiveMorphism snd := by
   obtain ⟨σ, _, i, hi, hi', rfl⟩ := h
-  have hpb := ProjectiveSpace.isPullback_map (σ := σ) (S := S) g
+  have hpb := IndexedProjectiveSpace.isPullback_map (σ := σ) (S := S) g
   let i' : P ⟶ ℙ(σ; T) := hpb.lift (fst ≫ i) snd (by simp [H.w])
-  have top : IsPullback fst i' i (ProjectiveSpace.map S g) :=
+  have top : IsPullback fst i' i (IndexedProjectiveSpace.map S g) :=
     IsPullback.of_bot (by simpa [i'] using H) (hpb.lift_fst _ _ _).symm hpb
   exact ⟨σ, inferInstance, i', MorphismProperty.of_isPullback top hi,
     MorphismProperty.of_isPullback top hi', hpb.lift_snd _ _ _⟩
 
 instance isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @IsHQuasiProjective where
+    MorphismProperty.IsStableUnderBaseChange @IsHQuasiProjectiveMorphism where
   of_isPullback sq hg := of_isPullback (h := hg) sq
 
-end IsHQuasiProjective
+end IsHQuasiProjectiveMorphism
 
 end AlgebraicGeometry

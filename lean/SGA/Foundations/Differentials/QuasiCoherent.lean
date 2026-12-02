@@ -23,7 +23,7 @@ namespace AlgebraicGeometry
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- Every point of `X` lies in an affine open `U` mapped by `f` into an affine open `V`. -/
-lemma Scheme.Hom.exists_affineOpens_le_preimage (x : X) :
+lemma Scheme.Hom.exists_affineOpens_le_preimage' (x : X) :
     ∃ (U : X.Opens) (V : Y.Opens), IsAffineOpen U ∧ IsAffineOpen V ∧ x ∈ U ∧ U ≤ f ⁻¹ᵁ V := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
@@ -33,9 +33,9 @@ lemma Scheme.Hom.exists_affineOpens_le_preimage (x : X) :
 
 open Scheme.Modules in
 /-- The sheaf of relative differentials is quasi-coherent (Stacks Project, Tag 01UT). -/
-instance Scheme.Hom.isQuasicoherent_relativeDifferentials :
-    f.relativeDifferentials.IsQuasicoherent := by
-  choose U V hU hV hx he using f.exists_affineOpens_le_preimage
+instance Scheme.Hom.isQuasicoherent_kaehlerDifferentials :
+    f.kaehlerDifferentials.IsQuasicoherent := by
+  choose U V hU hV hx he using f.exists_affineOpens_le_preimage'
   refine isQuasicoherent_of_forall_pullback (fun x ↦ (hU x).fromSpec)
     (fun x ↦ ⟨x, by rw [(hU x).range_fromSpec]; exact hx x⟩) fun x ↦ ?_
   exact isQuasicoherent_of_iso ((f.relativeDifferentialsFromSpecIso (hU x) (hV x) (he x)).symm ≪≫

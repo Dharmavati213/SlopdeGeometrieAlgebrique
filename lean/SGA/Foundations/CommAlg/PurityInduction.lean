@@ -53,7 +53,7 @@ theorem IsRegularLocalRing.exists_isWeaklyRegular_notMem_sq (hd : 3 ≤ ringKrul
     simpa using this
   -- `depth A ≥ 3`, so `x, y` extends to a regular sequence `x, y, f₀`
   have hdepth : ((3 : ℕ) : ℕ∞) ≤ (maximalIdeal A).depth A := by
-    have := IsRegularLocalRing.depth_eq_ringKrullDim (R := A)
+    have := IsRegularLocalRing.depth_eq_ringKrullDim' (R := A)
     rw [← this] at hd
     exact WithBot.coe_le_coe.mp hd
   have hxy : ∀ r ∈ [x, y], r ∈ maximalIdeal A := by
@@ -128,7 +128,7 @@ theorem IsRegularLocalRing.exists_isWeaklyRegular_away_of_two_le_height (p : Ide
   let Ap := Localization.AtPrime p
   have hdim : ringKrullDim Ap = p.height := IsLocalization.AtPrime.ringKrullDim_eq_height p Ap
   have hdepth : ((2 : ℕ) : ℕ∞) ≤ (maximalIdeal Ap).depth Ap := by
-    have h := IsRegularLocalRing.depth_eq_ringKrullDim (R := Ap)
+    have h := IsRegularLocalRing.depth_eq_ringKrullDim' (R := Ap)
     rw [hdim] at h
     rw [WithBot.coe_injective h]
     exact_mod_cast h2

@@ -14,7 +14,7 @@ Let `B` be a localization of an `R`-algebra `A` and `N` a `B`-module. Every `R`-
 
 ## Main results
 
-* `Derivation.ext_of_isLocalization`: two derivations of `B` agreeing on `A` are equal.
+* `Derivation.ext_of_isLocalization'`: two derivations of `B` agreeing on `A` are equal.
 * `Derivation.extendOfIsLocalization`: the extension of a derivation of `A` to `B`.
 * `Derivation.equivOfIsLocalization`: `Der_R(B, N) ≃ Der_R(A, N)`.
 -/
@@ -28,7 +28,7 @@ variable {R A B N : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra A B] 
 
 include S in
 /-- A derivation of a localization `B` of `A` is determined by its restriction to `A`. -/
-theorem ext_of_isLocalization {D₁ D₂ : Derivation R B N}
+theorem ext_of_isLocalization' {D₁ D₂ : Derivation R B N}
     (h : ∀ a : A, D₁ (algebraMap A B a) = D₂ (algebraMap A B a)) : D₁ = D₂ := by
   ext b
   obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective S b
@@ -64,12 +64,12 @@ localizations. -/
 noncomputable def equivOfIsLocalization : Derivation R B N ≃ Derivation R A N where
   toFun D := D.compAlgebraMap A
   invFun D := D.extendOfIsLocalization S
-  left_inv D := ext_of_isLocalization S fun a ↦ by simp
+  left_inv D := ext_of_isLocalization' S fun a ↦ by simp
   right_inv D := by ext a; simp
 
 end Derivation
 
-/-- A variant of `Derivation.ext_of_isLocalization` for additive maps satisfying the Leibniz rule
+/-- A variant of `Derivation.ext_of_isLocalization'` for additive maps satisfying the Leibniz rule
 with respect to a ring homomorphism `ψ : B →+* C` into the ring `C` acting on `N`: two such maps
 on a localization `B` of `A` which agree on `A` are equal. -/
 theorem AddMonoidHom.eq_of_leibniz_of_isLocalization {A B C N : Type*} [CommRing A] [CommRing B]

@@ -46,7 +46,7 @@ this file only constructs `D` and the facts listed below.
 
 universe u v
 
-open CategoryTheory MvPolynomial HomogeneousLocalization AlgebraicGeometry ProjectiveSpace
+open CategoryTheory MvPolynomial HomogeneousLocalization AlgebraicGeometry IndexedProjectiveSpace
 
 namespace AlgebraicGeometry.PlaneCurve
 
@@ -266,7 +266,7 @@ lemma chartHom_algebraMap (r : k) :
   change (IsLocalization.Away.lift (S := Localization.Away (X₀ k x y)) (X₀ k x y)
     (isUnit_evalOne_X₀ k x y))
       (algebraMap k (Away (ideal k x y).quotientGrading (X₀ k x y)) r).val = _
-  rw [HomogeneousLocalization.val_algebraMap,
+  rw [HomogeneousLocalization.val_algebraMap',
     IsScalarTower.algebraMap_apply k (MvPolynomial (Fin 3) k ⧸ (ideal k x y).toIdeal),
     IsLocalization.Away.lift, IsLocalization.lift_eq]
   change evalOne k x y (Ideal.Quotient.mk _ (C r)) = _

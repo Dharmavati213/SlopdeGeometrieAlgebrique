@@ -121,7 +121,7 @@ end Uniform
 
 section HProjective
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 variable {A : CommRingCat.{u}} (I : Ideal A) {X : Scheme.{u}} {τ : Type u}
 
@@ -137,7 +137,7 @@ def GradedSetup.ofGens [IsNoetherianRing A] (f : X ⟶ Spec A) : GradedSetup I f
   isPullback := IsPullback.of_hasPullback _ _
 
 lemma twistingSheaf_eq_pullback_map {S S' : Scheme.{u}} (g : S' ⟶ S) :
-    twistingSheaf τ S' = (twistingSheaf τ S).pullback (ProjectiveSpace.map S g) := by
+    twistingSheaf τ S' = (twistingSheaf τ S).pullback (IndexedProjectiveSpace.map S g) := by
   rw [twistingSheaf, twistingSheaf, ← Scheme.LineBundle.pullback_comp, map_toProj]
 
 lemma cechOpen_const_top {Z : Scheme.{u}} {m : ℕ} (x : Fin (m + 1) → Fin 1) :
@@ -160,8 +160,8 @@ theorem GradedSetup.exists_subsingleton_H_twist_of_isClosedImmersion [IsNoetheri
       ((S.q ≫ κ ≫ toProj τ _).base y)⟩
     exact ⟨0, fun d _ p ↦ Scheme.Modules.subsingleton_H_of_isEmpty _ _⟩
   let Z := Spec (CommRingCat.of (MvPolynomial S.σ A))
-  let m := ProjectiveSpace.map (σ := τ) (Spec A) (Spec.map (mvC S.σ A))
-  have hm := ProjectiveSpace.isPullback_map (σ := τ) (S := Spec A) (Spec.map (mvC S.σ A))
+  let m := IndexedProjectiveSpace.map (σ := τ) (Spec A) (Spec.map (mvC S.σ A))
+  have hm := IndexedProjectiveSpace.isPullback_map (σ := τ) (S := Spec A) (Spec.map (mvC S.σ A))
   let κY : S.Y ⟶ ℙ(τ; Z) := hm.lift (S.q ≫ κ) S.g' (by rw [Category.assoc, S.isPullback.w])
   have h1 : κY ≫ m = S.q ≫ κ := hm.lift_fst _ _ _
   have h2 : κY ≫ ℙ(τ; Z) ↘ Z = S.g' := hm.lift_snd _ _ _

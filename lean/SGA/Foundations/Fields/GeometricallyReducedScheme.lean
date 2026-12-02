@@ -36,7 +36,7 @@ theorem geometricallyReduced_spec_iff :
     GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap k A))) ↔
       Algebra.IsGeometricallyReduced k A := by
   rw [geometricallyReduced_iff, geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms,
-    Algebra.isGeometricallyReduced_iff_forall_isReduced_tensorProduct]
+    Algebra.isGeometricallyReduced_iff_forall_isReduced_tensorProduct']
   refine forall_congr' fun K ↦ ⟨fun h _ _ ↦ ?_, fun h _ _ ↦ ?_⟩
   · have := h
     have : IsReduced (Spec (.of (A ⊗[k] K))) :=

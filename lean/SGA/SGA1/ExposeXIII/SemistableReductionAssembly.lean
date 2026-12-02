@@ -129,8 +129,9 @@ def SemistableOfMulticrossStatement : Prop :=
     (g : X ⟶ Spec (.of R)), IsRegularProperModel g f →
     ∀ [Fintype (irreducibleComponents (closedFibre g))],
       (∀ Z : irreducibleComponents (closedFibre g), Scheme.componentMultiplicity Z = 1) →
-      (∀ y : (closedFibre g).reduction, IsClosed ({y} : Set (closedFibre g).reduction) →
-        IsRegularLocalRing ((closedFibre g).reduction.presheaf.stalk y) ∨
+      (∀ y : (closedFibre g).reducedSubscheme,
+        IsClosed ({y} : Set (closedFibre g).reducedSubscheme) →
+        IsRegularLocalRing ((closedFibre g).reducedSubscheme.presheaf.stalk y) ∨
           Scheme.IsMulticrossPoint (IsLocalRing.ResidueField R) y) →
       IsSemistableCurve (IsLocalRing.ResidueField R) (closedFibre g)
 
@@ -143,15 +144,15 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {X :
 /-- The reduced closed fibre of a proper scheme over a discrete valuation ring is proper over the
 residue field. -/
 instance isProper_reductionι_comp_closedFibreHom :
-    IsProper ((closedFibre g).reductionι ≫ closedFibreHom g) := by
+    IsProper ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g) := by
   infer_instance
 
 /-- The reduced closed fibre of a proper scheme over a discrete valuation ring is noetherian. -/
-lemma isNoetherian_reduction_closedFibre : IsNoetherian (closedFibre g).reduction := by
-  have : IsLocallyNoetherian (closedFibre g).reduction :=
-    LocallyOfFiniteType.isLocallyNoetherian ((closedFibre g).reductionι ≫ closedFibreHom g)
-  have : CompactSpace (closedFibre g).reduction :=
-    QuasiCompact.compactSpace_of_compactSpace ((closedFibre g).reductionι ≫ closedFibreHom g)
+lemma isNoetherian_reduction_closedFibre : IsNoetherian (closedFibre g).reducedSubscheme := by
+  have : IsLocallyNoetherian (closedFibre g).reducedSubscheme :=
+    LocallyOfFiniteType.isLocallyNoetherian ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g)
+  have : CompactSpace (closedFibre g).reducedSubscheme :=
+    QuasiCompact.compactSpace_of_compactSpace ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g)
   exact ⟨⟩
 
 /-- The main step of the semistable reduction theorem in genus `g ≥ 1` (Stacks, Sections 0CEG and
@@ -195,14 +196,14 @@ theorem exists_semistable_model_of_picTorsion
   have hTm₀ : T.m Z₀ = 1 := by rw [hTm, hm₀, Nat.cast_one]
   -- the reduced closed fibre `Y = (X_k)_red`
   have := isNoetherian_reduction_closedFibre g
-  have : Finite (irreducibleComponents (closedFibre g).reduction) :=
+  have : Finite (irreducibleComponents (closedFibre g).reducedSubscheme) :=
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
-  let _ : Fintype (irreducibleComponents (closedFibre g).reduction) := Fintype.ofFinite _
-  have hdim : ∀ y : (closedFibre g).reduction,
-      ringKrullDim ((closedFibre g).reduction.presheaf.stalk y) ≤ 1 := fun y ↦
+  let _ : Fintype (irreducibleComponents (closedFibre g).reducedSubscheme) := Fintype.ofFinite _
+  have hdim : ∀ y : (closedFibre g).reducedSubscheme,
+      ringKrullDim ((closedFibre g).reducedSubscheme.presheaf.stalk y) ≤ 1 := fun y ↦
     (Scheme.ringKrullDim_stalk_reduction_le _ y).trans (hD R K C f X g hX.2.2.2 _)
-  obtain ⟨hB1, hB2⟩ := hB (ResidueField R) (closedFibre g).reduction
-    ((closedFibre g).reductionι ≫ closedFibreHom g) hdim ℓ hℓk
+  obtain ⟨hB1, hB2⟩ := hB (ResidueField R) (closedFibre g).reducedSubscheme
+    ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g) hdim ℓ hℓk
   have hG2' := hG2 R K C f X g hX ⟨x, hxc, hxreg⟩
   obtain ⟨hG1a, hG1b⟩ := hG1 R K C f X g hX hpt hmin
   have hP' := hP R K C f X g hX ℓ hℓk
@@ -242,10 +243,10 @@ theorem exists_semistable_model_of_picTorsion
       Nat.card_zmod, Nat.card_eq_fintype_card, Fintype.card_fin]
   -- the numerical argument
   set t := T.topGenus.toNat with ht
-  set h := ((closedFibre g).reductionι ≫ closedFibreHom g).genus with hh
-  set γ := Scheme.geometricGenus ((closedFibre g).reductionι ≫ closedFibreHom g) with hγ
-  set cY := Nat.card (powMonoidHom ℓ : (closedFibre g).reduction.Pic →*
-    (closedFibre g).reduction.Pic).ker with hcY
+  set h := ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g).genus with hh
+  set γ := Scheme.geometricGenus ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g) with hγ
+  set cY := Nat.card (powMonoidHom ℓ : (closedFibre g).reducedSubscheme.Pic →*
+    (closedFibre g).reducedSubscheme.Pic).ker with hcY
   have hℓ2 : 2 ≤ ℓ := (Fact.out : ℓ.Prime).two_le
   have hG2'' : t + γ ≤ h := by
     rw [htop] at hG2'

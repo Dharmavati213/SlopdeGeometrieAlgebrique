@@ -54,7 +54,7 @@ section Localization
 
 /-- A localization of a regular ring at a prime is a regular local ring (mathlib's
 `IsRegularRing.isRegularLocalRing_localization` for any `IsLocalization.AtPrime`). -/
-theorem IsRegularRing.isRegularLocalRing_of_isLocalization {R S : Type*} [CommRing R]
+theorem IsRegularRing.isRegularLocalRing_of_isLocalization' {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [IsRegularRing R] (p : Ideal R) [p.IsPrime]
     [IsLocalization.AtPrime S p] : IsRegularLocalRing S :=
   IsRegularLocalRing.of_ringEquiv
@@ -354,7 +354,7 @@ theorem isRegularRing (hA : IsRegularLocalRing A) (hx0 : x ≠ 0)
         (Localization.AtPrime 𝔮 ⧸ J.map (algebraMap _ (Localization.AtPrime 𝔮))))
       rw [hsub] at this
       exact this
-    have hreg := IsRegularRing.isRegularLocalRing_of_isLocalization
+    have hreg := IsRegularRing.isRegularLocalRing_of_isLocalization'
       (S := Localization.AtPrime 𝔮 ⧸ J.map (algebraMap _ (Localization.AtPrime 𝔮))) 𝔮'
     have hJQ : J.map (algebraMap _ (Localization.AtPrime 𝔮)) = Ideal.span {xQ} := by
       rw [hJ, Ideal.map_span, Set.image_singleton]

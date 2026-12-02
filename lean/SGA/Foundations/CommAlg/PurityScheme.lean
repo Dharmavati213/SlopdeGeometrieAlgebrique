@@ -49,7 +49,7 @@ namespace AlgebraicGeometry
 variable {X : Scheme.{u}}
 
 /-- The point of an affine open `V` corresponding to a prime of `Γ(V)` lies in `V`. -/
-lemma IsAffineOpen.fromSpec_mem {V : X.Opens} (hV : IsAffineOpen V) (p : PrimeSpectrum Γ(X, V)) :
+lemma IsAffineOpen.fromSpec_mem' {V : X.Opens} (hV : IsAffineOpen V) (p : PrimeSpectrum Γ(X, V)) :
     hV.fromSpec p ∈ V := by
   have : hV.fromSpec p ∈ Set.range hV.fromSpec := Set.mem_range_self p
   rwa [hV.range_fromSpec] at this
@@ -66,9 +66,9 @@ lemma IsAffineOpen.fromSpec_mem_basicOpen_iff {V : X.Opens} (hV : IsAffineOpen V
 noncomputable def IsAffineOpen.localizationAtPrimeEquivStalk {V : X.Opens} (hV : IsAffineOpen V)
     (p : PrimeSpectrum Γ(X, V)) :
     Localization.AtPrime p.asIdeal ≃+* X.presheaf.stalk (hV.fromSpec p) :=
-  letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hV.fromSpec p, hV.fromSpec_mem p⟩
+  letI := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨hV.fromSpec p, hV.fromSpec_mem' p⟩
   haveI : IsLocalization.AtPrime (X.presheaf.stalk (hV.fromSpec p)) p.asIdeal :=
-    hV.isLocalization_stalk' p (hV.fromSpec_mem p)
+    hV.isLocalization_stalk' p (hV.fromSpec_mem' p)
   (IsLocalization.algEquiv p.asIdeal.primeCompl _ _).toRingEquiv
 
 /-- Bijectivity of a restriction map only depends on the source open. -/
@@ -138,7 +138,7 @@ theorem exists_isWeaklyRegular_basicOpen_sup_le [IsLocallyNoetherian X]
     have : IsRegularLocalRing (X.presheaf.stalk (hV.fromSpec q)) := hreg _ hqZ
     have : IsRegularLocalRing (Localization.AtPrime q.asIdeal) :=
       IsRegularLocalRing.of_ringEquiv (hV.localizationAtPrimeEquivStalk q).symm
-    have h := IsRegularLocalRing.depth_eq_ringKrullDim (R := Localization.AtPrime q.asIdeal)
+    have h := IsRegularLocalRing.depth_eq_ringKrullDim' (R := Localization.AtPrime q.asIdeal)
     rw [ringKrullDim_eq_of_ringEquiv (hV.localizationAtPrimeEquivStalk q)] at h
     have h2 := hU _ hqZ
     rw [← h] at h2
@@ -487,7 +487,7 @@ theorem finite_etale_app_of_basicOpen_sup_le {V : X.Opens} (hV : IsAffineOpen V)
   refine Algebra.etale_of_isWeaklyRegular_of_forall_notMem hB hC T (fun Q _ hQ ↦ ?_)
     (fun p hpI hp ↦ ?_)
   · obtain ⟨hp, hpU⟩ := hQ
-    obtain ⟨f, hfU, hpf⟩ := hV.exists_basicOpen_le ⟨_, hpU⟩ (hV.fromSpec_mem _)
+    obtain ⟨f, hfU, hpf⟩ := hV.exists_basicOpen_le ⟨_, hpU⟩ (hV.fromSpec_mem' _)
     have hfp : f ∉ Q.comap (algebraMap Γ(X, V) C) := hV.fromSpec_mem_basicOpen_iff.mp hpf
     have hL : IsLocalization.Away (g.app V f) Γ(W, W.basicOpen (g.app V f)) :=
       isLocalization_basicOpen_of_qcqs hqc hqs _
@@ -516,7 +516,7 @@ end FiniteEtale
 section Normalization
 
 /-- Equal morphisms have equal `appLE`. -/
-lemma Scheme.Hom.appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (U : Y.Opens)
+lemma Scheme.Hom.appLE_congr_hom' {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (U : Y.Opens)
     (V : X.Opens) (e₁ : V ≤ f ⁻¹ᵁ U) (e₂ : V ≤ g ⁻¹ᵁ U) : f.appLE U V e₁ = g.appLE U V e₂ := by
   subst h; rfl
 
@@ -543,7 +543,7 @@ lemma Scheme.Hom.fromNormalization_app_comp_toNormalization_appLE {X Y : Scheme.
     f.fromNormalization.app V ≫ f.toNormalization.appLE (f.fromNormalization ⁻¹ᵁ V) (f ⁻¹ᵁ V) e =
       f.app V := by
   rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.app_eq_appLE]
-  exact Scheme.Hom.appLE_congr_hom f.toNormalization_fromNormalization _ _ _ _
+  exact Scheme.Hom.appLE_congr_hom' f.toNormalization_fromNormalization _ _ _ _
 
 /-- Étaleness of `n.app V` transported along equalities of opens. -/
 lemma etale_app_comp_eqToHom {N X : Scheme.{u}} (n : N ⟶ X) {V V' : X.Opens} (hVV : V' = V)
@@ -652,7 +652,7 @@ lemma Scheme.Hom.isIso_normalizationDesc_of_injective {Y Z : Scheme.{u}} (j : Z 
   have hcomp : ((j ≫ y).normalizationDesc j y rfl).app (y ⁻¹ᵁ V i) ≫
       (j ≫ y).toNormalization.appLE _ ((j ≫ y) ⁻¹ᵁ V i) e'' = j.app (y ⁻¹ᵁ V i) := by
     rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.app_eq_appLE]
-    exact Scheme.Hom.appLE_congr_hom ((j ≫ y).toNormalization_normalizationDesc _ _ rfl) _ _ _ _
+    exact Scheme.Hom.appLE_congr_hom' ((j ≫ y).toNormalization_normalizationDesc _ _ rfl) _ _ _ _
   have hcomp' : ∀ w, (j ≫ y).toNormalization.appLE _ ((j ≫ y) ⁻¹ᵁ V i) e''
       (((j ≫ y).normalizationDesc j y rfl).app (y ⁻¹ᵁ V i) w) = j.app (y ⁻¹ᵁ V i) w := fun w ↦ by
     rw [← hcomp]; rfl

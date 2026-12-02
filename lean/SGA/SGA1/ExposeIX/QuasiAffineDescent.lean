@@ -115,7 +115,7 @@ theorem DescentDatum.isEffective_of_flat' [Flat g] [QuasiCompact g] [Surjective 
   have : IsSeparated a := ha₂
   have : QuasiCompact a := ha₃
   have : LocallyQuasiFinite a := locallyQuasiFinite_of_formallyUnramified a
-  have : IsQuasiAffineHom D.toEquivalencePair.a := ExposeVIII.isQuasiAffineHom_of_quasiFinite a
+  have : IsQuasiAffineMorphism D.toEquivalencePair.a := ExposeVIII.isQuasiAffineHom_of_quasiFinite a
   exact D.isEffective_of_flat ⟨⟨ha₁, ha₂⟩, ha₃⟩
     ((D.isEffective_toEquivalencePair_iff).mp D.toEquivalencePair.isEffective_of_isQuasiAffineHom)
 

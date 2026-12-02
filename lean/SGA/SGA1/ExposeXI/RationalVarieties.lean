@@ -274,7 +274,7 @@ end Structure
 
 section Rational
 
-open AlgebraicGeometry.ProjectiveSpace HomogeneousLocalization
+open AlgebraicGeometry.IndexedProjectiveSpace HomogeneousLocalization
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] (sX : X ⟶ Spec (.of k))
 

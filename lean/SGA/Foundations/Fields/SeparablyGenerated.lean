@@ -19,15 +19,15 @@ an algebraically independent family `s` such that `K` is separable algebraic ove
 
 ## Main results
 
-- `Algebra.IsSeparablyGenerated`: the predicate.
+- `Algebra.HasSeparatingTranscendenceBasis`: the predicate.
 - `Algebra.IsSeparable.isReduced_tensorProduct`: if `K / E` is separable algebraic, then
   `F ⊗_E K` is reduced for every field `F` over `E`.
 - `AlgebraicIndependent.isDomain_adjoin_tensorProduct`: for algebraically independent `x`,
   `k(x) ⊗_k L` is a domain for every field `L` over `k`.
-- `Algebra.IsSeparablyGenerated.isReduced_tensorProduct`: a separably generated extension is
-  geometrically reduced: `L ⊗_k K` is reduced for every field extension `L` of `k`.
-- `Algebra.IsSeparablyGenerated.formallySmooth`: separably generated extensions are formally
-  smooth (mathlib).
+- `Algebra.HasSeparatingTranscendenceBasis.isReduced_tensorProduct`: a separably generated extension
+  is geometrically reduced: `L ⊗_k K` is reduced for every field extension `L` of `k`.
+- `Algebra.HasSeparatingTranscendenceBasis.formallySmooth`: separably generated extensions are
+  formally smooth (mathlib).
 - Separably generated extensions in special cases: separable algebraic extensions, all extensions
   in characteristic zero, finitely generated extensions of perfect fields.
 -/
@@ -39,21 +39,24 @@ namespace Algebra
 variable (k K : Type*) [Field k] [Field K] [Algebra k K]
 
 /-- A field extension `K / k` is *separably generated* if it admits a separating transcendence
-basis, that is a transcendence basis `s` such that `K` is separable (algebraic) over `k(s)`. -/
-def IsSeparablyGenerated : Prop :=
+basis, that is a transcendence basis `s` such that `K` is separable (algebraic) over `k(s)`.
+
+The Stacks Project in Lean has the class `Algebra.IsSeparablyGenerated` for this notion (Stacks
+030O); this is the repo's own definition, kept separate until they are compared. -/
+def HasSeparatingTranscendenceBasis : Prop :=
   ∃ s : Set K, IsTranscendenceBasis k ((↑) : s → K) ∧
     Algebra.IsSeparable (IntermediateField.adjoin k s) K
 
 variable {k K}
 
-lemma IsSeparablyGenerated.of_isTranscendenceBasis {ι : Type*} {x : ι → K}
+lemma HasSeparatingTranscendenceBasis.of_isTranscendenceBasis {ι : Type*} {x : ι → K}
     (hx : IsTranscendenceBasis k x)
     [Algebra.IsSeparable (IntermediateField.adjoin k (Set.range x)) K] :
-    IsSeparablyGenerated k K :=
+    HasSeparatingTranscendenceBasis k K :=
   ⟨Set.range x, hx.to_subtype_range, ‹_›⟩
 
 /-- A separably generated extension is formally smooth. -/
-lemma IsSeparablyGenerated.formallySmooth (h : IsSeparablyGenerated k K) :
+lemma HasSeparatingTranscendenceBasis.formallySmooth (h : HasSeparatingTranscendenceBasis k K) :
     FormallySmooth k K := by
   obtain ⟨s, hs, _⟩ := h
   have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ((↑) : s → K))) K := by
@@ -62,8 +65,8 @@ lemma IsSeparablyGenerated.formallySmooth (h : IsSeparablyGenerated k K) :
 
 /-- A separable algebraic extension is separably generated (by the empty transcendence
 basis). -/
-lemma IsSeparablyGenerated.of_isSeparable [Algebra.IsSeparable k K] :
-    IsSeparablyGenerated k K := by
+lemma HasSeparatingTranscendenceBasis.of_isSeparable [Algebra.IsSeparable k K] :
+    HasSeparatingTranscendenceBasis k K := by
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K
   obtain rfl : s = ∅ :=
     Set.isEmpty_coe_sort.mp (hs.isEmpty_iff_isAlgebraic.mpr inferInstance)
@@ -72,7 +75,8 @@ lemma IsSeparablyGenerated.of_isSeparable [Algebra.IsSeparable k K] :
   exact Algebra.isSeparable_tower_top_of_isSeparable k (⊥ : IntermediateField k K) K
 
 /-- In characteristic zero every field extension is separably generated. -/
-lemma IsSeparablyGenerated.of_charZero [CharZero k] : IsSeparablyGenerated k K := by
+lemma HasSeparatingTranscendenceBasis.of_charZero [CharZero k] :
+    HasSeparatingTranscendenceBasis k K := by
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K
   have : Algebra.IsAlgebraic (IntermediateField.adjoin k (Set.range ((↑) : s → K))) K :=
     hs.isAlgebraic_field
@@ -84,14 +88,15 @@ lemma IsSeparablyGenerated.of_charZero [CharZero k] : IsSeparablyGenerated k K :
 
 variable (k K) in
 /-- A finitely generated extension of a perfect field is separably generated (mathlib). -/
-lemma IsSeparablyGenerated.of_perfectField [PerfectField k] [EssFiniteType k K] :
-    IsSeparablyGenerated k K := by
+lemma HasSeparatingTranscendenceBasis.of_perfectField [PerfectField k] [EssFiniteType k K] :
+    HasSeparatingTranscendenceBasis k K := by
   obtain ⟨s, hs, H⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k K
   exact ⟨s, hs, H⟩
 
 /-- A finitely generated separably generated extension has a finite separating transcendence
 basis. -/
-lemma IsSeparablyGenerated.exists_finset [EssFiniteType k K] (h : IsSeparablyGenerated k K) :
+lemma HasSeparatingTranscendenceBasis.exists_finset [EssFiniteType k K]
+    (h : HasSeparatingTranscendenceBasis k K) :
     ∃ s : Finset K, IsTranscendenceBasis k ((↑) : s → K) ∧
       Algebra.IsSeparable (IntermediateField.adjoin k (s : Set K)) K := by
   obtain ⟨s, hs, hsep⟩ := h
@@ -163,14 +168,14 @@ theorem isReduced_tensorProduct_of_isDomain_of_isSeparable {k E K L : Type*} [Fi
   exact isReduced_of_injective (Algebra.TensorProduct.cancelBaseChange k E K K L).symm.toAlgHom
     (Algebra.TensorProduct.cancelBaseChange k E K K L).symm.injective
 
-namespace Algebra.IsSeparablyGenerated
+namespace Algebra.HasSeparatingTranscendenceBasis
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 /-- A separably generated extension `K / k` is geometrically reduced: `K ⊗_k L` is reduced for
 every field extension `L` of `k` (Bourbaki, *Algèbre* V §15, EGA IV 4.6.1). -/
-theorem isReduced_tensorProduct_right (h : IsSeparablyGenerated k K) (L : Type*) [Field L]
-    [Algebra k L] : IsReduced (K ⊗[k] L) := by
+theorem isReduced_tensorProduct_right (h : HasSeparatingTranscendenceBasis k K) (L : Type*)
+    [Field L] [Algebra k L] : IsReduced (K ⊗[k] L) := by
   obtain ⟨s, hs, _⟩ := h
   have : IsDomain (IntermediateField.adjoin k s ⊗[k] L) := by
     have := hs.1.isDomain_adjoin_tensorProduct L
@@ -179,16 +184,17 @@ theorem isReduced_tensorProduct_right (h : IsSeparablyGenerated k K) (L : Type*)
 
 /-- A separably generated extension `K / k` is geometrically reduced: `L ⊗_k K` is reduced for
 every field extension `L` of `k`. -/
-theorem isReduced_tensorProduct (h : IsSeparablyGenerated k K) (L : Type*) [Field L]
+theorem isReduced_tensorProduct (h : HasSeparatingTranscendenceBasis k K) (L : Type*) [Field L]
     [Algebra k L] : IsReduced (L ⊗[k] K) :=
   have := h.isReduced_tensorProduct_right L
   isReduced_of_injective (Algebra.TensorProduct.comm k L K).toAlgHom
     (Algebra.TensorProduct.comm k L K).injective
 
 /-- A separably generated extension is geometrically reduced in the sense of mathlib. -/
-theorem isGeometricallyReduced (h : IsSeparablyGenerated k K) : IsGeometricallyReduced k K :=
+theorem isGeometricallyReduced (h : HasSeparatingTranscendenceBasis k K) :
+    IsGeometricallyReduced k K :=
   (isGeometricallyReduced_field_iff k K).mpr (h.isReduced_tensorProduct _)
 
-end Algebra.IsSeparablyGenerated
+end Algebra.HasSeparatingTranscendenceBasis
 
 end Reduced

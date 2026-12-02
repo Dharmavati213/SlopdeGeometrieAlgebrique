@@ -69,7 +69,7 @@ Stage II:
   with affine intersections and `F` is quasi-coherent;
 * `InvertibleSheaf`: the `𝒪_X`-modules `L^{⊗n}` of a line bundle given by a cocycle, locally free
   of rank one;
-* `CechMonomial`, `ProjectiveSpace`, `ProjectiveSpaceTwist`: the cohomology of `𝒪(d)` on
+* `CechMonomial`, `IndexedProjectiveSpace`, `ProjectiveSpaceTwist`: the cohomology of `𝒪(d)` on
   `ℙʳ_A = Proj A[x₀, …, x_r]` by Čech cochains and Laurent monomials (Stacks Tag 01XT):
   `Γ(ℙʳ_A, 𝒪) = A`, `Γ(ℙʳ_A, 𝒪(n)) = A[x]ₙ`, and `Hᵖ(ℙʳ_A, 𝒪(d)) = 0` except for `p = 0`, and
   `p = r` with `d ≤ -r - 1`.
@@ -146,7 +146,10 @@ Stage III, Grothendieck's existence theorem:
 * `ArtinReesHom`: Artin–Rees for `Hom(M, N)` and `Hom(M, N / Jⁿ N)`;
 * `ExistenceFullyFaithful`: the full faithfulness in Grothendieck's existence theorem
   (EGA III 5.1.4), `AlgebraicGeometry.grothendieckExistence_fullyFaithful`, with
-  `Hom(F|_{X_n}, G|_{X_n}) ≅ Hom(F, G / I^{n+1} G)` (`CohomologyAux.homPullbackThickeningEquiv`).
+  `Hom(F|_{X_n}, G|_{X_n}) ≅ Hom(F, G / I^{n+1} G)` (`CohomologyAux.homPullbackThickeningEquiv`);
+* `GrothendieckExistenceProper`: Grothendieck's existence theorem for proper schemes
+  (EGA III 5.1.4), `AlgebraicGeometry.grothendieckExistenceStatement`; essential surjectivity is
+  Stacks Tag 088F in Axiom Math's Stacks library.
 
 ## Roadmap
 
@@ -157,10 +160,12 @@ Stacks Tag 02OC), `AlgebraicGeometry.ZariskiConnectednessStatement` and
 `AlgebraicGeometry.SteinFactorizationStatement` (EGA III 4.3.1, 4.3.3; Stacks Tag 03H0), proved as
 `AlgebraicGeometry.properFinitenessStatement`, `formalFunctionsStatement`,
 `zariskiConnectednessStatement` and `steinFactorizationStatement`; also the geometric form of
-Zariski's theorem (EGA III 4.3.4), `CohomologyAux.geometricallyConnected_of_isIso_app`, and the
-fully faithful half of `AlgebraicGeometry.GrothendieckExistenceStatement` (EGA III 5.1.4),
-`AlgebraicGeometry.grothendieckExistence_fullyFaithful`. Remaining: the essential surjectivity in
-Grothendieck's existence theorem (Stacks Tag 088C).
+Zariski's theorem (EGA III 4.3.4), `CohomologyAux.geometricallyConnected_of_isIso_app`, and
+`AlgebraicGeometry.GrothendieckExistenceStatement` (EGA III 5.1.4; Stacks Tags 088C, 088F), proved
+as `AlgebraicGeometry.grothendieckExistenceStatement`
+(`SGA.Foundations.Cohomology.GrothendieckExistenceProper`): the fully faithful half is
+`AlgebraicGeometry.grothendieckExistence_fullyFaithful`, and essential surjectivity is taken from
+Axiom Math's Stacks library.
 -/
 
 universe w v u

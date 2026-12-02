@@ -78,7 +78,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem exists_kaehlerSpanLE_of_mem_smoothLocus {F : Scheme.{u}} {K : CommRingCat.{u}}
     (hK : IsField K) (g : F ⟶ Spec K) [LocallyOfFinitePresentation g] {z : F}
     (hz : z ∈ g.smoothLocus) :
-    ∃ m : ℕ, KaehlerSpanLE m (g.stalkMap z).hom ∧ topologicalKrullDimAt F z = m := by
+    ∃ m : ℕ, KaehlerSpanLE m (g.stalkMap z).hom ∧ localTopologicalKrullDim F z = m := by
   obtain ⟨U, hU, V, hV, hVU, hzV, H⟩ := exists_smooth_of_formallySmooth_stalk g z hz
   let := hK.toField
   have hU' : U = ⊤ := by
@@ -162,8 +162,8 @@ theorem exists_kaehlerSpanLE_of_mem_smoothLocus {F : Scheme.{u}} {K : CommRingCa
   · let := hfield.toField
     let := (g.appLE ⊤ (F.basicOpen r) e).hom.toAlgebra
     have : Algebra.IsStandardSmoothOfRelativeDimension m Γ(Spec K, ⊤) Γ(F, F.basicOpen r) := hstd
-    rw [(hV.basicOpen r).topologicalKrullDimAt_eq hzr]
-    exact Algebra.IsStandardSmoothOfRelativeDimension.topologicalKrullDimAt_eq Γ(Spec K, ⊤) m _
+    rw [(hV.basicOpen r).localTopologicalKrullDim_eq hzr]
+    exact Algebra.IsStandardSmoothOfRelativeDimension.localTopologicalKrullDim_eq Γ(Spec K, ⊤) m _
 
 /-- `Ω¹_{S_Q/R} = Ω¹_{S_Q/R_p}`: generators transfer. -/
 lemma exists_span_kaehler_of_localization {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -465,11 +465,11 @@ theorem mem_smoothLocus_of_isEquidimensionalAt {X Y : Scheme.{u}} (f : X ⟶ Y)
     eq_of_specializes_of_mem_irreducibleComponents hZY hτ
   -- `m ≤ d`: the fibre through `x` has dimension `m` at `x`
   have hmd : (m : WithBot ℕ∞) ≤ d := by
-    have h1 : topologicalKrullDimAt ↥(f ⁻¹' {f x} ∩ (U₁ : Set X)) ⟨x, rfl, hxU₁⟩ = m := by
-      rw [topologicalKrullDimAt_inter_of_isOpen U₁.isOpen, ← Scheme.Hom.fiberDimAt_eq]
+    have h1 : localTopologicalKrullDim ↥(f ⁻¹' {f x} ∩ (U₁ : Set X)) ⟨x, rfl, hxU₁⟩ = m := by
+      rw [localTopologicalKrullDim_inter_of_isOpen U₁.isOpen, ← Scheme.Hom.fiberDimAt_eq]
       exact hmdim
     rw [← h1]
-    refine (topologicalKrullDimAt_le_topologicalKrullDim _).trans ?_
+    refine (localTopologicalKrullDim_le_topologicalKrullDim _).trans ?_
     exact topologicalKrullDim_le_of_forall_mem_irreducibleComponents fun C hC ↦ (hdim _ C hC).le
   -- `d ≤ trdeg κ(ζ)`: the component through `ζ` of its fibre has dimension `d`
   have hdtr : (d : WithBot ℕ∞) ≤ ((f.residueFieldTrdeg ζ).toENat : WithBot ℕ∞) := by

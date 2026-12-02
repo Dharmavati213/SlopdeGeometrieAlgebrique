@@ -11,22 +11,22 @@ import SGA.Foundations.Dimension.Smooth
 /-!
 # Dimension of schemes at a point, and dimension of fibres
 
-For a scheme `X` and `x ∈ X`, `topologicalKrullDimAt X x` is the dimension of `X` at `x`
+For a scheme `X` and `x ∈ X`, `localTopologicalKrullDim X x` is the dimension of `X` at `x`
 (EGA 0_IV §14.1). On an affine open `U ∋ x` it is computed in `Spec Γ(X, U)`
-(`AlgebraicGeometry.IsAffineOpen.topologicalKrullDimAt_eq`). For a morphism `f : X ⟶ Y`,
+(`AlgebraicGeometry.IsAffineOpen.localTopologicalKrullDim_eq`). For a morphism `f : X ⟶ Y`,
 `f.fiberDimAt x` is the dimension at `x` of the fibre `f⁻¹(f(x))` (EGA IV §13.1, SGA 1 II.1.5).
 
 Main results:
 
-* `AlgebraicGeometry.IsAffineOpen.topologicalKrullDimAt_eq_height_add_coheight`: if `X` is
+* `AlgebraicGeometry.IsAffineOpen.localTopologicalKrullDim_eq_height_add_coheight`: if `X` is
   locally of finite type over a field `K` and `U` is an affine open with `Γ(X, U)` of finite type
   over `K`, then `dim_x X = ht 𝔭ₓ + dim Γ(X, U)/𝔭ₓ`;
-* `AlgebraicGeometry.topologicalKrullDimAt_eq_ringKrullDim_stalk_add_residueFieldTrdeg`: for `X`
+* `AlgebraicGeometry.localTopologicalKrullDim_eq_ringKrullDim_stalk_add_residueFieldTrdeg`: for `X`
   locally of finite type over a field `k`, `dim_x X = dim 𝒪_{X,x} + trdeg_k κ(x)`, where
   `f.residueFieldTrdeg x` is the transcendence degree of `κ(x)` over `κ(f(x))`;
 * `AlgebraicGeometry.Scheme.Hom.fiberDimAt_eq_ringKrullDim_add_residueFieldTrdeg`: for `f`
   locally of finite type, `dim_x f⁻¹(f(x)) = dim 𝒪_{f⁻¹(f(x)),x} + trdeg_{κ(f(x))} κ(x)`;
-* `AlgebraicGeometry.topologicalKrullDimAt_eq_of_smoothOfRelativeDimension`: a scheme smooth of
+* `AlgebraicGeometry.localTopologicalKrullDim_eq_of_smoothOfRelativeDimension`: a scheme smooth of
   relative dimension `n` over a field has dimension `n` at every point;
 * `AlgebraicGeometry.Scheme.Hom.fiberDimAt_eq_of_smoothOfRelativeDimension`: the fibres of a
   morphism smooth of relative dimension `n` have dimension `n` at every point (SGA 1 II.1.5:
@@ -44,44 +44,44 @@ variable {X Y : Scheme.{u}}
 
 /-- On an affine open `U` containing `x`, the dimension of `X` at `x` is the dimension of
 `Spec Γ(X, U)` at the prime ideal of `x`. -/
-theorem IsAffineOpen.topologicalKrullDimAt_eq {U : X.Opens} (hU : IsAffineOpen U) {x : X}
+theorem IsAffineOpen.localTopologicalKrullDim_eq {U : X.Opens} (hU : IsAffineOpen U) {x : X}
     (hx : x ∈ U) :
-    topologicalKrullDimAt X x = topologicalKrullDimAt (PrimeSpectrum Γ(X, U))
+    localTopologicalKrullDim X x = localTopologicalKrullDim (PrimeSpectrum Γ(X, U))
       (hU.primeIdealOf ⟨x, hx⟩) := by
-  have h := hU.fromSpec.isOpenEmbedding.topologicalKrullDimAt_eq (hU.primeIdealOf ⟨x, hx⟩)
+  have h := hU.fromSpec.isOpenEmbedding.localTopologicalKrullDim_eq (hU.primeIdealOf ⟨x, hx⟩)
   rw [hU.fromSpec_primeIdealOf] at h
   exact h
 
 /-- If `U` is an affine open whose ring of sections is of finite type over a field `K`, then for
 `x ∈ U` with prime ideal `𝔭ₓ`, `dim_x X = ht 𝔭ₓ + dim Γ(X, U)/𝔭ₓ` (EGA IV §5.2). -/
-theorem IsAffineOpen.topologicalKrullDimAt_eq_height_add_coheight (K : Type*) [Field K]
+theorem IsAffineOpen.localTopologicalKrullDim_eq_height_add_coheight (K : Type*) [Field K]
     {U : X.Opens} (hU : IsAffineOpen U) [Algebra K Γ(X, U)] [Algebra.FiniteType K Γ(X, U)]
     {x : X} (hx : x ∈ U) :
-    topologicalKrullDimAt X x = ((height (hU.primeIdealOf ⟨x, hx⟩) +
+    localTopologicalKrullDim X x = ((height (hU.primeIdealOf ⟨x, hx⟩) +
       coheight (hU.primeIdealOf ⟨x, hx⟩) : ℕ∞) : WithBot ℕ∞) := by
-  rw [hU.topologicalKrullDimAt_eq hx, Algebra.FiniteType.topologicalKrullDimAt_eq K]
+  rw [hU.localTopologicalKrullDim_eq hx, Algebra.FiniteType.localTopologicalKrullDim_eq K]
 
 /-- The dimension of `X` at `x` is the height of `𝔭ₓ` plus the transcendence degree of the
 residue field, computed on an affine open whose ring of sections is of finite type over a field
 (EGA IV §5.2). -/
-theorem IsAffineOpen.topologicalKrullDimAt_eq_ringKrullDim_stalk_add_trdeg (K : Type*) [Field K]
+theorem IsAffineOpen.localTopologicalKrullDim_eq_ringKrullDim_stalk_add_trdeg (K : Type*) [Field K]
     {U : X.Opens} (hU : IsAffineOpen U) [Algebra K Γ(X, U)] [Algebra.FiniteType K Γ(X, U)]
     {x : X} (hx : x ∈ U) :
-    topologicalKrullDimAt X x = ringKrullDim (X.presheaf.stalk x) +
+    localTopologicalKrullDim X x = ringKrullDim (X.presheaf.stalk x) +
       (Algebra.trdeg K (hU.primeIdealOf ⟨x, hx⟩).asIdeal.ResidueField).toENat := by
   let := X.presheaf.algebra_section_stalk ⟨x, hx⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hx⟩).asIdeal :=
     hU.isLocalization_stalk ⟨x, hx⟩
-  rw [hU.topologicalKrullDimAt_eq hx,
+  rw [hU.localTopologicalKrullDim_eq hx,
     IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨x, hx⟩).asIdeal
       (X.presheaf.stalk x),
-    Algebra.FiniteType.topologicalKrullDimAt_eq_height_add_trdeg K, WithBot.coe_add]
+    Algebra.FiniteType.localTopologicalKrullDim_eq_height_add_trdeg K, WithBot.coe_add]
 
 /-- A scheme smooth of relative dimension `n` over (the spectrum of) a field has dimension `n`
 at every point. -/
-theorem topologicalKrullDimAt_eq_of_smoothOfRelativeDimension {R : CommRingCat.{u}}
+theorem localTopologicalKrullDim_eq_of_smoothOfRelativeDimension {R : CommRingCat.{u}}
     (hR : IsField R) (f : X ⟶ Spec R) (n : ℕ) [SmoothOfRelativeDimension n f] (x : X) :
-    topologicalKrullDimAt X x = n := by
+    localTopologicalKrullDim X x = n := by
   obtain ⟨U, hU, V, hV, hx, e, hf⟩ :=
     SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := n) (f := f) x
   let := hR.toField
@@ -94,8 +94,8 @@ theorem topologicalKrullDimAt_eq_of_smoothOfRelativeDimension {R : CommRingCat.{
     MulEquiv.isField hR (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.toMulEquiv
   let := hfield.toField
   algebraize [(f.appLE ⊤ V e).hom]
-  rw [hV.topologicalKrullDimAt_eq hx]
-  exact Algebra.IsStandardSmoothOfRelativeDimension.topologicalKrullDimAt_eq Γ(Spec R, ⊤) n _
+  rw [hV.localTopologicalKrullDim_eq hx]
+  exact Algebra.IsStandardSmoothOfRelativeDimension.localTopologicalKrullDim_eq Γ(Spec R, ⊤) n _
 
 namespace Scheme.Hom
 
@@ -247,9 +247,9 @@ theorem Spec.evaluation_top_bijective_of_isField {R : CommRingCat.{u}} (hR : IsF
 scheme `X` locally of finite type over a field `k` (the spectrum of `R`) and `x ∈ X`, the
 dimension of `X` at `x` is the dimension of the local ring `𝒪_{X,x}` plus the transcendence
 degree of `κ(x)` over `k`. -/
-theorem topologicalKrullDimAt_eq_ringKrullDim_stalk_add_residueFieldTrdeg {R : CommRingCat.{u}}
+theorem localTopologicalKrullDim_eq_ringKrullDim_stalk_add_residueFieldTrdeg {R : CommRingCat.{u}}
     (hR : IsField R) (f : X ⟶ Spec R) [LocallyOfFiniteType f] (x : X) :
-    topologicalKrullDimAt X x =
+    localTopologicalKrullDim X x =
       ringKrullDim (X.presheaf.stalk x) + (f.residueFieldTrdeg x).toENat := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -262,7 +262,7 @@ theorem topologicalKrullDimAt_eq_ringKrullDim_stalk_add_residueFieldTrdeg {R : C
   let := hΓ.toField
   let := (f.appLE ⊤ V e).hom.toAlgebra
   have : Algebra.FiniteType Γ(Spec R, ⊤) Γ(X, V) := hft
-  rw [hV.topologicalKrullDimAt_eq_ringKrullDim_stalk_add_trdeg Γ(Spec R, ⊤) hxV,
+  rw [hV.localTopologicalKrullDim_eq_ringKrullDim_stalk_add_trdeg Γ(Spec R, ⊤) hxV,
     hV.trdeg_residueField_primeIdealOf_eq f e hxV,
     Scheme.Hom.trdeg_eq_residueFieldTrdeg f (e hxV)
       (Spec.evaluation_top_bijective_of_isField hR (f x))]
@@ -272,12 +272,12 @@ namespace Scheme.Hom
 /-- The dimension at `x` of the fibre of `f` through `x`, i.e. of `f⁻¹(f(x))` at `x`
 (EGA IV §13.1). -/
 noncomputable def fiberDimAt (f : X ⟶ Y) (x : X) : WithBot ℕ∞ :=
-  topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x)
+  localTopologicalKrullDim (f.fiber (f x)) (f.asFiber x)
 
 /-- The fibre dimension is the dimension at `x` of the subspace `f⁻¹(f(x))`. -/
 theorem fiberDimAt_eq (f : X ⟶ Y) (x : X) :
-    f.fiberDimAt x = topologicalKrullDimAt (f ⁻¹' {f x}) ⟨x, rfl⟩ := by
-  rw [fiberDimAt, ← (f.fiberHomeo (f x)).topologicalKrullDimAt_eq]
+    f.fiberDimAt x = localTopologicalKrullDim (f ⁻¹' {f x}) ⟨x, rfl⟩ := by
+  rw [fiberDimAt, ← (f.fiberHomeo (f x)).localTopologicalKrullDim_eq]
   congr 1
   exact (f.fiberHomeo (f x)).apply_symm_apply _
 
@@ -289,7 +289,7 @@ instance smoothOfRelativeDimension_fiberToSpecResidueField (f : X ⟶ Y) (n : �
   MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension n) _ _ inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
-instance locallyOfFiniteType_fiberToSpecResidueField (f : X ⟶ Y) [LocallyOfFiniteType f]
+instance locallyOfFiniteType_fiberToSpecResidueField' (f : X ⟶ Y) [LocallyOfFiniteType f]
     (y : Y) : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
   MorphismProperty.pullback_snd _ _ inferInstance
 
@@ -298,7 +298,7 @@ instance locallyOfFiniteType_fiberToSpecResidueField (f : X ⟶ Y) [LocallyOfFin
 theorem fiberDimAt_eq_ringKrullDim_add_residueFieldTrdeg (f : X ⟶ Y) [LocallyOfFiniteType f]
     (x : X) : f.fiberDimAt x = ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) +
       (f.residueFieldTrdeg x).toENat := by
-  rw [fiberDimAt, topologicalKrullDimAt_eq_ringKrullDim_stalk_add_residueFieldTrdeg
+  rw [fiberDimAt, localTopologicalKrullDim_eq_ringKrullDim_stalk_add_residueFieldTrdeg
     (Field.toIsField _) (f.fiberToSpecResidueField (f x)),
     residueFieldTrdeg_fiberToSpecResidueField]
 
@@ -306,25 +306,25 @@ theorem fiberDimAt_eq_ringKrullDim_add_residueFieldTrdeg (f : X ⟶ Y) [LocallyO
 `n` at every point. -/
 theorem fiberDimAt_eq_of_smoothOfRelativeDimension (f : X ⟶ Y) (n : ℕ)
     [SmoothOfRelativeDimension n f] (x : X) : f.fiberDimAt x = n :=
-  topologicalKrullDimAt_eq_of_smoothOfRelativeDimension (Field.toIsField _)
+  localTopologicalKrullDim_eq_of_smoothOfRelativeDimension (Field.toIsField _)
     (f.fiberToSpecResidueField (f x)) n _
 
 /-- The fibres `f⁻¹(y)` of a morphism smooth of relative dimension `n`, as subspaces of `X`,
 have dimension `n` at each of their points. -/
-theorem topologicalKrullDimAt_preimage_singleton_of_smoothOfRelativeDimension (f : X ⟶ Y)
+theorem localTopologicalKrullDim_preimage_singleton_of_smoothOfRelativeDimension (f : X ⟶ Y)
     (n : ℕ) [SmoothOfRelativeDimension n f] {y : Y} (z : f ⁻¹' {y}) :
-    topologicalKrullDimAt (f ⁻¹' {y}) z = n := by
+    localTopologicalKrullDim (f ⁻¹' {y}) z = n := by
   obtain ⟨x, hx⟩ := z
   obtain rfl : f x = y := hx
   rw [← fiberDimAt_eq_of_smoothOfRelativeDimension f n x, fiberDimAt_eq]
 
 /-- If `f` is smooth of relative dimension `n` and `U ⊆ X` is open, then `f⁻¹(y) ∩ U` has
 dimension `n` at each of its points. -/
-theorem topologicalKrullDimAt_preimage_singleton_inter_of_smoothOfRelativeDimension
+theorem localTopologicalKrullDim_preimage_singleton_inter_of_smoothOfRelativeDimension
     (f : X ⟶ Y) (n : ℕ) [SmoothOfRelativeDimension n f] {y : Y} {U : Set X} (hU : IsOpen U)
-    (z : ↥(f ⁻¹' {y} ∩ U)) : topologicalKrullDimAt ↥(f ⁻¹' {y} ∩ U) z = n := by
-  rw [topologicalKrullDimAt_inter_of_isOpen hU,
-    topologicalKrullDimAt_preimage_singleton_of_smoothOfRelativeDimension f n]
+    (z : ↥(f ⁻¹' {y} ∩ U)) : localTopologicalKrullDim ↥(f ⁻¹' {y} ∩ U) z = n := by
+  rw [localTopologicalKrullDim_inter_of_isOpen hU,
+    localTopologicalKrullDim_preimage_singleton_of_smoothOfRelativeDimension f n]
 
 /-- If `f` is smooth of relative dimension `n` and `U ⊆ X` is open with `f⁻¹(y) ∩ U` noetherian
 (e.g. `U` affine and `Y` locally noetherian), then every irreducible component of `f⁻¹(y) ∩ U`
@@ -334,7 +334,7 @@ theorem topologicalKrullDim_eq_of_mem_irreducibleComponents_preimage_singleton_i
     [NoetherianSpace ↥(f ⁻¹' {y} ∩ U)] {C : Set ↥(f ⁻¹' {y} ∩ U)}
     (hC : C ∈ irreducibleComponents ↥(f ⁻¹' {y} ∩ U)) : topologicalKrullDim C = n :=
   topologicalKrullDim_eq_of_mem_irreducibleComponents
-    (topologicalKrullDimAt_preimage_singleton_inter_of_smoothOfRelativeDimension f n hU) hC
+    (localTopologicalKrullDim_preimage_singleton_inter_of_smoothOfRelativeDimension f n hU) hC
 
 /-- **SGA 1 II.1.5**, local ring form: if `f` is smooth of relative dimension `n`, then
 `dim 𝒪_{f⁻¹(f(x)), x} + trdeg_{κ(f(x))} κ(x) = n`; in particular the local ring of a point
@@ -358,6 +358,6 @@ theorem topologicalKrullDim_eq_of_mem_irreducibleComponents_of_smoothOfRelativeD
     [SmoothOfRelativeDimension n f] [NoetherianSpace X] {C : Set X}
     (hC : C ∈ irreducibleComponents X) : topologicalKrullDim C = n :=
   topologicalKrullDim_eq_of_mem_irreducibleComponents
-    (topologicalKrullDimAt_eq_of_smoothOfRelativeDimension hR f n) hC
+    (localTopologicalKrullDim_eq_of_smoothOfRelativeDimension hR f n) hC
 
 end AlgebraicGeometry

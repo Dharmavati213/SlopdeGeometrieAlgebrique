@@ -11,7 +11,7 @@ import SGA.Foundations.QuasiCoherent.Pullback
 # Cokernels of quasi-coherent modules
 
 The cokernel of a morphism of quasi-coherent modules is quasi-coherent
-(`Scheme.Modules.isQuasicoherent_cokernel`; EGA I, 2.2.2 (iii); [Stacks, Tag 01LA]). On an affine
+(`Scheme.Modules.isQuasicoherent_cokernel'`; EGA I, 2.2.2 (iii); [Stacks, Tag 01LA]). On an affine
 scheme this holds because `M ↦ M^~` is a left adjoint, and in general because the inverse image
 along an open immersion is a left adjoint too.
 
@@ -43,7 +43,7 @@ lemma isQuasicoherent_cokernel_Spec {R : CommRingCat.{u}} {E F : (Spec R).Module
 set_option backward.isDefEq.respectTransparency.types false in
 /-- Cokernels of morphisms of quasi-coherent modules are quasi-coherent. -/
 @[stacks 01LA]
-theorem isQuasicoherent_cokernel {X : Scheme.{u}} {E F : X.Modules} [E.IsQuasicoherent]
+theorem isQuasicoherent_cokernel' {X : Scheme.{u}} {E F : X.Modules} [E.IsQuasicoherent]
     [F.IsQuasicoherent] (φ : E ⟶ F) : (cokernel φ).IsQuasicoherent := by
   have hk : ∀ V : X.affineOpens,
       IsOpenImmersion ((fun V : X.affineOpens ↦ V.2.fromSpec) V) :=

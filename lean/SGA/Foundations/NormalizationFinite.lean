@@ -29,11 +29,11 @@ over an affine open `U`, it is `Spec` of the integral closure of `Γ(X, U)` in `
   finite surjective morphism from a normal integral scheme of no larger dimension.
 
 We also record that an integral scheme locally of finite type over a field has the same dimension
-at all its points (`topologicalKrullDimAt_eq_of_isIntegral`, from
-`Algebra.FiniteType.topologicalKrullDimAt_eq_ringKrullDim`), hence that its nonempty open
+at all its points (`localTopologicalKrullDim_eq_of_isIntegral`, from
+`Algebra.FiniteType.localTopologicalKrullDim_eq_ringKrullDim`), hence that its nonempty open
 subsets have its dimension (`topologicalKrullDim_opens_eq_of_isIntegral`) and that a modification
 (an isomorphism over a nonempty open, like the cover in Chow's lemma) does not change it
-(`topologicalKrullDim_eq_of_isIso_morphismRestrict`).
+(`topologicalKrullDim_eq_of_isIso_morphismRestrict'`).
 
 ## References
 
@@ -229,9 +229,9 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 include f in
 /-- On a nonempty affine open `U` of an integral scheme locally of finite type over a field, the
 dimension of `X` at every point of `U` is `dim Γ(X, U)`. -/
-private lemma topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen {U : X.Opens}
+private lemma localTopologicalKrullDim_eq_ringKrullDim_of_isAffineOpen {U : X.Opens}
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
-    topologicalKrullDimAt X x = ringKrullDim Γ(X, U) := by
+    localTopologicalKrullDim X x = ringKrullDim Γ(X, U) := by
   have : Nonempty U := ⟨⟨x, hx⟩⟩
   let ψ : CommRingCat.of k ⟶ Γ(X, U) := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top
   have hft : ψ.hom.FiniteType :=
@@ -239,22 +239,23 @@ private lemma topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen {U : X.Opens
       (f.finiteType_appLE (isAffineOpen_top _) hU le_top)
   let := ψ.hom.toAlgebra
   have : Algebra.FiniteType k Γ(X, U) := hft
-  rw [hU.topologicalKrullDimAt_eq hx, Algebra.FiniteType.topologicalKrullDimAt_eq_ringKrullDim k]
+  rw [hU.localTopologicalKrullDim_eq hx,
+    Algebra.FiniteType.localTopologicalKrullDim_eq_ringKrullDim k]
 
 include f in
 /-- An integral scheme locally of finite type over a field has the same dimension at all its
 points. -/
-theorem topologicalKrullDimAt_eq_of_isIntegral (x y : X) :
-    topologicalKrullDimAt X x = topologicalKrullDimAt X y := by
+theorem localTopologicalKrullDim_eq_of_isIntegral (x y : X) :
+    localTopologicalKrullDim X x = localTopologicalKrullDim X y := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hyV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   obtain ⟨z, hzU, hzV⟩ := nonempty_preirreducible_inter U.2 V.2 ⟨x, hxU⟩ ⟨y, hyV⟩
-  rw [topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen f hU hxU,
-    ← topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen f hU hzU,
-    topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen f hV hzV,
-    topologicalKrullDimAt_eq_ringKrullDim_of_isAffineOpen f hV hyV]
+  rw [localTopologicalKrullDim_eq_ringKrullDim_of_isAffineOpen f hU hxU,
+    ← localTopologicalKrullDim_eq_ringKrullDim_of_isAffineOpen f hU hzU,
+    localTopologicalKrullDim_eq_ringKrullDim_of_isAffineOpen f hV hzV,
+    localTopologicalKrullDim_eq_ringKrullDim_of_isAffineOpen f hV hyV]
 
 include f in
 /-- A nonempty open subset of an integral scheme locally of finite type over a field has the
@@ -263,17 +264,17 @@ theorem topologicalKrullDim_opens_eq_of_isIntegral (U : X.Opens) (hU : (U : Set 
     topologicalKrullDim U = topologicalKrullDim X := by
   refine le_antisymm (topologicalKrullDim_subspace_le _ _) ?_
   obtain ⟨z, hz⟩ := hU
-  rw [topologicalKrullDim_eq_iSup_topologicalKrullDimAt (X := X)]
+  rw [topologicalKrullDim_eq_iSup_localTopologicalKrullDim (X := X)]
   refine iSup_le fun x ↦ ?_
-  rw [topologicalKrullDimAt_eq_of_isIntegral f x z,
-    ← U.isOpen.topologicalKrullDimAt_eq ⟨z, hz⟩]
-  exact topologicalKrullDimAt_le_topologicalKrullDim _
+  rw [localTopologicalKrullDim_eq_of_isIntegral f x z,
+    ← U.isOpen.localTopologicalKrullDim_eq ⟨z, hz⟩]
+  exact localTopologicalKrullDim_le_topologicalKrullDim _
 
 include f in
 /-- A morphism `π : X' ⟶ X` of integral schemes locally of finite type over a field which is an
 isomorphism over a nonempty open subset of `X` (a modification, e.g. the cover in Chow's lemma)
 does not change the dimension. -/
-theorem topologicalKrullDim_eq_of_isIso_morphismRestrict {X' : Scheme.{u}} [IsIntegral X']
+theorem topologicalKrullDim_eq_of_isIso_morphismRestrict' {X' : Scheme.{u}} [IsIntegral X']
     (f' : X' ⟶ Spec (.of k)) [LocallyOfFiniteType f'] (π : X' ⟶ X) {U : X.Opens}
     (hU : (U : Set X).Nonempty) [IsIso (π ∣_ U)] :
     topologicalKrullDim X' = topologicalKrullDim X := by

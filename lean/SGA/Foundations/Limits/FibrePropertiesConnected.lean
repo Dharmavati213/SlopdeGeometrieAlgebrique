@@ -124,9 +124,9 @@ theorem Scheme.exists_isOpen_forall_not_geometricallyConnected {A : CommRingCat.
       qZ p₀ (c.π.app j₀) :=
     IsPullback.of_right (by rw [pullback.lift_fst]; exact hZ') (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback f b₀)
-  let D := Scheme.baseChangeDiagram E p₀
-  let cD := Scheme.baseChangeCone (c := c) h₀
-  have hcD : IsLimit cD := Scheme.isLimitBaseChangeCone (c := c) hc h₀
+  let D := Scheme.baseChangeDiagramOver E p₀
+  let cD := Scheme.baseChangeConeOver (c := c) h₀
+  have hcD : IsLimit cD := Scheme.isLimitBaseChangeConeOver (c := c) hc h₀
   have (k : Over j₀) : CompactSpace (D.obj k) := Scheme.compactSpace_baseChangeDiagram p₀ k
   have (k : Over j₀) : QuasiSeparatedSpace (D.obj k) :=
     Scheme.quasiSeparatedSpace_baseChangeDiagram p₀ k
@@ -193,7 +193,7 @@ theorem Scheme.exists_isOpen_forall_not_geometricallyConnected {A : CommRingCat.
   let π₃ : Z ⟶ D.obj i₃ := cD.π.app i₃
   let π₄ : Z ⟶ D.obj i₄ := cD.π.app i₄
   have hπ₄ : π₄ ≫ q₄ = qZ ≫ c.π.app i₄.left := by
-    simp only [π₄, cD, q₄, Scheme.baseChangeCone_π_app]
+    simp only [π₄, cD, q₄, Scheme.baseChangeConeOver_π_app]
     exact pullback.lift_snd _ _ _
   have hw : π₄ ≫ D.map k.hom = π₃ := cD.w k.hom
   have hU₃' : π₃ ⁻¹' U₃ = U := hU₃

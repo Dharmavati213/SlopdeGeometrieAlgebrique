@@ -184,12 +184,12 @@ variable {U X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- `Ω_{X/Y}|_U` is the sheaf of differentials of `j ≫ f : U ⟶ Y` for an open immersion
 `j : U ⟶ X` (Stacks Project, Tag 01UR). -/
 def relativeDifferentialsRestrictIso (j : U ⟶ X) [IsOpenImmersion j] :
-    f.relativeDifferentials.restrict j ≅ (j ≫ f).relativeDifferentials :=
+    f.kaehlerDifferentials.restrict j ≅ (j ≫ f).kaehlerDifferentials :=
   (f.isUniversal.restrict j).iso (j ≫ f).isUniversal
 
 /-- `Ω_{X/V} ≅ Ω_{X/Y}` for `g : X ⟶ V` and an open immersion `j : V ⟶ Y`. -/
 def relativeDifferentialsCompIso {V : Scheme.{u}} (g : X ⟶ V) (j : V ⟶ Y) [IsOpenImmersion j] :
-    (g ≫ j).relativeDifferentials ≅ g.relativeDifferentials :=
+    (g ≫ j).kaehlerDifferentials ≅ g.kaehlerDifferentials :=
   (g ≫ j).isUniversal.ofRestrictScalars.iso g.isUniversal
 
 end AlgebraicGeometry.Scheme.Hom

@@ -23,11 +23,12 @@ As a consequence, H-projective and H-quasi-projective morphisms are stable under
   `Scheme.LineBundle.tensor` from `SGA.Foundations.Ample`), with `nonvanishingLocus_tmul`.
 - `AlgebraicGeometry.Proj.ι_comp_eq`: a morphism to `Proj A`, restricted to an open subset mapping
   to `D₊(t)`, is given by the ring homomorphism `A_(t) → Γ(D₊(t)) → Γ(V)`.
-- `AlgebraicGeometry.ProjectiveSpace.segreInt`, `ProjectiveSpace.isClosedImmersion_segreInt`:
-  the Segre embedding over `ℤ`.
-- `AlgebraicGeometry.ProjectiveSpace.segre`: the Segre embedding
+- `AlgebraicGeometry.IndexedProjectiveSpace.segreInt`,
+  `IndexedProjectiveSpace.isClosedImmersion_segreInt`: the Segre embedding over `ℤ`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.segre`: the Segre embedding
   `ℙ(σ; ℙ(τ; S)) = ℙ(σ; S) ×_S ℙ(τ; S) ⟶ ℙ(σ × τ; S)` over `S`, a closed immersion over `S`.
-- `AlgebraicGeometry.IsHProjective.comp`, `IsHQuasiProjective.comp`: stability under composition.
+- `AlgebraicGeometry.IsHProjective.comp`, `IsHQuasiProjectiveMorphism.comp`: stability under
+  composition.
 -/
 
 universe u
@@ -136,7 +137,7 @@ lemma awayToSection_mk {t : A} {d : ℕ} (ht : t ∈ 𝒜 d) (n : ℕ) (a : A) (
 
 end Proj
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 open Scheme.LineBundle
 
@@ -458,9 +459,9 @@ instance isClosedImmersion_segre : IsClosedImmersion (segre (σ := σ) (τ := τ
 
 end relative
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 variable (S : Scheme.{u})
 
@@ -481,7 +482,7 @@ instance {σ : Type u} [Unique σ] : IsIso (ℙ(σ; S) ↘ S) := by
     infer_instance
   exact IsIso.of_isIso_comp_left (basicOpen S (default : σ)).ι (ℙ(σ; S) ↘ S)
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 namespace IsHProjective
 
@@ -498,12 +499,12 @@ instance comp (f : X ⟶ Y) (g : Y ⟶ S) [hf : IsHProjective f] [hg : IsHProjec
     IsHProjective (f ≫ g) := by
   obtain ⟨σ, _, i, _, rfl⟩ := hf
   obtain ⟨τ, _, j, _, rfl⟩ := hg
-  have : IsClosedImmersion (ProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
-    MorphismProperty.of_isPullback (ProjectiveSpace.isPullback_map j).flip ‹_›
-  refine ⟨σ × τ, inferInstance, i ≫ ProjectiveSpace.map _ j ≫ ProjectiveSpace.segre S,
+  have : IsClosedImmersion (IndexedProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
+    MorphismProperty.of_isPullback (IndexedProjectiveSpace.isPullback_map j).flip ‹_›
+  refine ⟨σ × τ, inferInstance, i ≫ IndexedProjectiveSpace.map _ j ≫ IndexedProjectiveSpace.segre S,
     inferInstance, ?_⟩
-  rw [Category.assoc, Category.assoc, ProjectiveSpace.segre_over, ProjectiveSpace.map_over_assoc,
-    Category.assoc]
+  rw [Category.assoc, Category.assoc, IndexedProjectiveSpace.segre_over,
+    IndexedProjectiveSpace.map_over_assoc, Category.assoc]
 
 instance : MorphismProperty.IsStableUnderComposition @IsHProjective where
   comp_mem f g hf hg := @comp _ _ _ f g hf hg
@@ -517,24 +518,25 @@ instance pullback_fst_comp (f : X ⟶ S) (g : Y ⟶ S) [IsHProjective f] [IsHPro
 
 end IsHProjective
 
-namespace IsHQuasiProjective
+namespace IsHQuasiProjectiveMorphism
 
 variable {X Y S : Scheme.{u}}
 
 /-- A composition of H-quasi-projective morphisms is H-quasi-projective. -/
-instance comp (f : X ⟶ Y) (g : Y ⟶ S) [hf : IsHQuasiProjective f] [hg : IsHQuasiProjective g] :
-    IsHQuasiProjective (f ≫ g) := by
+instance comp (f : X ⟶ Y) (g : Y ⟶ S) [hf : IsHQuasiProjectiveMorphism f]
+    [hg : IsHQuasiProjectiveMorphism g] :
+    IsHQuasiProjectiveMorphism (f ≫ g) := by
   obtain ⟨σ, _, i, _, _, rfl⟩ := hf
   obtain ⟨τ, _, j, _, _, rfl⟩ := hg
-  have : IsImmersion (ProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
-    MorphismProperty.of_isPullback (ProjectiveSpace.isPullback_map j).flip ‹_›
-  have : QuasiCompact (ProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
-    MorphismProperty.of_isPullback (ProjectiveSpace.isPullback_map j).flip ‹_›
-  refine ⟨σ × τ, inferInstance, i ≫ ProjectiveSpace.map _ j ≫ ProjectiveSpace.segre S,
+  have : IsImmersion (IndexedProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
+    MorphismProperty.of_isPullback (IndexedProjectiveSpace.isPullback_map j).flip ‹_›
+  have : QuasiCompact (IndexedProjectiveSpace.map (σ := σ) (ℙ(τ; S)) j) :=
+    MorphismProperty.of_isPullback (IndexedProjectiveSpace.isPullback_map j).flip ‹_›
+  refine ⟨σ × τ, inferInstance, i ≫ IndexedProjectiveSpace.map _ j ≫ IndexedProjectiveSpace.segre S,
     inferInstance, inferInstance, ?_⟩
-  rw [Category.assoc, Category.assoc, ProjectiveSpace.segre_over, ProjectiveSpace.map_over_assoc,
-    Category.assoc]
+  rw [Category.assoc, Category.assoc, IndexedProjectiveSpace.segre_over,
+    IndexedProjectiveSpace.map_over_assoc, Category.assoc]
 
-end IsHQuasiProjective
+end IsHQuasiProjectiveMorphism
 
 end AlgebraicGeometry

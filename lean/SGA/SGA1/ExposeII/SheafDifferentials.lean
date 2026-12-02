@@ -166,12 +166,12 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- `f^* Ω_{Y/S} ⟶ Ω_{X/S}` on inverse images of sections: `f^* ω ↦ f^♯ ω`. -/
 lemma pullbackRelativeDifferentialsMap_app_pullbackApp (V : Y.Opens)
-    (m : Γ(g.relativeDifferentials, V)) :
+    (m : Γ(g.kaehlerDifferentials, V)) :
     (f.pullbackRelativeDifferentialsMap g).app (f ⁻¹ᵁ V)
-        (pullbackApp f g.relativeDifferentials V m) =
+        (pullbackApp f g.kaehlerDifferentials V m) =
       (f.relativeDifferentialsToPushforward g).app V m := by
-  have h := (pullbackPushforwardAdjunction f).homEquiv_unit (X := g.relativeDifferentials)
-    (Y := (f ≫ g).relativeDifferentials) (f.pullbackRelativeDifferentialsMap g)
+  have h := (pullbackPushforwardAdjunction f).homEquiv_unit (X := g.kaehlerDifferentials)
+    (Y := (f ≫ g).kaehlerDifferentials) (f.pullbackRelativeDifferentialsMap g)
   rw [Scheme.Hom.pullbackRelativeDifferentialsMap, Equiv.apply_symm_apply] at h
   rw [h]
   rfl
@@ -210,7 +210,7 @@ theorem exists_linearEquiv_pullbackRelativeDifferentialsMap_app :
     letI := (f.appLE V U eU).hom.toAlgebra
     letI := ((f ≫ g).appLE W U (le_preimage_comp f g eU eV)).hom.toAlgebra
     ∃ (_ : IsScalarTower Γ(S, W) Γ(Y, V) Γ(X, U))
-      (E : Γ((pullback f).obj g.relativeDifferentials, U) ≃ₗ[Γ(X, U)]
+      (E : Γ((pullback f).obj g.kaehlerDifferentials, U) ≃ₗ[Γ(X, U)]
         Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄Γ(S, W)]),
       ∀ t, (f ≫ g).relativeDifferentialsAppEquiv hU hW (le_preimage_comp f g eU eV)
           ((f.pullbackRelativeDifferentialsMap g).app U t) =
@@ -222,38 +222,38 @@ theorem exists_linearEquiv_pullbackRelativeDifferentialsMap_app :
     rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra,
       ← appLE_comp_appLE_eq f g eU eV, CommRingCat.hom_comp])
   refine ⟨hST, ?_⟩
-  let eV' : Γ(g.relativeDifferentials, V) ≃ₗ[Γ(Y, V)] Ω[Γ(Y, V)⁄Γ(S, W)] :=
+  let eV' : Γ(g.kaehlerDifferentials, V) ≃ₗ[Γ(Y, V)] Ω[Γ(Y, V)⁄Γ(S, W)] :=
     g.relativeDifferentialsAppEquiv hV hW eV
   have heV (b : Γ(Y, V)) : eV' (g.universalDerivation.app V b) = D _ _ b :=
     g.relativeDifferentialsAppEquiv_universalDerivation hV hW eV b
-  let eU' : Γ((f ≫ g).relativeDifferentials, U) ≃ₗ[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] :=
+  let eU' : Γ((f ≫ g).kaehlerDifferentials, U) ≃ₗ[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] :=
     (f ≫ g).relativeDifferentialsAppEquiv hU hW (le_preimage_comp f g eU eV)
   have heU (c : Γ(X, U)) : eU' ((f ≫ g).universalDerivation.app U c) = D _ _ c :=
     (f ≫ g).relativeDifferentialsAppEquiv_universalDerivation hU hW _ c
-  set F4 := pullbackAppTopFromSpecEquiv hV g.relativeDifferentials
-  let G : ((pullback hV.fromSpec).obj g.relativeDifferentials).ΓSpec ≃ₗ[Γ(Y, V)]
+  set F4 := pullbackAppTopFromSpecEquiv hV g.kaehlerDifferentials
+  let G : ((pullback hV.fromSpec).obj g.kaehlerDifferentials).ΓSpec ≃ₗ[Γ(Y, V)]
       Ω[Γ(Y, V)⁄Γ(S, W)] := F4.symm.trans eV'
-  let E₀ := pullbackSectionsAddEquiv f g.relativeDifferentials hU hV eU
-  let Θ : Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.relativeDifferentials).ΓSpec ≃+
+  let E₀ := pullbackSectionsAddEquiv f g.kaehlerDifferentials hU hV eU
+  let Θ : Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.kaehlerDifferentials).ΓSpec ≃+
       Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄Γ(S, W)] := (LinearEquiv.lTensor Γ(X, U) G).toAddEquiv
   have hΘ (c : Γ(X, U))
-      (y : Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.relativeDifferentials).ΓSpec) :
+      (y : Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.kaehlerDifferentials).ΓSpec) :
       Θ (c • y) = c • Θ y := by
     induction y using TensorProduct.induction_on with
     | zero => simp only [smul_zero, map_zero]
     | tmul c' n => simp [Θ, TensorProduct.smul_tmul']
     | add y z hy hz => simp only [smul_add, map_add, hy, hz]
-  let E : Γ((pullback f).obj g.relativeDifferentials, U) ≃ₗ[Γ(X, U)]
+  let E : Γ((pullback f).obj g.kaehlerDifferentials, U) ≃ₗ[Γ(X, U)]
       Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄Γ(S, W)] :=
     { E₀.trans Θ with
       map_smul' c t := by
         change Θ (E₀ (c • t)) = c • Θ (E₀ t)
         rw [show E₀ (c • t) = c • E₀ t from
-          pullbackSectionsAddEquiv_smul f g.relativeDifferentials hU hV eU c t]
+          pullbackSectionsAddEquiv_smul f g.kaehlerDifferentials hU hV eU c t]
         exact hΘ c (E₀ t) }
   refine ⟨E, ?_⟩
-  have hstar : ∀ m : Γ(g.relativeDifferentials, V),
-      eU' ((f ≫ g).relativeDifferentials.presheaf.map (homOfLE eU).op
+  have hstar : ∀ m : Γ(g.kaehlerDifferentials, V),
+      eU' ((f ≫ g).kaehlerDifferentials.presheaf.map (homOfLE eU).op
         ((f.relativeDifferentialsToPushforward g).app V m)) =
       map Γ(S, W) Γ(S, W) Γ(Y, V) Γ(X, U) (eV' m) := by
     intro m
@@ -301,14 +301,14 @@ theorem exists_linearEquiv_pullbackRelativeDifferentialsMap_app :
     simp only [map_add, hy, hz]
   | tmul c n =>
     obtain ⟨m, rfl⟩ := F4.surjective n
-    have hkey := pullbackSectionsAddEquiv_smul_pullbackApp f g.relativeDifferentials hU hV eU c m
+    have hkey := pullbackSectionsAddEquiv_smul_pullbackApp f g.kaehlerDifferentials hU hV eU c m
     let c' : Γ(X, U) := c
-    have h1 : E₀.symm (c ⊗ₜ F4 m) = c' • ((pullback f).obj g.relativeDifferentials).presheaf.map
-        (homOfLE eU).op (pullbackApp f g.relativeDifferentials V m) := by
+    have h1 : E₀.symm (c ⊗ₜ F4 m) = c' • ((pullback f).obj g.kaehlerDifferentials).presheaf.map
+        (homOfLE eU).op (pullbackApp f g.kaehlerDifferentials V m) := by
       refine E₀.symm_apply_eq.mpr ?_
       erw [hkey]
       have e : (c' • ((1 : Γ(X, U)) ⊗ₜ[Γ(Y, V)] (F4 m)) :
-          Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.relativeDifferentials).ΓSpec) =
+          Γ(X, U) ⊗[Γ(Y, V)] ((pullback hV.fromSpec).obj g.kaehlerDifferentials).ΓSpec) =
           c' ⊗ₜ F4 m := by
         rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       exact e.symm
@@ -379,8 +379,8 @@ smooth, then `Γ(U, f^* Ω_{Y/S}) → Γ(U, Ω_{X/S})` has a `Γ(X, U)`-linear r
 the inclusion of a direct factor. -/
 theorem exists_retraction_app_pullbackRelativeDifferentialsMap
     (h : (f.appLE V U eU).hom.FormallySmooth) :
-    ∃ r : Γ((f ≫ g).relativeDifferentials, U) →ₗ[Γ(X, U)]
-        Γ((pullback f).obj g.relativeDifferentials, U),
+    ∃ r : Γ((f ≫ g).kaehlerDifferentials, U) →ₗ[Γ(X, U)]
+        Γ((pullback f).obj g.kaehlerDifferentials, U),
       ∀ t, r ((f.pullbackRelativeDifferentialsMap g).app U t) = t := by
   let := (g.appLE W V eV).hom.toAlgebra
   let := (f.appLE V U eU).hom.toAlgebra
@@ -388,7 +388,7 @@ theorem exists_retraction_app_pullbackRelativeDifferentialsMap
   obtain ⟨_, E, hE⟩ := exists_linearEquiv_pullbackRelativeDifferentialsMap_app f g hU hV hW eU eV
   have : Algebra.FormallySmooth Γ(Y, V) Γ(X, U) := h
   obtain ⟨l, hl⟩ := exists_retraction_mapBaseChange Γ(S, W) Γ(Y, V) Γ(X, U)
-  let eU' : Γ((f ≫ g).relativeDifferentials, U) ≃ₗ[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] :=
+  let eU' : Γ((f ≫ g).kaehlerDifferentials, U) ≃ₗ[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] :=
     (f ≫ g).relativeDifferentialsAppEquiv hU hW (le_preimage_comp f g eU eV)
   refine ⟨E.symm.toLinearMap ∘ₗ l ∘ₗ eU'.toLinearMap, fun t ↦ ?_⟩
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
@@ -483,7 +483,7 @@ theorem shortExact_relativeDifferentialsShortComplex_of_smooth [Smooth f] :
 `Ω_{X/Y}` is locally free; so its image is locally a direct factor (on affine opens this is
 `exists_retraction_app_pullbackRelativeDifferentialsMap`). -/
 theorem mono_pullbackRelativeDifferentialsMap_and_isLocallyFree_of_smooth [Smooth f] :
-    Mono (f.pullbackRelativeDifferentialsMap g) ∧ f.relativeDifferentials.IsLocallyFree :=
+    Mono (f.pullbackRelativeDifferentialsMap g) ∧ f.kaehlerDifferentials.IsLocallyFree :=
   ⟨mono_pullbackRelativeDifferentialsMap_of_smooth f g, inferInstance⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -543,7 +543,7 @@ theorem injective_app_pullbackRelativeDifferentialsMap_of_le_smoothLocus
   intro s hs
   let ι := {U' : X.Opens // U' ∈ affineChartOpens f g ∧ U' ≤ U}
   refine TopCat.Sheaf.eq_of_locally_eq'
-    (⟨_, ((pullback f).obj g.relativeDifferentials).isSheaf⟩ : TopCat.Sheaf Ab X)
+    (⟨_, ((pullback f).obj g.kaehlerDifferentials).isSheaf⟩ : TopCat.Sheaf Ab X)
     (fun i : ι ↦ i.1) U (fun i ↦ homOfLE i.2.2) (fun x hx ↦ ?_) s 0 fun i ↦ ?_
   · obtain ⟨U', hU', hxU', hU'U⟩ :=
       (TopologicalSpace.Opens.isBasis_iff_nbhd.mp (isBasis_affineChartOpens f g)) hx
@@ -553,7 +553,7 @@ theorem injective_app_pullbackRelativeDifferentialsMap_of_le_smoothLocus
     refine injective_app_pullbackRelativeDifferentialsMap f g hU' hV hW eU eV
       (formallySmooth_appLE_of_le_smoothLocus f hU' hV eU (hU'U.trans hU)) ?_
     change (f.pullbackRelativeDifferentialsMap g).app U'
-      (((pullback f).obj g.relativeDifferentials).presheaf.map (homOfLE hU'U).op s) = _
+      (((pullback f).obj g.kaehlerDifferentials).presheaf.map (homOfLE hU'U).op s) = _
     rw [Hom.app_map, hs, map_zero, map_zero]
 
 end Main

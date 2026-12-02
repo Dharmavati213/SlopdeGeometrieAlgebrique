@@ -32,9 +32,9 @@ XI.1.4 needs the projective case) and proved separately:
 proof: Serre's resolutions `𝒪(-m)ᵏ ↠ F` and descending induction on `p` for the second, Chow's
 lemma and dévissage (EGA III 3.1.2) for the first.
 
-`ℙⁿ_ℂ` is given the `ℂ`-structure `ProjectiveSpace.projToSpec`, i.e.
+`ℙⁿ_ℂ` is given the `ℂ`-structure `IndexedProjectiveSpace.projToSpec`, i.e.
 `Proj ℂ[x] → Spec ℂ[x]₀ = Spec ℂ` (instance `projectiveSpaceOverC`); it is H-projective over `ℂ`
-through `ProjectiveSpace.isoProj : Proj ℂ[x] ≅ ℙ(σ; Spec ℂ)`.
+through `IndexedProjectiveSpace.isoProj : Proj ℂ[x] ≅ ℙ(σ; Spec ℂ)`.
 -/
 
 noncomputable section
@@ -45,27 +45,28 @@ namespace SGA.SGA1.ExposeXII
 
 open AnalyticGluing LocallyRingedSpace.Modules
 
-section ProjectiveSpace
+section IndexedProjectiveSpace
 
 variable (σ : Type)
 
 /-- The `ℂ`-structure of `ℙ(σ)_ℂ = Proj ℂ[xᵢ : i ∈ σ]`: the structure morphism
-`Proj ℂ[x] → Spec ℂ[x]₀ = Spec ℂ` (`ProjectiveSpace.projToSpec`). -/
-instance projectiveSpaceOverC : (Proj (ProjectiveSpace.grading σ ℂ)).Over (Spec (.of ℂ)) :=
-  ⟨ProjectiveSpace.projToSpec σ ℂ⟩
+`Proj ℂ[x] → Spec ℂ[x]₀ = Spec ℂ` (`IndexedProjectiveSpace.projToSpec`). -/
+instance projectiveSpaceOverC : (Proj (IndexedProjectiveSpace.grading σ ℂ)).Over (Spec (.of ℂ)) :=
+  ⟨IndexedProjectiveSpace.projToSpec σ ℂ⟩
 
 lemma projectiveSpace_over_eq :
-    Proj (ProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ) = ProjectiveSpace.projToSpec σ ℂ :=
+    Proj (IndexedProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ) =
+      IndexedProjectiveSpace.projToSpec σ ℂ :=
   rfl
 
 /-- `Proj ℂ[xᵢ : i ∈ σ]` is H-projective over `ℂ` for finite `σ`: its structure morphism is
-`ProjectiveSpace.isoProj` followed by `ℙ(σ; Spec ℂ) → Spec ℂ`. -/
+`IndexedProjectiveSpace.isoProj` followed by `ℙ(σ; Spec ℂ) → Spec ℂ`. -/
 instance isHProjective_projectiveSpace [Finite σ] :
-    IsHProjective (Proj (ProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)) := by
-  rw [projectiveSpace_over_eq, ← ProjectiveSpace.isoProj_hom_over]
+    IsHProjective (Proj (IndexedProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)) := by
+  rw [projectiveSpace_over_eq, ← IndexedProjectiveSpace.isoProj_hom_over]
   infer_instance
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 /-- XII.4.3 for projective `X` (statement only; Serre, GAGA no. 12, théorème 1): for a `ℂ`-scheme
 `X` H-projective over `ℂ` (a closed subscheme of some `ℙ(σ; Spec ℂ)`, `IsHProjective`) and a
@@ -88,8 +89,8 @@ in `SGA.Foundations.Cohomology.ProjectiveSpaceTwist`) and `ℙⁿ_ℂ` has the `
 def ProjectiveSpaceTwistComparisonStatement : Prop :=
   ∀ (n : ℕ) (d : ℤ) (p : ℕ),
     Function.Bijective (pullbackCohomologyMap
-      (X := analyticSpace (Proj (ProjectiveSpace.grading (Fin (n + 1)) ℂ)))
-      (Y := (Proj (ProjectiveSpace.grading (Fin (n + 1)) ℂ)).toLocallyRingedSpace)
+      (X := analyticSpace (Proj (IndexedProjectiveSpace.grading (Fin (n + 1)) ℂ)))
+      (Y := (Proj (IndexedProjectiveSpace.grading (Fin (n + 1)) ℂ)).toLocallyRingedSpace)
       (toScheme _) (projectiveSpace.twist (Fin (n + 1)) ℂ d) p)
 
 /-- XII.4.3 implies its projective case. -/

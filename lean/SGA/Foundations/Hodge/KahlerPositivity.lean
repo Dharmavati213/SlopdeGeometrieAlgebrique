@@ -206,7 +206,7 @@ theorem IsPositiveForm.wedge_conj_wedgePow_apply_basisFrame {κ : E [⋀^Fin 2]�
       exact toForms_mul (pow_mem_exteriorPower hKmem k) hKmem
   have hprod : toForms E ℂ (Θ * Θ' * K ^ m) ((p + p) + 2 * m) =
       (θ ⋏ conjForm θ) ⋏ wedgePow κ m := by
-    rw [toForms_mul (mul_mem_exteriorPower hΘmem hΘ'mem) (pow_mem_exteriorPower hKmem m),
+    rw [toForms_mul (mul_mem_exteriorPower' hΘmem hΘ'mem) (pow_mem_exteriorPower hKmem m),
       toForms_mul hΘmem hΘ'mem, hΘ, hΘ', hKm]
   have hcomp : Θ * Θ' * K ^ m = ((Complex.I / 2) ^ m * ((m.factorial : ℂ) * (-1) ^ p.choose 2 *
       ∑ J, θ (basisOf u J) * conj (θ (basisOf u J)))) •

@@ -230,13 +230,13 @@ noncomputable def lower {j : I} (M : Scheme.LimitModel c q j) {k : I} (g : k ⟶
     Scheme.LimitModel c q k where
   obj := pullback M.hom (E.map g)
   hom := pullback.snd _ _
-  proj := (Scheme.baseChangeCone M.isPullback).π.app (Over.mk g)
+  proj := (Scheme.baseChangeConeOver M.isPullback).π.app (Over.mk g)
   isPullback := Scheme.isPullback_baseChangeCone M.isPullback (Over.mk g)
 
 @[reassoc (attr := simp)]
 lemma lower_proj_fst {j : I} (M : Scheme.LimitModel c q j) {k : I} (g : k ⟶ j) :
     (M.lower g).proj ≫ pullback.fst M.hom (E.map g) = M.proj := by
-  simp only [lower, Scheme.baseChangeCone_π_app]
+  simp only [lower, Scheme.baseChangeConeOver_π_app]
   exact pullback.lift_fst _ _ _
 
 /-- The transition morphism `X_j ×_{E j} E k ⟶ X_j` of a lowered model. -/
@@ -267,8 +267,10 @@ theorem exists_preimage_eq (hc : IsLimit c) {j : I} (M : Scheme.LimitModel c q j
     (hO : IsCompact (O : Set X)) :
     ∃ (k : I) (g : k ⟶ j) (V : (M.lower g).obj.Opens), IsCompact (V : Set (M.lower g).obj) ∧
       (M.lower g).proj ⁻¹ᵁ V = O := by
-  obtain ⟨k, V, hV, hVO⟩ := AlgebraicGeometry.exists_preimage_eq (Scheme.baseChangeDiagram E M.hom)
-    (Scheme.baseChangeCone M.isPullback) (Scheme.isLimitBaseChangeCone hc M.isPullback) O hO
+  obtain ⟨k, V, hV, hVO⟩ :=
+    AlgebraicGeometry.exists_preimage_eq (Scheme.baseChangeDiagramOver E M.hom)
+      (Scheme.baseChangeConeOver M.isPullback) (Scheme.isLimitBaseChangeConeOver hc M.isPullback) O
+      hO
   exact ⟨k.left, k.hom, V, hV, hVO⟩
 
 end Scheme.LimitModel
@@ -538,29 +540,29 @@ theorem Scheme.spreadsOut_of_sup_eq_top (hc : IsLimit c) {X : Scheme.{u}} (q : X
   have : IsOpenImmersion iW := MorphismProperty.of_isPullback hiW.flip inferInstance
   have : CompactSpace ↥(pullback p₁ (E.map g) : Scheme.{u}) := inferInstance
   -- the comparison maps from `U ∩ W`
-  let bU := (Scheme.baseChangeCone h₁).π.app k
-  let bW := (Scheme.baseChangeCone h₂).π.app k
+  let bU := (Scheme.baseChangeConeOver h₁).π.app k
+  let bW := (Scheme.baseChangeConeOver h₂).π.app k
   have hbU : iUW ≫ (NU.lower g).proj = bU ≫ iU := by
     apply pullback.hom_ext
     · change _ ≫ NU.lowerFst g = _ ≫ NU.lowerFst g
       rw [Category.assoc, Scheme.LimitModel.lower_proj_lowerFst, Category.assoc, hiU.w]
-      simp only [bU, Scheme.baseChangeCone_π_app]
+      simp only [bU, Scheme.baseChangeConeOver_π_app]
       erw [pullback.lift_fst_assoc]
       exact (IsOpenImmersion.lift_fac VU'.ι (iUW ≫ NU.proj) hrU).symm
     · change _ ≫ (NU.lower g).hom = _ ≫ (NU.lower g).hom
       rw [Category.assoc, Category.assoc, hiUs, (NU.lower g).isPullback.w]
-      simp only [bU, Scheme.baseChangeCone_π_app, iUW, Category.assoc, Scheme.homOfLE_ι_assoc]
+      simp only [bU, Scheme.baseChangeConeOver_π_app, iUW, Category.assoc, Scheme.homOfLE_ι_assoc]
       exact (pullback.lift_snd _ _ _).symm
   have hbW : iWU ≫ (NW.lower g).proj = bW ≫ iW := by
     apply pullback.hom_ext
     · change _ ≫ NW.lowerFst g = _ ≫ NW.lowerFst g
       rw [Category.assoc, Scheme.LimitModel.lower_proj_lowerFst, Category.assoc, hiW.w]
-      simp only [bW, Scheme.baseChangeCone_π_app]
+      simp only [bW, Scheme.baseChangeConeOver_π_app]
       erw [pullback.lift_fst_assoc]
       exact (IsOpenImmersion.lift_fac VW'.ι (iWU ≫ NW.proj) hrW).symm
     · change _ ≫ (NW.lower g).hom = _ ≫ (NW.lower g).hom
       rw [Category.assoc, Category.assoc, hiWs, (NW.lower g).isPullback.w]
-      simp only [bW, Scheme.baseChangeCone_π_app, iWU, Category.assoc, Scheme.homOfLE_ι_assoc]
+      simp only [bW, Scheme.baseChangeConeOver_π_app, iWU, Category.assoc, Scheme.homOfLE_ι_assoc]
       exact (pullback.lift_snd _ _ _).symm
   refine Scheme.spreadsOut_of_glue q hUW (NU.lower g) (NW.lower g) iU (θ.hom ≫ iW) ?_ ?_ ?_ bU
     hbU ?_

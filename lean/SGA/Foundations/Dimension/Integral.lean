@@ -30,7 +30,7 @@ open Order
 
 /-- `height a + coheight a ≤ dim α`: a chain ending at `a` and a chain starting at `a` can be
 concatenated. -/
-theorem Order.height_add_coheight_le_krullDim {α : Type*} [Preorder α] (a : α) :
+theorem Order.height_add_coheight_le_krullDim' {α : Type*} [Preorder α] (a : α) :
     ((height a + coheight a : ℕ∞) : WithBot ℕ∞) ≤ krullDim α := by
   have : Nonempty α := ⟨a⟩
   rw [krullDim_eq_iSup_height_add_coheight_of_nonempty, WithBot.coe_le_coe]
@@ -107,7 +107,7 @@ theorem Ideal.height_add_ringKrullDim_quotient_le (p : Ideal R) [p.IsPrime] :
   rw [ringKrullDim_quotient_eq_coheight,
     show p.height = Order.height (⟨p, ‹_›⟩ : PrimeSpectrum R) from
       height_eq_orderHeight ⟨p, ‹_›⟩, ← WithBot.coe_add]
-  exact Order.height_add_coheight_le_krullDim _
+  exact Order.height_add_coheight_le_krullDim' _
 
 /-- The Krull dimension does not increase along an integral ring map. -/
 theorem ringKrullDim_le_of_isIntegral [Algebra.IsIntegral R S] :

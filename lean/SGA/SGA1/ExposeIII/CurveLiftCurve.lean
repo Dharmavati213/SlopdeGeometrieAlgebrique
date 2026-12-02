@@ -44,7 +44,7 @@ on the components glue (`smoothProperCurveFiniteFlatStatement`).
 
 universe u
 
-open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.ProjectiveSpace
+open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.IndexedProjectiveSpace
   AlgebraicGeometry.AmpleLift MvPolynomial Topology
 
 namespace SGA.SGA1.ExposeIII.CurveLift
@@ -99,9 +99,9 @@ lemma exists_transcendental_section [IsIntegral X] [SmoothOfRelativeDimension 1 
   have hfield : IsField Γ(X, U) :=
     (Algebra.IsIntegral.isField_iff_isField (algebraMap k Γ(X, U)).injective).mp
       (Field.toIsField k)
-  have h1 := topologicalKrullDimAt_eq_of_smoothOfRelativeDimension (Field.toIsField k) f 1 x
-  rw [hU.topologicalKrullDimAt_eq hx] at h1
-  have h2 := topologicalKrullDimAt_le_topologicalKrullDim (hU.primeIdealOf ⟨x, hx⟩)
+  have h1 := localTopologicalKrullDim_eq_of_smoothOfRelativeDimension (Field.toIsField k) f 1 x
+  rw [hU.localTopologicalKrullDim_eq hx] at h1
+  have h2 := localTopologicalKrullDim_le_topologicalKrullDim (hU.primeIdealOf ⟨x, hx⟩)
   rw [h1, PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_isField hfield]
     at h2
   exact absurd h2 (by decide)

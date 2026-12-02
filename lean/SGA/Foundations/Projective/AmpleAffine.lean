@@ -9,19 +9,20 @@ import SGA.Foundations.Picard.Basic
 /-!
 # Quasi-projective morphisms over an affine base map affinely to projective space
 
-Let `f : X ⟶ S` be quasi-projective (`IsQuasiProjective f`, a relatively ample line bundle) with
-`S` affine. Then `f` factors as an affine morphism `X ⟶ ℙ(σ; S)` followed by the projection, for
-some finite `σ` (`IsQuasiProjective.exists_isAffineHom_projectiveSpace`; EGA II 4.5.2, 5.3.2).
-Conversely an affine morphism into `ℙ(σ; S)` gives quasi-projectivity
-(`IsQuasiProjective.comp_of_isAffineHom`), so over an affine base, quasi-projective means "admits
-an affine morphism into some `ℙ(σ; S)` over `S`". The advantage of the morphism over the line
-bundle is that morphisms of schemes of finite presentation spread out over limits (EGA IV 8.8.2),
-which is how XI.1.4 descends quasi-projectivity to a countable subfield.
+Let `f : X ⟶ S` be quasi-projective (`IsQuasiProjectiveMorphism f`, a relatively ample line bundle)
+with `S` affine. Then `f` factors as an affine morphism `X ⟶ ℙ(σ; S)` followed by the projection,
+for some finite `σ` (`IsQuasiProjectiveMorphism.exists_isAffineHom_projectiveSpace`; EGA II 4.5.2,
+5.3.2). Conversely an affine morphism into `ℙ(σ; S)` gives quasi-projectivity
+(`IsQuasiProjectiveMorphism.comp_of_isAffineHom`), so over an affine base, quasi-projective means
+"admits an affine morphism into some `ℙ(σ; S)` over `S`". The advantage of the morphism over the
+line bundle is that morphisms of schemes of finite presentation spread out over limits (EGA IV
+8.8.2), which is how XI.1.4 descends quasi-projectivity to a countable subfield.
 
 The proof: an ample `L` has finitely many sections `sⱼ` of powers `L^{⊗nⱼ}` whose non-vanishing
 loci are affine and cover `X`; replacing `sⱼ` by `sⱼ^{N / nⱼ}`, `N = ∏ nⱼ`, they become sections of
-the single line bundle `L^{⊗N}`, and the morphism they define (`ProjectiveSpace.homOfSections`)
-has inverse images of the standard affine opens `D₊(xⱼ)` equal to the affine `X_{sⱼ}`.
+the single line bundle `L^{⊗N}`, and the morphism they define
+(`IndexedProjectiveSpace.homOfSections`) has inverse images of the standard affine opens `D₊(xⱼ)`
+equal to the affine `X_{sⱼ}`.
 
 ## Main definitions and results
 
@@ -30,8 +31,8 @@ has inverse images of the standard affine opens `D₊(xⱼ)` equal to the affine
   `Scheme.LineBundle.sections.pow`: powers of sections.
 * `Scheme.LineBundle.IsAmple.exists_finite_sections_pow`: an ample line bundle has a power with
   finitely many sections of degree one whose non-vanishing loci are affine and cover `X`.
-* `IsQuasiProjective.exists_isAffineHom_projectiveSpace`, and for proper `f` its finite form
-  `IsQuasiProjective.exists_isFinite_projectiveSpace`.
+* `IsQuasiProjectiveMorphism.exists_isAffineHom_projectiveSpace`, and for proper `f` its finite form
+  `IsQuasiProjectiveMorphism.exists_isFinite_projectiveSpace`.
 
 ## References
 
@@ -100,39 +101,39 @@ end Scheme.LineBundle
 /-- **A quasi-projective morphism to an affine scheme factors through an affine morphism into
 projective space** (EGA II 4.5.2, 5.3.2): for `f : X ⟶ S` quasi-projective with `S`
 affine there are a finite type `σ` and an affine morphism `φ : X ⟶ ℙ(σ; S)` over `S`. The
-converse is `IsQuasiProjective.comp_of_isAffineHom`. -/
-theorem IsQuasiProjective.exists_isAffineHom_projectiveSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsQuasiProjective f] :
+converse is `IsQuasiProjectiveMorphism.comp_of_isAffineHom`. -/
+theorem IsQuasiProjectiveMorphism.exists_isAffineHom_projectiveSpace {X S : Scheme.{u}} (f : X ⟶ S)
+    [IsAffine S] [IsQuasiProjectiveMorphism f] :
     ∃ (σ : Type u) (_ : Finite σ) (φ : X ⟶ ℙ(σ; S)), IsAffineHom φ ∧ φ ≫ ℙ(σ; S) ↘ S = f := by
-  obtain ⟨L, hL⟩ := IsQuasiProjective.exists_isRelativelyAmple (f := f)
+  obtain ⟨L, hL⟩ := IsQuasiProjectiveMorphism.exists_isRelativelyAmple (f := f)
   have hamp : (L.pullback (⊤ : X.Opens).ι).IsAmple := by
     have := hL.2 ⊤ (isAffineOpen_top S)
     rwa [Scheme.Hom.preimage_top] at this
   obtain ⟨σ, _, N, s, hs, haff⟩ := hamp.exists_finite_sections_pow
-  let ψ := ProjectiveSpace.homOfSections ((⊤ : X.Opens).ι ≫ f) _ s hs
+  let ψ := IndexedProjectiveSpace.homOfSections ((⊤ : X.Opens).ι ≫ f) _ s hs
   have hψ : IsAffineHom ψ := by
     refine isAffineHom_of_forall_exists_isAffineOpen (f := ψ) fun y ↦ ?_
-    obtain ⟨i, hi⟩ : ∃ i, y ∈ ProjectiveSpace.basicOpen S i := by
-      simpa using (ProjectiveSpace.iSup_basicOpen (σ := σ) S).ge (Set.mem_univ y)
+    obtain ⟨i, hi⟩ : ∃ i, y ∈ IndexedProjectiveSpace.basicOpen S i := by
+      simpa using (IndexedProjectiveSpace.iSup_basicOpen (σ := σ) S).ge (Set.mem_univ y)
     refine ⟨_, hi, ?_, ?_⟩
-    · have : IsAffine (ProjectiveSpace.basicOpen S i) :=
-        isAffine_of_isAffineHom ((ProjectiveSpace.basicOpen S i).ι ≫ ℙ(σ; S) ↘ S)
+    · have : IsAffine (IndexedProjectiveSpace.basicOpen S i) :=
+        isAffine_of_isAffineHom ((IndexedProjectiveSpace.basicOpen S i).ι ≫ ℙ(σ; S) ↘ S)
       exact this
-    · rw [ProjectiveSpace.homOfSections_preimage_basicOpen]
+    · rw [IndexedProjectiveSpace.homOfSections_preimage_basicOpen]
       exact haff i
   refine ⟨σ, inferInstance, X.topIso.inv ≫ ψ, inferInstance, ?_⟩
-  rw [Category.assoc, ProjectiveSpace.homOfSections_over, ← Category.assoc, Scheme.toIso_inv_ι,
-    Category.id_comp]
+  rw [Category.assoc, IndexedProjectiveSpace.homOfSections_over, ← Category.assoc,
+    Scheme.toIso_inv_ι, Category.id_comp]
 
 /-- A proper quasi-projective morphism to an affine scheme factors through a **finite** morphism
 into projective space: the affine morphism of
-`IsQuasiProjective.exists_isAffineHom_projectiveSpace` is proper (`f` is proper and `ℙ(σ; S)` is
-separated over `S`), and proper affine morphisms are finite. Coherent cohomology of `X` is then
-that of a coherent sheaf on `ℙ(σ; S)` (the direct image). -/
-theorem IsQuasiProjective.exists_isFinite_projectiveSpace {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsQuasiProjective f] [IsProper f] :
+`IsQuasiProjectiveMorphism.exists_isAffineHom_projectiveSpace` is proper (`f` is proper and
+`ℙ(σ; S)` is separated over `S`), and proper affine morphisms are finite. Coherent cohomology of `X`
+is then that of a coherent sheaf on `ℙ(σ; S)` (the direct image). -/
+theorem IsQuasiProjectiveMorphism.exists_isFinite_projectiveSpace {X S : Scheme.{u}} (f : X ⟶ S)
+    [IsAffine S] [IsQuasiProjectiveMorphism f] [IsProper f] :
     ∃ (σ : Type u) (_ : Finite σ) (φ : X ⟶ ℙ(σ; S)), IsFinite φ ∧ φ ≫ ℙ(σ; S) ↘ S = f := by
-  obtain ⟨σ, _, φ, hφ, hφf⟩ := IsQuasiProjective.exists_isAffineHom_projectiveSpace f
+  obtain ⟨σ, _, φ, hφ, hφf⟩ := IsQuasiProjectiveMorphism.exists_isAffineHom_projectiveSpace f
   have : IsProper (φ ≫ ℙ(σ; S) ↘ S) := by rw [hφf]; infer_instance
   have : IsProper φ := IsProper.of_comp φ (ℙ(σ; S) ↘ S)
   exact ⟨σ, inferInstance, φ, IsFinite.iff_isProper_and_isAffineHom.mpr ⟨this, hφ⟩, hφf⟩

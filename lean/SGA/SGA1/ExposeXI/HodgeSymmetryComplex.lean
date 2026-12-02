@@ -19,7 +19,7 @@ This file records the case that analytic Hodge theory proves, over `ℂ` and for
 
 * `HodgeSymmetryZeroComplexStatement`: for a smooth projective integral `ℂ`-scheme `X`,
   `dim_ℂ Hᵍ(X, 𝒪_X) = dim_ℂ H⁰(X, Ω^q_{X/ℂ})`, with `H⁰(X, Ω^q)` written as `regularForms f q`.
-  "Projective" is `IsProper f` together with `IsQuasiProjective f` (a relatively ample line
+  "Projective" is `IsProper f` together with `IsQuasiProjectiveMorphism f` (a relatively ample line
   bundle).
 
 Its intended proof (registry row C19, stream `hodge`): GAGA (`Hᵍ(X, 𝒪_X) ≅ Hᵍ(X^an, 𝒪)` and
@@ -52,12 +52,12 @@ namespace SGA.SGA1.ExposeXI
 for a smooth projective integral scheme `X` over `ℂ`, i.e. `dim_ℂ Hᵍ(X, 𝒪_X) = dim_ℂ H⁰(X, Ωᵍ)`.
 Here `Hᵍ(X, 𝒪_X)` carries the `ℂ`-structure of `Scheme.Modules.finrankH`, `H⁰(X, Ωᵍ)` is
 `regularForms f q` (the forms of `Ωᵍ_{ℂ(X)/ℂ}` regular at every point), and "projective" means
-`IsProper f` and `IsQuasiProjective f`. This is the special case `k = ℂ`, `X` projective, of
+`IsProper f` and `IsQuasiProjectiveMorphism f`. This is the special case `k = ℂ`, `X` projective, of
 `HodgeSymmetryZeroStatement` (`hodgeSymmetryZeroComplexStatement_of_hodgeSymmetryZero`); it is the
 case analytic Hodge theory proves (GAGA, Dolbeault, harmonic forms for the Fubini–Study metric). -/
 def HodgeSymmetryZeroComplexStatement : Prop :=
-  ∀ (X : Scheme.{0}) [IsIntegral X] (f : X ⟶ Spec (.of ℂ)) [IsProper f] [IsQuasiProjective f]
-    [Smooth f] (q : ℕ),
+  ∀ (X : Scheme.{0}) [IsIntegral X] (f : X ⟶ Spec (.of ℂ)) [IsProper f]
+    [IsQuasiProjectiveMorphism f] [Smooth f] (q : ℕ),
     letI := (functionFieldMap f).toAlgebra
     Scheme.Modules.finrankH f (CohomologyAux.unitModule X) q =
       Module.finrank ℂ (regularForms f q)

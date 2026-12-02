@@ -14,15 +14,15 @@ II.2.5 (b)): the inverse maps are `P / xᵢⁿ ↦ P(xᵢ := 1)` and `yⱼ ↦ x
 
 ## Main definitions
 
-- `AlgebraicGeometry.ProjectiveSpace.dehomogenize i : R[σ] →+* R[σ ∖ {i}]`, `P ↦ P(xᵢ := 1)`.
-- `AlgebraicGeometry.ProjectiveSpace.awayEquiv i : R[σ]_(xᵢ) ≃+* R[σ ∖ {i}]`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.dehomogenize i : R[σ] →+* R[σ ∖ {i}]`, `P ↦ P(xᵢ := 1)`.
+- `AlgebraicGeometry.IndexedProjectiveSpace.awayEquiv i : R[σ]_(xᵢ) ≃+* R[σ ∖ {i}]`.
 -/
 
 universe u
 
 open CategoryTheory MvPolynomial HomogeneousLocalization
 
-namespace AlgebraicGeometry.ProjectiveSpace
+namespace AlgebraicGeometry.IndexedProjectiveSpace
 
 variable {σ R : Type u} [CommRing R] (i : σ)
 
@@ -243,4 +243,4 @@ lemma isPushout_away :
 
 end map
 
-end AlgebraicGeometry.ProjectiveSpace
+end AlgebraicGeometry.IndexedProjectiveSpace

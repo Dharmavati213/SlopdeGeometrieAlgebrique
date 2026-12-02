@@ -83,6 +83,7 @@ import SGA.SGA1.ExposeXI.HodgeLefschetzDescentAlgebra
 import SGA.SGA1.ExposeXI.HodgeLefschetzSpread
 import SGA.SGA1.ExposeXI.HodgeSymmetryComplex
 import SGA.SGA1.ExposeXI.SerreUnirationalProjective
+import SGA.SGA1.ExposeXI.MulNIsogeny
 /-!
 # SGA 1, Exposé XI — Examples and complements
 
@@ -96,7 +97,7 @@ This module is the barrel for the Lean formalization of the exposé.
   inequality for a pair of lattices over `F[t]`, `F[t⁻¹]` (`LatticeIndex`,
   `ProjectiveLineAlgebra`) and the constancy of discriminants of étale algebras
   (`EtaleDiscriminant`), applied to `ℙ¹` (`ProjectiveLine`) and to the generic line through a
-  point of `ℙʳ` (`GenericLine`, `ProjectiveSpace`); products of simply connected schemes, the
+  point of `ℙʳ` (`GenericLine`, `IndexedProjectiveSpace`); products of simply connected schemes, the
   powers `(ℙ¹)ʳ` and products of projective spaces (`SimplyConnectedProduct`,
   `ProjectiveLinePower`). XI.1.2: a proper normal rational variety is simply connected
   (`RationalVarieties`); XI.1.3: a proper normal unirational variety has finite fundamental group
@@ -143,7 +144,14 @@ This module is the barrel for the Lean formalization of the exposé.
   (`isFinite_coveringHom`, `surjective_coveringHom`); SGA's "every isogeny is a quotient of some
   `n_A`" holds for these coverings when the `n_A` are surjective
   (`exists_surjective_isMonHom_comp_eq_mulN`), in particular in characteristic `0`
-  (`exists_surjective_isMonHom_comp_eq_mulN_of_charZero`).
+  (`exists_surjective_isMonHom_comp_eq_mulN_of_charZero`). In every characteristic
+  (`MulNIsogeny`, from Axiom's Stacks library: the theorem of the cube, Stacks 0BFG and 03RP):
+  `n_A` is an isogeny for every `n > 0` (`mulNIsogenyStatement`), hence XI.2.1 and its
+  `ℓ`-primary clause for every prime `ℓ` (`abelianVarietyFundamentalGroupStatement`,
+  `abelianVarietyPrimaryComponentStatement`) and the quotient statement for connected étale
+  coverings (`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`); Weil's results on `K_n` and
+  `T_ℓ(A)` recalled after XI.2.1 (`nonempty_torsionPoints_addEquiv`,
+  `nonempty_tateModuleAt_linearEquiv`, `exists_torsionPoints_char_pow_addEquiv`).
 * For XIII.2.12 (`g = 0`, `n = 1`): the lattice method for coverings of `ℙ¹` étale over `𝔸¹` and
   tamely ramified at `∞` (`RamifiedLattice`, `TameDiscriminant`, `TameCovering`), and the
   triviality of Galois coverings of `𝔸¹` of degree prime to `p` (`TameGaloisCovering`). For
@@ -180,9 +188,8 @@ Open (stated; see `lean/SGA/Foundations/README.md`): XI.1.4
 (`SerreUnirationalSimplyConnectedStatement`), which follows from step 2 of Serre's proof
 (`UnirationalStructureSheafVanishingStatement`;
 `serreUnirationalSimplyConnectedStatement_of_vanishing`), itself a consequence of
-`HodgeSymmetryZeroStatement` for `q ≥ 1`; XI.2.1 in characteristic `p > 0`, i.e. its `p`-primary
-clause, which follows from `p_A` being an isogeny (`MulNIsogenyStatement` for `n = p`, theorem of
-the cube; `exists_tateModule_equiv_of_charP`). Not formalized: the identification of
+`HodgeSymmetryZeroStatement` for `q ≥ 1`. Not formalized: the identification of
 `H¹(S_Zar, GL_n(𝒪_S))` with locally free Modules of rank `n`; the disconnected principal
-coverings of an abelian variety in XI.2 (`Ext(A, G) ≅ H¹(A, G)`).
+coverings of an abelian variety in XI.2 (`Ext(A, G) ≅ H¹(A, G)`); SGA's "every isogeny is a
+quotient of some `n_A`" for isogenies that are not étale.
 -/

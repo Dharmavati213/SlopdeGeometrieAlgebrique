@@ -10,7 +10,7 @@ import Mathlib.Topology.KrullDimension
 /-!
 # Dimension of the local rings of a scheme
 
-* `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim`: the local rings of a scheme have
+* `AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim'`: the local rings of a scheme have
   Krull dimension at most the dimension of the scheme (`dim 𝒪_{X,x}` is the codimension of the
   closure of `x`, mathlib's `AlgebraicGeometry.ringKrullDim_stalk_eq_coheight`);
 * `IsPrincipalIdealRing.of_isIntegrallyClosed_of_ringKrullDim_le_one`: a noetherian integrally
@@ -29,7 +29,7 @@ are fields or discrete valuation rings.
 namespace AlgebraicGeometry
 
 /-- The local rings of a scheme have Krull dimension at most the dimension of the scheme. -/
-theorem ringKrullDim_stalk_le_topologicalKrullDim {X : Scheme} (x : X) :
+theorem ringKrullDim_stalk_le_topologicalKrullDim' {X : Scheme} (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ topologicalKrullDim X := by
   rw [ringKrullDim_stalk_eq_coheight, topologicalKrullDim,
     Order.krullDim_eq_of_orderIso irreducibleSetEquivPoints]

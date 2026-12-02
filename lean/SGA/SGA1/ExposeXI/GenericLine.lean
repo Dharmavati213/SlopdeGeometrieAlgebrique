@@ -23,7 +23,7 @@ standard charts `D₊(xₙ)`, `D₊(x_s)`, `D₊(xₙ x_s)` of `P`:
 
 universe u
 
-open Polynomial LaurentPolynomial HomogeneousLocalization AlgebraicGeometry.ProjectiveSpace
+open Polynomial LaurentPolynomial HomogeneousLocalization AlgebraicGeometry.IndexedProjectiveSpace
 
 namespace SGA.SGA1.ExposeXI.GenericLine
 

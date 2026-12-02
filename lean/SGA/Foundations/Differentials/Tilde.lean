@@ -142,10 +142,10 @@ def isUniversalTildeKaehlerDerivation : (tildeKaehlerDerivation φ).Universal wh
 
 /-- `Ω_{Spec A / Spec R} ≅ Ω_{A/R}^~` (Stacks Project, Tag 01UQ; EGA IV 16.5.4). -/
 def relativeDifferentialsSpecIso :
-    (Spec.map φ).relativeDifferentials ≅ tilde (CommRingCat.KaehlerDifferential φ) :=
+    (Spec.map φ).kaehlerDifferentials ≅ tilde (CommRingCat.KaehlerDifferential φ) :=
   (Spec.map φ).isUniversal.iso (isUniversalTildeKaehlerDerivation φ)
 
-instance : (Spec.map φ).relativeDifferentials.IsQuasicoherent :=
+instance : (Spec.map φ).kaehlerDifferentials.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf).prop_of_iso
     (relativeDifferentialsSpecIso φ).symm
       (inferInstanceAs (tilde (CommRingCat.KaehlerDifferential φ)).IsQuasicoherent)

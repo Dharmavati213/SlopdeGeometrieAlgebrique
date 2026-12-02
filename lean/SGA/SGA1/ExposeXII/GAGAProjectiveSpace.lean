@@ -35,7 +35,8 @@ identification of `(D₊(xᵢ))^an` with `ℂⁿ`; none of these is assembled he
 * `bijective_pullbackCohomologyMap_projectiveSpace`: XII.4.3 for every coherent `F` on `ℙⁿ_ℂ`,
   assuming `ProjectiveSpaceTwistComparisonStatement` and `ProjectiveSpaceAnalyticLerayStatement`.
   `ℙⁿ_ℂ` is written `Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) ℂ)`, definitionally
-  `Proj (ProjectiveSpace.grading (Fin (n + 1)) ℂ)` (`proj_grading_eq_proj_homogeneousSubmodule`).
+  `Proj (IndexedProjectiveSpace.grading (Fin (n + 1)) ℂ)`
+  (`proj_grading_eq_proj_homogeneousSubmodule`).
 
 The diagram chases on long exact `Ext` sequences (four and five lemmas) are
 `CategoryTheory.Abelian.ExtChase` (`SGA.Foundations.Cohomology.ExtChase`).
@@ -53,14 +54,14 @@ open LocallyRingedSpace.Modules AnalyticGluing
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-/-- `ℙ(σ)_ℂ` is spelled two ways: `Proj (ProjectiveSpace.grading σ ℂ)` (in
+/-- `ℙ(σ)_ℂ` is spelled two ways: `Proj (IndexedProjectiveSpace.grading σ ℂ)` (in
 `ProjectiveSpaceTwistComparisonStatement` and `SGA.Foundations.Projective`) and
 `Proj (MvPolynomial.homogeneousSubmodule σ ℂ)` (in `SGA.Foundations.Cohomology.ProjectiveSpace`,
 whence in `ProjectiveSpaceAnalyticLerayStatement` and this file). They are equal by definition
-(`ProjectiveSpace.grading σ ℂ` is defined as `MvPolynomial.homogeneousSubmodule σ ℂ`, with the same
-graded algebra structure), and statements in one spelling apply to the other by `exact`. -/
+(`IndexedProjectiveSpace.grading σ ℂ` is defined as `MvPolynomial.homogeneousSubmodule σ ℂ`, with
+the same graded algebra structure), and statements in one spelling apply to the other by `exact`. -/
 lemma proj_grading_eq_proj_homogeneousSubmodule (σ : Type) :
-    Proj (ProjectiveSpace.grading σ ℂ) = Proj (MvPolynomial.homogeneousSubmodule σ ℂ) :=
+    Proj (IndexedProjectiveSpace.grading σ ℂ) = Proj (MvPolynomial.homogeneousSubmodule σ ℂ) :=
   rfl
 
 /-- The `ℂ`-structure of `Proj ℂ[xᵢ : i ∈ σ]` written with `MvPolynomial.homogeneousSubmodule`
@@ -71,11 +72,11 @@ instance projectiveSpaceOverC' (σ : Type) :
 
 instance (σ : Type) [Finite σ] :
     LocallyOfFiniteType (Proj (MvPolynomial.homogeneousSubmodule σ ℂ) ↘ Spec (.of ℂ)) :=
-  inferInstanceAs (LocallyOfFiniteType (Proj (ProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)))
+  inferInstanceAs (LocallyOfFiniteType (Proj (IndexedProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)))
 
 instance (σ : Type) [Finite σ] :
     IsSeparated (Proj (MvPolynomial.homogeneousSubmodule σ ℂ) ↘ Spec (.of ℂ)) :=
-  inferInstanceAs (IsSeparated (Proj (ProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)))
+  inferInstanceAs (IsSeparated (Proj (IndexedProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)))
 
 /-- Theorem B for the analytifications of coherent sheaves on the standard affine opens of `ℙⁿ`
 (statement only): for every coherent `𝒪`-module `F` on `ℙⁿ_ℂ = Proj ℂ[x₀, …, xₙ]`, `F^an` has no
@@ -94,7 +95,7 @@ def ProjectiveSpaceAnalyticLerayStatement : Prop :=
           (projectiveSpace.stdCover (Fin (n + 1)) ℂ i))
       ((analytification (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) ℂ))).obj F).toAbSheaf
 
-section ProjectiveSpace
+section IndexedProjectiveSpace
 
 variable {n : ℕ}
 
@@ -234,6 +235,6 @@ theorem bijective_pullbackCohomologyMap_projectiveSpace
       exact ⟨injective_pullbackCohomologyMap_projectiveSpace_step hT p hp1 G,
         surjective_pullbackCohomologyMap_projectiveSpace_step hT p hp1 G⟩
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
 end SGA.SGA1.ExposeXII

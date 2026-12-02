@@ -186,15 +186,16 @@ descends to `X` (`isSimplyConnected_of_isSimplyConnected_pullback`). -/
 theorem isSimplyConnected_of_hodgeSymmetryZeroComplex_of_mk_le_continuum
     (hC : HodgeSymmetryZeroComplexStatement) {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
     (hk : Cardinal.mk k ≤ Cardinal.continuum) {X : Scheme.{0}} [IsIntegral X]
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsQuasiProjective f] [Smooth f]
+    (f : X ⟶ Spec (.of k)) [IsProper f] [IsQuasiProjectiveMorphism f] [Smooth f]
     (h : letI := (functionFieldMap f).toAlgebra; IsUnirational k X.functionField) :
     IsSimplyConnected X := by
   obtain ⟨σ⟩ := Complex.nonempty_ringHom_of_mk_le_continuum k hk
   let _ : Algebra k ℂ := σ.toAlgebra
   have : IsIntegral (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k ℂ)))) :=
     isIntegral_pullback_of_smooth f
-  have : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k ℂ)))) :=
-    IsQuasiProjective.of_isPullback (IsPullback.of_hasPullback f _)
+  have :
+      IsQuasiProjectiveMorphism (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k ℂ)))) :=
+    IsQuasiProjectiveMorphism.of_isPullback (IsPullback.of_hasPullback f _)
   exact isSimplyConnected_of_isSimplyConnected_pullback f
     (isSimplyConnected_of_hodgeSymmetryZeroComplex hC _
       (isUnirational_functionField_pullback f h))

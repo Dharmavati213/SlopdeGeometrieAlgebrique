@@ -30,8 +30,8 @@ which enter the proof of the semistable reduction theorem (Stacks, Sections 0CEG
 * `Scheme.componentGeometricGenus p Z = dim_k H¹(Zᵛ, 𝒪)`, `Zᵛ` the normalization of `Z` (the
   relative normalization of `Y` in `Spec κ(ξ)`), and `Scheme.geometricGenus p = ∑_Z`, which is
   `g_geom(Y/k)` of Stacks, Section 0CE0, when `k` is algebraically closed;
-* `Scheme.reduction Y = Y_red` (the closed subscheme of the nilradical), reduced
-  (`Scheme.isReduced_reduction`);
+* `Scheme.reducedSubscheme Y = Y_red` (the closed subscheme of the nilradical), reduced
+  (`Scheme.isReduced_reducedSubscheme`);
 * `Scheme.existsUnique_component_of_isDomain_stalk`: if `𝒪_{Y,z}` is a domain, `z` lies on a
   unique irreducible component, of multiplicity `1` (its local rings at generizations of `z` are
   domains, `Scheme.isDomain_stalk_of_specializes`);
@@ -121,14 +121,18 @@ noncomputable def componentSubschemeι (Z : irreducibleComponents Y) :
     componentSubscheme Z ⟶ Y :=
   (IdealSheafData.vanishingIdeal ⟨Z.1, isClosed_of_mem_irreducibleComponents _ Z.2⟩).subschemeι
 
-/-- The reduced scheme `Y_red`: the closed subscheme defined by the nilradical. -/
-noncomputable abbrev reduction (Y : Scheme.{u}) : Scheme.{u} := Y.nilradical.subscheme
+/-- The reduced scheme `Y_red`: the closed subscheme defined by the nilradical.
+
+The Stacks Project in Lean has `AlgebraicGeometry.Scheme.reduction` (with `reductionι`); this is
+the repo's own definition, kept separate until they are compared. -/
+noncomputable abbrev reducedSubscheme (Y : Scheme.{u}) : Scheme.{u} := Y.nilradical.subscheme
 
 /-- The closed immersion `Y_red ⟶ Y`. -/
-noncomputable abbrev reductionι (Y : Scheme.{u}) : Y.reduction ⟶ Y := Y.nilradical.subschemeι
+noncomputable abbrev reducedSubschemeι (Y : Scheme.{u}) : Y.reducedSubscheme ⟶ Y :=
+  Y.nilradical.subschemeι
 
 /-- `Y_red` is reduced: it is covered by the spectra of the rings `Γ(Y, U) / nil(Γ(Y, U))`. -/
-instance isReduced_reduction (Y : Scheme.{u}) : IsReduced Y.reduction := by
+instance isReduced_reducedSubscheme (Y : Scheme.{u}) : IsReduced Y.reducedSubscheme := by
   have : ∀ i, IsReduced (Y.nilradical.subschemeCover.openCover.X i) := by
     rintro (U : Y.affineOpens)
     have : _root_.IsReduced (Γ(Y, U.1) ⧸ Y.nilradical.ideal U) := by
@@ -136,13 +140,13 @@ instance isReduced_reduction (Y : Scheme.{u}) : IsReduced Y.reduction := by
       rw [h]
       exact (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical _)
     exact (inferInstance : IsReduced (Spec (.of (Γ(Y, U.1) ⧸ Y.nilradical.ideal U))))
-  exact IsReduced.of_openCover (X := Y.reduction) Y.nilradical.subschemeCover.openCover
+  exact IsReduced.of_openCover (X := Y.reducedSubscheme) Y.nilradical.subschemeCover.openCover
 
 /-- The local rings of `Y_red` are quotients of those of `Y`, so their dimension is not larger. -/
-lemma ringKrullDim_stalk_reduction_le (Y : Scheme.{u}) (y : Y.reduction) :
-    ringKrullDim (Y.reduction.presheaf.stalk y) ≤
-      ringKrullDim (Y.presheaf.stalk (Y.reductionι y)) :=
-  ringKrullDim_le_of_surjective _ (Y.reductionι.stalkMap_surjective y)
+lemma ringKrullDim_stalk_reduction_le (Y : Scheme.{u}) (y : Y.reducedSubscheme) :
+    ringKrullDim (Y.reducedSubscheme.presheaf.stalk y) ≤
+      ringKrullDim (Y.presheaf.stalk (Y.reducedSubschemeι y)) :=
+  ringKrullDim_le_of_surjective _ (Y.reducedSubschemeι.stalkMap_surjective y)
 
 section DomainStalk
 

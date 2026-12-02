@@ -11,7 +11,7 @@ import SGA.Foundations.HenselianFinite
 
 Let `A` be a henselian local ring.
 
-* `HenselianLocalRing.of_ringEquiv`: being henselian is invariant under ring isomorphisms.
+* `HenselianLocalRing.of_ringEquiv'`: being henselian is invariant under ring isomorphisms.
 * `HenselianLocalRing.exists_isIdempotentElem_forall_le_of_finite`: a finite `A`-algebra splits
   off its local factor at a maximal ideal (Stacks 04GG (10)).
 * `HenselianLocalRing.exists_notMem_forall_le_and_finite`: if `S` is an `A`-algebra of finite
@@ -36,7 +36,7 @@ universe u
 namespace HenselianLocalRing
 
 /-- Being a henselian local ring is invariant under ring isomorphisms. -/
-theorem of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [HenselianLocalRing A]
+theorem of_ringEquiv' {A B : Type*} [CommRing A] [CommRing B] [HenselianLocalRing A]
     (e : A ≃+* B) : HenselianLocalRing B := by
   have : Nontrivial B := e.symm.toEquiv.nontrivial
   have : IsLocalRing B := .of_surjective' e.toRingHom e.surjective
@@ -226,7 +226,7 @@ theorem exists_opens_forall_specializes_isFinite_of_quasiFiniteAt {A : Type u} [
   have hVU : V ≤ g ⁻¹ᵁ ⊤ := by simp
   -- the base ring `Γ(Spec A, ⊤) ≅ A` is henselian local
   let e₀ : A ≃+* Γ(Spec (.of A), ⊤) := (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
-  have : HenselianLocalRing Γ(Spec (.of A), ⊤) := HenselianLocalRing.of_ringEquiv e₀
+  have : HenselianLocalRing Γ(Spec (.of A), ⊤) := HenselianLocalRing.of_ringEquiv' e₀
   let : Algebra Γ(Spec (.of A), ⊤) Γ(Y, V) := (g.appLE ⊤ V hVU).hom.toAlgebra
   have : Algebra.FiniteType Γ(Spec (.of A), ⊤) Γ(Y, V) := g.finiteType_appLE hU hV hVU
   let q := (hV.primeIdealOf ⟨y, hyV⟩).asIdeal

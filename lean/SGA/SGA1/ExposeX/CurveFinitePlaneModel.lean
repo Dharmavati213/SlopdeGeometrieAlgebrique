@@ -141,7 +141,7 @@ theorem isTopologicallyFG_of_planeCurve [Algebra k Z.functionField]
   have hval (d : D') : ValuationRing (D'.presheaf.stalk d) := by
     have := isIntegrallyClosed_stalk_normalization_fromSpecStalk_genericPoint (X := D) d
     have := IsPrincipalIdealRing.of_isIntegrallyClosed_of_ringKrullDim_le_one
-      ((AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim d).trans hdimD')
+      ((AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim' d).trans hdimD')
     infer_instance
   -- `K(Z) ≅ K(D) → K(D')`
   let ψ := PlaneCurve.functionFieldHom k x y

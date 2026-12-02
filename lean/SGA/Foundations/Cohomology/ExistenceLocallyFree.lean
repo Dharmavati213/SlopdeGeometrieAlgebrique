@@ -159,7 +159,7 @@ end TwistFree
 
 section CompatibleEpi
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 variable {A : CommRingCat.{u}} (I : Ideal A) {X : Scheme.{u}}
 
@@ -374,7 +374,7 @@ end Kernel
 
 section Existence
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 variable {X : Scheme.{u}}
 

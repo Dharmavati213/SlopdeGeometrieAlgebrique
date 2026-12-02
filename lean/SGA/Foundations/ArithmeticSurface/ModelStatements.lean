@@ -149,7 +149,7 @@ def PicTorsionModelStatement : Prop :=
       Nat.card (powMonoidHom ℓ : C.Pic →* C.Pic).ker ≤
         Nat.card (Submodule.torsionBy ℤ ((irreducibleComponents (closedFibre g) → ℤ) ⧸
             LinearMap.range (Scheme.intersectionMatrix (closedFibreHom g)).mulVecLin) (ℓ : ℤ)) *
-          Nat.card (powMonoidHom ℓ : (closedFibre g).reduction.Pic →* _).ker
+          Nat.card (powMonoidHom ℓ : (closedFibre g).reducedSubscheme.Pic →* _).ker
 
 /-- Stacks, Tags 0CE9 and 0CE8 (3) (statement): for a minimal model `X` (no component with
 `gᵢ = 0` and `(Cᵢ · Cᵢ) = -1`) of a smooth proper geometrically connected curve `C` with a
@@ -166,9 +166,9 @@ def GenusReducedFibreUpperStatement : Prop :=
       (∀ Z : irreducibleComponents (closedFibre g),
         ¬ (Scheme.componentGenus (closedFibreHom g) Z = 0 ∧
           Scheme.intersectionMatrix (closedFibreHom g) Z Z = -1)) →
-      ((closedFibre g).reductionι ≫ closedFibreHom g).genus ≤ f.genus ∧
+      ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g).genus ≤ f.genus ∧
       ((∃ Z : irreducibleComponents (closedFibre g), Scheme.componentMultiplicity Z ≠ 1) →
-        ((closedFibre g).reductionι ≫ closedFibreHom g).genus < f.genus)
+        ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g).genus < f.genus)
 
 /-- Stacks, Tag 0CEA (statement): for a regular proper model `X` of a smooth proper geometrically
 connected curve over the fraction field of a discrete valuation ring with algebraically closed
@@ -184,11 +184,11 @@ def GenusReducedFibreLowerStatement : Prop :=
     (∃ x : closedFibre g, IsClosed ({x} : Set (closedFibre g)) ∧
       IsRegularLocalRing ((closedFibre g).presheaf.stalk x)) →
     ∀ [Fintype (irreducibleComponents (closedFibre g))]
-      [Fintype (irreducibleComponents (closedFibre g).reduction)]
-      [QuasiSeparatedSpace (closedFibre g).reduction],
+      [Fintype (irreducibleComponents (closedFibre g).reducedSubscheme)]
+      [QuasiSeparatedSpace (closedFibre g).reducedSubscheme],
       (Scheme.intersectionMatrix (closedFibreHom g)).topGenus +
-          Scheme.geometricGenus ((closedFibre g).reductionι ≫ closedFibreHom g) ≤
-        ((closedFibre g).reductionι ≫ closedFibreHom g).genus
+          Scheme.geometricGenus ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g) ≤
+        ((closedFibre g).reducedSubschemeι ≫ closedFibreHom g).genus
 
 /-- Stacks, Tag 0D4J (consequence, statement): for a proper flat model `X` of a smooth proper
 geometrically connected curve `C` over the fraction field of a discrete valuation ring, the closed

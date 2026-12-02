@@ -25,7 +25,7 @@ over `kᵖ`, or `K ⊗_k k^{1/p}` is reduced). We prove:
 - `Algebra.FormallySmooth.linearIndependent_pow`: a formally smooth field extension satisfies
   MacLane's condition (Cartier's criterion; EGA 0_IV 21.4, Matsumura Thm 26.9). The proof uses
   the Jacobi–Zariski sequence `H₁(L_{K/k}) → K ⊗_k Ω_k → Ω_K` over `ℤ`.
-- `Algebra.IsSeparablyGenerated.of_linearIndepOn_pow`: for finitely generated `K / k`,
+- `Algebra.HasSeparatingTranscendenceBasis.of_linearIndepOn_pow`: for finitely generated `K / k`,
   MacLane's condition implies that `K` is separably generated (mathlib, Stacks 030W).
 - `Algebra.isReduced_tensorProduct_of_linearIndepOn_pow`: for arbitrary `K / k`, MacLane's
   condition implies that `L ⊗_k K` is reduced for every field `L` over `k`.
@@ -116,7 +116,7 @@ theorem KaehlerDifferential.exists_pow_eq_of_D_eq_zero {k : Type*} [Field k] (p 
   rwa [hbot, Submodule.mem_bot] at hω
 
 /-- In a field `k` of characteristic `p > 0`, the kernel of `d : k → Ω[k⁄ℤ]` is `kᵖ`. -/
-theorem KaehlerDifferential.D_eq_zero_iff_exists_pow_eq {k : Type*} [Field k] (p : ℕ)
+theorem KaehlerDifferential.D_eq_zero_iff_exists_pow_eq' {k : Type*} [Field k] (p : ℕ)
     [hp : Fact p.Prime] [CharP k p] {c : k} : D ℤ k c = 0 ↔ ∃ e, e ^ p = c := by
   refine ⟨exists_pow_eq_of_D_eq_zero p, ?_⟩
   rintro ⟨e, rfl⟩
@@ -282,10 +282,11 @@ variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 /-- MacLane's criterion (Stacks 030W, mathlib): a finitely generated extension `K / k`
 satisfying MacLane's condition is separably generated. -/
-theorem IsSeparablyGenerated.of_linearIndepOn_pow [EssFiniteType k K] (p : ℕ) [ExpChar k p]
+theorem HasSeparatingTranscendenceBasis.of_linearIndepOn_pow [EssFiniteType k K] (p : ℕ)
+    [ExpChar k p]
     (H : ∀ s : Finset K, LinearIndepOn k _root_.id (s : Set K) →
       LinearIndepOn k (· ^ p) (s : Set K)) :
-    IsSeparablyGenerated k K := by
+    HasSeparatingTranscendenceBasis k K := by
   rcases ‹ExpChar k p› with _ | hprime
   · exact .of_charZero
   · obtain ⟨s, hs, H⟩ :=
@@ -318,7 +319,7 @@ theorem isReduced_tensorProduct_of_linearIndepOn_pow (p : ℕ) [ExpChar k p]
       (hs.map' K'.val.toLinearMap (LinearMap.ker_eq_bot.mpr K'.val.injective))
     exact LinearIndependent.of_comp K'.val.toLinearMap this
   have : IsReduced (L ⊗[k] K') :=
-    (IsSeparablyGenerated.of_linearIndepOn_pow p H').isReduced_tensorProduct L
+    (HasSeparatingTranscendenceBasis.of_linearIndepOn_pow p H').isReduced_tensorProduct L
   have hle : B ≤ K'.toSubalgebra := ht ▸ IntermediateField.algebra_adjoin_le_adjoin k _
   exact isReduced_of_injective (Algebra.TensorProduct.map (AlgHom.id L L)
     (Subalgebra.inclusion hle)) (Module.Flat.lTensor_preserves_injective_linearMap (M := L)

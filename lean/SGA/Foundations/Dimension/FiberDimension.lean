@@ -27,8 +27,8 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.fiberDimAt_eq {A B : Type*} 
     (z : PrimeSpectrum B) : PrimeSpectrum.fiberDimAt A z = n := by
   set p := PrimeSpectrum.comap (algebraMap A B) z
   rw [PrimeSpectrum.fiberDimAt,
-    ← (PrimeSpectrum.preimageHomeomorphFiber A B p).topologicalKrullDimAt_eq]
-  exact IsStandardSmoothOfRelativeDimension.topologicalKrullDimAt_eq p.asIdeal.ResidueField n _
+    ← (PrimeSpectrum.preimageHomeomorphFiber A B p).localTopologicalKrullDim_eq]
+  exact IsStandardSmoothOfRelativeDimension.localTopologicalKrullDim_eq p.asIdeal.ResidueField n _
 
 namespace AlgebraicGeometry.Scheme.Hom
 
@@ -46,7 +46,7 @@ theorem fiberDimAt_fromSpec (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hU : IsAf
     rw [← Scheme.Hom.comp_apply, ← IsAffineOpen.SpecMap_appLE_fromSpec f hU hV e]
     rfl
   rw [fiberDimAt_eq, PrimeSpectrum.fiberDimAt]
-  refine (hV.fromSpec.isOpenEmbedding.topologicalKrullDimAt_preimage_singleton
+  refine (hV.fromSpec.isOpenEmbedding.localTopologicalKrullDim_preimage_singleton
     (φ := PrimeSpectrum.comap (algebraMap Γ(Y, U) Γ(X, V))) (f := f) (fun z₁ z₂ ↦ ?_) z).symm
   rw [key, key]
   exact hU.fromSpec.isOpenEmbedding.injective.eq_iff.symm

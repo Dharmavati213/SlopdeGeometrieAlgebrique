@@ -167,10 +167,10 @@ lemma isSepClosed_residueField_closedPoint (A : CommRingCat.{u}) [IsStrictlyHens
   have e₁ : ResidueField A ≃+* (maximalIdeal A).ResidueField :=
     RingEquiv.ofBijective (algebraMap (A ⧸ maximalIdeal A) (maximalIdeal A).ResidueField)
       (Ideal.bijective_algebraMap_quotient_residueField _)
-  have : IsSepClosed (maximalIdeal A).ResidueField := IsSepClosed.of_ringEquiv e₁
+  have : IsSepClosed (maximalIdeal A).ResidueField := IsSepClosed.of_ringEquiv' e₁
   let e₂ : (maximalIdeal A).ResidueField ≃+* (Spec A).residueField (closedPoint A) :=
     (Scheme.Spec.residueFieldIso A (closedPoint A)).commRingCatIsoToRingEquiv.symm
-  exact IsSepClosed.of_ringEquiv e₂
+  exact IsSepClosed.of_ringEquiv' e₂
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **I.10.8**: let `f : X ⟶ Y` be quasi-finite, separated, universally open and of finite type,

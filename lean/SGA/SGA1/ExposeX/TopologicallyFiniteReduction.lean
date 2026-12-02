@@ -345,7 +345,8 @@ theorem exists_isNormalScheme_isFinite_projectiveSpace (k : Type u) [Field k] [P
     ?_⟩
   calc topologicalKrullDim _ ≤ topologicalKrullDim X'' :=
         Scheme.Hom.topologicalKrullDim_le_of_locallyQuasiFinite ν
-    _ = topologicalKrullDim X := topologicalKrullDim_eq_of_isIso_morphismRestrict s (π'' ≫ s) π'' hU
+    _ = topologicalKrullDim X :=
+      topologicalKrullDim_eq_of_isIso_morphismRestrict' s (π'' ≫ s) π'' hU
 
 /-- **SGA's proof of X.2.9 with Chow's lemma and normalization done**, inside a class `P` of
 algebraically closed fields: `π₁(X)` is topologically finitely generated for every proper

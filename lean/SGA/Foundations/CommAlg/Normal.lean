@@ -25,7 +25,7 @@ For a noetherian domain `R`, normality is controlled by the associated primes of
 Applied to regular rings, whose localizations at the associated primes of `R/bR` have
 dimension `≤ 1` because regular local rings are Cohen–Macaulay, this gives:
 
-* `IsRegularRing.isIntegrallyClosed`, `IsRegularLocalRing.isIntegrallyClosed`: a regular domain,
+* `IsRegularRing.isIntegrallyClosed'`, `IsRegularLocalRing.isIntegrallyClosed`: a regular domain,
   in particular a regular local ring, is integrally closed (Stacks 0567).
 -/
 
@@ -138,7 +138,7 @@ theorem IsRegularLocalRing.exists_eq_mul_of_forall_maximalIdeal {S : Type u} [Co
     (hbm : b ∈ maximalIdeal S) (h : ∀ u ∈ maximalIdeal S, ∃ c, u * a = b * c) :
     ∃ c, a = b * c := by
   have hdepth : (2 : ℕ∞) ≤ (maximalIdeal S).depth S := by
-    have := IsRegularLocalRing.depth_eq_ringKrullDim (R := S)
+    have := IsRegularLocalRing.depth_eq_ringKrullDim' (R := S)
     rw [← this] at hdim
     exact WithBot.coe_le_coe.mp hdim
   have hreg : IsSMulRegular S b := (IsRegular.of_ne_zero hb).left
@@ -159,7 +159,7 @@ theorem IsRegularLocalRing.exists_eq_mul_of_forall_maximalIdeal {S : Type u} [Co
 
 /-- A regular domain is integrally closed (Stacks 0567). -/
 @[stacks 0567]
-theorem IsRegularRing.isIntegrallyClosed [IsRegularRing R] : IsIntegrallyClosed R := by
+theorem IsRegularRing.isIntegrallyClosed' [IsRegularRing R] : IsIntegrallyClosed R := by
   refine IsIntegrallyClosed.of_forall_associatedPrimes fun b hb P _ hP ↦ ?_
   apply IsRegularLocalRing.isIntegrallyClosed_of_ringKrullDim_le_one
   by_contra! hdim
@@ -250,4 +250,4 @@ end Domain
 
 /-- A regular local ring is integrally closed (Stacks 0567). -/
 instance IsRegularLocalRing.isIntegrallyClosed [IsRegularLocalRing R] : IsIntegrallyClosed R :=
-  IsRegularRing.isIntegrallyClosed
+  IsRegularRing.isIntegrallyClosed'

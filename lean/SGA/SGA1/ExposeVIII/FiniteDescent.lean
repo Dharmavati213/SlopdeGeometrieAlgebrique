@@ -241,11 +241,11 @@ theorem isQuasiAffine_preimage_of_quasiFinite {V : Y.Opens} (hV : IsAffineOpen V
 
 /-- VIII.6.2 (and VIII.6.6): a quasi-finite separated morphism is quasi-affine. No noetherian
 hypothesis is needed. -/
-theorem isQuasiAffineHom_of_quasiFinite : IsQuasiAffineHom f :=
+theorem isQuasiAffineHom_of_quasiFinite : IsQuasiAffineMorphism f :=
   ⟨fun _ hV ↦ isQuasiAffine_preimage_of_quasiFinite f hV⟩
 
 /-- VIII.6.2: a quasi-finite separated morphism is quasi-affine, "a fortiori quasi-projective". -/
-theorem isQuasiProjective_of_quasiFinite : IsQuasiProjective f :=
+theorem isQuasiProjective_of_quasiFinite : IsQuasiProjectiveMorphism f :=
   have := isQuasiAffineHom_of_quasiFinite f
   inferInstance
 

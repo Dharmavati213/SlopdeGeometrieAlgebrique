@@ -11,7 +11,7 @@ import SGA.SGA1.ExposeII.PermanenceSmooth
 # SGA 1, Exposé II, II.5.1: étale coordinates over a field
 
 Let `X = Spec S` be of finite type over a field `k`, `x` a point where `X` has dimension `n`
-(`topologicalKrullDimAt`, `SGA.Foundations.Dimension`), and `f : X → 𝔸ⁿ_k` given by `f₁,…,fₙ`.
+(`localTopologicalKrullDim`, `SGA.Foundations.Dimension`), and `f : X → 𝔸ⁿ_k` given by `f₁,…,fₙ`.
 Then `f` is étale at `x` iff the `dfᵢ` form a basis of `Ω¹_{X/k}` at `x` iff they generate it
 (`isEtaleAt_tfae`). The key step is SGA's: if the `dfᵢ` generate `Ω¹`, `f` is unramified at `x`,
 hence at the generic point of a component of dimension `n` through `x`, which is then mapped to
@@ -69,7 +69,7 @@ so `k[t]_{f(x)} → 𝒪_x` is injective, and I.9.5 (ii) makes it flat. -/
 theorem isEtaleAt_of_span_eq_top {k S : Type u} [Field k] [CommRing S] [Algebra k S]
     [FiniteType k S] {n : ℕ} [Algebra (MvPolynomial (Fin n) k) S]
     [IsScalarTower k (MvPolynomial (Fin n) k) S] (Q : Ideal S) [Q.IsPrime]
-    (hn : topologicalKrullDimAt (PrimeSpectrum S) ⟨Q, ‹_›⟩ = n)
+    (hn : localTopologicalKrullDim (PrimeSpectrum S) ⟨Q, ‹_›⟩ = n)
     (hspan : Submodule.span (Localization.AtPrime Q) (Set.range fun i ↦
       D k (Localization.AtPrime Q) (algebraMap (MvPolynomial (Fin n) k) _ (X i))) = ⊤) :
     IsEtaleAt (MvPolynomial (Fin n) k) Q := by
@@ -87,7 +87,7 @@ theorem isEtaleAt_of_span_eq_top {k S : Type u} [Field k] [CommRing S] [Algebra 
   -- an irreducible component `V(𝔭)` through `x` of dimension `n`
   have hsup : (⨆ (p : PrimeSpectrum S) (_ : IsMin p) (_ : p ≤ ⟨Q, ‹_›⟩), coheight p) =
       (n : ℕ∞) := by
-    rw [FiniteType.topologicalKrullDimAt_eq_iSup k] at hn
+    rw [FiniteType.localTopologicalKrullDim_eq_iSup k] at hn
     exact_mod_cast hn
   obtain ⟨p, hpmin, hpQ, hp⟩ : ∃ p : PrimeSpectrum S, IsMin p ∧ p ≤ ⟨Q, ‹_›⟩ ∧
       coheight p = n := by
@@ -180,7 +180,7 @@ theorem isEtaleAt_of_span_eq_top {k S : Type u} [Field k] [CommRing S] [Algebra 
 basis of `Ω¹_{X/k}` at `x`; (iii) the `dfᵢ` generate `Ω¹_{X/k}` at `x`. -/
 theorem isEtaleAt_tfae {k S : Type u} [Field k] [CommRing S] [Algebra k S] [FiniteType k S]
     {n : ℕ} [Algebra (MvPolynomial (Fin n) k) S] [IsScalarTower k (MvPolynomial (Fin n) k) S]
-    (Q : Ideal S) [Q.IsPrime] (hn : topologicalKrullDimAt (PrimeSpectrum S) ⟨Q, ‹_›⟩ = n) :
+    (Q : Ideal S) [Q.IsPrime] (hn : localTopologicalKrullDim (PrimeSpectrum S) ⟨Q, ‹_›⟩ = n) :
     List.TFAE [IsEtaleAt (MvPolynomial (Fin n) k) Q,
       LinearIndependent (Localization.AtPrime Q) (fun i ↦
           D k (Localization.AtPrime Q) (algebraMap (MvPolynomial (Fin n) k) _ (X i))) ∧

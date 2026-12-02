@@ -28,7 +28,7 @@ generic line through a point (outline in `SGA.SGA1.ExposeXI.ProjectiveSpace`; th
 universe u
 
 open CategoryTheory Limits AlgebraicGeometry MvPolynomial HomogeneousLocalization
-  AlgebraicGeometry.ProjectiveSpace TensorProduct LaurentPolynomial
+  AlgebraicGeometry.IndexedProjectiveSpace TensorProduct LaurentPolynomial
 
 namespace SGA.SGA1.ExposeXI.ProjectiveSpace
 

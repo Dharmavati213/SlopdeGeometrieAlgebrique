@@ -18,14 +18,14 @@ relative notion.
 
 - `Scheme.IsQuasiAffine.of_iSup_basicOpen_eq_top`: a quasi-compact scheme covered by quasi-affine
   basic opens `X_{tᵢ}` of global sections is quasi-affine.
-- `AlgebraicGeometry.IsQuasiAffineHom`: the class of quasi-affine morphisms, with the instance
-  `HasAffineProperty @IsQuasiAffineHom fun X _ _ _ ↦ X.IsQuasiAffine`. In particular being
+- `AlgebraicGeometry.IsQuasiAffineMorphism`: the class of quasi-affine morphisms, with the instance
+  `HasAffineProperty @IsQuasiAffineMorphism fun X _ _ _ ↦ X.IsQuasiAffine`. In particular being
   quasi-affine is local on the target.
 - Quasi-affine morphisms are quasi-compact and separated, stable under composition and base change;
   affine morphisms and quasi-compact immersions are quasi-affine.
-- `Scheme.IsQuasiAffine.of_isQuasiAffineHom`: the source of a quasi-affine morphism to a
+- `Scheme.IsQuasiAffine.of_isQuasiAffineMorphism`: the source of a quasi-affine morphism to a
   quasi-affine scheme is quasi-affine.
-- `IsQuasiAffineHom.of_comp`: if `f ≫ g` is quasi-affine and `g` is quasi-separated, `f` is
+- `IsQuasiAffineMorphism.of_comp`: if `f ≫ g` is quasi-affine and `g` is quasi-separated, `f` is
   quasi-affine.
 -/
 
@@ -84,17 +84,21 @@ lemma of_iSup_basicOpen_eq_top (X : Scheme.{u}) [CompactSpace X] {ι : Type*}
 end Scheme.IsQuasiAffine
 
 /-- A morphism of schemes `f : X ⟶ Y` is quasi-affine if the inverse image of every affine open
-subset of `Y` is a quasi-affine scheme (EGA II 5.1.1). -/
+subset of `Y` is a quasi-affine scheme (EGA II 5.1.1).
+
+The Stacks Project in Lean has `AlgebraicGeometry.IsQuasiAffineHom` (Stacks 01SK); this is the
+repo's own definition, kept separate until they are compared. -/
 @[mk_iff]
-class IsQuasiAffineHom (f : X ⟶ Y) : Prop where
+class IsQuasiAffineMorphism (f : X ⟶ Y) : Prop where
   isQuasiAffine_preimage : ∀ U : Y.Opens, IsAffineOpen U → (f ⁻¹ᵁ U).toScheme.IsQuasiAffine
 
-lemma IsAffineOpen.isQuasiAffine_preimage {U : Y.Opens} (hU : IsAffineOpen U) [IsQuasiAffineHom f] :
+lemma IsAffineOpen.isQuasiAffine_preimage {U : Y.Opens} (hU : IsAffineOpen U)
+    [IsQuasiAffineMorphism f] :
     (f ⁻¹ᵁ U).toScheme.IsQuasiAffine :=
-  IsQuasiAffineHom.isQuasiAffine_preimage U hU
+  IsQuasiAffineMorphism.isQuasiAffine_preimage U hU
 
 set_option backward.isDefEq.respectTransparency false in
-instance : HasAffineProperty @IsQuasiAffineHom fun X _ _ _ ↦ X.IsQuasiAffine where
+instance : HasAffineProperty @IsQuasiAffineMorphism fun X _ _ _ ↦ X.IsQuasiAffine where
   isLocal_affineProperty := by
     constructor
     · apply AffineTargetMorphismProperty.respectsIso_mk
@@ -124,37 +128,39 @@ instance : HasAffineProperty @IsQuasiAffineHom fun X _ _ _ ↦ X.IsQuasiAffine w
   eq_targetAffineLocally' := by
     ext X Y f
     simp only [targetAffineLocally, Scheme.affineOpens, Set.coe_ofPred, Set.mem_ofPred_eq,
-      Subtype.forall, isQuasiAffineHom_iff]
+      Subtype.forall, isQuasiAffineMorphism_iff]
 
 set_option backward.isDefEq.respectTransparency false in
-lemma isQuasiAffineHom_iff_isQuasiAffine [IsAffine Y] : IsQuasiAffineHom f ↔ X.IsQuasiAffine :=
-  HasAffineProperty.iff_of_isAffine (P := @IsQuasiAffineHom)
+lemma isQuasiAffineMorphism_iff_isQuasiAffine [IsAffine Y] :
+    IsQuasiAffineMorphism f ↔ X.IsQuasiAffine :=
+  HasAffineProperty.iff_of_isAffine (P := @IsQuasiAffineMorphism)
 
-lemma isQuasiAffine_of_isQuasiAffineHom [IsAffine Y] [IsQuasiAffineHom f] : X.IsQuasiAffine :=
-  (isQuasiAffineHom_iff_isQuasiAffine f).mp ‹_›
+lemma isQuasiAffine_of_isQuasiAffineMorphism [IsAffine Y] [IsQuasiAffineMorphism f] :
+    X.IsQuasiAffine :=
+  (isQuasiAffineMorphism_iff_isQuasiAffine f).mp ‹_›
 
 set_option backward.isDefEq.respectTransparency false in
-instance : IsZariskiLocalAtTarget @IsQuasiAffineHom := inferInstance
+instance : IsZariskiLocalAtTarget @IsQuasiAffineMorphism := inferInstance
 
-instance (U : Y.Opens) [IsQuasiAffineHom f] : IsQuasiAffineHom (f ∣_ U) :=
+instance (U : Y.Opens) [IsQuasiAffineMorphism f] : IsQuasiAffineMorphism (f ∣_ U) :=
   IsZariskiLocalAtTarget.restrict ‹_› U
 
-instance (priority := 900) [IsAffineHom f] : IsQuasiAffineHom f :=
+instance (priority := 900) [IsAffineHom f] : IsQuasiAffineMorphism f :=
   ⟨fun _ hU ↦ have : IsAffine _ := hU.preimage f; inferInstance⟩
 
-instance (priority := 900) [IsQuasiAffineHom f] : QuasiCompact f :=
+instance (priority := 900) [IsQuasiAffineMorphism f] : QuasiCompact f :=
   quasiCompact_iff_forall_isAffineOpen.mpr fun _ hU ↦
     have := hU.isQuasiAffine_preimage f
     isCompact_iff_compactSpace.mpr this.toCompactSpace
 
-instance (priority := 900) [IsQuasiAffineHom f] : IsSeparated f := by
+instance (priority := 900) [IsQuasiAffineMorphism f] : IsSeparated f := by
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (fun U : Y.affineOpens ↦ U.1)
     (iSup_affineOpens_eq_top Y) fun U ↦ ?_
   have := U.2.isQuasiAffine_preimage f
   infer_instance
 
 /-- A quasi-compact immersion is quasi-affine. -/
-instance (priority := 900) [IsImmersion f] [QuasiCompact f] : IsQuasiAffineHom f := by
+instance (priority := 900) [IsImmersion f] [QuasiCompact f] : IsQuasiAffineMorphism f := by
   refine ⟨fun U hU ↦ ?_⟩
   have : IsAffine U := hU
   have : CompactSpace (f ⁻¹ᵁ U) := isCompact_iff_compactSpace.mp (f.isCompact_preimage hU.isCompact)
@@ -162,7 +168,7 @@ instance (priority := 900) [IsImmersion f] [QuasiCompact f] : IsQuasiAffineHom f
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The source of a quasi-affine morphism to a quasi-affine scheme is quasi-affine. -/
-lemma Scheme.IsQuasiAffine.of_isQuasiAffineHom [IsQuasiAffineHom f] [Y.IsQuasiAffine] :
+lemma Scheme.IsQuasiAffine.of_isQuasiAffineMorphism [IsQuasiAffineMorphism f] [Y.IsQuasiAffine] :
     X.IsQuasiAffine := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let t : { r : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen r) } → Γ(X, ⊤) := fun r ↦ f.appTop r.1
@@ -177,22 +183,22 @@ lemma Scheme.IsQuasiAffine.of_isQuasiAffineHom [IsQuasiAffineHom f] [Y.IsQuasiAf
   · rw [← Scheme.preimage_basicOpen_top]
     exact r.2.isQuasiAffine_preimage f
 
-instance [IsQuasiAffineHom f] [IsQuasiAffineHom g] : IsQuasiAffineHom (f ≫ g) := by
+instance [IsQuasiAffineMorphism f] [IsQuasiAffineMorphism g] : IsQuasiAffineMorphism (f ≫ g) := by
   refine ⟨fun U hU ↦ ?_⟩
   have := hU.isQuasiAffine_preimage g
   rw [Scheme.Hom.comp_preimage]
-  exact .of_isQuasiAffineHom (f ∣_ (g ⁻¹ᵁ U))
+  exact .of_isQuasiAffineMorphism (f ∣_ (g ⁻¹ᵁ U))
 
-instance : MorphismProperty.IsMultiplicative @IsQuasiAffineHom where
+instance : MorphismProperty.IsMultiplicative @IsQuasiAffineMorphism where
   id_mem _ := inferInstance
   comp_mem _ _ _ _ := inferInstance
 
 
 set_option backward.isDefEq.respectTransparency false in
-instance isQuasiAffineHom_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @IsQuasiAffineHom := by
+instance isQuasiAffineMorphism_isStableUnderBaseChange :
+    MorphismProperty.IsStableUnderBaseChange @IsQuasiAffineMorphism := by
   apply HasAffineProperty.isStableUnderBaseChange
-  let := HasAffineProperty.isLocal_affineProperty @IsQuasiAffineHom
+  let := HasAffineProperty.isLocal_affineProperty @IsQuasiAffineMorphism
   apply AffineTargetMorphismProperty.IsStableUnderBaseChange.mk
   intro X Y S _ _ f g (H : Y.IsQuasiAffine)
   have : QuasiCompact (pullback.fst f g) := MorphismProperty.pullback_fst _ _ inferInstance
@@ -206,35 +212,35 @@ instance isQuasiAffineHom_isStableUnderBaseChange :
   exact .of_isImmersion (pullback.map f g f h (𝟙 _) Y.toSpecΓ (𝟙 _) _ _)
 
 set_option backward.isDefEq.respectTransparency false in
-instance {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsQuasiAffineHom g] :
-    IsQuasiAffineHom (pullback.fst f g) :=
+instance {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsQuasiAffineMorphism g] :
+    IsQuasiAffineMorphism (pullback.fst f g) :=
   MorphismProperty.pullback_fst _ _ ‹_›
 
 set_option backward.isDefEq.respectTransparency false in
-instance {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsQuasiAffineHom f] :
-    IsQuasiAffineHom (pullback.snd f g) :=
+instance {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) [IsQuasiAffineMorphism f] :
+    IsQuasiAffineMorphism (pullback.snd f g) :=
   MorphismProperty.pullback_snd _ _ ‹_›
 
-instance : MorphismProperty.HasOfPostcompProperty @IsQuasiAffineHom @QuasiSeparated :=
+instance : MorphismProperty.HasOfPostcompProperty @IsQuasiAffineMorphism @QuasiSeparated :=
   MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr
-    fun _ _ _ _ ↦ inferInstanceAs (IsQuasiAffineHom _)
+    fun _ _ _ _ ↦ inferInstanceAs (IsQuasiAffineMorphism _)
 
 /-- If `f ≫ g` is quasi-affine and `g` is quasi-separated, then `f` is quasi-affine. -/
-lemma IsQuasiAffineHom.of_comp [IsQuasiAffineHom (f ≫ g)] [QuasiSeparated g] :
-    IsQuasiAffineHom f :=
+lemma IsQuasiAffineMorphism.of_comp [IsQuasiAffineMorphism (f ≫ g)] [QuasiSeparated g] :
+    IsQuasiAffineMorphism f :=
   MorphismProperty.of_postcomp _ _ g ‹_› ‹_›
 
 /-- A morphism from a quasi-affine scheme is quasi-affine as soon as it is quasi-compact. -/
-lemma isQuasiAffineHom_of_isQuasiAffine [X.IsQuasiAffine] [QuasiCompact f] :
-    IsQuasiAffineHom f := by
+lemma isQuasiAffineMorphism_of_isQuasiAffine [X.IsQuasiAffine] [QuasiCompact f] :
+    IsQuasiAffineMorphism f := by
   refine ⟨fun U hU ↦ ?_⟩
   have : CompactSpace (f ⁻¹ᵁ U) := isCompact_iff_compactSpace.mp (f.isCompact_preimage hU.isCompact)
   infer_instance
 
 /-- A morphism is quasi-affine iff it is quasi-compact and, for every affine open `U` of the
 target, the canonical morphism `f⁻¹(U) ⟶ Spec Γ(f⁻¹(U), 𝒪)` is an open immersion. -/
-lemma isQuasiAffineHom_iff_isOpenImmersion_toSpecΓ :
-    IsQuasiAffineHom f ↔ QuasiCompact f ∧
+lemma isQuasiAffineMorphism_iff_isOpenImmersion_toSpecΓ :
+    IsQuasiAffineMorphism f ↔ QuasiCompact f ∧
       ∀ U : Y.Opens, IsAffineOpen U → IsOpenImmersion (f ⁻¹ᵁ U).toScheme.toSpecΓ := by
   refine ⟨fun _ ↦ ⟨inferInstance, fun U hU ↦ have := hU.isQuasiAffine_preimage f;
     inferInstance⟩, fun ⟨_, H⟩ ↦ ⟨fun U hU ↦ ?_⟩⟩

@@ -343,7 +343,7 @@ def appLinearEquiv {X : Scheme.{u}} {P Q : X.Modules} (e : P ≅ Q) (V : X.Opens
     rw [← Scheme.Modules.Hom.comp_app_apply, e.inv_hom_id]
     rfl
 
-open ProjectiveSpace
+open IndexedProjectiveSpace
 
 variable {A : CommRingCat.{u}} [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
   {X : Scheme.{u}} {τ : Type u} [Finite τ] (κ : X ⟶ ℙ(τ; Spec A)) [IsClosedImmersion κ]

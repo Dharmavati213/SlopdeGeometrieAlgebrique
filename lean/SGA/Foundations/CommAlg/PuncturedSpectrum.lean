@@ -584,7 +584,7 @@ lemma IsRegularLocalRing.exists_regular_pair (hdim : ringKrullDim R = 2) :
 lemma IsRegularLocalRing.exists_isWeaklyRegular_pair (hdim : 2 ≤ ringKrullDim R) :
     ∃ x y : R, x ∈ maximalIdeal R ∧ y ∈ maximalIdeal R ∧ IsWeaklyRegular R [x, y] := by
   have hdepth : ((2 : ℕ) : ℕ∞) ≤ (maximalIdeal R).depth R := by
-    have := IsRegularLocalRing.depth_eq_ringKrullDim (R := R)
+    have := IsRegularLocalRing.depth_eq_ringKrullDim' (R := R)
     rw [← this] at hdim
     exact WithBot.coe_le_coe.mp hdim
   obtain ⟨rs, hlen, hmem, hrs⟩ := (Ideal.le_depth_iff (maximalIdeal R) R 2).mp hdepth

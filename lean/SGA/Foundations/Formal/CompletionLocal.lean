@@ -52,7 +52,7 @@ namespace Scheme.IdealSheafData
 variable {X Y : Scheme.{u}}
 
 /-- Pulling back an ideal sheaf along an open immersion commutes with powers. -/
-lemma comap_pow_of_isOpenImmersion (𝓘 : X.IdealSheafData) (f : Y ⟶ X) [IsOpenImmersion f]
+lemma comap_pow_of_isOpenImmersion' (𝓘 : X.IdealSheafData) (f : Y ⟶ X) [IsOpenImmersion f]
     (k : ℕ) : (𝓘 ^ k).comap f = 𝓘.comap f ^ k := by
   ext V : 2
   let e := (f.appIso V).symm.commRingCatIsoToRingEquiv
@@ -75,7 +75,7 @@ lemma isOpenImmersion_subschemeMap (J : Y.IdealSheafData) (K : X.IdealSheafData)
 variable (𝓘 : X.IdealSheafData) (f : Y ⟶ X) [IsOpenImmersion f]
 
 lemma pow_le_map_comap_pow (n : ℕ) : 𝓘 ^ n ≤ (𝓘.comap f ^ n).map f := by
-  rw [← comap_pow_of_isOpenImmersion]
+  rw [← comap_pow_of_isOpenImmersion']
   exact le_map_comap _ f
 
 /-- The open immersions `V((f⁻¹𝓘)ⁿ⁺¹) ⟶ V(𝓘ⁿ⁺¹)`, as a morphism of thickening sequences. -/
@@ -88,7 +88,7 @@ noncomputable def infinitesimalDiagramMap :
 
 instance (n : ℕ) : IsOpenImmersion ((𝓘.infinitesimalDiagramMap f).app n) :=
   isOpenImmersion_subschemeMap _ _ f (𝓘.pow_le_map_comap_pow f (n + 1))
-    (comap_pow_of_isOpenImmersion 𝓘 f (n + 1)).symm
+    (comap_pow_of_isOpenImmersion' 𝓘 f (n + 1)).symm
 
 /-- The open immersion of formal completions `Û ⟶ X̂` induced by an open immersion `U ⟶ X`
 (EGA I, §10.8). -/

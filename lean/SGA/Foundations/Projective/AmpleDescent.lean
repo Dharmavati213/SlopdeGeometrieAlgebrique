@@ -173,7 +173,7 @@ lemma awayToSections_algebraMap {d : ℕ} {s : L.sectionRing R} (hs : s ∈ L.se
   have e : algebraMap R (Away (L.sectionGrading R) s) r =
       Away.mk _ hs 0 (algebraMap R (L.sectionRing R) r) h0 := by
     ext
-    rw [Away.val_mk, val_algebraMap,
+    rw [Away.val_mk, val_algebraMap',
       show (⟨s ^ 0, ⟨0, rfl⟩⟩ : Submonoid.powers s) = 1 from Subtype.ext (pow_zero s),
       Localization.mk_one_eq_algebraMap, ← IsScalarTower.algebraMap_apply]
   refine famConst_injective (L := L) (L.secLocus R s) ?_

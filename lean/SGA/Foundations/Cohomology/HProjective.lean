@@ -17,9 +17,9 @@ followed by the projection, `AlgebraicGeometry.IsHProjective`) and `M` a coheren
 Then every `Hᵖ(X, M)` is a finitely generated `A`-module (`properFiniteness_of_isHProjective`).
 This is the case of H-projective morphisms of `ProperFinitenessStatement`.
 
-The proof identifies `ℙ(σ; Spec A)` with `Proj A[x₀, …, x_r]` (`ProjectiveSpace.isoProj`,
-`ProjectiveSpace.projRenameIso`) and applies `projectiveSpace.finite_H_of_isClosedImmersion`; if
-`σ` is empty, `X` is empty and its cohomology vanishes.
+The proof identifies `ℙ(σ; Spec A)` with `Proj A[x₀, …, x_r]` (`IndexedProjectiveSpace.isoProj`,
+`IndexedProjectiveSpace.projRenameIso`) and applies `projectiveSpace.finite_H_of_isClosedImmersion`;
+if `σ` is empty, `X` is empty and its cohomology vanishes.
 -/
 
 universe u
@@ -45,7 +45,7 @@ lemma Scheme.Modules.subsingleton_H_of_isEmpty {X : Scheme.{u}} [IsEmpty X] (M :
     rw [e]
     exact h
 
-namespace ProjectiveSpace
+namespace IndexedProjectiveSpace
 
 /-- `Proj R[σ]` is empty for `σ` empty: the irrelevant ideal of `R[∅] = R` is zero. -/
 lemma isEmpty_proj_of_isEmpty {σ : Type*} {R : Type*} [CommRing R] [IsEmpty σ] :
@@ -75,9 +75,9 @@ lemma surjective_specStructureRingHom_projToSpec (σ R : Type u) [CommRing R] [F
   exact (ConcreteCategory.bijective_of_isIso _).2.comp
     (ConcreteCategory.bijective_of_isIso _).2
 
-end ProjectiveSpace
+end IndexedProjectiveSpace
 
-open ProjectiveSpace in
+open IndexedProjectiveSpace in
 /-- **Finiteness of cohomology for projective morphisms over an affine noetherian base**
 (EGA III 2.2.1 and 3.2.1 in the projective case; Stacks Tag 02O5; Hartshorne III.5.2 (a) and
 III.8.8 (b)): for `A` noetherian, `f : X ⟶ Spec A` H-projective and `M` coherent, every
