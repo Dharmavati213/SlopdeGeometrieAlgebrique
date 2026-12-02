@@ -69,6 +69,16 @@ import SGA.SGA1.ExposeIX.DescentFinitePresentationScheme
 import SGA.SGA1.ExposeIX.ConnectedFibresDescent
 import SGA.SGA1.ExposeIX.GeometricallyTrivialConstructible
 import SGA.SGA1.ExposeIX.NonProperDescentCounterexample
+import SGA.SGA1.ExposeIX.FundamentalGroupMap
+import SGA.SGA1.ExposeIX.PinchingGroup
+import SGA.SGA1.ExposeIX.PinchingAbstract
+import SGA.SGA1.ExposeIX.PinchingPoints
+import SGA.SGA1.ExposeIX.PinchingData
+import SGA.SGA1.ExposeIX.PinchingPaths
+import SGA.SGA1.ExposeIX.PinchingPresentation
+import SGA.SGA1.ExposeIX.PinchingRationalCurve
+import SGA.SGA1.ExposeIX.PinchingStatement
+import SGA.SGA1.ExposeIX.PinchingClosedCounterexample
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 
@@ -134,9 +144,15 @@ This module is the barrel for the Lean formalization of the exposé.
   `LocalProperDescentNoetherian` (`S` locally noetherian), `LocalProperDescentModel`,
   `LocalProperDescentLimit` (a noetherian model by EGA IV 8), `LocalProperDescentGeneral`.
 
-Not formalized: IX.5.1 when `S'` or `S''` is not connected, IX.5.3, IX.5.4 itself (the
-presentation of `π₁(S)`), IX.5.5 and IX.5.7; of IX.5.8 only the group-theoretic translation;
-IX.6.12 for `X'` étale and not proper over `X`, and for a Jacobson base; the counterexample
-IX.6.10.
+* IX.5.1–5.3 (`DescentPresentationScheme`, `DescentFinitePresentationScheme`), IX.5.6
+  (`ConnectedFibresDescent`), IX.6.10 (`NonProperDescentCounterexample`), IX.6.12
+  (`GeometricallyTrivialConstructible`);
+* IX.5.4 is false as printed (`not_pinchingStatement`); it holds if `T` is closed and the residue
+  fields at its points are separably closed
+  (`pinchingStatementWith_isClosed_and_isSepClosed`); IX.5.5 for curves covered by `ℙ¹`
+  (`PinchingRationalCurve`).
+
+Not formalized: IX.5.7; of IX.5.8 only the group-theoretic translation; the counterexample to
+IX.6.1 for fibres that are not quasi-separated.
 The items still stated as `…Statement` are listed in `docs/formalization.md`.
 -/

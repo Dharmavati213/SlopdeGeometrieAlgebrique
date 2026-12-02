@@ -296,8 +296,15 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   `ker_autMap_eq_geometricFibres_isClosed`; `ExposeIX/GeometricallyTrivialLocus.lean`). The proof
   goes through IX.6.7, not IX.6.6.
 
-**Not formalized:** IX.5.4 in a corrected form (as printed it is false, see the corrections) and
-IX.5.5; IX.5.7; IX.5.8 beyond the group theory.
+- IX.5.4, corrected: for `T` closed and discrete with separably closed residue fields
+  (`pinchingStatementWith_isClosed_and_isSepClosed`, `PinchingData.isGaloisTypeCompletion_pinchHom`).
+  As printed it is false (`not_pinchingStatement`, universe 0), and each condition alone is not enough
+  (`not_pinchingStatementWith_isClosed`, `not_pinchingStatementWith_isSepClosed`).
+- IX.5.5 for a finite surjective `ℙ¹ → S` with one special closed point, over an algebraically closed
+  field (`nonempty_freeProfiniteGroup_equiv_of_projectiveLine`), counting the points of the fibre
+  (SGA counts analytic branches, with the normalization).
+
+**Not formalized:** IX.5.7; IX.5.8 beyond the group theory.
 
 #### X — Specialization of the fundamental group
 
@@ -381,7 +388,12 @@ IX.5.5; IX.5.7; IX.5.8 beyond the group theory.
   (`isTopologicallyFG_of_smoothOfRelativeDimension_one`). Outside universe 0 it is open (moving
   proper schemes over countable fields and their π₁ between universes).
 
-**Not stated:** X.1.6, X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
+**X.1.6**, for any `X` (`range_map_fst_eq_ker_map`, `boundary_eq_iff`, `mem_range_boundary_iff`,
+`mem_range_componentsMap_iff`, `surjective_connectedComponentsMap`;
+`ExposeX/HomotopySequenceComponents.lean`), the fibre taken at any point with values in an
+algebraically closed field.
+
+**Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
 `g ≥ 1`, X.3.11.
 
 The scheme forms of V.6.9–V.6.10 used here (restriction fully faithful ⇒ connectedness and
@@ -773,7 +785,7 @@ The exposé READMEs under `translation/SGA1/` record, in a table "Found during t
 formalization", the points where SGA 1 is wrong or needs an extra hypothesis, with the Lean
 declaration that proves or records the corrected form. They concern I.7.9, I.9.8, I.10.4 (ii),
 II.2.5 (and with it the sufficiency in II.2.6),
-I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, IX.5.4 and IX.6.1 (on paper only), X.1.10, the uniqueness
+I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, IX.5.4, IX.6.1 (on paper only), X.1.10, the uniqueness
 of the group structure on a principal covering of an abelian variety in XI.2, and the proof of
 XIII.1.3.1 (recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs
 list misprints found by the translators (for example IX.2.5, `S'' → S`).

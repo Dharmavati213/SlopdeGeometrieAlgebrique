@@ -20,7 +20,8 @@ geometric point over `T`. SGA's proof (left to the reader) is the intrinsic form
 coverings of `S` are the étale coverings of `S'` with, over each point of `T`, a transitive system
 of bijections between the fibres at the points above it.
 
-We prove a consequence of IX.5.4 (`isTopologicallyFG_etaleFundamentalGroup_of_pinching`):
+As printed IX.5.4 is false; the corrected statement is proved in `PinchingPresentation` and
+`PinchingStatement`. Here we prove a consequence (`isTopologicallyFG_etaleFundamentalGroup_of_pinching`):
 **`π₁(S')` is topologically finitely generated as soon as `π₁(S)` is**, through a continuous
 surjection `π₁(S) ↠ π₁(S')` built in the proof (not stated as a separate theorem). SGA does not use
 IX.5.4 for X.2.9: its proof rests on Chow's lemma, IX.5.2, X.2.6 (for the curve case) and X.2.10.

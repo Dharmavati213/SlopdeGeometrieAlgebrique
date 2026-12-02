@@ -65,6 +65,7 @@ import SGA.SGA1.ExposeX.LefschetzHyperplane
 import SGA.SGA1.ExposeX.LefschetzHyperplaneStein
 import SGA.SGA1.ExposeX.TopologicallyFiniteCharP
 import SGA.SGA1.ExposeX.ProductGeneral
+import SGA.SGA1.ExposeX.HomotopySequenceComponents
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 
@@ -162,7 +163,8 @@ X.2.9 only in the cases listed below. What is proved:
 Open: X.2.9 in characteristic `p`, for `#k > 𝔠` and in universes other than `0`; X.2.10–X.2.11
 in SGA's hyperplane form.
 
-Not formalized: X.1.6 (the homotopy sequence with `π₀`); the remarks X.2.5, X.2.7, X.2.8,
+X.1.6 (the homotopy sequence with `π₀`) is in `HomotopySequenceComponents`. Not formalized: the
+remarks X.2.5, X.2.7, X.2.8,
 X.3.5 and X.3.11, and X.2.14 apart from `R ≅ κ⟦T⟧` (Tamagawa's theorem); the theorem X.2.6 (the
 transcendental computation of `π₁` of a smooth proper curve); X.3.7 as a criterion (the case of
 X.3.8 it reduces to is `tameLiftingDVRStatement`); X.3.10 for `g ≥ 1` (it needs X.2.6).

@@ -119,7 +119,7 @@ as above.
 
 | Place | What is wrong | Corrected form |
 | --- | --- | --- |
-| IX.5.4 | `T` must also be closed, and the residue fields at the points of `T` separably closed. Gluing `0` to `∞` on `ℙ¹` over a field `k` gives `Gal(k) × ẑ`, not the free product; a totally ramified extension of degree 2 of a strictly henselian discrete valuation ring, with `T` the generic point, gives `1`, not `ẑ`. | Not formalized yet; arguments on paper in `notes/log/2026-12-02-axiom-ix7-ix5-presentations-ix610-ix612-x17.md` |
+| IX.5.4 | `T` must also be closed, and the residue fields at the points of `T` separably closed. Counterexamples: `Spec ℂ → Spec ℝ` (`T` closed), and two copies of a local scheme glued at the closed point (`T` the generic point). | Checked in Lean: `SGA.SGA1.ExposeIX.not_pinchingStatement`, `not_pinchingStatementWith_isClosed`, `not_pinchingStatementWith_isSepClosed`; corrected form `pinchingStatementWith_isClosed_and_isSepClosed` |
 | IX.6.1 | Injectivity can fail when the fibre is not quasi-separated. | The quasi-separated case is proved (`SGA.SGA1.ExposeIX`); the counterexample is on paper, same log |
 
 License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
