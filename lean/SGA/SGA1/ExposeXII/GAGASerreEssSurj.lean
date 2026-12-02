@@ -12,10 +12,12 @@ import SGA.SGA1.ExposeXII.GAGACoherence
 
 Let `X` be H-projective over `ℂ`. This file proves that every coherent (= finitely presented)
 analytic sheaf on `X^an` is isomorphic to `F^an` for a coherent `𝒪_X`-module `F` (Serre, GAGA,
-no. 16–17, théorème 3), **assuming only the Cartan–Serre finiteness theorem**
-(`AnalyticGeometry.CartanSerreFinitenessStatement`), and assembles XII.4.4 for H-projective `X`
-(`projectiveCoherentEquivalence_of_cartanSerreFiniteness`, the statement being
-`ProjectiveCoherentEquivalenceStatement`).
+no. 16–17, théorème 3), **assuming only the Cartan–Serre finiteness theorem in degree one**
+(`AnalyticGeometry.CartanSerreFinitenessOneStatement`: `H¹` of a coherent analytic sheaf on a
+compact analytic space is finite-dimensional), and assembles XII.4.4 for H-projective `X`
+(`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`, the statement being
+`ProjectiveCoherentEquivalenceStatement`; `projectiveCoherentEquivalence_of_cartanSerreFiniteness`
+from the theorem in all degrees).
 
 Serre's argument: embed `X` in `ℙⁿ_ℂ` by `i`, let `𝓛` be the inverse image of `L_X = i^* 𝒪(1)` on
 `X^an` and `ℓ_c` the section of `𝓛` defined by a linear form `c`. `S(k)`
@@ -126,7 +128,7 @@ the hyperplane step gives generation at `x` for `d ≫ 0`. The generation loci a
 increase with `d`, and `X^an` is compact. -/
 theorem exists_epi_free_twist_of_algebraicOfKilledBy_succ [IsClosedImmersion i]
     [i.IsOver (Spec (.of ℂ))]
-    (hCS : CartanSerreFinitenessStatement)
+    (hCS : CartanSerreFinitenessOneStatement)
     {k : ℕ} (hk : k < n) (hS : AlgebraicOfKilledBy i (k + 1)) (C : Fin k → Fin (n + 1) → ℂ)
     (hC : LinearIndependent ℂ C) (𝓜 : (analyticSpace X).Modules)
     (h𝓜 : SheafOfModules.IsFinitePresentation.{0} 𝓜) (hkC : IsKilledByLinearForms i C 𝓜) :
@@ -180,21 +182,21 @@ theorem exists_epi_free_twist_of_algebraicOfKilledBy_succ [IsClosedImmersion i]
   exact ⟨D, N, π, hπ⟩
 
 
-/-- **Serre's downward induction** (GAGA, no. 16), given Cartan–Serre (`hCS`): `S(k)` holds
+/-- **Serre's downward induction** (GAGA, no. 16), given Cartan–Serre for `H¹` (`hCS`): `S(k)` holds
 for every `k ≤ n`. -/
 theorem algebraicOfKilledBy_of_le [IsClosedImmersion i] [i.IsOver (Spec (.of ℂ))]
-    (hCS : CartanSerreFinitenessStatement)
+    (hCS : CartanSerreFinitenessOneStatement)
     {k : ℕ} (hk : k ≤ n) : AlgebraicOfKilledBy i k :=
   Nat.decreasingInduction (motive := fun k _ ↦ AlgebraicOfKilledBy i k)
     (fun _ hk ih ↦ algebraicOfKilledBy_of_exists_epi i fun C hC 𝓜 h𝓜 hkC ↦
       exists_epi_free_twist_of_algebraicOfKilledBy_succ i hCS hk ih C hC 𝓜 h𝓜 hkC)
     (algebraicOfKilledBy_self i) hk
 
-/-- `S(0)`, given Cartan–Serre (`hCS`): every finitely presented `𝒪_{X^an}`-module is isomorphic to
-`F^an` for a coherent `F`. -/
+/-- `S(0)`, given Cartan–Serre for `H¹` (`hCS`): every finitely presented `𝒪_{X^an}`-module is
+isomorphic to `F^an` for a coherent `F`. -/
 theorem exists_iso_analytification_of_closedImmersion [IsClosedImmersion i]
     [i.IsOver (Spec (.of ℂ))]
-    (hCS : CartanSerreFinitenessStatement)
+    (hCS : CartanSerreFinitenessOneStatement)
     (𝓜 : (analyticSpace X).Modules) (h𝓜 : SheafOfModules.IsFinitePresentation.{0} 𝓜) :
     ∃ F : X.Modules, F.IsCoherent ∧ Nonempty ((analytification X).obj F ≅ 𝓜) :=
   algebraicOfKilledBy_of_le i hCS (Nat.zero_le n) Fin.elim0 linearIndependent_empty_type 𝓜 h𝓜
@@ -211,12 +213,13 @@ theorem exists_iso_analytification_of_isEmpty [LocallyOfFiniteType (X ↘ Spec (
   exact ⟨asIso 0⟩
 
 /-- **XII.4.4, essential surjectivity, for H-projective `X`** (Serre, GAGA, no. 16–17,
-théorème 3), **conditional only on the Cartan–Serre finiteness theorem** `hCS`: every finitely
-presented `𝒪_{X^an}`-module is isomorphic to `F^an` for a coherent `F`. Embed `X` in `ℙⁿ_ℂ`
+théorème 3), **conditional only on the Cartan–Serre finiteness theorem in degree one** `hCS`
+(`H¹` of a coherent analytic sheaf on a compact analytic space is finite-dimensional): every
+finitely presented `𝒪_{X^an}`-module is isomorphic to `F^an` for a coherent `F`. Embed `X` in `ℙⁿ_ℂ`
 (`exists_closedImmersion_projectiveSpace`) and run Serre's induction
 (`exists_iso_analytification_of_closedImmersion`); an empty `X` is trivial. -/
 theorem exists_iso_analytification_of_cartanSerreFiniteness
-    (hCS : CartanSerreFinitenessStatement) (X : Scheme.{0}) [X.Over (Spec (.of ℂ))]
+    (hCS : CartanSerreFinitenessOneStatement) (X : Scheme.{0}) [X.Over (Spec (.of ℂ))]
     [IsHProjective (X ↘ Spec (.of ℂ))] (𝓕 : (analyticSpace X).Modules)
     (h𝓕 : SheafOfModules.IsFinitePresentation.{0} 𝓕) :
     ∃ F : X.Modules, F.IsCoherent ∧ Nonempty ((analytification X).obj F ≅ 𝓕) := by
@@ -250,19 +253,26 @@ theorem projectiveCoherentEquivalence_of_coherentEquivalence
   fun X _ _ ↦ h X
 
 /-- **XII.4.4 for projective `X`** (Serre, GAGA, no. 12–17, théorèmes 1–3; SGA 1 XII.4.4 for
-H-projective instead of proper `X`), **conditional only on the Cartan–Serre finiteness theorem**
-(`AnalyticGeometry.CartanSerreFinitenessStatement`: the cohomology of a coherent analytic sheaf
-on a compact complex analytic space is finite-dimensional), which is not proved in this
+H-projective instead of proper `X`), **conditional only on the Cartan–Serre finiteness theorem in
+degree one** (`AnalyticGeometry.CartanSerreFinitenessOneStatement`: `H¹` of a coherent analytic
+sheaf on a compact complex analytic space is finite-dimensional), which is not proved in this
 repository. Everything else is proved: (1) `isFinitePresentation_analytification`; (2) full
 faithfulness, `bijective_analytification_map_of_isHProjective` (from théorème 1, XII.4.3 for
 H-projective `X`); (3) essential surjectivity by Serre's induction on the number of linear forms
 killing a coherent analytic sheaf (`exists_iso_analytification_of_cartanSerreFiniteness`), which
 uses Oka's coherence theorem (`isCoherent_unit_analyticSpace`), Serre vanishing and global
 generation on `X` and the compactness of `X^an`. -/
-theorem projectiveCoherentEquivalence_of_cartanSerreFiniteness
-    (hCS : CartanSerreFinitenessStatement) : ProjectiveCoherentEquivalenceStatement :=
+theorem projectiveCoherentEquivalence_of_cartanSerreFinitenessOne
+    (hCS : CartanSerreFinitenessOneStatement) : ProjectiveCoherentEquivalenceStatement :=
   fun X _ _ ↦ ⟨fun F _ ↦ isFinitePresentation_analytification F,
     fun F G _ _ ↦ bijective_analytification_map_of_isHProjective X F G,
     exists_iso_analytification_of_cartanSerreFiniteness hCS X⟩
+
+/-- XII.4.4 for projective `X`, conditional on the Cartan–Serre finiteness theorem in all degrees
+(`AnalyticGeometry.CartanSerreFinitenessStatement`); only its case `q = 1` is used
+(`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`). -/
+theorem projectiveCoherentEquivalence_of_cartanSerreFiniteness
+    (hCS : CartanSerreFinitenessStatement) : ProjectiveCoherentEquivalenceStatement :=
+  projectiveCoherentEquivalence_of_cartanSerreFinitenessOne hCS.one
 
 end SGA.SGA1.ExposeXII

@@ -348,6 +348,15 @@ The fibre-to-`A` transfer for any geometric point is
 regular bases of characteristic `p`, is descending tameness along a DVR extension `R → R'` with
 `𝔪_R R' = 𝔪_{R'}` and purely inseparable residue extension (`IsTameAlgebra.of_baseChange` needs a
 separable one); see `../log/2026-12-02-axiom-abh3-relative-abhyankar-perfect.md`.
+(2026-12-02, axiom-abh4) Proved over every field: `relativeAbhyankarOver_of_field`
+(`ExposeXIII/RelativeAbhyankarImperfect.lean`). The descent lemma asked for above is false as
+stated (`R' =` normalization of `R` in a wild `L` with `e = 1` and purely inseparable residue
+extension makes `K' ⊗_K L` étale); what the geometric fibre gives, and what is proved
+(`IsTameAlgebra.of_isPurelyInseparable`, `ExposeXIII/TameRamificationRadicial.lean`), is descent
+along `R → R'` integral with `Frac R'/Frac R` purely inseparable, no DVR hypothesis on `R'`.
+Regular bases of characteristic `p` still need a two-step descent at `(fⱼ)`: the local ring of the
+geometric generic fibre is ind-étale (separable part of `κ(η) ⊂ Ω`), then radicial, over
+`A_(fⱼ)`; see `../log/2026-12-02-axiom-abh4-relative-abhyankar-imperfect.md`.
 Already proved:
 - the characterization `isLocallyConstantConstructible_and_isTamelyRamifiedSheaf_iff`;
 - locally constant constructible sheaves ≌ FEt, as `fetEquivLocallyConstantFiniteSheaf`

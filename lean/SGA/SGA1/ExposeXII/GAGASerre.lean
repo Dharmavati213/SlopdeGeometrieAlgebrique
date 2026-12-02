@@ -37,8 +37,8 @@ there), constructed in `SGA.SGA1.ExposeXII.GAGAProjectiveChart` (`projectiveSpac
 
 Not covered: XII.4.3 for proper non-projective `X` (needs Chow's lemma and the relative projective
 case over an analytic base), XII.4.5 and XII.4.6. The essential surjectivity in XII.4.4 for
-H-projective `X` is reduced to the Cartan–Serre finiteness theorem in `GAGASerreEssSurj`
-(`projectiveCoherentEquivalence_of_cartanSerreFiniteness`).
+H-projective `X` is reduced to the Cartan–Serre finiteness theorem in degree one in
+`GAGASerreEssSurj` (`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`).
 -/
 
 noncomputable section

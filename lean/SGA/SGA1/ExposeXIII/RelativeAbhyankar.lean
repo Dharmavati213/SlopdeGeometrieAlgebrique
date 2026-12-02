@@ -28,14 +28,17 @@ It is the input of XIII.2.3 a) (`TameRamificationAtMaximalPointsStatement`) and 
 (`TameBaseChangeStatement`), hence of the third part of XIII.4.4.
 
 Proved for a fixed base `S` (`RelativeAbhyankarOver S`,
-`SGA.SGA1.ExposeXIII.RelativeAbhyankarField`) when `S` is (isomorphic to) the spectrum of a perfect
-field (`relativeAbhyankarOver_of_perfectField`, `SGA.SGA1.ExposeXIII.RelativeAbhyankarPerfect`;
-the algebraically closed case is `relativeAbhyankarOver_of_isAlgClosed`), and when `S` is locally
-noetherian with regular local rings and residue fields of characteristic `0`
-(`relativeAbhyankarOver_of_isRegular_of_charZero`, `SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero`).
-Over an imperfect field the tameness hypothesis on the geometric fibre must be descended along a
-purely inseparable residue extension; over a general `S` the proof needs SGA 2 XIV 1.20 (étale
-depth) and the descent showing that the `nᵢ` are prime to `p`.
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarField`) when `S` is (isomorphic to) the spectrum of a field
+(`relativeAbhyankarOver_of_field`, `SGA.SGA1.ExposeXIII.RelativeAbhyankarImperfect`; the perfect and
+algebraically closed cases are `relativeAbhyankarOver_of_perfectField` and
+`relativeAbhyankarOver_of_isAlgClosed`), and when `S` is locally noetherian with regular local rings
+and residue fields of characteristic `0` (`relativeAbhyankarOver_of_isRegular_of_charZero`,
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero`). Over an imperfect field the tameness hypothesis
+on the geometric fibre is descended along a purely inseparable extension of fraction fields
+(`IsTameAlgebra.of_isPurelyInseparable`). Over a regular base of characteristic `p` the local ring
+of the geometric generic fibre at the generic point of `div fⱼ` is ind-étale, then radicial, over
+`A_(fⱼ)`, and both descents must be combined; over a general `S` the proof needs SGA 2 XIV 1.20
+(étale depth) and the descent showing that the `nᵢ` are prime to `p`.
 
 ## Notation in the statement
 
@@ -68,8 +71,8 @@ abbrev relativeAbhyankarRing (ξ : Spec (.of Ω) ⟶ X) {ι : Type} (f : ι → 
   KummerAlgebra n fun i : I ↦ toStrictLocalizationTop ξ (f i)
 
 /-- XIII.5.5, the relative Abhyankar lemma, existence part (statement; proved for `S` the spectrum
-of a perfect field in `relativeAbhyankarOver_of_perfectField`, and for `S` regular of
-characteristic `0` in `relativeAbhyankarOver_of_isRegular_of_charZero`). Let `p : X ⟶ S` be a
+of a field in `relativeAbhyankarOver_of_field`, and for `S` regular of characteristic `0` in
+`relativeAbhyankarOver_of_isRegular_of_charZero`). Let `p : X ⟶ S` be a
 morphism of schemes and `f : ι → Γ(X, ⊤)` (finite `ι`) a family defining a divisor
 `D = ∑ div fᵢ` with strictly normal crossings relative to `S` (XIII.5.4), `Y = Supp D`,
 `U = X - Y = ⋂ D(fᵢ)`. Let `ξ : Spec Ω ⟶ X` be a geometric point (`Ω` separably closed) over a

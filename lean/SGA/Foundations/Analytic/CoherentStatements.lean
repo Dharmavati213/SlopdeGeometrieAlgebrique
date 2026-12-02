@@ -36,6 +36,12 @@ analytic space this is equivalent to SGA's "coherent" because the structure shea
   `CategoryTheory.Sheaf.H'.addEquivH`. Hausdorffness is needed: gluing two copies of `ℙ¹`
   along the complement of a point gives a compact non-Hausdorff space with
   `dim H¹(X, 𝒪) = ∞` (Mayer–Vietoris and `Γ(ℂ, 𝒪)` infinite-dimensional).
+* `CartanSerreFinitenessOneStatement`: the case `q = 1` of `CartanSerreFinitenessStatement`
+  (`CartanSerreFinitenessStatement.one`). It is the only case used by Serre's proof of GAGA
+  (Serre, GAGA, no. 14, lemme 5; SGA 1 XII.4.4, see
+  `SGA.SGA1.ExposeXII.AnalyticGluing.exists_bijective_H'_map_of_surjective`), and it is easier:
+  `H¹` is computed by the Čech complex of any finite cover whose members (not their
+  intersections) are `H¹`-acyclic.
 * `IdealSheafCoherentStatement` (Cartan's coherence theorem for the full ideal sheaf of an
   analytic set, germ form; H. Cartan 1950; Grauert–Remmert, *Coherent analytic sheaves*;
   Gunning–Rossi, Chapter IV): if `Z = {g₁ = ⋯ = g_r = 0}` in an open `U ⊆ ℂⁿ`, then near every
@@ -81,6 +87,24 @@ def CartanSerreFinitenessStatement : Prop :=
       letI := LocallyRingedSpace.Modules.cohomologyModule
         (LocallyRingedSpace.structureRingHom s) M q ⊤
       Module.Finite ℂ (M.toAbSheaf.H' q ⊤)
+
+/-- **The Cartan–Serre finiteness theorem in degree one** (statement only): for a compact
+Hausdorff complex analytic space `X` (with structure morphism `s : X ⟶ Spec ℂ`) and a finitely
+presented `𝒪_X`-module `M`, `H¹(X, M)` is a finite-dimensional `ℂ`-vector space, for the
+`ℂ`-structure induced by `s`. This is the case `q = 1` of `CartanSerreFinitenessStatement`, and
+the only case Serre's proof of GAGA uses. -/
+def CartanSerreFinitenessOneStatement : Prop :=
+  ∀ (X : LocallyRingedSpace.{0}) (s : X ⟶ specField ℂ), IsAnalyticSpaceOver ℂ X s →
+    CompactSpace X → T2Space X →
+    ∀ (M : X.Modules), SheafOfModules.IsFinitePresentation.{0} M →
+      letI := LocallyRingedSpace.Modules.cohomologyModule
+        (LocallyRingedSpace.structureRingHom s) M 1 ⊤
+      Module.Finite ℂ (M.toAbSheaf.H' 1 ⊤)
+
+/-- The Cartan–Serre finiteness theorem in all degrees implies its case `q = 1`. -/
+theorem CartanSerreFinitenessStatement.one (h : CartanSerreFinitenessStatement) :
+    CartanSerreFinitenessOneStatement :=
+  fun X s hX hc ht M hM ↦ h X s hX hc ht M hM 1
 
 /-- **Cartan's coherence theorem for ideal sheaves of analytic sets** (statement only, germ
 form): let `g₁, …, g_r` be holomorphic on an open `U ⊆ ℂⁿ`, `Z = {y ∈ U | g(y) = 0}`, and

@@ -32,8 +32,11 @@ finite type:
 
 Hence (`finite_H'_analyticSpace`) for `X` proper and `M` a finitely presented `𝒪_{X^an}`-module,
 `Hᵠ(X^an, M)` is a finite-dimensional `ℂ`-vector space, and
-(`exists_bijective_H'_map_of_surjective`, Serre, GAGA, no. 14, lemme 5) a sequence of surjections
-`Hᵠ(X^an, M_d) ↠ Hᵠ(X^an, M_{d+1})`, `d ≥ d₀`, consists of bijections for `d ≫ 0`.
+(`exists_bijective_H'_map_of_surjective_of_finite`, Serre, GAGA, no. 14, lemme 5) a sequence of
+surjections `Hᵠ(X^an, M_d) ↠ Hᵠ(X^an, M_{d+1})` between finite-dimensional spaces, `d ≥ d₀`,
+consists of bijections for `d ≫ 0`. Serre's proof of GAGA uses this only for `q = 1`
+(`exists_bijective_H'_map_of_surjective`), so it needs only the case `q = 1` of Cartan–Serre,
+`AnalyticGeometry.CartanSerreFinitenessOneStatement` (`finite_H'_one_analyticSpace`).
 -/
 
 noncomputable section
@@ -151,6 +154,17 @@ theorem finite_H'_analyticSpace (hCS : CartanSerreFinitenessStatement)
   hCS (analyticSpace X) (structureMorphism X) isAnalyticSpaceOver_analyticSpace inferInstance
     inferInstance M inferInstance q
 
+/-- **Cartan–Serre in degree one for `X^an`**: for `X` proper over `ℂ` and `M` a finitely
+presented `𝒪_{X^an}`-module, `H¹(X^an, M)` is a finite-dimensional `ℂ`-vector space. This applies
+the hypothesis `hCS` (the case `q = 1` of the Cartan–Serre theorem), which is not proved. -/
+theorem finite_H'_one_analyticSpace (hCS : CartanSerreFinitenessOneStatement)
+    (M : (analyticSpace X).Modules)
+    [SheafOfModules.IsFinitePresentation.{0} M] :
+    letI := cohomologyModule (LocallyRingedSpace.structureRingHom (structureMorphism X)) M 1 ⊤
+    Module.Finite ℂ (M.toAbSheaf.H' 1 ⊤) :=
+  hCS (analyticSpace X) (structureMorphism X) isAnalyticSpaceOver_analyticSpace inferInstance
+    inferInstance M inferInstance
+
 /-- An antitone sequence of natural numbers is eventually constant. -/
 private lemma exists_eventually_eq_of_antitone {g : ℕ → ℕ} (hg : Antitone g) :
     ∃ N, ∀ n ≥ N, g n = g N := by
@@ -159,26 +173,26 @@ private lemma exists_eventually_eq_of_antitone {g : ℕ → ℕ} (hg : Antitone 
   rw [hN]
   exact Nat.sInf_le ⟨n, rfl⟩
 
-/-- **Serre, GAGA, no. 14, lemme 5** (stabilization, from Cartan–Serre): let `X` be proper over
-`ℂ`, `M_d` (`d ∈ ℤ`) finitely presented `𝒪_{X^an}`-modules and `f_d : M_d → M_{d+1}` morphisms
-such that `Hᵠ(X^an, M_d) → Hᵠ(X^an, M_{d+1})` is surjective for `d ≥ d₀`. Then these maps are
-bijective for `d ≫ 0`: the `ℂ`-vector spaces `Hᵠ(X^an, M_d)` are finite-dimensional (hypothesis
-`hCS`, Cartan–Serre, not proved) with non-increasing dimensions, which therefore stabilize. In
-Serre's argument `M_d = 𝓜(d)` and `f_d` is multiplication by a linear form. -/
-theorem exists_bijective_H'_map_of_surjective (hCS : CartanSerreFinitenessStatement)
-    (M : ℤ → (analyticSpace X).Modules)
-    (hM : ∀ d, SheafOfModules.IsFinitePresentation.{0} (M d)) (f : ∀ d, M d ⟶ M (d + 1))
-    (q : ℕ) (d₀ : ℤ) (hsurj : ∀ d ≥ d₀, Function.Surjective (H'.map (f d) q ⊤)) :
+/-- **Serre, GAGA, no. 14, lemme 5** (stabilization): let `X` be proper over `ℂ`, `M_d`
+(`d ∈ ℤ`) `𝒪_{X^an}`-modules with finite-dimensional `Hᵠ(X^an, M_d)` (hypothesis `hfin`; by
+Cartan–Serre this holds for finitely presented `M_d`) and `f_d : M_d → M_{d+1}` morphisms such
+that `Hᵠ(X^an, M_d) → Hᵠ(X^an, M_{d+1})` is surjective for `d ≥ d₀`. Then these maps are
+bijective for `d ≫ 0`: the dimensions are non-increasing, hence stabilize. In Serre's argument
+`M_d = 𝓜(d)` and `f_d` is multiplication by a linear form. -/
+theorem exists_bijective_H'_map_of_surjective_of_finite
+    (M : ℤ → (analyticSpace X).Modules) (q : ℕ)
+    (hfin : ∀ d,
+      letI := cohomologyModule (LocallyRingedSpace.structureRingHom (structureMorphism X))
+        (M d) q ⊤
+      Module.Finite ℂ ((M d).toAbSheaf.H' q ⊤))
+    (f : ∀ d, M d ⟶ M (d + 1))
+    (d₀ : ℤ) (hsurj : ∀ d ≥ d₀, Function.Surjective (H'.map (f d) q ⊤)) :
     ∃ d₁ ≥ d₀, ∀ d ≥ d₁, Function.Bijective (H'.map (f d) q ⊤) := by
   let φ : ℂ →+* (analyticSpace X).presheaf.obj (op ⊤) :=
     LocallyRingedSpace.structureRingHom (structureMorphism X)
   let r : ℤ → ℕ := fun d ↦
     letI := cohomologyModule φ (M d) q ⊤
     Module.finrank ℂ ((M d).toAbSheaf.H' q ⊤)
-  have hfin (d : ℤ) : letI := cohomologyModule φ (M d) q ⊤
-      Module.Finite ℂ ((M d).toAbSheaf.H' q ⊤) :=
-    have := hM d
-    finite_H'_analyticSpace hCS (M d) q
   have hle (d : ℤ) (hd : d ≥ d₀) : r (d + 1) ≤ r d := by
     let := cohomologyModule φ (M d) q ⊤
     let := cohomologyModule φ (M (d + 1)) q ⊤
@@ -200,6 +214,20 @@ theorem exists_bijective_H'_map_of_surjective (hCS : CartanSerreFinitenessStatem
   have heq : r d = r (d + 1) := (hr d hd).trans (hr (d + 1) (by omega)).symm
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := H'.mapLinear φ (f d) q ⊤)
     heq).mpr (hsurj d (by omega))
+
+/-- **Serre, GAGA, no. 14, lemme 5** in degree one, from Cartan–Serre in degree one: let `X` be
+proper over `ℂ`, `M_d` (`d ∈ ℤ`) finitely presented `𝒪_{X^an}`-modules and
+`f_d : M_d → M_{d+1}` morphisms such that `H¹(X^an, M_d) → H¹(X^an, M_{d+1})` is surjective for
+`d ≥ d₀`. Then these maps are bijective for `d ≫ 0`. The `ℂ`-vector spaces `H¹(X^an, M_d)` are
+finite-dimensional by the hypothesis `hCS` (the case `q = 1` of the Cartan–Serre theorem, not
+proved). -/
+theorem exists_bijective_H'_map_of_surjective (hCS : CartanSerreFinitenessOneStatement)
+    (M : ℤ → (analyticSpace X).Modules)
+    (hM : ∀ d, SheafOfModules.IsFinitePresentation.{0} (M d)) (f : ∀ d, M d ⟶ M (d + 1))
+    (d₀ : ℤ) (hsurj : ∀ d ≥ d₀, Function.Surjective (H'.map (f d) 1 ⊤)) :
+    ∃ d₁ ≥ d₀, ∀ d ≥ d₁, Function.Bijective (H'.map (f d) 1 ⊤) :=
+  exists_bijective_H'_map_of_surjective_of_finite M 1
+    (fun d ↦ have := hM d; finite_H'_one_analyticSpace hCS (M d)) f d₀ hsurj
 
 end AnalyticGluing
 

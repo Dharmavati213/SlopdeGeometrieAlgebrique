@@ -123,7 +123,15 @@ the finiteness of the S₂-ification of a quotient of a regular local ring (EGA 
   (`existsUnique_iso_of_proper_of_flat`, `ExposeIII/ProperIsomorphismLift.lean`).
 - III.6.1 and III.6.2 for arbitrary schemes, on global sections (`autThickeningEquivHom`,
   `thickeningHomEquivHom`, `ExposeIII/AutomorphismsThickening.lean`), with the group `ℋom(g^*Ω, 𝒞)`.
-- III.6.7 and III.6.10, when `X₀` is the union of two affine opens.
+- III.6.7 and III.6.10, when `X₀` is the union of two affine opens; their uniqueness halves for
+  every `X₀`: two smooth lifts are isomorphic when `H¹ = 0`
+  (`exists_iso_of_isZero_sheafCohomologyOne`) and, over a noetherian local ring with `𝓘 = 𝔪`,
+  formal lifts are isomorphic (`exists_isoSeq_of_smooth_formal_lifts`;
+  `ExposeIII/SmoothLiftUniqueness.lean`). For the existence, SGA's Čech proof of III.6.3 is
+  partly built: the obstruction 2-cocycle of an abstract band
+  (`ExposeIII/CechObstruction.lean`), the band of automorphisms of local lifts on global sections
+  (`ExposeIII/LiftBand.lean`, on Stacks' `FlatDeformation`), and the gluing of smooth local lifts
+  (`ExposeIII/LiftGluing.lean`).
 - III.6.8.
 - III.6.9, for `S` affine, `f` quasi-compact and quasi-separated and `G` flat quasi-coherent
   (`nonempty_tensorSections_cohomology_iso`, `ExposeIII/CohomologyFlatTensor.lean`, Stacks 0GN5);
@@ -508,8 +516,10 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     finite type, that `F^an` is of finite presentation
     (`AnalyticGluing.isFinitePresentation_analytification`, `ExposeXII/GAGAHom.lean`).
 
-  - XII.4.4 in full for `X` H-projective, given the Cartan–Serre finiteness theorem
-    (`projectiveCoherentEquivalence_of_cartanSerreFiniteness`, `ExposeXII/GAGASerreEssSurj.lean`;
+  - XII.4.4 in full for `X` H-projective, given the Cartan–Serre finiteness theorem, in fact only
+    its degree-1 case `CartanSerreFinitenessOneStatement`
+    (`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`,
+    `projectiveCoherentEquivalence_of_cartanSerreFiniteness`, `ExposeXII/GAGASerreEssSurj.lean`;
     only the essential surjectivity uses it), by Serre's argument on `X ⊆ ℙⁿ`; with Oka's theorem
     at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
     cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
@@ -600,10 +610,11 @@ is the definition, since stacks of torsors and their inverse images are not avai
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` with `k` perfect
-  (`relativeAbhyankarOver_of_perfectField`) and over a locally noetherian regular `S` with residue
-  fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`). Imperfect fields,
-  characteristic `p` bases and non-regular `S` (SGA 2 XIV 1.20) remain.
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` for every field `k`
+  (`relativeAbhyankarOver_of_field`, `ExposeXIII/RelativeAbhyankarImperfect.lean`) and over a
+  locally noetherian regular `S` with residue fields of characteristic 0
+  (`relativeAbhyankarOver_of_isRegular_of_charZero`). Regular bases of characteristic `p`, mixed
+  characteristic and non-regular `S` (SGA 2 XIV 1.20) remain.
 
 **Out of scope**, with what is proved:
 
@@ -683,7 +694,7 @@ stated.
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k` with `k` perfect (`relativeAbhyankarOver_of_perfectField`; `k` algebraically closed: `relativeAbhyankarOver_of_isAlgClosed`), and over a locally noetherian regular `S` with residue fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`) (`ExposeXIII/RelativeAbhyankar{Field,Perfect,CharZero}.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k` for every field `k` (`relativeAbhyankarOver_of_field`; earlier `k` perfect: `relativeAbhyankarOver_of_perfectField`), and over a locally noetherian regular `S` with residue fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`) (`ExposeXIII/RelativeAbhyankar{Field,Perfect,CharZero}.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
 
 ### Corrections to SGA 1
 

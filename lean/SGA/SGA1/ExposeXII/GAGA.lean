@@ -135,8 +135,8 @@ some `F^an`. A coherent analytic sheaf is taken to be an `𝒪_{X^an}`-module of
 relation sheaves of finite type) because `𝒪_{X^an}` is coherent, by Oka's theorem
 (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`,
 `Foundations/Analytic/StructureSheafCoherentStacks.lean`). Stated in universe `0`. For `X`
-H-projective, `projectiveCoherentEquivalence_of_cartanSerreFiniteness` (`GAGASerreEssSurj.lean`)
-proves the statement from the Cartan–Serre finiteness theorem. -/
+H-projective, `projectiveCoherentEquivalence_of_cartanSerreFinitenessOne` (`GAGASerreEssSurj.lean`)
+proves the statement from the Cartan–Serre finiteness theorem in degree one. -/
 def CoherentEquivalenceStatement : Prop :=
   ∀ (X : Scheme.{0}) [X.Over (Spec (.of ℂ))] [IsProper (X ↘ Spec (.of ℂ))],
     (∀ F : X.Modules, F.IsCoherent →

@@ -258,6 +258,7 @@ import SGA.Foundations.Fields.GeometricallyConnected
 import SGA.Foundations.Fields.GeometricallyIntegral
 import SGA.Foundations.Fields.GeometricallyReduced
 import SGA.Foundations.Fields.GeometricallyReducedScheme
+import SGA.Foundations.Fields.GeometricallyReducedStrictHenselization
 import SGA.Foundations.Fields.MacLane
 import SGA.Foundations.Fields.Separable
 import SGA.Foundations.Fields.SeparablyGenerated
@@ -281,6 +282,7 @@ import SGA.Foundations.Formal.SpfCompletion
 import SGA.Foundations.Formal.SpfInverseLimit
 import SGA.Foundations.Formal.SpfMorphisms
 import SGA.Foundations.Formal.TowerLimit
+import SGA.Foundations.Gluing.OpensGlueData
 import SGA.Foundations.GroupScheme.LocalEndomorphism
 import SGA.Foundations.GroupScheme.MulNCotangent
 import SGA.Foundations.GroupScheme.Points
