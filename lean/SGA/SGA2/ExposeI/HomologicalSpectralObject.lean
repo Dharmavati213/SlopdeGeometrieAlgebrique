@@ -34,8 +34,8 @@ def homologicalSpectralObject (S : Triangulated.SpectralObject C ι)
   H n := S.ω₁ ⋙ F.shift n
   δ' n₀ n₁ h :=
     { app D := F.homologySequenceδ (S.ω₂.obj D) n₀ n₁ h
-      naturality {D E} f :=
-        F.homologySequenceδ_naturality (S.ω₂.obj D) (S.ω₂.obj E) (S.ω₂.map f) n₀ n₁ h }
+      naturality _ _ f :=
+        F.homologySequenceδ_naturality (S.ω₂.map f) n₀ n₁ h }
   exact₁' n₀ n₁ h D :=
     (F.homologySequence_exact₁ (S.ω₂.obj D)
       (S.ω₂_obj_distinguished D) n₀ n₁ h).exact_toComposableArrows

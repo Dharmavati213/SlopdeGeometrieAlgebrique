@@ -17,7 +17,9 @@ Two parts keep the license under which they were contributed:
 
 The Lean library depends on
 [mathlib4](https://github.com/leanprover-community/mathlib4) (Apache-2.0),
-which is not redistributed here.
+and on Axiom Math's [Stacks Project in Lean](https://github.com/AxiomMath/Stacks)
+and [Weil conjectures in Lean](https://github.com/AxiomMath/Weil) (both
+Apache-2.0). None of them is redistributed here.
 
 ## Original SGA
 

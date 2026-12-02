@@ -67,21 +67,34 @@ variable {R : Type max u v w} [CommRing R]
   {D : Type v} [SmallCategory D] {E : Type w} [SmallCategory E]
   (F : E ⥤ D) (I : D ⥤ Ideal R) [Functor.Initial F]
 
+omit [Functor.Initial F] in
+/-- Mathlib's comparison `localCohomology.diagramComp` is the identity in
+each component. -/
+@[simp]
+theorem localCohomology_diagramComp_hom_app (i : ℕ) (j : Eᵒᵖ) :
+    (localCohomology.diagramComp F I i).hom.app j = 𝟙 _ := by
+  dsimp only [localCohomology.diagramComp, Trans.trans]
+  simp only [Functor.comp_obj, Functor.op_obj, localCohomology.ringModIdealComp, Iso.trans_assoc,
+    Iso.trans_hom, Functor.isoWhiskerRight_hom, NatIso.op_hom, NatTrans.comp_app,
+    Functor.whiskerRight_app, NatTrans.op_app, NatIso.ofComponents_hom_app, Iso.refl_hom, op_id,
+    Functor.opComp_hom_app, CategoryTheory.Functor.map_id, Functor.associator_hom_app,
+    Category.comp_id]
+  exact (Ext R (ModuleCat R) i).map_id _
+
 /-- The existing cofinality isomorphism sends each finite Ext class to its
 class at the same ideal in the larger diagram. -/
 @[reassoc (attr := simp)]
 theorem ι_localCohomologyIsoOfFinal_hom (i : ℕ) (j : Eᵒᵖ)
     (M : ModuleCat.{max u v w} R) :
     (colimit.ι (localCohomology.diagram (F ⋙ I) i) j).app M ≫
-        (localCohomology.isoOfFinal.{u, v, w} F I i).hom.app M =
+        (localCohomology.isoOfFinal F I i).hom.app M =
       (colimit.ι (localCohomology.diagram I i) (F.op.obj j)).app M := by
   have h : colimit.ι (localCohomology.diagram (F ⋙ I) i) j ≫
-      (localCohomology.isoOfFinal.{u, v, w} F I i).hom =
+      (localCohomology.isoOfFinal F I i).hom =
       colimit.ι (localCohomology.diagram I i) (F.op.obj j) := by
     simp only [localCohomology.isoOfFinal, Iso.trans_hom,
-      HasColimit.isoOfNatIso_ι_hom_assoc, localCohomology.diagramComp,
-      Iso.refl_hom, NatTrans.id_app, Category.id_comp,
-      Functor.Final.ι_colimitIso_hom]
+      HasColimit.isoOfNatIso_ι_hom_assoc, Functor.Final.ι_colimitIso_hom]
+    rw [localCohomology_diagramComp_hom_app.{u, v, w}, Category.id_comp]
   exact congrArg (fun t => t.app M) h
 
 /-- Cofinal reindexing commutes with the actual coefficient Ext boundaries. -/
@@ -89,8 +102,8 @@ theorem ι_localCohomologyIsoOfFinal_hom (i : ℕ) (j : Eᵒᵖ)
 theorem localCohomologyIsoOfFinal_δ
     (S : ShortComplex (ModuleCat.{max u v w} R)) (hS : S.ShortExact) (i : ℕ) :
     idealExtColimitδ (F ⋙ I) S hS i ≫
-        (localCohomology.isoOfFinal.{u, v, w} F I (i + 1)).hom.app S.X₁ =
-      (localCohomology.isoOfFinal.{u, v, w} F I i).hom.app S.X₃ ≫
+        (localCohomology.isoOfFinal F I (i + 1)).hom.app S.X₁ =
+      (localCohomology.isoOfFinal F I i).hom.app S.X₃ ≫
         idealExtColimitδ I S hS i := by
   apply colimit_obj_ext (H := localCohomology.diagram (F ⋙ I) i)
   intro j
@@ -105,11 +118,11 @@ theorem localCohomologyIsoOfFinal_δ
 theorem localCohomologyIsoOfFinal_inv_δ
     (S : ShortComplex (ModuleCat.{max u v w} R)) (hS : S.ShortExact) (i : ℕ) :
     idealExtColimitδ I S hS i ≫
-        (localCohomology.isoOfFinal.{u, v, w} F I (i + 1)).inv.app S.X₁ =
-      (localCohomology.isoOfFinal.{u, v, w} F I i).inv.app S.X₃ ≫
+        (localCohomology.isoOfFinal F I (i + 1)).inv.app S.X₁ =
+      (localCohomology.isoOfFinal F I i).inv.app S.X₃ ≫
         idealExtColimitδ (F ⋙ I) S hS i := by
-  apply (cancel_epi ((localCohomology.isoOfFinal.{u, v, w} F I i).hom.app S.X₃)).mp
-  rw [← localCohomologyIsoOfFinal_δ_assoc]
+  apply (cancel_epi ((localCohomology.isoOfFinal F I i).hom.app S.X₃)).mp
+  rw [← localCohomologyIsoOfFinal_δ_assoc.{u, v, w}]
   simp only [Iso.hom_inv_id_app, Iso.hom_inv_id_app_assoc]
   exact Category.comp_id _
 

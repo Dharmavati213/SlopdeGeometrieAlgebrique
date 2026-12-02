@@ -46,10 +46,6 @@ theorem singleδ_eq_triangleOfSESδ (S : ShortComplex C) (hS : S.ShortExact) :
     hS.singleδ = DerivedCategory.triangleOfSESδ
       (hS.map_of_exact (HomologicalComplex.single C (ComplexShape.up ℤ) 0)) := by
   dsimp [ShortComplex.ShortExact.singleδ, SingleFunctors.evaluation]
-  rw [DerivedCategory.singleFunctorsPostcompQIso_hom_hom,
-    DerivedCategory.singleFunctorsPostcompQIso_inv_hom]
-  simp only [NatTrans.id_app, Category.id_comp]
-  erw [CategoryTheory.Functor.map_id, Category.comp_id]
 
 end Derived
 

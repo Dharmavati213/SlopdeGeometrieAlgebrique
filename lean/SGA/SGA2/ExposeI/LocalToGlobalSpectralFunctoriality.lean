@@ -44,7 +44,7 @@ def homologicalSpectralObjectMap {S T : Triangulated.SpectralObject C ι}
         comm₁ := φ.hom.naturality _
         comm₂ := φ.hom.naturality _
         comm₃ := φ.comm f g }
-    exact (P.homologySequenceδ_naturality (S.triangle f g) (T.triangle f g) ψ n m h).symm
+    exact (P.homologySequenceδ_naturality ψ n m h).symm
 
 /-- The genuine bridge from triangulated to abelian spectral objects is a
 functor, not just a construction on objects. -/

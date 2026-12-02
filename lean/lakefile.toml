@@ -10,10 +10,23 @@ weak.linter.mathlibStandardSet = true
 weak.linter.style.header.license = "Released under MIT license as described in the file LICENSE."
 maxSynthPendingDepth = 3
 
+# The same mathlib commit as the Axiom Math libraries below (Lean v4.34.0-rc2).
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.0-rc2"
+rev = "16edf57de7933555826307a3d81b4391a3657a09"
+
+# The Stacks Project in Lean (Axiom Math, Apache-2.0), at its last commit on Lean v4.34.0-rc2.
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks"
+rev = "012108f61d7f92a6ffc35ec3f263b6da5d438125"
+
+# The Weil conjectures in Lean (Axiom Math, Apache-2.0), built on the Stacks commit above.
+[[require]]
+name = "Weil"
+git = "https://github.com/AxiomMath/Weil"
+rev = "27cdb2049be62ee2911429b47f54774078450e32"
 
 [[lean_lib]]
 name = "SGA"
