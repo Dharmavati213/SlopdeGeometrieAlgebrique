@@ -72,7 +72,8 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: XI | Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, XI.3.13, XI.3.16–3.17 proved; the global theorems stated |
 | SGA 2, Lean: VIII | the finiteness theorem VIII.2.3 and VIII.2.5 |
 | SGA 2, Lean: IX | algebraization: IX.1.5, IX.2.3, IX.2.2 for `T ⊆ V(t)` |
-| SGA 2, Lean: XII, XIII | not started |
+| SGA 2, Lean: XII | over a field: XII.3.4, XII.3.5 (π₀, π₁), XII.4.9 a), parts of XII.1.4, 2.2, 2.4–2.6 |
+| SGA 2, Lean: XIII | XIII.1.1 for `J = 𝔪`, Varbaro's connectedness theorem (XIII.2.1) |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
 | SGA 4, Lean: VII, VIII, X, XII, XIV | first transfers: proper base change (XII 5.1), Artin vanishing (XIV 3.1, 3.2), cohomology of fields and strictly local schemes (VIII), on mathlib's étale site and the Stacks library |

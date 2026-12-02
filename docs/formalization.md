@@ -1460,6 +1460,52 @@ XI.3.6, XI.3.7.1, XI.3.9, XI.3.10, XI.3.12, XI.3.14, XI.3.15, XI.3.18. Missing: 
 `Γ(U, 𝒪) = A` (for "parafactorial ⇒ depth `≥ 2`"), Serre's criterion lemmas that are private in
 the Stacks library (XI.3.10 "⇐"), and a theory of `Pic(X̂)`.
 
+## SGA 2, Exposé XII — Applications to projective algebraic schemes
+
+Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is proper over a field `k`
+(SGA: projective), `L` ample (in the Stacks sense), `X₀ = zeroScheme X L t`; SGA's hypothesis that
+`t` be regular is never needed.
+
+**Proved:**
+
+- XII.3.5 in full (`ExposeXII/FundamentalGroup.lean`): `π₀`
+  (`bijective_connectedComponentsMap_zeroScheme`, through `bijective_connectedComponentsMap_of_full_of_faithful`: a fully faithful inverse image of
+  étale coverings is bijective on `π₀`), `π₁(X₀) → π₁(U)` onto for every `U ⊇ X₀`
+  (`surjective_map_zeroScheme`) and onto `lim_U π₁(U)` (`bijective_map_limit_zeroScheme`), and
+  the purity clause (`isEquivalence_pullback_zeroScheme_of_isPure`).
+- XII.4.9 a) over a field (depth `≥ 3`, or complete intersection; Stacks 0BPD).
+- XII.3.4 (`leff_zeroScheme_of_two_le_depth_of_three_le_depth`, `ExposeXII/Existence.lean`).
+- XII.2.2 for `i < n` (`isIso_zeroSchemeComparison_of_lt_sheafDepthAt`, Stacks 0EL1; the
+  monomorphism at `i = n` is not proved), XII.2.4 in the respective case
+  (`lef_zeroScheme_of_two_le_depth`), XII.2.5 over a field (`le_sheafDepthAt_of_disjoint`), XII.2.6 in
+  local form (`isSMulRegular_and_flat_of_isSMulRegular_fibre`, Stacks 046Z), inequality (16)
+  (`depth_quotient_le_depth_of_flat`, Stacks 0338).
+- XII.1.4 (ii) ⇒ (i) for `n ≤ 1` (Stacks 0FD7, 0FD8; `ExposeXII/DepthVanishing.lean`).
+- XII.4.6 a), connectedness of the punctured spectrum
+  (`isConnected_puncturedSpectrum_of_normallyFlat`), with depth `≥ 2` assumed for `U` (SGA gets it from XII.4.2, not formalized).
+- The last clause of XII.3.6 from XI.3.12 (stated) and XII.3.4, with depth `≥ 3` on `X₀`.
+
+**Stated, not proved:** XII.1.3 ((i) ⇔ (iii)), XII.1.4 for all `n`, XII.2.4 in the non-respective
+case, XII.3.6, XII.4.5, XII.4.7, XII.4.8, XII.5.1. Missing: Cohen–Macaulayness and
+equidimensionality of `ℙʳ_k` in the Stacks API (for XII.1.1 through 0FVZ (4)); XII.3.1; the relative
+statements over a base `S`; XII.3.7; XII.4.9 b); a Leray argument for direct images of module
+sheaves (XII.5.1, as for VIII.3.1).
+
+## SGA 2, Exposé XIII — Problems and conjectures
+
+Barrel `SGA.SGA2.ExposeXIII`.
+
+**Proved:**
+
+- XIII.1.1 for `J = 𝔪` (`finite_hom_localCohomologyModule_maximalIdeal`; Stacks 0DX0, 08Z8), without
+  completeness of `A`. The general conjecture is false (Hartshorne, Invent. Math. 9 (1970), §3); it
+  is recorded as `CofinitenessStatement` with that remark.
+- XIII.2.1: the `b_{k−m}` condition and the connectedness of `Y'` (Varbaro's theorem, Stacks 0ECR,
+  0DX9). SGA's `a_k`, `b_k` are given in the Stacks form (`d ≥ k + 2`, `c ≥ k + 1`); the docstring
+  argues the equivalence, which is not proved.
+
+**Stated, not proved:** the `a_{k−m}` half of XIII.2.1, XIII.2.4.
+
 ## SGA 2, Exposé XIV — Depth and Lefschetz theorems in étale cohomology
 
 Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:

@@ -302,7 +302,9 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   first assertion of XI.2.1 proved; the rest stated
 - [ ] **VIII** the finiteness theorem VIII.2.3 and VIII.2.5 proved; VIII.2.1, 2.2, 2.4, 3.1, 3.2 stated
 - [ ] **IX** IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved; IX.1.1–1.4, IX.2.1 stated
-- [ ] **XII–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
+- [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
+- [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)
+- [ ] **XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
 
 

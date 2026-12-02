@@ -93,6 +93,14 @@ full faithfulness half of "⇐" without depth (both need `Et(Spec 𝒪_{X,z}) = 
 IX.1.1 φ side (refactor `Foundations/Cohomology/ArtinRees.lean` to assume Rees-finiteness instead
 of properness); IX.1.4 in degrees `> 0` (0EKM is in a Čech model).
 
+**Progress (sga2-xii, 2026-12-02).** XII and XIII started in `lean/SGA/SGA2/ExposeXII/`,
+`ExposeXIII/` (log `2026-12-02-sga2-xii-projective-lefschetz.md`): over a field, XII.3.5 in full
+(π₀ via a new "fully faithful FEt pullback ⇒ π₀ bijective" lemma), 4.9 a), 2.2 (`i < n`), 2.4
+resp., 2.5, 3.4, 1.4 for `n ≤ 1`; 4.6 a) connectedness (depth `A ≥ 2` assumed); XIII.1.1 for
+`J = 𝔪`; XIII.2.1 b_{k−m}) and "Y' connected" (a_k/b_k given as Stacks' `d`, `c`). Corrections to
+the table: XII.5.1 is not S (no truncated Leray for `Scheme.Modules.pushforward`); 4.6 a) for `U`
+needs XII.4.2; XII.1.1 needs CM/equidimensionality of `ℙʳ_k`, absent from Stacks' API.
+
 ## Recommended order of attack
 
 Effort in lines; S/M/L as above. Phases 0–2 are prerequisites or cheap transfers; each later phase
