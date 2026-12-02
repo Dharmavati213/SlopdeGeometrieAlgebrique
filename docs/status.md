@@ -108,24 +108,29 @@ every numbered statement is proved, possibly with the restrictions listed in
   - IX.1.10 for every proper `X`, and over every henselian local ring (Stacks 0A48)
   - partial: IX.5.2 in abstract form for connected `S'`, `S''`, and for schemes when `S` is
     noetherian and connected and `g` proper surjective; of IX.5.4, only a consequence, under
-    replacement hypotheses; IX.6.1 with a quasi-separated closed fibre
-  - stated, not proved: IX.6.5
+    replacement hypotheses; IX.6.1 with a quasi-separated closed fibre; IX.6.6 over a complete
+    noetherian local base; IX.6.12 for `X'` proper over `X`
+  - stated, not proved: IX.6.5, IX.6.6
   - not formalized: IX.5.1 for disconnected `S'` or `S''`, IX.5.3, IX.5.5, IX.5.7
 - [ ] **X** Specialization of the fundamental group
   - X.2.1–X.2.4 for every proper `X`, from IX.1.10
   - X.2.9 and X.2.12 for `k` of characteristic 0 with `#k ≤ 𝔠`, in universe 0; out of scope
     otherwise
   - X.3.8 and X.3.9 over every locally noetherian base
+  - X.3.10 for genus 0 (from the Stacks library); of X.2.14, only `R ≅ κ⟦T⟧`
 - [x] **XI** Examples and complements. XI.2.1 in every characteristic, from the Stacks library's
-  "`n_A` is an isogeny". Out of scope (see the Foundations README):
+  "`n_A` is an isogeny". `Ext(A, G) ≅ H¹(A, G)` in XI.2 for a finite group `G` and, after XI.5.3,
+  `H¹(S, GL(n)_S)` against locally free Modules of rank `n`, both as bijections of sets. Out of
+  scope (see the Foundations README):
   - XI.1.4, reduced to Hodge symmetry `h^{0,q} = h^{q,0}`, which is open
 - [ ] **XII** Algebraic geometry and analytic geometry
   - §1 for separated `X`, with the universal property of `X^an` for affine `X` only;
     XII.1.3.1 not formalized
-  - §2 except XII.2.5
+  - §2 except XII.2.5, and except XII.2.1 (ii), (iii), (v) for `X` as a whole (proved at each
+    local ring)
   - §3 on the spaces of points `X(ℂ)`; for `f^an`, XII.3.1 (i)–(iv), with étale read as flat
-    and unramified and smooth as flat with regular fibres, and XII.3.1 (ix), (xi) and
-    XII.3.2 (i), (ii) for quasi-compact `f`
+    and unramified and smooth as flat with regular fibres, XII.3.1 (v), (vi) for the fibre local
+    rings only, and XII.3.1 (ix), (xi) and XII.3.2 (i), (ii) for quasi-compact `f`
   - §4 (GAGA): XII.4.3–XII.4.6 stated, not proved; Oka coherence and Theorem B for `𝒪` on
     `Δ × ℂᵃ × (ℂ*)ᵇ` proved
   - §5: XII.5.2 from XII.5.1 alone; XII.5.1 for schemes over `ℂ` of dimension `≤ 1`, for `ℂ`

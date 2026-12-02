@@ -27,8 +27,9 @@ were available. This file names the proofs.
   function injective on one fibre" (`SeparatingFunctionStatement`), from
   `fiberSeparatingFunction`.
 * `Points.closureComparisonStatement_zero`: XII.2.2 for affine `X = Spec A`, for `A : Type`
-  (`Points.ClosureComparisonStatement.{0}`), from Rückert's Nullstellensatz. Other universes are
-  not derived. The scheme form is `SchemePoints.closureComparison`.
+  (`Points.ClosureComparisonStatement.{0}`), from Rückert's Nullstellensatz. Every universe:
+  `Points.closureComparisonStatement` (`ClosureComparisonUniverse.lean`). The scheme form is
+  `SchemePoints.closureComparison`.
 -/
 
 namespace SGA.SGA1.ExposeXII
@@ -61,7 +62,8 @@ theorem separatingFunctionStatement : SeparatingFunctionStatement :=
 
 /-- XII.2.2, affine case, for `A : Type`: for a constructible subset `T` of `X = Spec A`, `A` of
 finite type over `ℂ`, the closure of `T(ℂ)` in `X(ℂ)` is `(closure T)(ℂ)`. From Rückert's
-Nullstellensatz (`AffineAnalytification.rueckertNullstellensatz`). -/
+Nullstellensatz (`AffineAnalytification.rueckertNullstellensatz`). For `A` in any universe:
+`Points.closureComparisonStatement`. -/
 theorem Points.closureComparisonStatement_zero : Points.ClosureComparisonStatement.{0} :=
   Points.closureComparisonStatement_of_rueckert AffineAnalytification.rueckertNullstellensatz
 

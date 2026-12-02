@@ -59,6 +59,8 @@ import SGA.SGA1.ExposeX.TopologicallyFiniteHyperplaneCovers
 import SGA.SGA1.ExposeX.SpecializationProper
 import SGA.SGA1.ExposeX.RestrictionFullyFaithful
 import SGA.SGA1.ExposeX.LefschetzAmpleSection
+import SGA.SGA1.ExposeX.GenusZero
+import SGA.SGA1.ExposeX.EqualCharacteristicDVR
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 
@@ -143,13 +145,21 @@ X.2.9 only in the cases listed below. What is proved:
   faithful ⇒ connectedness and surjectivity on `π₁`);
 * `LefschetzAmpleSection`: X.2.10, X.2.11 and X.2.13 for the zero scheme of a section of an ample
   invertible sheaf on `X` proper over a field (Stacks 0ELC, 0ELE), in place of SGA's hyperplane
-  section `X ×_{ℙʳ} H`.
+  section `X ×_{ℙʳ} H`;
+* `GenusZero`: X.3.10 for `g = 0`, in the stronger form that a proper smooth curve of genus 0
+  over an algebraically closed field is simply connected
+  (`subsingleton_etaleFundamentalGroup_of_genus_eq_zero`,
+  `subsingleton_primeToQuotient_of_genus_eq_zero`), from the Stacks library (Riemann–Hurwitz)
+  through `ExposeV.etaleFundamentalGroupEquivStacks`;
+* `EqualCharacteristicDVR`: of the remark X.2.14, only "`R ≅ κ⟦T⟧`" for a complete discrete
+  valuation ring of characteristic `p > 0` (`nonempty_ringEquiv_powerSeries_of_charP`, Cohen's
+  structure theorem from the Stacks library).
 
 Open: X.2.9 in characteristic `p`, for `#k > 𝔠` and in universes other than `0`; X.2.10–X.2.11
 in SGA's hyperplane form.
 
 Not formalized: X.1.6 (the homotopy sequence with `π₀`); the remarks X.2.5, X.2.7, X.2.8,
-X.2.14, X.3.5 and X.3.11; the theorem X.2.6 (the transcendental computation of `π₁` of a smooth
-proper curve); X.3.7 as a criterion (the case of X.3.8 it reduces to is `tameLiftingDVRStatement`);
-X.3.10 (it needs X.2.6).
+X.3.5 and X.3.11, and X.2.14 apart from `R ≅ κ⟦T⟧` (Tamagawa's theorem); the theorem X.2.6 (the
+transcendental computation of `π₁` of a smooth proper curve); X.3.7 as a criterion (the case of
+X.3.8 it reduces to is `tameLiftingDVRStatement`); X.3.10 for `g ≥ 1` (it needs X.2.6).
 -/

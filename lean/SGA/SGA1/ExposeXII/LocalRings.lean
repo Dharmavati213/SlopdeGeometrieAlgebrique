@@ -19,9 +19,9 @@ comparison in order `2` and Nakayama's lemma). Hence, for the local rings at `x`
 * XII.2.1 (vi), (vii), one direction: normality and reducedness descend from `𝒪_{X^an, x}` to
   `𝒪_{X, φ(x)}` (`isIntegrallyClosed_algStalk`, `isReduced_algStalk`).
 
-SGA also uses the converse directions (through the isomorphism of completions and the excellence of
-`𝒪_{X, φ(x)}`, which mathlib does not have) and properties (ii), (iii), (v) (Cohen–Macaulay,
-`(Sₙ)`, `(Rₙ)`).
+The converse directions of (vi), (vii) (through the isomorphism of completions and the excellence
+of `𝒪_{X, φ(x)}`) and (ii) (Cohen–Macaulay) are in `LocalRingsExcellent.lean`, (iii), (v) (`(Sₙ)`,
+`(Rₙ)`) in `LocalRingsSerre.lean`, and the statements for schemes in `LocalRingsScheme.lean`.
 -/
 
 noncomputable section
@@ -125,7 +125,8 @@ theorem isRegularLocalRing_algStalk_iff :
   ExposeI.isRegularLocalRing_iff_of_flat (map_maximalIdeal_stalkComparison g x)
 
 /-- XII.2.1 (vi), local form, one direction: if `𝒪_{X^an, x}` is a normal domain, so is
-`𝒪_{X, φ(x)}` (faithfully flat descent). The converse uses that `𝒪_{X, φ(x)}` is excellent. -/
+`𝒪_{X, φ(x)}` (faithfully flat descent). The equivalence, which uses that `𝒪_{X, φ(x)}` is
+excellent, is `isDomain_and_isIntegrallyClosed_stalk_analytification_iff`. -/
 theorem isIntegrallyClosed_algStalk [IsDomain ((analytification g).presheaf.stalk x)]
     [IsIntegrallyClosed ((analytification g).presheaf.stalk x)] :
     IsIntegrallyClosed (algStalk g x) :=
@@ -133,7 +134,7 @@ theorem isIntegrallyClosed_algStalk [IsDomain ((analytification g).presheaf.stal
   ExposeI.isIntegrallyClosed_of_faithfullyFlat (B := (analytification g).presheaf.stalk x)
 
 /-- XII.2.1 (vii), local form, one direction: if `𝒪_{X^an, x}` is reduced, so is
-`𝒪_{X, φ(x)}`. -/
+`𝒪_{X, φ(x)}`. The equivalence is `isReduced_stalk_analytification_iff`. -/
 theorem isReduced_algStalk [IsReduced ((analytification g).presheaf.stalk x)] :
     IsReduced (algStalk g x) :=
   isReduced_stalk_of_isReduced_stalk_analytification g x

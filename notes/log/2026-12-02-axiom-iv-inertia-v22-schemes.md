@@ -1,0 +1,93 @@
+---
+author: axiom-iv-inertia
+date: 2026-12-02
+area: SGA1 V (V.2.2), docs restriction "V.2.2 in ring form"
+kind: experience
+---
+
+# V.2.2 for schemes, by reduction to the ring form on an affine open
+
+New file `lean/SGA/SGA1/ExposeV/InertiaEtaleScheme.lean` (no existing file edited, not in the
+barrel, docs untouched). Checked with `lake env lean -DmaxSynthPendingDepth=3
+-DrelaxedAutoImplicit=false` (about 5 s, no warnings); `#print axioms` of the six main theorems
+gives only `propext`, `Classical.choice`, `Quot.sound`. It was not built with `lake build`, so
+there is no olean yet.
+
+## What is proved
+
+Setting, in the vocabulary of `InertiaGroups.lean`: `Y` locally noetherian, `T : G → (X ⟶ X)` a
+right action of a finite group, `p : X ⟶ Y` finite with `hTp`, `hsec : ∀ U, SectionsAreInvariant T
+p hTp U` (V.1.3), `H ≤ G`, and `p' : X ⟶ X'`, `q : X' ⟶ Y` with `p' ≫ q = p`, `p'` affine and
+satisfying V.1.3 for `fun h : H ↦ T h`. `x : X`.
+
+* (ii) `exists_etale_of_inertiaGroup_subset`: `inertiaGroup T x ⊆ H` gives an open `U ∋ p' x` with
+  `Etale (U.ι ≫ q)`; `formallyEtale_stalkMap_of_inertiaGroup_subset` is the stalk form.
+* (i) `bijective_completionMap_of_decompositionGroup_subset`: `decompositionGroup T x ⊆ H` gives
+  that `ExposeI.completionMap 𝒪_{Y,q(p' x)} 𝒪_{X',p' x}` is bijective, which is SGA's statement.
+  It comes from `exists_etale_and_bijective_of_decompositionGroup_subset` (étale near `p' x` and
+  `κ(y) → κ(x')` bijective) through I.4.4 (`isEtaleLocalHom_iff_bijective_completionMap`).
+* The same for `X' = Spec_Y (p_* 𝒪_X)^H` (`quotientScheme`, `toQuotient`, `fromQuotient` of
+  `RelativeQuotient.lean`): `exists_etale_fromQuotient_of_inertiaGroup_subset`,
+  `exists_etale_and_bijective_fromQuotient_of_decompositionGroup_subset`.
+
+## How
+
+`formallyEtale_stalkMap_and_surjective_residueFieldMap_of_isAffineOpen` does the reduction on an
+affine open `V ∋ p x`: `B = Γ(Y, V)`, `A = Γ(X, p⁻¹ V)` with `sectionsAction`, `C = Γ(X', q⁻¹ V)`,
+then `isEtaleAt_and_bijective_of_stabilizer_le` and `isEtaleAt_of_inertia_le` of
+`InertiaEtale.lean`, and `formallyEtale_stalkMap_iff` (`Foundations/CommAlg/PurityStalk.lean`) to
+get back to the stalk. `q` is affine by `isAffineHom_comp_iff` and of finite type by
+`locallyOfFiniteType_of_comp` (V.1.5), so of finite presentation, and
+`exists_etale_of_formallyEtale_stalkMap` gives the neighbourhood.
+
+Things that made it short:
+
+* Group comparison only needs one inclusion, ring-level ⊆ scheme-level
+  (`mem_decompositionGroup_of_mem_stabilizer`, `mem_inertiaGroup_of_mem_inertia`), for a stable
+  affine open `W` and `Γ(X, W)` directly, without restricting to `W.toScheme`. The inertia one uses
+  `X.fromSpecResidueField x = Spec.map (X.evaluation W x hx) ≫ hW.fromSpec` and
+  `IsAffineOpen.SpecMap_appLE_fromSpec`; the kernel of `X.evaluation W x hx` is `hW.primeIdealOf`
+  (`mem_primeIdealOf_iff_evaluation_eq_zero`).
+* The residue field statement is transported by elements, not by an isomorphism of residue
+  fields: from bijectivity of `Ideal.ResidueField.map` one gets that every `c ∈ C` is congruent
+  mod `Q'` to a fraction `b/s` (`exists_mul_sub_mem_of_surjective_residueFieldMap`), and
+  `Scheme.evaluation_naturality_apply` turns this into surjectivity of `q.residueFieldMap`.
+* `isEtaleAt_of_inertia_le` is stated for `FixedPoints.subalgebra`; the version for any
+  presentation `C → A` of `A^H` is `isEtaleAt_of_range_eq_fixedPoints_of_inertia_le`.
+
+Name trap: `Ideal.exists_sub_mem_of_surjective_residueFieldMap` exists in Stacks
+(`StacksFrontier/RingTheory/Henselian/Pair/EtaleSplittingFibre.lean`), hence the `mul_sub` name.
+
+## Not done: the noetherian hypothesis in the ring form
+
+SGA assumes `Y` locally noetherian, so this is a generalization, not a gap. Nothing was written.
+Reading of `InertiaEtale.lean`:
+
+* `isEtaleAt_of_stabilizer_le_aux` uses that `Bh` is complete noetherian only through
+  `IsLocalRing.exists_isIdempotentElem_forall_le_of_finite`. The henselian version with the same
+  conclusion exists: `HenselianLocalRing.exists_isIdempotentElem_forall_le_of_finite`
+  (`Foundations/HenselianQuasiFinite.lean`). With `Bh = IsLocalRing.Henselization (B_P)`
+  (`Foundations/Henselization.lean`: flat, residue field `κ(P)`), the splitting and the residue
+  field half of (i) go through unchanged for any `B`.
+* What does not go through is the last line, `isEtaleAt_of_isEtaleAt_tensorProduct` (II.4.13),
+  and in (ii) `isEtaleAt_of_isEtaleAt_of_isEtaleAt`: both need `A^H` finitely presented over `B`.
+  A replacement through `H1Cotangent` needs `FormallyEtale R (Henselization R)` (absent) and base
+  change of `H1Cotangent` along maps that are only ind-étale (mathlib has it for localizations,
+  flat change of base ring, and at the level of `Extension`s). My guess is 800 lines or more.
+* Cheaper route I would try first: noetherian approximation. For a finite `F ⊆ A` let `A_F` be the
+  `G`-stable subring generated by the orbit of `F` (`IsInvariantSubring` gives the action). `A_F`
+  is of finite type over `ℤ` and integral over `A_F^G`, so finite over it, and `A_F^G` is
+  noetherian (`finiteType_of_finiteType_of_isIntegral`). Put in `F` a witness `a` with
+  `g • a - a ∉ Q` for each `g ∉ G_i(Q)` (resp. for `G_d`), so the groups of `Q ∩ A_F` are those of
+  `Q`. Then `(A^H)_{Q'}` is the directed union of the `(A_F^H)_{Q'_F}`, each formally étale over
+  `A_F^G`, and the lifting property (`Algebra.FormallyEtale.iff_comp_bijective`) passes to the
+  union because lifts are unique. This needs neither henselization nor cotangent complexes, and it
+  would also drop `Module.Finite B A`. The cost is the bookkeeping of algebra instances over the
+  varying `A_F^G`; my guess is 400 to 600 lines. Not attempted.
+
+## For the coordinator
+
+Add `SGA.SGA1.ExposeV.InertiaEtaleScheme` to the Exposé V barrel; in `docs/formalization.md` the
+restriction "V.2.2 in ring form" can go (the noetherian hypothesis is SGA's). The module docstrings
+of `DecompositionInertia.lean` and `InertiaEtale.lean` do not mention the scheme form; I left them
+alone to avoid rebuilding their dependents.

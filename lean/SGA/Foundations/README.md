@@ -114,8 +114,9 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     - `n_A` is an isogeny for `n` invertible in `k` (`mulNIsogeny_of_ne_zero`).
 - **Missing.** Nothing of XI.2.1. In XI.2, SGA's "every isogeny is a quotient of some `n_A`" is
   proved for connected étale coverings only
-  (`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`), and the disconnected principal
-  coverings (`Ext(A, G) ≅ H¹(A, G)`) are not formalized.
+  (`exists_surjective_isMonHom_coveringOver_comp_eq_mulN`). The disconnected principal coverings
+  are done without the Stacks library, `Ext(A, G) ≅ H¹(A, G)` as a bijection of sets for a finite
+  group `G` (`extEquivPrincipalH1`, `ExposeXI/AbelianVarietyExtensionClasses.lean`).
 
 ### XII.3.1, XII.4
 
@@ -135,6 +136,15 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     - (iii) `etale_iff_forall_analyticMap`, with "`f^an` étale" read as flat and unramified;
     - (iv) `smooth_iff_forall_analyticMap`, with "`f^an` smooth" read as flat with regular
       fibres;
+    - (v), (vi) for the local rings of the fibres (`ExposeXII/MorphismComparisonFibres.lean`):
+      at each point `x` of `X^an`, `𝒪_{X,φ(x)}/𝔪_{f(φ(x))}𝒪_{X,φ(x)}` is reduced (resp. a normal
+      domain) iff the corresponding ring for `f^an` is (`isReduced_fibre_analyticMap_iff`,
+      `isDomain_and_isIntegrallyClosed_fibre_analyticMap_iff`), so `f` is flat with reduced
+      (resp. normal) fibre local rings at the closed points of `X` iff `f^an` is flat with
+      reduced (resp. normal) fibre local rings at all points
+      (`flat_and_forall_isReduced_fibre_iff_forall_analyticMap`,
+      `flat_and_forall_isIntegrallyClosed_fibre_iff_forall_analyticMap`). The ascent uses the
+      excellence of the local rings of `X` (Stacks 07QW, from the Stacks library);
     - (vii) in one direction (`injective_analyticMap_of_injective`);
     - (ix) and (xi) for quasi-compact `f` (`isIso_iff_isIso_analyticMap`,
       `isOpenImmersion_iff_isOpenImmersion_analyticMap`).
@@ -155,8 +165,12 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     analytic sheaves (`CoherentTheoremABStatement`), both in
     `Foundations/Analytic/CoherentStatements.lean`.
   - XII.4.1–4.2, which need `Rᵖf_*` on both sides.
-  - XII.3.1 (v), (vi), (viii), (x) and the converse of (vii) for `f^an`; (iii) with "étale"
-    meaning local isomorphism.
+  - XII.3.1 (v), (vi) in SGA's form ("`f` reduced, resp. normal, iff `f^an` is"): EGA IV 12.1.6
+    (openness of the locus where a flat `f` has geometrically reduced, resp. normal, fibres) for
+    `f` not proper, and the identification of `𝒪_{X,x}/𝔪_{f(x)}𝒪_{X,x}` with the local ring of
+    the fibre `X_{f(x)}`.
+  - XII.3.1 (viii), (x) and the converse of (vii) for `f^an`; (iii) with "étale" meaning local
+    isomorphism.
 
 ### XII.5.1
 

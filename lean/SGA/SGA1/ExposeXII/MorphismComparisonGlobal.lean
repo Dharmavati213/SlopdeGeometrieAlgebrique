@@ -29,9 +29,11 @@ open, and `X` is a Jacobson scheme (`MorphismComparisonScheme.lean`).
 (`MorphismComparisonPoints.lean`); (ix) is `AnalyticGluing.isIso_iff_isIso_analyticMap`
 (`MorphismComparisonIso.lean`) and (xi) is
 `AnalyticGluing.isOpenImmersion_iff_isOpenImmersion_analyticMap`
-(`MorphismComparisonOpenImmersion.lean`), both for quasi-compact `f`. Not covered: (v), (vi) (they
-need the converse directions of XII.2.1 (vi), (vii)), the converse of (vii), (viii) and (x) (they
-need fibre products of analytic spaces). Separatedness is assumed because the
+(`MorphismComparisonOpenImmersion.lean`), both for quasi-compact `f`. For (v), (vi) only the
+comparison of the fibres of `f` and `f^an` at each point is proved
+(`MorphismComparisonFibres.lean`); the passage to all fibres of `f` (EGA IV 12.1.6) is missing.
+Not covered: the converse of (vii), (viii) and (x) (they need fibre products of analytic
+spaces). Separatedness is assumed because the
 analytic space `X^an` is built here for separated `X` only (every `X` in SGA's applications of
 GAGA is proper, hence separated).
 -/

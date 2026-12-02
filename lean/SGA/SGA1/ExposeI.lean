@@ -29,6 +29,8 @@ import SGA.SGA1.ExposeI.GeometricPoints
 import SGA.SGA1.ExposeI.DiagonalAtPoint
 import SGA.SGA1.ExposeI.MonogenicLocalization
 import SGA.SGA1.ExposeI.NormalCoveringsScheme
+import SGA.SGA1.ExposeI.NormalCoveringsSorites
+import SGA.SGA1.ExposeI.NormalCoveringsEquivalence
 
 /-!
 # SGA 1, Exposé I — Étale morphisms
@@ -65,9 +67,14 @@ This module is the barrel for the Lean formalization of the exposé.
   connected scheme to a normal one is étale, and its source is normal and irreducible);
   `TraceFormulas`: I.9.6–I.9.8 over an arbitrary base ring.
 * §10 `NormalCoverings`: normalization and étale coverings (I.10.1–I.10.6, affine forms),
-  geometric number of points; `NormalCoveringsScheme`: I.10.3 for connected coverings (objects
-  and morphisms, not packaged as an equivalence) and I.10.4 (i) for an integral normal scheme,
-  without noetherian hypotheses (Stacks 0BQL, 0BQK, from Axiom's Stacks library);
+  geometric number of points. For an integral normal scheme, without noetherian hypotheses
+  (Stacks 0BQL, 0BQK, from Axiom's Stacks library): `NormalCoveringsScheme`: I.10.3 for
+  connected coverings on objects and morphisms, and I.10.4 (i); `NormalCoveringsEquivalence`:
+  I.10.3 for connected coverings as an equivalence of categories
+  (`connectedEtaleCoveringEquivalence`; non-connected coverings are not treated);
+  `NormalCoveringsSorites`: I.10.4 (ii) (with `Y'` integral over `Y`, without which SGA's
+  statement is false), I.10.4 (iii), I.10.5 in SGA's affine form, I.10.6, and the normalization
+  in a finite product of fields;
   `GeometricPoints` (with `SGA.Foundations.Limits`, EGA IV 15.5.1, and the strict
   henselization): I.10.7–I.10.12;
   `SeparableDegreeFibre`: I.10.12 for an infinite residue field, by SGA's argument.

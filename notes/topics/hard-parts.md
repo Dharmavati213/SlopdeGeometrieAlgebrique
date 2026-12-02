@@ -237,9 +237,33 @@ F-Limits-2).
 
 ### IX.6.5–IX.6.6
 
-`LocalProperDescentStatement` needs the Stein factorization, which exists as
-`steinFactorizationStatement`, together with its compatibility with completing the base along
-`Ô_s`. IX-12 estimated several thousand lines. IX.6.6 is not stated.
+(2026-12-02, axiom-ix6; details in `../log/2026-12-02-axiom-ix6-stein-factorization-ix66.md`.)
+IX.6.6 is stated (`SteinFactorizationLocalIsoStatement`,
+`lean/SGA/SGA1/ExposeIX/SteinFactorizationLocalIso.lean`) with the Stein factorization taken as
+mathlib's relative normalization (Stacks 03H0 gives its properties). Proved:
+
+- IX.6.6 over a complete noetherian local base, at the points over the closed point
+  (`etale_fromNormalization_and_isIso_steinComparison_iff`,
+  `exists_opens_isIso_steinComparisonOver_of_completeLocal`): this is the case to which SGA
+  reduces, and the only place where IX.1.10 enters;
+- IX.6.6 ⇒ sufficiency in IX.6.5 for `S` locally noetherian and `f_* 𝒪_X = 𝒪_S`
+  (`exists_iso_pullback_of_steinFactorizationLocalIsoStatement`), hence the sufficiency in IX.6.5
+  over a complete local base (`exists_iso_pullback_of_completeLocal`).
+
+The necessity in IX.6.5 and IX.6.6 is proved, and both statements follow from their sufficiency
+(`localProperDescentStatement_of_sufficiency`, `steinFactorizationLocalIsoStatement_of_sufficiency`,
+`lean/SGA/SGA1/ExposeIX/LocalProperDescentNecessity.lean`;
+`../log/2026-12-02-axiom-ix6-ix65-necessity.md`).
+
+Missing for `LocalProperDescentStatement` (sufficiency only):
+
+- the reduction of IX.6.6 to the completion `Spec 𝒪̂_{S,s} ⟶ S`: Stein factorization and flat base
+  change is available (Stacks 03GY, `Stacks.SteinFactorization.normalizationPullbackIso`); what
+  has to be written is the descent of "étale at `s'`" and of "isomorphism near `s'`" from
+  `𝒪̂_{S,s}` to a neighbourhood, and the transport of the hypotheses to the closed fibre
+  (estimated 1000–1500 lines);
+- in IX.6.5, the reduction to `f_* 𝒪_X = 𝒪_S` (Stein factorization of `f` and IX.4.10) and to a
+  noetherian base (EGA IV 8).
 
 ## 4. Local algebra from EGA 0_III, EGA II and EGA IV 14
 
@@ -492,9 +516,25 @@ Already proved:
     locally the inclusion of a basic open, so `f^an` is in the charts the analytification of a
     localization. For the converses, `f` is étale (stalk isos, XII.3.1 (iii)) and injective on
     `ℂ`-points; corestrict to the open image and use xii51's `SchemePoints.isIso_of_bijective_map`.
-    Still open: (v), (vi) (they need normality descent along faithfully flat maps and the ascent,
-    i.e. excellence), the converse of (vii), (viii) and (x) (fibre products of analytic spaces),
-    XII.3.2 (iii), (iv), converse of (v), (vi), XII.5.3–XII.5.5;
+    (v), (vi): the comparison of the fibre local rings of `f` and `f^an` at each point is done
+    (2026-12-02, axiom-xii, `MorphismComparisonFibres.lean`: a comparison homomorphism passes to
+    quotients, `IsComparisonHom.quotientMap`, and quotients of excellent rings are excellent).
+    What is missing for SGA's statement is EGA IV 12.1.6 for a morphism that is not proper (the
+    set of `x ∈ X` where a flat `f` locally of finite presentation has geometrically reduced,
+    resp. normal, fibre is open), plus the identification of `𝒪_{X,x}/𝔪_{f(x)}𝒪_{X,x}` with the
+    local ring of the fibre scheme. Stacks has only the locus in the base: open for proper flat
+    `f` (0C0E), locally constructible for quasi-compact `f` locally of finite presentation
+    (0579, `…/MoreMorphisms/ReducedFibre/OpenLocus.lean`, olean not built on 2026-12-02); with
+    0579 and Jacobson, (vi) for quasi-compact `f` looks reachable (a few hundred lines of fibre
+    bookkeeping); nothing comparable for normal fibres.
+    Still open: the converse of (vii), (viii) and (x) (fibre products of analytic spaces),
+    XII.3.2 (iii), (iv), converse of (v), (vi), XII.5.3–XII.5.5; (iii) with "étale" as local
+    isomorphism: local homeomorphism (XII.3.3 a)) plus bijective stalk maps would give it
+    (`SheafedSpace.IsOpenImmersion.of_stalk_iso`), and the stalk map of `f^an` at a point where
+    `f` is étale is a comparison homomorphism, so injective with bijective completion; its
+    surjectivity is the missing piece (finiteness of `𝒪_{X^an,x}` over `𝒪_{Y^an,y}`, i.e.
+    Weierstrass for quasi-finite analytic algebras, or the henselian lifting
+    `𝒪_{X,x} → 𝒪_{Y^an,y}` followed by substitution into convergent series);
   - RESOLVED (2026-10-04, xii4): the analytic heart of curve RET, Forster 14.13
     (`AnalyticGeometry.exists_meromorphic_single_pole`; `compactRiemannSurfaceMeromorphic :
     CompactRiemannSurfaceMeromorphicStatement`). Forster 14.9 with sup norms instead of `L²`:
@@ -512,7 +552,21 @@ Already proved:
     How it was kept short: see "Building a manifold by hand" in `strategy.md`; compactness comes
     from `IsCoveringMap.isProperMap_of_finite` (a covering with finite fibres is proper).
   - the irreducibility half of XII.2.4, which needs analytic irreducible components (XII-4);
-  - ascent of reducedness and normality, which needs excellence (XII-3);
+  - RESOLVED (2026-12-02, axiom-xii): ascent of reducedness and normality (XII-3), and all of
+    XII.2.1 (ii)–(vii) for the local rings, from the Stacks library: excellence of local rings
+    essentially of finite type over a field (07QW), `A → Â` regular for a G-ring (0AH2), ascent
+    of `(Rₖ)`, `(Sₖ)`, normal along regular maps (0339, 033A, 0C22), Nagata ⇒ analytically
+    unramified (07NZ), descent from the completion (0FIZ, 0352, 0353), Cohen–Macaulay ⇔
+    completion Cohen–Macaulay (07NX). Everything is stated for a comparison homomorphism
+    (`IsComparisonHom`, which already had `bijective_completionHom`), so it took about 150 lines
+    (`ExposeXII/LocalRingsExcellent.lean`, `LocalRingsSerre.lean`). The global statements "`X`
+    is `P` iff `X^an` is" need no openness of loci: every point of a Jacobson scheme specializes
+    to a closed point and its local ring is a localization of the local ring there
+    (`LocallyRingedSpaceComparison.forall_stalk_of_forall_mem_closedPoints`,
+    `LocalRingsScheme.lean`), which gives (iv), (vi), (vii), (viii) for separated `X`. Not done:
+    the global forms of (ii), (iii), (v) (they need a definition for analytic spaces and
+    "Cohen–Macaulay local ⇒ localizations Cohen–Macaulay" in the library's `IsMaximalCohenMacaulay`
+    spelling);
   - RESOLVED (2026-10-04, an-coh): Oka coherence, `AnalyticGeometry.okaCoherence`
     (`Foundations/Analytic/Oka.lean`; the Weierstrass half came from the unmerged branch
     `codex/foundations-missing-inputs`), with Hilbert's syzygy theorem for the stalks and local
@@ -545,10 +599,17 @@ Already proved:
 ## 9. Galois categories and π₁: leftovers (Exposés V, IX §5)
 
 None of these is recorded as a statement:
-- V.5.9 and V.5.11 are done only for small Galois categories. The general case needs `Π` as a
-  group object (F-Pro-3).
-- V.8.2 is done only for `Spec R` (PI1).
-- V.9 is done only for finitely many connected components (PI1).
+- RESOLVED (2026-12-02, axiom-iv; noted by docs-1202b): V.5.9 and V.5.11 for essentially small
+  Galois categories, SGA's generality, through mathlib's `SmallModel`
+  (`proEquivalenceProfiniteLocalSystemsAt`, `ExposeV/GaloisCategoriesEssentiallySmall.lean`).
+  Essential smallness cannot be dropped in mathlib's setting (see that module docstring).
+- RESOLVED (2026-12-02, axiom-iv; noted by docs-1202b): V.8.2 for a normal integral scheme, no
+  noetherian hypothesis (`etaleFundamentalGroupEquivGalMaximalUnramified`,
+  `ExposeV/NormalBaseScheme.lean`).
+- RESOLVED (2026-12-02, axiom-iv; noted by docs-1202b): V.9 for arbitrarily many open connected
+  components, hence every locally noetherian scheme (`FEt.isMultiGalois_of_isLocallyNoetherian`,
+  `ExposeV/MultiGaloisLocallyConnected.lean`). The `[Finite ι]` in `MultiGalois.lean` is unused
+  and could be deleted.
 - IX.5.3–IX.5.5 and IX.5.7 need topologically finitely presented profinite groups and free
   profinite products (IX-b). IX.5.2 for disconnected `S'`, `S''` (finite-generation form) and the
   finite-generation consequence of IX.5.4 are proved since 2026-10-04 (x29,
@@ -608,7 +669,10 @@ Below, for each item: the main results, and what is hard in the rest.
   elementary route was found before that: `𝔾_a` is killed by `p`, so properness must enter, and
   excluding an abelian subvariety `B` killed by `p` needs `T_ℓ(B) ≠ 0`, i.e. degree theory. The
   repository's own cube route (`AbelianVarietyKernel`, modulo `CubeOpennessStatement`) is no longer
-  needed for XI.2.1. XI.2's disconnected principal coverings (`Ext(A, G) ≅ H¹(A, G)`) are not done.
+  needed for XI.2.1. RESOLVED (2026-12-02, axiom-xi-ext; noted by docs-1202b): XI.2's disconnected
+  principal coverings, `extEquivPrincipalH1 : CommExt A G ≃ PrincipalH1 …` for a finite
+  commutative group `G`, a bijection of sets (`ExposeXI/AbelianVarietyExtensionClasses.lean`); no
+  quotients of group schemes, everything is read on the fibre at the origin.
 - **XII.3.1, XII.4 (GAGA).** See §8. Hard: Theorem B on polydiscs and Oka coherence
   (`PolydiscProductVanishingStatement`, `OkaCoherenceStatement`), Cartan–Serre finiteness, and
   `Rᵖf_*` on both sides before XII.4.1–4.2 can be stated.

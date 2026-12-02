@@ -20,9 +20,10 @@ of `K` unramified over `Y`, with inverse the normalization. The file `NormalCove
 affine noetherian form. Here the statements are for schemes, without noetherian hypotheses,
 from Stacks 0BQL and 0BQK (Axiom Math's Stacks library) and mathlib's relative normalization.
 
-* `fromSpecFunctionFieldExtension Y L : Spec L ⟶ Y` is the canonical morphism, and
-  `IsUnramifiedOverScheme Y L` says that the normalization of `Y` in it is unramified (the
-  spelling of Stacks 0BTF). For `Y` normal this is the same as étale, and as finite étale
+* `fromSpecFunctionFieldExtension Y L : Spec L ⟶ Y` is the canonical morphism, for any
+  commutative `K`-algebra `L`, and `IsUnramifiedOverScheme Y L` says that the normalization of
+  `Y` in it is unramified (the spelling of Stacks 0BTF). For `Y` normal and `L` a field this is
+  the same as étale, and as finite étale
   (`isUnramifiedOverScheme_iff_etale`, `isUnramifiedOverScheme_iff_isFinite_and_etale`). It holds
   iff `L` is unramified over `Γ(Y, W)`, in the affine sense of `NormalCoverings`, for every
   nonempty affine open `W` (`isUnramifiedOverScheme_iff_isUnramifiedOver`); the sections of the
@@ -42,9 +43,9 @@ from Stacks 0BQL and 0BQK (Axiom Math's Stacks library) and mathlib's relative n
   `X ⟶ X'` correspond bijectively to the `K`-homomorphisms `K(X') ⟶ K(X)`
   (`bijective_functionFieldMapOver`).
 
-The two functors are not packaged as an equivalence of categories, and only extensions which are
-fields (connected coverings) are treated, not finite products of fields. I.10.4 (ii), (iii),
-I.10.5 and I.10.6 remain in affine form (`NormalCoverings`).
+The equivalence of categories is in `NormalCoveringsEquivalence`, for extensions which are fields
+(connected coverings). I.10.4 (ii), (iii), I.10.5 and I.10.6 for schemes, and finite products of
+fields, are in `NormalCoveringsSorites`.
 -/
 
 universe u

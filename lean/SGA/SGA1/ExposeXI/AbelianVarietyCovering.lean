@@ -25,7 +25,8 @@ for which `p` is a homomorphism. `A'` is then an abelian variety (proper, smooth
 hence commutative), and `p` is an isogeny: finite and surjective
 (`isFinite_coveringHom`, `surjective_coveringHom`). (A connected étale covering of `A` is
 principal with commutative group, `π₁(A)` being commutative; the disconnected principal
-coverings, i.e. SGA's `Ext(A, G) ≅ H¹(A, G)`, are not treated.)
+coverings, i.e. SGA's `Ext(A, G) ≅ H¹(A, G)`, are treated in `AbelianVarietyExtension` and
+`AbelianVarietyExtensionClasses`.)
 
 The proof follows SGA's argument through the lifting criterion, without Serre's theorem on
 extensions:
