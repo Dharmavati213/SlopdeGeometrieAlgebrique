@@ -303,7 +303,7 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   XI.3.8, and the case of `X` only locally noetherian
 - [ ] **VIII** every numbered statement of §§2–3 proved; §1 (VIII.1.1–1.4) not formalized
 - [ ] **IX** IX.1.1–1.3, IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved, with IX.1.4 for the maps `φ'`; IX.2.1 stated
-- [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field, XII.5.1 and the injectivity in XII.3.6 proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
+- [ ] **XII** over a field: XII.1.4 (i) ⇔ (ii), 2.2–2.5, 3.4–3.6, 4.6 a), 4.9 and XII.5.1 proved, with parts of 4.2, 4.5, 4.7, 4.8; XII.1.1–1.3, 3.1, 3.7, 4.6 b) open
 - [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)
 - [ ] **XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`

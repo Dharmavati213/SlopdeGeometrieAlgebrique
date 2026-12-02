@@ -72,7 +72,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: XI | Lefschetz theorems for Pic: nearly everything (XI.3.12, XI.3.14 (Samuel), XI.3.18); XI.3.7.1 and XI.3.15 missing |
 | SGA 2, Lean: VIII | every numbered statement of §§2–3 (the finiteness theorem and its applications); §1 not formalized |
 | SGA 2, Lean: IX | comparison and algebraization: IX.1.1–1.3, IX.1.5, IX.2.3, IX.2.2 for `T ⊆ V(t)` |
-| SGA 2, Lean: XII | over a field: XII.3.4, XII.3.5 (π₀, π₁), XII.4.9 a), parts of XII.1.4, 2.2, 2.4–2.6 |
+| SGA 2, Lean: XII | over a field: XII.1.4, 2.2–2.5, 3.4–3.6, 4.6 a), 4.9 and XII.5.1, in part or in full |
 | SGA 2, Lean: XIII | XIII.1.1 for `J = 𝔪`, Varbaro's connectedness theorem (XIII.2.1) |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |

@@ -14,6 +14,18 @@ import SGA.SGA2.ExposeXII.Finiteness
 import SGA.SGA2.ExposeXII.Picard
 import SGA.SGA2.ExposeXII.ProperCoherence
 import SGA.SGA2.ExposeXII.PicardLefschetz
+import SGA.SGA2.ExposeXII.DepthVanishingAll
+import SGA.SGA2.ExposeXII.DepthVanishingIff
+import SGA.SGA2.ExposeXII.LayerCohomology
+import SGA.SGA2.ExposeXII.SectionDepth
+import SGA.SGA2.ExposeXII.PicardThickening
+import SGA.SGA2.ExposeXII.FaithfulCompletion
+import SGA.SGA2.ExposeXII.ComparisonInjective
+import SGA.SGA2.ExposeXII.PuncturedSpectrumComplete
+import SGA.SGA2.ExposeXII.NormalFlatnessDepth
+import SGA.SGA2.ExposeXII.PurityAscent
+import SGA.SGA2.ExposeXII.FlatPurityAscent
+import SGA.SGA2.ExposeXII.NormalFlatnessFundamentalGroup
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes
@@ -36,7 +48,12 @@ regular is never needed.
 * `NormalFlatness`: XII.4.6 a), connectedness of the punctured spectrum, with depth `≥ 2` assumed
   for `U`; XII.4.5, XII.4.7, XII.4.8 stated;
 * `Finiteness`, `ProperCoherence`: XII.5.1 (`properCoherenceStatement`);
-* `Picard`, `PicardLefschetz`: XII.3.6, injectivity, and the rest with depth `≥ 3` on `X₀` assumed.
+* `Picard`, `PicardLefschetz`, `SectionDepth`, `LayerCohomology`, `PicardThickening`: XII.3.6
+  (`picardLefschetz_zeroScheme`, the section regular as in SGA) and XII.4.9 b);
+* `DepthVanishingAll`, `DepthVanishingIff`: XII.1.4 (i) ⇔ (ii) (`depthVanishingStatement`);
+* `ComparisonInjective`, `FaithfulCompletion`: XII.2.2 for `i = n` (injectivity) and XII.2.4;
+* `NormalFlatnessDepth`, `NormalFlatnessFundamentalGroup`, `PuncturedSpectrumComplete`,
+  `PurityAscent`, `FlatPurityAscent`: parts of XII.4.2 and 4.5–4.8.
 
 See `docs/formalization.md`.
 -/

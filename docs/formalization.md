@@ -1547,16 +1547,20 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.1.4 (ii) ⇒ (i) for `n ≤ 1` (Stacks 0FD7, 0FD8; `ExposeXII/DepthVanishing.lean`).
 - XII.4.6 a), connectedness of the punctured spectrum
   (`isConnected_puncturedSpectrum_of_normallyFlat`), with depth `≥ 2` assumed for `U` (SGA gets it from XII.4.2, not formalized).
-- XII.3.6: injectivity (`injective_schemePullbackClass_zeroScheme`, `X` proper, `t` not necessarily
-  regular); the rest with depth `≥ 3` on `X₀` assumed (`exists_schemePullbackClass_zeroScheme_eq`,
-  `picardRestrictionsBijective_zeroScheme`, `ExposeXII/PicardLefschetz.lean`).
+- XII.3.6 (`picardLefschetz_zeroScheme`, `ExposeXII/SectionDepth.lean`; the section regular, as in SGA)
+  and XII.4.9 b) (`picardRestrictionsBijective_zeroScheme_of_vanishing`).
+- XII.1.4 (i) ⇔ (ii) for all `n` (`depthVanishingStatement`); (i bis) and (iii) are not stated.
+- XII.2.2 and 2.3, injectivity for `i ≤ n` (`injective_zeroSchemeComparison`; only the composite map to
+  the limit), and XII.2.4 with depth `≥ 1` (`faithfulCompletionStatement`).
+- XII.4.2, two depth bounds; XII.4.5, full faithfulness (`sectionsComplete_of_isNormallyFlat`); XII.4.6 a)
+  (`isConnected_puncturedSpectrum_of_isNormallyFlat`, `surjective_map_puncturedι`); XII.4.7 and 4.8 in the
+  pure case (`isPure_of_isNormallyFlat`, `isPure_stalk_of_flat`); depth `≥ 2` is enough (SGA: `≥ 3`).
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Stated, not proved:** XII.1.3 ((i) ⇔ (iii)), XII.1.4 for all `n`, XII.2.4 in the non-respective
-case, XII.3.6 in full, XII.4.5, XII.4.7, XII.4.8. Missing: Cohen–Macaulayness and
-equidimensionality of `ℙʳ_k` in the Stacks API (for XII.1.1 through 0FVZ (4)); XII.3.1; the relative
-statements over a base `S`; XII.3.7; XII.4.9 b).
+**Not proved:** XII.1.1–1.3, XII.3.1, XII.3.7, the existence half of XII.4.5, XII.4.6 b), XII.4.7 and
+4.8 in the parafactorial case, the relative statements over a base `S`, and most of §5 after 5.1.
+`ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than XII.3.6.
 
 ## SGA 2, Exposé XIII — Problems and conjectures
 

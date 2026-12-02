@@ -204,6 +204,7 @@ import SGA.Foundations.Differentials.Tangent
 import SGA.Foundations.Differentials.Tilde
 import SGA.Foundations.Differentials.Unramified
 import SGA.Foundations.Dimension.CodimDepth
+import SGA.Foundations.Dimension.DepthTensorDrop
 import SGA.Foundations.Dimension.Equidimensional
 import SGA.Foundations.Dimension.FiberDimension
 import SGA.Foundations.Dimension.FiniteType
@@ -622,6 +623,7 @@ import SGA.Foundations.Cohomology.LocalCohomologySheaf
 import SGA.Foundations.Cohomology.ModulesRightDerived
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
 import SGA.Foundations.Cohomology.RestrictOpen
+import SGA.Foundations.Cohomology.SectionSupportedAtPoint
 import SGA.Foundations.Cohomology.TorsionFactorization
 import SGA.Foundations.Cohomology.TruncatedLeray
 import SGA.Foundations.Cohomology.TwistClosedImmersion
