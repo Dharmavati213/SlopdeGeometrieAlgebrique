@@ -115,5 +115,12 @@ The reviewer confirmed the translator's source points, added those on
 the proof of IX.6.1 (`b'`) and IX.6.12 (*et*/*est*), and settled IX.4.12
 as above.
 
+## Found during the Lean formalization
+
+| Place | What is wrong | Corrected form |
+| --- | --- | --- |
+| IX.5.4 | `T` must also be closed, and the residue fields at the points of `T` separably closed. Gluing `0` to `∞` on `ℙ¹` over a field `k` gives `Gal(k) × ẑ`, not the free product; a totally ramified extension of degree 2 of a strictly henselian discrete valuation ring, with `T` the generic point, gives `1`, not `ẑ`. | Not formalized yet; arguments on paper in `notes/log/2026-12-02-axiom-ix7-ix5-presentations-ix610-ix612-x17.md` |
+| IX.6.1 | Injectivity can fail when the fibre is not quasi-separated. | The quasi-separated case is proved (`SGA.SGA1.ExposeIX`); the counterexample is on paper, same log |
+
 License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
 contribution).

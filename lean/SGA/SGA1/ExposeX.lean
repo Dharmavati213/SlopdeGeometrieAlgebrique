@@ -64,6 +64,7 @@ import SGA.SGA1.ExposeX.EqualCharacteristicDVR
 import SGA.SGA1.ExposeX.LefschetzHyperplane
 import SGA.SGA1.ExposeX.LefschetzHyperplaneStein
 import SGA.SGA1.ExposeX.TopologicallyFiniteCharP
+import SGA.SGA1.ExposeX.ProductGeneral
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 

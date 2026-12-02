@@ -24,3 +24,6 @@ Apparent slips in the French that the translation keeps belong here, with their 
   0F2F, condition (2): the maximal ideals of `A_f`). The Lean statement
   (`SGA.SGA2.ExposeXI.bijective_schemePullbackClass_puncturedClosedFibre`) uses `y ∉ Y`.
   (sga2-xi, 2026-12-02)
+- XI.3.14 (`en-body.tex`): "factorial in codimension `≥ 3`" must be read "`≤ 3`", as the parenthesis
+  that follows it and the first line of the proof say. Not compared with the French. The Lean
+  statement (`SGA.SGA2.ExposeXI.SamuelStatement`) uses `≤ 3`. (sga2-xi2, 2026-12-02)

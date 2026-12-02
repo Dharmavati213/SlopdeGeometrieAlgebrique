@@ -59,6 +59,16 @@ import SGA.SGA1.ExposeIX.LocalProperDescentNoetherian
 import SGA.SGA1.ExposeIX.LocalProperDescentModel
 import SGA.SGA1.ExposeIX.LocalProperDescentLimit
 import SGA.SGA1.ExposeIX.LocalProperDescentGeneral
+import SGA.SGA1.ExposeIX.GaloisTypeGroup
+import SGA.SGA1.ExposeIX.DescentGroup
+import SGA.SGA1.ExposeIX.DescentPresentation
+import SGA.SGA1.ExposeIX.ComponentPoints
+import SGA.SGA1.ExposeIX.DescentPresentationScheme
+import SGA.SGA1.ExposeIX.DescentFinitePresentation
+import SGA.SGA1.ExposeIX.DescentFinitePresentationScheme
+import SGA.SGA1.ExposeIX.ConnectedFibresDescent
+import SGA.SGA1.ExposeIX.GeometricallyTrivialConstructible
+import SGA.SGA1.ExposeIX.NonProperDescentCounterexample
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 

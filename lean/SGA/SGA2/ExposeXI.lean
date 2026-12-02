@@ -7,6 +7,14 @@ import SGA.SGA2.ExposeXI.Parafactorial
 import SGA.SGA2.ExposeXI.LocalLefschetz
 import SGA.SGA2.ExposeXI.Factorial
 import SGA.SGA2.ExposeXI.FormalPicard
+import SGA.SGA2.ExposeXI.ParafactorialDepth
+import SGA.SGA2.ExposeXI.FactorialCriterion
+import SGA.SGA2.ExposeXI.FormalPicardComparison
+import SGA.SGA2.ExposeXI.RestrictionPicard
+import SGA.SGA2.ExposeXI.ParafactorialPair
+import SGA.SGA2.ExposeXI.ParafactorialLocal
+import SGA.SGA2.ExposeXI.ParafactorialDescent
+import SGA.SGA2.ExposeXI.PicardLefschetz
 
 /-!
 # SGA 2, Exposé XI: Lefschetz theorems for the Picard group
@@ -26,6 +34,10 @@ SGA 2 X (`Lef`, `Leff`) and the Stacks Project in Lean.
 * `FormalPicard`: the first assertion of XI.2.1 (`𝐏(U) → 𝐏(X̂)` fully faithful, `Pic(U) → Pic(X̂)`
   injective, under `Lef`); XI.3.18 from `PicardLefschetzStatement` and XI.3.13.
 
-Stated only: XI.1.1, the `Leff` part of XI.2.1, XI.2.2, XI.3.3, XI.3.4, XI.3.5 in full, XI.3.6,
-XI.3.7.1, XI.3.9, XI.3.10, XI.3.12, XI.3.14, XI.3.15, XI.3.18. See `docs/formalization.md`.
+* `FormalPicardComparison`, `RestrictionPicard`: XI.1.1, XI.2.1 and XI.2.2;
+* `ParafactorialPair`, `ParafactorialLocal`, `ParafactorialDescent`, `ParafactorialDepth`,
+  `FactorialCriterion`: XI.3.3–3.7, XI.3.9, XI.3.10 and XI.3.14 (Samuel's conjecture);
+* `PicardLefschetz`: XI.3.12 and XI.3.18.
+
+Not proved: XI.3.7.1, XI.3.15. See `docs/formalization.md`.
 -/

@@ -252,6 +252,21 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   `geometricFibresStatement` prove `ProperDescentStatement` and `GeometricFibresStatement`
   (`ExposeIX/ProperDescentGeneral.lean`).
 - IX.6.9.
+- IX.5.1 for schemes whose `S'`, `S''`, `S'''` have open components, possibly infinitely many
+  (`galoisTypeGroupEquivEtaleFundamentalGroup`, `ExposeIX/DescentPresentationScheme.lean`): where SGA
+  picks one component of `S''` joining `s'₀` to `s'` (its footnote says that it need not exist), a
+  chain of components is used, which always exists (`nonempty_descentWalk`).
+- IX.5.2 and IX.5.3 for every effective descent morphism
+  (`isTopologicallyFG_etaleFundamentalGroup_of_effectiveDescent`,
+  `isTopologicallyFP_etaleFundamentalGroup_of_effectiveDescent`), "topologically finitely presented"
+  (not defined in SGA) having its usual profinite meaning.
+- IX.5.6 with SGA's hypotheses (`connectedSpace_and_surjective_map_and_ker_map_eq`,
+  `ExposeIX/ConnectedFibresDescent.lean`).
+- IX.6.10, by a simpler example than SGA's (`exists_isGeometricallyTrivial_and_not_exists_iso_pullback`,
+  `ExposeIX/NonProperDescentCounterexample.lean`); the remarks on universally open maps are not done.
+- IX.6.12 for `X'` étale, separated and quasi-compact over `X` (SGA does not say separated)
+  (`isConstructible_setOf_isGeometricallyTrivialAt`), and over a Jacobson base
+  (`forall_isGeometricallyTrivialAt_of_forall_isClosed`).
 
 **Partial:**
 
@@ -271,7 +286,6 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   (`isTopologicallyFG_etaleFundamentalGroup_of_isFinite_of_isIso_morphismRestrict`), for example
   the normalization of a curve
   (`isTopologicallyFG_etaleFundamentalGroup_normalization_of_isTopologicallyFG`).
-- IX.5.6, for proper coverings.
 - IX.5.8, in its group-theoretic form only.
 - IX.6.1 (`ExactSequenceStatement`), with the closed fibre also quasi-separated.
 - IX.6.12 for `X'` proper over `X` (an étale covering of `X`), `S` locally noetherian: the set of
@@ -282,9 +296,8 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   `ker_autMap_eq_geometricFibres_isClosed`; `ExposeIX/GeometricallyTrivialLocus.lean`). The proof
   goes through IX.6.7, not IX.6.6.
 
-**Not formalized:** IX.5.1 when `S'` or `S''` is not connected; IX.5.3; IX.5.4 apart from the
-consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.10; IX.6.12 for `X'` étale
-and not proper over `X` (constructibility of the locus) and for a Jacobson base.
+**Not formalized:** IX.5.4 in a corrected form (as printed it is false, see the corrections) and
+IX.5.5; IX.5.7; IX.5.8 beyond the group theory.
 
 #### X — Specialization of the fundamental group
 
@@ -341,7 +354,8 @@ and not proper over `X` (constructibility of the locus) and for a Jacobson base.
 
 **Partial:**
 
-- X.1.7, for a rational base point and `X` reduced (`bijective_map_prod`).
+- X.1.7, in full: any base point with values in an algebraically closed field, `X` not necessarily
+  reduced (`bijective_map_prod_of_isAlgClosed`, `ExposeX/ProductGeneral.lean`).
 - X.2.14 (remark), only the sentence "`R ≅ κ⟦T⟧`": a complete discrete valuation ring of
   characteristic `p > 0` is isomorphic to the power series ring over its residue field
   (`nonempty_ringEquiv_powerSeries_of_charP`, `ExposeX/EqualCharacteristicDVR.lean`, Cohen's
@@ -749,7 +763,7 @@ stated.
 | Statement | Item | Proved | Missing |
 | --- | --- | --- | --- |
 | `MultiplicityOneNormalFibreStatement`, `SmoothOfMultiplicityOneStatement` | II.2.5, II.2.6 sufficiency, with `𝒪_x` integral (SGA's form is false) | With `𝒪_y` Nagata (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`, `mem_smoothLocus_of_multiplicityOne`) | EGA IV 5.10.17, 5.11.6 (finiteness of the S₂-ification) |
-| `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
+| `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: false in general, by a counterexample on paper (`notes/log/2026-12-02-axiom-ix7-ix5-presentations-ix610-ix612-x17.md`, not formalized) |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over every locally noetherian `S` whose local rings are normal domains, in every characteristic (`relativeAbhyankarOver_of_isIntegrallyClosed`); `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S` | Non-normal `S` (SGA 2 XIV 1.20 is only proved over a normal base) |
 
@@ -759,7 +773,7 @@ The exposé READMEs under `translation/SGA1/` record, in a table "Found during t
 formalization", the points where SGA 1 is wrong or needs an extra hypothesis, with the Lean
 declaration that proves or records the corrected form. They concern I.7.9, I.9.8, I.10.4 (ii),
 II.2.5 (and with it the sufficiency in II.2.6),
-I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, X.1.10, the uniqueness
+I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, IX.5.4 and IX.6.1 (on paper only), X.1.10, the uniqueness
 of the group structure on a principal covering of an abelian variety in XI.2, and the proof of
 XIII.1.3.1 (recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs
 list misprints found by the translators (for example IX.2.5, `S'' → S`).
@@ -1495,13 +1509,20 @@ SGA 2 X's `Lef`/`Leff`, the Stacks library).
 - XI.2.1, first assertion: under `Lef`, `𝐏(U) → 𝐏(X̂)` is fully faithful and `Pic(U) → Pic(X̂)`
   injective (`ExposeXI/FormalPicard.lean`).
 
-**Conditional:** XI.3.14 (Samuel) from `FactorialCriterionStatement`; XI.3.18 from
-`PicardLefschetzStatement` and XI.3.13.
+- XI.1.1 (`formalPicardStatement`, stated on modules), the `Leff` part of XI.2.1 and XI.2.2
+  (`completionPicardStatement`, `restrictionPicardStatement`, `X` noetherian).
+- XI.3.3, XI.3.4, XI.3.5 (`parafactorialPairStatement`, `invertibleHartogsStatement`,
+  `parafactorialLocalStatement`), XI.3.6 (`parafactorialDescentStatement`, `X₁` also locally
+  noetherian), XI.3.7 (`isParafactorial_of_adicCompletion`), XI.3.9 and XI.3.10
+  (`factorialPuncturedStatement`, `factorialCriterionStatement`).
+- XI.3.14, Samuel's conjecture (`samuelStatement`; `factorial_of_regularSequence` for SGA's complete
+  intersections).
+- XI.3.12 and XI.3.18 (`picardLefschetzStatement`, `picardLefschetzTheoremStatement`,
+  `ExposeXI/PicardLefschetz.lean`), `X` noetherian; XI.3.18 with the Stacks library's complete
+  intersections.
 
-**Stated, not proved:** XI.1.1, the `Leff` part of XI.2.1, XI.2.2, XI.3.3, XI.3.4, XI.3.5 in full,
-XI.3.6, XI.3.7.1, XI.3.9, XI.3.10, XI.3.12, XI.3.14, XI.3.15, XI.3.18. Missing: depth `≥ 2` from
-`Γ(U, 𝒪) = A` (for "parafactorial ⇒ depth `≥ 2`"), Serre's criterion lemmas that are private in
-the Stacks library (XI.3.10 "⇐"), and a theory of `Pic(X̂)`.
+**Not proved:** XI.3.7.1, XI.3.15, XI.3.8 for normal non-integral `X`, and XI.2.1–3.18 for `X` only
+locally noetherian.
 
 ## SGA 2, Exposé XII — Applications to projective algebraic schemes
 
@@ -1526,12 +1547,14 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.1.4 (ii) ⇒ (i) for `n ≤ 1` (Stacks 0FD7, 0FD8; `ExposeXII/DepthVanishing.lean`).
 - XII.4.6 a), connectedness of the punctured spectrum
   (`isConnected_puncturedSpectrum_of_normallyFlat`), with depth `≥ 2` assumed for `U` (SGA gets it from XII.4.2, not formalized).
-- The last clause of XII.3.6 from XI.3.12 (stated) and XII.3.4, with depth `≥ 3` on `X₀`.
+- XII.3.6: injectivity (`injective_schemePullbackClass_zeroScheme`, `X` proper, `t` not necessarily
+  regular); the rest with depth `≥ 3` on `X₀` assumed (`exists_schemePullbackClass_zeroScheme_eq`,
+  `picardRestrictionsBijective_zeroScheme`, `ExposeXII/PicardLefschetz.lean`).
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
 **Stated, not proved:** XII.1.3 ((i) ⇔ (iii)), XII.1.4 for all `n`, XII.2.4 in the non-respective
-case, XII.3.6, XII.4.5, XII.4.7, XII.4.8. Missing: Cohen–Macaulayness and
+case, XII.3.6 in full, XII.4.5, XII.4.7, XII.4.8. Missing: Cohen–Macaulayness and
 equidimensionality of `ℙʳ_k` in the Stacks API (for XII.1.1 through 0FVZ (4)); XII.3.1; the relative
 statements over a base `S`; XII.3.7; XII.4.9 b).
 

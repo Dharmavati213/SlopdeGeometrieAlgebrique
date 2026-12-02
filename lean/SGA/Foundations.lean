@@ -700,6 +700,7 @@ import SGA.Foundations.Patching.LaurentSeriesMap
 import SGA.Foundations.Picard.Basic
 import SGA.Foundations.Picard.CechProduct
 import SGA.Foundations.Picard.Cube
+import SGA.Foundations.Picard.FirstOrderThickening
 import SGA.Foundations.Picard.FormalSections
 import SGA.Foundations.Picard.IntegralSubscheme
 import SGA.Foundations.Picard.KunnethAlgebra

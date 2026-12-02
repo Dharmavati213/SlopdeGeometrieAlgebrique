@@ -299,11 +299,11 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **VII.2.1–VII.2.3** coherence for `i > n`
 - [ ] **X** Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.4, X.3.6–X.3.10, X.3.3 for noetherian
   `X` proved; X.3.5 in part (`docs/formalization.md`)
-- [ ] **XI** Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, 3.10, 3.11, 3.13, 3.16, 3.17 and the
-  first assertion of XI.2.1 proved; the rest stated
+- [ ] **XI** Lefschetz theorems for Pic: everything numbered is proved except XI.3.7.1, XI.3.15, part of
+  XI.3.8, and the case of `X` only locally noetherian
 - [ ] **VIII** every numbered statement of §§2–3 proved; §1 (VIII.1.1–1.4) not formalized
 - [ ] **IX** IX.1.1–1.3, IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved, with IX.1.4 for the maps `φ'`; IX.2.1 stated
-- [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field and XII.5.1 proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
+- [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field, XII.5.1 and the injectivity in XII.3.6 proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
 - [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)
 - [ ] **XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
