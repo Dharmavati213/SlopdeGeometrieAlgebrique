@@ -119,6 +119,9 @@ import SGA.SGA1.ExposeXIII.AffineLineScalarExtension
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarLocal
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarTame
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarField
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarFibre
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarPerfect
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
@@ -209,7 +212,10 @@ This module is the barrel for the Lean formalization of the exposé.
   `KunnethTower`, `KunnethNormalProduct`).
 * Appendix I, Abhyankar's lemma: `RegularLocalRing`, `RootAdjunction`, `KummerCoverings`,
   `AbhyankarBasic`, `AbhyankarSmooth`, `AbhyankarPurity`, `AbhyankarDescent`, `Abhyankar`; the
-  relative lemma 5.5 is stated, existence part only (`RelativeAbhyankar`).
+  relative lemma 5.5 is stated, existence part only (`RelativeAbhyankar`), and proved over a
+  perfect field (`RelativeAbhyankarField`, `RelativeAbhyankarPerfect`, with
+  `RelativeAbhyankarLocal`, `RelativeAbhyankarTame`, `RelativeAbhyankarFibre`) and over a regular
+  base in residue characteristic 0 (`RelativeAbhyankarCharZero`).
 * Appendix II, finiteness of direct images of stacks: `DirectImageFiniteness`.
 
 Open, stated as `…Statement`: 2.3 a) and 2.4 1) (`TameRamificationAtMaximalPointsStatement`,

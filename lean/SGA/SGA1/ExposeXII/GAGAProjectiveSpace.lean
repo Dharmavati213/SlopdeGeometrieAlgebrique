@@ -78,14 +78,15 @@ instance (σ : Type) [Finite σ] :
     IsSeparated (Proj (MvPolynomial.homogeneousSubmodule σ ℂ) ↘ Spec (.of ℂ)) :=
   inferInstanceAs (IsSeparated (Proj (IndexedProjectiveSpace.grading σ ℂ) ↘ Spec (.of ℂ)))
 
-/-- Theorem B for the analytifications of coherent sheaves on the standard affine opens of `ℙⁿ`
-(statement only): for every coherent `𝒪`-module `F` on `ℙⁿ_ℂ = Proj ℂ[x₀, …, xₙ]`, `F^an` has no
-higher cohomology on the inverse images `φ⁻¹(D₊(x_I))` of the finite intersections of the standard
-affine opens `D₊(xᵢ)` (`TopCat.Sheaf.IsLerayAcyclic`). Each `φ⁻¹(D₊(x_I))` is `ℂᵃ × (ℂ*)ᵇ`
-(`a + b = n`), so this follows from Cartan's Theorem B for coherent analytic sheaves there
-(`AnalyticGeometry.CoherentTheoremABStatement`) together with the comparison of cohomology over an
-open with that of the restricted sheaf (registry row C31) and the identification of
-`(D₊(xᵢ))^an` with `ℂⁿ`. -/
+/-- Theorem B for the analytifications of coherent sheaves on the standard affine opens of `ℙⁿ`:
+for every coherent `𝒪`-module `F` on `ℙⁿ_ℂ = Proj ℂ[x₀, …, xₙ]`, `F^an` has no higher cohomology
+on the inverse images `φ⁻¹(D₊(x_I))` of the finite intersections of the standard affine opens
+`D₊(xᵢ)` (`TopCat.Sheaf.IsLerayAcyclic`). Each `φ⁻¹(D₊(x_I))` is `ℂᵃ × (ℂ*)ᵇ` (`a + b = n`).
+Proved as `projectiveSpaceAnalyticLerayStatement` (`SGA.SGA1.ExposeXII.GAGASerre`), without
+Cartan's Theorem B for coherent analytic sheaves: by syzygies with twisting sheaves `𝒪(-m)ᵏ`,
+whose analytifications are acyclic there, and the finite global dimension of the rings
+`Γ(D₊(x_I), 𝒪)` (`projectiveSpaceAnalyticLeray_of_twist`, `SGA.SGA1.ExposeXII.GAGARegularAffine`).
+-/
 def ProjectiveSpaceAnalyticLerayStatement : Prop :=
   ∀ (n : ℕ) (F : (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) ℂ)).Modules),
     F.IsCoherent →

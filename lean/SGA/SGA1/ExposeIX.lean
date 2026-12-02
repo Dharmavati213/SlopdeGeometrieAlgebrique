@@ -56,6 +56,9 @@ import SGA.SGA1.ExposeIX.LocalProperDescentNecessity
 import SGA.SGA1.ExposeIX.SteinFactorizationCompletion
 import SGA.SGA1.ExposeIX.SteinFactorizationLocalIsoProof
 import SGA.SGA1.ExposeIX.LocalProperDescentNoetherian
+import SGA.SGA1.ExposeIX.LocalProperDescentModel
+import SGA.SGA1.ExposeIX.LocalProperDescentLimit
+import SGA.SGA1.ExposeIX.LocalProperDescentGeneral
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 
@@ -114,12 +117,16 @@ This module is the barrel for the Lean formalization of the exposé.
   complete local base (`exists_iso_pullback_of_completeLocal`);
 * the remark IX.6.12 for `X'` proper over `X`, `S` locally noetherian (the locus of geometrically
   trivial fibres is open, `isOpen_setOf_isGeometricallyTrivial`; over a noetherian base the
-  closed points suffice in IX.6.7–IX.6.8 and IX.6.11): `GeometricallyTrivialLocus`.
+  closed points suffice in IX.6.7–IX.6.8 and IX.6.11): `GeometricallyTrivialLocus`;
+* IX.6.6 (`steinFactorizationLocalIsoStatement`): `SteinFactorizationCompletion`,
+  `SteinFactorizationLocalIsoProof`, by base change to `Spec 𝒪̂_{S,s}` (Stacks 03GY);
+* IX.6.5 over an arbitrary base (`localProperDescentStatement`): `LocalProperDescentNecessity`,
+  `LocalProperDescentNoetherian` (`S` locally noetherian), `LocalProperDescentModel`,
+  `LocalProperDescentLimit` (a noetherian model by EGA IV 8), `LocalProperDescentGeneral`.
 
 Not formalized: IX.5.1 when `S'` or `S''` is not connected, IX.5.3, IX.5.4 itself (the
 presentation of `π₁(S)`), IX.5.5 and IX.5.7; of IX.5.8 only the group-theoretic translation;
 IX.6.12 for `X'` étale and not proper over `X`, and for a Jacobson base; the counterexample
-IX.6.10. IX.6.5 and IX.6.6 are stated (`LocalProperDescentStatement`,
-`SteinFactorizationLocalIsoStatement`) and proved only in the cases above.
+IX.6.10.
 The items still stated as `…Statement` are listed in `docs/formalization.md`.
 -/

@@ -823,6 +823,15 @@ Checked against the code on 2026-10-04. Paths under `lean/SGA/`.
     A `1` or `+` coming from `X.presheaf` (a `CommRingCat`) blocks `one_smul`/`add_smul`:
     restate the scalar with `show X.ringCatSheaf.obj.obj U from …` first
     (`Foundations/Analytic/CoherentCohomology.lean`).
+- **GAGA on `ℙⁿ`, technique** (2026-12-02, axiom-gaga2): to compare two Čech complexes whose terms
+  embed in one group `T` with projectors `Pⱼ`, use `R m = (1 - P₀)⋯(1 - P_{m-1})` and the
+  telescoping `1 = R k + Σⱼ R j Pⱼ` (no commutation needed): `R j Pⱼ c` is the coboundary of the
+  cone on `j` (`TopCat.Presheaf.bijective_homologyMap_cechPullbackComplexMap_of_projectors`).
+  Theorem B for coherent `F^an` on affine charts needs no analytic coherence: syzygies by acyclic
+  sheaves plus finite global dimension (Stacks) give a projective, hence summand-of-free, syzygy.
+  Kernel trap: lemmas about `affineAnalytification`/`affineSpaceIso` applied directly at
+  `X = Proj …` cost 7–13 s of kernel time each (it unfolds `Proj` to compare `ℂ`-instance
+  paths); prove for a general `X` and instantiate.
 - **Holomorphic functions of several variables, technique** (2026-10-04, an-cohom):
   - **Differentiating under the integral when the integrand is only measurable in the
     integration variable** (`DolbeaultOffSupport.lean`).

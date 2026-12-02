@@ -338,6 +338,16 @@ which is stated (existence part, `RelativeAbhyankarStatement`,
 help 2.3 a), which is trivial over a field. Next: perfect `k` (descend tameness from `X₁ ⊗_k k̄`
 with `IsTameAlgebra.of_baseChange`), then a DVR base (needs SGA 2 XIV 1.20 or Stacks 0EYB plus a
 limit argument). See `../log/2026-12-02-axiom-abh2-relative-abhyankar-field.md`.
+(2026-12-02, axiom-abh3) Also proved over `S ≅ Spec k`, `k` perfect
+(`relativeAbhyankarOver_of_perfectField`, `ExposeXIII/RelativeAbhyankarPerfect.lean`), and over
+locally noetherian regular `S` with residue fields of characteristic `0`
+(`relativeAbhyankarOver_of_isRegular_of_charZero`, `ExposeXIII/RelativeAbhyankarCharZero.lean`).
+The fibre-to-`A` transfer for any geometric point is
+`isTamelyRamifiedAlong_of_isTamelyRamifiedSheafAt_of_isIso_stalkMap`
+(`ExposeXIII/RelativeAbhyankarFibre.lean`). The next obstacle, shared by imperfect fields and
+regular bases of characteristic `p`, is descending tameness along a DVR extension `R → R'` with
+`𝔪_R R' = 𝔪_{R'}` and purely inseparable residue extension (`IsTameAlgebra.of_baseChange` needs a
+separable one); see `../log/2026-12-02-axiom-abh3-relative-abhyankar-perfect.md`.
 Already proved:
 - the characterization `isLocallyConstantConstructible_and_isTamelyRamifiedSheaf_iff`;
 - locally constant constructible sheaves ≌ FEt, as `fetEquivLocallyConstantFiniteSheaf`

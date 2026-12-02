@@ -30,7 +30,8 @@ pass to `X ⟶ T`, which satisfies `f'_* 𝒪_X = 𝒪_T`; IX.6.6 gives `X'₁ �
   `localProperDescent_mp`).
 
 `LocalProperDescentStatement` itself (over an arbitrary base, `f` and `p` of finite presentation)
-needs in addition the reduction to a noetherian base (EGA IV 8), which is not done.
+is proved in `SGA.SGA1.ExposeIX.LocalProperDescentGeneral` (`localProperDescentStatement`), by a
+noetherian model and IX.6.6 (`SGA.SGA1.ExposeIX.LocalProperDescentModel`).
 -/
 
 universe u
@@ -231,7 +232,7 @@ only if `X'` is étale over `X` at the points of `F'₁` and `F'₁` is a geomet
 of `X_s` (an open `W` of the fibre `X'_s` with underlying set `F'₁`).
 
 This is `LocalProperDescentStatement` for `S` locally noetherian (where finite presentation is
-automatic); SGA's statement over an arbitrary base also needs EGA IV 8. -/
+automatic); SGA's statement over an arbitrary base is `localProperDescentStatement`. -/
 theorem localProperDescent_iff_of_isLocallyNoetherian [IsLocallyNoetherian S] (f : X ⟶ S)
     (p : X' ⟶ X) [IsProper f] [Surjective f] [GeometricallyConnected f] [IsProper p] (s : S)
     (x' : X') (hx' : (p ≫ f) x' = s) :

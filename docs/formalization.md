@@ -206,6 +206,12 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 - IX.6.6 (`steinFactorizationLocalIsoStatement` proves `SteinFactorizationLocalIsoStatement`,
   `ExposeIX/SteinFactorizationLocalIsoProof.lean`), by base change to `Spec 𝒪̂_{S,s}` (Stacks 03GY)
   and the complete local case.
+- IX.6.5 over an arbitrary base, as in SGA (`localProperDescentStatement` proves
+  `LocalProperDescentStatement`, `ExposeIX/LocalProperDescentGeneral.lean`): the locally noetherian
+  case (`localProperDescent_iff_of_isLocallyNoetherian`) through the Stein factorization and IX.4.10,
+  then a noetherian model by EGA IV 8 (`ExposeIX/LocalProperDescent{Limit,Model}.lean`), keeping the
+  connected component `F'₁` by spreading out open neighbourhoods of `F'₁` and of its complement in
+  the fibre.
 - IX.6.8 and IX.6.11, over an arbitrary base: `properDescentStatement` and
   `geometricFibresStatement` prove `ProperDescentStatement` and `GeometricFibresStatement`
   (`ExposeIX/ProperDescentGeneral.lean`).
@@ -213,11 +219,6 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 
 **Partial:**
 
-- IX.6.5 (`LocalProperDescentStatement`), in both directions for `S` locally noetherian
-  (`localProperDescent_iff_of_isLocallyNoetherian`, `ExposeIX/LocalProperDescentNoetherian.lean`),
-  and the necessity over any base (`localProperDescent_necessity`). SGA states it for morphisms of
-  finite presentation over any base; the reduction to a noetherian base is not done (a connected
-  component `F'₁` of the fibre need not stay one in the fibre of a noetherian model).
 - IX.5.2, for a descent morphism `g` with `S'` and `S''` connected, only in the abstract form of
   Galois categories (`DescentDiagram.DiagonalPoint.exists_finite_topologicalClosure_eq_top`).
 - IX.5.2 for schemes, without IX.5.1 and with `S'` and `S''` possibly disconnected, when `S` is
@@ -481,8 +482,23 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 **Out of scope**, with what is proved:
 
 - The rest of XII.3.1 for `f^an`.
-- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`), not proved; XII.4.1–XII.4.2 are
-  not stated.
+- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`); XII.4.1–XII.4.2 are not stated.
+  Proved, for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), by Serre's route
+  (`ExposeXII/GAGASerre.lean` and the `GAGA*` files it imports):
+  - XII.4.3, `Hⁱ(X, F) ≅ Hⁱ(X^an, F^an)` for coherent `F`
+    (`projectiveCohomologyComparisonStatement`), from the case of `𝒪(d)` on `ℙⁿ` by a Čech–Laurent
+    computation (`projectiveSpaceTwistComparisonStatement`) and the acyclicity of `F^an` on the
+    standard charts (`projectiveSpaceAnalyticLerayStatement`, from syzygies by twisting sheaves and
+    the finite global dimension of the chart rings);
+  - the full faithfulness in XII.4.4, `Hom(F, G) ≅ Hom(F^an, G^an)` for coherent `F`, `G`
+    (`bijective_analytification_map_of_isHProjective`), and for every separated `X` locally of
+    finite type, that `F^an` is of finite presentation
+    (`AnalyticGluing.isFinitePresentation_analytification`, `ExposeXII/GAGAHom.lean`).
+
+  Not proved: XII.4.3 for `X` proper and not projective (Chow's lemma and the relative projective
+  case), the essential surjectivity in XII.4.4 (Theorems A and B for coherent analytic sheaves on
+  `ℙⁿ`), XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as
+  coherent algebras).
 - XII.5.1 (Riemann existence) is proved:
   - when `X(ℂ)` is simply connected
     (`isEquivalence_schemePointsFunctor_of_simplyConnectedSpace`);
@@ -564,9 +580,10 @@ is the definition, since stacks of torsors and their inverse images are not avai
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`); proved over a base `S ≅ Spec k` with `k`
-  algebraically closed (`relativeAbhyankarOver_of_isAlgClosed`,
-  `ExposeXIII/RelativeAbhyankarField.lean`).
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over `S ≅ Spec k` with `k` perfect
+  (`relativeAbhyankarOver_of_perfectField`) and over a locally noetherian regular `S` with residue
+  fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`). Imperfect fields,
+  characteristic `p` bases and non-regular `S` (SGA 2 XIV 1.20) remain.
 
 **Out of scope**, with what is proved:
 
@@ -643,10 +660,9 @@ stated.
 | Statement | Item | Proved | Missing |
 | --- | --- | --- | --- |
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
-| `LocalProperDescentStatement` | IX.6.5 | Both directions for `S` locally noetherian (`localProperDescent_iff_of_isLocallyNoetherian`); the necessity over any base (`localProperDescent_necessity`) | The reduction to a noetherian base (EGA IV 8), which must keep `F′₁` a connected component of the fibre of the model |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k`, `k` algebraically closed (`relativeAbhyankarOver_of_isAlgClosed`, `ExposeXIII/RelativeAbhyankarField.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k` with `k` perfect (`relativeAbhyankarOver_of_perfectField`; `k` algebraically closed: `relativeAbhyankarOver_of_isAlgClosed`), and over a locally noetherian regular `S` with residue fields of characteristic 0 (`relativeAbhyankarOver_of_isRegular_of_charZero`) (`ExposeXIII/RelativeAbhyankar{Field,Perfect,CharZero}.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
 
 ### Corrections to SGA 1
 

@@ -27,10 +27,15 @@ proof reduces to the maximal points of `Y'₁` by SGA 2 XIV 1.20 and applies X.3
 It is the input of XIII.2.3 a) (`TameRamificationAtMaximalPointsStatement`) and XIII.2.4 1)
 (`TameBaseChangeStatement`), hence of the third part of XIII.4.4.
 
-Proved when `S` is (isomorphic to) the spectrum of an algebraically closed field:
-`relativeAbhyankarOver_of_isAlgClosed` (`SGA.SGA1.ExposeXIII.RelativeAbhyankarField`; there
-`RelativeAbhyankarOver S` is the statement for a fixed `S`). Over a general `S` the proof needs
-SGA 2 XIV 1.20 (étale depth) and the descent showing that the `nᵢ` are prime to `p`.
+Proved for a fixed base `S` (`RelativeAbhyankarOver S`,
+`SGA.SGA1.ExposeXIII.RelativeAbhyankarField`) when `S` is (isomorphic to) the spectrum of a perfect
+field (`relativeAbhyankarOver_of_perfectField`, `SGA.SGA1.ExposeXIII.RelativeAbhyankarPerfect`;
+the algebraically closed case is `relativeAbhyankarOver_of_isAlgClosed`), and when `S` is locally
+noetherian with regular local rings and residue fields of characteristic `0`
+(`relativeAbhyankarOver_of_isRegular_of_charZero`, `SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZero`).
+Over an imperfect field the tameness hypothesis on the geometric fibre must be descended along a
+purely inseparable residue extension; over a general `S` the proof needs SGA 2 XIV 1.20 (étale
+depth) and the descent showing that the `nᵢ` are prime to `p`.
 
 ## Notation in the statement
 
@@ -63,7 +68,8 @@ abbrev relativeAbhyankarRing (ξ : Spec (.of Ω) ⟶ X) {ι : Type} (f : ι → 
   KummerAlgebra n fun i : I ↦ toStrictLocalizationTop ξ (f i)
 
 /-- XIII.5.5, the relative Abhyankar lemma, existence part (statement; proved for `S` the spectrum
-of an algebraically closed field in `relativeAbhyankarOver_of_isAlgClosed`). Let `p : X ⟶ S` be a
+of a perfect field in `relativeAbhyankarOver_of_perfectField`, and for `S` regular of
+characteristic `0` in `relativeAbhyankarOver_of_isRegular_of_charZero`). Let `p : X ⟶ S` be a
 morphism of schemes and `f : ι → Γ(X, ⊤)` (finite `ι`) a family defining a divisor
 `D = ∑ div fᵢ` with strictly normal crossings relative to `S` (XIII.5.4), `Y = Supp D`,
 `U = X - Y = ⋂ D(fᵢ)`. Let `ξ : Spec Ω ⟶ X` be a geometric point (`Ω` separably closed) over a

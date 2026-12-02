@@ -110,6 +110,23 @@ import SGA.SGA1.ExposeXII.LocalRingsSerre
 import SGA.SGA1.ExposeXII.LocalRingsScheme
 import SGA.SGA1.ExposeXII.ClosureComparisonUniverse
 import SGA.SGA1.ExposeXII.MorphismComparisonFibres
+import SGA.SGA1.ExposeXII.GAGAAffineSpace
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceChart
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceCohomology
+import SGA.SGA1.ExposeXII.GAGAAffineSpaceModel
+import SGA.SGA1.ExposeXII.GAGAClosedImmersion
+import SGA.SGA1.ExposeXII.GAGAClosedImmersionStalk
+import SGA.SGA1.ExposeXII.GAGAHom
+import SGA.SGA1.ExposeXII.GAGAHomProjective
+import SGA.SGA1.ExposeXII.GAGAProjectiveChart
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartAlgebra
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartData
+import SGA.SGA1.ExposeXII.GAGAProjectiveChartSections
+import SGA.SGA1.ExposeXII.GAGAProjectiveSpaceProof
+import SGA.SGA1.ExposeXII.GAGAProjectiveTwist
+import SGA.SGA1.ExposeXII.GAGARegularAffine
+import SGA.SGA1.ExposeXII.GAGASerre
+import SGA.SGA1.ExposeXII.GAGAValues
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -230,4 +247,13 @@ non-separated `X`; the universal property of `X^an` for non-affine `X` and the u
 XII.1.3.1 (`F ↦ F^an` exact, faithful, conservative; only the functor
 `AnalyticGluing.analytification` is defined); XII.2.5 and XII.5.3–XII.5.5 (normal analytic
 spaces). `lean/SGA/Foundations/README.md` lists what each out-of-scope item still needs.
+
+GAGA (§4) for `X` H-projective, by Serre's route (`GAGASerre` and the `GAGA*` files it imports;
+`SGA.Foundations.Analytic.CechLaurent*`, `ModulesBaseChange*`, `ModulesHomAnalytification*`):
+XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
+(`projectiveSpaceTwistComparisonStatement`) and the acyclicity of `F^an` on the standard charts
+(`projectiveSpaceAnalyticLerayStatement`); the full faithfulness in XII.4.4
+(`bijective_analytification_map_of_isHProjective`); `F^an` of finite presentation for separated
+`X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`). Still statements: XII.4.3
+for proper non-projective `X`, the essential surjectivity in XII.4.4, XII.4.5, XII.4.6.
 -/

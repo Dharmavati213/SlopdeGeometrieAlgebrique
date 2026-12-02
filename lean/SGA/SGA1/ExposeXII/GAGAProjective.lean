@@ -68,7 +68,8 @@ instance isHProjective_projectiveSpace [Finite σ] :
 
 end IndexedProjectiveSpace
 
-/-- XII.4.3 for projective `X` (statement only; Serre, GAGA no. 12, théorème 1): for a `ℂ`-scheme
+/-- XII.4.3 for projective `X` (Serre, GAGA no. 12, théorème 1; proved as
+`projectiveCohomologyComparisonStatement` in `SGA.SGA1.ExposeXII.GAGASerre`): for a `ℂ`-scheme
 `X` H-projective over `ℂ` (a closed subscheme of some `ℙ(σ; Spec ℂ)`, `IsHProjective`) and a
 coherent `𝒪_X`-module `F`, the canonical map `Hᵖ(X, F) → Hᵖ(X^an, F^an)`
 (`pullbackCohomologyMap (toScheme X) F p`, see `CohomologyComparisonStatement`) is bijective for
@@ -80,8 +81,10 @@ def ProjectiveCohomologyComparisonStatement : Prop :=
     Function.Bijective (pullbackCohomologyMap (X := analyticSpace X)
       (Y := X.toLocallyRingedSpace) (toScheme X) F p)
 
-/-- XII.4.3 for the twisting sheaves on projective space (statement only; Serre, GAGA no. 12,
-proof of théorème 1, and SGA 1 XII.4.2, step 1): for `ℙⁿ_ℂ = Proj ℂ[x₀, …, xₙ]` and every
+/-- XII.4.3 for the twisting sheaves on projective space (Serre, GAGA no. 12, proof of
+théorème 1, and SGA 1 XII.4.2, step 1; proved as `projectiveSpaceTwistComparisonStatement` in
+`SGA.SGA1.ExposeXII.GAGASerre`, by the Čech–Laurent comparison of
+`SGA.SGA1.ExposeXII.GAGAProjectiveSpaceProof`): for `ℙⁿ_ℂ = Proj ℂ[x₀, …, xₙ]` and every
 `d ∈ ℤ`, the canonical map `Hᵖ(ℙⁿ, 𝒪(d)) → Hᵖ((ℙⁿ)^an, 𝒪(d)^an)` is bijective for every `p`.
 Here `𝒪(d)` is `projectiveSpace.twist (Fin (n + 1)) ℂ d` (whose algebraic cohomology is computed
 in `SGA.Foundations.Cohomology.ProjectiveSpaceTwist`) and `ℙⁿ_ℂ` has the `ℂ`-structure

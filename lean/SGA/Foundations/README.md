@@ -160,11 +160,17 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
   - The analytic heart of Riemann existence for curves: on a compact Riemann surface, every point
     is the only pole of some meromorphic function (`compactRiemannSurfaceMeromorphic`,
     `ExposeXII/GAGACompactRiemannSurface.lean`).
+  - GAGA for `X` H-projective (2026-12-02, axiom-gaga2; `ExposeXII/GAGASerre.lean`): XII.4.3
+    (`projectiveCohomologyComparisonStatement`) and the full faithfulness in XII.4.4
+    (`bijective_analytification_map_of_isHProjective`), by Serre's route through `ℙⁿ` (Čech–Laurent
+    computation of `Hⁱ(ℙⁿ, 𝒪(d))^an`, acyclicity of `F^an` on the standard charts).
 - **Missing.**
   - Cartan–Serre finiteness (`CartanSerreFinitenessStatement`) and Theorems A and B for coherent
     analytic sheaves (`CoherentTheoremABStatement`), both in
     `Foundations/Analytic/CoherentStatements.lean`.
   - XII.4.1–4.2, which need `Rᵖf_*` on both sides.
+  - XII.4.3 for proper non-projective `X` (Chow's lemma), the essential surjectivity in XII.4.4
+    (needs `CoherentTheoremABStatement` on `ℙⁿ`), XII.4.5 and XII.4.6.
   - XII.3.1 (v), (vi) in SGA's form ("`f` reduced, resp. normal, iff `f^an` is"): EGA IV 12.1.6
     (openness of the locus where a flat `f` has geometrically reduced, resp. normal, fibres) for
     `f` not proper, and the identification of `𝒪_{X,x}/𝔪_{f(x)}𝒪_{X,x}` with the local ring of
