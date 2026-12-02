@@ -116,6 +116,9 @@ import SGA.SGA1.ExposeXIII.IntegralBaseChange
 import SGA.SGA1.ExposeXIII.ProperBaseChangeGeneral
 import SGA.SGA1.ExposeXIII.GaloisCoveringsTame
 import SGA.SGA1.ExposeXIII.AffineLineScalarExtension
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarLocal
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarTame
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarField
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

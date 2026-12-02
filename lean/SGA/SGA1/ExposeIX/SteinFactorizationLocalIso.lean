@@ -18,7 +18,7 @@ is an isomorphism over an open neighbourhood `U'` of a point `s' ∈ S'`, étale
 deduces Theorem IX.6.5 from it.
 
 * `steinComparisonOver f p U'`: the canonical morphism `X'|_{U'} ⟶ U' ×_S X`.
-* `SteinFactorizationLocalIsoStatement`: IX.6.6 (statement only).
+* `SteinFactorizationLocalIsoStatement`: IX.6.6 (proved as `steinFactorizationLocalIsoStatement`).
 * `exists_opens_isIso_steinComparisonOver_of_completeLocal`: IX.6.6, sufficiency, when `S` is the
   spectrum of a complete noetherian local ring and `s'` lies over its closed point. This is the
   case to which SGA reduces the proof (and where it uses IX.1.10); `S'` is a disjoint union of
@@ -30,17 +30,9 @@ deduces Theorem IX.6.5 from it.
 * `exists_iso_pullback_of_completeLocal`: the sufficiency in IX.6.5 when `S` is the spectrum of a
   complete noetherian local ring, `s` its closed point and `f_* 𝒪_X = 𝒪_S`.
 
-What is missing for IX.6.6 is the reduction to a complete local base: SGA observes that the
-conclusion means that `X' ⟶ S' ×_S X` becomes an isomorphism over `Spec 𝒪̂_{S',s'}` and that
-`𝒪̂_{S',s'}` is étale over `𝒪̂_{S,s}`, and that in this form it is invariant under the base change
-`Spec 𝒪̂_{S,s} ⟶ S`. Formalizing this needs: the compatibility of the Stein factorization with
-this flat base change ([Stacks, Tag 03GY], available as
-`Stacks.SteinFactorization.normalizationPullbackIso`), the descent of "étale at a point" and of
-"isomorphism over a neighbourhood of a point" along the flat morphism `Spec 𝒪̂_{S,s} ⟶ S`
-(faithfully flat descent over `Spec 𝒪_{S,s}`, then spreading out), and the transport of the
-hypotheses to the closed fibre. For IX.6.5 there remain, besides IX.6.6: the necessity; the
-reduction to `f_* 𝒪_X = 𝒪_S` (Stein factorization `X ⟶ T ⟶ S` of `f`, with `T ⟶ S` finite,
-surjective and radicial, and IX.4.10); and the reduction to a noetherian base (EGA IV 8).
+IX.6.6 itself, by the reduction of SGA to the complete local ring `𝒪̂_{S,s}`, is proved in
+`SGA.SGA1.ExposeIX.SteinFactorizationLocalIsoProof` (`steinFactorizationLocalIsoStatement`), and
+IX.6.5 over a locally noetherian base in `SGA.SGA1.ExposeIX.LocalProperDescentNoetherian`.
 -/
 
 universe u
@@ -78,7 +70,7 @@ lemma steinComparisonOver_snd (f : X ⟶ S) (p : X' ⟶ X) [QuasiCompact (p ≫ 
     steinComparisonOver f p U' ≫ pullback.snd _ _ = ((p ≫ f).toNormalization ⁻¹ᵁ U').ι ≫ p :=
   pullback.lift_snd _ _ _
 
-/-- IX.6.6 (statement only). Let `f : X ⟶ S` be a proper morphism of locally noetherian schemes
+/-- IX.6.6. Let `f : X ⟶ S` be a proper morphism of locally noetherian schemes
 with `f_* 𝒪_X = 𝒪_S`, `p : X' ⟶ X` proper, `X' ⟶ S' ⟶ S` the Stein factorization of `X' ⟶ S`,
 and `s'` a point of `S'` over `s ∈ S`, corresponding to the connected component `F'₁` of the fibre
 `X'_s` (the fibre of `X' ⟶ S'` at `s'`). The morphism `X' ⟶ S' ×_S X` is an isomorphism over an
@@ -88,7 +80,9 @@ of `F'₁` and `F'₁` is a geometrically trivial covering of the fibre `X_s`.
 As in `LocalProperDescentStatement`, the last condition is expressed by an open subscheme `W` of
 the fibre `X'_s` with underlying set `F'₁`, finite étale and geometrically trivial over `X_s`. The
 Stein factorization is the relative normalization of `S` in `X'` ([Stacks, Tag 03H0]). The case of
-a complete local base is `exists_opens_isIso_steinComparisonOver_of_completeLocal`. -/
+a complete local base is `exists_opens_isIso_steinComparisonOver_of_completeLocal`; the statement
+is proved in `SGA.SGA1.ExposeIX.SteinFactorizationLocalIsoProof`
+(`steinFactorizationLocalIsoStatement`). -/
 def SteinFactorizationLocalIsoStatement : Prop :=
   ∀ (X X' S : Scheme.{u}) [IsLocallyNoetherian S] (f : X ⟶ S) (p : X' ⟶ X) [IsProper f]
     [IsProper p], (∀ U : S.Opens, IsIso (f.app U)) → ∀ s' : (p ≫ f).normalization,

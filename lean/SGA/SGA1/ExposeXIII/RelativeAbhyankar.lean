@@ -27,6 +27,11 @@ proof reduces to the maximal points of `Y'₁` by SGA 2 XIV 1.20 and applies X.3
 It is the input of XIII.2.3 a) (`TameRamificationAtMaximalPointsStatement`) and XIII.2.4 1)
 (`TameBaseChangeStatement`), hence of the third part of XIII.4.4.
 
+Proved when `S` is (isomorphic to) the spectrum of an algebraically closed field:
+`relativeAbhyankarOver_of_isAlgClosed` (`SGA.SGA1.ExposeXIII.RelativeAbhyankarField`; there
+`RelativeAbhyankarOver S` is the statement for a fixed `S`). Over a general `S` the proof needs
+SGA 2 XIV 1.20 (étale depth) and the descent showing that the `nᵢ` are prime to `p`.
+
 ## Notation in the statement
 
 For a geometric point `ξ : Spec Ω ⟶ X`, `ξ.strictLocalization` is `𝒪^{sh}_{X,x̄}` and
@@ -57,7 +62,8 @@ abbrev relativeAbhyankarRing (ξ : Spec (.of Ω) ⟶ X) {ι : Type} (f : ι → 
     (I : Set ι) (n : I → ℕ) : Type u :=
   KummerAlgebra n fun i : I ↦ toStrictLocalizationTop ξ (f i)
 
-/-- XIII.5.5, the relative Abhyankar lemma, existence part (statement only). Let `p : X ⟶ S` be a
+/-- XIII.5.5, the relative Abhyankar lemma, existence part (statement; proved for `S` the spectrum
+of an algebraically closed field in `relativeAbhyankarOver_of_isAlgClosed`). Let `p : X ⟶ S` be a
 morphism of schemes and `f : ι → Γ(X, ⊤)` (finite `ι`) a family defining a divisor
 `D = ∑ div fᵢ` with strictly normal crossings relative to `S` (XIII.5.4), `Y = Supp D`,
 `U = X - Y = ⋂ D(fᵢ)`. Let `ξ : Spec Ω ⟶ X` be a geometric point (`Ω` separably closed) over a

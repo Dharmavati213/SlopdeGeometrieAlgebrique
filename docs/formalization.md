@@ -203,6 +203,9 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   surjective but not injective (`not_bijective_etaleFundamentalGroup_map_affineLine`,
   `not_injective_etaleFundamentalGroup_map_affineLine`, `ExposeIX/AffineLineBaseField.lean`, from
   Stacks 0A47).
+- IX.6.6 (`steinFactorizationLocalIsoStatement` proves `SteinFactorizationLocalIsoStatement`,
+  `ExposeIX/SteinFactorizationLocalIsoProof.lean`), by base change to `Spec 𝒪̂_{S,s}` (Stacks 03GY)
+  and the complete local case.
 - IX.6.8 and IX.6.11, over an arbitrary base: `properDescentStatement` and
   `geometricFibresStatement` prove `ProperDescentStatement` and `GeometricFibresStatement`
   (`ExposeIX/ProperDescentGeneral.lean`).
@@ -210,6 +213,11 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 
 **Partial:**
 
+- IX.6.5 (`LocalProperDescentStatement`), in both directions for `S` locally noetherian
+  (`localProperDescent_iff_of_isLocallyNoetherian`, `ExposeIX/LocalProperDescentNoetherian.lean`),
+  and the necessity over any base (`localProperDescent_necessity`). SGA states it for morphisms of
+  finite presentation over any base; the reduction to a noetherian base is not done (a connected
+  component `F'₁` of the fibre need not stay one in the fibre of a noetherian model).
 - IX.5.2, for a descent morphism `g` with `S'` and `S''` connected, only in the abstract form of
   Galois categories (`DescentDiagram.DiagonalPoint.exists_finite_topologicalClosure_eq_top`).
 - IX.5.2 for schemes, without IX.5.1 and with `S'` and `S''` possibly disconnected, when `S` is
@@ -229,14 +237,6 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 - IX.5.6, for proper coverings.
 - IX.5.8, in its group-theoretic form only.
 - IX.6.1 (`ExactSequenceStatement`), with the closed fibre also quasi-separated.
-- IX.6.6 over a complete noetherian local base `S`, at the points `s'` of `S'` over the closed
-  point (`ExposeIX/SteinFactorizationCompleteLocal.lean`, `SteinFactorizationLocalIso.lean`; the
-  Stein factorization `X' ⟶ S' ⟶ S` is mathlib's relative normalization, with Stacks 03H0): the
-  sufficiency at each such `s'` (`exists_opens_isIso_steinComparisonOver_of_completeLocal`), and
-  both directions for the whole closed fibre, SGA's case "`X'` connected"
-  (`etale_fromNormalization_and_isIso_steinComparison_iff`). Hence the sufficiency in IX.6.5 over
-  such a base, at the closed point, with `f_* 𝒪_X = 𝒪_S` in place of "`f` surjective with
-  geometrically connected fibres" (`exists_iso_pullback_of_completeLocal`).
 - IX.6.12 for `X'` proper over `X` (an étale covering of `X`), `S` locally noetherian: the set of
   `s` where the covering of `X_s` is geometrically trivial is open
   (`isOpen_setOf_isGeometricallyTrivial`), so over a noetherian base the conditions of IX.6.7–IX.6.8
@@ -244,16 +244,6 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
   (`mem_essImage_iff_forall_isClosed_isGeometricallyTrivial`,
   `ker_autMap_eq_geometricFibres_isClosed`; `ExposeIX/GeometricallyTrivialLocus.lean`). The proof
   goes through IX.6.7, not IX.6.6.
-
-**Stated, not proved:** IX.6.5 (`LocalProperDescentStatement`) and IX.6.6
-(`SteinFactorizationLocalIsoStatement`). IX.6.6 implies the sufficiency in IX.6.5 for `S`
-locally noetherian and `f_* 𝒪_X = 𝒪_S`
-(`exists_iso_pullback_of_steinFactorizationLocalIsoStatement`). The necessity in both is proved
-over any base (`localProperDescent_necessity`, `steinFactorizationLocalIso_necessity`,
-`ExposeIX/LocalProperDescentNecessity.lean`), so each statement reduces to its sufficiency
-(`localProperDescentStatement_of_sufficiency`, `steinFactorizationLocalIsoStatement_of_sufficiency`);
-IX.6.5 is proved in both directions over a complete noetherian local base at the closed point
-with `f_* 𝒪_X = 𝒪_S` (`localProperDescent_iff_of_completeLocal`).
 
 **Not formalized:** IX.5.1 when `S'` or `S''` is not connected; IX.5.3; IX.5.4 apart from the
 consequence above; IX.5.5 and IX.5.7 (profinite presentations); IX.6.10; IX.6.12 for `X'` étale
@@ -574,7 +564,9 @@ is the definition, since stacks of torsors and their inverse images are not avai
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`).
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over a base `S ≅ Spec k` with `k`
+  algebraically closed (`relativeAbhyankarOver_of_isAlgClosed`,
+  `ExposeXIII/RelativeAbhyankarField.lean`).
 
 **Out of scope**, with what is proved:
 
@@ -651,11 +643,10 @@ stated.
 | Statement | Item | Proved | Missing |
 | --- | --- | --- | --- |
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
-| `LocalProperDescentStatement` | IX.6.5 | Sufficiency over a complete noetherian local base at the closed point, with `f_* 𝒪_X = 𝒪_S` (`exists_iso_pullback_of_completeLocal`), and both directions there (`localProperDescent_iff_of_completeLocal`); sufficiency from IX.6.6 for `S` locally noetherian and `f_* 𝒪_X = 𝒪_S`; the necessity over any base (`localProperDescent_necessity`) | IX.6.6; the reductions to `f_* 𝒪_X = 𝒪_S` (Stein factorization of `f`, IX.4.10) and to a noetherian base (EGA IV 8) |
-| `SteinFactorizationLocalIsoStatement` | IX.6.6 | Over a complete noetherian local base, at the points over the closed point: sufficiency, and both directions for the whole closed fibre | The reduction to `Spec 𝒪̂_{S,s}`: descent of "étale at `s'`" and of "isomorphism near `s'`" along `Spec 𝒪̂_{S,s} ⟶ S`, transport of the hypotheses to the closed fibre (the Stein factorization commutes with this base change, Stacks 03GY). The necessity is proved (`steinFactorizationLocalIso_necessity`) |
+| `LocalProperDescentStatement` | IX.6.5 | Both directions for `S` locally noetherian (`localProperDescent_iff_of_isLocallyNoetherian`); the necessity over any base (`localProperDescent_necessity`) | The reduction to a noetherian base (EGA IV 8), which must keep `F′₁` a connected component of the fibre of the model |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | — | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over a base `S ≅ Spec k`, `k` algebraically closed (`relativeAbhyankarOver_of_isAlgClosed`, `ExposeXIII/RelativeAbhyankarField.lean`; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S`) | SGA 2 XIV 1.20 (étale depth), to reduce to the maximal points of `Y'₁`, where X.3.6 applies; the descent showing that the `nᵢ` are prime to `p` |
 
 ### Corrections to SGA 1
 

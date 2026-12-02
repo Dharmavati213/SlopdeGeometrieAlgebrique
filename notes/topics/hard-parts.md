@@ -237,33 +237,23 @@ F-Limits-2).
 
 ### IX.6.5–IX.6.6
 
-(2026-12-02, axiom-ix6; details in `../log/2026-12-02-axiom-ix6-stein-factorization-ix66.md`.)
-IX.6.6 is stated (`SteinFactorizationLocalIsoStatement`,
-`lean/SGA/SGA1/ExposeIX/SteinFactorizationLocalIso.lean`) with the Stein factorization taken as
-mathlib's relative normalization (Stacks 03H0 gives its properties). Proved:
+(2026-12-02, axiom-ix6, axiom-ix66b; details in
+`../log/2026-12-02-axiom-ix6-stein-factorization-ix66.md`,
+`../log/2026-12-02-axiom-ix6-ix65-necessity.md`, `../log/2026-12-02-axiom-ix66b-ix66-ix65-noetherian.md`.)
 
-- IX.6.6 over a complete noetherian local base, at the points over the closed point
-  (`etale_fromNormalization_and_isIso_steinComparison_iff`,
-  `exists_opens_isIso_steinComparisonOver_of_completeLocal`): this is the case to which SGA
-  reduces, and the only place where IX.1.10 enters;
-- IX.6.6 ⇒ sufficiency in IX.6.5 for `S` locally noetherian and `f_* 𝒪_X = 𝒪_S`
-  (`exists_iso_pullback_of_steinFactorizationLocalIsoStatement`), hence the sufficiency in IX.6.5
-  over a complete local base (`exists_iso_pullback_of_completeLocal`).
-
-The necessity in IX.6.5 and IX.6.6 is proved, and both statements follow from their sufficiency
-(`localProperDescentStatement_of_sufficiency`, `steinFactorizationLocalIsoStatement_of_sufficiency`,
-`lean/SGA/SGA1/ExposeIX/LocalProperDescentNecessity.lean`;
-`../log/2026-12-02-axiom-ix6-ix65-necessity.md`).
-
-Missing for `LocalProperDescentStatement` (sufficiency only):
-
-- the reduction of IX.6.6 to the completion `Spec 𝒪̂_{S,s} ⟶ S`: Stein factorization and flat base
-  change is available (Stacks 03GY, `Stacks.SteinFactorization.normalizationPullbackIso`); what
-  has to be written is the descent of "étale at `s'`" and of "isomorphism near `s'`" from
-  `𝒪̂_{S,s}` to a neighbourhood, and the transport of the hypotheses to the closed fibre
-  (estimated 1000–1500 lines);
-- in IX.6.5, the reduction to `f_* 𝒪_X = 𝒪_S` (Stein factorization of `f` and IX.4.10) and to a
-  noetherian base (EGA IV 8).
+- **IX.6.6 is proved** (`steinFactorizationLocalIsoStatement`,
+  `lean/SGA/SGA1/ExposeIX/SteinFactorizationLocalIsoProof.lean`), by SGA's base change to
+  `Spec 𝒪̂_{S,s}`: Stein factorization and flat base change (Stacks 03GY), fibres over `s` and over
+  the closed point of `𝒪̂` agree (`κ(ŝ) = κ(s)`), "π étale at `s'`" descends because smoothness at a
+  point descends along flat base change (II.4.13) and smooth + finite = étale, and "isomorphism
+  near `s'`" by counting geometric points of the finite étale `X' ⟶ S' ×_S X`.
+- **IX.6.5 over a locally noetherian base is proved** (`localProperDescent_iff_of_isLocallyNoetherian`,
+  `LocalProperDescentNoetherian.lean`): Stein factorization of `f` (radicial by Stacks'
+  `universallyInjective_fromNormalization`) and IX.4.10.
+- **Missing:** `LocalProperDescentStatement` over a non-noetherian base (EGA IV 8). The hard point
+  is not the limit of `f`, `p`: the component `F'₁` of `X'_s` need not be a connected component of
+  the fibre of a noetherian model at the image of `s` (components can split under the extension
+  `κ(s_i) ⊆ κ(s)`), so the hypotheses on `F'₁` do not obviously pass to the model.
 
 ## 4. Local algebra from EGA 0_III, EGA II and EGA IV 14
 
@@ -343,6 +333,11 @@ and 2.4 1) are still open, as below.
 which is stated (existence part, `RelativeAbhyankarStatement`,
 `lean/SGA/SGA1/ExposeXIII/RelativeAbhyankar.lean`, 2026-10-04, xiii43) but not proved; it needs
 étale depth (SGA 2 XIV 1.19/1.20). XIII.2.4 1) also needs cohomological properness (TAME-6).
+(2026-12-02, axiom-abh2) 5.5 is proved for `S ≅ Spec k`, `k` algebraically closed
+(`relativeAbhyankarOver_of_isAlgClosed`, `ExposeXIII/RelativeAbhyankarField.lean`); this does not
+help 2.3 a), which is trivial over a field. Next: perfect `k` (descend tameness from `X₁ ⊗_k k̄`
+with `IsTameAlgebra.of_baseChange`), then a DVR base (needs SGA 2 XIV 1.20 or Stacks 0EYB plus a
+limit argument). See `../log/2026-12-02-axiom-abh2-relative-abhyankar-field.md`.
 Already proved:
 - the characterization `isLocallyConstantConstructible_and_isTamelyRamifiedSheaf_iff`;
 - locally constant constructible sheaves ≌ FEt, as `fetEquivLocallyConstantFiniteSheaf`

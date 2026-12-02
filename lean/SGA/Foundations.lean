@@ -590,6 +590,7 @@ import SGA.Foundations.Semistable.NumericalType
 import SGA.Foundations.Semistable.NumericalTypeBound
 import SGA.Foundations.Semistable.SmoothCurve
 import SGA.Foundations.Semistable.Statements
+import SGA.Foundations.SubschemeStalk
 import SGA.Foundations.Topology.FibreBundle
 import SGA.Foundations.Topology.FiniteCoveringBaseChange
 import SGA.Foundations.Topology.SurfaceBranchedCovering

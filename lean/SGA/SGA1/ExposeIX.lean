@@ -53,6 +53,9 @@ import SGA.SGA1.ExposeIX.SteinFactorizationCompleteLocal
 import SGA.SGA1.ExposeIX.SteinFactorizationLocalIso
 import SGA.SGA1.ExposeIX.GeometricallyTrivialLocus
 import SGA.SGA1.ExposeIX.LocalProperDescentNecessity
+import SGA.SGA1.ExposeIX.SteinFactorizationCompletion
+import SGA.SGA1.ExposeIX.SteinFactorizationLocalIsoProof
+import SGA.SGA1.ExposeIX.LocalProperDescentNoetherian
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 
