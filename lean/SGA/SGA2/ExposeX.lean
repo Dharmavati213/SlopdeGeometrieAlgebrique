@@ -13,6 +13,7 @@ import SGA.SGA2.ExposeX.ProjectiveLefschetz
 import SGA.SGA2.ExposeX.ProfiniteLimit
 import SGA.SGA2.ExposeX.PureDescent
 import SGA.SGA2.ExposeX.PurityHypersurface
+import SGA.SGA2.ExposeX.PurePairLocal
 
 /-!
 # SGA 2, Exposé X: Lefschetz theorems for the fundamental group
@@ -36,9 +37,11 @@ noetherian).
 * `ProfiniteLimit`: the second half of X.2.6 (`profiniteLimitStatement`);
 * `PureDescent`: X.3.6 (`pureDescentStatement`), X.3.7 in general (`surjective_map_of_bijective`,
   `connectedSpace_iff_of_bijective`), X.3.5 (ii) ⇔ (iii)
-  (`forall_bijective_iff_forall_two_le_depth`, Stacks 0EY0, 0E9I), and X.3.3 "⇐" with depth `≥ 2`
-  on `Z` assumed (`isPurePair_of_forall_isPure`);
-* `PurityHypersurface`: X.3.9 (`purityHypersurfaceStatement`).
+  (`forall_bijective_iff_forall_two_le_depth`, Stacks 0EY0, 0E9I);
+* `PurityHypersurface`: X.3.9 (`purityHypersurfaceStatement`);
+* `PurePairLocal`: X.3.3 for noetherian `X` (`isPurePair_iff_forall_isPure`), "⇒" for locally
+  noetherian `X` (`isPure_stalk_of_isPurePair`).
 
-Stated only (`…Statement`): X.3.3 and X.3.5 in full. See `docs/formalization.md`.
+Stated only (`…Statement`): X.3.3 "⇐" for locally noetherian `X`, and X.3.5 (i). See
+`docs/formalization.md`.
 -/

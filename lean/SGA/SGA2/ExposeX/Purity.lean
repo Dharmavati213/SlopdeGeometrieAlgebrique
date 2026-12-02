@@ -38,8 +38,8 @@ form of Hartogs: `Γ(U, 𝒪) = A`), so the two notions agree (`isPure_iff_hasPu
 * `isPure_of_isCompleteIntersectionRing`: X.3.4 (ii), from [Stacks, Tag 0BPD], for Stacks' notion
   of complete intersection and with `depth A ≥ 2` assumed.
 * `essSurj_pullback_of_forall_isPure`: the effectivity half of X.3.3, "⇐" ([Stacks, Tag 0EY7]);
-  `PurePairStatement` is X.3.3 itself (its "⇐" with `depth ≥ 2` on `Z` is
-  `isPurePair_of_forall_isPure` in `SGA.SGA2.ExposeX.PureDescent`).
+  `PurePairStatement` is X.3.3 itself; "⇒" is `isPure_stalk_of_isPurePair` and, for noetherian
+  `X`, the equivalence is `isPurePair_iff_forall_isPure` (`SGA.SGA2.ExposeX.PurePairLocal`).
 * `isPure_of_isPure_adicCompletion`: X.3.8.
 * `essSurj_pullback_of_flat_of_surjective`: X.3.6, effectivity half, for `V = X`;
   `PureDescentStatement` is X.3.6 itself, proved as `pureDescentStatement` in
@@ -221,9 +221,11 @@ end FullyFaithful
 
 /-! ### X.3.3: purity is local -/
 
-/-- SGA 2 X.3.3 (statement only; SGA leaves it to the reader): for a locally noetherian scheme `X`
-and a closed subset `Z`, the pair `(X, Z)` is pure if and only if the local ring `𝒪_{X,z}` is pure
-for every `z ∈ Z`. -/
+/-- SGA 2 X.3.3 (SGA leaves it to the reader): for a locally noetherian scheme `X` and a closed
+subset `Z`, the pair `(X, Z)` is pure if and only if the local ring `𝒪_{X,z}` is pure for every
+`z ∈ Z`. "⇒" is proved as `isPure_stalk_of_isPurePair`, and both directions for noetherian `X` as
+`isPurePair_iff_forall_isPure` (`SGA.SGA2.ExposeX.PurePairLocal`); "⇐" for `X` locally noetherian
+but not noetherian is not formalized. -/
 def PurePairStatement : Prop :=
   ∀ (X : Scheme.{u}) [IsLocallyNoetherian X] (Z : TopologicalSpace.Closeds X),
     IsPurePair X Z ↔ ∀ z ∈ Z, IsPure (X.presheaf.stalk z)

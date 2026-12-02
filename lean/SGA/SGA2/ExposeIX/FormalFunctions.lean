@@ -24,15 +24,14 @@ the maps `ρ_i`, `ψ_i` involve the cohomology of the formal completion `X̂`, w
 formalized. The degree-zero case of IX.1.4 for a local ring (IX.1.5) is proved, in the Stacks
 Project's vocabulary, in `SGA.SGA2.ExposeIX.Comparison`.
 
-* `ComparisonTheoremStatement`: IX.1.1 (φ side);
-* `ReesFinitenessOfRegularStatement`: IX.1.2;
+* `ComparisonTheoremStatement`: IX.1.1 (φ side), proved as `comparisonTheoremStatement` in
+  `SGA.SGA2.ExposeIX.ComparisonTheorem`;
+* `ReesFinitenessOfRegularStatement`: IX.1.2, proved as `reesFinitenessOfRegularStatement`
+  (same file);
 * `CompleteBaseComparisonStatement`: IX.1.3, and `completeBaseComparisonStatement_of`: IX.1.3
-  follows from IX.1.1 (a finite module over a complete noetherian ring is complete);
-* `ComplementComparisonStatement`: IX.1.4.
-
-The repository's proof of EGA III 4.1.5 (`AlgebraicGeometry.formalFunctionsStatement`) uses
-properness only to obtain the finiteness of the Rees module (and that `X` is noetherian and
-separated); refactoring it would prove the φ side of IX.1.1.
+  follows from IX.1.1 (a finite module over a complete noetherian ring is complete); proved as
+  `completeBaseComparisonStatement`;
+* `ComplementComparisonStatement`: IX.1.4 (statement only).
 -/
 
 universe u
@@ -50,7 +49,8 @@ def ReesFinite {A : CommRingCat.{u}} (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ S
   letI := (CohomologyAux.reesSheaf I f M).moduleOver (CohomologyAux.reesSnd I f) q ⊤
   Module.Finite (reesAlgebra I) ((CohomologyAux.reesSheaf I f M).H q)
 
-/-- **SGA 2 IX.1.1** (statement only), over an affine base and for the maps `φ_i`. Let `A` be a
+/-- **SGA 2 IX.1.1** (proved as `comparisonTheoremStatement`), over an affine base and for the
+maps `φ_i`. Let `A` be a
 noetherian ring, `I ⊆ A` an ideal, `f : X ⟶ Spec A` separated of finite type, `M` a coherent
 `𝒪_X`-module and `m ≥ 0` (SGA's `n` is `m + 1`). Suppose that `⊕_k H^q(X, Iᵏ M)` is of finite
 type over `⊕_k Iᵏ` for `q = m, m + 1`. Then:
@@ -83,7 +83,8 @@ def ComparisonTheoremStatement : Prop :=
         LinearMap.range
           (Scheme.Modules.H'.map (CohomologyAux.quotMap I f M (Nat.le_add_right p c)) q ⊤))
 
-/-- **SGA 2 IX.1.2** (statement only), over an affine base: let `I = (t)` and suppose that `t` is
+/-- **SGA 2 IX.1.2** (proved as `reesFinitenessOfRegularStatement`), over an affine base: let
+`I = (t)` and suppose that `t` is
 `M`-regular (the homothety `t` of `M` is a monomorphism) and that `H^q(X, M)` is a finite
 `A`-module. Then `⊕_k H^q(X, tᵏ M)` is of finite type over the Rees algebra, i.e. the
 hypothesis of IX.1.1 holds in degree `q` (SGA: `tᵏ : M ≅ tᵏ M` makes it `H^q(X, M) ⊗ A[T]`). -/
@@ -93,7 +94,8 @@ def ReesFinitenessOfRegularStatement : Prop :=
     (q : ℕ), Mono (M.smulEnd (f.specStructureRingHom t)) →
     (letI := M.moduleOver f q ⊤; Module.Finite A (M.H q)) → ReesFinite (Ideal.span {t}) f M q
 
-/-- **SGA 2 IX.1.3** (statement only), over an affine base: if moreover `A` is `I`-adically
+/-- **SGA 2 IX.1.3** (proved as `completeBaseComparisonStatement`), over an affine base: if
+moreover `A` is `I`-adically
 complete, the canonical map `φ'_{m} : H^m(X, M) → lim_k H^m(X, M/I^{k+1}M)` is bijective.
 (SGA also identifies both sides with `H^m(X̂, M̂)`; the cohomology of `X̂` is not formalized.) -/
 def CompleteBaseComparisonStatement : Prop :=

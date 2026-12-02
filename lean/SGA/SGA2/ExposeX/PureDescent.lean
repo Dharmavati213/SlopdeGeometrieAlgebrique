@@ -33,9 +33,9 @@ for affine `X`. This file treats every open `V`:
   `isPurePair_of_forall_isPure`: X.3.3 "⇐" for noetherian `X`, assuming moreover
   `depth 𝒪_{X,z} ≥ 2` on `Z`.
 
-Not formalized: X.3.3 "⇒" and the full faithfulness half of X.3.3 "⇐" without the depth
-assumption (a pure local ring need not have depth `≥ 2`); both need the passage to the limit
-`Et(Spec 𝒪_{X,z}) = colim_{V ∋ z} Et(V)` (EGA IV 8, 17.7.8).
+X.3.3 "⇒", and "⇐" without the depth assumption (a pure local ring need not have depth `≥ 2`),
+are in `SGA.SGA2.ExposeX.PurePairLocal`, through the passage to the limit
+`Et(Spec 𝒪_{X,z}) = colim_{V ∋ z} Et(V)` (EGA IV 8, 17.7.8; [Stacks, Tag 0BTV]).
 -/
 
 universe u
@@ -383,10 +383,10 @@ theorem IsPurePair.mono {Z Z' : Closeds X} (hZ : Z' ≤ Z) (h : IsPurePair X Z) 
 (`fullyFaithful_pullback_homOfLE_of_bijective`, `bijective_of_two_le_depth_stalk`).
 
 Compared with SGA: the depth assumption is not implied by purity (a pure local ring can have
-depth one); SGA's statement needs instead the full faithfulness at the local rings, passed to
-neighbourhoods by a limit argument that is not formalized. Where SGA uses X.3.3 (X.3.9 (ii),
-X.3.10) the local rings have depth `≥ 2`. `X` noetherian (SGA: locally noetherian) is the
-hypothesis of [Stacks, Tag 0EY7]. -/
+depth one); `isPurePair_of_isNoetherian_of_forall_isPure` (`SGA.SGA2.ExposeX.PurePairLocal`)
+proves X.3.3 "⇐" without it, passing full faithfulness from the local rings to neighbourhoods by
+a limit argument. `X` noetherian (SGA: locally noetherian) is the hypothesis of
+[Stacks, Tag 0EY7]. -/
 theorem isPurePair_of_forall_isPure [IsNoetherian X] (Z : Closeds X)
     (hpure : ∀ z ∈ Z, IsPure (X.presheaf.stalk z))
     (hdepth : ∀ z ∈ Z, 2 ≤ Module.depth (X.presheaf.stalk z) (maximalIdeal (X.presheaf.stalk z))

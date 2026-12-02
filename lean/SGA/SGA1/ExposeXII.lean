@@ -146,6 +146,7 @@ import SGA.SGA1.ExposeXII.EtaleLocalIsomorphism
 import SGA.SGA1.ExposeXII.GAGAFiniteEtale
 import SGA.SGA1.ExposeXII.AnalyticFaithful
 import SGA.SGA1.ExposeXII.FiniteAnalyticHomExt
+import SGA.SGA1.ExposeXII.AnalyticFiniteFiber
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

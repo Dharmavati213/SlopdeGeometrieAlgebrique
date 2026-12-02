@@ -7,7 +7,7 @@ import SGA.SGA2.ExposeIX.FormalFunctions
 import SGA.Foundations.Cohomology.ArtinReesFinite
 
 /-!
-# SGA 2, Exposé IX, 1.1 and 1.3: the comparison theorem over an affine base
+# SGA 2, Exposé IX, 1.1–1.3: the comparison theorem over an affine base
 
 SGA 2 IX.1.1 replaces, in the theorem on formal functions (EGA III 4.1.5), the properness of
 `f : X ⟶ Spec A` by the finiteness of the graded modules `⊕_k H^q(X, Iᵏ M)` over the Rees algebra
@@ -16,6 +16,7 @@ through that finiteness (EGA 0_III 13.7.7): the Artin–Rees bounds of
 `SGA.Foundations.Cohomology.ArtinReesFinite`.
 
 * `comparisonTheoremStatement`: IX.1.1, φ side, over an affine base;
+* `reesFinitenessOfRegularStatement`: IX.1.2 (`t` `M`-regular, `H^q(X, M)` finite);
 * `completeBaseComparisonStatement`: IX.1.3 (from IX.1.1, `completeBaseComparisonStatement_of`).
 -/
 
@@ -72,6 +73,15 @@ theorem comparisonTheoremStatement : ComparisonTheoremStatement.{u} := by
   · rintro q (hq | rfl)
     · exact hML q (hq ▸ h₀)
     · exact hML q h₁
+
+/-- **SGA 2 IX.1.2**, over an affine base (`ReesFinitenessOfRegularStatement`): if `t` is
+`M`-regular and `H^q(X, M)` is a finite `A`-module, then `⊕_k H^q(X, tᵏ M)` is finite over the Rees
+algebra of `(t)` (`CohomologyAux.finite_reesH_of_mono`: multiplication by `tᵏ` is an isomorphism
+`M ≅ tᵏ M`, so the graded module is generated in degree zero). -/
+theorem reesFinitenessOfRegularStatement : ReesFinitenessOfRegularStatement.{u} := by
+  intro A _ t X f _ _ _ M _ q hreg hfin
+  have : Mono (smulA M f t) := hreg
+  exact finite_reesH_of_mono f M t q hfin
 
 /-- **SGA 2 IX.1.3**, over an affine base: if moreover `A` is `I`-adically complete,
 `H^m(X, M) → lim_k H^m(X, M/I^{k+1}M)` is bijective (`CompleteBaseComparisonStatement`). -/

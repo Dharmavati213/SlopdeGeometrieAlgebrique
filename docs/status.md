@@ -296,12 +296,12 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **VII.1.3** without local noetherianity
   - [ ] **VII.1.1–VII.1.2, VII.1.4–VII.1.7** vanishing criteria for `i < n`
   - [ ] **VII.2.1–VII.2.3** coherence for `i > n`
-- [ ] **X** Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.4, X.3.6–X.3.10 proved; X.3.3, X.3.5
-  in part (`docs/formalization.md`)
+- [ ] **X** Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.4, X.3.6–X.3.10, X.3.3 for noetherian
+  `X` proved; X.3.5 in part (`docs/formalization.md`)
 - [ ] **XI** Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, 3.10, 3.11, 3.13, 3.16, 3.17 and the
   first assertion of XI.2.1 proved; the rest stated
 - [ ] **VIII** the finiteness theorem VIII.2.3 and VIII.2.5 proved; VIII.2.1, 2.2, 2.4, 3.1, 3.2 stated
-- [ ] **IX** IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved; IX.1.1–1.4, IX.2.1 stated
+- [ ] **IX** IX.1.1–1.3, IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved; IX.1.4, IX.2.1 stated
 - [ ] **XII** XII.3.4, XII.3.5, XII.4.9 a) over a field proved, with parts of 1.4, 2.2, 2.4–2.6, 4.6 a); the rest stated
 - [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)
 - [ ] **XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
