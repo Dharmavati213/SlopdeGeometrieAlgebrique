@@ -263,6 +263,8 @@ XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
 (`projectiveSpaceTwistComparisonStatement`) and the acyclicity of `F^an` on the standard charts
 (`projectiveSpaceAnalyticLerayStatement`); the full faithfulness in XII.4.4
 (`bijective_analytification_map_of_isHProjective`); `F^an` of finite presentation for separated
-`X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`). Still statements: XII.4.3
-for proper non-projective `X`, the essential surjectivity in XII.4.4, XII.4.5, XII.4.6.
+`X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`); XII.4.4 in full for
+H-projective `X` (`projectiveCoherentEquivalenceStatement`, `GAGASerreEssSurj`), with the
+Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanSerreOne`). Still
+statements: XII.4.3 and XII.4.4 for proper non-projective `X`, XII.4.5, XII.4.6.
 -/

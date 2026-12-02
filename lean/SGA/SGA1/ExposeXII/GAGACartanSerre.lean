@@ -16,8 +16,10 @@ import SGA.Foundations.Analytic.ModulesLongExact
 Serre's proof of essential surjectivity in GAGA (SGA 1 XII.4.4; Serre, GAGA, no. 14–15) uses the
 theorem of H. Cartan and J.-P. Serre (*Un théorème de finitude concernant les variétés analytiques
 compactes*, C. R. Acad. Sci. Paris 237 (1953), 128–130): the cohomology of a coherent analytic
-sheaf on a compact complex analytic space is finite-dimensional. That theorem is not proved here;
-it is the hypothesis `AnalyticGeometry.CartanSerreFinitenessStatement`. This file checks its
+sheaf on a compact complex analytic space is finite-dimensional. In all degrees it is the
+hypothesis `AnalyticGeometry.CartanSerreFinitenessStatement`; its case `q = 1`, the only one used,
+is proved (`AnalyticGeometry.cartanSerreFinitenessOneStatement`,
+`SGA.Foundations.Analytic.CartanSerreOne`). This file checks its
 hypotheses for `X^an = AnalyticGluing.analyticSpace X`, `X` a separated `ℂ`-scheme locally of
 finite type:
 
@@ -156,7 +158,8 @@ theorem finite_H'_analyticSpace (hCS : CartanSerreFinitenessStatement)
 
 /-- **Cartan–Serre in degree one for `X^an`**: for `X` proper over `ℂ` and `M` a finitely
 presented `𝒪_{X^an}`-module, `H¹(X^an, M)` is a finite-dimensional `ℂ`-vector space. This applies
-the hypothesis `hCS` (the case `q = 1` of the Cartan–Serre theorem), which is not proved. -/
+the hypothesis `hCS` (the case `q = 1` of the Cartan–Serre theorem, proved as
+`AnalyticGeometry.cartanSerreFinitenessOneStatement`). -/
 theorem finite_H'_one_analyticSpace (hCS : CartanSerreFinitenessOneStatement)
     (M : (analyticSpace X).Modules)
     [SheafOfModules.IsFinitePresentation.{0} M] :

@@ -136,7 +136,9 @@ relation sheaves of finite type) because `𝒪_{X^an}` is coherent, by Oka's the
 (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`,
 `Foundations/Analytic/StructureSheafCoherentStacks.lean`). Stated in universe `0`. For `X`
 H-projective, `projectiveCoherentEquivalence_of_cartanSerreFinitenessOne` (`GAGASerreEssSurj.lean`)
-proves the statement from the Cartan–Serre finiteness theorem in degree one. -/
+proves the statement from the Cartan–Serre finiteness theorem in degree one, which is proved
+(`AnalyticGeometry.cartanSerreFinitenessOneStatement`), giving
+`projectiveCoherentEquivalenceStatement`. -/
 def CoherentEquivalenceStatement : Prop :=
   ∀ (X : Scheme.{0}) [X.Over (Spec (.of ℂ))] [IsProper (X ↘ Spec (.of ℂ))],
     (∀ F : X.Modules, F.IsCoherent →

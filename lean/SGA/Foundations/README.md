@@ -170,19 +170,13 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     (`bijective_analytification_map_of_isHProjective`), by Serre's route through `ℙⁿ` (Čech–Laurent
     computation of `Hⁱ(ℙⁿ, 𝒪(d))^an`, acyclicity of `F^an` on the standard charts).
 - **Missing.**
-  - Cartan–Serre finiteness (`CartanSerreFinitenessStatement`; GAGA needs only its `H¹` case,
-    `CartanSerreFinitenessOneStatement`) and Theorems A and B for coherent analytic sheaves
-    (`CoherentTheoremABStatement`), both in `Foundations/Analytic/CoherentStatements.lean`. Toward
-    the `H¹` case (2026-12-02, axiom-cs): the open mapping and closed graph theorems for Fréchet
-    spaces and Schwartz's theorem (`Analytic/Frechet*`), `𝒪(W)` Fréchet and Montel in several
-    variables (`Analytic/HolomorphicFrechet*`), Theorem B on small boxes for modules of finite
-    presentation (`Analytic/CoherentTheoremBBox`), Fréchet topologies on sections over one chart
-    (`Analytic/CoherentFrechet*`), and Čech `H¹` from covers whose members are `H¹`-acyclic
-    (`Cohomology/CechOne`). Missing: compactness of restriction across charts, independence of the
-    chart, and the assembly on a compact space.
+  - Cartan–Serre finiteness in degrees `> 1` (`CartanSerreFinitenessStatement`) and Theorems A and
+    B for coherent analytic sheaves (`CoherentTheoremABStatement`), in
+    `Foundations/Analytic/CoherentStatements.lean`. The degree-1 case, which GAGA uses, is proved
+    (2026-12-02, axiom-cs, axiom-cs2: `cartanSerreFinitenessOneStatement`,
+    `Foundations/Analytic/CartanSerreOne.lean`, with the Fréchet and jet files it imports).
   - XII.4.1–4.2, which need `Rᵖf_*` on both sides.
-  - XII.4.3 for proper non-projective `X` (Chow's lemma), the essential surjectivity in XII.4.4
-    (needs `CoherentTheoremABStatement` on `ℙⁿ`), XII.4.5 and XII.4.6.
+  - XII.4.3 and XII.4.4 for proper non-projective `X` (Chow's lemma), XII.4.5 and XII.4.6.
   - XII.3.1 (v), (vi) in SGA's form ("`f` reduced, resp. normal, iff `f^an` is"): EGA IV 12.1.6
     (openness of the locus where a flat `f` has geometrically reduced, resp. normal, fibres) for
     `f` not proper, and the identification of `𝒪_{X,x}/𝔪_{f(x)}𝒪_{X,x}` with the local ring of

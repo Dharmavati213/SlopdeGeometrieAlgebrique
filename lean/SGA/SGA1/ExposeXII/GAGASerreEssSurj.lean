@@ -6,18 +6,21 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA1.ExposeXII.GAGASerreQuotient
 import SGA.SGA1.ExposeXII.GAGASerreStep
 import SGA.SGA1.ExposeXII.GAGACoherence
+import SGA.Foundations.Analytic.CartanSerreOne
 
 /-!
 # SGA 1, Exposé XII, 4.4 for projective `X`: essential surjectivity (Serre's GAGA, théorème 3)
 
 Let `X` be H-projective over `ℂ`. This file proves that every coherent (= finitely presented)
 analytic sheaf on `X^an` is isomorphic to `F^an` for a coherent `𝒪_X`-module `F` (Serre, GAGA,
-no. 16–17, théorème 3), **assuming only the Cartan–Serre finiteness theorem in degree one**
+no. 16–17, théorème 3), using the Cartan–Serre finiteness theorem in degree one
 (`AnalyticGeometry.CartanSerreFinitenessOneStatement`: `H¹` of a coherent analytic sheaf on a
 compact analytic space is finite-dimensional), and assembles XII.4.4 for H-projective `X`
 (`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`, the statement being
 `ProjectiveCoherentEquivalenceStatement`; `projectiveCoherentEquivalence_of_cartanSerreFiniteness`
-from the theorem in all degrees).
+from the theorem in all degrees). The Cartan–Serre theorem in degree one is proved
+(`AnalyticGeometry.cartanSerreFinitenessOneStatement`, `SGA.Foundations.Analytic.CartanSerreOne`),
+so XII.4.4 holds for H-projective `X` (`projectiveCoherentEquivalenceStatement`).
 
 Serre's argument: embed `X` in `ℙⁿ_ℂ` by `i`, let `𝓛` be the inverse image of `L_X = i^* 𝒪(1)` on
 `X^an` and `ℓ_c` the section of `𝓛` defined by a linear form `c`. `S(k)`
@@ -255,8 +258,9 @@ theorem projectiveCoherentEquivalence_of_coherentEquivalence
 /-- **XII.4.4 for projective `X`** (Serre, GAGA, no. 12–17, théorèmes 1–3; SGA 1 XII.4.4 for
 H-projective instead of proper `X`), **conditional only on the Cartan–Serre finiteness theorem in
 degree one** (`AnalyticGeometry.CartanSerreFinitenessOneStatement`: `H¹` of a coherent analytic
-sheaf on a compact complex analytic space is finite-dimensional), which is not proved in this
-repository. Everything else is proved: (1) `isFinitePresentation_analytification`; (2) full
+sheaf on a compact complex analytic space is finite-dimensional), which is proved as
+`AnalyticGeometry.cartanSerreFinitenessOneStatement` (see `projectiveCoherentEquivalenceStatement`).
+Everything else is proved: (1) `isFinitePresentation_analytification`; (2) full
 faithfulness, `bijective_analytification_map_of_isHProjective` (from théorème 1, XII.4.3 for
 H-projective `X`); (3) essential surjectivity by Serre's induction on the number of linear forms
 killing a coherent analytic sheaf (`exists_iso_analytification_of_cartanSerreFiniteness`), which
@@ -274,5 +278,13 @@ theorem projectiveCoherentEquivalence_of_cartanSerreFinitenessOne
 theorem projectiveCoherentEquivalence_of_cartanSerreFiniteness
     (hCS : CartanSerreFinitenessStatement) : ProjectiveCoherentEquivalenceStatement :=
   projectiveCoherentEquivalence_of_cartanSerreFinitenessOne hCS.one
+
+/-- **XII.4.4 for projective `X`** (Serre, GAGA, no. 12–17, théorèmes 1–3; SGA 1 XII.4.4 for
+H-projective instead of proper `X`): for `X` H-projective over `ℂ`, `F ↦ F^an` is an equivalence
+between coherent `𝒪_X`-modules and finitely presented `𝒪_{X^an}`-modules. This is
+`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne` with the Cartan–Serre finiteness
+theorem in degree one, `AnalyticGeometry.cartanSerreFinitenessOneStatement`. -/
+theorem projectiveCoherentEquivalenceStatement : ProjectiveCoherentEquivalenceStatement :=
+  projectiveCoherentEquivalence_of_cartanSerreFinitenessOne cartanSerreFinitenessOneStatement
 
 end SGA.SGA1.ExposeXII

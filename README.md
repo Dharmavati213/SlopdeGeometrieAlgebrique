@@ -61,7 +61,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 1, English | front matter and Exposés I–VI, VIII–XIII ([`translation/SGA1/`](translation/SGA1/)); there is no Exposé VII |
 | SGA 1, Lean: I, II, IV–VI, VIII, XI | every numbered statement proved, apart from recorded restrictions and out-of-scope items |
 | SGA 1, Lean: III, IX, X, XIII | mostly proved |
-| SGA 1, Lean: XII | §§1–2, and §3 on the spaces of points `X(ℂ)`; GAGA (§4) and the comparisons that need coherent analytic sheaves are not formalized |
+| SGA 1, Lean: XII | §§1–2, §3 on the spaces of points `X(ℂ)`, and GAGA (§4: XII.4.3–XII.4.4) for projective `X`; GAGA for proper non-projective `X`, XII.4.5–4.6 and Riemann existence in general are not formalized |
 | SGA 1, prerequisites missing from mathlib | [`lean/SGA/Foundations/`](lean/SGA/Foundations/) |
 | SGA 2, English | Introduction and Exposés I–XIV ([`translation/SGA2/`](translation/SGA2/)) |
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |

@@ -516,17 +516,16 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     finite type, that `F^an` is of finite presentation
     (`AnalyticGluing.isFinitePresentation_analytification`, `ExposeXII/GAGAHom.lean`).
 
-  - XII.4.4 in full for `X` H-projective, given the Cartan–Serre finiteness theorem, in fact only
-    its degree-1 case `CartanSerreFinitenessOneStatement`
-    (`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`,
-    `projectiveCoherentEquivalence_of_cartanSerreFiniteness`, `ExposeXII/GAGASerreEssSurj.lean`;
-    only the essential surjectivity uses it), by Serre's argument on `X ⊆ ℙⁿ`; with Oka's theorem
+  - XII.4.4 in full for `X` H-projective (`projectiveCoherentEquivalenceStatement`,
+    `ExposeXII/GAGASerreEssSurj.lean`), with the Cartan–Serre finiteness theorem in degree 1, for
+    every compact Hausdorff complex analytic space (`cartanSerreFinitenessOneStatement`,
+    `Foundations/Analytic/CartanSerreOne.lean`: Fréchet topologies on sections defined by jets,
+    compact restrictions, Čech `H¹` and Schwartz's theorem), by Serre's argument on `X ⊆ ℙⁿ`; with Oka's theorem
     at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
     cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
 
-  Not proved: the Cartan–Serre finiteness theorem (`CartanSerreFinitenessStatement`: Theorems A
-  and B on polydiscs, Fréchet topologies on sections, Schwartz's theorem); XII.4.3 for `X` proper
-  and not projective (Chow's lemma and the relative projective case over an analytic base);
+  Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
+  (`CartanSerreFinitenessStatement`; GAGA does not need it); XII.4.3 and XII.4.4 for `X` proper and not projective (Chow's lemma and the relative projective case over an analytic base);
   XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as coherent
   algebras).
 - XII.5.1 (Riemann existence) is proved:
