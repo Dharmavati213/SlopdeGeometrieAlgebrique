@@ -142,6 +142,15 @@ Further points found by the 2026-09-24 review, also kept as printed:
 | Proof of II.5.8 (`en-05.tex`) | `\eqref{II.4.8}`, `\eqref{II.5.1}` | The keys are statement labels, so the numbers print in parentheses. |
 | French slip | “un voisinages $Y_1$” (proof of II.4.15) | No effect on the English. |
 
+### Found during the Lean formalization (2026-12)
+
+Found while formalizing the exposé in `lean/SGA/SGA1/ExposeII/`; the Lean statements use the
+corrected forms.
+
+| Location | Source wording | Point |
+| --- | --- | --- |
+| II.2.5 | `f` dominant of finite type between reduced preschemes, `𝒪_y` regular, the components of `f⁻¹(y)` of multiplicity 1 and `f⁻¹(y)_red` normal. | The conclusion can fail: over a DVR `A` with uniformizer `t`, take `X = V(w) ∪ V(u, w − t) ⊂ 𝔸²_A`. `X` is reduced and both components dominate; the closed fibre has one component, the `u`-line, of multiplicity 1 with normal reduction; but the fibre `k[u, w]/(uw, w²)` is not reduced and `X` is not normal at the origin. The cited EGA IV 5.12.10 asks `𝒪_x` to be integral. The Lean statements (`SGA.SGA1.ExposeII.isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`, `SGA.SGA1.ExposeII.mem_smoothLocus_of_multiplicityOne`) ask `𝒪_x` to be a domain along the fibre. |
+
 ## Validation
 
 `make tex` succeeds. All 65 non-index source labels (including the

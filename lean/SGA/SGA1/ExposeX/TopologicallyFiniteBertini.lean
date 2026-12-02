@@ -24,7 +24,8 @@ hyperplane section `Y` over an algebraically closed extension `K ⊇ k`, of smal
   (the fundamental group of the plane curve `planeCurve k x y` of a plane model of a function
   field of transcendence degree `1` is topologically finitely generated).
 
-The curve case in characteristic `p` is not proved yet (it is the remaining input of X.2.9).
+The curve case in characteristic `p` is proved in universe `0` by lifting to `W(k)`
+(`SGA.SGA1.ExposeX.TopologicallyFiniteCharP`, which concludes X.2.9).
 -/
 
 universe u
@@ -103,7 +104,8 @@ finitely generated extension `K/k` of transcendence degree `1` (`K = k(x, y)`, `
 `ker(k[s][t] → K) = (f)` with `f` monic irreducible of positive degree), the fundamental group of
 the plane curve `planeCurve k x y` is topologically finitely generated at some geometric point.
 In characteristic `0` (universe `0`) this hypothesis holds by
-`isTopologicallyFG_etaleFundamentalGroup_of_charZero`; in characteristic `p` it is open. -/
+`isTopologicallyFG_etaleFundamentalGroup_of_charZero`; in characteristic `p` (universe `0`) by
+`isTopologicallyFG_of_isNormalScheme_of_topologicalKrullDim_le_one`. -/
 theorem topologicallyFiniteStatement_of_planeCurve
     (hP : ∀ (k : Type u) [Field k] [IsAlgClosed k] (K : Type u) [Field K] [Algebra k K]
       [Algebra.EssFiniteType k K] (x y : K),

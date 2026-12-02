@@ -127,6 +127,15 @@ import SGA.SGA1.ExposeXII.GAGAProjectiveTwist
 import SGA.SGA1.ExposeXII.GAGARegularAffine
 import SGA.SGA1.ExposeXII.GAGASerre
 import SGA.SGA1.ExposeXII.GAGAValues
+import SGA.SGA1.ExposeXII.GAGACartanSerre
+import SGA.SGA1.ExposeXII.GAGACoherence
+import SGA.SGA1.ExposeXII.GAGAEssSurj
+import SGA.SGA1.ExposeXII.GAGALinear
+import SGA.SGA1.ExposeXII.GAGALinearPoints
+import SGA.SGA1.ExposeXII.GAGASerreStepTransfer
+import SGA.SGA1.ExposeXII.GAGASerreStep
+import SGA.SGA1.ExposeXII.GAGASerreQuotient
+import SGA.SGA1.ExposeXII.GAGASerreEssSurj
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

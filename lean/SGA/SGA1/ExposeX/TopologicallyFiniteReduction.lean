@@ -42,15 +42,12 @@ generated for integral schemes projective over an algebraically closed field.
   inputs, the curve case (for normal proper curves) and the hyperplane step (for normal integral
   proper `X` with a finite morphism to projective space).
 
-The two remaining inputs are not formalized in general. Bertini's theorem (the hyperplane step) is
-missing. The curve case is known in characteristic `0` for fields of cardinality `≤ 𝔠`, in
-universe `0`, as a special case of X.2.9 itself, which is proved there for every proper connected
-`X` without this reduction (`isTopologicallyFG_etaleFundamentalGroup_of_mk_le_continuum`, in
-`SGA.SGA1.ExposeX.TopologicallyFiniteCharZero`). So the reduction would only matter where both
-inputs are open: characteristic `p`, `#k > 𝔠`, universes other than `0`. For the curve case in
-characteristic `p`, SGA proves X.2.6 by lifting the smooth curve to `W(k)` (III.7.4) and applying
-X.2.3; this formalization plans another route, through a plane model and pinching
-(`SGA.SGA1.ExposeIX.PinchingCurve`), which is not finished.
+The hyperplane step is X.2.10 in existence form, proved in every characteristic in
+`SGA.SGA1.ExposeX.TopologicallyFiniteBertini` (`topologicallyFiniteStatement_of_curve`). The curve
+case is proved in universe `0`: in characteristic `0` by comparison with `X(ℂ)`
+(`SGA.SGA1.ExposeX.TopologicallyFiniteCharZero`), in characteristic `p` as in SGA, by lifting the
+smooth curve to `W(k)` (III.7.4) and specializing (X.2.4), in
+`SGA.SGA1.ExposeX.TopologicallyFiniteCharP`, which concludes X.2.9 in universe `0`.
 -/
 
 universe u

@@ -21,8 +21,9 @@ for schemes, and prove the pointwise statement for algebras, where the fibre at 
 
 II.2.2 is in `SGA.SGA1.ExposeII.FibrewiseCriterion`. II.2.3 uses SGA's notion of equidimensional
 morphism (`IsEquidimensionalAt`, defined here); it is proved in `SGA.SGA1.ExposeII.Equidimensional`
-(affine form) and `SGA.SGA1.ExposeII.EquidimensionalScheme` (for schemes). Not formalized: the
-remarks II.2.4 and Hironaka's result II.2.5 with its corollary II.2.6.
+(affine form) and `SGA.SGA1.ExposeII.EquidimensionalScheme` (for schemes). Hironaka's result II.2.5
+and its corollary II.2.6 are in `SGA.SGA1.ExposeII.FibreMultiplicity` and
+`SGA.SGA1.ExposeII.Hironaka`. Not formalized: the remarks II.2.4.
 -/
 
 universe u

@@ -154,7 +154,9 @@ compatible sequence of `S`-morphisms `gₙ : Yₙ ⟶ X`.
 
 In III.5.6 SGA assumes `Y` flat over an affine `S` with `𝓘ⁿ/𝓘ⁿ⁺¹` locally free and
 `H¹(Y₀, g₀^* 𝔤_{X₀/S₀}) = 0`, from which the vanishing of these groups follows by
-`𝒢ₙ = 𝒢₀ ⊗ grⁿ` and III.6.9; that deduction is not formalized. For affine `Yₙ` see
+`𝒢ₙ = 𝒢₀ ⊗ grⁿ` and III.6.9. That deduction is in `FlatThickeningExtension.lean`
+(`exists_extension_of_flat`) and `FormalIsomorphismFlat.lean` (`exists_homSeq_of_flat`) for
+`𝓘 = 𝔪` maximal, and `ObstructionGroupFree.lean` computes the groups. For affine `Yₙ` see
 `exists_compatible_extensions` in `FormalExtension.lean`. -/
 theorem exists_compatible_extensions_of_isZero_sheafCohomologyOne {S X : Scheme.{u}}
     (f : X ⟶ S) [Smooth f] (Y : ℕ → Scheme.{u}) (i : ∀ n, Y n ⟶ Y (n + 1))

@@ -63,8 +63,13 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
     (`ExposeIX.isTopologicallyFG_etaleFundamentalGroup_of_isProper_of_surjective`).
   - From Exposé IX: a consequence of IX.5.4, under hypotheses replacing SGA's
     (`ExposeIX.isTopologicallyFG_etaleFundamentalGroup_of_pinching`).
-- **Missing.** The curve case in characteristic `p` (SGA lifts the curve by III.7.4); X.2.10 in
-  SGA's form; `#k > 𝔠`; universes above 0.
+  - X.2.9 and X.2.12 in every characteristic, in universe 0 (2026-12-02, axiom-x29p;
+    `topologicallyFiniteStatement`, `finite_principalH1`, `ExposeX/TopologicallyFiniteCharP.lean`):
+    the curve case in characteristic `p` by lifting to the Witt vectors (III.7.4) and
+    specializing (X.2.4), as SGA does. X.2.10 in SGA's form is proved too
+    (`ExposeX/LefschetzHyperplaneStein.lean`).
+- **Missing.** Universes above 0 (the characteristic-0 input compares with `X(ℂ)` in
+  `Scheme.{0}`).
 
 ### XI.1.4
 

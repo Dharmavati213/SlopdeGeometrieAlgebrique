@@ -57,6 +57,11 @@ import SGA.SGA1.ExposeIII.CohomologyFlatTensor
 import SGA.SGA1.ExposeIII.TorsorOfAction
 import SGA.SGA1.ExposeIII.ExtensionObstruction
 import SGA.SGA1.ExposeIII.SmoothProjectiveLift
+import SGA.SGA1.ExposeIII.ObstructionGroupPrincipal
+import SGA.SGA1.ExposeIII.ObstructionGroupFree
+import SGA.SGA1.ExposeIII.FlatThickeningExtension
+import SGA.SGA1.ExposeIII.FormalIsomorphismFlat
+import SGA.SGA1.ExposeIII.ProperIsomorphismLift
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 

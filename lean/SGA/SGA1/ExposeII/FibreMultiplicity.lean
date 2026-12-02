@@ -17,9 +17,10 @@ We prove the necessity at the generic points of the fibre, without the hypothese
 (`ringKrullDim_stalk_eq_and_map_maximalIdeal_eq_of_mem_smoothLocus`): it follows from the
 dimension formula for flat morphisms and the regularity of the fibre.
 
-Not formalized: the sufficiency, which rests on Hironaka's II.2.5 (EGA IV 5.12.10: a fibre
-whose components have multiplicity 1 and whose reduction is normal is reduced, and `X` is normal
-and flat over `Y` along it), and the remarks II.2.4 on geometrically unibranch points.
+The sufficiency, which rests on Hironaka's II.2.5 (EGA IV 5.12.10: a fibre whose components have
+multiplicity 1 and whose reduction is normal is reduced, and `X` is normal and flat over `Y` along
+it), is in `SGA.SGA1.ExposeII.Hironaka`, with `𝒪_x` integral (SGA's hypotheses are too weak) and
+`𝒪_y` a Nagata ring. Not formalized: the remarks II.2.4 on geometrically unibranch points.
 -/
 
 universe u

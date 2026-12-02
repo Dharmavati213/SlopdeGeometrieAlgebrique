@@ -36,8 +36,9 @@ there), constructed in `SGA.SGA1.ExposeXII.GAGAProjectiveChart` (`projectiveSpac
   the same from the chart data, which is how they are proved.
 
 Not covered: XII.4.3 for proper non-projective `X` (needs Chow's lemma and the relative projective
-case over an analytic base), essential surjectivity in XII.4.4 (Theorems A and B for coherent
-analytic sheaves on `ℙⁿ`), XII.4.5 and XII.4.6.
+case over an analytic base), XII.4.5 and XII.4.6. The essential surjectivity in XII.4.4 for
+H-projective `X` is reduced to the Cartan–Serre finiteness theorem in `GAGASerreEssSurj`
+(`projectiveCoherentEquivalence_of_cartanSerreFiniteness`).
 -/
 
 noncomputable section

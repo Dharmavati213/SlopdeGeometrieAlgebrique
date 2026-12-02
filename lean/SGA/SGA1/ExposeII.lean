@@ -31,6 +31,7 @@ import SGA.SGA1.ExposeII.Equidimensional
 import SGA.SGA1.ExposeII.FiberDifferentials
 import SGA.SGA1.ExposeII.EquidimensionalScheme
 import SGA.SGA1.ExposeII.FibreMultiplicity
+import SGA.SGA1.ExposeII.Hironaka
 
 /-!
 # SGA 1, Exposé II — Smooth morphisms: generalities, differential properties

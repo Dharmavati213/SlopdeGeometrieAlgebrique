@@ -628,6 +628,16 @@ II.2.5 (Hironaka's flatness criterion) and the sufficiency half of II.2.6 need m
 Neither is stated (II-6, REVIEW-1). Necessity in II.2.6 is in
 `lean/SGA/SGA1/ExposeII/FibreMultiplicity.lean`.
 
+Update (2026-12-02, axiom-ii): no multiplicity theory is needed (SGA's "multiplicity 1" is
+`dim 𝒪_x = dim 𝒪_y`, `𝔪_y𝒪_x = 𝔪_x`). SGA's statement is false as written ("`X` reduced, `f`
+dominant" is too weak; EGA IV 5.12.9, and `V(w) ∪ V(u, w − t)` over a DVR); EGA IV 5.12.10 needs
+`𝒪_x` integral. Proved with `𝒪_x` integral and `𝒪_y` Nagata: `lean/SGA/SGA1/ExposeII/Hironaka.lean`
+(`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`, `mem_smoothLocus_of_multiplicityOne`),
+from `lean/SGA/Foundations/CommAlg/HironakaLemma.lean` (EGA IV 5.12.8 via the normalization,
+5.12.10). Open: `MultiplicityOneNormalFibreStatement`, `SmoothOfMultiplicityOneStatement` (no
+Nagata). They need EGA's finiteness of the `S₂`-ification of a quotient of a regular local ring
+(EGA IV 5.10.17, 5.11.6), which neither mathlib nor Stacks has.
+
 ## Out of scope
 
 The reference for what is proved and what is missing in each item is the table in
@@ -681,6 +691,12 @@ Below, for each item: the main results, and what is hard in the rest.
 - **XII.3.1, XII.4 (GAGA).** See §8. Hard: Theorem B on polydiscs and Oka coherence
   (`PolydiscProductVanishingStatement`, `OkaCoherenceStatement`), Cartan–Serre finiteness, and
   `Rᵖf_*` on both sides before XII.4.1–4.2 can be stated.
+  (axiom-gaga3, 2026-12-02) XII.4.4 for H-projective `X` is now proved from
+  `CartanSerreFinitenessStatement` alone (`projectiveCoherentEquivalence_of_cartanSerreFiniteness`,
+  `ExposeXII/GAGASerreEssSurj.lean`); Oka at sheaf level is done (`isCoherent_unit_of_isAnalyticSpace`).
+  The remaining analytic gap for projective GAGA is exactly Cartan–Serre (which needs
+  `CoherentTheoremABStatement` and Fréchet topologies on sections). Proper `X` needs the relative
+  case over a singular analytic base on top of that.
 - **XII.5.1** (`RiemannExistenceStatement`, `SchemeRiemannExistenceStatement`). Proved: `Ψ` fully
   faithful, `π̂₁(X(ℂ)) ↠ π₁(X)`, scheme form ⇔ affine form (`schemeRiemannExistence_iff`), any
   universe (`riemannExistence_iff_zero`); RET for `X(ℂ)` simply connected, for `𝔾_m`, and for

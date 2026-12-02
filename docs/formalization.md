@@ -81,8 +81,15 @@ Every numbered statement is proved, with these qualifications:
 
 #### II — Smooth morphisms
 
-Every recorded statement is proved. II.2.5 (Hironaka's criterion) and the sufficiency half of
-II.2.6 need multiplicity theory and are not stated.
+Every numbered statement is proved, II.2.5 and the sufficiency half of II.2.6 with a corrected
+hypothesis. SGA's II.2.5 (Hironaka's criterion) is false as stated, with `X` only reduced and `f`
+dominant; the counterexample is in `translation/SGA1/ExposeII/README.md`. EGA IV 5.12.10, which SGA
+cites, asks `𝒪_x` to be integral. Proved, with `𝒪_x` a domain along the fibre and `𝒪_y` Nagata
+(`ExposeII/Hironaka.lean`, `Foundations/CommAlg/HironakaLemma.lean`, without multiplicity theory):
+II.2.5 (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`) and the sufficiency in II.2.6
+(`mem_smoothLocus_of_multiplicityOne`). Without the Nagata hypothesis the corrected statements are
+recorded as `MultiplicityOneNormalFibreStatement` and `SmoothOfMultiplicityOneStatement`; they need
+the finiteness of the S₂-ification of a quotient of a regular local ring (EGA IV 5.10.17, 5.11.6).
 
 #### III — Infinitesimal lifting
 
@@ -105,6 +112,15 @@ II.2.6 need multiplicity theory and are not stated.
   throughout; it is not rewritten as `g₀^*𝔤 ⊗ gr^{n+1}`.
 - III.5.6 and III.5.7, for affine formal schemes.
 - III.5.8, for affine formal schemes.
+- The identification `𝒢ₙ ≅ g₀^*𝔤 ⊗ grⁿ` for `Y` flat over `R` with `grⁿ` free
+  (`nonempty_extensionGroupSheafIso_of_flat`, `nonempty_sheafHAddEquiv_of_flat`,
+  `ExposeIII/ObstructionGroupFree.lean`; general sheaf facts in
+  `Foundations/QuasiCoherent/InternalHomClosedPushforward.lean`,
+  `IdealSheafFreeTrivialization.lean`), with `𝒢₀` written `ℋom(g₀^*Ω, 𝒪)`. With it, for
+  non-affine schemes: III.5.6 for the powers of a maximal ideal (`exists_extension_of_flat`,
+  `exists_homSeq_of_flat`), III.5.8 with all `Xₙ` smooth (`exists_isoSeq_of_flat`,
+  `isoSeq_eq_of_flat`; `ExposeIII/FormalIsomorphismFlat.lean`), and III.5.9
+  (`existsUnique_iso_of_proper_of_flat`, `ExposeIII/ProperIsomorphismLift.lean`).
 - III.6.1 and III.6.2 for arbitrary schemes, on global sections (`autThickeningEquivHom`,
   `thickeningHomEquivHom`, `ExposeIII/AutomorphismsThickening.lean`), with the group `ℋom(g^*Ω, 𝒞)`.
 - III.6.7 and III.6.10, when `X₀` is the union of two affine opens.
@@ -123,13 +139,10 @@ II.2.6 need multiplicity theory and are not stated.
   (`ExposeIII/CurveLiftCurve.lean`), through a finite flat map to `ℙ¹`
   (`smoothProperCurveFiniteFlatStatement`).
 
-**Partial:** III.5.9: its EGA III 5.4.1 step, the algebraization of an isomorphism of completions
-(`existsUnique_iso_of_adicBaseChange`, `ExposeIII/FormalIsomorphismAlgebraization.lean`, Stacks
-0A42).
-
-**Not formalized:** the identification `𝒢ₙ = g₀^*𝔤 ⊗ grⁿ` for non-affine schemes, hence III.5.6
-and III.5.8 for non-affine formal schemes and III.5.9; III.6.3 in general; III.7.1 beyond the case
-above; III.7.3 under SGA's hypothesis `H²(X₀, 𝔤) = 0`.
+**Not formalized:** III.5.6 for an ideal other than a maximal one; III.6.3 in general, hence
+III.6.7, III.6.10 and III.7.3 under SGA's hypothesis `H²(X₀, 𝔤) = 0` (the stack of deformations
+as a gerbe, Stacks 0CK0, or the cotangent complex, Stacks 08UZ); III.7.1 beyond invertible
+sheaves (non-abelian `GL_r` torsors).
 
 #### IV — Flat morphisms
 
@@ -254,6 +267,20 @@ and not proper over `X` (constructibility of the locus) and for a Jacobson base.
 
 **Proved:**
 
+- X.2.10 and X.2.11 (Lefschetz for π₁) in SGA's form, for every `k`-morphism `g : X ⟶ ℙʳ_k`,
+  `X` normal, integral and proper over a field `k` (SGA: algebraically closed), with
+  `dim g(X) ≥ 2`, and `Y = X ×_{ℙʳ} H` for a hyperplane `H`: `Y` and the inverse images of connected
+  étale coverings are connected (`connectedSpace_pullback_hyperplaneSection_of_range`) and
+  `π₁(Y) → π₁(X)` is surjective (`surjective_map_hyperplaneSection_of_range`;
+  `ExposeX/LefschetzHyperplaneStein.lean`, by Stein factorization rather than SGA's Bertini
+  argument). For `g` affine (e.g. finite), also the full faithfulness of restriction
+  (`fullyFaithful_pullback_hyperplaneSection`, `ExposeX/LefschetzHyperplane.lean`).
+- X.2.13 in SGA's form, for `g` a `k`-immersion and `X` with regular local rings of dimension
+  `≥ 3`: `Y` is connected and `π₁(Y) ≅ π₁(X)`
+  (`connectedSpace_and_bijective_map_hyperplaneSection_of_isImmersion`); more generally for `g`
+  affine (`isEquivalence_pullback_hyperplaneSection`). These come from Stacks 0ELC and 0ELE for
+  the zero scheme of a section of an ample invertible sheaf (`ExposeX/LefschetzAmpleSection.lean`),
+  through `X ×_{ℙʳ} H ≅ Z(g^*ℓ)`.
 - X.1.1–X.1.5. X.1.2 goes through EGA III 7.8.10, in `SGA.Foundations.Cohomology`.
 - X.1.8–X.1.10.
 - X.3.1–X.3.4 (Zariski–Nagata purity, in every dimension).
@@ -292,17 +319,6 @@ and not proper over `X` (constructibility of the locus) and for a Jacobson base.
 **Partial:**
 
 - X.1.7, for a rational base point and `X` reduced (`bijective_map_prod`).
-- X.2.10, X.2.11 and X.2.13 (Lefschetz for π₁), with the hyperplane section `X ×_{ℙʳ} H` replaced
-  by the zero scheme `Y = Z(s)` of a section `s` of an ample invertible sheaf on `X` proper over
-  a field (`ExposeX/LefschetzAmpleSection.lean`, Stacks 0ELC and 0ELE; ampleness and zero schemes
-  are the Stacks library's notions). For `X` normal integral of dimension `≥ 2`: étale coverings
-  restrict fully faithfully to `Y`, `Y` is connected and connected coverings stay connected
-  (X.2.11; `fullyFaithful_pullback_zeroScheme`, `connectedSpace_pullback_zeroScheme`), and
-  `π₁(Y) → π₁(X)` is surjective (X.2.10; `surjective_map_zeroScheme`). For `X` integral with
-  regular local rings of dimension `≥ 3`: restriction is an equivalence and `π₁(Y) ≅ π₁(X)`
-  (X.2.13; `isEquivalence_pullback_zeroScheme`, `bijective_map_zeroScheme`). SGA's case of a
-  finite `g : X → ℙʳ` is the case `L = g^*𝒪(1)`, `s = g^*ℓ`, but the identification of
-  `X ×_{ℙʳ} H` with `Z(g^*ℓ)` is not formalized, nor is `g` non-finite.
 - X.2.14 (remark), only the sentence "`R ≅ κ⟦T⟧`": a complete discrete valuation ring of
   characteristic `p > 0` is isomorphic to the power series ring over its residue field
   (`nonempty_ringEquiv_powerSeries_of_charP`, `ExposeX/EqualCharacteristicDVR.lean`, Cohen's
@@ -314,25 +330,22 @@ and not proper over `X` (constructibility of the locus) and for a Jacobson base.
   (Riemann–Hurwitz), transported along `etaleFundamentalGroupEquivStacks`, not SGA's
   transcendental one.
 
-**Out of scope**, with what is proved:
+**Proved in universe 0** (out of scope in SGA's sense, since SGA uses the transcendental X.2.6):
 
-- X.2.9 and X.2.12, for every proper connected `X` over an algebraically closed field `k` of
-  characteristic 0 with `#k ≤ 𝔠`, in universe 0, without the Riemann existence theorem
-  (`isTopologicallyFG_etaleFundamentalGroup_of_mk_le_continuum`,
-  `finite_principalH1_of_mk_le_continuum`).
-- X.2.9 in every characteristic follows from the curve case, X.2.6 for normal integral proper
-  curves (`topologicallyFiniteStatement_of_curve`), and from the case of plane curves
-  (`topologicallyFiniteStatement_of_planeCurve`). The curve case in characteristic `p` is open.
-  `topologicallyFiniteStatement_of_curve_of_hyperplane_of_isFinite` is the reduction to normal
-  proper curves and to X.2.10 in an existence form.
-- X.2.10, the hyperplane step, in existence form, in every characteristic, for `X` normal,
-  integral and proper over an algebraically closed `k`, of dimension `≥ 2`; SGA asks for `X`
-  projective, which is not needed (`exists_hyperplane_section`,
-  `ExposeX/TopologicallyFiniteBertini.lean`).
-- X.2.12 follows from X.2.9 (`finite_principalH1_of_topologicallyFiniteStatement`).
+- X.2.9 and X.2.12 in every characteristic, for every proper connected `X` over an algebraically
+  closed field `k` in `Scheme.{0}` (`topologicallyFiniteStatement`,
+  `isTopologicallyFG_etaleFundamentalGroup`, `finite_principalH1`,
+  `ExposeX/TopologicallyFiniteCharP.lean`). The reduction to normal proper curves
+  (`topologicallyFiniteStatement_of_curve`, through the hyperplane step X.2.10 in existence form,
+  `exists_hyperplane_section`); in characteristic 0 the comparison with `X(ℂ)` without Riemann
+  existence (`isTopologicallyFG_etaleFundamentalGroup_of_mk_le_continuum`); in characteristic `p`,
+  a lift of the curve to the Witt vectors `W(k)` (III.7.4), the specialization X.2.4 from the
+  geometric generic fibre, and the characteristic-0 case
+  (`isTopologicallyFG_of_smoothOfRelativeDimension_one`). Outside universe 0 it is open (moving
+  proper schemes over countable fields and their π₁ between universes).
 
-**Not stated:** X.1.6, X.2.5–X.2.8, X.2.10, X.2.11 and X.2.13 in SGA's hyperplane form (see
-Partial), X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for `g ≥ 1`, X.3.11.
+**Not stated:** X.1.6, X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
+`g ≥ 1`, X.3.11.
 
 The scheme forms of V.6.9–V.6.10 used here (restriction fully faithful ⇒ connectedness and
 surjectivity on π₁, equivalence ⇒ isomorphism) are in `ExposeX/RestrictionFullyFaithful.lean`. The
@@ -495,10 +508,17 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     finite type, that `F^an` is of finite presentation
     (`AnalyticGluing.isFinitePresentation_analytification`, `ExposeXII/GAGAHom.lean`).
 
-  Not proved: XII.4.3 for `X` proper and not projective (Chow's lemma and the relative projective
-  case), the essential surjectivity in XII.4.4 (Theorems A and B for coherent analytic sheaves on
-  `ℙⁿ`), XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as
-  coherent algebras).
+  - XII.4.4 in full for `X` H-projective, given the Cartan–Serre finiteness theorem
+    (`projectiveCoherentEquivalence_of_cartanSerreFiniteness`, `ExposeXII/GAGASerreEssSurj.lean`;
+    only the essential surjectivity uses it), by Serre's argument on `X ⊆ ℙⁿ`; with Oka's theorem
+    at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
+    cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
+
+  Not proved: the Cartan–Serre finiteness theorem (`CartanSerreFinitenessStatement`: Theorems A
+  and B on polydiscs, Fréchet topologies on sections, Schwartz's theorem); XII.4.3 for `X` proper
+  and not projective (Chow's lemma and the relative projective case over an analytic base);
+  XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as coherent
+  algebras).
 - XII.5.1 (Riemann existence) is proved:
   - when `X(ℂ)` is simply connected
     (`isEquivalence_schemePointsFunctor_of_simplyConnectedSpace`);
@@ -659,6 +679,7 @@ stated.
 
 | Statement | Item | Proved | Missing |
 | --- | --- | --- | --- |
+| `MultiplicityOneNormalFibreStatement`, `SmoothOfMultiplicityOneStatement` | II.2.5, II.2.6 sufficiency, with `𝒪_x` integral (SGA's form is false) | With `𝒪_y` Nagata (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`, `mem_smoothLocus_of_multiplicityOne`) | EGA IV 5.10.17, 5.11.6 (finiteness of the S₂-ification) |
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
 | `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
@@ -669,6 +690,7 @@ stated.
 The exposé READMEs under `translation/SGA1/` record, in a table "Found during the Lean
 formalization", the points where SGA 1 is wrong or needs an extra hypothesis, with the Lean
 declaration that proves or records the corrected form. They concern I.7.9, I.9.8, I.10.4 (ii),
+II.2.5 (and with it the sufficiency in II.2.6),
 I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, X.1.10, the uniqueness
 of the group structure on a principal covering of an abelian variety in XI.2, and the proof of
 XIII.1.3.1 (recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs

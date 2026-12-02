@@ -46,9 +46,9 @@ XII.4.3 is the case `Y = Spec ℂ` of XII.4.2.
   of the same statement); dévissage (EGA III 3.1.2);
 * XII.4.4, full faithfulness: XII.4.3 applied to `ℋom(F, G)`; essential surjectivity: Serre's
   theorem 3 (GAGA no. 12), i.e. Theorems A and B for coherent analytic sheaves on `ℙⁿ`, which
-  need the Cartan–Serre finiteness theorem and Oka's coherence theorem
-  (`AnalyticGeometry.OkaCoherenceStatement`), then Chow and noetherian induction with the `Ext`
-  comparison (EGA 0_III 12.3.5);
+  need the Cartan–Serre finiteness theorem and Oka's coherence theorem (proved:
+  `AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), then Chow and noetherian induction with
+  the `Ext` comparison (EGA 0_III 12.3.5);
 * XII.4.5 from XII.4.4: graphs are closed analytic subspaces of `X^an × Y^an`, which correspond to
   coherent ideals; this needs fibre products of analytic spaces and `(X ×_ℂ Y)^an ≅ X^an × Y^an`;
 * XII.4.6 from XII.4.4: finite analytic spaces over `X^an` correspond to coherent
@@ -133,7 +133,10 @@ it is fully faithful on coherent modules, and every coherent `𝒪_{X^an}`-modul
 some `F^an`. A coherent analytic sheaf is taken to be an `𝒪_{X^an}`-module of finite presentation
 (`SheafOfModules.IsFinitePresentation`); this agrees with SGA's "coherent" (finite type with
 relation sheaves of finite type) because `𝒪_{X^an}` is coherent, by Oka's theorem
-(`AnalyticGeometry.OkaCoherenceStatement`), which is not proved. Stated in universe `0`. -/
+(`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`,
+`Foundations/Analytic/StructureSheafCoherentStacks.lean`). Stated in universe `0`. For `X`
+H-projective, `projectiveCoherentEquivalence_of_cartanSerreFiniteness` (`GAGASerreEssSurj.lean`)
+proves the statement from the Cartan–Serre finiteness theorem. -/
 def CoherentEquivalenceStatement : Prop :=
   ∀ (X : Scheme.{0}) [X.Over (Spec (.of ℂ))] [IsProper (X ↘ Spec (.of ℂ))],
     (∀ F : X.Modules, F.IsCoherent →

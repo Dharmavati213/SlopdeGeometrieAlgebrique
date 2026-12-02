@@ -63,7 +63,8 @@ X.2.6. Neither statement is proved in general; special cases and their formal co
 * X.2.10 from X.2.11 is V.6.9 (`autWhiskerLeft_surjective_iff`);
 * X.2.12 from X.2.9: `finite_setOf_continuous_monoidHom_of_statement`.
 
-Open: X.2.9 in characteristic `p`, for `#k > 𝔠`, and in universes other than `0`; X.2.10–X.2.11
+X.2.9 and X.2.12 are proved in universe `0` in every characteristic, by lifting curves to
+`W(k)` (`TopologicallyFiniteCharP`). Open: X.2.9 in universes other than `0`; X.2.10–X.2.11
 themselves (Bertini's theorem, Zariski's connectedness theorem). Not formalized: the remarks
 X.2.5, X.2.7, X.2.8, X.2.13, X.2.14, and the theorem X.2.6 (the transcendental computation of
 `π₁` of a smooth proper curve of genus `g`: `2g` topological generators with one relation, free
@@ -243,9 +244,11 @@ def SpecializationSurjectiveStatement : Prop :=
       ∃ sp : ExposeV.etaleFundamentalGroup Ω₁ a₁ →* ExposeV.etaleFundamentalGroup Ω₀ a₀,
         Continuous sp ∧ Function.Surjective sp
 
-/-- X.2.9 (statement only). If `X` is proper and connected over an algebraically closed field,
-its fundamental group is topologically finitely generated: for every geometric point `x` of `X`,
-`π₁(X, x)` (Exposé V) has a finite subset generating a dense subgroup. -/
+/-- X.2.9. If `X` is proper and connected over an algebraically closed field, its fundamental
+group is topologically finitely generated: for every geometric point `x` of `X`, `π₁(X, x)`
+(Exposé V) has a finite subset generating a dense subgroup. Proved in universe `0`, in every
+characteristic (`SGA.SGA1.ExposeX.topologicallyFiniteStatement`, in `TopologicallyFiniteCharP`);
+open in other universes. -/
 def TopologicallyFiniteStatement : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] ⦃X : Scheme.{u}⦄ (s : X ⟶ Spec (.of k)) [IsProper s]
     [ConnectedSpace X] (Ω : Type u) [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ X),

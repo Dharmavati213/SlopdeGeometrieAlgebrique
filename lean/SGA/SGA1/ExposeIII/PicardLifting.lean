@@ -95,18 +95,19 @@ lemma isBasis_preimage_affineOpens (ι : Z ⟶ Y) [IsClosedImmersion ι] :
 global section of `𝒪_Y` such that, on every affine open `U` of `Y`, the ideal of `Z₁` is the ideal
 of `Z` plus `(g)`, and the sections `x` with `g x` in the ideal of `Z` are those of the ideal of
 `Z₀`, which contains `g`. Then `Z₁ ⟶ Z` is a first-order thickening whose ideal is `𝒪_{Z₀}`
-(multiplication by `g`). Hence, if `H²(Z₀, 𝒪_{Z₀}) = 0`, every invertible sheaf on `Z₁` extends to
-`Z` (Stacks Project, Tag 0C6R). -/
-theorem surjective_schemePullbackClass_of_principal (ι : Z ⟶ Y) [IsClosedImmersion ι]
-    (u : Z₁ ⟶ Z) [IsClosedImmersion u] (v : Z₀ ⟶ Z) [IsClosedImmersion v] (g : Γ(Y, ⊤))
+(multiplication by `g`, `Stacks.Thickenings.principalTrivialization`). -/
+theorem isFirstOrderThickening_and_nonempty_idealSheafIso_of_principal (ι : Z ⟶ Y)
+    [IsClosedImmersion ι] (u : Z₁ ⟶ Z) [IsClosedImmersion u] (v : Z₀ ⟶ Z) [IsClosedImmersion v]
+    (g : Γ(Y, ⊤))
     (hu : ∀ U : Y.affineOpens,
       (u ≫ ι).ker.ideal U = ι.ker.ideal U ⊔ Ideal.span {globalRestrict Y g U.1})
     (hv : ∀ (U : Y.affineOpens) (x : Γ(Y, U.1)),
       globalRestrict Y g U.1 * x ∈ ι.ker.ideal U ↔ x ∈ (v ≫ ι).ker.ideal U)
-    (hg : ∀ U : Y.affineOpens, globalRestrict Y g U.1 ∈ (v ≫ ι).ker.ideal U)
-    (h0 : ∀ y : CategoryTheory.Sheaf.H.{u} ((SheafOfModules.toSheaf Z₀.ringCatSheaf).obj
-      (SheafOfModules.unit Z₀.ringCatSheaf)) 2, y = 0) :
-    Function.Surjective (schemePullbackClass u) := by
+    (hg : ∀ U : Y.affineOpens, globalRestrict Y g U.1 ∈ (v ≫ ι).ker.ideal U) :
+    IsFirstOrderThickening u ∧
+      Nonempty (Stacks.ClosedImmersion.idealSheaf u.toLRSHom.toShHom ≅
+        (modulePushforward v.toLRSHom.toShHom).obj
+          (SheafOfModules.unit (structureSheafRing Z₀.toSheafedSpace))) := by
   have hB : Opens.IsBasis (Set.range fun U : Y.affineOpens ↦ ι ⁻¹ᵁ U.1) :=
     isBasis_preimage_affineOpens ι
   have hsurj : ∀ U : Y.affineOpens, Function.Surjective (ι.app U.1).hom := fun U ↦
@@ -150,9 +151,25 @@ theorem surjective_schemePullbackClass_of_principal (ι : Z ⟶ Y) [IsClosedImme
       rw [hk, Ideal.span_singleton_pow, Ideal.span_singleton_eq_bot, pow_one,
         ← app_globalRestrict, ← map_pow, ← RingHom.mem_ker, hkerι U, pow_two]
       exact (hv U _).mpr (hg U)
+  exact ⟨hfo, ⟨principalTrivialization u v (ι.appTop.hom g) 1 hB hu' hv' hsurjv⟩⟩
+
+/-- With the notation of `isFirstOrderThickening_and_nonempty_idealSheafIso_of_principal`, if
+`H²(Z₀, 𝒪_{Z₀}) = 0`, every invertible sheaf on `Z₁` extends to `Z` (Stacks Project,
+Tag 0C6R). -/
+theorem surjective_schemePullbackClass_of_principal (ι : Z ⟶ Y) [IsClosedImmersion ι]
+    (u : Z₁ ⟶ Z) [IsClosedImmersion u] (v : Z₀ ⟶ Z) [IsClosedImmersion v] (g : Γ(Y, ⊤))
+    (hu : ∀ U : Y.affineOpens,
+      (u ≫ ι).ker.ideal U = ι.ker.ideal U ⊔ Ideal.span {globalRestrict Y g U.1})
+    (hv : ∀ (U : Y.affineOpens) (x : Γ(Y, U.1)),
+      globalRestrict Y g U.1 * x ∈ ι.ker.ideal U ↔ x ∈ (v ≫ ι).ker.ideal U)
+    (hg : ∀ U : Y.affineOpens, globalRestrict Y g U.1 ∈ (v ≫ ι).ker.ideal U)
+    (h0 : ∀ y : CategoryTheory.Sheaf.H.{u} ((SheafOfModules.toSheaf Z₀.ringCatSheaf).obj
+      (SheafOfModules.unit Z₀.ringCatSheaf)) 2, y = 0) :
+    Function.Surjective (schemePullbackClass u) := by
+  obtain ⟨hfo, ⟨e⟩⟩ :=
+    isFirstOrderThickening_and_nonempty_idealSheafIso_of_principal ι u v g hu hv hg
   exact surjective_schemePullbackClass_of_forall_eq_zero u hfo
-    (forall_eq_zero_cohomology_idealAddSheafOnSub_of_iso u hfo
-      (principalTrivialization u v (ι.appTop.hom g) 1 hB hu' hv' hsurjv)
+    (forall_eq_zero_cohomology_idealAddSheafOnSub_of_iso u hfo e
       (Stacks.Cohomology.ClosedImmersion.eq_zero_sheafH_pushforward v
         (SheafOfModules.unit Z₀.ringCatSheaf) 2 h0))
 

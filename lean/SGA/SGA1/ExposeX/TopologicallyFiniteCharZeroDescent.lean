@@ -29,7 +29,7 @@ connected, `π₁(X₀)` is topologically finitely generated because `k₀` embe
 * `finite_principalH1_of_charZero`: **X.2.12** (Lang–Serre) in characteristic `0`.
 
 Deviations from SGA: characteristic `0`, and universe `0` (the comparison with `X(ℂ)` is for
-`Scheme.{0}`). Characteristic `p` is open (`TopologicallyFiniteStatement`).
+`Scheme.{0}`). Characteristic `p` is `SGA.SGA1.ExposeX.TopologicallyFiniteCharP`.
 -/
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Cardinal

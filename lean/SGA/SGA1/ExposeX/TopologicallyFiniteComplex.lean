@@ -56,8 +56,9 @@ general case:
 `isTopologicallyFG_etaleFundamentalGroup_of_semilocallySimplyConnected_of_mk_le_continuum`.
 
 All of this is in universe `0`. The smooth and curve cases above are special cases of the
-theorems of `SGA.SGA1.ExposeX.TopologicallyFiniteCharZero`. In characteristic `p`, for
-`#k > 𝔠` and in other universes, X.2.9 is open (`TopologicallyFiniteStatement`).
+theorems of `SGA.SGA1.ExposeX.TopologicallyFiniteCharZero`; `#k > 𝔠` is
+`SGA.SGA1.ExposeX.TopologicallyFiniteCharZeroDescent`, characteristic `p` is
+`SGA.SGA1.ExposeX.TopologicallyFiniteCharP`. In other universes X.2.9 is open.
 -/
 
 open CategoryTheory AlgebraicGeometry PreGaloisCategory
