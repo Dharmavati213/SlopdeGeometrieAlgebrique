@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.Ample
+import SGA.Foundations.Analytic.AffineOverAlgebraHom
 import SGA.Foundations.Analytic.AnalyticModuleChart
 import SGA.Foundations.Analytic.AnalyticSectionJets
 import SGA.Foundations.Analytic.AnalyticSpace
@@ -479,6 +480,7 @@ import SGA.Foundations.Analytic.DolbeaultOffSupport
 import SGA.Foundations.Analytic.DolbeaultParam
 import SGA.Foundations.Analytic.DolbeaultPartial
 import SGA.Foundations.Analytic.FiberPushout
+import SGA.Foundations.Analytic.FiberPushoutOpenImmersion
 import SGA.Foundations.Analytic.FiniteMapHomExt
 import SGA.Foundations.Analytic.FiniteMapStalk
 import SGA.Foundations.Analytic.FiniteMapStatements
@@ -505,6 +507,8 @@ import SGA.Foundations.Analytic.ModulesBaseChange
 import SGA.Foundations.Analytic.ModulesBaseChangeCohomology
 import SGA.Foundations.Analytic.ModulesBaseChangeStalk
 import SGA.Foundations.Analytic.ModulesCohomology
+import SGA.Foundations.Analytic.ModulesDirectImageAlgebra
+import SGA.Foundations.Analytic.ModulesDirectImageComparison
 import SGA.Foundations.Analytic.ModulesExactness
 import SGA.Foundations.Analytic.ModulesGeneration
 import SGA.Foundations.Analytic.ModulesGenerator
@@ -710,6 +714,9 @@ import SGA.Foundations.Topology.SurfaceSchreierFree
 import SGA.Foundations.Topology.SurfaceSchreierTree
 import SGA.Foundations.Topology.SurfaceSchreierWord
 import SGA.Foundations.Topology.SurfaceSphere
+import SGA.Foundations.Topos.Basic
+import SGA.Foundations.Topos.MorphismOfTopoi
+import SGA.Foundations.Topos.Subtopos
 /-!
 # Foundations for the SGA formalization
 

@@ -16,7 +16,7 @@ dependencies, are compiled locally by `lake build`, which takes hours the first 
 
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
 `SGA.Foundations` (prerequisites that mathlib lacks), `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXI`,
-and `SGA.SGA4.ExposeVII` … `SGA.SGA4.ExposeXIV`, all imported by [`SGA.lean`](SGA.lean). Each is a barrel: it imports the
+and `SGA.SGA4.ExposeI` … `SGA.SGA4.ExposeXIV`, all imported by [`SGA.lean`](SGA.lean). Each is a barrel: it imports the
 files of its directory, and its module docstring lists them and what they prove. What is proved,
 exposé by exposé and with declaration names, is in
 [`../docs/formalization.md`](../docs/formalization.md).

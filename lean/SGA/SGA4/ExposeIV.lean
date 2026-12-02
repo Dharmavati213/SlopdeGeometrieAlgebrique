@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeIV.Topoi
+import SGA.SGA4.ExposeIV.PointsSubtopoi
+import SGA.SGA4.ExposeIV.RingedTopoi
+
+/-!
+# SGA 4, Exposé IV: topoi
+
+Topoi are `CategoryTheory.IsGrothendieckTopos` and morphisms of topoi form a category
+(`SGA.Foundations.Topos`).
+
+* `Topoi`: IV §§1–5; IV 1.2 i) ⇒ i') (Stacks 03CI), IV 2.4 (`B_G` for a discrete group), IV 5.1–5.2
+  (`isGrothendieckTopos_over`, `exists_localization_morphismOfTopoi`, from Stacks 0791); Giraud's
+  theorem stated (`GiraudStatement`);
+* `PointsSubtopoi`: IV §§6–9; IV 9.2.1 (`exists_localization_isEmbedding_iff`, Stacks 08LW), IV
+  9.1.2 c) "⇐"; the subtopos–topology correspondence and gluing (IV 9.5.4) stated;
+* `RingedTopoi`: IV §§10–13 (internal Hom, ringed topoi and their modules).
+-/

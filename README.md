@@ -76,6 +76,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: XIII | XIII.1.1 for `J = 𝔪`, Varbaro's connectedness theorem (XIII.2.1) |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
+| SGA 4, Lean: I–VI | mostly mathlib and Stacks results under SGA's numbers; localization of topoi (IV 5.1–5.2, 9.2.1) |
 | SGA 4, Lean: VII, VIII, X, XII, XIV | first transfers: proper base change (XII 5.1), Artin vanishing (XIV 3.1, 3.2), cohomology of fields and strictly local schemes (VIII), on mathlib's étale site and the Stacks library |
 | SGA 3 Lean, SGA 4½–7 | not started |
 
@@ -107,7 +108,7 @@ the Stacks modules that SGA imports, with their dependencies, which takes hours.
 Open `lean/` in VS Code (Lean 4 extension) or Neovim (`lean.nvim`).
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
 `SGA.Foundations`, `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXI`, and
-`SGA.SGA4.ExposeVII` … `SGA.SGA4.ExposeXIV`.
+`SGA.SGA4.ExposeI` … `SGA.SGA4.ExposeXIV`.
 
 To check that no declaration depends on an axiom beyond `propext`,
 `Classical.choice` and `Quot.sound`, run `lake env lean CheckSGA1Axioms.lean`

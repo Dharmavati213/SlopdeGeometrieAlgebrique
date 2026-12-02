@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeV.Cohomology
+import SGA.SGA4.ExposeV.Hypercoverings
+
+/-!
+# SGA 4, Exposé V: cohomology in topoi
+
+* `Cohomology`: V §§0–5 (Čech cohomology, the Leray spectral sequence, flasque sheaves);
+* `Hypercoverings`: V §7 (hypercoverings, Verdier's theorem, Stacks 01H0).
+-/

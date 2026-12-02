@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeVI.Finiteness
+
+/-!
+# SGA 4, Exposé VI: finiteness conditions, limits of sites
+
+* `Finiteness`: VI (Stacks 090H, 0738, 0GN3, 09YL, 09YP) and Deligne's theorem in site form (Stacks
+  00YQ, 0DW0); the topos form (VI 9.0) stated (`DeligneStatement`). Coherent objects and topoi are
+  defined; their theory (VI 1–3) is not formalized.
+-/

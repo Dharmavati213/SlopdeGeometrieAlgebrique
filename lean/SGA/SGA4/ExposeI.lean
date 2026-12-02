@@ -1,0 +1,16 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeI.Presheaves
+import SGA.SGA4.ExposeI.IndObjects
+
+/-!
+# SGA 4, Exposé I: presheaves
+
+Mostly mathlib, with SGA's numbering (see the SGA 4 section of `lean/SGA/SGA1/CONVENTIONS.md`).
+
+* `Presheaves`: I §§1–7 (universes, presheaves, Kan extensions, generating families);
+* `IndObjects`: the core of I §8 (ind-objects and pro-objects).
+-/

@@ -152,6 +152,29 @@ algebraically closed residue field like the repo's (strict localization comparis
 First phase-1 transfers in `lean/SGA/SGA4/Expose{VII,VIII,X,XII,XIV}/`; see log
 `2026-12-02-sga4-0-abelian-etale-layer.md`. Not yet wired into barrels at the time of writing.
 
+**Status (sga4-topos, 2026-12-02).** Phase 2, first pass: thin wrappers for I–VI and Vbis in
+`lean/SGA/SGA4/Expose{I,II,III,IV,V,Vbis,VI}/`, foundations in `lean/SGA/Foundations/Topos/`
+(`IsGrothendieckTopos`, `Category (MorphismOfTopoi E F)`, subtopoi from finer topologies). Proved
+beyond aliases: `E/F` is a topos and `j_F : E/F → E` exists with `j_F^* = - × F` (IV 5.1–5.2, from
+Stacks 0791), hence 08LW in the form "j_U is an embedding iff U is an open" (IV 9.2.1); `B_G` is a
+topos; a finer topology gives a subtopos (IV 9.1.2 c) ⇐). Recorded as statements: Giraud (IV 1.2),
+IV 9.1.2 c) ⇒, gluing (IV 9.5.4), Deligne in topos form (VI 9.0). Coherent objects and topoi are
+defined (VI 1.13, 2.3) without theory. Choices of duplicates are in the conventions file. See log
+`2026-12-02-sga4-topos-phase-2-wrappers.md`.
+
+**Status (sga4-1, 2026-12-02, in progress).** Phase 1 étale transfers, second pass, in
+`lean/SGA/SGA4/Expose{IX,XI,XIV,XV,XVI,XVII,XVIII}/` and `Foundations/Etale/{CompactSupportFunctoriality,
+EtaleModules,ConstructibleModules}.lean`.
+Compiled: XVI 1.2 (0EYU, with the iso in repo vocabulary), 1.6, 2.3 (smooth proper f); XV 2.1 abelian,
+4.1 abelian; XVII 3.2.2, 3.2.6, 5.1.8 (chosen-compactification `Rf_!` with `c_{g,f}`, associativity,
+proper case), 5.1.16, 5.2.6, 5.2.8, 5.2.8.1, 5.2.9; XVIII 3.1.4 (`Rf^!`), 3.1.7, 3.1.9–3.1.10,
+3.1.13–15; IX 3.2, 3.3, 3.5, 5.2, 5.7; XI 3.1, 3.2 and 3.3 (irreducible X).
+Drafted, NOT compiled yet (waiting for Stacks modules): XIV 1.1 for Λ-modules; XVI 2.2 and 3.7 over
+k̄; XVII 5.3.6, 5.3.8; XVIII 3.2.5 absolute over k̄ for ℤ/ℓ; IX §2 for Λ-modules.
+Traps: `IsProper f ⊢ LocallyOfFiniteType f` times out with the étale Stacks closure imported (make
+`IsProper.toLocallyOfFiniteType` a local high-priority instance); `EtaleModules.{u,0}` needs the
+instances of `Foundations/Etale/EtaleModules.lean`.
+
 ## 1.4 Architecture: which étale-cohomology framework SGA 4 should use
 
 ### The frameworks on offer (measured 2026-12-02)

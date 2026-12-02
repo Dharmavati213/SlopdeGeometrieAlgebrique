@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeIII.Functoriality
+
+/-!
+# SGA 4, Exposé III: functoriality of categories of sheaves
+
+* `Functoriality`: III (continuous and cocontinuous functors, induced morphisms of sheaf
+  categories; Stacks 00XL).
+-/

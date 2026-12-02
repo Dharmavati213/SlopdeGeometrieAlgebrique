@@ -321,7 +321,9 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **XII** proper base change: 5.1 (i), (iii), 5.2 (iii), 5.3 bis (`ℓ`-part), 5.4 (iii) for
     dim `≤ 1`
   - [ ] **XIV** 3.1, 3.2 (Artin vanishing)
-  - [ ] I–VI, IX, XI, XIII, XV–XIX not started
+  - [ ] **I–VI, Vbis** mostly mathlib and Stacks results under SGA's numbers; Giraud, gluing, coherent
+    topoi and Deligne's theorem in topos form not proved
+  - [ ] IX, XI, XIII, XV–XIX not started
 - [ ] SGA 4½ — Étale cohomology (Deligne)
 - [ ] SGA 5 — ℓ-adic cohomology and L-functions
 - [ ] SGA 6 — Intersection theory and the Riemann–Roch theorem

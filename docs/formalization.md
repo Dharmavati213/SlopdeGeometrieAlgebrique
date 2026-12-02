@@ -537,11 +537,18 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     `injective_analyticMapOver`, `ExposeXII/AnalyticFaithful.lean`). The repo's statement of
     XII.4.6 now asks the analytic space to be Hausdorff, as SGA's analytic spaces are: without it,
     `ℙ¹(ℂ)` with one point doubled is a counterexample.
+  - XII.4.6 for finite (ramified) morphisms, for `X` H-projective: full faithfulness of `X' ↦ X'^an`
+    (`bijective_analyticMapOver_of_isFinite`, `ExposeXII/GAGAFinite.lean`), from
+    `(f_*𝒪_{X'})^an ≅ (f^an)_*𝒪_{X'^an}` for `f` finite
+    (`isIso_directImageComparison_analyticMap`, `ExposeXII/AnalyticFiniteDirectImage.lean`). The
+    finite case is thereby reduced to essential surjectivity, which is not proved
+    (`finiteAnalyticEquivalenceAt_false_iff_of_isHProjective`).
 
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
   (`CartanSerreFinitenessStatement`; GAGA does not need it); XII.4.3 and XII.4.4 for `X` proper and not projective (Chow's lemma and the relative projective case over an analytic base);
-  XII.4.5 surjectivity (fibre products of analytic spaces) and XII.4.6 for ramified finite
-  morphisms (Grauert's finite direct images, an analytic Spec).
+  XII.4.5 surjectivity (fibre products of analytic spaces); essential surjectivity in XII.4.6 for
+  ramified finite morphisms (Grauert's finite direct images, an analytic Spec), and XII.4.6 for
+  `X` proper and not projective.
 - XII.5.1 (Riemann existence) is proved:
   - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
     (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,
@@ -1525,7 +1532,7 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 
 ## SGA 4 — Étale cohomology (first exposés)
 
-Barrels `SGA.SGA4.Expose{VII,VIII,X,XII,XIV}`, on SGA 1's conventions (section "SGA 2 VIII–XIV and
+Barrels `SGA.SGA4.Expose{I–VI,Vbis,VII,VIII,X,XII,XIV}`, on SGA 1's conventions (section "SGA 2 VIII–XIV and
 SGA 4" of `lean/SGA/SGA1/CONVENTIONS.md`). Built on mathlib's small étale site with the Stacks
 library's abelian layer (sheaves in `AddCommGrpCat.{u + 1}`, `Sheaf.H`, `DerivedCategory.Plus`),
 through the dictionaries in `SGA.Foundations.Etale`: `AbelianSheaves` (direct and inverse image,
@@ -1536,6 +1543,13 @@ matches: `notes/topics/sga4-plan.md`.
 
 **Proved:**
 
+- I–VI and Vbis (`ExposeI/` … `ExposeVI/`, `Foundations/Topos/`): mostly mathlib and Stacks results
+  under SGA's numbers, covering I §§1–7 and the core of §8, II, III, IV, V §§0–5 and §7 (Čech, Leray,
+  hypercoverings, Verdier's theorem, Stacks 01H0), basic cohomological descent (Vbis), and parts of
+  VI (Stacks 090H, 0738, 0GN3, 09YL, 09YP; Deligne's theorem in site form, 00YQ, 0DW0). Beyond
+  wrappers: topoi (`IsGrothendieckTopos`) and the category of their morphisms (IV 3.2), IV 5.1–5.2
+  (`isGrothendieckTopos_over`, `exists_localization_morphismOfTopoi`) and IV 9.2.1
+  (`exists_localization_isEmbedding_iff`).
 - VII 3.3 (cohomology of qcqs schemes commutes with filtered colimits), 4.1 (ii), 4.3, 5.7, 5.8
   (`ExposeVII/Cohomology.lean`).
 - VIII 1.1, 1.2 (topological invariance), 2.2–2.4 (cohomology of a field is Galois cohomology; 2.3
@@ -1551,7 +1565,10 @@ matches: `notes/topics/sga4-plan.md`.
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
-`φ^q` identified with the derived one; Exposés I–VI, IX, XI, XIII, XV–XIX.
+`φ^q` identified with the derived one; Giraud's theorem, the subtopos–topology correspondence,
+gluing of topoi and Deligne's theorem in topos form (stated: `GiraudStatement`,
+`SubtoposTopologyStatement`, `GluingStatement`, `DeligneStatement`); coherent topoi (VI 1–3), fibred
+topoi and general cohomological descent; Exposés IX, XI, XIII, XV–XIX.
 
 ## Axiom verification
 

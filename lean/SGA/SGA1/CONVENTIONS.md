@@ -138,3 +138,29 @@ SGA 4. Only the layout and the étale vocabulary are specific.
   (exact, more general, special case). Write Stacks names in full
   (`Stacks.EtaleCohomology.…`); inside `namespace AlgebraicGeometry` an
   unqualified name may resolve to a different Stacks declaration.
+
+### Topos theory (SGA 4 I–VI)
+
+- **Universes.** SGA's universe `𝒰` is a Lean universe level `w`: `𝒰`-sets are
+  terms of `Type w`, a `𝒰`-category has `[Category.{w} C]`, `Ĉ` is
+  `Cᵒᵖ ⥤ Type w`, and `𝒰 ⊂ 𝒱` is composition with `uliftFunctor`.
+- **Topoi.** A topos is `CategoryTheory.IsGrothendieckTopos.{w} E` (equivalent
+  to `Sheaf J (Type w)` on a small site, `SGA/Foundations/Topos/Basic.lean`).
+  Until Giraud's theorem is proved, "let `E` be a topos" is stated as "let
+  `(C, J)` be a small site, `E = Sheaf J (Type w)`".
+- **Morphisms.** Morphisms of topoi are Stacks' `MorphismOfTopoi E F`, with
+  the category structure of `SGA/Foundations/Topos/MorphismOfTopoi.lean`
+  (arrows are transformations of direct images, as in SGA 4 IV 3.2). Morphisms
+  of sites are Stacks' `Functor.IsMorphismOfSites` (small sites); its root
+  `IsMorphismOfSites` appears only where a Stacks theorem uses it (IV 4.9.4).
+- **Points.** Points of a topos are Stacks' `PointOfTopos` (not `ToposPoint`);
+  points of a site (fibre functors) are mathlib's `GrothendieckTopology.Point`.
+- **Ringed topoi** are Stacks' `AlgebraicGeometry.RingedTopos` and
+  `AlgebraicGeometry.RingedToposHom` (commutative rings only).
+- **Notation.** SGA's `u_s` (restriction along a continuous `u`) and `u^s` (its
+  left adjoint) are mathlib's `Functor.sheafPushforwardContinuous` and
+  `Functor.sheafPullback`; Stacks' docstrings swap the letters.
+- **Instance search.** With Stacks imported, instance search for
+  `HasColimitsOfSize (Sheaf J (Type w))` can time out; name the instance
+  (`Sheaf.instHasColimitsOfSize`) and give `HasSheafify J (Type w)` as
+  `inferInstanceAs (HasSheafify J (Type (max w w)))`.

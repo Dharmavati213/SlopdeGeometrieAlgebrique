@@ -24,6 +24,13 @@ import SGA.SGA2.ExposeX
 import SGA.SGA2.ExposeXI
 import SGA.SGA2.ExposeXII
 import SGA.SGA2.ExposeXIII
+import SGA.SGA4.ExposeI
+import SGA.SGA4.ExposeII
+import SGA.SGA4.ExposeIII
+import SGA.SGA4.ExposeIV
+import SGA.SGA4.ExposeV
+import SGA.SGA4.ExposeVbis
+import SGA.SGA4.ExposeVI
 import SGA.SGA4.ExposeVII
 import SGA.SGA4.ExposeVIII
 import SGA.SGA4.ExposeX

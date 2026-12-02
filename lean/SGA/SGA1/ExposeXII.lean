@@ -147,6 +147,8 @@ import SGA.SGA1.ExposeXII.GAGAFiniteEtale
 import SGA.SGA1.ExposeXII.AnalyticFaithful
 import SGA.SGA1.ExposeXII.FiniteAnalyticHomExt
 import SGA.SGA1.ExposeXII.AnalyticFiniteFiber
+import SGA.SGA1.ExposeXII.AnalyticFiniteDirectImage
+import SGA.SGA1.ExposeXII.GAGAFinite
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
