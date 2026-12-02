@@ -75,7 +75,8 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: XII, XIII | not started |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
-| SGA 3 and SGA 4 Lean, SGA 4½–7 | not started |
+| SGA 4, Lean: VII, VIII, X, XII, XIV | first transfers: proper base change (XII 5.1), Artin vanishing (XIV 3.1, 3.2), cohomology of fields and strictly local schemes (VIII), on mathlib's étale site and the Stacks library |
+| SGA 3 Lean, SGA 4½–7 | not started |
 
 Per-exposé detail: [`docs/status.md`](docs/status.md) (checklist) and
 [`docs/formalization.md`](docs/formalization.md) (what the Lean proves, with
@@ -104,12 +105,13 @@ the Stacks modules that SGA imports, with their dependencies, which takes hours.
 
 Open `lean/` in VS Code (Lean 4 extension) or Neovim (`lean.nvim`).
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
-`SGA.Foundations`, and `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeVII`.
+`SGA.Foundations`, `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXI`, and
+`SGA.SGA4.ExposeVII` … `SGA.SGA4.ExposeXIV`.
 
 To check that no declaration depends on an axiom beyond `propext`,
 `Classical.choice` and `Quot.sound`, run `lake env lean CheckSGA1Axioms.lean`
-(SGA 1 and Foundations) or `lake env lean CheckSGA2Axioms.lean` (SGA 2) from
-`lean/`.
+(SGA 1 and Foundations), `lake env lean CheckSGA2Axioms.lean` (SGA 2) or
+`lake env lean CheckSGA4Axioms.lean` (SGA 4) from `lean/`.
 
 There is no CI: the full Lean build is too large for GitHub's hosted runners.
 Run `make lean`, and `make tex` if you changed TeX, before opening a pull

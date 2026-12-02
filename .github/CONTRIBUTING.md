@@ -38,7 +38,8 @@ formalized.
    (`Released under MIT license as described in the file LICENSE.`).
 5. No `sorry`, `admit` or new axioms. A statement that cannot be proved yet is
    recorded as a `Prop`-valued `…Statement` definition. Before opening a pull
-   request, run `lake env lean CheckSGA1Axioms.lean` (or `CheckSGA2Axioms.lean`)
+   request, run `lake env lean CheckSGA1Axioms.lean` (or `CheckSGA2Axioms.lean`,
+   `CheckSGA4Axioms.lean`)
    from `lean/`.
 6. Tick the matching box in [`docs/status.md`](../docs/status.md) and update
    [`docs/formalization.md`](../docs/formalization.md).

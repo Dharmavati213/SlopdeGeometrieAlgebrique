@@ -62,6 +62,15 @@ Stacks tag of the result: much of what this repo marked open is there.
   Stacks' 0A48 proved IX.1.10 by `exact`. Look for definitional agreement before writing bridges.
 - **Universes.** Stacks' étale sheaf results are for `Type (u+1)`-valued sheaves; this repo's XIII
   uses `Type u`. The comparison is `Foundations/Etale/UniverseLift.lean` and `StacksComparison.lean`.
+  Abelian sheaves: state at `AddCommGrpCat.{u + 1}` through `Foundations/Etale/AbelianSheaves.lean`
+  (vocabulary table); `CoefficientUniverse.lean` lifts `Ab.{u}` (sga4-0, 2026-12-02).
+- **"stuck at solving universe constraint `u + 1 =?= max (u + 1) ?v`"** (sga4-0). Stacks registers
+  instances and abbrevs on étale sheaves at `AddCommGrpCat.{max (u + 1) v}`; instance search hitting
+  one while looking at `.{u + 1}` or `.{u}` errors instead of backtracking. Import
+  `Foundations/Etale/AbelianSheaves.lean` (high-priority `IsGrothendieckAbelian`/`HasExt` at both
+  universes), pin Stacks names (`Stacks.EtaleCohomology.etaleAbelianDirectImage.{u, 0}`) and write
+  `Sheaf.H.{u + 1}`, `Sheaf.functorH.{u + 1, u + 1}`. For Stacks' bounded small étale site use the
+  dictionary `Foundations/Etale/BoundedSite.lean` (cohomology and stalks transfer to mathlib's site).
 - **π₁ dictionary** (axiom-ixx, 2026-12-02). `ExposeV/FundamentalGroupStacks.lean`:
   `etaleFundamentalGroupEquivStacks Ω s : etaleFundamentalGroup Ω s ≃ₜ* EtaleFundamentalGroup X ⟨Ω, s⟩`
   (`Ω` algebraically closed), natural for morphisms (`etaleFundamentalGroupEquivStacks_map`), with

@@ -312,6 +312,14 @@ restrictions noted; details in [`formalization.md`](formalization.md).
 
 - [x] SGA 3 English — Group schemes (three tomes): foreword, introduction and Exposés I–XXVI, translated from the Gille–Polo recomposition; individual PDFs and a combined volume build with `make tex`. Indexes not included; not yet independently reviewed. See [`translation/SGA3/README.md`](../translation/SGA3/README.md).
 - [x] SGA 4 English — Theory of topoi and étale cohomology of schemes: Exposés I–XIX and Vbis, translated from F. Orgogozo's TeX recomposition (commit `71766d9`) and checked against the French by a second reader; individual PDFs and a combined volume build with `make tex` (LuaLaTeX). See [`translation/SGA4/README.md`](../translation/SGA4/README.md).
+- [ ] SGA 4 Lean (barrels `SGA.SGA4.Expose*`, plan in `notes/topics/sga4-plan.md`):
+  - [ ] **VII** 3.3, 4.1 (ii), 4.3, 5.7, 5.8
+  - [ ] **VIII** 1.1, 1.2, 2.2–2.4, 4.7, 4.8, 5.2, 5.5, 5.6, 6.3
+  - [ ] **X** 4.3 over a separably closed field
+  - [ ] **XII** proper base change: 5.1 (i), (iii), 5.2 (iii), 5.3 bis (`ℓ`-part), 5.4 (iii) for
+    dim `≤ 1`
+  - [ ] **XIV** 3.1, 3.2 (Artin vanishing)
+  - [ ] I–VI, IX, XI, XIII, XV–XIX not started
 - [ ] SGA 4½ — Étale cohomology (Deligne)
 - [ ] SGA 5 — ℓ-adic cohomology and L-functions
 - [ ] SGA 6 — Intersection theory and the Riemann–Roch theorem

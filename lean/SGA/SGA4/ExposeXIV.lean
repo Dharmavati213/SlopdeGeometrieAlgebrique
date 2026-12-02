@@ -1,0 +1,19 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeXIV.AffineLefschetz
+
+/-!
+# SGA 4, Exposé XIV: the affine Lefschetz theorem
+
+* `AffineLefschetz`: XIV 3.1 (`R^q f_*` of an affine morphism over a field) and XIV 3.2 (Artin
+  vanishing, `cd X ≤ dim X` for `X` affine of finite type over a separably closed field), also over
+  an arbitrary field (Stacks 0F0V, 0F0X).
+
+Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
+dictionaries in `SGA.Foundations.Etale` (`AbelianSheaves`, `BoundedSite`, `CoefficientUniverse`,
+`CohomologicalDimension`, `CompactSupport`); see `notes/topics/sga4-plan.md` and the SGA 4
+section of `lean/SGA/SGA1/CONVENTIONS.md`.
+-/

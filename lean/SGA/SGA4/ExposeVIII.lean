@@ -1,0 +1,28 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeVIII.TopologicalInvariance
+import SGA.SGA4.ExposeVIII.GaloisCohomology
+import SGA.SGA4.ExposeVIII.StrictlyLocal
+import SGA.SGA4.ExposeVIII.StrictLocalization
+import SGA.SGA4.ExposeVIII.FiniteMorphisms
+import SGA.SGA4.ExposeVIII.ClosedImmersions
+
+/-!
+# SGA 4, Exposé VIII: the étale cohomology of fields, strictly local schemes, finite morphisms
+
+* `TopologicalInvariance`: VIII 1.1, 1.2 (integral radicial surjective morphisms);
+* `GaloisCohomology`: VIII 2.2, 2.3 (per degree), 2.4 (étale cohomology of a field is Galois
+  cohomology);
+* `StrictlyLocal`, `StrictLocalization`: VIII 4.7, 4.8 (stalks as sections over strict
+  localizations), 5.2 in SGA's form;
+* `FiniteMorphisms`: VIII 5.5, 5.6 (finite direct images are exact; stalks);
+* `ClosedImmersions`: VIII 6.3 (sheaves supported on a closed subscheme).
+
+Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
+dictionaries in `SGA.Foundations.Etale` (`AbelianSheaves`, `BoundedSite`, `CoefficientUniverse`,
+`CohomologicalDimension`, `CompactSupport`); see `notes/topics/sga4-plan.md` and the SGA 4
+section of `lean/SGA/SGA1/CONVENTIONS.md`.
+-/

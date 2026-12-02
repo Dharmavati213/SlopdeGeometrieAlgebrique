@@ -1472,9 +1472,39 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
   fibre of dimension `≥ 1` (`≥ 2` over the maximal points of `S`), then every finite étale
   covering of `U` extends to `X`. Coverings of every degree, not only of degree prime to `p`.
 
+## SGA 4 — Étale cohomology (first exposés)
+
+Barrels `SGA.SGA4.Expose{VII,VIII,X,XII,XIV}`, on SGA 1's conventions (section "SGA 2 VIII–XIV and
+SGA 4" of `lean/SGA/SGA1/CONVENTIONS.md`). Built on mathlib's small étale site with the Stacks
+library's abelian layer (sheaves in `AddCommGrpCat.{u + 1}`, `Sheaf.H`, `DerivedCategory.Plus`),
+through the dictionaries in `SGA.Foundations.Etale`: `AbelianSheaves` (direct and inverse image,
+`R^q f_*`, `H^q = R^qΓ`, stalks), `CoefficientUniverse` (`R^q f_*` commutes with
+`Ab.{u} → Ab.{u+1}`), `BoundedSite` (cohomology and stalks agree with the Stacks library's bounded
+site), `CohomologicalDimension` (`cd_ℓ`), `CompactSupport` (`Rf_!`, Stacks 0F7I). Plan and Stacks
+matches: `notes/topics/sga4-plan.md`.
+
+**Proved:**
+
+- VII 3.3 (cohomology of qcqs schemes commutes with filtered colimits), 4.1 (ii), 4.3, 5.7, 5.8
+  (`ExposeVII/Cohomology.lean`).
+- VIII 1.1, 1.2 (topological invariance), 2.2–2.4 (cohomology of a field is Galois cohomology; 2.3
+  per degree), 4.7, 4.8, 5.2 in SGA's form (stalks and strict localizations), 5.5, 5.6 (finite
+  morphisms), 6.3 (closed immersions) (`ExposeVIII/`).
+- X 4.3 over a separably closed field, for `X` separated (`ExposeX/CohomologicalDimension.lean`).
+- XII 5.1 (i), 5.1 (iii) in derived form and per degree, 5.2 (iii), the `ℓ`-part of 5.3 bis, 5.4
+  (iii) for fibres of dimension `≤ 1` (`ExposeXII/ProperBaseChange.lean`; proper base change,
+  Stacks 095T, 095U).
+- XIV 3.1 and 3.2 (Artin vanishing, also as `cd_ℓ X ≤ dim X`, and over an arbitrary field)
+  (`ExposeXIV/AffineLefschetz.lean`; Stacks 0F0V, 0F0X).
+
+**Not yet done:** the comparison of the repo's strict localization with the Stacks library's
+strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
+constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
+`φ^q` identified with the derived one; Exposés I–VI, IX, XI, XIII, XV–XIX.
+
 ## Axiom verification
 
-Two scripts in `lean/`, run from that directory, collect the axioms each audited declaration depends on,
+Three scripts in `lean/`, run from that directory, collect the axioms each audited declaration depends on,
 transitively, and fail on any axiom other than `propext`, `Classical.choice` and `Quot.sound` (so on
 `sorryAx`, added mathematical axioms and native evaluation) or if they find no declarations. They check
 axioms, not coverage of SGA.
@@ -1483,3 +1513,5 @@ axioms, not coverage of SGA.
   `SGA.Foundations`, selected by module because the foundation files use mathlib namespaces.
 - `lake env lean CheckSGA2Axioms.lean`: every declaration named in the `SGA.SGA2` namespace, including
   private ones, selected by name.
+- `lake env lean CheckSGA4Axioms.lean`: every declaration defined in a module under `SGA.SGA4` or
+  named in the `SGA.SGA4` namespace.

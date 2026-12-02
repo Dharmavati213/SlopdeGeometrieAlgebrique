@@ -15,8 +15,8 @@ lake build
 dependencies, are compiled locally by `lake build`, which takes hours the first time.
 
 The root modules are `SGA.SGA1.ExposeI` … `SGA.SGA1.ExposeXIII` (no Exposé VII),
-`SGA.Foundations` (prerequisites of SGA 1 that mathlib lacks), and `SGA.SGA2.ExposeI` …
-`SGA.SGA2.ExposeVII`, all imported by [`SGA.lean`](SGA.lean). Each is a barrel: it imports the
+`SGA.Foundations` (prerequisites that mathlib lacks), `SGA.SGA2.ExposeI` … `SGA.SGA2.ExposeXI`,
+and `SGA.SGA4.ExposeVII` … `SGA.SGA4.ExposeXIV`, all imported by [`SGA.lean`](SGA.lean). Each is a barrel: it imports the
 files of its directory, and its module docstring lists them and what they prove. What is proved,
 exposé by exposé and with declaration names, is in
 [`../docs/formalization.md`](../docs/formalization.md).
@@ -75,3 +75,5 @@ SGA 1 conventions and have their own naming and their own sheaf-cohomology infra
 
 `lake env lean CheckSGA2Axioms.lean` checks every imported `SGA.SGA2` declaration and its
 transitive dependencies, and allows only `propext`, `Classical.choice` and `Quot.sound`.
+
+`lake env lean CheckSGA4Axioms.lean` does the same for `SGA.SGA4`.

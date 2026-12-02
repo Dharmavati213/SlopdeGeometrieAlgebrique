@@ -74,3 +74,67 @@ once the prerequisite exists, prove it.
 
 - Module docstrings are short: what SGA says, what is formalized, what is
   missing. Put coverage tables in `docs/formalization.md`, not in Lean files.
+
+## SGA 2 VIII–XIV and SGA 4
+
+The rules above (statements, names, `Statement` props, proofs, missing
+prerequisites, documentation) apply unchanged to SGA 2 Exposés VIII–XIV and to
+SGA 4. Only the layout and the étale vocabulary are specific.
+
+### Layout
+
+- SGA 2: `SGA/SGA2/Expose<Roman>/`, namespace `SGA.SGA2.Expose<Roman>`, barrel
+  `SGA/SGA2/Expose<Roman>.lean`, audited by `CheckSGA2Axioms.lean`.
+- SGA 4: `SGA/SGA4/Expose<Roman>/` (Vbis is `ExposeVbis`), namespace
+  `SGA.SGA4.Expose<Roman>`, barrel `SGA/SGA4/Expose<Roman>.lean`, audited by
+  `CheckSGA4Axioms.lean`. Docstrings use SGA 4 numbers: `/-- VIII.5.6: … -/`.
+- SGA 4 files may import the Stacks Project library (`StacksFrontier.*`) and,
+  in as few files as possible, Weil. Foundations used by several exposés (or by
+  SGA 1/2 as well) go in `SGA/Foundations/`, not in an SGA 4 directory.
+
+### Étale cohomology (SGA 4 V–XIX, SGA 2 XIV)
+
+- **Site.** mathlib's small étale site `X.Etale` with `X.smallEtaleTopology`.
+  Stacks' bounded site `SmallEtale.topology B X hX` (constructible sheaves,
+  ℓ-adic sheaves, Weil) is reached only through the dictionaries in
+  `SGA/Foundations/Etale/` (`BoundedSite.lean`), never as the site of an SGA
+  statement (a big étale site `B` may appear as a parameter when a Stacks
+  construction such as a strict henselization or a Galois module needs one;
+  `BigEtaleSite.containing X` provides one).
+- **Abelian coefficients.** `Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}`
+  for `X : Scheme.{u}`; `AddCommGrpCat.{max (u + 1) v}` only where Stacks states
+  it. SGA's 𝒰-small abelian sheaves are the sheaves with values in
+  `AddCommGrpCat.{u}`, up to the universe lift `Scheme.etaleSheafAbULift`, which
+  preserves cohomology (Stacks' `AlgebraicGeometry.smallEtaleSheafHUliftAddEquiv`)
+  and higher direct images (`Scheme.etaleHigherDirectImageULiftIso`), see
+  `SGA/Foundations/Etale/CoefficientUniverse.lean`. So statements at
+  `AddCommGrpCat.{u + 1}` are faithful; the docstring need not repeat this. Do
+  not build a parallel `AddCommGrpCat.{u}` theory.
+- **Vocabulary** (`SGA/Foundations/Etale/AbelianSheaves.lean`, which has a
+  table SGA ↔ Lean): cohomology is `Sheaf.H.{u + 1} F q`; direct and inverse
+  image are `Scheme.etalePushforwardAb f` / `Scheme.etalePullbackAb f` (Stacks'
+  `etaleAbelianDirectImage` / `etaleAbelianInverseImage` at `AddCommGrpCat.{u + 1}`);
+  `R^q f_*` is `Scheme.etaleHigherDirectImage f q`; stalks are
+  `Scheme.etaleStalkAb ξ` for `ξ : GeometricPoint X` (Stacks' geometric points
+  have algebraically closed residue fields, like the repository's); derived
+  functors on `D(X_ét)` are Stacks' `etaleAbelianDerivedDirectImage` etc., with
+  `HasDerivedCategory.standard` as a *local* instance; Λ-coefficients are
+  `Stacks.EtaleCohomology.EtaleModules Λ X`. Torsion is
+  `Stacks.Torsion.torsionSheafProperty`.
+- **Universe pins.** Many Stacks declarations are indexed by
+  `AddCommGrpCat.{max (u + 1) v}`; pin them (`….{u, 0}`) and write
+  `Sheaf.H.{u + 1}`, `Sheaf.functorH.{u + 1, u + 1}`: instance search fails with
+  "stuck at solving universe constraint `u + 1 =?= max (u + 1) ?v`" otherwise.
+  `AbelianSheaves.lean` registers high-priority `IsGrothendieckAbelian`/`HasExt`
+  instances for the two universes; import it first.
+- **Sheaves of sets, torsors, non-abelian H¹** stay in the repo's `Type u`
+  setting (`SGA/Foundations/Etale/*`), compared with Stacks' `Type (u + 1)`
+  through `Scheme.etaleSheafULift` and
+  `Scheme.isIso_etaleBaseChangeMap_app_iff_ulift`.
+- **Weil** results are stated for `Scheme.{0}`; say so in the docstring rather
+  than generalising.
+- A Stacks theorem that proves an SGA 4 item is recorded as a one-line theorem
+  or `alias` whose docstring gives the SGA number, the Stacks tag and the fit
+  (exact, more general, special case). Write Stacks names in full
+  (`Stacks.EtaleCohomology.…`); inside `namespace AlgebraicGeometry` an
+  unqualified name may resolve to a different Stacks declaration.

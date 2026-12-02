@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA4.ExposeX.CohomologicalDimension
+
+/-!
+# SGA 4, Exposé X: cohomological dimension of schemes
+
+* `CohomologicalDimension`: X 4.3 over a separably closed field, for `X` separated
+  (`cd_ℓ X ≤ 2 dim X`).
+
+Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
+dictionaries in `SGA.Foundations.Etale` (`AbelianSheaves`, `BoundedSite`, `CoefficientUniverse`,
+`CohomologicalDimension`, `CompactSupport`); see `notes/topics/sga4-plan.md` and the SGA 4
+section of `lean/SGA/SGA1/CONVENTIONS.md`.
+-/

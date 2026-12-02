@@ -145,6 +145,7 @@ import SGA.SGA1.ExposeXII.RiemannProjective
 import SGA.SGA1.ExposeXII.EtaleLocalIsomorphism
 import SGA.SGA1.ExposeXII.GAGAFiniteEtale
 import SGA.SGA1.ExposeXII.AnalyticFaithful
+import SGA.SGA1.ExposeXII.FiniteAnalyticHomExt
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

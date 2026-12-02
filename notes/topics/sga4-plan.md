@@ -142,6 +142,16 @@ closes an open SGA 1 or SGA 2 item is pulled forward.
 | **5** | **Topos-theoretic completeness, L:** I §§7–8; II 4.3/5.5; III gaps; IV Giraud, sober reconstruction, subtopos lattice, recollement; V §6, `HR_p`, §8; VI coherent topoi, gluing, fibred topoi, 2-limits; Vbis general formalism. Do this only once a later exposé needs it. | ≈40–55k |
 | — | **Not recommended now (XL):** XI 4.3 (iii) and 4.4 for smooth non-proper X (they wait on SGA 1 XII 5.1); XVI 4.1 general and 5.1, XIX 1–5, 6.2/6.3 sharp (resolution of singularities or absolute purity); X 6 (class field theory); XVII 5.5 and 5.3.3; XVIII 1.2–1.6 Picard stacks (prefer the Kummer-class route Stacks uses over k̄); I §9; Vbis 5.2–5.3; XIII 1.2–1.6 (redundant given 0A48). | — |
 
+**Status (sga4-0, 2026-12-02).** Phase 0a done: conventions section in
+`lean/SGA/SGA1/CONVENTIONS.md`, draft `lean/CheckSGA4Axioms.lean`. Phase 0c: dictionaries (a)
+`Foundations/Etale/AbelianSheaves.lean`, (b) `CoefficientUniverse.lean` (H^q and R^q f_* commute
+with the lift; inverse image at `Ab.{u}` not done), (c) `BoundedSite.lean` (cohomology, stalks;
+constructibility not done), (d) only the observation that Stacks' `GeometricPoint` has an
+algebraically closed residue field like the repo's (strict localization comparison not done),
+(e) `CompactSupport.lean`, (f) `CohomologicalDimension.lean` (cd_ℓ for sheaves killed by `ℓ^k`).
+First phase-1 transfers in `lean/SGA/SGA4/Expose{VII,VIII,X,XII,XIV}/`; see log
+`2026-12-02-sga4-0-abelian-etale-layer.md`. Not yet wired into barrels at the time of writing.
+
 ## 1.4 Architecture: which étale-cohomology framework SGA 4 should use
 
 ### The frameworks on offer (measured 2026-12-02)
@@ -211,7 +221,8 @@ closes an open SGA 1 or SGA 2 item is pulled forward.
    - (b) `CoefficientUniverse`: `Ab.{u}` ↔ `Ab.{u+1}`, sets `Type u` ↔ `Type (u+1)` (existing), sets → abelian;
    - (c) `BoundedSite`: [B] ↔ [M] for constructibility, stalks and cohomology;
    - (d) `GeometricPoints`: the repo's Ω algebraically closed points vs Stacks `GeometricPoint`
-     (separably closed); the repo's `strictLocalization` vs Stacks' `strictHenselization B …`;
+     (also algebraically closed: `AlgebraicGeometry.GeometricPoint` has `IsAlgClosed residueField`,
+     checked by sga4-0 on 2026-12-02, so the two agree on the nose: `⟨Ω, s⟩`); the repo's `strictLocalization` vs Stacks' `strictHenselization B …`;
    - (e) `CompactSupport`: `Rf_!` and `Rf^!` independent of the compactification (choose by
      `Classical.choice`, transport by `derivedLowerShriekCompactificationIso`);
    - (f) `CohomologicalDimension`: `cd_ℓ` with `cd_ℓ ≤ d ↔ IsTorsionVanishingBound X ℓ d`.
