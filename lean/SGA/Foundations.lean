@@ -586,8 +586,10 @@ import SGA.Foundations.Cohomology.ExtChase
 import SGA.Foundations.Cohomology.FormalAlgebraization
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.LocalCohomologySheaf
+import SGA.Foundations.Cohomology.ModulesRightDerived
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
 import SGA.Foundations.Cohomology.RestrictOpen
+import SGA.Foundations.Cohomology.TruncatedLeray
 import SGA.Foundations.Cohomology.TwistClosedImmersion
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral

@@ -12,6 +12,7 @@ import SGA.SGA2.ExposeXII.FundamentalGroup
 import SGA.SGA2.ExposeXII.NormalFlatness
 import SGA.SGA2.ExposeXII.Finiteness
 import SGA.SGA2.ExposeXII.Picard
+import SGA.SGA2.ExposeXII.ProperCoherence
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes
@@ -33,7 +34,7 @@ regular is never needed.
   clause) and XII.4.9 a) over a field (Stacks 0BPD);
 * `NormalFlatness`: XII.4.6 a), connectedness of the punctured spectrum, with depth `≥ 2` assumed
   for `U`; XII.4.5, XII.4.7, XII.4.8 stated;
-* `Finiteness`: XII.5.1 stated;
+* `Finiteness`, `ProperCoherence`: XII.5.1 (`properCoherenceStatement`);
 * `Picard`: XII.3.6 stated; its last clause from XI.3.12 (stated) and XII.3.4.
 
 See `docs/formalization.md`.

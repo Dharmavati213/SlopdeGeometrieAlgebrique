@@ -91,7 +91,8 @@ IX.1.1–1.4 and IX.2.1 (principal, `t` regular) as statements, IX.1.3 derived f
 `Z`, X.3.9 in full (`purityHypersurfaceStatement`, on sga2-x2's X.2.1). Open: X.3.3 "⇒" and the
 full faithfulness half of "⇐" without depth (both need `Et(Spec 𝒪_{X,z}) = colim Et(V)`);
 IX.1.1 φ side (refactor `Foundations/Cohomology/ArtinRees.lean` to assume Rees-finiteness instead
-of properness); IX.1.4 in degrees `> 0` (0EKM is in a Čech model).
+of properness); IX.1.4 in degrees `> 0` (0EKM is in a Čech model). Since then: IX.1.1–1.3 and
+X.3.3 for noetherian `X` (sga2-ix2), IX.1.4 for `φ'`, VIII.3.1 and XII.5.1 (sga2-coh) are proved.
 
 **Progress (sga2-xii, 2026-12-02).** XII and XIII started in `lean/SGA/SGA2/ExposeXII/`,
 `ExposeXIII/` (log `2026-12-02-sga2-xii-projective-lefschetz.md`): over a field, XII.3.5 in full

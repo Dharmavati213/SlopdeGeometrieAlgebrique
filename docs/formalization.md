@@ -1370,15 +1370,16 @@ Barrel `SGA.SGA2.ExposeVIII`, on the same footing as Exposés X and XI.
   (`forall_lt_depth_add_codimInClosure_iff`); `lt_depth_add_codimInClosure_of_le_depth` turns SGA's
   depth hypotheses into the Stacks library's.
 - VIII.2.5 (`exists_ringKrullDim_pointClosureStalk_eq_one`, Stacks 02IM).
-- The half a) ⇒ c) of VIII.2.2; VIII.3.1 in degree 0 (`isCoherent_pushforward_comp_of_le_depth`).
+- VIII.3.1 (`properFinitenessStatement`, `ExposeVIII/ProperFiniteness.lean`), by the truncated Leray
+  argument `isCoherent_rightDerived_comp_of_isProper` (`Foundations/Cohomology/TruncatedLeray.lean`).
+- The half a) ⇒ c) of VIII.2.2.
 - Dictionaries in `SGA.Foundations`: locally immersible in a regular scheme
   (`Dimension/LocallyImmersibleRegular`), SGA's `c(x)` (`Dimension/CodimDepth`), `ℋⁱ_Z` of an
   `X.Modules` (`Cohomology/LocalCohomologySheaf`), and the agreement of the three notions of depth
   (`CommAlg/DepthStacks`).
 
-**Stated, not proved:** VIII.2.1, VIII.2.2, VIII.2.4, VIII.3.1, VIII.3.2. Missing: SGA 2 V's local
-duality for the single-degree forms, a truncated Leray argument for VIII.3.1, Cohen–Macaulay
-dimension theory for VIII.3.2.
+**Stated, not proved:** VIII.2.1, VIII.2.2, VIII.2.4, VIII.3.2. Missing: SGA 2 V's local duality
+for the single-degree forms, Cohen–Macaulay dimension theory for VIII.3.2.
 
 ## SGA 2, Exposé IX — Algebraization of formal coherent sheaves
 
@@ -1399,10 +1400,13 @@ and the Stacks library's in `ExposeIX/RegularQuotient.lean`.
   `Foundations/Cohomology/ArtinReesFinite.lean`, which replace properness by the finiteness of the
   Rees module.
 
-**Stated, not proved:** IX.1.4, and IX.2.1 in the principal, `t`-regular case. Missing: for IX.1.4,
-the finiteness of `Hⁱ(U, M)` in the repo's `Scheme.Modules.H` (VIII.2.3 gives it for the Stacks
-library's cohomology, and the two are not yet compared); IX.2.2 for `T ⊄ V(t)` (identifying the two
-formal completions); the maps `ψ`, `ρ` of IX.1 (no cohomology of formal schemes).
+- IX.1.4 for the maps `φ'_i` (`complementComparisonStatement`, `ExposeIX/ComplementComparison.lean`),
+  through the comparison of `Scheme.Modules.H` with the right derived functors of global sections
+  (`Scheme.Modules.H.linearEquivRightDerived`, `Foundations/Cohomology/ModulesRightDerived.lean`).
+
+**Stated, not proved:** IX.2.1 in the principal, `t`-regular case. Missing: IX.2.2 for `T ⊄ V(t)`
+(identifying the two formal completions); the maps `ψ`, `ρ` of IX.1 (no cohomology of formal
+schemes).
 
 ## SGA 2, Exposé X — Lefschetz theorems for the fundamental group
 
@@ -1496,12 +1500,13 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.4.6 a), connectedness of the punctured spectrum
   (`isConnected_puncturedSpectrum_of_normallyFlat`), with depth `≥ 2` assumed for `U` (SGA gets it from XII.4.2, not formalized).
 - The last clause of XII.3.6 from XI.3.12 (stated) and XII.3.4, with depth `≥ 3` on `X₀`.
+- XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
+  argument as VIII.3.1.
 
 **Stated, not proved:** XII.1.3 ((i) ⇔ (iii)), XII.1.4 for all `n`, XII.2.4 in the non-respective
-case, XII.3.6, XII.4.5, XII.4.7, XII.4.8, XII.5.1. Missing: Cohen–Macaulayness and
+case, XII.3.6, XII.4.5, XII.4.7, XII.4.8. Missing: Cohen–Macaulayness and
 equidimensionality of `ℙʳ_k` in the Stacks API (for XII.1.1 through 0FVZ (4)); XII.3.1; the relative
-statements over a base `S`; XII.3.7; XII.4.9 b); a Leray argument for direct images of module
-sheaves (XII.5.1, as for VIII.3.1).
+statements over a base `S`; XII.3.7; XII.4.9 b).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
 

@@ -16,13 +16,11 @@ import StacksFrontier.RingTheory.CohenMacaulay.Defs
   `p < n`. SGA's proof: `R^q g_* F` is coherent for `q < n` (VIII.2.3, here
   `forall_isCoherent_rightDerived_of_le_depth_of_opens`), `R^p f_*` preserves coherence
   (EGA III 3.2.1, [Stacks, Tag 02O5]), and the Leray spectral sequence
-  `R^p f_* R^q g_* F ⇒ R^{p+q}(f ∘ g)_* F`. The last step needs a Leray spectral sequence for
-  `Scheme.Modules.pushforward` with a truncated weak-Serre abutment argument, which neither
-  Mathlib nor the Stacks Project in Lean provides in this form (Stacks' Leray spectral sequence,
-  `Stacks.Cohomology.Leray.exists_relativeLeraySpectralSequence_of_rightAcyclic`, is for ringed
-  topoi, and `CategoryTheory.SpectralSequence.AbutsTo.prop_of_prop_page_firstQuadrant` asks for
-  the whole page). The statement is `ProperFinitenessStatement`; the degree `0` case is proved
-  (`isCoherent_pushforward_comp_of_le_depth`).
+  `R^p f_* R^q g_* F ⇒ R^{p+q}(f ∘ g)_* F`. The statement is `ProperFinitenessStatement`, with
+  the degree `0` case proved here (`isCoherent_pushforward_comp_of_le_depth`); it is proved in
+  all degrees as `properFinitenessStatement` in `SGA.SGA2.ExposeVIII.ProperFiniteness`, the Leray
+  step being the truncated argument `AlgebraicGeometry.isCoherent_rightDerived_comp_of_isProper`
+  (`SGA.Foundations.Cohomology.TruncatedLeray`, truncation triangles in the derived category).
 * VIII.3.2 (Cohen–Macaulay case): recorded as `CohenMacaulayFinitenessStatement`. Through
   [Stacks, Tag 0BJY] it reduces to `depth F_x = dim F_x` and the dimension formula
   `codim({z}‾, {s}‾) = codim({z}‾, {x}‾) + codim({x}‾, {s}‾)` on the catenary scheme `X`.
@@ -34,7 +32,8 @@ open CategoryTheory Limits AlgebraicGeometry IsLocalRing TopologicalSpace
 
 namespace SGA.SGA2.ExposeVIII
 
-/-- SGA 2 VIII.3.1 (statement only): let `S` be locally noetherian, `f : X ⟶ S` proper, `X`
+/-- SGA 2 VIII.3.1 (proved as `properFinitenessStatement` in
+`SGA.SGA2.ExposeVIII.ProperFiniteness`): let `S` be locally noetherian, `f : X ⟶ S` proper, `X`
 locally immersible in a regular scheme, `U ⊆ X` open with inclusion `g`, `n ≥ 0` and `F` a
 coherent `𝒪_U`-module with `depth F_x ≥ n` at every `x ∈ U` with
 `codim({x}‾ ∩ (X ∖ U), {x}‾) = 1`. Then `R^p (f ∘ g)_* F` is coherent for every `p < n`. -/
