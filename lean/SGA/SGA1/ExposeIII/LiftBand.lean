@@ -33,11 +33,10 @@ group `Hom(Ω_{Xₙ/Sₙ}, f^*𝒞_{Sₙ/Sₙ₊₁})` which depends only on `X�
 * `existsUnique_liftAut_comp`: III.6.2 on global sections, with SGA's group: the morphisms of
   lifts `X'₁ ⟶ X'₂` are the `liftAut α ≫ e` for a given isomorphism `e`.
 
-These are the band axioms that the Čech computation of III.6.3 (`CechObstruction.lean`) uses,
-except the compatibility of `liftAut` with restriction to open subschemes (SGA's III.6.1 is a
-statement about sheaves), which is not formalized: it needs the identification of
-`Ω_{V/S}` and of `(f|_V)^*𝒞_{S/S'}` with the restrictions of `Ω_{X/S}` and `f^*𝒞_{S/S'}` to an
-open `V`, and the naturality of Stacks' `conormalSection` and `conormalIso` under restriction.
+These are the band axioms that the Čech computation of III.6.3 (`CechObstruction.lean`) uses;
+the compatibility of `liftAut` with restriction to open subschemes (SGA's III.6.1 as a statement
+about sheaves) is `liftAut_comp_of_isOpenImmersion` in `LiftBandRestrict.lean`, and the
+identification of the band with the sheaf `ℋom(Ω, f^*𝒞)` is in `LiftBandSheafHom.lean`.
 
 The key input is that a morphism of lifts is compatible with the identifications of the ideals
 with `f^*𝒞_{S/S'}` (Stacks' `FlatDeformation.kernel_comm_of_canonical`): both are determined on

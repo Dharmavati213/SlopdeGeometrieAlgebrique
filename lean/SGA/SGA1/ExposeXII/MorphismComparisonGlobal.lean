@@ -18,7 +18,10 @@ Let `f : X → Y` be a morphism of separated `ℂ`-schemes locally of finite typ
   "`f^an` unramified at `x`" meaning `𝔪_{f^an(x)} 𝒪_{X^an,x} = 𝔪_{X^an,x}` (SGA's "net"; the
   residue fields of `X^an` are `ℂ`). Since `f` is locally of finite type, formally unramified is
   unramified;
-* XII.3.1 (iii): `AnalyticGluing.etale_iff_forall_analyticMap`.
+* XII.3.1 (iii): `AnalyticGluing.etale_iff_forall_analyticMap` ("`f^an` étale" read as flat and
+  unramified at every point); in SGA's form, with "`f^an` étale" a local isomorphism of analytic
+  spaces: `AnalyticGluing.etale_iff_isLocalIsomorphism_analyticMap`
+  (`EtaleLocalIsomorphism.lean`).
 
 The proof is SGA's: `f^an` is flat (resp. unramified) at `x` iff `f` is at the closed point
 `φ(x)` (comparison of local rings, `MorphismComparison.lean`), the corresponding loci of `f` are
@@ -86,8 +89,9 @@ iff `f^an` is flat and unramified at every point.
 
 "`f^an` étale" is taken here to mean "flat and unramified at every point", which is how SGA proves
 (iii) ("(i), (ii), hence also (iii)"). XII.3.1 (xi) and XII.4.6 use étale analytic morphisms as
-local isomorphisms; the equivalence of the two notions (an inverse function theorem for singular
-local models) is not proved. -/
+local isomorphisms; for `f^an` the two notions agree
+(`AnalyticGluing.etale_iff_isLocalIsomorphism_analyticMap`, `EtaleLocalIsomorphism.lean`, an
+inverse function theorem through Hensel's lemma). -/
 theorem etale_iff_forall_analyticMap :
     Etale f ↔ ∀ x, ((analyticMap f).stalkMap x).hom.Flat ∧
       (maximalIdeal _).map ((analyticMap f).stalkMap x).hom = maximalIdeal _ := by

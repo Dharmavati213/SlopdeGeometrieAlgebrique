@@ -65,6 +65,16 @@ X.2.3 (i), X.2.4, X.2.5, X.2.6 (first half, injectivity), X.3.4, X.3.8, X.3.10 (
 0EY7) proved; X.2.1, X.2.2, X.3.3, X.3.5, X.3.6, X.3.9 stated with the Stacks-provable halves. The
 `Lef ⇒` Stacks colimit bridge is `Lef.finiteLocallyFreeComplete`.
 
+**Progress (sga2-viii, 2026-12-02).** VIII in `lean/SGA/SGA2/ExposeVIII/` (log
+`2026-12-02-sga2-viii-finiteness-theorem.md`): VIII.2.3 (all four conditions) and VIII.2.5
+proved; 2.1, 2.2, 2.4, 3.1, 3.2 stated (3.1 degree 0 proved). Dictionaries done: locally
+immersible in regular ⇒ 0BJY hypotheses (`Foundations/Dimension/LocallyImmersibleRegular.lean`),
+`ℋⁱ_Z` of `X.Modules` with 0A45 (`Foundations/Cohomology/LocalCohomologySheaf.lean`), `c(x)` and
+scheme-level 0FCC (`Foundations/Dimension/CodimDepth.lean`), `Ideal.depth` = Stacks
+`Module.depth` (`Foundations/CommAlg/DepthStacks.lean`). (ii) ⇒ (i) of VIII.2.3 needs no
+regularity (0FCC + chain argument): use `lt_depth_add_codimInClosure_of_le_depth(_of_opens)` to
+turn SGA's "depth ≥ n where c = 1" hypotheses (X, XI, XII) into Stacks' `depth + dim > n`.
+
 ## Recommended order of attack
 
 Effort in lines; S/M/L as above. Phases 0–2 are prerequisites or cheap transfers; each later phase

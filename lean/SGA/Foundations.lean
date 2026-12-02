@@ -155,6 +155,7 @@ import SGA.Foundations.Cohomology.ZariskiConnectedness
 import SGA.Foundations.CommAlg.AuslanderBuchsbaum
 import SGA.Foundations.CommAlg.BasicOpenHartogs
 import SGA.Foundations.CommAlg.Depth
+import SGA.Foundations.CommAlg.DepthStacks
 import SGA.Foundations.CommAlg.Discriminant
 import SGA.Foundations.CommAlg.Factorial
 import SGA.Foundations.CommAlg.FlatDepth
@@ -192,6 +193,7 @@ import SGA.Foundations.Differentials.Smooth
 import SGA.Foundations.Differentials.Tangent
 import SGA.Foundations.Differentials.Tilde
 import SGA.Foundations.Differentials.Unramified
+import SGA.Foundations.Dimension.CodimDepth
 import SGA.Foundations.Dimension.Equidimensional
 import SGA.Foundations.Dimension.FiberDimension
 import SGA.Foundations.Dimension.FiniteType
@@ -200,6 +202,7 @@ import SGA.Foundations.Dimension.FlatLocal
 import SGA.Foundations.Dimension.FlatScheme
 import SGA.Foundations.Dimension.Integral
 import SGA.Foundations.Dimension.LocalDimension
+import SGA.Foundations.Dimension.LocallyImmersibleRegular
 import SGA.Foundations.Dimension.PointClosure
 import SGA.Foundations.Dimension.QuasiFinite
 import SGA.Foundations.Dimension.Scheme
@@ -480,8 +483,10 @@ import SGA.Foundations.Analytic.HolomorphicFrechetCoeff
 import SGA.Foundations.Analytic.HolomorphicFrechetMontel
 import SGA.Foundations.Analytic.LaurentEval
 import SGA.Foundations.Analytic.LocalHomeomorphSpace
+import SGA.Foundations.Analytic.LocalIsomorphism
 import SGA.Foundations.Analytic.LocalModelEmbedding
 import SGA.Foundations.Analytic.LocalModelPushforward
+import SGA.Foundations.Analytic.LocalModelSections
 import SGA.Foundations.Analytic.ModulesBaseChange
 import SGA.Foundations.Analytic.ModulesBaseChangeCohomology
 import SGA.Foundations.Analytic.ModulesBaseChangeStalk
@@ -555,6 +560,7 @@ import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
 import SGA.Foundations.Cohomology.FormalAlgebraization
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
+import SGA.Foundations.Cohomology.LocalCohomologySheaf
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
 import SGA.Foundations.Cohomology.RestrictOpen
 import SGA.Foundations.Cohomology.TwistClosedImmersion
@@ -577,6 +583,7 @@ import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
 import SGA.Foundations.CommAlg.QuasiSection
+import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
 import SGA.Foundations.Formal.AmpleLift

@@ -35,8 +35,9 @@ We formalize the affine content:
   `Thickening.lean`).
 
 The existence of a global lift of an arbitrary smooth affine algebra (III.6.8) is stated as
-`SmoothLiftAffineStatement` and proved in `SmoothLift.lean`; the cohomological statements
-III.6.3, III.6.7, III.6.9, III.6.10 and §7 need the tangent sheaf and coherent cohomology.
+`SmoothLiftAffineStatement` and proved in `SmoothLift.lean`; the cohomological statements are in
+`SmoothLiftExistence.lean`, `LiftBandSheafHom.lean`, `SmoothFormalLift.lean` (III.6.7, III.6.10,
+III.7.3), `CohomologyFlatTensor.lean` (III.6.9) and `ProjectiveAlgebraization.lean` (III.7.2).
 -/
 
 universe u v w

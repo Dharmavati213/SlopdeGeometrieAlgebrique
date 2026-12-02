@@ -300,7 +300,8 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   X.2.2 and the rest stated (`docs/formalization.md`)
 - [ ] **XI** Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, 3.10, 3.11, 3.13, 3.16, 3.17 and the
   first assertion of XI.2.1 proved; the rest stated
-- [ ] **VIII, IX, XII–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
+- [ ] **VIII** the finiteness theorem VIII.2.3 and VIII.2.5 proved; VIII.2.1, 2.2, 2.4, 3.1, 3.2 stated
+- [ ] **IX, XII–XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
 
 

@@ -150,7 +150,9 @@ def CoherentEquivalenceStatement : Prop :=
 
 /-- XII.4.5 (statement only): for proper `ℂ`-schemes `X` and `Y`, the map `f ↦ f^an` from
 `ℂ`-morphisms `X → Y` to `ℂ`-linear morphisms of analytic spaces `X^an → Y^an` is bijective
-(`X ↦ X^an` is fully faithful on proper `ℂ`-schemes). Stated in universe `0`. -/
+(`X ↦ X^an` is fully faithful on proper `ℂ`-schemes). Stated in universe `0`. Injectivity is
+proved for all separated `X`, `Y` locally of finite type
+(`AnalyticGluing.injective_analyticMapCLinear`, `AnalyticFaithful.lean`); surjectivity is open. -/
 def AnalyticFullyFaithfulStatement : Prop :=
   ∀ (X Y : Scheme.{0}) [X.Over (Spec (.of ℂ))] [Y.Over (Spec (.of ℂ))]
     [IsProper (X ↘ Spec (.of ℂ))] [IsProper (Y ↘ Spec (.of ℂ))],
@@ -186,9 +188,14 @@ isomorphic) morphism `p : Y → X^an` is isomorphic over `X^an` to some `X'^an`.
 Conventions: a finite morphism of analytic spaces is a proper map with finite fibres
 (`AnalyticGeometry.IsFiniteMap`; Cartan, exp. 19 §5), an étale one is a local isomorphism
 (`AnalyticGeometry.IsLocalIsomorphism`), and `Y` is a `ℂ`-analytic space for the structure
-`Y → X^an → Spec ℂ` (`AnalyticGeometry.IsAnalyticSpaceOver`). An `X`-scheme `X'` is given with a
-`ℂ`-structure for which `X' → X` is a `ℂ`-morphism (any finite `X`-scheme is one, via
-`X' → X → Spec ℂ`), separated and locally of finite type over `ℂ` (automatic for finite `X'`);
+`Y → X^an → Spec ℂ` (`AnalyticGeometry.IsAnalyticSpaceOver`) which is Hausdorff, as analytic
+spaces are in SGA (`IsAnalyticSpaceOver` only asks for local models; without `T2Space Y` the
+statement fails: `ℙ¹(ℂ)` with a doubled point is proper and étale over `(ℙ¹)^an`). The étale
+case is proved for `X` H-projective (`finiteAnalyticEquivalenceAt_true_of_isHProjective`,
+`GAGAFiniteEtale.lean`); for every `X`, `g ↦ g^an` is injective on `X`-morphisms
+(`AnalyticGluing.injective_analyticMapOver`, `AnalyticFaithful.lean`). An `X`-scheme `X'` is
+given with a `ℂ`-structure for which `X' → X` is a `ℂ`-morphism (any finite `X`-scheme is one,
+via `X' → X → Spec ℂ`), separated and locally of finite type over `ℂ` (automatic for finite `X'`);
 these are hypotheses only because `X'^an` is defined here for such schemes. Stated in
 universe `0`. -/
 def FiniteAnalyticEquivalenceStatement : Prop :=
@@ -206,7 +213,7 @@ def FiniteAnalyticEquivalenceStatement : Prop :=
       (f' : X' ⟶ X) [f'.IsOver (Spec (.of ℂ))] (f'' : X'' ⟶ X) [f''.IsOver (Spec (.of ℂ))],
       P f' → P f'' → Function.Bijective (analyticMapOver f' f'')) ∧
     ∀ (Y : LocallyRingedSpace.{0}) (p : Y ⟶ analyticSpace X),
-      IsAnalyticSpaceOver ℂ Y (p ≫ structureMorphism X) → Q p →
+      IsAnalyticSpaceOver ℂ Y (p ≫ structureMorphism X) → T2Space Y → Q p →
         ∃ (X' : Scheme.{0}) (_ : X'.Over (Spec (.of ℂ)))
           (_ : LocallyOfFiniteType (X' ↘ Spec (.of ℂ))) (_ : IsSeparated (X' ↘ Spec (.of ℂ)))
           (f' : X' ⟶ X) (_ : f'.IsOver (Spec (.of ℂ))) (e : Y ≅ analyticSpace X'),

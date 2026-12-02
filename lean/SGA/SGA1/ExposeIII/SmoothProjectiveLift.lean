@@ -17,9 +17,11 @@ smooth `k`-scheme with `H²(X₀, 𝔤_{X₀/k}) = H²(X₀, 𝒪_{X₀}) = 0`. 
 projective `A`-scheme `X` reducing to `X₀`. SGA combines III.6.10 (the formal smooth lift, from
 `H²(X₀, 𝔤) = 0`) with III.7.2 (its algebraization, from `H²(X₀, 𝒪) = 0`).
 
-The obstruction theory of III.6.3 is only formalized for a union of two affine opens with affine
-intersection (`TwoChartLift.lean`), so III.7.3 is proved here for such `X₀`
-(`exists_smooth_isProjectiveMorphism_lift`): the formal lift is
+This file proves III.7.3 for `X₀` a union of two affine opens with affine intersection
+(`TwoChartLift.lean`), where the obstructions vanish with no cohomological hypothesis; the general
+case, with SGA's hypothesis `H²(X₀, 𝔤) = 0`, is
+`exists_smooth_isProjectiveMorphism_lift_of_subsingleton_H_relativeTangentModule`
+(`SmoothFormalLift.lean`). Here (`exists_smooth_isProjectiveMorphism_lift`) the formal lift is
 `exists_smooth_tower_of_isUnionOfTwoAffines`, the algebraization is III.7.2
 (`exists_isProjectiveMorphism_algebraization`), it is flat over `A` because its truncations are
 (Stacks Project, Tag 0D4G), hence smooth because its closed fibre is

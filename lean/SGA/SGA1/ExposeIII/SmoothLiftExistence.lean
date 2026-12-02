@@ -39,8 +39,9 @@ the `Xⁱ` glue to a smooth lift of `X`. III.6.7: this is the case when `H²(X, 
 * `exists_smooth_lift_of_liftBandSheafHomStatement`: III.6.7 (existence) with the hypothesis
   `H²(X, 𝒢) = 0` on SGA's `𝒢`, assuming `LiftBandSheafHomStatement`.
 
-Not formalized: `LiftBandSheafHomStatement`, the natural identification of `liftBandPresheaf`
-with the sections of `liftBandModule` (III.6.1 as an isomorphism of sheaves).
+`LiftBandSheafHomStatement`, the natural identification of `liftBandPresheaf` with the sections of
+`liftBandModule` (III.6.1 as an isomorphism of sheaves), is proved in `LiftBandSheafHom.lean`
+(`liftBandSheafHomStatement`), which states III.6.7 without it.
 -/
 
 universe u
@@ -211,7 +212,8 @@ instance isQuasicoherent_liftBandModule [Smooth f] : (liftBandModule f t).IsQuas
     (SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree _
       (Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f))
 
-/-- III.6.1 as an isomorphism of sheaves (not formalized): the band `liftBandPresheaf`
+/-- III.6.1 as an isomorphism of sheaves (proved: `liftBandSheafHomStatement` in
+`LiftBandSheafHom.lean`): the band `liftBandPresheaf`
 (`V ↦ Hom(Ω_{V/S₀}, (V.ι ≫ f)^*𝒞_{S₀/S'})`, restriction `pullHom`) is isomorphic to the presheaf of
 sections of `ℋom(Ω_{X/S₀}, f^*𝒞_{S₀/S'})`. This is the identification of `Ω_{V/S₀}` and
 `(V.ι ≫ f)^*𝒞` with the restrictions of `Ω_{X/S₀}` and `f^*𝒞` to `V`, natural in `V`; it is a
@@ -227,8 +229,9 @@ and `X` a quasi-compact smooth `S₀`-scheme with affine diagonal (e.g. separate
 `H²(X, 𝒢) = 0` for `𝒢 = ℋom(Ω_{X/S₀}, f^*𝒞_{S₀/S'})`, then `X` lifts to a smooth `S'`-scheme.
 
 Differences from SGA: SGA writes `𝒢 = 𝔤_{X₀/S₀} ⊗ gr^{n+1}`; this proof uses the identification
-`LiftBandSheafHomStatement` of the band with the sections of `𝒢` as a hypothesis (it is not
-formalized); `X` is assumed quasi-compact (for Leray's theorem). -/
+`LiftBandSheafHomStatement` of the band with the sections of `𝒢` as a hypothesis (it is proved in
+`LiftBandSheafHom.lean`, see `exists_smooth_lift_of_subsingleton_H_liftBandModule`); `X` is assumed
+quasi-compact (for Leray's theorem). -/
 theorem exists_smooth_lift_of_liftBandSheafHomStatement (hband : LiftBandSheafHomStatement.{u})
     [IsLocallyNoetherian S'] [Smooth f] [CompactSpace X]
     [IsAffineHom (pullback.diagonal (terminal.from X))]

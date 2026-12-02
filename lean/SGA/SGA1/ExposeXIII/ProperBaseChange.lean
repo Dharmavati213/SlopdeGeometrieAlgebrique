@@ -51,7 +51,8 @@ namespace SGA.SGA1.ExposeXIII
 section DegreeOne
 
 /-- Proper base change in degree `≤ 1` for finite étale coverings over a henselian local base
-(statement only; SGA 4 XII 5.5, Stacks 0A48): for a proper morphism `f : X ⟶ Spec A`, `A` a
+(SGA 4 XII 5.5, Stacks 0A48; proved as `henselianEtaleCoveringsOfClosedFibreStatement` in
+`SGA.SGA1.ExposeXIII.ProperBaseChangeFiniteEtale`): for a proper morphism `f : X ⟶ Spec A`, `A` a
 henselian local ring, inverse image to the closed fibre `X₀ = X ×_A κ` is an equivalence between
 the étale coverings of `X` and those of `X₀`.
 
@@ -65,7 +66,7 @@ sheaves of groups) is not stated in sheaf form here: its local form needs the co
 inverse images of sheaves of groups along composites, which is not formalized. The full
 faithfulness half is proved for noetherian `A` in `SGA.SGA1.ExposeXIII.ProperBaseChangeHenselian`
 (`full_pullback_closedFibre_of_henselianLocalRing`, `faithful_pullback_closedFibre_of_isLocalRing`);
-essential surjectivity is open. -/
+the whole statement follows from the Stacks library's Tag 0A48. -/
 def HenselianEtaleCoveringsOfClosedFibreStatement : Prop :=
   ∀ (A : Type u) [CommRing A] [HenselianLocalRing A] (X : Scheme.{u})
     (f : X ⟶ Spec (.of A)) [IsProper f],

@@ -142,6 +142,9 @@ import SGA.SGA1.ExposeXII.GAGAValuesContinuous
 import SGA.SGA1.ExposeXII.GAGACoveringAlgebra
 import SGA.SGA1.ExposeXII.GAGACoveringStalk
 import SGA.SGA1.ExposeXII.RiemannProjective
+import SGA.SGA1.ExposeXII.EtaleLocalIsomorphism
+import SGA.SGA1.ExposeXII.GAGAFiniteEtale
+import SGA.SGA1.ExposeXII.AnalyticFaithful
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

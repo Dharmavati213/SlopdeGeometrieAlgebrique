@@ -123,19 +123,18 @@ the finiteness of the S₂-ification of a quotient of a regular local ring (EGA 
   (`existsUnique_iso_of_proper_of_flat`, `ExposeIII/ProperIsomorphismLift.lean`).
 - III.6.1 and III.6.2 for arbitrary schemes, on global sections (`autThickeningEquivHom`,
   `thickeningHomEquivHom`, `ExposeIII/AutomorphismsThickening.lean`), with the group `ℋom(g^*Ω, 𝒞)`.
-- III.6.7 and III.6.10, when `X₀` is the union of two affine opens; their uniqueness halves for
-  every `X₀`: two smooth lifts are isomorphic when `H¹ = 0`
-  (`exists_iso_of_isZero_sheafCohomologyOne`) and, over a noetherian local ring with `𝓘 = 𝔪`,
-  formal lifts are isomorphic (`exists_isoSeq_of_smooth_formal_lifts`;
-  `ExposeIII/SmoothLiftUniqueness.lean`). For the existence, SGA's Čech proof of III.6.3 is
-  built up to one lemma: the obstruction 2-cocycle of a band (`ExposeIII/CechObstruction.lean`),
-  the band of automorphisms of local lifts as a presheaf with its Čech band and gluing
-  (`ExposeIII/LiftBand*.lean`, `LiftCechBand.lean`, `LiftCechGluing.lean`, on Stacks'
-  `FlatDeformation`), III.6.8 over an affine open of `S'`, and III.6.3 existence for a finite
-  affine cover when the band's Čech complex is exact in degree 2 (`exists_smooth_lift_of_exactAt`,
-  `ExposeIII/SmoothLiftExistence.lean`). III.6.7 existence follows for `X₀` quasi-compact with
-  affine diagonal from `H²(X₀, ℋom(Ω, f^*𝒞)) = 0`, given `LiftBandSheafHomStatement` (the band
-  presheaf is the sheaf `ℋom(Ω, f^*𝒞)`; `exists_smooth_lift_of_liftBandSheafHomStatement`).
+- III.6.7, existence and uniqueness: for `X₀` quasi-compact with affine diagonal and `S'` locally
+  noetherian, a smooth lift exists when `H²(X₀, ℋom(Ω, f^*𝒞)) = 0`
+  (`exists_smooth_lift_of_subsingleton_H_liftBandModule`, `ExposeIII/LiftBandSheafHom.lean`), and
+  two lifts are isomorphic when `H¹ = 0` (`exists_iso_of_isZero_sheafCohomologyOne`), by SGA's Čech
+  proof (`ExposeIII/CechObstruction.lean`, `LiftBand*.lean`, `LiftCech*.lean`,
+  `SmoothLiftExistence.lean`; the band of local automorphisms is the sheaf `ℋom(Ω, f^*𝒞)`,
+  `liftBandSheafHomStatement`).
+- III.6.10, existence for `𝓘 = 𝔪` maximal and `X₀` quasi-compact with affine diagonal, from
+  `H²(X₀, 𝔤) = 0` (`exists_smooth_tower_of_subsingleton_H_relativeTangentModule`,
+  `ExposeIII/SmoothFormalLift.lean`, with `𝒢ₙ ≅ 𝔤 ⊗ grⁿ⁺¹`, `ExposeIII/LiftBandModuleAdic.lean`);
+  uniqueness over a noetherian local ring (`exists_isoSeq_of_smooth_formal_lifts`). Also, when
+  `X₀` is the union of two affine opens, by the older route (`TwoChartLift.lean`).
 - III.6.8.
 - III.6.9, for `S` affine, `f` quasi-compact and quasi-separated and `G` flat quasi-coherent
   (`nonempty_tensorSections_cohomology_iso`, `ExposeIII/CohomologyFlatTensor.lean`, Stacks 0GN5);
@@ -145,16 +144,18 @@ the finiteness of the S₂-ification of a quotient of a regular local ring (EGA 
   input, the case of III.7.1 for invertible sheaves flat over an affine base with
   `H²(X₀, 𝒪) = 0` (existence only), is `surjective_schemePullbackClass_of_flat`
   (`ExposeIII/PicardLifting.lean`).
-- III.7.3, when `X₀` is the union of two affine opens with affine intersection, in place of SGA's
-  `H²(X₀, 𝔤) = 0` (`exists_smooth_isProjectiveMorphism_lift`, `ExposeIII/SmoothProjectiveLift.lean`).
+- III.7.3 in SGA's form: for `A` complete noetherian local and `X₀` smooth and projective over its
+  residue field with `H²(X₀, 𝔤) = H²(X₀, 𝒪) = 0`, there is a smooth projective lift over `A`
+  (`exists_smooth_isProjectiveMorphism_lift_of_subsingleton_H_relativeTangentModule`,
+  `ExposeIII/SmoothFormalLift.lean`); earlier, for `X₀` a union of two affine opens
+  (`exists_smooth_isProjectiveMorphism_lift`).
 - III.7.4: `smoothProperCurveLiftStatement` proves `SmoothProperCurveLiftStatement`
   (`ExposeIII/CurveLiftCurve.lean`), through a finite flat map to `ℙ¹`
   (`smoothProperCurveFiniteFlatStatement`).
 
-**Not formalized:** III.5.6 for an ideal other than a maximal one; III.6.3 in general, hence
-III.6.7, III.6.10 and III.7.3 under SGA's hypothesis `H²(X₀, 𝔤) = 0` (the stack of deformations
-as a gerbe, Stacks 0CK0, or the cotangent complex, Stacks 08UZ); III.7.1 beyond invertible
-sheaves (non-abelian `GL_r` torsors).
+**Not formalized:** III.5.6 and III.6.10 for an ideal other than a maximal one; III.6.3 as
+stated, i.e. the obstruction class in `H²` and the torsor under `H¹` (existence and uniqueness are
+proved, as above); III.7.1 beyond invertible sheaves (non-abelian `GL_r` torsors).
 
 #### IV — Flat morphisms
 
@@ -480,8 +481,10 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 
 - XII.3.1 (i) (`flat_iff_forall_flat_stalkMap_analyticMap`).
 - XII.3.1 (ii) (`formallyUnramified_iff_forall_map_maximalIdeal_analyticMap`).
-- XII.3.1 (iii), with "`f^an` étale" read as flat and unramified at every point, not shown to be
-  a local isomorphism (`etale_iff_forall_analyticMap`).
+- XII.3.1 (iii) in SGA's form: `f` is étale iff `f^an` is a local isomorphism of analytic spaces
+  (`etale_iff_isLocalIsomorphism_analyticMap`, `ExposeXII/EtaleLocalIsomorphism.lean`, through
+  Hensel's lemma and the universal property of affine `X^an` on local models); also with "`f^an`
+  étale" read as flat and unramified at every point (`etale_iff_forall_analyticMap`).
 - XII.3.1 (iv), with "`f^an` smooth" read as flat with regular fibres
   (`smooth_iff_forall_analyticMap`).
 - XII.3.1 (v), (vi), on fibre local rings only: at each point `x` of `X^an`, the local ring
@@ -528,10 +531,17 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
     cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
 
+  - XII.4.6 for finite étale coverings, for `X` H-projective
+    (`finiteAnalyticEquivalenceAt_true_of_isHProjective`, `ExposeXII/GAGAFiniteEtale.lean`), and the
+    injectivity in XII.4.5 for every separated `X` locally of finite type (`eq_of_analyticMap_eq`,
+    `injective_analyticMapOver`, `ExposeXII/AnalyticFaithful.lean`). The repo's statement of
+    XII.4.6 now asks the analytic space to be Hausdorff, as SGA's analytic spaces are: without it,
+    `ℙ¹(ℂ)` with one point doubled is a counterexample.
+
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
   (`CartanSerreFinitenessStatement`; GAGA does not need it); XII.4.3 and XII.4.4 for `X` proper and not projective (Chow's lemma and the relative projective case over an analytic base);
-  XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as coherent
-  algebras).
+  XII.4.5 surjectivity (fibre products of analytic spaces) and XII.4.6 for ramified finite
+  morphisms (Grauert's finite direct images, an analytic Spec).
 - XII.5.1 (Riemann existence) is proved:
   - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
     (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,
@@ -1339,6 +1349,29 @@ Entry point: `lean/SGA/SGA2/ExposeVII.lean`.
 ### Open
 
 - VII.1.3 without local noetherianity; VII.1.1–VII.1.2, VII.1.4–VII.1.7 and VII.2.1–VII.2.3.
+
+## SGA 2, Exposé VIII — The finiteness theorem
+
+Barrel `SGA.SGA2.ExposeVIII`, on the same footing as Exposés X and XI.
+
+**Proved:**
+
+- VIII.2.3 (`finiteness_tfae`, `ExposeVIII/FinitenessTheorem.lean`), for `X` locally immersible
+  in a regular scheme: the four conditions (depth `+ c(x) > n`; depth `≥ n` where `c(x) = 1`;
+  `ℋⁱ_Y(F)` coherent for `i ≤ n`; `Rⁱj_*(F|_U)` coherent for `i < n`) are equivalent (Stacks 0BJY,
+  0FCC, 0A45). The first two are equivalent on every locally noetherian scheme
+  (`forall_lt_depth_add_codimInClosure_iff`); `lt_depth_add_codimInClosure_of_le_depth` turns SGA's
+  depth hypotheses into the Stacks library's.
+- VIII.2.5 (`exists_ringKrullDim_pointClosureStalk_eq_one`, Stacks 02IM).
+- The half a) ⇒ c) of VIII.2.2; VIII.3.1 in degree 0 (`isCoherent_pushforward_comp_of_le_depth`).
+- Dictionaries in `SGA.Foundations`: locally immersible in a regular scheme
+  (`Dimension/LocallyImmersibleRegular`), SGA's `c(x)` (`Dimension/CodimDepth`), `ℋⁱ_Z` of an
+  `X.Modules` (`Cohomology/LocalCohomologySheaf`), and the agreement of the three notions of depth
+  (`CommAlg/DepthStacks`).
+
+**Stated, not proved:** VIII.2.1, VIII.2.2, VIII.2.4, VIII.3.1, VIII.3.2. Missing: SGA 2 V's local
+duality for the single-degree forms, a truncated Leray argument for VIII.3.1, Cohen–Macaulay
+dimension theory for VIII.3.2.
 
 ## SGA 2, Exposé X — Lefschetz theorems for the fundamental group
 
