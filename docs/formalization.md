@@ -541,6 +541,12 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
     cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
 
+  - for every proper `X` over `ℂ`: XII.4.3 (`cohomologyComparisonStatement`,
+    `ExposeXII/GAGAProper.lean`, in universe 0; by induction on the support and an eigenvalue
+    argument, not by Chow's lemma as in SGA), full faithfulness in XII.4.4
+    (`bijective_analytification_map_of_isProper`) and in the finite case of XII.4.6
+    (`AnalyticGluing.bijective_analyticMapOver_of_isFinite_of_isProper`), and the finiteness of
+    `Hᵖ(X^an, F^an)` for `F` coherent (`AnalyticGluing.finite_H'_analytification`).
   - XII.4.6 for finite étale coverings, for `X` H-projective
     (`finiteAnalyticEquivalenceAt_true_of_isHProjective`, `ExposeXII/GAGAFiniteEtale.lean`), and the
     injectivity in XII.4.5 for every separated `X` locally of finite type (`eq_of_analyticMap_eq`,
@@ -562,9 +568,10 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     `Foundations/Analytic/FiniteMapGrauert.lean`).
 
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
-  (`CartanSerreFinitenessStatement`; GAGA does not need it); XII.4.3 and XII.4.4 for `X` proper and not projective (Chow's lemma and the relative projective case over an analytic base);
-  XII.4.5 surjectivity (fibre products of analytic spaces); XII.4.6 for `X` proper and not
-  projective; Grauert's theorem for modules other than the structure sheaf.
+  (`CartanSerreFinitenessStatement`; GAGA does not need it); essential
+  surjectivity in XII.4.4 and in the finite case of XII.4.6 for `X` proper and not projective;
+  XII.4.5 surjectivity (fibre products of analytic spaces); Grauert's theorem for modules other
+  than the structure sheaf.
 - XII.5.1 (Riemann existence) is proved:
   - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
     (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,

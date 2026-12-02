@@ -115,8 +115,9 @@ end AnalyticGluing
 
 open AnalyticGluing LocallyRingedSpace.Modules
 
-/-- XII.4.3 (statement only): for a proper `ℂ`-scheme `X` and a coherent `𝒪_X`-module `F`, the
-canonical map `Hᵖ(X, F) → Hᵖ(X^an, F^an)` is bijective for every `p`. The map is
+/-- XII.4.3 (proved as `cohomologyComparisonStatement` in `SGA.SGA1.ExposeXII.GAGAProper`): for a
+proper `ℂ`-scheme `X` and a coherent `𝒪_X`-module `F`, the canonical map
+`Hᵖ(X, F) → Hᵖ(X^an, F^an)` is bijective for every `p`. The map is
 `pullbackCohomologyMap φ F p` (apply the exact functor `φ⁻¹` to `Ext`, then `φ⁻¹F → φ^*F`); `Hᵖ`
 is the cohomology of the underlying abelian sheaf (`CategoryTheory.Sheaf.H`, isomorphic to the
 `Scheme.Modules.H` of `SGA.Foundations.Cohomology` by `CategoryTheory.Sheaf.H'.addEquivH`). Stated
@@ -127,7 +128,10 @@ def CohomologyComparisonStatement : Prop :=
     Function.Bijective (pullbackCohomologyMap (X := analyticSpace X)
       (Y := X.toLocallyRingedSpace) (toScheme X) F p)
 
-/-- XII.4.4 (statement only): for a proper `ℂ`-scheme `X`, `F ↦ F^an` is an equivalence between
+/-- XII.4.4 (statement only; the full faithfulness is `bijective_analytification_map_of_isProper` in
+`SGA.SGA1.ExposeXII.GAGAProper`, and the case of `X` H-projective
+`projectiveCoherentEquivalenceStatement`): for a proper `ℂ`-scheme `X`, `F ↦ F^an` is an
+equivalence between
 coherent `𝒪_X`-modules and coherent `𝒪_{X^an}`-modules: it sends coherent modules to coherent ones,
 it is fully faithful on coherent modules, and every coherent `𝒪_{X^an}`-module is isomorphic to
 some `F^an`. A coherent analytic sheaf is taken to be an `𝒪_{X^an}`-module of finite presentation

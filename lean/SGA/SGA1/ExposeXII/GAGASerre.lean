@@ -35,8 +35,8 @@ there), constructed in `SGA.SGA1.ExposeXII.GAGAProjectiveChart` (`projectiveSpac
 * `projectiveCohomologyComparison_of_chartData`, `bijective_analytification_map_of_chartData`:
   the same from the chart data, which is how they are proved.
 
-Not covered: XII.4.3 for proper non-projective `X` (needs Chow's lemma and the relative projective
-case over an analytic base), XII.4.5 and XII.4.6. The essential surjectivity in XII.4.4 for
+Not covered here: XII.4.3 for proper `X` (proved in `SGA.SGA1.ExposeXII.GAGAProper`), XII.4.5 and
+XII.4.6. The essential surjectivity in XII.4.4 for
 H-projective `X` is reduced to the Cartan–Serre finiteness theorem in degree one in
 `GAGASerreEssSurj` (`projectiveCoherentEquivalence_of_cartanSerreFinitenessOne`).
 -/

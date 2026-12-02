@@ -152,6 +152,13 @@ import SGA.SGA1.ExposeXII.GAGAFinite
 import SGA.SGA1.ExposeXII.GAGADirectImageAlgebra
 import SGA.SGA1.ExposeXII.GAGAFiniteEssSurj
 import SGA.SGA1.ExposeXII.GAGAFiniteEquivalence
+import SGA.SGA1.ExposeXII.GAGAProperBoxes
+import SGA.SGA1.ExposeXII.GAGAProperFiniteness
+import SGA.SGA1.ExposeXII.GAGAProperModules
+import SGA.SGA1.ExposeXII.GAGAProperPair
+import SGA.SGA1.ExposeXII.GAGAProperPairProperties
+import SGA.SGA1.ExposeXII.GAGAProper
+import SGA.SGA1.ExposeXII.GAGAProperFinite
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -282,8 +289,9 @@ XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
 `X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`); XII.4.4 in full for
 H-projective `X` (`projectiveCoherentEquivalenceStatement`, `GAGASerreEssSurj`), with the
 Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanSerreOne`). Still
-statements: XII.4.3, XII.4.4 and XII.4.6 for proper non-projective `X`, and XII.4.5. XII.4.6 for
-H-projective `X` is `finiteAnalyticEquivalenceAt_of_isHProjective` (`GAGAFiniteEquivalence`),
-from Grauert's
-finite mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`).
+statements: essential surjectivity in XII.4.4 and XII.4.6 for proper non-projective `X`, and
+XII.4.5. XII.4.3 for every proper `X` is `cohomologyComparisonStatement` (`GAGAProper`), with the
+full faithfulness in XII.4.4 and XII.4.6. XII.4.6 for H-projective `X` is
+`finiteAnalyticEquivalenceAt_of_isHProjective` (`GAGAFiniteEquivalence`), from Grauert's finite
+mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`).
 -/
