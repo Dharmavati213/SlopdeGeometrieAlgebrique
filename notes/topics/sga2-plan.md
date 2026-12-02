@@ -65,6 +65,12 @@ X.2.3 (i), X.2.4, X.2.5, X.2.6 (first half, injectivity), X.3.4, X.3.8, X.3.10 (
 0EY7) proved; X.2.1, X.2.2, X.3.3, X.3.5, X.3.6, X.3.9 stated with the Stacks-provable halves. The
 `Lef ⇒` Stacks colimit bridge is `Lef.finiteLocallyFreeComplete`.
 
+**Progress (sga2-x2, 2026-12-02).** X.2.1, X.2.2 and X.2.6 (second assertion) proved
+(`localLefschetzStatement`, `projectiveLefschetzStatement`, `profiniteLimitStatement`; files
+`ExposeX/{LocalLefschetz,PuncturedSpectrumDepth,ProjectiveLefschetz,ProfiniteLimit}.lean`, log
+`2026-12-02-sga2-x2-lefschetz-examples.md`). Route: SGA's depth hypotheses ⇒ Stacks' (0FCC chain
+argument, 0EFD); colimit form of `Lef` (0EK2 (3)) ⇒ per-`U` `Lef` by Hartogs (0E9I).
+
 **Progress (sga2-viii, 2026-12-02).** VIII in `lean/SGA/SGA2/ExposeVIII/` (log
 `2026-12-02-sga2-viii-finiteness-theorem.md`): VIII.2.3 (all four conditions) and VIII.2.5
 proved; 2.1, 2.2, 2.4, 3.1, 3.2 stated (3.1 degree 0 proved). Dictionaries done: locally

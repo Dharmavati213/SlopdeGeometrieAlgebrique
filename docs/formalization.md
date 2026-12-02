@@ -1393,11 +1393,15 @@ Barrel `SGA.SGA2.ExposeX`. This exposé follows the SGA 1 conventions and is bui
 - X.3.9 (i) with depth `≥ 3` in place of SGA's hypotheses; the effectivity half of X.3.9 (ii)
   under the Stacks hypotheses.
 
-**Stated, not proved:** X.2.1 (`LocalLefschetzStatement`), X.2.2
-(`ProjectiveLefschetzStatement`), the second half of X.2.6 (`ProfiniteLimitStatement`), X.3.3,
-X.3.5, X.3.6 and X.3.9 in SGA's form. Missing: the translation of SGA's depth hypotheses through
-VIII.2.3, the finite flat coverings `P_U` of X.2.3–X.2.4, and full faithfulness on non-affine
-opens.
+- X.2.1 (`localLefschetzStatement`, `ExposeX/LocalLefschetz.lean`) and X.2.2
+  (`projectiveLefschetzStatement`, `ExposeX/ProjectiveLefschetz.lean`): SGA's depth hypotheses give
+  the finiteness of `H¹_𝔪`, `H²_𝔪` that the Stacks library's algebraization needs (0EKV, 0BLV, 0EL2;
+  for `Leff` in X.2.2, 0EL7's algebraization rerun with the depth bound only at generizations of
+  points of `Y`, as in SGA); the condition for every open `U ⊇ Y` by Hartogs (0E9I).
+- X.2.6, second half (`profiniteLimitStatement`, `ExposeX/ProfiniteLimit.lean`).
+
+**Stated, not proved:** X.3.3, X.3.5, X.3.6 and X.3.9 in SGA's form. Missing: the finite flat
+coverings `P_U` of X.2.3–X.2.4, and full faithfulness on non-affine opens.
 
 ## SGA 2, Exposé XI — Lefschetz theorems for the Picard group
 

@@ -24,7 +24,8 @@ for every open `U ⊇ Y` and every locally free coherent `𝒪_U`-module `E`, th
 moreover every locally free coherent `𝒪_X̂`-module is isomorphic to `Ê` for some open `U ⊇ Y` and
 some locally free coherent `E` on `U`. This file defines both conditions (`Lef`, `Leff`) and
 proves the formal consequences X.2.3–X.2.6 that SGA draws from them, except the statements on
-finite flat coverings and the pro-finite limit of X.2.6 (`ProfiniteLimitStatement`).
+finite flat coverings and the surjectivity in the pro-finite limit of X.2.6
+(`ProfiniteLimitStatement`, proved in `SGA.SGA2.ExposeX.ProfiniteLimit`).
 
 ## Vocabulary
 
@@ -51,8 +52,9 @@ opens `U ⊇ Y` are `Stacks.FundamentalGroup.Neighborhood X Y`, with the closed 
   X.2.4 (connectedness of `Y`, `U`, `X`, and of étale coverings);
 * `Lef.surjective_map`, `Lef.surjective_map_subschemeι`: X.2.6, first assertion
   (`π₁(Y) → π₁(U)` surjective); `ProfiniteLimitStatement` is the second assertion
-  (`π₁(Y) ≅ lim_U π₁(U)` under `Leff`), of which the injectivity is proved
-  (`Leff.eq_one_of_forall_map_eq_one`) and the surjectivity is not;
+  (`π₁(Y) ≅ lim_U π₁(U)` under `Leff`), of which the injectivity is proved here
+  (`Leff.eq_one_of_forall_map_eq_one`) and the whole in `SGA.SGA2.ExposeX.ProfiniteLimit`
+  (`profiniteLimitStatement`);
 * `Lef.finiteLocallyFreeComplete`: `Lef` gives condition (3) of [Stacks, Tag 0EK2] (the
   colimit form over all `U`), hence `Lef.completionFullyFaithfulComplete`,
   `Lef.finiteEtaleColimitFullyFaithful` (X.2.5 in colimit form, [Stacks, Tag 0ELA]) and
@@ -299,9 +301,10 @@ theorem Lef.surjective_map_subschemeι (h : Lef X Y) [ConnectedSpace Y.subscheme
   have := h.full_pullback_subschemeι
   exact ⟨hX, surjective_map_of_full _ Ω y⟩
 
-/-- X.2.6, second assertion (statement only): if `Leff(X, Y)` and `Y` is connected, then for
-every geometric point `y` of `Y` the homomorphism `π₁(Y, y) → lim_U π₁(U, y)`, `U` running over
-the open neighbourhoods of `Y`, is an isomorphism. The limit is spelled out: the map is
+/-- X.2.6, second assertion (proved as `SGA.SGA2.ExposeX.profiniteLimitStatement`): if
+`Leff(X, Y)` and `Y` is connected, then for every geometric point `y` of `Y` the homomorphism
+`π₁(Y, y) → lim_U π₁(U, y)`, `U` running over the open neighbourhoods of `Y`, is an
+isomorphism. The limit is spelled out: the map is
 injective (an element of `π₁(Y, y)` with trivial image in every `π₁(U, y)` is trivial), and
 every family `(σ_U)` compatible with the maps `π₁(U', y) → π₁(U, y)` for `U' ⊆ U` comes from
 `π₁(Y, y)`. The compatibility is a heterogeneous equality because the two base points
@@ -516,7 +519,7 @@ theorem Leff.exists_pullback_iso (h : Leff X Y) (R : FEt Y.subscheme) :
 image in `π₁(U, y)` is trivial for every open neighbourhood `U` of `Y` is trivial: it acts
 trivially on the fibre of every étale covering of `Y`, since each comes from some `U`
 (`Leff.exists_pullback_iso`). The other half of `ProfiniteLimitStatement` (every compatible
-family comes from `π₁(Y, y)`) is not proved. -/
+family comes from `π₁(Y, y)`) is `SGA.SGA2.ExposeX.Leff.exists_map_eq`. -/
 theorem Leff.eq_one_of_forall_map_eq_one (h : Leff X Y) (Ω : Type u) [Field Ω]
     (y : Spec (.of Ω) ⟶ Y.subscheme) (σ : etaleFundamentalGroup Ω y)
     (hσ : ∀ U : Neighborhood X Y,

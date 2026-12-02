@@ -7,6 +7,10 @@ import SGA.SGA2.ExposeX.FormalCompletion
 import SGA.SGA2.ExposeX.LefschetzCondition
 import SGA.SGA2.ExposeX.Purity
 import SGA.SGA2.ExposeX.LefschetzTheorem
+import SGA.SGA2.ExposeX.PuncturedSpectrumDepth
+import SGA.SGA2.ExposeX.LocalLefschetz
+import SGA.SGA2.ExposeX.ProjectiveLefschetz
+import SGA.SGA2.ExposeX.ProfiniteLimit
 
 /-!
 # SGA 2, Exposé X: Lefschetz theorems for the fundamental group
@@ -23,9 +27,11 @@ noetherian).
   surjectivity of `π₁(Y) → π₁(X)` in X.2.6 (Stacks 0EKP, 0EL8, 0EK1);
 * `Purity`: pure pairs and pure local rings (X.3.1, X.3.2), X.3.4, X.3.7 and X.3.8;
 * `LefschetzTheorem`: X.3.10, `π₁(Y) ≅ π₁(X)` under `Leff` and purity, with SGA's hypotheses
-  (regular, or complete intersection in the Stacks sense, Tag 09Q3) (Stacks 0EK1, 0EY7, 0BQA).
+  (regular, or complete intersection in the Stacks sense, Tag 09Q3) (Stacks 0EK1, 0EY7, 0BQA);
+* `LocalLefschetz`, `ProjectiveLefschetz`, `PuncturedSpectrumDepth`: X.2.1
+  (`localLefschetzStatement`) and X.2.2 (`projectiveLefschetzStatement`), SGA's depth hypotheses
+  being turned into the Stacks library's (Stacks 0EKV, 0BLV, 0EL2, 0EL7, 0E9I, 0EFD);
+* `ProfiniteLimit`: the second half of X.2.6 (`profiniteLimitStatement`).
 
-Stated only (`…Statement`): X.2.1 (`LocalLefschetzStatement`), X.2.2
-(`ProjectiveLefschetzStatement`), the second half of X.2.6 (`ProfiniteLimitStatement`), X.3.3,
-X.3.5, X.3.6 and X.3.9. See `docs/formalization.md`.
+Stated only (`…Statement`): X.3.3, X.3.5, X.3.6 and X.3.9. See `docs/formalization.md`.
 -/

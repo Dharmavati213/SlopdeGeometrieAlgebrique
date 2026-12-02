@@ -25,11 +25,14 @@ with purity as hypothesis (`isEquivalence_pullback_of_leff`), and with SGA's hyp
 local rings (`isEquivalence_pullback_of_leff_of_isRegularLocalRing_or`).
 
 The two examples X.2.1 (punctured spectrum of a complete local ring and a hypersurface section)
-and X.2.2 (ample divisor on a proper scheme over a field) are recorded as statements
-(`LocalLefschetzStatement`, `ProjectiveLefschetzStatement`). The Stacks Project proves variants
-with other hypotheses: [Stacks, Tag 0EKT], [Stacks, Tag 0EKZ] for X.2.1 and [Stacks, Tag 0EL2],
-[Stacks, Tag 0ELC], [Stacks, Tag 0EL5] for X.2.2; SGA 1 X (`LefschetzAmpleSection`) has X.2.2 and
-X.3.10 for normal, respectively regular, proper `X`.
+and X.2.2 (ample divisor on a proper scheme over a field) are stated here
+(`LocalLefschetzStatement`, `ProjectiveLefschetzStatement`) and proved in
+`SGA.SGA2.ExposeX.LocalLefschetz` (`localLefschetzStatement`, from [Stacks, Tag 0EFD],
+[Stacks, Tag 0EKV], [Stacks, Tag 0BLV] and Hartogs' extension [Stacks, Tag 0E9I]) and
+`SGA.SGA2.ExposeX.ProjectiveLefschetz` (`projectiveLefschetzStatement`, from
+[Stacks, Tag 0EL2], [Stacks, Tag 0EJZ] and [Stacks, Tag 0EL5]); SGA 1 X
+(`LefschetzAmpleSection`) has the consequences of X.2.2 and X.3.10 on `π₁` for normal,
+respectively regular, proper `X`.
 -/
 
 universe u
@@ -127,16 +130,17 @@ theorem isHomeomorph_connectedComponentsMap_of_leff (h : Leff X Y)
 
 /-! ### X.2.1 and X.2.2 -/
 
-/-- SGA 2 X.2.1 (statement only). Let `A` be a noetherian local ring, quotient of a regular local
-ring, `t ∈ 𝔪` an `A`-regular element, `A` complete for the `t`-adic topology; let `X` be the
-punctured spectrum of `A` and `Y = X ∩ V(t)`.
+/-- SGA 2 X.2.1 (proved as `SGA.SGA2.ExposeX.localLefschetzStatement`). Let `A` be a noetherian
+local ring, quotient of a regular local ring, `t ∈ 𝔪` an `A`-regular element, `A` complete for
+the `t`-adic topology; let `X` be the punctured spectrum of `A` and `Y = X ∩ V(t)`.
 (i) If `depth A_𝔭 ≥ 2` for every prime `𝔭` with `dim A/𝔭 = 1`, then `Lef(X, Y)`.
 (ii) If moreover `depth A_𝔭 ≥ 3` for every prime `𝔭 ∋ t` with `dim A/𝔭 = 1`, then `Leff(X, Y)`.
 Here `X = Spec A ∖ V(𝔪)` (`complementZeroLocus`) and `Y` is cut out by `t𝒪_X`
-(`complementPrincipalIdealSheaf`). [Stacks, Tag 0EKT] gives the full faithfulness of completion
-on `X` itself (the case `U = X` of `Lef`) under hypotheses in the form `depth + dim > 2`, and
-[Stacks, Tag 0EKZ] the equivalence in colimit form under finiteness of `H^{1,2}_𝔪(A/tA)`; the
-translation of SGA's depth hypotheses (SGA uses VIII.2.3) is not formalized. -/
+(`complementPrincipalIdealSheaf`). The statement is SGA's. The proof does not follow SGA's
+(coherence of `j_* E`, VIII, IX.1.5): SGA's depth hypotheses give the finiteness of
+`H^{1,2}_𝔪(A/tA)` ([Stacks, Tag 0EFD]), hence the colimit forms of `Lef` and `Leff`
+([Stacks, Tag 0EKV], [Stacks, Tag 0BLV]), and Hartogs' extension across the closed points of
+`X` passes from the colimit to each open `U ⊇ Y`. -/
 def LocalLefschetzStatement : Prop :=
   ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] (t : A),
     (∃ (R : Type u) (_ : CommRing R) (_ : IsRegularLocalRing R) (f : R →+* A),
@@ -153,16 +157,19 @@ def LocalLefschetzStatement : Prop :=
         Leff (Stacks.LocalCohomology.complementZeroLocus A (maximalIdeal A) : Scheme)
           (Stacks.Algebraization.complementPrincipalIdealSheaf A (maximalIdeal A) t))
 
-/-- SGA 2 X.2.2 (statement only). Let `X` be proper over a field `K`, `L` an ample invertible
-`𝒪_X`-module, `t ∈ Γ(X, L)` an `𝒪_X`-regular section and `Y = V(t)`.
+/-- SGA 2 X.2.2 (proved as `SGA.SGA2.ExposeX.projectiveLefschetzStatement`). Let `X` be proper
+over a field `K`, `L` an ample invertible `𝒪_X`-module, `t ∈ Γ(X, L)` an `𝒪_X`-regular section
+and `Y = V(t)`.
 (i) If `depth 𝒪_{X,x} ≥ 2` at every closed point `x`, then `Lef(X, Y)`.
 (ii) If moreover `depth 𝒪_{X,y} ≥ 3` at every closed point `y ∈ Y`, then `Leff(X, Y)`.
 Here `L` is invertible and ample in the sense of the Stacks Project in Lean
 (`Stacks.Ample.IsInvertibleModule`, `Stacks.Ample.IsAmple`), `Y` is the zero scheme of `t`, and
-"`t` is regular" is "`Y` is an effective Cartier divisor". The Stacks Project proves variants:
-[Stacks, Tag 0EL2], [Stacks, Tag 0ELC] (with `depth + dim > 1` off `Y`), [Stacks, Tag 0EL5],
-[Stacks, Tag 0EL7]; SGA 1 X has the consequences on `π₁` for normal and regular `X`
-(`SGA.SGA1.ExposeX.fullyFaithful_pullback_zeroScheme`,
+"`t` is regular" is "`Y` is an effective Cartier divisor" (a hypothesis the proof does not
+use). The proof rests on [Stacks, Tag 0EL2] (with `depth + dim {x}‾ > 1` off `Y`, which SGA's
+hypothesis implies) and on the algebraization half of [Stacks, Tag 0EL7], rerun with
+`depth + dim {x}‾ > 2` only at the points specializing into `Y` (Stacks asks it at every point
+off `Y`, which SGA does not assume at closed points); SGA 1 X has the consequences on `π₁` for
+normal and regular `X` (`SGA.SGA1.ExposeX.fullyFaithful_pullback_zeroScheme`,
 `SGA.SGA1.ExposeX.isEquivalence_pullback_zeroScheme`). -/
 def ProjectiveLefschetzStatement : Prop :=
   ∀ (K : Type u) [Field K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [IsProper f]
