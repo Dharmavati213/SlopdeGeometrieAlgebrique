@@ -300,10 +300,19 @@ F-Limits-2).
   - The full statement in equal characteristic: `absoluteAbhyankarAt_of_ringChar_eq`.
   - XIII.5.3 in every characteristic: `tameCoveringsOfStrictlyLocalStatement`.
   - XIII.5.4: `rootAdjunctionSmoothStatement`.
-- **Missing** (TAME-8): in mixed characteristic over an `A` that is not strictly henselian, show
-  that the `nᵢ` (lcm of the ramification indices) are prime to `p`. Plan: show that `e(Q)` divides
-  the Kummer exponent, using multiplicativity of ramification indices in towers and a reduction
-  to `A^sh`. Estimated at 1000+ lines.
+- **Resolved** (2026-12-02, axiom-tame8): TAME-8 is proved, so XIII.5.2 holds for every regular
+  local ring (`absoluteAbhyankarStatement`, `ExposeXIII/AbhyankarMixed.lean`). The reduction to
+  `A^sh` is done at the level of the discrete valuation rings `R = A_(fᵢ) → R₁ = A^sh_(fᵢ)`, not
+  of normalizations: XIII 2.0.2 (`exists_ramificationIdx_dvd_tensorProduct`, the Galois-closure
+  argument of `IsTameExtension.of_isTameAlgebra_tensorProduct` without residue separability)
+  bounds `e(Q)` by the index of a prime in a field factor `F` of `Frac A^sh ⊗ L`. The image of
+  `B` in `F` is a finite étale domain (cut out by an idempotent, `Foundations/Etale/FactorDomain`),
+  XIII.5.3 embeds it in a Kummer algebra with exponents prime to `p`, and `F` then lies in a
+  Galois extension of degree dividing `∏ nⱼ` (roots of unity by Hensel), whose ramification
+  indices divide the degree. No ramification index of a Kummer extension had to be computed.
+  About 1100 new lines; it also gives XIII.5.5 over every regular base
+  (`relativeAbhyankarOver_of_isRegular`, `ExposeXIII/RelativeAbhyankarMixed.lean`). See
+  `../log/2026-12-02-axiom-tame8-xiii52-mixed-characteristic.md`.
 - **Route used for the rest.**
   1. Reduce to codimension one with `exists_etale_of_forall_isEtaleAt` (`AbhyankarPurity.lean`).
      This uses purity from `lean/SGA/Foundations/CommAlg/Purity*.lean` in place of SGA 2

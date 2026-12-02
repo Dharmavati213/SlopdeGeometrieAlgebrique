@@ -66,6 +66,7 @@ import SGA.SGA1.ExposeIII.SmoothLiftUniqueness
 import SGA.SGA1.ExposeIII.CechObstruction
 import SGA.SGA1.ExposeIII.LiftBand
 import SGA.SGA1.ExposeIII.LiftGluing
+import SGA.SGA1.ExposeIII.LiftBandRestrict
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 

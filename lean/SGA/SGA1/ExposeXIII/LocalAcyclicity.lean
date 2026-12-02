@@ -27,7 +27,11 @@ Milnor-fibre form of SGA 4 XV 1.11 with algebraic geometric points, from
 `SGA.Foundations.Etale.LocalAcyclicity`), and records:
 
 * the inputs SGA 4 XV 2.1 (`LocalAsphericitySmoothStatement`) and SGA 4 XV 4.1
-  (`LocalAcyclicityFlatReducedStatement`), statements only;
+  (`LocalAcyclicityFlatReducedStatement`). XV 4.1 is **proved** in
+  `SGA.SGA1.ExposeXIII.LocalAcyclicitySmooth`
+  (`SGA.SGA1.ExposeXIII.localAcyclicityFlatReducedStatement`, from Stacks 0EYS), and with it the
+  degree-`0` part of XV 2.1 (`SGA.SGA1.ExposeXIII.isUniversallyLocallyZeroAcyclic_of_smooth`); the
+  non-abelian degree-`1` part of XV 2.1 is not proved;
 * XIII.3.1 1) a) (`GenericCohomologicalPropernessStatement`), 3.1 1) b)
   (`GenericCohomologicalPropernessConstructibleStatement`), 3.3
   (`GenericLocalAsphericityStatement`), 3.4 (`FieldLocalAsphericityStatement`) and 3.5
@@ -136,7 +140,12 @@ section Statements
 
 /-- SGA 4 XV 2.1 in degrees `≤ 1` (statement only; input of XIII.1.17, 3.3 and 3.5): a smooth
 morphism `f : X ⟶ S` is universally locally `1`-aspherical for the set of primes invertible on
-`S`. -/
+`S`. The degree-`0` part is proved
+(`SGA.SGA1.ExposeXIII.isUniversallyLocallyZeroAcyclic_of_smooth`), and the statement is reduced
+to the triviality of `π₁^L` of the Milnor fibres
+(`SGA.SGA1.ExposeXIII.localAsphericitySmoothStatement_of_forall_subsingleton`), which is open:
+Axiom's Stacks Project library proves the local acyclicity of smooth morphisms (Stacks 0GJQ) for
+abelian coefficients only. -/
 def LocalAsphericitySmoothStatement : Prop :=
   ∀ ⦃X S : Scheme.{u}⦄ (f : X ⟶ S) [Smooth f],
     IsUniversallyLocallyOneAspherical (primesInvertibleOn S) f
@@ -151,7 +160,10 @@ locally noetherian `X` and `S`, *without* a finite-presentation hypothesis; this
 statement is Stacks 0EYS; it is proved, from Axiom's Stacks Project library, in
 `SGA.Foundations.Etale.LocalAcyclicityFlatReduced`
 (`AlgebraicGeometry.Scheme.Hom.isUniversallyZeroAcyclicBaseChange_of_flat_of_geometricallyReduced`).
-The Milnor fibre form stated here is not proved. -/
+The Milnor fibre form stated here follows from it
+(`AlgebraicGeometry.Scheme.Hom.IsUniversallyZeroAcyclicBaseChange.isUniversallyLocallyZeroAcyclic`)
+and is proved: `SGA.SGA1.ExposeXIII.localAcyclicityFlatReducedStatement`
+(`SGA.SGA1.ExposeXIII.LocalAcyclicitySmooth`). -/
 def LocalAcyclicityFlatReducedStatement : Prop :=
   ∀ ⦃X S : Scheme.{u}⦄ (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
     [GeometricallyReduced f], f.IsUniversallyLocallyZeroAcyclic

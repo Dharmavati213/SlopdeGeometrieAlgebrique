@@ -642,8 +642,15 @@ is the definition, since stacks of torsors and their inverse images are not avai
     `ExposeXIII/AffineLineScalarExtension.lean`; Stacks 0A47).
 - §3, apart from 3.2 1). 3.1 1), 3.3, 3.4 and 3.5 are stated.
   - Of the inputs, SGA 4 XV 4.1 is proved in base-change form (Stacks 0EYS,
-    `Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`, Foundations); the
-    Milnor-fibre form used here, `LocalAcyclicityFlatReducedStatement`, is not deduced from it.
+    `Scheme.isIso_etaleBaseChangeMap_of_flat_of_geometricallyReduced`, Foundations) and, from it,
+    in the Milnor-fibre form used here (`localAcyclicityFlatReducedStatement` proves
+    `LocalAcyclicityFlatReducedStatement`, `ExposeXIII/LocalAcyclicitySmooth.lean`, through
+    `Foundations/Etale/LocalAcyclicityMilnorOfBaseChange.lean`). SGA 4 XV 2.1 is proved in degree 0
+    (`isUniversallyLocallyZeroAcyclic_of_smooth`) and reduced to the triviality of `π₁^L` of the
+    Milnor fibres (`localAsphericitySmoothStatement_of_forall_subsingleton`); its non-abelian
+    degree-1 part (`LocalAsphericitySmoothStatement`) is open, the Stacks library having only
+    abelian coefficients (0GJQ). Smooth base change in degree 0 for sheaves of sets (SGA 4 XVI 1.1):
+    `isIso_etaleBaseChangeMap_of_smooth`.
   - 3.3 and 3.4 for étale `f` (`exists_isUniversallyLocallyOneAspherical_of_etale`), and for
     smooth `f` given SGA 4 XV 2.1 (`exists_isUniversallyLocallyOneAspherical_of_smooth`).
   - Over a field, every morphism is locally, not universally, `1`-aspherical

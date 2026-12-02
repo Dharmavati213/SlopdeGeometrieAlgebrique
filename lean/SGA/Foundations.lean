@@ -225,6 +225,7 @@ import SGA.Foundations.Etale.LocalAcyclicityComparison
 import SGA.Foundations.Etale.LocalAcyclicityConstant
 import SGA.Foundations.Etale.LocalAcyclicityFlatReduced
 import SGA.Foundations.Etale.LocalAcyclicityHenselian
+import SGA.Foundations.Etale.LocalAcyclicityMilnorOfBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.NonabelianExact

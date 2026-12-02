@@ -133,6 +133,7 @@ import SGA.SGA1.ExposeXIII.RelativeAbhyankarEqualChar
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarCoordinates
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalLocal
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalBase
+import SGA.SGA1.ExposeXIII.LocalAcyclicitySmooth
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

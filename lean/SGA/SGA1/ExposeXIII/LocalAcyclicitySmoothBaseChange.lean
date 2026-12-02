@@ -15,8 +15,11 @@ comparison of the Milnor-fibre and base-change forms
 (`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_flat_of_isLocallyZeroAcyclic`) it gives the
 smooth base change theorem for direct images of étale sheaves of sets (SGA 4 XVI 1.1 in degree
 `0`): `SGA.SGA1.ExposeXIII.isIso_etaleBaseChangeMap_of_smooth_of_localAsphericitySmoothStatement`.
-Without SGA 4 XV 2.1 it holds for étale `g`
-(`AlgebraicGeometry.Scheme.isIso_etaleBaseChangeMap_of_etale`).
+Smooth base change in degree `0` is also proved unconditionally, for every `f`, from Stacks 0EYS
+(`SGA.SGA1.ExposeXIII.isIso_etaleBaseChangeMap_of_smooth`, in
+`SGA.SGA1.ExposeXIII.LocalAcyclicitySmooth`); the argument here shows how it follows from the
+local `0`-acyclicity of smooth morphisms, which is itself proved there
+(`SGA.SGA1.ExposeXIII.isUniversallyLocallyZeroAcyclic_of_smooth`).
 
 ## References
 
