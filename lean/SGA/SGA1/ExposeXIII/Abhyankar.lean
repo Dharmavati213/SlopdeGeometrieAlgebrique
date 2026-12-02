@@ -18,10 +18,11 @@ tamely ramified along `D` (XIII.2.3 c), `IsTamelyRamifiedAlong`).
   étale covering of `X' = X[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)`. The extension is proved for every `A`
   (`absoluteAbhyankar_extension`): by purity (Zariski–Nagata) it suffices to treat the maximal
   points of `V(∏ Tᵢ)` (`AbhyankarPurity`), where X.3.6 applies after a tame root adjunction
-  (`AbhyankarDescent`). That the `nᵢ` are prime to `p` is proved when the `κ((fᵢ))` have
-  characteristic `p` (e.g. `A` of equal characteristic, `absoluteAbhyankarAt_of_ringChar_eq`) and
-  for `dim A = 1`; in mixed characteristic SGA's descent argument is formalized over strictly
-  henselian `A` (5.3 below), but not the reduction of 5.2 to that case.
+  (`AbhyankarDescent`). That the `nᵢ` are prime to `p` is proved for every `A`
+  (`absoluteAbhyankarStatement`, `SGA.SGA1.ExposeXIII.AbhyankarMixed`): in mixed characteristic
+  by reduction to the strict henselization, where SGA's descent argument is formalized (5.3
+  below); earlier special cases: `absoluteAbhyankarAt_of_ringChar_eq` (equal characteristic) and
+  `dim A = 1`.
 * XIII.5.3 (`TameCoveringsOfStrictlyLocalStatement`, proved in
   `tameCoveringsOfStrictlyLocalStatement`): over a strictly local `X`, every connected tamely
   ramified covering of `U` is a quotient of a Kummer covering `U[Tᵢ]/(Tᵢ^{nᵢ} - fᵢ)` with the `nᵢ`
@@ -35,9 +36,11 @@ tamely ramified along `D` (XIII.2.3 c), `IsTamelyRamifiedAlong`).
   part is `etale_localization_away_kummerAlgebra`.
 
 XIII.5.5, the relative Abhyankar lemma, is stated, existence part only
-(`RelativeAbhyankarStatement`, `RelativeAbhyankar`); it is not proved. Its uniqueness part (étale
-depth, SGA 2 XIV) and XIII.5.6–5.7 (the pro-Kummer covering, `0`-acyclicity and tame torsors)
-are not formalized.
+(`RelativeAbhyankarStatement`, `RelativeAbhyankar`), and proved over every locally noetherian
+base with normal local rings (`relativeAbhyankarOver_of_isIntegrallyClosed`,
+`RelativeAbhyankarNormalMixed`; over regular bases also `relativeAbhyankarOver_of_isRegular`,
+`RelativeAbhyankarMixed`). Its uniqueness part (étale depth, SGA 2 XIV) and XIII.5.6–5.7 (the
+pro-Kummer covering, `0`-acyclicity and tame torsors) are not formalized.
 
 The proofs are in `AbhyankarBasic` (statements, discrete valuation rings, dimension one),
 `AbhyankarSmooth` (5.4), `AbhyankarPurity` (purity, codimension one, equal characteristic) and

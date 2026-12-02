@@ -41,9 +41,10 @@ immersions of the base:
 `pullHom_comp`, `pullHom_id` and `pullHom_add` are what make
 `V ↦ Hom(Ω_{V/S}, (V.ι ≫ f)^*𝒞_{S/S'})` (with restriction `pullHom`) a presheaf of groups on `X`
 acting on local lifts compatibly with restriction, the band of the Čech computation of III.6.3
-(`CechObstruction.lean`). Not done here: that presheaf as a `TopCat.Presheaf`, the `CechBand`
-instance, the gluing data, and the identification of the presheaf with the sections of the
-quasi-coherent sheaf `ℋom(Ω_{X/S}, f^*𝒞_{S/S'})` needed for Leray's theorem.
+(`CechObstruction.lean`). The presheaf, the `CechBand` instance and the gluing are in
+`LiftCechBand.lean` and `LiftCechGluing.lean`; the identification of the presheaf with the sections
+of the quasi-coherent sheaf `ℋom(Ω_{X/S}, f^*𝒞_{S/S'})`, needed for Leray's theorem, is
+`LiftBandSheafHomStatement` (`SmoothLiftExistence.lean`).
 -/
 
 universe u

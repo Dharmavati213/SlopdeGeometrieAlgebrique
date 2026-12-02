@@ -19,9 +19,9 @@ commutative".
 
 This file is that formal argument. A `CechBand U G` consists of local objects indexed by the
 members `U i` of a family of opens of a space `X`, sets `Hom i j V` of isomorphisms between the
-`i`-th and the `j`-th object over opens `V`, with restriction and composition, and an action of
-the sections `G(V)` of an abelian presheaf `G` on each `Hom i j V`, simply transitive for
-`V ≤ U i ⊓ U j` and compatible with restriction and with composition on both sides (that the
+`i`-th and the `j`-th object over opens `V ≤ U i ⊓ U j`, with restriction and composition, and an
+action of the sections `G(V)` of an abelian presheaf `G` on each `Hom i j V`, simply transitive
+and compatible with restriction and with composition on both sides (that the
 action commutes with composition on both sides is SGA's observation, after III.6.1, that the
 identification of the automorphism sheaf with `𝒢` does not depend on the chosen isomorphism).
 
@@ -52,37 +52,47 @@ open CategoryTheory TopologicalSpace Opposite TopCat.Presheaf
 namespace SGA.SGA1.ExposeIII
 
 /-- Remark III.6.4: local objects indexed by the members of a family of opens `U i` of a space,
-with isomorphisms `Hom i j V` over opens `V`, banded by an abelian presheaf `G`: the sections of
-`G` over `V` act on `Hom i j V`, simply transitively when `V ≤ U i ⊓ U j`, compatibly with
-restriction and with composition on both sides. Composition is written in diagrammatic order:
-`comp α β` is `α` followed by `β`. -/
+with isomorphisms `Hom i j V` over opens `V ≤ U i ⊓ U j`, banded by an abelian presheaf `G`: the
+sections of `G` over `V` act simply transitively on `Hom i j V`, compatibly with restriction and
+with composition on both sides. Composition is written in diagrammatic order: `comp α β` is `α`
+followed by `β`. The proofs of `V ≤ U i`, `V ≤ U j` are arguments of `Hom` (the `i`-th object
+only exists over opens of `U i`). -/
 structure CechBand {X : TopCat.{u}} {ι : Type w} (U : ι → Opens X)
     (G : TopCat.Presheaf AddCommGrpCat.{v} X) where
-  /-- The isomorphisms from the `i`-th to the `j`-th local object over an open `V`. -/
-  Hom : ι → ι → Opens X → Type t
+  /-- The isomorphisms from the `i`-th to the `j`-th local object over an open `V ≤ U i ⊓ U j`. -/
+  Hom (i j : ι) (V : Opens X) : V ≤ U i → V ≤ U j → Type t
   /-- Restriction to a smaller open. -/
-  res {i j : ι} {V W : Opens X} : W ≤ V → Hom i j V → Hom i j W
+  res {i j : ι} {V W : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} (h : W ≤ V) :
+    Hom i j V hi hj → Hom i j W (h.trans hi) (h.trans hj)
   /-- Composition (diagrammatic order). -/
-  comp {i j k : ι} {V : Opens X} : Hom i j V → Hom j k V → Hom i k V
+  comp {i j k : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k} :
+    Hom i j V hi hj → Hom j k V hj hk → Hom i k V hi hk
   /-- The action of the sections of the band. -/
-  act {i j : ι} {V : Opens X} : G.obj (op V) → Hom i j V → Hom i j V
-  res_res {i j : ι} {V W W' : Opens X} (h : W ≤ V) (h' : W' ≤ W) (α : Hom i j V) :
-    res h' (res h α) = res (h'.trans h) α
-  res_comp {i j k : ι} {V W : Opens X} (h : W ≤ V) (α : Hom i j V) (β : Hom j k V) :
+  act {i j : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} :
+    G.obj (op V) → Hom i j V hi hj → Hom i j V hi hj
+  res_res {i j : ι} {V W W' : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} (h : W ≤ V) (h' : W' ≤ W)
+    (α : Hom i j V hi hj) : res h' (res h α) = res (h'.trans h) α
+  res_comp {i j k : ι} {V W : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k} (h : W ≤ V)
+    (α : Hom i j V hi hj) (β : Hom j k V hj hk) :
     res h (comp α β) = comp (res h α) (res h β)
-  res_act {i j : ι} {V W : Opens X} (h : W ≤ V) (g : G.obj (op V)) (α : Hom i j V) :
+  res_act {i j : ι} {V W : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} (h : W ≤ V)
+    (g : G.obj (op V)) (α : Hom i j V hi hj) :
     res h (act g α) = act (G.map (homOfLE h).op g) (res h α)
-  act_zero {i j : ι} {V : Opens X} (α : Hom i j V) : act 0 α = α
-  act_add {i j : ι} {V : Opens X} (g g' : G.obj (op V)) (α : Hom i j V) :
-    act (g + g') α = act g (act g' α)
-  comp_act {i j k : ι} {V : Opens X} (g : G.obj (op V)) (α : Hom i j V) (β : Hom j k V) :
+  act_zero {i j : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} (α : Hom i j V hi hj) :
+    act 0 α = α
+  act_add {i j : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} (g g' : G.obj (op V))
+    (α : Hom i j V hi hj) : act (g + g') α = act g (act g' α)
+  comp_act {i j k : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k}
+    (g : G.obj (op V)) (α : Hom i j V hi hj) (β : Hom j k V hj hk) :
     comp (act g α) β = act g (comp α β)
-  act_comp {i j k : ι} {V : Opens X} (g : G.obj (op V)) (α : Hom i j V) (β : Hom j k V) :
+  act_comp {i j k : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k}
+    (g : G.obj (op V)) (α : Hom i j V hi hj) (β : Hom j k V hj hk) :
     comp α (act g β) = act g (comp α β)
-  comp_assoc {i j k l : ι} {V : Opens X} (α : Hom i j V) (β : Hom j k V) (γ : Hom k l V) :
+  comp_assoc {i j k l : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k}
+    {hl : V ≤ U l} (α : Hom i j V hi hj) (β : Hom j k V hj hk) (γ : Hom k l V hk hl) :
     comp (comp α β) γ = comp α (comp β γ)
-  existsUnique_act {i j : ι} {V : Opens X} (hi : V ≤ U i) (hj : V ≤ U j) (α β : Hom i j V) :
-    ∃! g : G.obj (op V), act g α = β
+  existsUnique_act {i j : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j}
+    (α β : Hom i j V hi hj) : ∃! g : G.obj (op V), act g α = β
 
 namespace CechBand
 
@@ -91,39 +101,41 @@ variable {X : TopCat.{u}} {ι : Type w} {U : ι → Opens X} {G : TopCat.Preshea
 
 section Diff
 
-variable {i j : ι} {V : Opens X} (hi : V ≤ U i) (hj : V ≤ U j)
+variable {i j : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j}
 
 /-- The difference of two isomorphisms over `V ≤ U i ⊓ U j`: the section `g` of the band with
 `g • α = β`. -/
-noncomputable def diff (α β : B.Hom i j V) : G.obj (op V) :=
-  (B.existsUnique_act hi hj α β).exists.choose
+noncomputable def diff (α β : B.Hom i j V hi hj) : G.obj (op V) :=
+  (B.existsUnique_act α β).exists.choose
 
-lemma act_diff (α β : B.Hom i j V) : B.act (B.diff hi hj α β) α = β :=
-  (B.existsUnique_act hi hj α β).exists.choose_spec
+lemma act_diff (α β : B.Hom i j V hi hj) : B.act (B.diff α β) α = β :=
+  (B.existsUnique_act α β).exists.choose_spec
 
-lemma eq_diff {α β : B.Hom i j V} {g : G.obj (op V)} (h : B.act g α = β) :
-    g = B.diff hi hj α β :=
-  (B.existsUnique_act hi hj α β).unique h (B.act_diff hi hj α β)
+lemma eq_diff {α β : B.Hom i j V hi hj} {g : G.obj (op V)} (h : B.act g α = β) :
+    g = B.diff α β :=
+  (B.existsUnique_act α β).unique h (B.act_diff α β)
 
-include hi hj in
-lemma act_injective (α : B.Hom i j V) : Function.Injective fun g : G.obj (op V) ↦ B.act g α :=
-  fun _g g' h ↦ (B.eq_diff hi hj (α := α) (β := B.act g' α) h).trans
-    (B.eq_diff hi hj (rfl : B.act g' α = B.act g' α)).symm
+lemma act_injective (α : B.Hom i j V hi hj) :
+    Function.Injective fun g : G.obj (op V) ↦ B.act g α :=
+  fun _g g' h ↦ (B.eq_diff (α := α) (β := B.act g' α) h).trans
+    (B.eq_diff (rfl : B.act g' α = B.act g' α)).symm
 
-lemma act_neg_act (g : G.obj (op V)) (α : B.Hom i j V) : B.act (-g) (B.act g α) = α := by
+lemma act_neg_act (g : G.obj (op V)) (α : B.Hom i j V hi hj) : B.act (-g) (B.act g α) = α := by
   rw [← B.act_add, neg_add_cancel, B.act_zero]
 
 end Diff
 
-lemma comp_act_act {i j k : ι} {V : Opens X} (g g' : G.obj (op V)) (α : B.Hom i j V)
-    (β : B.Hom j k V) : B.comp (B.act g α) (B.act g' β) = B.act (g + g') (B.comp α β) := by
+lemma comp_act_act {i j k : ι} {V : Opens X} {hi : V ≤ U i} {hj : V ≤ U j} {hk : V ≤ U k}
+    (g g' : G.obj (op V)) (α : B.Hom i j V hi hj) (β : B.Hom j k V hj hk) :
+    B.comp (B.act g α) (B.act g' β) = B.act (g + g') (B.comp α β) := by
   rw [B.comp_act, B.act_comp, B.act_add]
 
 section Transitions
 
 /-- Transition isomorphisms: for every pair `x = (x 0, x 1)` of indices, an isomorphism from the
 `x 0`-th to the `x 1`-th object over `U_{x 0} ∩ U_{x 1}`. -/
-abbrev Transitions := ∀ x : Fin 2 → ι, B.Hom (x 0) (x 1) (cechOpen U x)
+abbrev Transitions :=
+  ∀ x : Fin 2 → ι, B.Hom (x 0) (x 1) (cechOpen U x) (cechOpen_le U x 0) (cechOpen_le U x 1)
 
 variable {B} (α : B.Transitions)
 
@@ -132,7 +144,7 @@ lemma le_cechOpen_pair {a b : ι} {W : Opens X} (ha : W ≤ U a) (hb : W ≤ U b
   le_iInf fun k ↦ by fin_cases k <;> assumption
 
 /-- The transition isomorphism from the `a`-th to the `b`-th object, restricted to `W`. -/
-noncomputable def tr (a b : ι) {W : Opens X} (ha : W ≤ U a) (hb : W ≤ U b) : B.Hom a b W :=
+noncomputable def tr (a b : ι) {W : Opens X} (ha : W ≤ U a) (hb : W ≤ U b) : B.Hom a b W ha hb :=
   B.res (le_cechOpen_pair ha hb) (α ![a, b])
 
 lemma res_tr (a b : ι) {W W' : Opens X} (ha : W ≤ U a) (hb : W ≤ U b) (h : W' ≤ W) :
@@ -143,18 +155,18 @@ lemma res_tr (a b : ι) {W W' : Opens X} (ha : W ≤ U a) (hb : W ≤ U b) (h : 
 of `U_a ∩ U_b ∩ U_c`: the section `g` with `α_{ac} = g • (α_{ab} ≫ α_{bc})`. -/
 noncomputable def cocycleAt (a b c : ι) {W : Opens X} (ha : W ≤ U a) (hb : W ≤ U b)
     (hc : W ≤ U c) : G.obj (op W) :=
-  B.diff ha hc (B.comp (tr α a b ha hb) (tr α b c hb hc)) (tr α a c ha hc)
+  B.diff (B.comp (tr α a b ha hb) (tr α b c hb hc)) (tr α a c ha hc)
 
 lemma act_cocycleAt (a b c : ι) {W : Opens X} (ha : W ≤ U a) (hb : W ≤ U b) (hc : W ≤ U c) :
     B.act (cocycleAt α a b c ha hb hc) (B.comp (tr α a b ha hb) (tr α b c hb hc)) =
       tr α a c ha hc :=
-  B.act_diff ha hc _ _
+  B.act_diff _ _
 
 lemma map_cocycleAt (a b c : ι) {W W' : Opens X} (ha : W ≤ U a) (hb : W ≤ U b)
     (hc : W ≤ U c) (h : W' ≤ W) :
     G.map (homOfLE h).op (cocycleAt α a b c ha hb hc) =
       cocycleAt α a b c (h.trans ha) (h.trans hb) (h.trans hc) := by
-  refine B.eq_diff (h.trans ha) (h.trans hc) ?_
+  refine B.eq_diff ?_
   have := congrArg (B.res h) (act_cocycleAt α a b c ha hb hc)
   rwa [B.res_act, B.res_comp, res_tr, res_tr, res_tr] at this
 
@@ -198,7 +210,7 @@ theorem cechD_cocycle : cechD U G 2 (cocycle α) = 0 := by
   set c013 := cocycleAt α (x 0) (x 1) (x 3) h0 h1 h3
   set c012 := cocycleAt α (x 0) (x 1) (x 2) h0 h1 h2
   have key : c013 + c123 = c023 + c012 := by
-    refine B.act_injective h0 h3
+    refine B.act_injective
       (B.comp (B.comp (tr α _ _ h0 h1) (tr α _ _ h1 h2)) (tr α _ _ h2 h3)) ?_
     dsimp only
     have A : B.act (c013 + c123)
@@ -301,7 +313,7 @@ theorem cocycle_act (h : CechCochain U G 1) :
   have h0 := cechOpen_le U x 0
   have h1 := cechOpen_le U x 1
   have h2 := cechOpen_le U x 2
-  refine (B.eq_diff h0 h2 ?_).symm
+  refine (B.eq_diff ?_).symm
   rw [Pi.sub_apply, cechD_one_apply, tr_act, tr_act, tr_act, comp_act_act, ← B.act_add,
     ← act_cocycleAt α (x 0) (x 1) (x 2) h0 h1 h2, ← B.act_add]
   congr 1
@@ -313,12 +325,12 @@ a coboundary: SGA's argument for the necessity in III.6.3, with `α = h • β`.
 theorem exists_cechD_eq_of_cocycleCondition {β : B.Transitions} (hβ : CocycleCondition β) :
     ∃ g : CechCochain U G 1, cechD U G 1 g = cocycle α := by
   let h : CechCochain U G 1 := fun x ↦
-    B.diff (cechOpen_le U x 0) (cechOpen_le U x 1) (β x) (α x)
+    B.diff (β x) (α x)
   have hα : α = fun x ↦ B.act (h x) (β x) :=
-    funext fun x ↦ (B.act_diff (cechOpen_le U x 0) (cechOpen_le U x 1) (β x) (α x)).symm
+    funext fun x ↦ (B.act_diff (β x) (α x)).symm
   have hcβ : cocycle β = 0 := by
     funext x
-    refine (B.eq_diff (cechOpen_le U x 0) (cechOpen_le U x 2) ?_).symm
+    refine (B.eq_diff ?_).symm
     rw [Pi.zero_apply, B.act_zero, hβ]
   refine ⟨-h, ?_⟩
   rw [hα, cocycle_act, hcβ, map_neg, zero_sub]

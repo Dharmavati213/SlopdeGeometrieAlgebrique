@@ -61,13 +61,15 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 1, English | front matter and Exposés I–VI, VIII–XIII ([`translation/SGA1/`](translation/SGA1/)); there is no Exposé VII |
 | SGA 1, Lean: I, II, IV–VI, VIII, XI | every numbered statement proved, apart from recorded restrictions and out-of-scope items |
 | SGA 1, Lean: III, IX, X, XIII | mostly proved |
-| SGA 1, Lean: XII | §§1–2, §3 on the spaces of points `X(ℂ)`, and GAGA (§4: XII.4.3–XII.4.4) for projective `X`; GAGA for proper non-projective `X`, XII.4.5–4.6 and Riemann existence in general are not formalized |
+| SGA 1, Lean: XII | §§1–2, §3 on the spaces of points `X(ℂ)`, GAGA (§4: XII.4.3–XII.4.4) and Riemann existence (XII.5.1–5.2) for projective `X`; GAGA for proper non-projective `X`, XII.4.5–4.6 and Riemann existence for non-projective `X` are not formalized |
 | SGA 1, prerequisites missing from mathlib | [`lean/SGA/Foundations/`](lean/SGA/Foundations/) |
 | SGA 2, English | Introduction and Exposés I–XIV ([`translation/SGA2/`](translation/SGA2/)) |
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |
 | SGA 2, Lean: I–IV, VI | partial: local cohomology with closed and locally closed supports and its spectral sequence (I), affine comparisons and Koszul complexes (II), depth (III), dualizing modules and functors (IV), Ext with supports (VI) |
 | SGA 2, Lean: VII | VII.1.3 on locally noetherian schemes |
-| SGA 2, Lean: VIII–XIV | not started |
+| SGA 2, Lean: X | Lefschetz theorems for π₁: X.1.1, X.2.3–X.2.5, X.3.10 and more proved on SGA 1's foundations and the Stacks library; X.2.1–X.2.2 stated |
+| SGA 2, Lean: XIV | XIV 1.20 for finite étale coverings over a normal base |
+| SGA 2, Lean: VIII, IX, XI–XIII | not started |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
 | SGA 3 and SGA 4 Lean, SGA 4½–7 | not started |

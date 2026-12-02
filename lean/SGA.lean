@@ -18,3 +18,4 @@ import SGA.SGA2.ExposeIV
 import SGA.SGA2.ExposeV
 import SGA.SGA2.ExposeVI
 import SGA.SGA2.ExposeVII
+import SGA.SGA2.ExposeX

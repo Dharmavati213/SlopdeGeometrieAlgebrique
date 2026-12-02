@@ -128,10 +128,14 @@ the finiteness of the S₂-ification of a quotient of a regular local ring (EGA 
   (`exists_iso_of_isZero_sheafCohomologyOne`) and, over a noetherian local ring with `𝓘 = 𝔪`,
   formal lifts are isomorphic (`exists_isoSeq_of_smooth_formal_lifts`;
   `ExposeIII/SmoothLiftUniqueness.lean`). For the existence, SGA's Čech proof of III.6.3 is
-  partly built: the obstruction 2-cocycle of an abstract band
-  (`ExposeIII/CechObstruction.lean`), the band of automorphisms of local lifts on global sections
-  (`ExposeIII/LiftBand.lean`, on Stacks' `FlatDeformation`), and the gluing of smooth local lifts
-  (`ExposeIII/LiftGluing.lean`).
+  built up to one lemma: the obstruction 2-cocycle of a band (`ExposeIII/CechObstruction.lean`),
+  the band of automorphisms of local lifts as a presheaf with its Čech band and gluing
+  (`ExposeIII/LiftBand*.lean`, `LiftCechBand.lean`, `LiftCechGluing.lean`, on Stacks'
+  `FlatDeformation`), III.6.8 over an affine open of `S'`, and III.6.3 existence for a finite
+  affine cover when the band's Čech complex is exact in degree 2 (`exists_smooth_lift_of_exactAt`,
+  `ExposeIII/SmoothLiftExistence.lean`). III.6.7 existence follows for `X₀` quasi-compact with
+  affine diagonal from `H²(X₀, ℋom(Ω, f^*𝒞)) = 0`, given `LiftBandSheafHomStatement` (the band
+  presheaf is the sheaf `ℋom(Ω, f^*𝒞)`; `exists_smooth_lift_of_liftBandSheafHomStatement`).
 - III.6.8.
 - III.6.9, for `S` affine, `f` quasi-compact and quasi-separated and `G` flat quasi-coherent
   (`nonempty_tensorSections_cohomology_iso`, `ExposeIII/CohomologyFlatTensor.lean`, Stacks 0GN5);
@@ -529,6 +533,13 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
   XII.4.5 (fibre products of analytic spaces) and XII.4.6 (finite analytic spaces as coherent
   algebras).
 - XII.5.1 (Riemann existence) is proved:
+  - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
+    (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,
+    `ExposeXII/RiemannProjective.lean`): a finite covering of `X(ℂ)` is a complex analytic space
+    finite over `X^an` (`ExposeXII/CoveringAnalyticSpace.lean`), its direct image algebra is
+    `F^an` for a coherent `F` by XII.4.4, and `F` is a finite étale algebra; with XII.5.2 for
+    connected H-projective `X`
+    (`AnalyticGluing.nonempty_etaleFundamentalGroup_continuousMulEquiv_of_isHProjective`);
   - when `X(ℂ)` is simply connected
     (`isEquivalence_schemePointsFunctor_of_simplyConnectedSpace`);
   - for schemes locally of finite type over `ℂ` of dimension `≤ 1` (`curveRiemannExistence`,
@@ -588,6 +599,10 @@ is the definition, since stacks of torsors and their inverse images are not avai
 - 4.4, first part, at all geometric points.
 - 4.5.
 - 5.1, 5.3 and 5.4.
+- 5.2 (`absoluteAbhyankarStatement` proves `AbsoluteAbhyankarStatement`,
+  `ExposeXIII/AbhyankarMixed.lean`), in every characteristic: in mixed characteristic the
+  ramification indices above each `(fᵢ)` have a common multiple prime to `p`
+  (`exists_ramificationIdx_dvd_notMem_maximalIdeal`), by XIII.5.3 over the strict henselization.
 
 **Partial:**
 
@@ -601,21 +616,16 @@ is the definition, since stacks of torsors and their inverse images are not avai
   `ExposeXIII/GaloisCoveringsTame.lean`); SGA states it for torsors under a sheaf of groups. The
   case of a curve over a separably closed field, used in 2.12, is `galoisCoveringsTameStatement`.
 - 4.7–4.8: the group theory, without closures.
-- 5.2 (`AbsoluteAbhyankarStatement`), except in mixed characteristic over a ring that is not
-  strictly henselian: the existence of the extension for every regular local ring, and the
-  statement in equal characteristic and in dimension 1.
 
 **Stated, not proved:**
 
 - 2.3 a) and 2.4 1), for sheaves of sets (`TameRamificationAtMaximalPointsStatement`,
   `TameBaseChangeStatement`).
-- 5.5, existence part (`RelativeAbhyankarStatement`); proved over every locally noetherian normal
-  `S` of equal characteristic, 0 or `p` (`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`,
-  `ExposeXIII/RelativeAbhyankarNormalBase.lean`), through SGA 2 XIV 1.20, XIII.5.4 over a general base
-  (`exists_formallyEtale_aeval_germ_of_isStrictNormalCrossings`) and the transfer of tameness from
-  the geometric fibres; the earlier cases (every field, regular bases) are in
-  `ExposeXIII/RelativeAbhyankar{Imperfect,CharZero,EqualChar}.lean`. Mixed characteristic (the `nᵢ`
-  prime to `p`, as in XIII.5.2) and non-normal `S` remain.
+- 5.5, existence part (`RelativeAbhyankarStatement`); proved over every locally noetherian base
+  whose local rings are normal domains, in every characteristic
+  (`relativeAbhyankarOver_of_isIntegrallyClosed`, `ExposeXIII/RelativeAbhyankarNormalMixed.lean`),
+  through SGA 2 XIV 1.20, XIII.5.4 over a general base, the transfer of tameness from the geometric
+  fibres and XIII.5.2. Non-normal `S` remains (SGA's 5.5 does not ask `S` normal).
 
 **Out of scope**, with what is proved:
 
@@ -701,8 +711,7 @@ stated.
 | `MultiplicityOneNormalFibreStatement`, `SmoothOfMultiplicityOneStatement` | II.2.5, II.2.6 sufficiency, with `𝒪_x` integral (SGA's form is false) | With `𝒪_y` Nagata (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`, `mem_smoothLocus_of_multiplicityOne`) | EGA IV 5.10.17, 5.11.6 (finiteness of the S₂-ification) |
 | `ExactSequenceStatement` | IX.6.1 | Closed fibre quasi-compact and quasi-separated | A fibre that is not quasi-separated: nothing is known (the Stacks Project also assumes quasi-separatedness) |
 | `TameRamificationAtMaximalPointsStatement`, `TameBaseChangeStatement` | XIII.2.3 a), XIII.2.4 1) (sheaves of sets) | — | The relative Abhyankar lemma XIII.5.5 (`RelativeAbhyankarStatement`) |
-| `AbsoluteAbhyankarStatement` | XIII.5.2 | Existence of the extension for every regular local ring; the statement in equal characteristic and in dimension 1 | The exponents are prime to `p` in mixed characteristic over a ring that is not strictly henselian |
-| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over every locally noetherian normal `S` of equal characteristic, 0 or `p` (`relativeAbhyankarOver_of_isIntegrallyClosed_of_equalChar`, `ExposeXIII/RelativeAbhyankarNormalBase.lean`), with SGA 2 XIV 1.20 for finite étale coverings; `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S` | Mixed characteristic (the `nᵢ` prime to `p`, as in XIII.5.2) and non-normal `S` |
+| `RelativeAbhyankarStatement` | XIII.5.5, existence part (the uniqueness is not stated) | Over every locally noetherian `S` whose local rings are normal domains, in every characteristic (`relativeAbhyankarOver_of_isIntegrallyClosed`); `relativeAbhyankarStatement_iff` reduces the statement to its fixed-base form `RelativeAbhyankarOver S` | Non-normal `S` (SGA 2 XIV 1.20 is only proved over a normal base) |
 
 ### Corrections to SGA 1
 
@@ -1330,6 +1339,32 @@ Entry point: `lean/SGA/SGA2/ExposeVII.lean`.
 ### Open
 
 - VII.1.3 without local noetherianity; VII.1.1–VII.1.2, VII.1.4–VII.1.7 and VII.2.1–VII.2.3.
+
+## SGA 2, Exposé X — Lefschetz theorems for the fundamental group
+
+Barrel `SGA.SGA2.ExposeX`. This exposé follows the SGA 1 conventions and is built on
+`SGA.Foundations`, SGA 1 and the Stacks library, not on the files of Exposés I–VII (see
+`notes/topics/sga2-plan.md`). `X` is noetherian throughout (SGA: locally noetherian).
+
+**Proved:**
+
+- X.1.1 (`isEquivalence_formalFiniteEtale_toZero`, `ExposeX/FormalCompletion.lean`), with the
+  formal completion represented by the tower of infinitesimal neighbourhoods.
+- The conditions `Lef` and `Leff` (X.2.1), and X.2.3–X.2.5 for étale coverings
+  (`ExposeX/LefschetzCondition.lean`; Stacks 0EKP, 0EL8, 0EK1); the surjectivity of
+  `π₁(Y) → π₁(X)` in X.2.6 under `Lef`, and injectivity under `Leff`.
+- Purity (X.3.1, X.3.2), X.3.4 (ii) with depth `≥ 2`, X.3.7 (connectedness; the `π₁` statement for
+  affine `X`), X.3.8 (`ExposeX/Purity.lean`).
+- X.3.10 under `Leff` and purity, and with SGA's hypotheses (regular, or complete intersection in
+  the Stacks sense, Tag 09Q3) (`ExposeX/LefschetzTheorem.lean`; Stacks 0EK1, 0EY7, 0BQA).
+- X.3.9 (i) with depth `≥ 3` in place of SGA's hypotheses; the effectivity half of X.3.9 (ii)
+  under the Stacks hypotheses.
+
+**Stated, not proved:** X.2.1 (`LocalLefschetzStatement`), X.2.2
+(`ProjectiveLefschetzStatement`), the second half of X.2.6 (`ProfiniteLimitStatement`), X.3.3,
+X.3.5, X.3.6 and X.3.9 in SGA's form. Missing: the translation of SGA's depth hypotheses through
+VIII.2.3, the finite flat coverings `P_U` of X.2.3–X.2.4, and full faithfulness on non-affine
+opens.
 
 ## SGA 2, Exposé XIV — Depth and Lefschetz theorems in étale cohomology
 

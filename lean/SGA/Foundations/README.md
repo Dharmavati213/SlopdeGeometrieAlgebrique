@@ -208,7 +208,10 @@ Items are in the order of the exposés. Files are under `SGA/SGA1/` unless the p
   - XII.5.1 for `A` of finite type over `ℂ` with `ringKrullDim A ≤ 1` (`curveRiemannExistence`),
     and for a scheme locally of finite type over `ℂ` with `topologicalKrullDim ≤ 1`
     (`schemeCurveRiemannExistence`), both in `ExposeXII/RiemannCurvesExistence.lean`.
-- **Missing.** Higher dimension.
+- **Missing.** Non-projective `X` of dimension `≥ 2`: the extension of a finite covering across
+  the boundary of a projective compactification (Grauert–Remmert, XII.5.4) and finite direct
+  images of coherent analytic sheaves. For `X` H-projective XII.5.1 and XII.5.2 are proved, from
+  GAGA (2026-12-02, axiom-ret; `ExposeXII/RiemannProjective.lean`).
 
 ### XII.5.2
 

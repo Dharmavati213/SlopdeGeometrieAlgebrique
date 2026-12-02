@@ -26,8 +26,8 @@ cover):
 * `exists_isoSeq_of_smooth_formal_lifts`: III.6.10, uniqueness, over a noetherian local ring
   with `𝓘 = 𝔪`, from III.5.8 (`exists_isoSeq_of_flat`).
 
-The existence halves need the obstruction class of III.6.3, which is not formalized in general;
-its formal part is `CechObstruction.lean` and its band `LiftBand.lean`.
+The existence half of III.6.7 is in `SmoothLiftExistence.lean` (Čech route of III.6.3, with the
+identification of the band with a quasi-coherent module as a hypothesis).
 -/
 
 universe u

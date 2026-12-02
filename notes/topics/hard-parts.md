@@ -378,6 +378,11 @@ and regular over `𝒪_{S,s}` (XIII.5.4 over a general base: `X' → S` smooth a
 formal étaleness of the strict henselization), `𝒪^{sh}` normal with `(fᵢ)` distinct primes;
 plus the tameness transfer to `A_(fᵢ)` (char `p`) and TAME-8 (mixed characteristic). See
 `../log/2026-12-02-axiom-xiv120-xiv120-normal-base.md`.
+(2026-12-02, axiom-tame8) TAME-8 is proved, and with it XIII.5.5 over every locally noetherian
+base with normal local rings, in every characteristic (`relativeAbhyankarOver_of_isIntegrallyClosed`,
+`ExposeXIII/RelativeAbhyankarNormalMixed.lean`; regular bases: `relativeAbhyankarOver_of_isRegular`).
+What remains for 2.3 a)/2.4 1) is non-normal `S` (SGA 2 XIV 1.20 beyond normal bases) and the
+quantification over all `S`. See `../log/2026-12-02-axiom-tame8-xiii52-mixed-characteristic.md`.
 Already proved:
 - the characterization `isLocallyConstantConstructible_and_isTamelyRamifiedSheaf_iff`;
 - locally constant constructible sheaves ≌ FEt, as `fetEquivLocallyConstantFiniteSheaf`
@@ -764,6 +769,11 @@ Below, for each item: the main results, and what is hard in the rest.
     the parameter algebra, the quasi-section, the fibrewise-trivial descent, divisor extension in
     dim `≥ 2`, normal `X` (needs local irreducibility of normal varieties, C30). Handoff:
     `../log/2026-10-04-ret-hd-round1.md`.
+  - RESOLVED for H-projective `X` (2026-12-02, axiom-ret): `isEquivalence_schemePointsFunctor_of_isHProjective`
+    and XII.5.2 (`ExposeXII/RiemannProjective.lean`), by GAGA applied to `p_* p⁻¹ 𝒪_{X^an}` and
+    local models on affine opens (no analytic Spec). Quasi-projective `X` reduces to extending
+    `p_* 𝒪_E` to a finitely presented algebra on `X̄^an` (Grauert–Remmert XII.5.4 + finite direct
+    images). Log: `../log/2026-12-02-axiom-ret-riemann-existence-projective.md`.
 - **XII.5.2 for singular `X`** (`LocallyContractibleStatement`). No triangulation is needed:
   XII.5.2 holds for every connected `X` given XII.5.1
   (`ExposeXII.schemeFundamentalGroupComparison_of_riemannExistence`), because SGA uses only that

@@ -136,6 +136,12 @@ import SGA.SGA1.ExposeXII.GAGASerreStepTransfer
 import SGA.SGA1.ExposeXII.GAGASerreStep
 import SGA.SGA1.ExposeXII.GAGASerreQuotient
 import SGA.SGA1.ExposeXII.GAGASerreEssSurj
+import SGA.SGA1.ExposeXII.CoveringAlgebra
+import SGA.SGA1.ExposeXII.CoveringAnalyticSpace
+import SGA.SGA1.ExposeXII.GAGAValuesContinuous
+import SGA.SGA1.ExposeXII.GAGACoveringAlgebra
+import SGA.SGA1.ExposeXII.GAGACoveringStalk
+import SGA.SGA1.ExposeXII.RiemannProjective
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

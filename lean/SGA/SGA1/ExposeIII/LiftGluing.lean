@@ -18,8 +18,8 @@ This file is that sentence: `exists_smooth_lift_of_opensGlueData`. The `Xⁱ` wi
 and transition isomorphisms are gluing data along open subschemes
 (`AlgebraicGeometry.Scheme.OpensGlueData`); if the overlaps lie over `U_i ∩ U_j` and the
 closed immersions `Uᵢ ⟶ Xⁱ` are compatible in the glued scheme, the glued scheme is smooth over
-the base and reduces to `X₀`. The construction of the gluing data from transition isomorphisms
-satisfying the cocycle condition (`CechObstruction.lean`) is not formalized.
+the base and reduces to `X₀`. The gluing data built from local flat lifts and transition
+isomorphisms satisfying the cocycle condition are in `LiftCechGluing.lean`.
 -/
 
 universe u

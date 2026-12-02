@@ -209,6 +209,7 @@ import SGA.Foundations.Dimension.StalkKrullDim
 import SGA.Foundations.Etale.BaseChange
 import SGA.Foundations.Etale.ChangeOfGroup
 import SGA.Foundations.Etale.ConstantScheme
+import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FormallySmoothNoetherian
 import SGA.Foundations.Etale.Functoriality
 import SGA.Foundations.Etale.GabberDescent
@@ -453,6 +454,9 @@ import SGA.Foundations.Analytic.CoherentSectionsComplex
 import SGA.Foundations.Analytic.CoherentSheaf
 import SGA.Foundations.Analytic.CoherentStatements
 import SGA.Foundations.Analytic.CoherentTheoremBBox
+import SGA.Foundations.Analytic.CoveringModule
+import SGA.Foundations.Analytic.CoveringModuleFinite
+import SGA.Foundations.Analytic.CoveringModuleLocal
 import SGA.Foundations.Analytic.DolbeaultBound
 import SGA.Foundations.Analytic.DolbeaultFormSheaf
 import SGA.Foundations.Analytic.DolbeaultForms
@@ -475,6 +479,7 @@ import SGA.Foundations.Analytic.HolomorphicFrechet
 import SGA.Foundations.Analytic.HolomorphicFrechetCoeff
 import SGA.Foundations.Analytic.HolomorphicFrechetMontel
 import SGA.Foundations.Analytic.LaurentEval
+import SGA.Foundations.Analytic.LocalHomeomorphSpace
 import SGA.Foundations.Analytic.LocalModelEmbedding
 import SGA.Foundations.Analytic.LocalModelPushforward
 import SGA.Foundations.Analytic.ModulesBaseChange
@@ -490,6 +495,7 @@ import SGA.Foundations.Analytic.ModulesHomAnalytificationIso
 import SGA.Foundations.Analytic.ModulesHomExact
 import SGA.Foundations.Analytic.ModulesHomFree
 import SGA.Foundations.Analytic.ModulesHomLocal
+import SGA.Foundations.Analytic.ModulesHomMap
 import SGA.Foundations.Analytic.ModulesHomPresentation
 import SGA.Foundations.Analytic.ModulesHomPullback
 import SGA.Foundations.Analytic.ModulesHomPullbackComparison
@@ -555,6 +561,7 @@ import SGA.Foundations.Cohomology.TwistClosedImmersion
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral
 import SGA.Foundations.CommAlg.DominatingDVRLift
+import SGA.Foundations.CommAlg.FiniteEtaleOfSplitting
 import SGA.Foundations.CommAlg.FlatResidueExtension
 import SGA.Foundations.CommAlg.FlatResidueExtensionColimit
 import SGA.Foundations.CommAlg.FlatResidueExtensionCompletion

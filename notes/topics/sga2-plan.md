@@ -49,6 +49,12 @@ non-normal base was not settled. 0EYB does not apply (it needs `Z_s = ∅` over 
 - The repo's EGA III 4.1.5 proof (`Foundations/Cohomology/FormalFunctions.lean`) uses properness only
   for Rees-finiteness, which is IX.1.1's hypothesis: a refactor gives the φ side of IX.1.1.
 
+**Progress (sga2-x, 2026-12-02).** X started in `lean/SGA/SGA2/ExposeX/` (log
+`2026-12-02-sga2-x-lefschetz-conditions.md`): `Lef`/`Leff`/`IsPurePair`/`IsPure` defined; X.1.1,
+X.2.3 (i), X.2.4, X.2.5, X.2.6 (first half, injectivity), X.3.4, X.3.8, X.3.10 (general, from 0EK1 +
+0EY7) proved; X.2.1, X.2.2, X.3.3, X.3.5, X.3.6, X.3.9 stated with the Stacks-provable halves. The
+`Lef ⇒` Stacks colimit bridge is `Lef.finiteLocallyFreeComplete`.
+
 ## Recommended order of attack
 
 Effort in lines; S/M/L as above. Phases 0–2 are prerequisites or cheap transfers; each later phase
