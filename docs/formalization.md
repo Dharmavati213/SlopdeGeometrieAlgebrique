@@ -1373,6 +1373,28 @@ Barrel `SGA.SGA2.ExposeVIII`, on the same footing as Exposés X and XI.
 duality for the single-degree forms, a truncated Leray argument for VIII.3.1, Cohen–Macaulay
 dimension theory for VIII.3.2.
 
+## SGA 2, Exposé IX — Algebraization of formal coherent sheaves
+
+Barrel `SGA.SGA2.ExposeIX`, on the same footing as Exposés VIII, X and XI. The hypotheses (`A` a
+quotient of a regular ring, the set `T'` of IX (1.33)) are translated into SGA 2 VIII's vocabulary
+and the Stacks library's in `ExposeIX/RegularQuotient.lean`.
+
+**Proved:**
+
+- IX.1.5 (`isIso_globalToFormalSections_of_le_depth`, `ExposeIX/Comparison.lean`; Stacks 0EIG),
+  without the hypothesis that `t` is `F`-regular.
+- IX.2.2 for `T ⊆ V(t)` (`essImage_completionFunctor_of_le_depth`) and IX.2.3
+  (`essImage_completionFunctor_of_isLocalRing`) (`ExposeIX/Existence.lean`; Stacks 0EKZ, 0EIL, with
+  VIII.2.3). "`t` is 𝔉-regular" is the Stacks library's `HasPrincipalShortExactSequences`.
+- IX.1.3 from IX.1.1 (`completeBaseComparisonStatement_of`).
+
+**Stated, not proved:** IX.1.1 (the `φ` side, affine base), IX.1.2, IX.1.4, and IX.2.1 in the
+principal, `t`-regular case (`ExposeIX/FormalFunctions.lean`, `ExposeIX/Existence.lean`). Missing:
+the Artin–Rees argument of `Foundations/Cohomology/ArtinRees.lean` without properness (≈300 lines,
+for IX.1.1); IX.1.4 in degrees `> 0` (Stacks 0EKM works with Čech complexes); IX.2.2 for
+`T ⊄ V(t)` (identifying the two formal completions); the maps `ψ`, `ρ` of IX.1 (no cohomology of
+formal schemes).
+
 ## SGA 2, Exposé X — Lefschetz theorems for the fundamental group
 
 Barrel `SGA.SGA2.ExposeX`. This exposé follows the SGA 1 conventions and is built on
@@ -1386,13 +1408,15 @@ Barrel `SGA.SGA2.ExposeX`. This exposé follows the SGA 1 conventions and is bui
 - The conditions `Lef` and `Leff` (X.2.1), and X.2.3–X.2.5 for étale coverings
   (`ExposeX/LefschetzCondition.lean`; Stacks 0EKP, 0EL8, 0EK1); the surjectivity of
   `π₁(Y) → π₁(X)` in X.2.6 under `Lef`, and injectivity under `Leff`.
-- Purity (X.3.1, X.3.2), X.3.4 (ii) with depth `≥ 2`, X.3.7 (connectedness; the `π₁` statement for
-  affine `X`), X.3.8 (`ExposeX/Purity.lean`).
+- Purity (X.3.1, X.3.2), X.3.4 (ii) with depth `≥ 2`, X.3.8 (`ExposeX/Purity.lean`); X.3.7 in
+  general (`surjective_map_of_bijective`, `connectedSpace_iff_of_bijective`), X.3.6 in SGA's form
+  (`pureDescentStatement`), X.3.5 (ii) ⇔ (iii) (`forall_bijective_iff_forall_two_le_depth`; Stacks
+  0EY0, 0E9I) and X.3.3 "⇐" for noetherian `X` with depth `≥ 2` on `Z` assumed, which holds where
+  SGA uses it (`isPurePair_of_forall_isPure`) (`ExposeX/PureDescent.lean`).
 - X.3.10 under `Leff` and purity, and with SGA's hypotheses (regular, or complete intersection in
   the Stacks sense, Tag 09Q3) (`ExposeX/LefschetzTheorem.lean`; Stacks 0EK1, 0EY7, 0BQA).
-- X.3.9 (i) with depth `≥ 3` in place of SGA's hypotheses; the effectivity half of X.3.9 (ii)
-  under the Stacks hypotheses.
-
+- X.3.9 (i) and (ii) in SGA's form (`purityHypersurfaceStatement`,
+  `ExposeX/PurityHypersurface.lean`, from X.2.1).
 - X.2.1 (`localLefschetzStatement`, `ExposeX/LocalLefschetz.lean`) and X.2.2
   (`projectiveLefschetzStatement`, `ExposeX/ProjectiveLefschetz.lean`): SGA's depth hypotheses give
   the finiteness of `H¹_𝔪`, `H²_𝔪` that the Stacks library's algebraization needs (0EKV, 0BLV, 0EL2;
@@ -1400,8 +1424,10 @@ Barrel `SGA.SGA2.ExposeX`. This exposé follows the SGA 1 conventions and is bui
   points of `Y`, as in SGA); the condition for every open `U ⊇ Y` by Hartogs (0E9I).
 - X.2.6, second half (`profiniteLimitStatement`, `ExposeX/ProfiniteLimit.lean`).
 
-**Stated, not proved:** X.3.3, X.3.5, X.3.6 and X.3.9 in SGA's form. Missing: the finite flat
-coverings `P_U` of X.2.3–X.2.4, and full faithfulness on non-affine opens.
+**Stated, not proved:** X.3.3 "⇒", and "⇐" without the depth hypothesis; X.3.5 in full. Both need
+`Et(Spec 𝒪_{X,z}) = colim Et(V)` (the Stacks library's spreading-out lemmas for it are private).
+Purity alone does not give depth `≥ 2`: `k + (x, y)k'⟦x, y⟧`, `k'/k` purely inseparable, is pure
+of depth 1. Not formalized: the finite flat coverings `P_U` of X.2.3–X.2.4.
 
 ## SGA 2, Exposé XI — Lefschetz theorems for the Picard group
 

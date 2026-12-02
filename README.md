@@ -67,11 +67,12 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |
 | SGA 2, Lean: I–IV, VI | partial: local cohomology with closed and locally closed supports and its spectral sequence (I), affine comparisons and Koszul complexes (II), depth (III), dualizing modules and functors (IV), Ext with supports (VI) |
 | SGA 2, Lean: VII | VII.1.3 on locally noetherian schemes |
-| SGA 2, Lean: X | Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.10 and more proved on SGA 1's foundations and the Stacks library; X.3.3, X.3.5, X.3.6, X.3.9 stated |
+| SGA 2, Lean: X | Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.6–X.3.10 and more proved on SGA 1's foundations and the Stacks library; X.3.3, X.3.5 in part |
 | SGA 2, Lean: XIV | XIV 1.20 for finite étale coverings over a normal base |
 | SGA 2, Lean: XI | Lefschetz theorems for Pic: parafactoriality, XI.3.4–3.8, XI.3.13, XI.3.16–3.17 proved; the global theorems stated |
 | SGA 2, Lean: VIII | the finiteness theorem VIII.2.3 and VIII.2.5 |
-| SGA 2, Lean: IX, XII, XIII | not started |
+| SGA 2, Lean: IX | algebraization: IX.1.5, IX.2.3, IX.2.2 for `T ⊆ V(t)` |
+| SGA 2, Lean: XII, XIII | not started |
 | SGA 3, English | foreword, introduction and Exposés I–XXVI ([`translation/SGA3/`](translation/SGA3/)) |
 | SGA 4, English | Exposés I–XIX and Vbis ([`translation/SGA4/`](translation/SGA4/)) |
 | SGA 3 and SGA 4 Lean, SGA 4½–7 | not started |

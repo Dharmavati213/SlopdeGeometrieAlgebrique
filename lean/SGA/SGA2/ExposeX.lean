@@ -11,6 +11,8 @@ import SGA.SGA2.ExposeX.PuncturedSpectrumDepth
 import SGA.SGA2.ExposeX.LocalLefschetz
 import SGA.SGA2.ExposeX.ProjectiveLefschetz
 import SGA.SGA2.ExposeX.ProfiniteLimit
+import SGA.SGA2.ExposeX.PureDescent
+import SGA.SGA2.ExposeX.PurityHypersurface
 
 /-!
 # SGA 2, Exposé X: Lefschetz theorems for the fundamental group
@@ -31,7 +33,12 @@ noetherian).
 * `LocalLefschetz`, `ProjectiveLefschetz`, `PuncturedSpectrumDepth`: X.2.1
   (`localLefschetzStatement`) and X.2.2 (`projectiveLefschetzStatement`), SGA's depth hypotheses
   being turned into the Stacks library's (Stacks 0EKV, 0BLV, 0EL2, 0EL7, 0E9I, 0EFD);
-* `ProfiniteLimit`: the second half of X.2.6 (`profiniteLimitStatement`).
+* `ProfiniteLimit`: the second half of X.2.6 (`profiniteLimitStatement`);
+* `PureDescent`: X.3.6 (`pureDescentStatement`), X.3.7 in general (`surjective_map_of_bijective`,
+  `connectedSpace_iff_of_bijective`), X.3.5 (ii) ⇔ (iii)
+  (`forall_bijective_iff_forall_two_le_depth`, Stacks 0EY0, 0E9I), and X.3.3 "⇐" with depth `≥ 2`
+  on `Z` assumed (`isPurePair_of_forall_isPure`);
+* `PurityHypersurface`: X.3.9 (`purityHypersurfaceStatement`).
 
-Stated only (`…Statement`): X.3.3, X.3.5, X.3.6 and X.3.9. See `docs/formalization.md`.
+Stated only (`…Statement`): X.3.3 and X.3.5 in full. See `docs/formalization.md`.
 -/

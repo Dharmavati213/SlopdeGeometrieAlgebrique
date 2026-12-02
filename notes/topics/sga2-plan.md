@@ -81,6 +81,18 @@ scheme-level 0FCC (`Foundations/Dimension/CodimDepth.lean`), `Ideal.depth` = Sta
 regularity (0FCC + chain argument): use `lt_depth_add_codimInClosure_of_le_depth(_of_opens)` to
 turn SGA's "depth ≥ n where c = 1" hypotheses (X, XI, XII) into Stacks' `depth + dim > n`.
 
+**Progress (sga2-ix, 2026-12-02).** IX in `lean/SGA/SGA2/ExposeIX/` (log
+`2026-12-02-sga2-ix-local-algebraization.md`): IX.1.5 proved from 0EIG (without `t` regular),
+IX.2.3 and IX.2.2 for `T ⊆ V(t)` from 0EKZ + 0EIL (finiteness of `H^{0,1}(U, F₀)` from VIII.2.3);
+IX.1.1–1.4 and IX.2.1 (principal, `t` regular) as statements, IX.1.3 derived from IX.1.1. X in
+`ExposeX/PureDescent.lean` and `ExposeX/PurityHypersurface.lean`: X.3.5 (ii) ⇔ (iii) (0EY0 (3),
+0E9I), full faithfulness of `Et(V) → Et(V ∩ U)` on every open under `𝒪_X ≅ i_*𝒪_U`, X.3.6
+(`pureDescentStatement`) and X.3.7 in general, X.3.3 "⇐" for noetherian `X` with `depth ≥ 2` on
+`Z`, X.3.9 in full (`purityHypersurfaceStatement`, on sga2-x2's X.2.1). Open: X.3.3 "⇒" and the
+full faithfulness half of "⇐" without depth (both need `Et(Spec 𝒪_{X,z}) = colim Et(V)`);
+IX.1.1 φ side (refactor `Foundations/Cohomology/ArtinRees.lean` to assume Rees-finiteness instead
+of properness); IX.1.4 in degrees `> 0` (0EKM is in a Čech model).
+
 ## Recommended order of attack
 
 Effort in lines; S/M/L as above. Phases 0–2 are prerequisites or cheap transfers; each later phase

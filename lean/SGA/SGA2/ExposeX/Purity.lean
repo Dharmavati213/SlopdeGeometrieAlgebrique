@@ -38,14 +38,19 @@ form of Hartogs: `Γ(U, 𝒪) = A`), so the two notions agree (`isPure_iff_hasPu
 * `isPure_of_isCompleteIntersectionRing`: X.3.4 (ii), from [Stacks, Tag 0BPD], for Stacks' notion
   of complete intersection and with `depth A ≥ 2` assumed.
 * `essSurj_pullback_of_forall_isPure`: the effectivity half of X.3.3, "⇐" ([Stacks, Tag 0EY7]);
-  `PurePairStatement` is X.3.3 itself.
+  `PurePairStatement` is X.3.3 itself (its "⇐" with `depth ≥ 2` on `Z` is
+  `isPurePair_of_forall_isPure` in `SGA.SGA2.ExposeX.PureDescent`).
 * `isPure_of_isPure_adicCompletion`: X.3.8.
 * `essSurj_pullback_of_flat_of_surjective`: X.3.6, effectivity half, for `V = X`;
-  `PureDescentStatement` is X.3.6 itself.
+  `PureDescentStatement` is X.3.6 itself, proved as `pureDescentStatement` in
+  `SGA.SGA2.ExposeX.PureDescent`.
 * `connectedSpace_iff_of_bijective_appTop`, `surjective_map_of_isIso_appTop`: X.3.7 (the
-  statement on `π₁` for `X` affine).
+  statement on `π₁` for `X` affine; the general case is `surjective_map_of_bijective` in
+  `SGA.SGA2.ExposeX.PureDescent`).
 * `HartogsStatement` (X.3.5), `PurityHypersurfaceStatement` (X.3.9): statements, with the special
   cases the Stacks Project proves (`isPure_of_isPure_quotient`, `isPure_quotient_of_isPure`).
+  X.3.9 is proved as `purityHypersurfaceStatement` (`SGA.SGA2.ExposeX.PurityHypersurface`), X.3.5
+  (ii) ⇔ (iii) as `forall_bijective_iff_forall_two_le_depth` (`SGA.SGA2.ExposeX.PureDescent`).
 -/
 
 universe u
@@ -224,8 +229,9 @@ def PurePairStatement : Prop :=
     IsPurePair X Z ↔ ∀ z ∈ Z, IsPure (X.presheaf.stalk z)
 
 /-- X.3.3, "⇐", effectivity half ([Stacks, Tag 0EY7]): if `X` is noetherian, `U ⊆ X` open and
-`𝒪_{X,x}` is pure at every `x ∉ U`, every étale covering of `U` extends to `X`. (Full
-faithfulness, and the same for every open `V` of `X`, are not formalized.) -/
+`𝒪_{X,x}` is pure at every `x ∉ U`, every étale covering of `U` extends to `X`. (The pair
+version, with full faithfulness from `depth ≥ 2` on `X ∖ U`, is `isPurePair_of_forall_isPure` in
+`SGA.SGA2.ExposeX.PureDescent`.) -/
 theorem essSurj_pullback_of_forall_isPure {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens)
     (h : ∀ x : X, x ∉ U → IsPure (X.presheaf.stalk x)) : (FEt.pullback U.ι).EssSurj :=
   essSurj_finiteEtaleBaseChange_of_hasPurity U.ι fun x hx ↦
@@ -263,8 +269,8 @@ free coherent `𝒪_{V ∩ U}`-modules is fully faithful;
 open `V`;
 (iii) `depth 𝒪_{X,z} ≥ 2` for every `z ∈ Z`.
 (ii) ⇔ (iii) is SGA 2 III.3.5, proved in the repository for SGA 2's own depth
-(`SGA.SGA2.ExposeIII.structureStalkDepth_two_le_iff_restriction_bijective`); it is not imported
-here. -/
+(`SGA.SGA2.ExposeIII.structureStalkDepth_two_le_iff_restriction_bijective`) and, for Stacks'
+depth, as `forall_bijective_iff_forall_two_le_depth` (`SGA.SGA2.ExposeX.PureDescent`). -/
 def HartogsStatement : Prop :=
   ∀ (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens), List.TFAE
     [∀ (V : X.Opens) (F G : V.toScheme.Modules),
@@ -278,7 +284,8 @@ def HartogsStatement : Prop :=
         2 ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
           (X.presheaf.stalk x)]
 
-/-- SGA 2 X.3.6 (statement only), descent of purity: let `X` be locally noetherian, `U` open with
+/-- SGA 2 X.3.6 (proved as `pureDescentStatement` in `SGA.SGA2.ExposeX.PureDescent`), descent
+of purity: let `X` be locally noetherian, `U` open with
 complement `Z` such that `𝒪_X → i_* 𝒪_U` is an isomorphism, and `f : X₁ ⟶ X` faithfully flat and
 quasi-compact. If `(X₁, f⁻¹(Z))` is pure, so is `(X, Z)`. -/
 def PureDescentStatement : Prop :=
@@ -354,8 +361,10 @@ theorem isPure_of_isPure_adicCompletion [IsNoetherianRing A]
 
 /-! ### X.3.9: the key lemma -/
 
-/-- SGA 2 X.3.9 (statement only). Let `A` be a noetherian local ring, quotient of a regular local
-ring, and `t ∈ 𝔪` an `A`-regular element such that `A` is `t`-adically complete; set `B = A/tA`.
+/-- SGA 2 X.3.9 (proved as `purityHypersurfaceStatement` in
+`SGA.SGA2.ExposeX.PurityHypersurface`). Let `A` be a noetherian local ring, quotient of a regular
+local ring, and `t ∈ 𝔪` an `A`-regular element such that `A` is `t`-adically complete; set
+`B = A/tA`.
 (i) If `depth A_𝔭 ≥ 2` for every prime `𝔭` with `dim A/𝔭 = 1`, then `B` pure implies `A` pure.
 (ii) If moreover `A_𝔭` is pure when `t ∉ 𝔭` and `depth A_𝔭 ≥ 3` when `t ∈ 𝔭` (for `dim A/𝔭 = 1`),
 then `A` pure implies `B` pure.

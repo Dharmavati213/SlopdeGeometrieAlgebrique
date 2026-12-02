@@ -469,6 +469,8 @@ import SGA.Foundations.Analytic.DolbeaultLocal
 import SGA.Foundations.Analytic.DolbeaultOffSupport
 import SGA.Foundations.Analytic.DolbeaultParam
 import SGA.Foundations.Analytic.DolbeaultPartial
+import SGA.Foundations.Analytic.FiniteMapStalk
+import SGA.Foundations.Analytic.FiniteMapStatements
 import SGA.Foundations.Analytic.FrechetClosedGraph
 import SGA.Foundations.Analytic.FrechetCompactPerturbation
 import SGA.Foundations.Analytic.FrechetOpenMapping
@@ -550,6 +552,10 @@ import SGA.Foundations.Analytic.StructureSheafCoherentStacksLocal
 import SGA.Foundations.Analytic.Syzygy
 import SGA.Foundations.Analytic.SyzygyResolution
 import SGA.Foundations.Analytic.TheoremB
+import SGA.Foundations.Analytic.WeierstrassMap
+import SGA.Foundations.Analytic.WeierstrassModel
+import SGA.Foundations.Analytic.WeierstrassPolynomialStalk
+import SGA.Foundations.Analytic.WeierstrassSubspace
 import SGA.Foundations.ArithmeticSurface.Model
 import SGA.Foundations.ArithmeticSurface.ModelStatements
 import SGA.Foundations.ArithmeticSurface.Statements
