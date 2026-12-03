@@ -9,6 +9,8 @@ import SGA.SGA4.ExposeXVIII.UpperShriekFunctoriality
 import SGA.SGA4.ExposeXVIII.UpperShriekOpenImmersion
 import SGA.SGA4.ExposeXVIII.CohenMacaulayMorphisms
 import SGA.SGA4.ExposeXVIII.ConnectedNeighbourhood
+import SGA.SGA4.ExposeXVIII.TopDegree
+import SGA.SGA4.ExposeXVIII.TorsionSheavesAsLimits
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

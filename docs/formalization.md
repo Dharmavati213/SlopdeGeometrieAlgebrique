@@ -406,7 +406,9 @@ projective `gr`; VI.11 b), f); XII.2.1 (ii), (iii), (v), XII.3.1 (x) and XII.3.2
 singular points, the first part of IX.5.8, VIII.4.9 (last example, over `ℤ`), VIII.4.10 for 4.1–4.6, V.9
 (`notes/log/2026-12-03-sga1-next2-torsors-quotients-groupoids.md`). Also XI.2 as groups (Baer sum) and
 for isogenies that are not étale, the second part of IX.5.8, and III.7.1 in part
-(`notes/log/2026-12-03-sga1-next3-baer-sum-isogenies-quotient-pi1.md`). What is open in SGA 1 is listed in
+(`notes/log/2026-12-03-sga1-next3-baer-sum-isogenies-quotient-pi1.md`). Also III.7.1 for sheaves of finite
+type, VIII.4.10, IX.5.7 (universe 0, proper connected `X`), XI.6.11 in part, XII.3.1 (vi)
+(`notes/log/2026-12-03-sga1-next4-locally-free-lifts-ix57-witt.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -981,8 +983,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`isCohomologicallyProperLEOneGroup_of_isProper_of_locallyConstant`), one direction of 1.9, and the
   surjectivity in 1.13 2) (`notes/log/2026-12-03-axiom-xiii11-xiii14-locally-constant-groups.md`).
 
-Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, the rest of 1.4, 1.8, 1.9, 1.13
-and 1.14 in dimension `≤ 1` for groups, the non-abelian XV 2.1.
+- 1.4 in dimension `≤ 1` for `f` proper and every ind-finite sheaf of groups
+  (`isCohomologicallyProperLEOneGroup_of_isProper`; not for stacks), 1.9 and 1.13 2) as in SGA, 5.6 as
+  `∏ ℤ_ℓ(1)` (`tameFundamentalGroupEquivProd`), 2.7 1) and part of 2.8 for sheaves of sets
+  (`notes/log/2026-12-03-axiom-xiii12-xiii14-ind-finite-groups.md`).
+
+Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, 1.8, 1.13 3) and 1.14 in
+dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1753,6 +1760,10 @@ matches: `notes/topics/sga4-plan.md`.
   (`notes/log/2026-12-03-sga4-4-cheap-rows.md`). XI 4.3 (ii) is false as printed and proved for separated
   targets; XVII 5.5.37 is false as printed (`not_exists_fixedPart_add_nilpotentPart`); IV 9.4.6, XVI 2.2
   and XVIII 2.2 have misprints or words left out; XVIII 1.5.9 is corrected by the new edition's note.
+
+- XVII 5.4.3 (Künneth; the two sides are isomorphic, SGA's own arrow is not shown to be the isomorphism), XVI
+  2.3 and 2.5, VII 5.13, and other items of VI–IX, XVI–XVIII, most for a constant ring in which some `m > 0` is
+  zero (`notes/log/2026-12-03-sga4-5-kunneth-top-degree.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

@@ -88,6 +88,7 @@ import SGA.SGA1.ExposeIX.EquivariantFundamentalGroup
 import SGA.SGA1.ExposeIX.EquivariantExactSequence
 import SGA.SGA1.ExposeIX.QuotientFundamentalGroup
 import SGA.SGA1.ExposeIX.InertiaSection
+import SGA.SGA1.ExposeIX.FinitePresentationCharZero
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 

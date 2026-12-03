@@ -8,6 +8,10 @@ import SGA.SGA4.ExposeXVII.Constructibility
 import SGA.SGA4.ExposeXVII.ProperBaseChangeComplexes
 import SGA.SGA4.ExposeXVII.ProperExtensionByZero
 import SGA.SGA4.ExposeXVII.SemilinearFrobenius
+import SGA.SGA4.ExposeXVII.CohomologicalDimension
+import SGA.SGA4.ExposeXVII.CompactSupportComplexes
+import SGA.SGA4.ExposeXVII.Kunneth
+import SGA.SGA4.ExposeXVII.TorDimension
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

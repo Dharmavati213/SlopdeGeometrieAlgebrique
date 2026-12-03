@@ -101,6 +101,8 @@ import SGA.SGA1.ExposeXI.OrthogonalTorsors
 import SGA.SGA1.ExposeXI.PrincipalH1Group
 import SGA.SGA1.ExposeXI.BaerSum
 import SGA.SGA1.ExposeXI.IsogenyQuotient
+import SGA.SGA1.ExposeXI.ArtinSchreierWittAlgebra
+import SGA.SGA1.ExposeXI.ArtinSchreierWitt
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

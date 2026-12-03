@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeVI.Finiteness
 import SGA.SGA4.ExposeVI.QuasiCompactObjects
+import SGA.SGA4.ExposeVI.FiniteCoverings
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

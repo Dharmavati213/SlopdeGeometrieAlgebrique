@@ -197,6 +197,7 @@ import SGA.SGA1.ExposeXII.InjectiveConverse
 import SGA.SGA1.ExposeXII.RiemannExistenceMap
 import SGA.SGA1.ExposeXII.LocalRingsGlobal
 import SGA.SGA1.ExposeXII.MonomorphismComparison
+import SGA.SGA1.ExposeXII.MorphismComparisonReduced
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

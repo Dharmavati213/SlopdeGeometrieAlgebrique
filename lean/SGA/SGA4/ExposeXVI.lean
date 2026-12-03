@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXVI.SmoothBaseChange
 import SGA.SGA4.ExposeXVI.ProperSmoothAndPurity
+import SGA.SGA4.ExposeXVI.ConnectedBase
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications
