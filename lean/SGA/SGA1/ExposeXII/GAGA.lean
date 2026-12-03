@@ -151,11 +151,12 @@ def CoherentEquivalenceStatement : Prop :=
     ∀ 𝓕 : (analyticSpace X).Modules, SheafOfModules.IsFinitePresentation.{0} 𝓕 →
       ∃ F : X.Modules, F.IsCoherent ∧ Nonempty ((analytification X).obj F ≅ 𝓕)
 
-/-- XII.4.5 (statement only): for proper `ℂ`-schemes `X` and `Y`, the map `f ↦ f^an` from
+/-- XII.4.5 (proved as `analyticFullyFaithfulStatement` in `SGA.SGA1.ExposeXII.GAGAMorphism`): for
+proper `ℂ`-schemes `X` and `Y`, the map `f ↦ f^an` from
 `ℂ`-morphisms `X → Y` to `ℂ`-linear morphisms of analytic spaces `X^an → Y^an` is bijective
 (`X ↦ X^an` is fully faithful on proper `ℂ`-schemes). Stated in universe `0`. Injectivity is
 proved for all separated `X`, `Y` locally of finite type
-(`AnalyticGluing.injective_analyticMapCLinear`, `AnalyticFaithful.lean`); surjectivity is open. -/
+(`AnalyticGluing.injective_analyticMapCLinear`, `AnalyticFaithful.lean`). -/
 def AnalyticFullyFaithfulStatement : Prop :=
   ∀ (X Y : Scheme.{0}) [X.Over (Spec (.of ℂ))] [Y.Over (Spec (.of ℂ))]
     [IsProper (X ↘ Spec (.of ℂ))] [IsProper (Y ↘ Spec (.of ℂ))],

@@ -139,6 +139,12 @@ import SGA.SGA1.ExposeXIII.AbhyankarMixedKummer
 import SGA.SGA1.ExposeXIII.AbhyankarMixed
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarMixed
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarNormalMixed
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessGroups
+import SGA.SGA1.ExposeXIII.NormalCrossingsBaseChange
+import SGA.SGA1.ExposeXIII.KummerConnectedFibres
+import SGA.SGA1.ExposeXIII.KummerConnectedCoverings
+import SGA.SGA1.ExposeXIII.TameBaseChangeFromBase
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarUnique
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

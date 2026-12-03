@@ -166,6 +166,7 @@ import SGA.Foundations.Cohomology.UniformVanishing
 import SGA.Foundations.Cohomology.ZariskiConnectedness
 import SGA.Foundations.CommAlg.AuslanderBuchsbaum
 import SGA.Foundations.CommAlg.BasicOpenHartogs
+import SGA.Foundations.CommAlg.ConnectedAway
 import SGA.Foundations.CommAlg.Depth
 import SGA.Foundations.CommAlg.DepthStacks
 import SGA.Foundations.CommAlg.Discriminant
@@ -268,12 +269,15 @@ import SGA.Foundations.Etale.PurityRegularMorphism
 import SGA.Foundations.Etale.Representable
 import SGA.Foundations.Etale.RepresentableGluing
 import SGA.Foundations.Etale.Restriction
+import SGA.Foundations.Etale.SectionsRestrict
 import SGA.Foundations.Etale.StacksComparison
 import SGA.Foundations.Etale.StructureSheaf
 import SGA.Foundations.Etale.Torsor
 import SGA.Foundations.Etale.TorsorCech
 import SGA.Foundations.Etale.TorsorDescent
 import SGA.Foundations.Etale.TorsorEtale
+import SGA.Foundations.Etale.TorsorHomSheaf
+import SGA.Foundations.Etale.TorsorHomSheafEtale
 import SGA.Foundations.Etale.TorsorPresheaf
 import SGA.Foundations.Etale.TorsorProduct
 import SGA.Foundations.Etale.TorsorPullback
@@ -604,6 +608,7 @@ import SGA.Foundations.Analytic.RungeParam
 import SGA.Foundations.Analytic.RungeProduct
 import SGA.Foundations.Analytic.RungeRect
 import SGA.Foundations.Analytic.RungeScheme
+import SGA.Foundations.Analytic.SheetSums
 import SGA.Foundations.Analytic.StructureSheafCoherent
 import SGA.Foundations.Analytic.StructureSheafCoherentStacks
 import SGA.Foundations.Analytic.StructureSheafCoherentStacksBridge
@@ -745,6 +750,8 @@ import SGA.Foundations.Semistable.NumericalTypeBound
 import SGA.Foundations.Semistable.SmoothCurve
 import SGA.Foundations.Semistable.Statements
 import SGA.Foundations.StrictHenselizationFormallyEtale
+import SGA.Foundations.StrictHenselizationWeaklyEtale
+import SGA.Foundations.StrictLocalizationWeaklyEtale
 import SGA.Foundations.SubschemeStalk
 import SGA.Foundations.Topology.FibreBundle
 import SGA.Foundations.Topology.FiniteCoveringBaseChange

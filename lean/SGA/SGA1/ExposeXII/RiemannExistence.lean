@@ -246,7 +246,8 @@ end SchemeLevel
 
 section Statements
 
-/-- XII.5.1 (statement only), "Riemann existence theorem": for a scheme `X` locally of finite
+/-- XII.5.1, "Riemann existence theorem" (proved as `schemeRiemannExistenceStatement` in
+`SGA.SGA1.ExposeXII.RiemannHigherNormal`): for a scheme `X` locally of finite
 type over `ℂ`, the functor `Y ↦ Y(ℂ)` from finite étale coverings of `X` to finite coverings of
 `X(ℂ)` is an equivalence of categories. (SGA uses finite étale coverings of the analytic space
 `X^an`; these are the finite topological coverings of `X(ℂ)`, the analytic structure lifting
@@ -260,7 +261,7 @@ def SchemeRiemannExistenceStatement : Prop :=
     [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of ℂ))],
     (schemePointsFunctor ℂ X).IsEquivalence
 
-/-- XII.5.1 (statement only), "Riemann existence theorem", affine case: for `A` of finite type
+/-- XII.5.1, "Riemann existence theorem", affine case (proved as `riemannExistenceStatement`): for `A` of finite type
 over `ℂ`, the functor `Ψ` from finite étale coverings of `X = Spec A` to finite coverings of
 `X(ℂ)` is an equivalence of categories. (SGA states it with finite étale coverings of the analytic
 space `X^an`; these are the same as finite topological coverings of `X(ℂ)`, the analytic

@@ -177,6 +177,23 @@ import SGA.SGA1.ExposeXII.GAGAProperPoints
 import SGA.SGA1.ExposeXII.GAGAProperExtension
 import SGA.SGA1.ExposeXII.GAGAProperEssSurj
 import SGA.SGA1.ExposeXII.GAGAProperFiniteEquivalence
+import SGA.SGA1.ExposeXII.MorphismExt
+import SGA.SGA1.ExposeXII.GAGAMorphismLocal
+import SGA.SGA1.ExposeXII.GAGAMorphism
+import SGA.SGA1.ExposeXII.RiemannHigherFibreDatum
+import SGA.SGA1.ExposeXII.RiemannHigherDominant
+import SGA.SGA1.ExposeXII.RiemannHigherGenericDescent
+import SGA.SGA1.ExposeXII.RiemannHigherPresCovering
+import SGA.SGA1.ExposeXII.RiemannHigherPresFrames
+import SGA.SGA1.ExposeXII.RiemannHigherInduction
+import SGA.SGA1.ExposeXII.RiemannHigherUnibranch
+import SGA.SGA1.ExposeXII.RiemannHigherNormal
+import SGA.SGA1.ExposeXII.NormalAnalyticGerm
+import SGA.SGA1.ExposeXII.NormalPointCount
+import SGA.SGA1.ExposeXII.RiemannAnalytic
+import SGA.SGA1.ExposeXII.ProperConverse
+import SGA.SGA1.ExposeXII.FiniteConverse
+import SGA.SGA1.ExposeXII.InjectiveConverse
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -281,22 +298,17 @@ is glued from the affine charts:
   (`PuncturedPlane.etaleFundamentalGroup_mulEquiv_completion_freeGroup`; an abstract isomorphism,
   the generators are not identified with loops or inertia generators).
 
-Open: XII.5.1 for all curves (`CurveRiemannExistenceStatement`) and in general
-(`SchemeRiemannExistenceStatement`, `RiemannExistenceStatement`), hence XII.5.2
-(`SchemeFundamentalGroupComparisonStatement`, `FundamentalGroupComparisonStatement`); strong local
+XII.5.1 in general is `schemeRiemannExistenceStatement` (`RiemannHigherNormal` and the
+`RiemannHigher*` files it imports), for `X` locally of finite type over `ℂ`, with topological coverings of
+`X(ℂ)`; with `X^an` for separated `X` it is `AnalyticGluing.analyticRiemannExistence`
+(`RiemannAnalytic`); XII.5.2 is `schemeFundamentalGroupComparisonStatement`. XII.4.5 is
+`analyticFullyFaithfulStatement` (`GAGAMorphism`). XII.3.1 (vii) and XII.3.2 (iii), (v), (vi) are in
+`ProperConverse`, `FiniteConverse` and `InjectiveConverse`.
+
+Open: XII.4.1–XII.4.2 (not stated); XII.3.1 (x) and XII.3.2 (iv); XII.2.5 and XII.5.3–XII.5.5; the
+universal property of `X^an` for non-affine `X`; `X^an` for non-separated `X`; strong local
 contractibility of `X(ℂ)` for singular `X` of dimension `≥ 2` (`LocallyContractibleStatement`, not
-needed for XII.5.2); the proofs of XII.4.3–XII.4.6 (they need, among others, Theorem B on
-polydiscs, Oka's coherence theorem and Cartan–Serre finiteness; the first two are stated in
-`SGA.Foundations.Analytic`); XII.4.1–XII.4.2 (not stated: no `Rᵖf_*` on both sides); XII.3.1
-(iii) with "`f^an` étale" meaning a local isomorphism; XII.3.1 (v), (vi) in SGA's form (they need
-EGA IV 12.1.6 for `f` not proper), (viii), (x) and the converse of (vii) for `f^an`; XII.3.2
-(iii), (iv) and the converses of (v), (vi) for `f^an`; `(X^an)_red` at sheaf level for non-affine
-`X`; XII.2.1 (ii), (iii), (v) for `X` and `X^an` as a whole. Not formalized: `X^an` for
-non-separated `X`; the universal property of `X^an` for non-affine `X` and the uniqueness of
-`f^an`; XII.1.2 for analytic spaces (fibre products are compared on points only, `SchemeLimits`);
-XII.1.3.1 (`F ↦ F^an` exact, faithful, conservative; only the functor
-`AnalyticGluing.analytification` is defined); XII.2.5 and XII.5.3–XII.5.5 (normal analytic
-spaces). `lean/SGA/Foundations/README.md` lists what each out-of-scope item still needs.
+needed for XII.5.2). `docs/formalization.md` has the details.
 
 GAGA (§4) for `X` H-projective, by Serre's route (`GAGASerre` and the `GAGA*` files it imports;
 `SGA.Foundations.Analytic.CechLaurent*`, `ModulesBaseChange*`, `ModulesHomAnalytification*`):
@@ -310,6 +322,5 @@ Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanS
 every proper `X`: XII.4.3 (`cohomologyComparisonStatement`, `GAGAProper`), XII.4.4
 (`coherentEquivalenceStatement`, `GAGAProperEssSurj`) and XII.4.6
 (`finiteAnalyticEquivalenceStatement`, `GAGAProperFiniteEquivalence`), the last with Grauert's finite
-mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`). Still a
-statement: XII.4.5.
+mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`).
 -/

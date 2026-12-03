@@ -546,8 +546,8 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 **Out of scope**, with what is proved:
 
 - The rest of XII.3.1 for `f^an`.
-- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`) and proved except for the surjectivity in
-  XII.4.5; XII.4.1–XII.4.2 are not stated.
+- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`) and proved (XII.4.5:
+  `analyticFullyFaithfulStatement`, `ExposeXII/GAGAMorphism.lean`); XII.4.1–XII.4.2 are not stated.
   Proved, for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), by Serre's route
   (`ExposeXII/GAGASerre.lean` and the `GAGA*` files it imports):
   - XII.4.3, `Hⁱ(X, F) ≅ Hⁱ(X^an, F^an)` for coherent `F`
@@ -597,9 +597,13 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
   (`CartanSerreFinitenessStatement`; GAGA does not need it);
-  XII.4.5 surjectivity (fibre products of analytic spaces); Grauert's theorem for modules other
+  Grauert's theorem for modules other
   than the structure sheaf.
-- XII.5.1 (Riemann existence) is proved:
+- XII.5.1 (Riemann existence) is proved for every `X` locally of finite type over `ℂ`
+  (`schemeRiemannExistenceStatement`, universe 0, with topological coverings of `X(ℂ)`;
+  `riemannExistenceStatement`, the affine form in every universe; `AnalyticGluing.analyticRiemannExistence`
+  with `X^an`, for separated `X`), without resolution of singularities; XII.5.2 follows
+  (`schemeFundamentalGroupComparisonStatement`, the existence of an isomorphism). Earlier special cases:
   - for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), from GAGA
     (`AnalyticGluing.isEquivalence_schemePointsFunctor_of_isHProjective`,
     `ExposeXII/RiemannProjective.lean`): a finite covering of `X(ℂ)` is a complex analytic space
@@ -934,6 +938,17 @@ radicial.
 | VI.9 split (1-functor) | `Functor.toPseudofunctor'` then `∫ᶜ` |
 | VI.10 cocartesian | `Functor.IsCocartesian` |
 | descent data, (pre)stack | `Pseudofunctor.DescentData`, `IsPrestack`, `IsStack` |
+
+Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected-fibres.md`), over every base:
+
+- 1.3.1 (ii) ⇔ (ii bis) for sheaves of groups in dimensions `≤ -1` and `≤ 0`; 1.4, 1.7, 1.8, 1.9 in
+  dimension `≤ 0` (1.8 also in dimension `≤ -1`), torsors written `Hom(P, Q)`
+  (`ExposeXIII/CohomologicalPropernessGroups.lean`).
+- 2.1: normal crossings survive base change; 2.4 1) for sheaves of sets, case a)
+  (`isCohomologicallyProperLEZero_of_isLocallyInverseImageFromBase`).
+- 5.5, uniqueness (`existsUnique_iso_kummer`); 5.7, part of its first claim, at finite levels.
+
+Open: 5.5 (existence) over non-normal bases, 2.3 a), 2.4 1) case b), the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
