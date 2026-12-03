@@ -6,6 +6,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA3.ExposeIV.EffectiveEpimorphisms
 import SGA.SGA3.ExposeIV.Topologies
 import SGA.SGA3.ExposeIV.Torsors
+import SGA.SGA3.ExposeIV.EffectiveDescent
 
 /-!
 # SGA 3, Exposé IV: topologies and sheaves

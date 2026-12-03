@@ -6,6 +6,10 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA3.ExposeI.Presheaves
 import SGA.SGA3.ExposeI.GroupFunctors
 import SGA.SGA3.ExposeI.Examples
+import SGA.SGA3.ExposeI.GModules
+import SGA.SGA3.ExposeI.CohomologyOfGroups
+import SGA.SGA3.ExposeI.GeneralLinear
+import SGA.SGA3.ExposeI.Comodules
 
 /-!
 # SGA 3, Exposé I: group schemes: generalities

@@ -62,14 +62,14 @@ uniformizer of `R`, the image of `π` in the local ring of `X` at `σ(closed poi
 not in `𝔪²`. -/
 private lemma image_uniformizer_mem_and_notMem_sq {X : Scheme.{u}} (g : X ⟶ Spec (.of R))
     (l : Spec (.of R) ⟶ X) (hl : l ≫ g = 𝟙 _) {π : R} (hπ : Irreducible π) :
-    (stalkStructureMap g (l (closedPoint R))).hom π ∈ maximalIdeal _ ∧
-      (stalkStructureMap g (l (closedPoint R))).hom π ∉ maximalIdeal _ ^ 2 := by
+    (stalkBaseRingMap g (l (closedPoint R))).hom π ∈ maximalIdeal _ ∧
+      (stalkBaseRingMap g (l (closedPoint R))).hom π ∉ maximalIdeal _ ^ 2 := by
   set σ := Scheme.stalkClosedPointTo l
-  have hret : stalkStructureMap g (l (closedPoint R)) ≫ σ = 𝟙 _ := by
+  have hret : stalkBaseRingMap g (l (closedPoint R)) ≫ σ = 𝟙 _ := by
     apply Spec.map_injective
-    rw [Spec.map_comp, Spec_map_stalkStructureMap,
+    rw [Spec.map_comp, Spec_map_stalkBaseRingMap,
       Scheme.Spec_stalkClosedPointTo_fromSpecStalk_assoc, hl, Spec.map_id]
-  have hσ : ∀ r, σ.hom ((stalkStructureMap g (l (closedPoint R))).hom r) = r := fun r ↦ by
+  have hσ : ∀ r, σ.hom ((stalkBaseRingMap g (l (closedPoint R))).hom r) = r := fun r ↦ by
     rw [← CommRingCat.comp_apply, hret]
     rfl
   have hmaxR : π ∈ maximalIdeal R := hπ.not_isUnit
@@ -117,8 +117,8 @@ theorem rationalPointModelStatement : RationalPointModelStatement.{u} := by
   -- the local ring of the closed fibre at `z` is regular
   have hregz : IsRegularLocalRing ((closedFibre g).presheaf.stalk z) := by
     obtain ⟨-, hq, -⟩ := SGA.SGA2.ExposeIII.regularLocal_parameter_quotient _ hmem hsq
-    have hI : (maximalIdeal R).map (stalkStructureMap g (closedFibreι g z)).hom =
-        Ideal.span {(stalkStructureMap g (closedFibreι g z)).hom π} := by
+    have hI : (maximalIdeal R).map (stalkBaseRingMap g (closedFibreι g z)).hom =
+        Ideal.span {(stalkBaseRingMap g (closedFibreι g z)).hom π} := by
       rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton]
     exact IsRegularLocalRing.of_ringEquiv
       ((Ideal.quotEquivOfEq hI).symm.trans (closedFibreStalkEquiv g z))

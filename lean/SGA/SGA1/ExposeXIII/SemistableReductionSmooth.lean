@@ -24,7 +24,7 @@ smooth curve over an algebraically closed field at a closed point is a discrete 
 Its completion is `k⟦t⟧` (`SGA.SGA1.ExposeXIII.nonempty_ringEquiv_powerSeries_of_smooth`): with
 a uniformizer `π` (a regular sequence of length one, hence a regular system of generators of
 `𝔪 = (π)` by II.4.14, `ExposeII.isRegularSystemOfGenerators_of_isWeaklyRegular`) and the
-`k`-algebra structure `AlgebraicGeometry.stalkStructureMap` (`k → 𝒪_y → κ(y)` bijective), II.4.14
+`k`-algebra structure `AlgebraicGeometry.stalkBaseRingMap` (`k → 𝒪_y → κ(y)` bijective), II.4.14
 in completed form (`ExposeII.isRegularSystemOfGenerators_iff_bijective_powerSeriesMap`) gives
 `k⟦t⟧ ≅ 𝒪̂_y`. Hence a smooth curve over an algebraically closed field is a semistable curve
 (`SGA.SGA1.ExposeXIII.isSemistableCurve_of_smooth`).
@@ -59,7 +59,7 @@ theorem nonempty_ringEquiv_powerSeries_of_smooth {k : Type u} [Field k] [IsAlgCl
     have := SmoothOfRelativeDimension.smooth 1 f
     infer_instance
   obtain ⟨_, _⟩ := isDiscreteValuationRing_stalk_of_smooth f y hy
-  let : Algebra k (Y.presheaf.stalk y) := (stalkStructureMap f y).hom.toAlgebra
+  let : Algebra k (Y.presheaf.stalk y) := (stalkBaseRingMap f y).hom.toAlgebra
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible (Y.presheaf.stalk y)
   let x : Fin [π].length → Y.presheaf.stalk y := fun i ↦ [π][i]
   have hreg : RingTheory.Sequence.IsWeaklyRegular (Y.presheaf.stalk y) [π] := by
@@ -75,7 +75,7 @@ theorem nonempty_ringEquiv_powerSeries_of_smooth {k : Type u} [Field k] [IsAlgCl
   have hB : Function.Bijective
       (algebraMap k (Y.presheaf.stalk y ⧸ Ideal.span (Set.range x))) := by
     rw [hI]
-    exact bijective_residue_comp_stalkStructureMap f y hy
+    exact bijective_residue_comp_stalkBaseRingMap f y hy
   have hbij := (ExposeII.isRegularSystemOfGenerators_iff_bijective_powerSeriesMap hB).mp hx
   rw [← hI]
   exact ⟨(RingEquiv.ofBijective _ hbij).symm.trans

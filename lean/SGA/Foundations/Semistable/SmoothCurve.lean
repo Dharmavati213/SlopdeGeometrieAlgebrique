@@ -18,11 +18,11 @@ extension has transcendence degree `0`
 `dim_y Y = dim 𝒪_y + trdeg_k κ(y)` of `SGA.Foundations.Dimension.Scheme`.
 
 For a scheme `Y` over `Spec A` (`A` any ring, for instance `k`) we also give the `A`-algebra
-structure of the local rings, `AlgebraicGeometry.stalkStructureMap f y : A ⟶ 𝒪_{Y,y}` (the ring
+structure of the local rings, `AlgebraicGeometry.stalkBaseRingMap f y : A ⟶ 𝒪_{Y,y}` (the ring
 map with `Spec (𝒪_{Y,y}) ⟶ Y ⟶ Spec A` as its spectrum), and show that at a closed point of a scheme
 locally of finite type over an algebraically closed `k`, the composite `k → 𝒪_{Y,y} → κ(y)` is
-mathlib's isomorphism `residueFieldIsoBase` (`AlgebraicGeometry.stalkStructureMap_residue`), hence
-bijective (`AlgebraicGeometry.bijective_residue_comp_stalkStructureMap`).
+mathlib's isomorphism `residueFieldIsoBase` (`AlgebraicGeometry.stalkBaseRingMap_residue`), hence
+bijective (`AlgebraicGeometry.bijective_residue_comp_stalkBaseRingMap`).
 
 ## References
 
@@ -43,12 +43,12 @@ variable {A : Type u} [CommRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A))
 
 /-- The structure map `A → 𝒪_{Y,y}` of a scheme `Y` over `Spec A` (for instance a field `k`): the
 ring map whose spectrum is `Spec 𝒪_{Y,y} ⟶ Y ⟶ Spec A`. -/
-noncomputable def stalkStructureMap (y : Y) : CommRingCat.of A ⟶ Y.presheaf.stalk y :=
+noncomputable def stalkBaseRingMap (y : Y) : CommRingCat.of A ⟶ Y.presheaf.stalk y :=
   Spec.preimage (Y.fromSpecStalk y ≫ f)
 
 @[simp]
-lemma Spec_map_stalkStructureMap (y : Y) :
-    Spec.map (stalkStructureMap f y) = Y.fromSpecStalk y ≫ f :=
+lemma Spec_map_stalkBaseRingMap (y : Y) :
+    Spec.map (stalkBaseRingMap f y) = Y.fromSpecStalk y ≫ f :=
   Spec.map_preimage _
 
 end Ring
@@ -57,22 +57,22 @@ variable {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
 
 /-- At a closed point of a scheme locally of finite type over an algebraically closed field `k`,
 the composite `k → 𝒪_{Y,y} → κ(y)` is the inverse of mathlib's `residueFieldIsoBase`. -/
-lemma stalkStructureMap_residue [IsAlgClosed k] [LocallyOfFiniteType f] (y : Y)
+lemma stalkBaseRingMap_residue [IsAlgClosed k] [LocallyOfFiniteType f] (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
-    stalkStructureMap f y ≫ Y.residue y = (residueFieldIsoBase f y hy).inv := by
+    stalkBaseRingMap f y ≫ Y.residue y = (residueFieldIsoBase f y hy).inv := by
   apply Spec.map_injective
-  rw [Spec.map_comp, Spec_map_stalkStructureMap, SpecMap_residueFieldIsoBase_inv,
+  rw [Spec.map_comp, Spec_map_stalkBaseRingMap, SpecMap_residueFieldIsoBase_inv,
     Scheme.fromSpecResidueField, Category.assoc]
 
 /-- At a closed point of a scheme locally of finite type over an algebraically closed field `k`,
 the composite `k → 𝒪_{Y,y} → κ(y)` is bijective. -/
-lemma bijective_residue_comp_stalkStructureMap [IsAlgClosed k] [LocallyOfFiniteType f] (y : Y)
+lemma bijective_residue_comp_stalkBaseRingMap [IsAlgClosed k] [LocallyOfFiniteType f] (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
     Function.Bijective
-      (IsLocalRing.residue (Y.presheaf.stalk y) ∘ (stalkStructureMap f y).hom) := by
-  have h := congrArg (fun φ ↦ ⇑(CommRingCat.Hom.hom φ)) (stalkStructureMap_residue f y hy)
+      (IsLocalRing.residue (Y.presheaf.stalk y) ∘ (stalkBaseRingMap f y).hom) := by
+  have h := congrArg (fun φ ↦ ⇑(CommRingCat.Hom.hom φ)) (stalkBaseRingMap_residue f y hy)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp] at h
-  change Function.Bijective ((Y.residue y).hom ∘ (stalkStructureMap f y).hom)
+  change Function.Bijective ((Y.residue y).hom ∘ (stalkBaseRingMap f y).hom)
   rw [h]
   exact ConcreteCategory.bijective_of_isIso (residueFieldIsoBase f y hy).inv
 

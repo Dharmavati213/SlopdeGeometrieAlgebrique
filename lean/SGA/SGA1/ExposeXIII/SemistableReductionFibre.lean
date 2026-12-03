@@ -20,8 +20,8 @@ uniformizer `π` this is `𝒪_{X,x} / π 𝒪_{X,x}`.
 This is `SGA.SGA1.ExposeI.ker_stalkMap_fiberι` for the presentation `X ×_R Spec (R/𝔪)` of the
 fibre (mathlib's `Scheme.Hom.fiber` uses `Spec κ(𝔪)` instead); the proof reuses
 `SGA.SGA1.ExposeI.apply_eq_zero_of_stalkMap_eq_zero`. The `R`-algebra structure of `𝒪_{X,x}` is
-`AlgebraicGeometry.stalkStructureMap g x`, which is natural (`stalkStructureMap_comp`,
-`stalkStructureMap_comp_spec_map`).
+`AlgebraicGeometry.stalkBaseRingMap g x`, which is natural (`stalkBaseRingMap_comp`,
+`stalkBaseRingMap_comp_spec_map`).
 -/
 
 universe u
@@ -34,19 +34,19 @@ variable {A : Type u} [CommRing A]
 
 /-- The structure maps `A → 𝒪` are natural: for `h : Z ⟶ Y` and `f : Y ⟶ Spec A`,
 `(A → 𝒪_{Z,z}) = (A → 𝒪_{Y,h z} → 𝒪_{Z,z})`. -/
-lemma stalkStructureMap_comp {Y Z : Scheme.{u}} (h : Z ⟶ Y) (f : Y ⟶ Spec (.of A)) (z : Z) :
-    stalkStructureMap (h ≫ f) z = stalkStructureMap f (h z) ≫ h.stalkMap z := by
+lemma stalkBaseRingMap_comp {Y Z : Scheme.{u}} (h : Z ⟶ Y) (f : Y ⟶ Spec (.of A)) (z : Z) :
+    stalkBaseRingMap (h ≫ f) z = stalkBaseRingMap f (h z) ≫ h.stalkMap z := by
   apply Spec.map_injective
-  rw [Spec_map_stalkStructureMap, Spec.map_comp, Spec_map_stalkStructureMap,
+  rw [Spec_map_stalkBaseRingMap, Spec.map_comp, Spec_map_stalkBaseRingMap,
     Scheme.SpecMap_stalkMap_fromSpecStalk_assoc]
 
 /-- The structure map of `Y ⟶ Spec A ⟶ Spec B` is `B → A → 𝒪_{Y,y}`. -/
-lemma stalkStructureMap_comp_spec_map {B : Type u} [CommRing B] {Y : Scheme.{u}}
+lemma stalkBaseRingMap_comp_spec_map {B : Type u} [CommRing B] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of A)) (φ : B →+* A) (y : Y) :
-    stalkStructureMap (f ≫ Spec.map (CommRingCat.ofHom φ)) y =
-      CommRingCat.ofHom φ ≫ stalkStructureMap f y := by
+    stalkBaseRingMap (f ≫ Spec.map (CommRingCat.ofHom φ)) y =
+      CommRingCat.ofHom φ ≫ stalkBaseRingMap f y := by
   apply Spec.map_injective
-  rw [Spec_map_stalkStructureMap, Spec.map_comp, Spec_map_stalkStructureMap, Category.assoc]
+  rw [Spec_map_stalkBaseRingMap, Spec.map_comp, Spec_map_stalkBaseRingMap, Category.assoc]
 
 end AlgebraicGeometry
 
@@ -69,13 +69,13 @@ lemma closedFibreι_comp : closedFibreι g ≫ g =
 
 /-- The elements of `𝔪_R` vanish in the local rings of the closed fibre. -/
 lemma map_maximalIdeal_le_ker_stalkMap_closedFibreι (z : closedFibre g) :
-    (maximalIdeal R).map (stalkStructureMap g (closedFibreι g z)).hom ≤
+    (maximalIdeal R).map (stalkBaseRingMap g (closedFibreι g z)).hom ≤
       RingHom.ker ((closedFibreι g).stalkMap z).hom := by
   rw [Ideal.map_le_iff_le_comap]
   intro r hr
-  rw [Ideal.mem_comap, RingHom.mem_ker, ← CommRingCat.comp_apply, ← stalkStructureMap_comp,
-    closedFibreι_comp, stalkStructureMap_comp_spec_map, CommRingCat.comp_apply]
-  change (stalkStructureMap (closedFibreHom g) z).hom (residue R r) = 0
+  rw [Ideal.mem_comap, RingHom.mem_ker, ← CommRingCat.comp_apply, ← stalkBaseRingMap_comp,
+    closedFibreι_comp, stalkBaseRingMap_comp_spec_map, CommRingCat.comp_apply]
+  change (stalkBaseRingMap (closedFibreHom g) z).hom (residue R r) = 0
   rw [(residue_eq_zero_iff r).mpr hr, map_zero]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -84,10 +84,10 @@ point `z` with image `x` has kernel `𝔪_R 𝒪_{X,x}` (EGA I 3.6.5; the analog
 `SGA.SGA1.ExposeI.ker_stalkMap_fiberι` for `X_k = X ×_R Spec (R/𝔪)`). -/
 theorem ker_stalkMap_closedFibreι (z : closedFibre g) :
     RingHom.ker ((closedFibreι g).stalkMap z).hom =
-      (maximalIdeal R).map (stalkStructureMap g (closedFibreι g z)).hom := by
+      (maximalIdeal R).map (stalkBaseRingMap g (closedFibreι g z)).hom := by
   refine le_antisymm ?_ (map_maximalIdeal_le_ker_stalkMap_closedFibreι g z)
   set x := closedFibreι g z
-  set J := (maximalIdeal R).map (stalkStructureMap g x).hom
+  set J := (maximalIdeal R).map (stalkBaseRingMap g x).hom
   have hJ : J ≤ maximalIdeal (X.presheaf.stalk x) := by
     refine (map_maximalIdeal_le_ker_stalkMap_closedFibreι g z).trans fun a ha ↦ ?_
     rw [RingHom.mem_ker] at ha
@@ -101,16 +101,16 @@ theorem ker_stalkMap_closedFibreι (z : closedFibre g) :
   let Q : CommRingCat.{u} := .of (X.presheaf.stalk x ⧸ J)
   let mk : X.presheaf.stalk x ⟶ Q := CommRingCat.ofHom (Ideal.Quotient.mk J)
   have hθ0 : ∀ r ∈ maximalIdeal R,
-      (Ideal.Quotient.mk J).comp (stalkStructureMap g x).hom r = 0 := fun r hr ↦
+      (Ideal.Quotient.mk J).comp (stalkBaseRingMap g x).hom r = 0 := fun r hr ↦
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ hr)
   let θ : CommRingCat.of (ResidueField R) ⟶ Q :=
     CommRingCat.ofHom (Ideal.Quotient.lift (maximalIdeal R) _ hθ0)
-  have hθ : CommRingCat.ofHom (residue R) ≫ θ = stalkStructureMap g x ≫ mk := by
+  have hθ : CommRingCat.ofHom (residue R) ≫ θ = stalkBaseRingMap g x ≫ mk := by
     ext r
     rfl
   let h₁ : Spec Q ⟶ X := Spec.map mk ≫ X.fromSpecStalk x
   have w : h₁ ≫ g = Spec.map θ ≫ Spec.map (CommRingCat.ofHom (residue R)) := by
-    rw [← Spec.map_comp, hθ, Spec.map_comp, Category.assoc, Spec_map_stalkStructureMap]
+    rw [← Spec.map_comp, hθ, Spec.map_comp, Category.assoc, Spec_map_stalkBaseRingMap]
   let h' : Spec Q ⟶ closedFibre g := pullback.lift h₁ (Spec.map θ) w
   have hh' : h' ≫ closedFibreι g = h₁ := pullback.lift_fst _ _ _
   have : IsLocalHom mk.hom := IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
@@ -127,7 +127,7 @@ theorem ker_stalkMap_closedFibreι (z : closedFibre g) :
 `z` in `X`. -/
 noncomputable def closedFibreStalkEquiv (z : closedFibre g) :
     X.presheaf.stalk (closedFibreι g z) ⧸
-        (maximalIdeal R).map (stalkStructureMap g (closedFibreι g z)).hom ≃+*
+        (maximalIdeal R).map (stalkBaseRingMap g (closedFibreι g z)).hom ≃+*
       (closedFibre g).presheaf.stalk z :=
   (Ideal.quotEquivOfEq (ker_stalkMap_closedFibreι g z).symm).trans
     (RingHom.quotientKerEquivOfSurjective ((closedFibreι g).stalkMap_surjective z))

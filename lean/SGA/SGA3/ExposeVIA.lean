@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeVIA.OverField
+import SGA.SGA3.ExposeVIA.Supplements
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

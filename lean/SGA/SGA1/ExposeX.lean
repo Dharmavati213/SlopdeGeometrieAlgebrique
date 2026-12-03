@@ -66,6 +66,12 @@ import SGA.SGA1.ExposeX.LefschetzHyperplaneStein
 import SGA.SGA1.ExposeX.TopologicallyFiniteCharP
 import SGA.SGA1.ExposeX.ProductGeneral
 import SGA.SGA1.ExposeX.HomotopySequenceComponents
+import SGA.SGA1.ExposeX.CurveBranchedCovering
+import SGA.SGA1.ExposeX.ProjectiveLinePoints
+import SGA.SGA1.ExposeX.CurveGenericEtale
+import SGA.SGA1.ExposeX.CurveProjectiveLineOpens
+import SGA.SGA1.ExposeX.CurveTopology
+import SGA.SGA1.ExposeX.CurveSurfaceGroup
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 

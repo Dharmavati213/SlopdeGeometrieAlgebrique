@@ -267,12 +267,12 @@ two irreducible components `Z` and `W` of a scheme `Y` over `k`: the `k`-dimensi
 ring at `x` of the scheme theoretic intersection of the reduced components (`0` if `x ∉ Z ∩ W`,
 or if this dimension is infinite). -/
 noncomputable def localIntersectionNumber (Z W : irreducibleComponents Y) (x : Y) : ℕ :=
-  letI := (stalkStructureMap p x).hom.toAlgebra
+  letI := (stalkBaseRingMap p x).hom.toAlgebra
   Module.finrank k (Y.presheaf.stalk x ⧸ (componentIdeal Z x ⊔ componentIdeal W x))
 
 lemma localIntersectionNumber_of_notMem_left (Z W : irreducibleComponents Y) {x : Y}
     (hx : x ∉ Z.1) : localIntersectionNumber p Z W x = 0 := by
-  let := (stalkStructureMap p x).hom.toAlgebra
+  let := (stalkBaseRingMap p x).hom.toAlgebra
   have : Subsingleton (Y.presheaf.stalk x ⧸ (componentIdeal Z x ⊔ componentIdeal W x)) := by
     rw [componentIdeal_of_notMem Z hx, top_sup_eq]
     exact Ideal.Quotient.subsingleton_iff.mpr rfl
