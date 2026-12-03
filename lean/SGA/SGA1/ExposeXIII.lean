@@ -228,6 +228,28 @@ import SGA.SGA1.ExposeXIII.ConstructibleGroupEmbedding
 import SGA.SGA1.ExposeXIII.TameTorsorsConstructible
 import SGA.SGA1.ExposeXIII.TameTorsorsFromBase
 import SGA.SGA1.ExposeXIII.TameTorsorsNearFromBase
+import SGA.SGA1.ExposeXIII.TameNearSheaf
+import SGA.SGA1.ExposeXIII.TameTorsorsNbhdFromBase
+import SGA.SGA1.ExposeXIII.TameBaseChangeGroupsFromBase
+import SGA.SGA1.ExposeXIII.TameBaseChangeGroupsIso
+import SGA.SGA1.ExposeXIII.LocalValues
+import SGA.SGA1.ExposeXIII.ConstantAlongSpecializations
+import SGA.SGA1.ExposeXIII.SpecializationConstructible
+import SGA.SGA1.ExposeXIII.FibreSections
+import SGA.SGA1.ExposeXIII.CoveringThroughSection
+import SGA.SGA1.ExposeXIII.HomotopySequenceGeneral
+import SGA.SGA1.ExposeXIII.HomotopySequenceExact
+import SGA.SGA1.ExposeXIII.SpecializationTorsors
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessRestrict
+import SGA.SGA1.ExposeXIII.GaloisQuotientTorsor
+import SGA.SGA1.ExposeXIII.HomotopySequenceConstantGroups
+import SGA.SGA1.ExposeXIII.TameHomSheafFromBase
+import SGA.SGA1.ExposeXIII.TameTorsorsFromBaseLEOne
+import SGA.SGA1.ExposeXIII.SpecializationTorsorsLocal
+import SGA.SGA1.ExposeXIII.SpecializationTorsorsGeneric
+import SGA.SGA1.ExposeXIII.SpecializationTorsorsSurjective
+import SGA.SGA1.ExposeXIII.DirectImageR1
+import SGA.SGA1.ExposeXIII.SpecializationR1
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

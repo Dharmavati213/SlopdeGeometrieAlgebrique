@@ -7,6 +7,7 @@ import SGA.SGA3.ExposeIII.ExtensionsAndCohomology
 import SGA.SGA3.ExposeIII.HomomorphismLifting
 import SGA.SGA3.ExposeIII.LieCoefficients
 import SGA.SGA3.ExposeIII.GroupLawLifting
+import SGA.SGA3.ExposeIII.FlatCounterexample
 
 /-!
 # SGA 3, Exposé III: infinitesimal extensions

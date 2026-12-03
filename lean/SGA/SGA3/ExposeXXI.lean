@@ -7,6 +7,16 @@ import SGA.SGA3.ExposeXXI.RootData
 import SGA.SGA3.ExposeXXI.PairsOfRoots
 import SGA.SGA3.ExposeXXI.SimpleRoots
 import SGA.SGA3.ExposeXXI.Subsystems
+import SGA.SGA3.ExposeXXI.ClosedSets
+import SGA.SGA3.ExposeXXI.ExtendSimpleRoots
+import SGA.SGA3.ExposeXXI.WeylGroup
+import SGA.SGA3.ExposeXXI.CoxeterPresentation
+import SGA.SGA3.ExposeXXI.RankTwo
+import SGA.SGA3.ExposeXXI.WeylChambers
+import SGA.SGA3.ExposeXXI.Morphisms
+import SGA.SGA3.ExposeXXI.Decomposition
+import SGA.SGA3.ExposeXXI.CartanMatrices
+import SGA.SGA3.ExposeXXI.InducedData
 
 /-!
 # SGA 3, Exposé XXI: root data

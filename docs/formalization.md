@@ -1014,7 +1014,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   levels), and 2.4.3 case a) on strict localizations
   (`notes/log/2026-12-03-axiom-xiii16-xiii57-constructible.md`).
 
-Open: case a) of 2.4 1) over `X`, 1.8 and 1.14 in
+- 2.4 1) in full, case a) included; 1.14 and 1.16 for sets and, for finite groups, the specialization maps on torsors
+  and the sheaf `R¹f_*F` (`IsDirectImageR1`, existence of `R¹f_*F` not yet proved); 4.1, 4.2
+  (`notes/log/2026-12-03-axiom-xiii17-xiii241a-xiii116-xiii41.md`,
+  `notes/log/2026-12-03-axiom-xiii18-xiii42-xiii114-xiii116.md`). In 1.14, 1.16, 4.1, 4.2 `f` is locally acyclic
+  after every change of base.
+
+Open: 4.3–4.8, 2.4 2), 2.10–2.12, 1.10–1.12, 1.8 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
@@ -1742,6 +1748,10 @@ Also (`notes/log/2026-12-03-sga3-8-infinitesimal-extensions-root-data.md`): III 
 over an affine base; III 3.1, 3.2, 3.4–3.7 for smooth affine `X`; VII_A 2.1, 2.4 for affine groups; XXI §2 and parts of
 §§1 and 3 (3.x for reduced root data).
 
+Also (`notes/log/2026-12-03-sga3-9-root-data-pbw.md`): XXI §§1–3 for finite reduced root data, §§4–6 and 7 in part;
+VII_A 5.3, and 5.3.1–5.5.1 in part; Poincaré–Birkhoff–Witt over any commutative ring; III 3.1 (i) is false as printed
+(`not_unique_factorization`); XVII 1.5.
+
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)
@@ -1826,6 +1836,10 @@ matches: `notes/topics/sga4-plan.md`.
 - XII 5.4, 5.5, 5.7, 5.9, 6.6 (i), (ii), and parts of 3.1, 3.2, 5.1, 5.2, 6.5; IX 2.14 (ii) for abelian sheaves; X 4.2,
   4.3 under Gabber's theorem as a hypothesis; XIV 1.1 for sets; XV 1.2; XVI 1.6 for sets
   (`notes/log/2026-12-03-sga4-10-proper-base-change-groups.md`).
+
+- X 4.2, 4.3 for `ℓ` invertible; XII 5.3 first part; XIV 3.3; XVI 3.2; XVII 5.4.2, 5.4.3, 5.5.23, 5.5.24, 6.1, 6.2
+  in part; XVIII 1.1.3, 2.5, 3.1.8 and XVII 6.2.11 in part; XIX 1.3 (algebra)
+  (`notes/log/2026-12-03-sga4-11-kunneth-traces-duality.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

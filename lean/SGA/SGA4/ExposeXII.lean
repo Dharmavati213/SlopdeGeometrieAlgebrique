@@ -15,6 +15,7 @@ import SGA.SGA4.ExposeXII.HenselianTorsion
 import SGA.SGA4.ExposeXII.SeparablyClosedExtension
 import SGA.SGA4.ExposeXII.QuotientSequence
 import SGA.SGA4.ExposeXII.LeraySequence
+import SGA.SGA4.ExposeXII.VanishingAtPoint
 
 /-!
 # SGA 4, Exposé XII: the proper base change theorem

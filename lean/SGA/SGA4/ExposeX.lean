@@ -7,6 +7,7 @@ import SGA.SGA4.ExposeX.CohomologicalDimension
 import SGA.SGA4.ExposeX.FieldExtensions
 import SGA.SGA4.ExposeX.FiniteTypeBound
 import SGA.SGA4.ExposeX.UpperBound
+import SGA.SGA4.ExposeX.UpperBoundGabber
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

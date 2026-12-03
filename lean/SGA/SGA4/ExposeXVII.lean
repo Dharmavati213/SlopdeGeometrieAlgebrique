@@ -12,6 +12,12 @@ import SGA.SGA4.ExposeXVII.CohomologicalDimension
 import SGA.SGA4.ExposeXVII.CompactSupportComplexes
 import SGA.SGA4.ExposeXVII.Kunneth
 import SGA.SGA4.ExposeXVII.TorDimension
+import SGA.SGA4.ExposeXVII.TorDimensionResidueFields
+import SGA.SGA4.ExposeXVII.KunnethArrow
+import SGA.SGA4.ExposeXVII.CanonicalWeight
+import SGA.SGA4.ExposeXVII.ProperSupport
+import SGA.SGA4.ExposeXVII.TraceQuasiFinite
+import SGA.SGA4.ExposeXVII.TraceComposition
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

@@ -7,6 +7,8 @@ import SGA.SGA4.ExposeXVI.SmoothBaseChange
 import SGA.SGA4.ExposeXVI.ProperSmoothAndPurity
 import SGA.SGA4.ExposeXVI.ConnectedBase
 import SGA.SGA4.ExposeXVI.FieldExtensionSections
+import SGA.SGA4.ExposeXVI.FibrewiseDenseOpen
+import SGA.SGA4.ExposeXVI.FibrewiseDenseClopen
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications

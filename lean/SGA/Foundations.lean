@@ -304,6 +304,7 @@ import SGA.Foundations.Etale.SectionMapRestrict
 import SGA.Foundations.Etale.SectionMapSheafify
 import SGA.Foundations.Etale.SectionMapTorsor
 import SGA.Foundations.Etale.SectionsHenselian
+import SGA.Foundations.Etale.SectionsPushforward
 import SGA.Foundations.Etale.SectionsRestrict
 import SGA.Foundations.Etale.SectionsStrictlyHenselian
 import SGA.Foundations.Etale.SkyscraperGroup
@@ -845,7 +846,10 @@ import SGA.Foundations.Ind.Indexed
 import SGA.Foundations.Ind.PreservesColimits
 import SGA.Foundations.Ind.ProAccessible
 import SGA.Foundations.LieAlgebra.Jacobson
+import SGA.Foundations.LieAlgebra.PoincareBirkhoffWitt
 import SGA.Foundations.LieAlgebra.Restricted
+import SGA.Foundations.LieAlgebra.RestrictedEnveloping
+import SGA.Foundations.LieAlgebra.SortingWords
 import SGA.Foundations.Limits.FibreProperties
 import SGA.Foundations.Limits.FibrePropertiesBertiniNoether
 import SGA.Foundations.Limits.FibrePropertiesConnected
