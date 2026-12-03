@@ -17,7 +17,7 @@ over `X^an` is `g^an` for exactly one `X`-morphism `g : X' → X''`
 
 So the finite case of XII.4.6 holds at `X` if and only if every finite analytic space over `X^an`
 comes from a finite `X`-scheme (`finiteAnalyticEquivalenceAt_false_iff_of_isProper`). That last
-point is not proved here: it needs the second half of XII.4.4 for proper `X`.
+point is proved in `SGA.SGA1.ExposeXII.GAGAProperFiniteEquivalence`.
 -/
 
 noncomputable section

@@ -37,8 +37,8 @@ without analytic spectra, `RiemannProjective.lean`) and XII.3.1 (iii) give the Ã
 XII.4.6.
 
 The finite (ramified) case is proved for `X` H-projective in
-`SGA.SGA1.ExposeXII.GAGAFiniteEquivalence`. Not proved: XII.4.6 for `X` proper and not
-H-projective.
+`SGA.SGA1.ExposeXII.GAGAFiniteEquivalence`, and for every proper `X` in
+`SGA.SGA1.ExposeXII.GAGAProperFiniteEquivalence`.
 -/
 
 noncomputable section

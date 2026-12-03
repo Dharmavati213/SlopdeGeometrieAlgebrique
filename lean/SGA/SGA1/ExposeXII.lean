@@ -159,6 +159,24 @@ import SGA.SGA1.ExposeXII.GAGAProperPair
 import SGA.SGA1.ExposeXII.GAGAProperPairProperties
 import SGA.SGA1.ExposeXII.GAGAProper
 import SGA.SGA1.ExposeXII.GAGAProperFinite
+import SGA.SGA1.ExposeXII.GAGAProperAlgebraic
+import SGA.SGA1.ExposeXII.GAGAProperClosed
+import SGA.SGA1.ExposeXII.GAGAProperLocalLift
+import SGA.SGA1.ExposeXII.GAGAProperAct
+import SGA.SGA1.ExposeXII.GAGAProperTorsion
+import SGA.SGA1.ExposeXII.GAGAProperPoles
+import SGA.SGA1.ExposeXII.GAGAProperPencil
+import SGA.SGA1.ExposeXII.GAGAProperPairs
+import SGA.SGA1.ExposeXII.GAGAProperStep
+import SGA.SGA1.ExposeXII.GAGAProperStepLift
+import SGA.SGA1.ExposeXII.GAGAProperGood
+import SGA.SGA1.ExposeXII.GAGAProperBad
+import SGA.SGA1.ExposeXII.GAGAProperBoxCover
+import SGA.SGA1.ExposeXII.GAGAProperFiniteSupport
+import SGA.SGA1.ExposeXII.GAGAProperPoints
+import SGA.SGA1.ExposeXII.GAGAProperExtension
+import SGA.SGA1.ExposeXII.GAGAProperEssSurj
+import SGA.SGA1.ExposeXII.GAGAProperFiniteEquivalence
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -288,10 +306,10 @@ XII.4.3 (`projectiveCohomologyComparisonStatement`), from `𝒪(d)` on `ℙⁿ`
 (`bijective_analytification_map_of_isHProjective`); `F^an` of finite presentation for separated
 `X` (`AnalyticGluing.isFinitePresentation_analytification`, `GAGAHom`); XII.4.4 in full for
 H-projective `X` (`projectiveCoherentEquivalenceStatement`, `GAGASerreEssSurj`), with the
-Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanSerreOne`). Still
-statements: essential surjectivity in XII.4.4 and XII.4.6 for proper non-projective `X`, and
-XII.4.5. XII.4.3 for every proper `X` is `cohomologyComparisonStatement` (`GAGAProper`), with the
-full faithfulness in XII.4.4 and XII.4.6. XII.4.6 for H-projective `X` is
-`finiteAnalyticEquivalenceAt_of_isHProjective` (`GAGAFiniteEquivalence`), from Grauert's finite
-mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`).
+Cartan–Serre finiteness theorem in degree 1 (`SGA.Foundations.Analytic.CartanSerreOne`). For
+every proper `X`: XII.4.3 (`cohomologyComparisonStatement`, `GAGAProper`), XII.4.4
+(`coherentEquivalenceStatement`, `GAGAProperEssSurj`) and XII.4.6
+(`finiteAnalyticEquivalenceStatement`, `GAGAProperFiniteEquivalence`), the last with Grauert's finite
+mapping theorem for the structure sheaf (`SGA.Foundations.Analytic.FiniteMapGrauert`). Still a
+statement: XII.4.5.
 -/

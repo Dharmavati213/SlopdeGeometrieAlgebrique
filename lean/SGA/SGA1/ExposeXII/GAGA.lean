@@ -128,9 +128,8 @@ def CohomologyComparisonStatement : Prop :=
     Function.Bijective (pullbackCohomologyMap (X := analyticSpace X)
       (Y := X.toLocallyRingedSpace) (toScheme X) F p)
 
-/-- XII.4.4 (statement only; the full faithfulness is `bijective_analytification_map_of_isProper` in
-`SGA.SGA1.ExposeXII.GAGAProper`, and the case of `X` H-projective
-`projectiveCoherentEquivalenceStatement`): for a proper `ℂ`-scheme `X`, `F ↦ F^an` is an
+/-- XII.4.4 (proved as `coherentEquivalenceStatement` in `SGA.SGA1.ExposeXII.GAGAProperEssSurj`): for
+a proper `ℂ`-scheme `X`, `F ↦ F^an` is an
 equivalence between
 coherent `𝒪_X`-modules and coherent `𝒪_{X^an}`-modules: it sends coherent modules to coherent ones,
 it is fully faithful on coherent modules, and every coherent `𝒪_{X^an}`-module is isomorphic to
@@ -182,8 +181,8 @@ def analyticMapOver (g : {g : X' ⟶ X'' // g ≫ f'' = f'}) :
 
 end AnalyticGluing
 
-/-- XII.4.6 (statement only; proved for `X` H-projective as
-`finiteAnalyticEquivalenceAt_of_isHProjective` in `SGA.SGA1.ExposeXII.GAGAFiniteEquivalence`): for
+/-- XII.4.6 (proved as `finiteAnalyticEquivalenceStatement` in
+`SGA.SGA1.ExposeXII.GAGAProperFiniteEquivalence`): for
 a proper `ℂ`-scheme `X`, `X' ↦ X'^an` is an equivalence between
 finite (resp. finite étale) `X`-schemes and finite (resp. finite étale) analytic spaces over `X^an`.
 Stated, for each of the two cases, as: `f'^an : X'^an → X^an` is finite (resp. finite and a local

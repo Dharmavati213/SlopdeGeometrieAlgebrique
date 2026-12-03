@@ -546,7 +546,8 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 **Out of scope**, with what is proved:
 
 - The rest of XII.3.1 for `f^an`.
-- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`); XII.4.1–XII.4.2 are not stated.
+- §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`) and proved except for the surjectivity in
+  XII.4.5; XII.4.1–XII.4.2 are not stated.
   Proved, for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), by Serre's route
   (`ExposeXII/GAGASerre.lean` and the `GAGA*` files it imports):
   - XII.4.3, `Hⁱ(X, F) ≅ Hⁱ(X^an, F^an)` for coherent `F`
@@ -567,12 +568,13 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     at sheaf level (`AnalyticGeometry.isCoherent_unit_of_isAnalyticSpace`), twists by line
     cocycles, and Serre vanishing on closed subschemes of `ℙⁿ`.
 
-  - for every proper `X` over `ℂ`: XII.4.3 (`cohomologyComparisonStatement`,
-    `ExposeXII/GAGAProper.lean`, in universe 0; by induction on the support and an eigenvalue
-    argument, not by Chow's lemma as in SGA), full faithfulness in XII.4.4
-    (`bijective_analytification_map_of_isProper`) and in the finite case of XII.4.6
-    (`AnalyticGluing.bijective_analyticMapOver_of_isFinite_of_isProper`), and the finiteness of
-    `Hᵖ(X^an, F^an)` for `F` coherent (`AnalyticGluing.finite_H'_analytification`).
+  - for every proper `X` over `ℂ` (universe 0): XII.4.3 (`cohomologyComparisonStatement`,
+    `ExposeXII/GAGAProper.lean`), XII.4.4 (`coherentEquivalenceStatement`,
+    `ExposeXII/GAGAProperEssSurj.lean`; "coherent" is "of finite presentation", the same by Oka's
+    theorem) and XII.4.6 in both cases (`finiteAnalyticEquivalenceStatement`,
+    `ExposeXII/GAGAProperFiniteEquivalence.lean`; analytic spaces are Hausdorff), with the finiteness of
+    `Hᵖ(X^an, F^an)` (`AnalyticGluing.finite_H'_analytification`). The proofs use induction on the
+    support and an eigenvalue argument, not Chow's lemma and relative GAGA as in SGA;
   - XII.4.6 for finite étale coverings, for `X` H-projective
     (`finiteAnalyticEquivalenceAt_true_of_isHProjective`, `ExposeXII/GAGAFiniteEtale.lean`), and the
     injectivity in XII.4.5 for every separated `X` locally of finite type (`eq_of_analyticMap_eq`,
@@ -594,8 +596,7 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     `Foundations/Analytic/FiniteMapGrauert.lean`).
 
   Not proved: the Cartan–Serre finiteness theorem in degrees `> 1`
-  (`CartanSerreFinitenessStatement`; GAGA does not need it); essential
-  surjectivity in XII.4.4 and in the finite case of XII.4.6 for `X` proper and not projective;
+  (`CartanSerreFinitenessStatement`; GAGA does not need it);
   XII.4.5 surjectivity (fibre products of analytic spaces); Grauert's theorem for modules other
   than the structure sheaf.
 - XII.5.1 (Riemann existence) is proved:
@@ -606,6 +607,8 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
     `F^an` for a coherent `F` by XII.4.4, and `F` is a finite étale algebra; with XII.5.2 for
     connected H-projective `X`
     (`AnalyticGluing.nonempty_etaleFundamentalGroup_continuousMulEquiv_of_isHProjective`);
+  - for every proper `X` (`isEquivalence_schemePointsFunctor_of_isProper`), with XII.5.2 as the existence
+    of an isomorphism (`nonempty_etaleFundamentalGroup_continuousMulEquiv_of_isProper`);
   - when `X(ℂ)` is simply connected
     (`isEquivalence_schemePointsFunctor_of_simplyConnectedSpace`);
   - for schemes locally of finite type over `ℂ` of dimension `≤ 1` (`curveRiemannExistence`,

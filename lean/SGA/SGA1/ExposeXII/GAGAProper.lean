@@ -386,7 +386,7 @@ theorem cohomologyComparisonStatement : CohomologyComparisonStatement :=
 
 /-- **XII.4.4, full faithfulness**: for `X` proper over `ℂ` and coherent `𝒪_X`-modules `F`, `G`, the
 map `Hom(F, G) → Hom(F^an, G^an)` is bijective. SGA also says that every coherent analytic sheaf is
-some `F^an`; that is not proved here for non-projective `X`. -/
+some `F^an`; that is proved in `SGA.SGA1.ExposeXII.GAGAProperEssSurj`. -/
 theorem bijective_analytification_map_of_isProper (X : Scheme.{0}) [X.Over (Spec (.of ℂ))]
     [IsProper (X ↘ Spec (.of ℂ))] (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] :
     Function.Bijective ((analytification X).map : (F ⟶ G) → _) := by

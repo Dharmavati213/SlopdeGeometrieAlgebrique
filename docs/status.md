@@ -131,9 +131,8 @@ every numbered statement is proved, possibly with the restrictions listed in
   - §3 on the spaces of points `X(ℂ)`; for `f^an`, XII.3.1 (i)–(iv), with étale read as flat
     and unramified and smooth as flat with regular fibres, XII.3.1 (v), (vi) for the fibre local
     rings only, and XII.3.1 (ix), (xi) and XII.3.2 (i), (ii) for quasi-compact `f`
-  - §4 (GAGA): XII.4.3, XII.4.4 and XII.4.6 proved for projective `X` (with Grauert's finite mapping
-    theorem for the structure sheaf); XII.4.3 for every proper `X`; XII.4.5 surjectivity and essential surjectivity for non-projective
-    proper `X` (XII.4.4, XII.4.6) open
+  - §4 (GAGA): XII.4.3, XII.4.4 and XII.4.6 proved for every proper `X`, with XII.5.1 for proper `X`;
+    XII.4.5 surjectivity open; XII.4.1–4.2 not stated
   - §5: XII.5.2 from XII.5.1 alone; XII.5.1 for schemes over `ℂ` of dimension `≤ 1`, for `ℂ`
     minus finitely many points, and a few other cases, open in higher dimension;
     XII.5.3–XII.5.5 not formalized
