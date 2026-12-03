@@ -32,6 +32,10 @@ import SGA.SGA2.ExposeXII.NormalFlatnessSplitting
 import SGA.SGA2.ExposeXII.NormalFlatnessFiniteness
 import SGA.SGA2.ExposeXII.NormalFlatnessExistence
 import SGA.SGA2.ExposeXII.ExistenceCoherent
+import SGA.SGA2.ExposeXII.ProjectiveDuality
+import SGA.SGA2.ExposeXII.CompleteIntersectionCohomology
+import SGA.SGA2.ExposeXII.CompleteIntersectionPicard
+import SGA.SGA2.ExposeXII.UniversalFiniteness
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

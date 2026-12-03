@@ -9,6 +9,18 @@ import SGA.SGA3.ExposeXI.FormallySmooth
 import SGA.SGA3.ExposeXI.HomLifting
 import SGA.SGA3.ExposeXI.OpenImmersions
 import SGA.SGA3.ExposeXI.SubgroupFunctor
+import SGA.SGA3.ExposeXI.OpenCharts
+import SGA.SGA3.ExposeXI.FibreCriterion
+import SGA.SGA3.ExposeXI.NearCentralizers
+import SGA.SGA3.ExposeXI.GroupAlgebraHoms
+import SGA.SGA3.ExposeXI.TorsionHoms
+import SGA.SGA3.ExposeXI.HomCharts
+import SGA.SGA3.ExposeXI.CompleteLifting
+import SGA.SGA3.ExposeXI.LocalCharts
+import SGA.SGA3.ExposeXI.HomScheme
+import SGA.SGA3.ExposeXI.HomSchemeBase
+import SGA.SGA3.ExposeXI.CentralizerQuotient
+import SGA.SGA3.ExposeXI.RigiditySmooth
 
 /-!
 # SGA 3, Exposé XI: representability criteria

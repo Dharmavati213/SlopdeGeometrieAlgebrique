@@ -1676,9 +1676,9 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.1–1.3, XII.1.4 (i bis) and (iii), XII.3.7, the relative statements over a base
-`S`, and most of §5 after 5.1. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is
-stronger than XII.3.6.
+**Not proved:** XII.1.2, 1.3, XII.1.4 (i bis) and (iii), the relative statements over a base `S`, and §5
+except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
+XII.3.6, which is `picardLefschetz_zeroScheme` (`ExposeXII/SectionDepth.lean`).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
 
@@ -1714,7 +1714,9 @@ VII.1.3 for `P` finitely presented; VIII.1.3 and 1.4 with the target resolution 
 schemes and constant rank; XIII.1, Auslander's vanishing, for `A` not a field; XIII.2.1 in part; XIV.1.1 1° (i) ⇔ (ii),
 1.2, 1.3 for sheaves of sets. Statements only: XIII.2.5 (proved for discrete valuation rings), 2.6, 3.1 (i). In XIV also
 (`notes/log/2026-12-03-sga2-next2-etale-depth.md`): 1.1 1° and 2° in full, 1.1 3° (i) ⇒ (ii), 1.7–1.8 (for complexes `X`
-locally noetherian), and 1.2–1.4, 1.6, 1.11, 1.12, 1.18, 1.19 in part; III.3.10 in full; VIII.1.4 is false as printed.
+locally noetherian), and 1.2–1.4, 1.6, 1.11, 1.12, 1.18, 1.19 in part; III.3.10 in full; VIII.1.4 is false as printed. XII.1.1 and 3.7, 5.11 3°;
+I.1.2; X.3.4 (ii) and XIV.1.11 without the extra depth condition; XIV.1.1 3° (i) ⇔ (ii); 1.5 as a bijection
+(`notes/log/2026-12-03-sga2-next3-duality-complete-intersections.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1773,6 +1775,10 @@ VII_A 5.3, and 5.3.1–5.5.1 in part; Poincaré–Birkhoff–Witt over any commu
 Also (`notes/log/2026-12-03-sga3-10-formally-smooth-cartier-height-one.md`): XI 1.1, 1.6, 2.1–2.5 in part, 3.1, 5.2–5.4 in
 part; duals of finite projective Hopf algebras; VII_A 3.1–3.3 (Cartier duality, affine base), 5.5.3, 7.2, 7.4 and 8.1.2
 in part; XIV 2.13; XVII 1.1–2.4 in part. The end of the proof of VII_A 7.2 is wrong as printed (by hand).
+
+Also (`notes/log/2026-12-03-sga3-11-hom-from-diagonalizable-groups.md`): XI 4.2 for `H = D(M)` with `M` finitely generated,
+`G` smooth affine and `S` locally noetherian (`exists_homScheme`), with 5.1, 5.3, 5.5, 5.8 b) in that case; XI 3.5 second
+half; IX 5.1–5.3, 5.6 b) over any base for `G` smooth and separated; XVII 2.5 in part.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 

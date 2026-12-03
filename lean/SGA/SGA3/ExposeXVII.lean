@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXVII.SubgroupsOfAdditiveGroup
 import SGA.SGA3.ExposeXVII.UnipotentSeries
+import SGA.SGA3.ExposeXVII.UnipotentFibres
 
 /-!
 # SGA 3, Exposé XVII: unipotent groups

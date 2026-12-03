@@ -813,6 +813,7 @@ import SGA.Foundations.CommAlg.NormalFiniteType
 import SGA.Foundations.CommAlg.NormalQuotient
 import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
+import SGA.Foundations.CommAlg.RegularQuotient
 import SGA.Foundations.CommAlg.RootsOfUnityStrictlyHenselian
 import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.CommAlg.TateModuleSplitting

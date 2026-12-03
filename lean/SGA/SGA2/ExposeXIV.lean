@@ -15,6 +15,9 @@ import SGA.SGA2.ExposeXIV.HomotopicalDepth
 import SGA.SGA2.ExposeXIV.EtaleDepthFlat
 import SGA.SGA2.ExposeXIV.ConstantSheafDepth
 import SGA.SGA2.ExposeXIV.CoherentDepth
+import SGA.SGA2.ExposeXIV.CompleteIntersectionPurity
+import SGA.SGA2.ExposeXIV.EtaleDepthConverse
+import SGA.SGA2.ExposeXIV.EtaleDepthLowestDegree
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology
