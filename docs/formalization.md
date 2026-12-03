@@ -415,8 +415,13 @@ with SGA's group on `X₀`, III.7.1 for flat `X`; II.2.5 and II.2.6 for every re
 3.1 (i)–(vi) and 3.2 (i), (ii); more of XI.6.11
 (`notes/log/2026-12-03-sga1-next6-obstructions-analytic-spaces-hironaka.md`). XI.3, the cone (`isSimplyConnected_projectiveCone`) and
 the first counterexample on the affine cone (`coneBlowup_counterexample`); X.2.5 when `f` is not flat; VIII.5.10 without
-nonsingularity (`hironaka_example`); XII.4.1 for separated `X`, `Y`, and XII.4.2 stated and proved for `f` finite
-(`notes/log/2026-12-03-sga1-next7-cones-hironaka-direct-images.md`). What is open in SGA 1 is listed in
+nonsingularity (`hironaka_example`); XII.4.1 for separated `X`, `Y`
+(`notes/log/2026-12-03-sga1-next7-cones-hironaka-direct-images.md`). XII.4.2 for `f` proper, `F` coherent and `X`, `Y`
+separated (`relativeComparisonStatement`); the maps `θ_p` are natural and commute with connecting maps, agreement with
+SGA's Leray maps not proved (`notes/log/2026-12-03-sga1-next8-relative-gaga.md`). XII.4.2 for every `X`, `Y`
+(`RelativeComparisonGeneral`); IX.6.1 is false when `X₀` is not quasi-separated (`not_exactSequenceStatement`); Zariski's
+flat example of XI.3 over the affine line; X.2.5 in the flat and the separable case, in terms of simply connected fibres;
+VIII.5.10 with nonsingularity (`notes/log/2026-12-03-sga1-next9-counterexamples-gaga-any-scheme.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -573,7 +578,8 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
 
 - The rest of XII.3.1 for `f^an`.
 - §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`) and proved (XII.4.5:
-  `analyticFullyFaithfulStatement`, `ExposeXII/GAGAMorphism.lean`); XII.4.1–XII.4.2 are not stated.
+  `analyticFullyFaithfulStatement`, `ExposeXII/GAGAMorphism.lean`); XII.4.1 and XII.4.2 are in
+  `ExposeXII/RelativeComparison*.lean` (XII.4.2 for `X`, `Y` separated).
   Proved, for `X` H-projective (a closed subscheme of some `ℙⁿ_ℂ`), by Serre's route
   (`ExposeXII/GAGASerre.lean` and the `GAGA*` files it imports):
   - XII.4.3, `Hⁱ(X, F) ≅ Hⁱ(X^an, F^an)` for coherent `F`
@@ -661,11 +667,9 @@ product); after XI.5.3, the identification of `H¹(S, 𝔾_a)` with the classes 
   group on `n` generators (`PuncturedPlane.etaleFundamentalGroup_mulEquiv_completion_freeGroup`;
   an abstract isomorphism, with no generators identified with loops or inertia).
 
-**Not formalized:** XII.1.3.1 (only the functor `F ↦ F^an` is defined,
-`AnalyticGluing.analytification`); XII.2.1 (ii), (iii), (v) for `X` and `X^an` as a whole (they
-are proved at each local ring); XII.2.5; `X^an` for non-separated `X`; the uniqueness of
-`f^an`; fibre products of analytic spaces (XII.1.2 is compared on points only); XII.3.2 (iii),
-(iv) and the converses of (v), (vi) for `f^an`; XII.5.3–XII.5.5 (normal analytic spaces).
+**Not formalized:** XII.2.5 for analytic spaces that are not normal schemes; the agreement of `θ_p` (XII.4.1) with
+SGA's Leray maps; XII.5.3–XII.5.5 (normal analytic spaces). Remarks not yet
+compared line by line with the text: XII.1.3.1, 3.1 and 3.2. The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -1015,10 +1019,11 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`notes/log/2026-12-03-axiom-xiii16-xiii57-constructible.md`).
 
 - 2.4 1) in full, case a) included; 1.14 and 1.16 for sets and, for finite groups, the specialization maps on torsors
-  and the sheaf `R¹f_*F` (`IsDirectImageR1`, existence of `R¹f_*F` not yet proved); 4.1, 4.2
+  and the sheaf `R¹f_*F` (which exists: `directImageR1`); 4.1, 4.2
   (`notes/log/2026-12-03-axiom-xiii17-xiii241a-xiii116-xiii41.md`,
-  `notes/log/2026-12-03-axiom-xiii18-xiii42-xiii114-xiii116.md`). In 1.14, 1.16, 4.1, 4.2 `f` is locally acyclic
-  after every change of base.
+  `notes/log/2026-12-03-axiom-xiii18-xiii42-xiii114-xiii116.md`). `f` is locally acyclic over
+  `S` only, as in SGA, and 1.14 holds for ind-`L`-groups; a first part of 4.3
+  (`notes/log/2026-12-03-axiom-xiii19-r1-sheaf-xiii114-rigid-torsors.md`).
 
 Open: 4.3–4.8, 2.4 2), 2.10–2.12, 1.10–1.12, 1.8 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
@@ -1700,6 +1705,14 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
   fibre of dimension `≥ 1` (`≥ 2` over the maximal points of `S`), then every finite étale
   covering of `U` extends to `X`. Coverings of every degree, not only of degree prime to `p`.
 
+### SGA 2, later additions
+
+`notes/log/2026-12-03-sga2-next1-open-items-and-short-gaps.md`: II.1; the first half of III.3.10; III.3.12 for `m ≥ 0`;
+VII.1.3 for `P` finitely presented; VIII.1.3 and 1.4 with the target resolution bounded on the left; X.3.5; XI.3.15 for
+schemes and constant rank; XIII.1, Auslander's vanishing, for `A` not a field; XIII.2.1 in part; XIV.1.1 1° (i) ⇔ (ii),
+1.2, 1.3 for sheaves of sets. Statements only: XIII.2.5 (proved for discrete valuation rings), 2.6, 3.1 (i). The list of
+what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
+
 ## SGA 3 — Group schemes (first exposés)
 
 Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIIA,VIII,IX,X,XI,XIII,XXI}`, on the conventions of the SGA 3 section of
@@ -1751,6 +1764,10 @@ over an affine base; III 3.1, 3.2, 3.4–3.7 for smooth affine `X`; VII_A 2.1, 2
 Also (`notes/log/2026-12-03-sga3-9-root-data-pbw.md`): XXI §§1–3 for finite reduced root data, §§4–6 and 7 in part;
 VII_A 5.3, and 5.3.1–5.5.1 in part; Poincaré–Birkhoff–Witt over any commutative ring; III 3.1 (i) is false as printed
 (`not_unique_factorization`); XVII 1.5.
+
+Also (`notes/log/2026-12-03-sga3-10-formally-smooth-cartier-height-one.md`): XI 1.1, 1.6, 2.1–2.5 in part, 3.1, 5.2–5.4 in
+part; duals of finite projective Hopf algebras; VII_A 3.1–3.3 (Cartier duality, affine base), 5.5.3, 7.2, 7.4 and 8.1.2
+in part; XIV 2.13; XVII 1.1–2.4 in part. The end of the proof of VII_A 7.2 is wrong as printed (by hand).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -1840,6 +1857,10 @@ matches: `notes/topics/sga4-plan.md`.
 - X 4.2, 4.3 for `ℓ` invertible; XII 5.3 first part; XIV 3.3; XVI 3.2; XVII 5.4.2, 5.4.3, 5.5.23, 5.5.24, 6.1, 6.2
   in part; XVIII 1.1.3, 2.5, 3.1.8 and XVII 6.2.11 in part; XIX 1.3 (algebra)
   (`notes/log/2026-12-03-sga4-11-kunneth-traces-duality.md`).
+
+- VII 5.10; XVII 6.2.3 and 6.2.5 with uniqueness of the trace, on Stacks' bounded site; XVII 5.5.24, 5.1.2, 7.0.6 in
+  part; XVIII 2.6, 3.1.12.1 in part; XIX 1.3 in degrees 0 and 1
+  (`notes/log/2026-12-03-sga4-12-trace-unique-and-limits.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

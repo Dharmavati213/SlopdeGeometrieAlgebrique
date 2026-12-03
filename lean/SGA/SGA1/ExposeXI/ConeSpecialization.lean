@@ -33,8 +33,8 @@ variable {k S : Type u} [Field k] [CommRing S] [Algebra k S] (𝒜 : ℕ → Sub
 `V = Proj S`, with `V` not simply connected. The geometric fibres of `f` outside the vertex are simply connected;
 the fibre over the vertex is not.
 
-This is one of the examples announced in X.2.5. The others (a flat `f` with a fibre that is not separable, and
-degenerate elliptic curves) are not treated here. That `f` is proper with `𝒪 = f_* 𝒪_X` is in
+This is one of the examples announced in X.2.5. For the others see `ZariskiExample` (flat `f`) and
+`ConeDegeneration` (separable `f`, with a cone instead of elliptic curves). That `f` is proper with `𝒪 = f_* 𝒪_X` is in
 `coneBlowup_counterexample`. -/
 theorem isSimplyConnected_fibre_and_not_isSimplyConnected_vertexFibre [Nontrivial S]
     (hV : ¬ IsSimplyConnected (AlgebraicGeometry.Proj 𝒜)) :

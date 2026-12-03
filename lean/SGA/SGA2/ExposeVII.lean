@@ -12,6 +12,8 @@ import SGA.SGA2.ExposeVII.DimensionInterval
 import SGA.SGA2.ExposeVII.RegularVanishing
 import SGA.SGA2.ExposeVII.SupportedExtLocalization
 import SGA.SGA2.ExposeVII.VanishingCriteria
+import SGA.SGA2.ExposeVII.TopDegreeVanishing
+import SGA.SGA2.ExposeVII.HomDetectionFinitePresentation
 
 /-!
 # SGA 2, Exposé VII: vanishing criteria and coherence

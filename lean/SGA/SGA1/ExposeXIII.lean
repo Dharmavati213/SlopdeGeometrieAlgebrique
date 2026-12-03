@@ -250,6 +250,20 @@ import SGA.SGA1.ExposeXIII.SpecializationTorsorsGeneric
 import SGA.SGA1.ExposeXIII.SpecializationTorsorsSurjective
 import SGA.SGA1.ExposeXIII.DirectImageR1
 import SGA.SGA1.ExposeXIII.SpecializationR1
+import SGA.SGA1.ExposeXIII.DirectImageR1Sheaf
+import SGA.SGA1.ExposeXIII.DirectImageR1BaseChange
+import SGA.SGA1.ExposeXIII.TameR1Comparison
+import SGA.SGA1.ExposeXIII.LocalAcyclicityIntegral
+import SGA.SGA1.ExposeXIII.SpecializationOverBase
+import SGA.SGA1.ExposeXIII.IndLGroups
+import SGA.SGA1.ExposeXIII.SpecializationTorsorsOverBase
+import SGA.SGA1.ExposeXIII.SpecializationR1OverBase
+import SGA.SGA1.ExposeXIII.HomotopySequenceOverBase
+import SGA.SGA1.ExposeXIII.RigidTorsor
+import SGA.SGA1.ExposeXIII.RigidTorsorUnique
+import SGA.SGA1.ExposeXIII.RigidTorsorTransition
+import SGA.SGA1.ExposeXIII.RigidTorsorGluing
+import SGA.SGA1.ExposeXIII.RigidTorsorLocal
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

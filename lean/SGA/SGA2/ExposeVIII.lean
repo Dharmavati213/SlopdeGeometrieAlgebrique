@@ -17,6 +17,7 @@ import SGA.SGA2.ExposeVIII.CodimOne
 import SGA.SGA2.ExposeVIII.ProjectiveDimension
 import SGA.SGA2.ExposeVIII.CohenMacaulay
 import SGA.SGA2.ExposeVIII.SingleDegree
+import SGA.SGA2.ExposeVIII.InjectiveResolutions
 
 /-!
 # SGA 2, Exposé VIII: the finiteness theorem

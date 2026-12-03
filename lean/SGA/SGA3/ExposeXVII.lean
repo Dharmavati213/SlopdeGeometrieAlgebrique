@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXVII.SubgroupsOfAdditiveGroup
+import SGA.SGA3.ExposeXVII.UnipotentSeries
 
 /-!
 # SGA 3, Exposé XVII: unipotent groups

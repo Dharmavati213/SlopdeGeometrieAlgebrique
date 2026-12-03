@@ -203,6 +203,24 @@ import SGA.SGA1.ExposeXII.AnalyticUniversal
 import SGA.SGA1.ExposeXII.AnalyticUniversalComparison
 import SGA.SGA1.ExposeXII.RelativeComparisonFinite
 import SGA.SGA1.ExposeXII.RelativeComparison
+import SGA.SGA1.ExposeXII.HigherDirectImages
+import SGA.SGA1.ExposeXII.RelativeComparisonBasic
+import SGA.SGA1.ExposeXII.RelativeComparisonChangeBase
+import SGA.SGA1.ExposeXII.RelativeComparisonDevissage
+import SGA.SGA1.ExposeXII.RelativeCharts
+import SGA.SGA1.ExposeXII.RelativeChartsVanishing
+import SGA.SGA1.ExposeXII.RelativeProjectiveSpace
+import SGA.SGA1.ExposeXII.RelativeBoxes
+import SGA.SGA1.ExposeXII.RelativeProjectiveVanishing
+import SGA.SGA1.ExposeXII.RelativeProjectiveComparison
+import SGA.SGA1.ExposeXII.RelativeComparisonProjective
+import SGA.SGA1.ExposeXII.OpenImmersionBaseChange
+import SGA.SGA1.ExposeXII.RelativeComparisonLocal
+import SGA.SGA1.ExposeXII.HigherDirectImagesLocal
+import SGA.SGA1.ExposeXII.RelativeComparisonProper
+import SGA.SGA1.ExposeXII.RelativeComparisonNatural
+import SGA.SGA1.ExposeXII.DerivedSquareLocal
+import SGA.SGA1.ExposeXII.RelativeComparisonGeneral
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

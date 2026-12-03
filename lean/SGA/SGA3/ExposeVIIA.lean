@@ -8,6 +8,11 @@ import SGA.SGA3.ExposeVIIA.Frobenius
 import SGA.SGA3.ExposeVIIA.InvariantOperators
 import SGA.SGA3.ExposeVIIA.PrimitiveElements
 import SGA.SGA3.ExposeVIIA.Antipode
+import SGA.SGA3.ExposeVIIA.CartierDuality
+import SGA.SGA3.ExposeVIIA.HeightOneClassification
+import SGA.SGA3.ExposeVIIA.HeightOneGroups
+import SGA.SGA3.ExposeVIIA.HeightOneHoms
+import SGA.SGA3.ExposeVIIA.HeightOneStructure
 
 /-!
 # SGA 3, Exposé VIIA: infinitesimal study of group schemes

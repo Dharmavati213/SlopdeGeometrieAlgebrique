@@ -25,6 +25,7 @@ import SGA.SGA1.ExposeVIII.FinitePresentationModel
 import SGA.SGA1.ExposeVIII.TopologicalDescentModule
 import SGA.SGA1.ExposeVIII.FlatModuleDescent
 import SGA.SGA1.ExposeVIII.HironakaExample
+import SGA.SGA1.ExposeVIII.HironakaSmooth
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

@@ -33,9 +33,9 @@ are separated):
 * `AnalyticFullyFaithfulStatement` (XII.4.5);
 * `FiniteAnalyticEquivalenceStatement` (XII.4.6, both the finite and the finite étale case).
 
-Not stated: XII.4.1 and XII.4.2 (the relative case). They need the higher direct images
-`Rᵖf_*` as `𝒪_Y`-modules on both sides, their analytification, and the Leray edge maps of 4.1;
-none of these exists here (the repository works with `Hᵖ` over opens or over an affine base).
+XII.4.1 and XII.4.2 (the relative case) are not in this file: the maps `θ_p` are in
+`ExposeXII/RelativeComparison.lean`, and XII.4.2 is proved in
+`ExposeXII/RelativeComparisonProper.lean`, for `X` and `Y` separated.
 XII.4.3 is the case `Y = Spec ℂ` of XII.4.2.
 
 **Dependencies of the proofs** (SGA's route, through Serre's GAGA for `ℙⁿ`):

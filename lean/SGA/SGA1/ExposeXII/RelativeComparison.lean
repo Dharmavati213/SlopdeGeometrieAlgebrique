@@ -18,8 +18,8 @@ Let `f : X ⟶ Y` be a morphism of `ℂ`-schemes and `F` an `𝒪_X`-module.
   functor of the direct image of modules. The map `θ_0` is the base change map
   (`isIso_relativeComparison_zero`).
 * XII.4.2: `RelativeComparisonStatement` says that `θ_p` is an isomorphism for `f` proper and `F` coherent.
-  This is proved for `f` finite (`isIso_relativeComparison_of_isFinite`); then `F` can be quasi-coherent, and
-  both sides are `0` for `p > 0`.
+  This is proved here for `f` finite (`isIso_relativeComparison_of_isFinite`); then `F` can be quasi-coherent, and
+  both sides are `0` for `p > 0`. The general case is `relativeComparisonStatement`, in `RelativeComparisonProper`.
 
 SGA defines `θ_p` with edge maps of two Leray spectral sequences. We use injective resolutions: if `I` is an
 injective resolution of `F` and `J` one of `F^an`, then `θ_p` is the map on cohomology of
@@ -117,7 +117,7 @@ instance preservesFiniteLimits_modulesAn : PreservesFiniteLimits (modulesAn X) :
 
 /-- XII.4.1: the map `θ_p : (Rᵖ f_* F)^an ⟶ Rᵖ f^an_* (F^an)`, for an `𝒪_X`-module `F`.
 
-Differences from SGA: `X` and `Y` are separated over `ℂ`. SGA defines `θ_p` with Leray spectral sequences; here it is
+Differences from SGA: `X` and `Y` are separated over `ℂ` (see `RelativeComparisonGeneral` for the others). SGA defines `θ_p` with Leray spectral sequences; here it is
 defined with injective resolutions of `F` and of `F^an`. -/
 def relativeComparison (F : X.toLocallyRingedSpace.Modules) (p : ℕ) :
     (modulesAn Y).obj (((pushforward f.toLRSHom).rightDerived p).obj F) ⟶
@@ -125,10 +125,10 @@ def relativeComparison (F : X.toLocallyRingedSpace.Modules) (p : ℕ) :
   derivedBaseChange (modulesAn X) (D := modulesAn Y)
     (baseChangeNatTrans (analyticMap_toScheme f)) F p
 
-/-- XII.4.2 (statement only): for `f : X ⟶ Y` proper and `F` coherent, the maps
+/-- XII.4.2 (statement; proved in `RelativeComparisonProper`): for `f : X ⟶ Y` proper and `F` coherent, the maps
 `θ_p : (Rᵖ f_* F)^an ⟶ Rᵖ f^an_* (F^an)` are isomorphisms.
 
-Difference from SGA: `X` and `Y` are separated over `ℂ`. -/
+Difference from SGA: `X` and `Y` are separated over `ℂ` (see `RelativeComparisonGeneral` for the others). -/
 def RelativeComparisonStatement : Prop :=
   ∀ (X Y : Scheme.{0}) [X.Over (Spec (.of ℂ))] [LocallyOfFiniteType (X ↘ Spec (.of ℂ))]
     [IsSeparated (X ↘ Spec (.of ℂ))] [Y.Over (Spec (.of ℂ))]

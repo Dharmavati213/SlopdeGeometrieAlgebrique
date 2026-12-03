@@ -119,6 +119,12 @@ import SGA.SGA1.ExposeXI.ConeBlowup
 import SGA.SGA1.ExposeXI.ConeVertexFibre
 import SGA.SGA1.ExposeXI.ConeNormal
 import SGA.SGA1.ExposeXI.ConeSpecialization
+import SGA.SGA1.ExposeXI.FreeProductQuotient
+import SGA.SGA1.ExposeXI.FreeProductFibres
+import SGA.SGA1.ExposeXI.KummerAction
+import SGA.SGA1.ExposeXI.ZariskiExample
+import SGA.SGA1.ExposeXI.ZariskiExampleLine
+import SGA.SGA1.ExposeXI.ConeDegeneration
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

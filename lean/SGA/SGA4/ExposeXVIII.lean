@@ -14,6 +14,8 @@ import SGA.SGA4.ExposeXVIII.TorsionSheavesAsLimits
 import SGA.SGA4.ExposeXVIII.LinkingParameters
 import SGA.SGA4.ExposeXVIII.UpperShriekQuasiFinite
 import SGA.SGA4.ExposeXVIII.TraceSmoothCurve
+import SGA.SGA4.ExposeXVIII.LinkingMaps
+import SGA.SGA4.ExposeXVIII.UpperShriekChangeOfRings
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

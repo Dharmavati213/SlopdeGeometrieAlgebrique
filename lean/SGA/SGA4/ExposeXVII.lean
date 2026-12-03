@@ -18,6 +18,12 @@ import SGA.SGA4.ExposeXVII.CanonicalWeight
 import SGA.SGA4.ExposeXVII.ProperSupport
 import SGA.SGA4.ExposeXVII.TraceQuasiFinite
 import SGA.SGA4.ExposeXVII.TraceComposition
+import SGA.SGA4.ExposeXVII.TraceNormalization
+import SGA.SGA4.ExposeXVII.ChowLemma
+import SGA.SGA4.ExposeXVII.ExtensionByZeroBaseChange
+import SGA.SGA4.ExposeXVII.TraceUniqueness
+import SGA.SGA4.ExposeXVII.IsomorphismsAtResidueFields
+import SGA.SGA4.ExposeXVII.WeightedTraceUniqueness
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

@@ -6,6 +6,9 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA2.ExposeXIII.Cofiniteness
 import SGA.SGA2.ExposeXIII.Connectedness
 import SGA.SGA2.ExposeXIII.FundamentalGroup
+import SGA.SGA2.ExposeXIII.ComponentDimension
+import SGA.SGA2.ExposeXIII.AuslanderVanishing
+import SGA.SGA2.ExposeXIII.Conjectures
 
 /-!
 # SGA 2, Exposé XIII: problems and conjectures

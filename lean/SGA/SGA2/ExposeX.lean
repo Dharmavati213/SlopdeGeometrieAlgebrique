@@ -14,6 +14,7 @@ import SGA.SGA2.ExposeX.ProfiniteLimit
 import SGA.SGA2.ExposeX.PureDescent
 import SGA.SGA2.ExposeX.PurityHypersurface
 import SGA.SGA2.ExposeX.PurePairLocal
+import SGA.SGA2.ExposeX.LocallyFreeHartogs
 
 /-!
 # SGA 2, Exposé X: Lefschetz theorems for the fundamental group

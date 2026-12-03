@@ -417,9 +417,8 @@ coverings of `X̄₀` and of its composites with the inverse image functors (the
 coverings are Galois categories by V.7). The rest of IX.6.1 is proved: the surjectivity of
 `π₁(X) → π₁(S)` (`surjective_autMap_of_subsingleton`) and `π₁(S) ≅ Gal(k̄/k)`
 (`nonempty_aut_continuousMulEquiv_absoluteGaloisGroup_of_artinian`); so is exactness at `π₁(X)`
-when `X₀` is moreover quasi-separated (`range_eq_ker_of_artinian`). The injectivity of
-`π₁(X̄₀) → π₁(X)` (which needs the limit theorem for étale coverings, EGA IV 8.8.2 for objects) is
-open. -/
+when `X₀` is moreover quasi-separated (`range_eq_ker_of_artinian`). Without this condition the
+statement is false (`not_exactSequenceStatement`). -/
 def ExactSequenceStatement : Prop :=
   ∀ (S X : Scheme.{u}) (f : X ⟶ S) (s : S),
     (∃ A : CommRingCat.{u}, IsArtinianRing A ∧ IsLocalRing A ∧ Nonempty (S ≅ Spec A)) →

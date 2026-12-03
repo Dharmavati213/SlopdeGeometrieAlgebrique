@@ -92,6 +92,9 @@ SGA 4. Only the layout and the étale vocabulary are specific.
   in as few files as possible, Weil. Foundations used by several exposés (or by
   SGA 1/2 as well) go in `SGA/Foundations/`, not in an SGA 4 directory.
 
+- SGA 2 Exposés XIII and XIV may import SGA 4 files. SGA 1, SGA 3, SGA 4 and
+  `Foundations` must not import SGA 2 VIII–XIV, so there is no cycle.
+
 ### Étale cohomology (SGA 4 V–XIX, SGA 2 XIV)
 
 - **Site.** mathlib's small étale site `X.Etale` with `X.smallEtaleTopology`.

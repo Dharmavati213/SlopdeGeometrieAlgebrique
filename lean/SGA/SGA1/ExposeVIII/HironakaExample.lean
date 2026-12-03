@@ -34,7 +34,7 @@ namespace SGA.SGA1.ExposeVIII
 `Y` the projective space of dimension 3 over `k`, and two open sets `Y₁`, `Y₂` that cover `Y`, such
 that `f` is projective over `Y₁` and over `Y₂`, but `f` is not projective.
 
-Differences from SGA: SGA also says that `X` is nonsingular. This is true but is not proved here.
+Differences from SGA: SGA also says that `X` is nonsingular. See `hironaka_example_smooth`.
 "Projective" means: a closed subscheme of the projective bundle of a quasi-coherent module of finite
 type (as in EGA II 5.5.2). -/
 theorem hironaka_example (k : Type u) [Field k] :

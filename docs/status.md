@@ -131,7 +131,7 @@ every numbered statement is proved, possibly with the restrictions listed in
   - §3 on the spaces of points `X(ℂ)`; for `f^an`, XII.3.1 (i)–(iv), with étale read as flat
     and unramified and smooth as flat with regular fibres, XII.3.1 (v), (vi) for the fibre local
     rings only, and XII.3.1 (ix), (xi) and XII.3.2 (i), (ii) for quasi-compact `f`
-  - §4 (GAGA): XII.4.3–XII.4.6 proved for every proper `X`; XII.4.1–4.2 not stated
+  - §4 (GAGA): XII.4.3–XII.4.6 proved for every proper `X`; XII.4.1–4.2 for `X`, `Y` separated
   - §5: XII.5.1 (Riemann existence) and XII.5.2 proved for every `X` locally of finite type over `ℂ`;
     XII.5.3–XII.5.5 not formalized
 - [ ] **XIII** Cohomological properness

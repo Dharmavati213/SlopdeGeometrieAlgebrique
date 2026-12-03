@@ -16,6 +16,7 @@ import SGA.SGA2.ExposeXI.ParafactorialLocal
 import SGA.SGA2.ExposeXI.ParafactorialDescent
 import SGA.SGA2.ExposeXI.PicardLefschetz
 import SGA.SGA2.ExposeXI.ClassGroupColimit
+import SGA.SGA2.ExposeXI.FreeResolutionDeterminant
 
 /-!
 # SGA 2, Exposé XI: Lefschetz theorems for the Picard group

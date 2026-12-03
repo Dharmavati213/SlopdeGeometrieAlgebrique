@@ -8,6 +8,7 @@ import SGA.SGA4.ExposeVII.AffineVanishing
 import SGA.SGA4.ExposeVII.HigherDirectImageLimits
 import SGA.SGA4.ExposeVII.RestrictedSite
 import SGA.SGA4.ExposeVII.DirectImageLimits
+import SGA.SGA4.ExposeVII.DirectImageCohomology
 
 /-!
 # SGA 4, Exposé VII: the étale site and topology of schemes

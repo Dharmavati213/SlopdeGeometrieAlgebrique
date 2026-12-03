@@ -43,6 +43,7 @@ import SGA.SGA2.ExposeVI.SheafExtRestriction
 import SGA.SGA2.ExposeVI.SupportedExtFirstDegree
 import SGA.SGA2.ExposeVI.SupportedExtQuasicoherent
 import SGA.SGA2.ExposeVI.SupportedExtSupport
+import SGA.SGA2.ExposeVI.RetrocompactDifference
 
 /-!
 # SGA 2, Exposé VI: Ext with support

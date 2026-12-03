@@ -4,6 +4,11 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXI.Preliminaries
+import SGA.SGA3.ExposeXI.Centralizers
+import SGA.SGA3.ExposeXI.FormallySmooth
+import SGA.SGA3.ExposeXI.HomLifting
+import SGA.SGA3.ExposeXI.OpenImmersions
+import SGA.SGA3.ExposeXI.SubgroupFunctor
 
 /-!
 # SGA 3, Exposé XI: representability criteria
