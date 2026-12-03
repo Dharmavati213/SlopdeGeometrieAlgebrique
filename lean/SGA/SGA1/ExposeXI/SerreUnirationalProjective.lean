@@ -27,7 +27,8 @@ symmetry that Hodge theory on compact Kähler manifolds proves.
   form implies SGA's form.
 * `isSimplyConnected_of_hodgeSymmetryZeroComplex`: **XI.1.4 over `ℂ`** (universe `0`), given
   `HodgeSymmetryZeroComplexStatement` (Hodge symmetry `h^{0,q} = h^{q,0}` for smooth projective
-  integral `ℂ`-schemes; stated in `HodgeSymmetryComplex.lean`, to be proved by stream `hodge`).
+  integral `ℂ`-schemes; stated in `HodgeSymmetryComplex.lean`, not proved). XI.1.4 itself is proved
+  without this condition in `UnirationalSimplyConnected`.
   Serre's argument (`isSimplyConnected_of_forall_subsingleton_H`) applies Hodge symmetry to `X`
   and to its integral finite étale coverings `Y ⟶ X`; these are again projective
   (`IsQuasiProjectiveMorphism.comp_of_isAffineHom`: the inverse image of an ample line bundle under

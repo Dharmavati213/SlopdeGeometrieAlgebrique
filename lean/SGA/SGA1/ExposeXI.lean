@@ -125,6 +125,29 @@ import SGA.SGA1.ExposeXI.KummerAction
 import SGA.SGA1.ExposeXI.ZariskiExample
 import SGA.SGA1.ExposeXI.ZariskiExampleLine
 import SGA.SGA1.ExposeXI.ConeDegeneration
+import SGA.SGA1.ExposeXI.FermatHypersurface
+import SGA.SGA1.ExposeXI.FermatHypersurfaceSmooth
+import SGA.SGA1.ExposeXI.UnirationalCharts
+import SGA.SGA1.ExposeXI.UnirationalChartsExistence
+import SGA.SGA1.ExposeXI.UnirationalCochains
+import SGA.SGA1.ExposeXI.UnirationalCocycles
+import SGA.SGA1.ExposeXI.UnirationalContradiction
+import SGA.SGA1.ExposeXI.UnirationalCoordinates
+import SGA.SGA1.ExposeXI.UnirationalCore
+import SGA.SGA1.ExposeXI.UnirationalDifferentialForms
+import SGA.SGA1.ExposeXI.UnirationalDlogCocycle
+import SGA.SGA1.ExposeXI.UnirationalFamily
+import SGA.SGA1.ExposeXI.UnirationalFlag
+import SGA.SGA1.ExposeXI.UnirationalFlagTrace
+import SGA.SGA1.ExposeXI.UnirationalFormTrace
+import SGA.SGA1.ExposeXI.UnirationalPairing
+import SGA.SGA1.ExposeXI.UnirationalPlaces
+import SGA.SGA1.ExposeXI.UnirationalPositivity
+import SGA.SGA1.ExposeXI.UnirationalResidue
+import SGA.SGA1.ExposeXI.UnirationalSectionData
+import SGA.SGA1.ExposeXI.UnirationalSections
+import SGA.SGA1.ExposeXI.UnirationalSimplyConnected
+import SGA.SGA1.ExposeXI.ValuationDeterminant
 /-!
 # SGA 1, Exposé XI — Examples and complements
 
@@ -146,7 +169,9 @@ This module is the barrel for the Lean formalization of the exposé.
   `UnirationalCoversParametrization`); both from purity X.3.3 and XI.1.1. For a given birational
   map between regular varieties, the same follows from X.3.4 (`BirationalTransfer`,
   `BirationalInvariance`).
-* XI.1.4 (Serre), conditional: `serreUnirationalSimplyConnectedStatement_of_hodgeSymmetryZero`
+* XI.1.4 (Serre), for `X` projective as in SGA: `serreUnirationalProjectiveStatement`
+  (`UnirationalSimplyConnected`), without Hodge theory. For `X` proper it is only conditional:
+  `serreUnirationalSimplyConnectedStatement_of_hodgeSymmetryZero`
   (`SerreUnirational`) proves it from Hodge symmetry `h^{0,q} = h^{q,0}`
   (`HodgeSymmetryZeroStatement`, transcendental), its only open input. The other steps of Serre's
   proof are proved: a proper unirational variety in characteristic `0` has no nonzero regular
@@ -238,8 +263,8 @@ This module is the barrel for the Lean formalization of the exposé.
   constant group scheme `ℤ/p = Spec Γ(S)[T]/(Tᵖ - T)` and, for `S` connected and affine,
   `Γ(S)/℘Γ(S) ≅ Hom_cont(π₁(S), ℤ/p)` (`ArtinSchreierScheme`).
 
-Open (stated; see `lean/SGA/Foundations/README.md`): XI.1.4
-(`SerreUnirationalSimplyConnectedStatement`), which follows from step 2 of Serre's proof
+Open (stated; see `lean/SGA/Foundations/README.md`): XI.1.4 for `X` proper but not projective, which is stronger
+than SGA (`SerreUnirationalSimplyConnectedStatement`). It follows from step 2 of Serre's proof
 (`UnirationalStructureSheafVanishingStatement`;
 `serreUnirationalSimplyConnectedStatement_of_vanishing`), itself a consequence of
 `HodgeSymmetryZeroStatement` for `q ≥ 1`. Not formalized: the group structures in XI.2's

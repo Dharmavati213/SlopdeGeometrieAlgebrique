@@ -25,10 +25,9 @@ invertible `L`. This file records:
 * `DepthVanishingStatement`: XII.1.4, (i) ⇔ (ii), for every `n` (statement only);
 * `CohomologyVanishingStatement`: XII.1.3, (i) ⇔ (iii) (statement only).
 
-XII.1.1 (Serre duality on `ℙʳ_k`), XII.1.2 and the conditions (ii), (ii bis), (iv) of XII.1.3 are
-not formalized (the Stacks Project has the duality for proper Cohen–Macaulay schemes over a field,
-[Stacks, Tag 0FVZ], and `ω_{ℙⁿ} ≅ 𝒪(-n-1)`, [Stacks, Tag 0A9W]; bridging them to `ℙʳ_k` is open),
-nor is the relative version XII.1.5–1.6.
+XII.1.1, XII.1.2 and the conditions (ii), (ii bis), (iv) of XII.1.3 are not in this file. See
+`SheafExtDuality`, `CohomologyVanishing` and `ProjectingCone`. The relative version XII.1.5–1.6 is not
+formalized.
 
 Cohomology is `AlgebraicGeometry.cohomologyOverField k f · i` (a `k`-vector space) and the twist
 `F(m) = F ⊗ L^{⊗ m}` is `Stacks.Cohomology.TwistedGradedModule.twist X L F m`; SGA's `F(-m)` for

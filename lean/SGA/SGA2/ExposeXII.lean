@@ -36,6 +36,13 @@ import SGA.SGA2.ExposeXII.ProjectiveDuality
 import SGA.SGA2.ExposeXII.CompleteIntersectionCohomology
 import SGA.SGA2.ExposeXII.CompleteIntersectionPicard
 import SGA.SGA2.ExposeXII.UniversalFiniteness
+import SGA.SGA2.ExposeXII.ExtFlatBaseChange
+import SGA.SGA2.ExposeXII.SheafExtTwist
+import SGA.SGA2.ExposeXII.LocalToGlobalExt
+import SGA.SGA2.ExposeXII.SheafExtDuality
+import SGA.SGA2.ExposeXII.SheafExtStalk
+import SGA.SGA2.ExposeXII.CohomologyVanishing
+import SGA.SGA2.ExposeXII.ProjectingCone
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

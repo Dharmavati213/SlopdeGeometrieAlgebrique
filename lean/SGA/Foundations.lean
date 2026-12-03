@@ -84,6 +84,7 @@ import SGA.Foundations.Cohomology.CechOne
 import SGA.Foundations.Cohomology.CechProjector
 import SGA.Foundations.Cohomology.CechTransport
 import SGA.Foundations.Cohomology.CechTwo
+import SGA.Foundations.Cohomology.CechUnitPairing
 import SGA.Foundations.Cohomology.CechVanishing
 import SGA.Foundations.Cohomology.ClosedEmbeddingCohomology
 import SGA.Foundations.Cohomology.ClosedFibre
@@ -770,6 +771,7 @@ import SGA.Foundations.Cohomology.ExtLocallyFree
 import SGA.Foundations.Cohomology.ExtTensorPushforward
 import SGA.Foundations.Cohomology.FormalAlgebraization
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
+import SGA.Foundations.Cohomology.LeftExactHomologyEdge
 import SGA.Foundations.Cohomology.LocalCohomologySheaf
 import SGA.Foundations.Cohomology.ModulesRightDerived
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
@@ -777,12 +779,14 @@ import SGA.Foundations.Cohomology.ProductTotal
 import SGA.Foundations.Cohomology.ResolutionDerived
 import SGA.Foundations.Cohomology.RestrictOpen
 import SGA.Foundations.Cohomology.SectionSupportedAtPoint
+import SGA.Foundations.Cohomology.SerreDualityCech
 import SGA.Foundations.Cohomology.TorsionFactorization
 import SGA.Foundations.Cohomology.TruncatedLeray
 import SGA.Foundations.Cohomology.TwistClosedImmersion
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral
 import SGA.Foundations.CommAlg.DominatingDVRLift
+import SGA.Foundations.CommAlg.FermatPolynomial
 import SGA.Foundations.CommAlg.FiniteEtaleOfSplitting
 import SGA.Foundations.CommAlg.FlatResidueExtension
 import SGA.Foundations.CommAlg.FlatResidueExtensionColimit
@@ -812,6 +816,8 @@ import SGA.Foundations.CommAlg.InvariantIntegral
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
 import SGA.Foundations.CommAlg.LineChart
+import SGA.Foundations.CommAlg.LogarithmicDerivation
+import SGA.Foundations.CommAlg.LogarithmicPlace
 import SGA.Foundations.CommAlg.NormalFiniteType
 import SGA.Foundations.CommAlg.NormalQuotient
 import SGA.Foundations.CommAlg.QuasiSection
@@ -911,6 +917,7 @@ import SGA.Foundations.Projective.ConeGrading
 import SGA.Foundations.Projective.CoordinateHyperplane
 import SGA.Foundations.Projective.CurveProjective
 import SGA.Foundations.Projective.CurveProjectiveChart
+import SGA.Foundations.Projective.FunctionFieldRegular
 import SGA.Foundations.Projective.HypersurfaceCone
 import SGA.Foundations.Projective.PlaneModelCurve
 import SGA.Foundations.Projective.PlaneModelEquation

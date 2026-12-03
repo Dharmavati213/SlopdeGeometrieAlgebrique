@@ -421,7 +421,10 @@ separated (`relativeComparisonStatement`); the maps `θ_p` are natural and commu
 SGA's Leray maps not proved (`notes/log/2026-12-03-sga1-next8-relative-gaga.md`). XII.4.2 for every `X`, `Y`
 (`RelativeComparisonGeneral`); IX.6.1 is false when `X₀` is not quasi-separated (`not_exactSequenceStatement`); Zariski's
 flat example of XI.3 over the affine line; X.2.5 in the flat and the separable case, in terms of simply connected fibres;
-VIII.5.10 with nonsingularity (`notes/log/2026-12-03-sga1-next9-counterexamples-gaga-any-scheme.md`). What is open in SGA 1 is listed in
+VIII.5.10 with nonsingularity (`notes/log/2026-12-03-sga1-next9-counterexamples-gaga-any-scheme.md`). XI.1.4 (`serreUnirationalProjectiveStatement`), and
+Serre's surface with its free action (`FermatHypersurface*`, `serreZariskiExample`)
+(`notes/log/2026-12-03-sga1-next10-unirational-without-hodge.md`,
+`notes/log/2026-12-03-sga1-next11-unirational-simply-connected.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -493,9 +496,11 @@ fundamental group of Exposé V agrees with the Stacks library's, naturally in th
 
 **Out of scope**, with what is proved:
 
-- XI.1.4 (Serre) is reduced to Hodge symmetry `h^{0,q} = h^{q,0}`
-  (`serreUnirationalSimplyConnectedStatement_of_hodgeSymmetryZero`); `HodgeSymmetryZeroStatement`
-  is open.
+- XI.1.4 (Serre) as in SGA, for `X` projective, is proved without Hodge theory
+  (`serreUnirationalProjectiveStatement`, `ExposeXI/UnirationalSimplyConnected.lean`;
+  `notes/log/2026-12-03-sga1-next11-unirational-simply-connected.md`). For `X` proper, which is stronger, it is reduced
+  to Hodge symmetry `h^{0,q} = h^{q,0}`
+  (`serreUnirationalSimplyConnectedStatement_of_hodgeSymmetryZero`); `HodgeSymmetryZeroStatement` is open.
 - Toward XI.1.4, in every characteristic, for `X` proper and normal over an algebraically closed
   field: unirational curves are simply connected
   (`isSimplyConnected_of_isUnirational_of_trdeg_eq_one`), and `#π₁` divides the separable degree
@@ -1679,8 +1684,8 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.2, 1.3, XII.1.4 (i bis) and (iii), the relative statements over a base `S`, and §5
-except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
+**Not proved:** XII.1.3 (i bis), and 1.3 outside `ℙʳ_k` or for `i > r`; XII.1.4 (i bis); the relative statements
+over a base `S`; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
 XII.3.6, which is `picardLefschetz_zeroScheme` (`ExposeXII/SectionDepth.lean`).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
@@ -1719,7 +1724,9 @@ schemes and constant rank; XIII.1, Auslander's vanishing, for `A` not a field; X
 (`notes/log/2026-12-03-sga2-next2-etale-depth.md`): 1.1 1° and 2° in full, 1.1 3° (i) ⇒ (ii), 1.7–1.8 (for complexes `X`
 locally noetherian), and 1.2–1.4, 1.6, 1.11, 1.12, 1.18, 1.19 in part; III.3.10 in full; VIII.1.4 is false as printed. XII.1.1 and 3.7, 5.11 3°;
 I.1.2; X.3.4 (ii) and XIV.1.11 without the extra depth condition; XIV.1.1 3° (i) ⇔ (ii); 1.5 as a bijection
-(`notes/log/2026-12-03-sga2-next3-duality-complete-intersections.md`).
+(`notes/log/2026-12-03-sga2-next3-duality-complete-intersections.md`). XII.1.2; XII.1.3 on `ℙʳ_k` for `i ≤ r` and
+XII.1.4 (ii) ⇔ (iii), with a smooth surjective map of relative dimension 1 for the cone projection; XIV.5.2, and the
+inequality of 5.4 (`notes/log/2026-12-03-sga2-next4-sheaf-ext-duality-geometric-depth.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 

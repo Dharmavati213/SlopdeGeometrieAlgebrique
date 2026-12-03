@@ -695,7 +695,8 @@ Below, for each item: the main results, and what is hard in the rest.
   formalization plans a plane model, its lift to `W(k)` and pinching instead (registry A12, A29,
   A39; missing: the finite birational map onto `planeCurve`, `𝔭 = (F)`, the lift); `#k > 𝔠`;
   universes above 0. Handoff: `../log/2026-10-04-x29-round3-charzero-pinching-planemodel.md`.
-- **XI.1.4** (`SerreUnirationalSimplyConnectedStatement`). Reduced to `HodgeSymmetryZeroStatement`
+- **XI.1.4** (`SerreUnirationalSimplyConnectedStatement`). RESOLVED for `X` projective, as in SGA
+  (`serreUnirationalProjectiveStatement`, 2026-12-03, without Hodge theory). For `X` proper: reduced to `HodgeSymmetryZeroStatement`
   (`h^{0,q} = h^{q,0}`) by `ExposeXI.serreUnirationalSimplyConnectedStatement_of_hodgeSymmetryZero`;
   the other steps hold in every characteristic, with no Riemann–Roch (`χ(𝒪)` multiplicative in
   finite étale coverings: `eulerCharFiniteEtaleStatement`). Hard: Hodge symmetry for `q ≥ 1` is

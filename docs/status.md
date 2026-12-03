@@ -39,7 +39,7 @@ out-of-scope items in [`lean/SGA/Foundations/README.md`](../lean/SGA/Foundations
 | VIII | Faithfully flat descent | full draft in tree | proved |
 | IX | Descent of étale morphisms; application to the fundamental group | full draft in tree | partial |
 | X | Specialization of the fundamental group | full draft in tree | partial |
-| XI | Examples and complements | full draft in tree | proved (out of scope: XI.1.4, reduced to Hodge symmetry) |
+| XI | Examples and complements | full draft in tree | proved (XI.1.4 included) |
 | XII | Algebraic geometry and analytic geometry | full draft in tree | partial |
 | XIII | Cohomological properness (sets and non-commutative groups) | full draft in tree | partial |
 
@@ -122,7 +122,8 @@ every numbered statement is proved, possibly with the restrictions listed in
   "`n_A` is an isogeny". `Ext(A, G) ≅ H¹(A, G)` in XI.2 for a finite group `G` and, after XI.5.3,
   `H¹(S, GL(n)_S)` against locally free Modules of rank `n`, both as bijections of sets. Out of
   scope (see the Foundations README):
-  - XI.1.4, reduced to Hodge symmetry `h^{0,q} = h^{q,0}`, which is open
+  - XI.1.4 for `X` proper but not projective (stronger than SGA), reduced to Hodge symmetry
+    `h^{0,q} = h^{q,0}`, which is open; XI.1.4 as in SGA is proved (`serreUnirationalProjectiveStatement`)
 - [ ] **XII** Algebraic geometry and analytic geometry
   - §1 for separated `X`, with the universal property of `X^an` for affine `X` only;
     XII.1.3.1 not formalized
