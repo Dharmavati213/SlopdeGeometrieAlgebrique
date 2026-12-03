@@ -7,6 +7,7 @@ import SGA.SGA4.ExposeIII.Functoriality
 import SGA.SGA4.ExposeIII.AdjointTriple
 import SGA.SGA4.ExposeIII.Cocontinuous
 import SGA.SGA4.ExposeIII.InducedTopologies
+import SGA.SGA4.ExposeIII.AlgebraicStructures
 
 /-!
 # SGA 4, Exposé III: functoriality of categories of sheaves

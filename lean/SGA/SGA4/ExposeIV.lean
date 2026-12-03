@@ -19,6 +19,8 @@ import SGA.SGA4.ExposeIV.LocalNature
 import SGA.SGA4.ExposeIV.EnoughPoints
 import SGA.SGA4.ExposeIV.GluingSheaf
 import SGA.SGA4.ExposeIV.ModulesInTopoi
+import SGA.SGA4.ExposeIV.ClosedSubtopoi
+import SGA.SGA4.ExposeIV.SliceTopoi
 
 /-!
 # SGA 4, Exposé IV: topoi

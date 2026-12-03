@@ -44,6 +44,7 @@ import SGA.SGA2.ExposeIII.AntifilterEquivalence
 import SGA.SGA2.ExposeIII.ExamplesIII313
 import SGA.SGA2.ExposeIII.EquidimensionalityCriterion
 import SGA.SGA2.ExposeIII.UnionOfSubspaces
+import SGA.SGA2.ExposeIII.SetTheoreticIntersection
 
 /-!
 # SGA 2, Exposé III — Cohomological invariants and depth

@@ -14,6 +14,7 @@ import SGA.SGA4.ExposeI.GeneratingFamilies
 import SGA.SGA4.ExposeI.DiscreteFibrations
 import SGA.SGA4.ExposeI.IndFunctors
 import SGA.SGA4.ExposeI.ProAdjoints
+import SGA.SGA4.ExposeI.Counterexamples
 
 /-!
 # SGA 4, Exposé I: presheaves

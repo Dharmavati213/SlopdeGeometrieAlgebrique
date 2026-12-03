@@ -341,6 +341,7 @@ import SGA.Foundations.Etale.TorsorTwist
 import SGA.Foundations.Etale.TorsorUnit
 import SGA.Foundations.Etale.UniverseLift
 import SGA.Foundations.Etale.WeaklyEtaleBaseChange
+import SGA.Foundations.Etale.WeaklyEtaleFibres
 import SGA.Foundations.EtaleSpreadingOut
 import SGA.Foundations.EtaleStalk
 import SGA.Foundations.EtaleStalkBaseChange
@@ -761,6 +762,7 @@ import SGA.Foundations.Blowup.Proj
 import SGA.Foundations.Blowup.Quadratic
 import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
+import SGA.Foundations.Cohomology.ExtFilteredColimits
 import SGA.Foundations.Cohomology.ExtLocallyFree
 import SGA.Foundations.Cohomology.ExtTensorPushforward
 import SGA.Foundations.Cohomology.FormalAlgebraization

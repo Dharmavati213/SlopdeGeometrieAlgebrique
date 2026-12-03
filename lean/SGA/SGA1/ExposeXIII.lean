@@ -264,6 +264,15 @@ import SGA.SGA1.ExposeXIII.RigidTorsorUnique
 import SGA.SGA1.ExposeXIII.RigidTorsorTransition
 import SGA.SGA1.ExposeXIII.RigidTorsorGluing
 import SGA.SGA1.ExposeXIII.RigidTorsorLocal
+import SGA.SGA1.ExposeXIII.RigidTorsorAutomorphism
+import SGA.SGA1.ExposeXIII.RigidTorsorNear
+import SGA.SGA1.ExposeXIII.RigidTorsorFinite
+import SGA.SGA1.ExposeXIII.RigidTorsorCovering
+import SGA.SGA1.ExposeXIII.RigidTorsorFibre
+import SGA.SGA1.ExposeXIII.HomotopySequenceShortExact
+import SGA.SGA1.ExposeXIII.HomotopySequenceSemidirect
+import SGA.SGA1.ExposeXIII.SpecializationFiniteStalks
+import SGA.SGA1.ExposeXIII.HomotopySequenceNoetherian
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

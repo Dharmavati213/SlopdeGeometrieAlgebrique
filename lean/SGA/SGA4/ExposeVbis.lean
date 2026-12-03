@@ -11,6 +11,8 @@ import SGA.SGA4.ExposeVbis.UniversalDescent
 import SGA.SGA4.ExposeVbis.HypercoveringDescent
 import SGA.SGA4.ExposeVbis.AbstractDescent
 import SGA.SGA4.ExposeVbis.DoubleSimplicial
+import SGA.SGA4.ExposeVbis.FlatDescent
+import SGA.SGA4.ExposeVbis.QuasicoherentDescent
 
 /-!
 # SGA 4, Exposé Vbis: cohomological descent

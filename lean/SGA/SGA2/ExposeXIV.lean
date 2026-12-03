@@ -4,6 +4,17 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA2.ExposeXIV.EtaleDepthSets
+import SGA.SGA2.ExposeXIV.WeaklyEtaleOpenPart
+import SGA.SGA2.ExposeXIV.EtaleDepthPointwise
+import SGA.SGA2.ExposeXIV.EtaleDepthGroups
+import SGA.SGA2.ExposeXIV.EtaleDepthGroupsPointwise
+import SGA.SGA2.ExposeXIV.SectionsOverLocalBase
+import SGA.SGA2.ExposeXIV.EtaleDepthComplexes
+import SGA.SGA2.ExposeXIV.EtaleDepthComplexesPointwise
+import SGA.SGA2.ExposeXIV.HomotopicalDepth
+import SGA.SGA2.ExposeXIV.EtaleDepthFlat
+import SGA.SGA2.ExposeXIV.ConstantSheafDepth
+import SGA.SGA2.ExposeXIV.CoherentDepth
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology

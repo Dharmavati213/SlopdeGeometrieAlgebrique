@@ -1022,10 +1022,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   and the sheaf `R¹f_*F` (which exists: `directImageR1`); 4.1, 4.2
   (`notes/log/2026-12-03-axiom-xiii17-xiii241a-xiii116-xiii41.md`,
   `notes/log/2026-12-03-axiom-xiii18-xiii42-xiii114-xiii116.md`). `f` is locally acyclic over
-  `S` only, as in SGA, and 1.14 holds for ind-`L`-groups; a first part of 4.3
+  `S` only, as in SGA, and 1.14 holds for ind-`L`-groups
   (`notes/log/2026-12-03-axiom-xiii19-r1-sheaf-xiii114-rigid-torsors.md`).
+- 4.3 (`isProLShortExact_of_section`, `X_s` connected); 4.5 as a semidirect product
+  (`notes/log/2026-12-03-axiom-xiii20-xiii43-xiii45-finite-fibres.md`).
 
-Open: 4.3–4.8, 2.4 2), 2.10–2.12, 1.10–1.12, 1.8 in
+Open: 4.4–4.8 (4.5 and 4.7 in part), 2.4 2), 2.10–2.12, 1.10–1.12, 1.8 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
@@ -1695,7 +1697,7 @@ Barrel `SGA.SGA2.ExposeXIII`.
 
 ## SGA 2, Exposé XIV — Depth and Lefschetz theorems in étale cohomology
 
-Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
+Barrel `SGA.SGA2.ExposeXIV`: §1 in part (see "SGA 2, later additions"). For SGA 1 XIII.5.5:
 
 - XIV 1.20 in the form for finite étale coverings, over a normal base
   (`AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_flat_of_isGeometricallyRegular`,
@@ -1710,7 +1712,10 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 `notes/log/2026-12-03-sga2-next1-open-items-and-short-gaps.md`: II.1; the first half of III.3.10; III.3.12 for `m ≥ 0`;
 VII.1.3 for `P` finitely presented; VIII.1.3 and 1.4 with the target resolution bounded on the left; X.3.5; XI.3.15 for
 schemes and constant rank; XIII.1, Auslander's vanishing, for `A` not a field; XIII.2.1 in part; XIV.1.1 1° (i) ⇔ (ii),
-1.2, 1.3 for sheaves of sets. Statements only: XIII.2.5 (proved for discrete valuation rings), 2.6, 3.1 (i). The list of
+1.2, 1.3 for sheaves of sets. Statements only: XIII.2.5 (proved for discrete valuation rings), 2.6, 3.1 (i). In XIV also
+(`notes/log/2026-12-03-sga2-next2-etale-depth.md`): 1.1 1° and 2° in full, 1.1 3° (i) ⇒ (ii), 1.7–1.8 (for complexes `X`
+locally noetherian), and 1.2–1.4, 1.6, 1.11, 1.12, 1.18, 1.19 in part; III.3.10 in full; VIII.1.4 is false as printed.
+The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
 ## SGA 3 — Group schemes (first exposés)
@@ -1861,6 +1866,10 @@ matches: `notes/topics/sga4-plan.md`.
 - VII 5.10; XVII 6.2.3 and 6.2.5 with uniqueness of the trace, on Stacks' bounded site; XVII 5.5.24, 5.1.2, 7.0.6 in
   part; XVIII 2.6, 3.1.12.1 in part; XIX 1.3 in degrees 0 and 1
   (`notes/log/2026-12-03-sga4-12-trace-unique-and-limits.md`).
+
+- V 2.2, 4.4, 4.5, 4.10–4.11, 6.3–6.6 in part; VI 5.1, 5.3–5.5 in part; IV 5.3–5.6, 9.3.3, 9.4 in part; III 1.7; Vbis
+  4.2.1 and 4.3.3 c) in part; I 6.3 and I 8.7.7 (iii) are false as printed
+  (`notes/log/2026-12-03-sga4-13-supports-closed-subtopoi-coherent-cohomology.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
