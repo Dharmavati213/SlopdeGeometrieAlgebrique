@@ -1433,7 +1433,11 @@ Entry point: `lean/SGA/SGA2/ExposeVII.lean`.
 
 ### Open
 
-- VII.1.3 without local noetherianity; VII.1.1–VII.1.2, VII.1.4–VII.1.7 and VII.2.1–VII.2.3.
+- VII.1.1; VII.1.3 without local noetherianity. VII.1.2, 1.4, 1.6, 1.7 and 2.1 are proved; 1.5 for one exact
+  sequence of quasi-coherent modules and for `T = ℰxt_Y`; 2.2 for regular local rings (the condition of
+  §2, which the sentence before 2.2 drops); 2.3 with `P = Y ∩ closure(Supp F − Y)` (the printed `P` is
+  empty). Log: `notes/log/2026-12-03-sga2-i7-supported-ext-vii.md`, which also lists the items of Exposés II
+  (2, 3, 4 in part), III (3.3 (iv)–(vi)), IV (4.8) and VI (2.1) proved on that day and what is open in I–VII.
 
 ## SGA 2, Exposé VIII — The finiteness theorem
 

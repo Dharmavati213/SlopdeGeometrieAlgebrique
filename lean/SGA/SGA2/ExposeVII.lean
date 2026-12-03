@@ -4,6 +4,14 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA2.ExposeVII.HomDetection
+import SGA.SGA2.ExposeVII.CoherenceAvoidingDimension
+import SGA.SGA2.ExposeVII.CoherenceBelowDepth
+import SGA.SGA2.ExposeVII.CoherentExt
+import SGA.SGA2.ExposeVII.DepthCriteria
+import SGA.SGA2.ExposeVII.DimensionInterval
+import SGA.SGA2.ExposeVII.RegularVanishing
+import SGA.SGA2.ExposeVII.SupportedExtLocalization
+import SGA.SGA2.ExposeVII.VanishingCriteria
 
 /-!
 # SGA 2, Exposé VII: vanishing criteria and coherence

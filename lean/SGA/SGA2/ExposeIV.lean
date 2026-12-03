@@ -72,6 +72,7 @@ import SGA.SGA2.ExposeIV.PowerSeriesPowerQuotientBasis
 import SGA.SGA2.ExposeIV.PowerSeriesResiduePairing
 import SGA.SGA2.ExposeIV.PowerSeriesResidueDuality
 import SGA.SGA2.ExposeIV.MatlisFiniteLengthDetection
+import SGA.SGA2.ExposeIV.CompletionRegularQuotient
 
 /-!
 # SGA 2, Exposé IV: dualizing modules and functors

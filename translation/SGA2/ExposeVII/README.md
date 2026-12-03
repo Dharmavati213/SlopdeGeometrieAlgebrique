@@ -17,3 +17,7 @@ Build: `make -C translation/SGA2/ExposeVII`.
 
 None recorded yet. Apparent slips in the French that the translation keeps
 belong here, with their location.
+- VII.2.3 (`en-body.tex`): the printed `P = Y ∩ Supp F ∩ (X − Y)` is empty; the proof needs
+  `P = Y ∩ closure(Supp F ∩ (X − Y))`. Not compared with the French. (sga2-i7, 2026-12-03)
+- VII.2.2: the sentence before it says only "`X` locally noetherian", without the regularity assumed in §2; the
+  lemma needs it (a plane and a line meeting in a point). (sga2-i7, 2026-12-03)

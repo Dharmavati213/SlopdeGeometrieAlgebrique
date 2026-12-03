@@ -89,6 +89,7 @@ import SGA.Foundations.Cohomology.ClosedImmersionSections
 import SGA.Foundations.Cohomology.Coherent
 import SGA.Foundations.Cohomology.CohomologicalDimension
 import SGA.Foundations.Cohomology.CohomologyLemmas
+import SGA.Foundations.Cohomology.CompositeFirstDegree
 import SGA.Foundations.Cohomology.DerivedHomDevissage
 import SGA.Foundations.Cohomology.Devissage
 import SGA.Foundations.Cohomology.EulerCharacteristic

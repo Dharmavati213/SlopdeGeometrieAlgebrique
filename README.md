@@ -66,7 +66,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 2, English | Introduction and Exposés I–XIV ([`translation/SGA2/`](translation/SGA2/)) |
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |
 | SGA 2, Lean: I–IV, VI | partial: local cohomology with closed and locally closed supports and its spectral sequence (I), affine comparisons and Koszul complexes (II), depth (III), dualizing modules and functors (IV), Ext with supports (VI) |
-| SGA 2, Lean: VII | VII.1.3 on locally noetherian schemes |
+| SGA 2, Lean: VII | most of the exposé (VII.1.2–1.7, 2.1–2.3, some with restrictions); VII.1.1 missing |
 | SGA 2, Lean: X | Lefschetz theorems for π₁: X.1.1, X.2.1–X.2.6, X.3.3 (noetherian `X`), X.3.6–X.3.10 and more proved on SGA 1's foundations and the Stacks library; X.3.5 in part |
 | SGA 2, Lean: XIV | XIV 1.20 for finite étale coverings over a normal base |
 | SGA 2, Lean: XI | Lefschetz theorems for Pic: nearly everything (XI.3.12, XI.3.14 (Samuel), XI.3.18); XI.3.7.1 and XI.3.15 missing |

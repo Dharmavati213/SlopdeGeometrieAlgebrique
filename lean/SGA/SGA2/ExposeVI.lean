@@ -30,6 +30,19 @@ import SGA.SGA2.ExposeVI.AffineExtComparison
 import SGA.SGA2.ExposeVI.TensorSupportObjectSequence
 import SGA.SGA2.ExposeVI.QuasiCoherentSupportedModules
 import SGA.SGA2.ExposeVI.Examples
+import SGA.SGA2.ExposeVI.AffineExtAcyclic
+import SGA.SGA2.ExposeVI.AffineLocalCohomologySheaf
+import SGA.SGA2.ExposeVI.AffineSupportedExt
+import SGA.SGA2.ExposeVI.DerivedSequenceLemmas
+import SGA.SGA2.ExposeVI.LocalCohomologyForget
+import SGA.SGA2.ExposeVI.LocalCohomologyQuasicoherent
+import SGA.SGA2.ExposeVI.LocallyClosedQuasicoherent
+import SGA.SGA2.ExposeVI.SchemeExtSequence
+import SGA.SGA2.ExposeVI.SheafExtFirstVariable
+import SGA.SGA2.ExposeVI.SheafExtRestriction
+import SGA.SGA2.ExposeVI.SupportedExtFirstDegree
+import SGA.SGA2.ExposeVI.SupportedExtQuasicoherent
+import SGA.SGA2.ExposeVI.SupportedExtSupport
 
 /-!
 # SGA 2, Exposé VI: Ext with support
