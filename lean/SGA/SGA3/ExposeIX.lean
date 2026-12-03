@@ -22,6 +22,16 @@ import SGA.SGA3.ExposeIX.Quotients
 import SGA.SGA3.ExposeIX.SubgroupLifting
 import SGA.SGA3.ExposeIX.Subgroups
 import SGA.SGA3.ExposeIX.TrivialActions
+import SGA.SGA3.ExposeIX.TorsionPoints
+import SGA.SGA3.ExposeIX.Agreement
+import SGA.SGA3.ExposeIX.Rigidity
+import SGA.SGA3.ExposeIX.RigiditySeparated
+import SGA.SGA3.ExposeIX.Monomorphisms
+import SGA.SGA3.ExposeIX.Algebraization
+import SGA.SGA3.ExposeIX.AlgebraizationIsotrivial
+import SGA.SGA3.ExposeIX.KernelFactorization
+import SGA.SGA3.ExposeIX.CentralFibres
+import SGA.SGA3.ExposeIX.SmoothLifting
 
 /-!
 # SGA 3, Exposé IX: groups of multiplicative type

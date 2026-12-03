@@ -1727,6 +1727,10 @@ Also (`notes/log/2026-12-03-sga3-6-multiplicative-type-classification-quotients.
 for modules that are not finitely generated; on paper), 1.4, 2.1, 2.2, 2.4 (ii), 2.5; IX 2.3 a), 2.4, 2.5, 2.7,
 2.8, 2.10, 2.11 in part, 3.2 bis–3.4 bis, 3.8, 3.9 over an affine base; VIII 5.1 and 5.5 for actions.
 
+Also (`notes/log/2026-12-03-sga3-7-rigidity-kernels-quasi-isotrivial.md`): X 4.5, the second half of X 2.1, X 4.6 (i) for
+strictly henselian rings; IX 4.8 a), 4.9, 6.5–6.7 over any base, IX 5.1–5.3, 5.5, 5.6 b), 6.8 over a locally
+noetherian base, IX 7.1, 7.2 and existence in 7.3; VIII 6.3 for groups of multiplicative type.
+
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)

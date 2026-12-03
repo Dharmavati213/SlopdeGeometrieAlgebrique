@@ -21,6 +21,11 @@ import SGA.SGA3.ExposeX.ObjectDescent
 import SGA.SGA3.ExposeX.PointFamilies
 import SGA.SGA3.ExposeX.PrincipalCoverings
 import SGA.SGA3.ExposeX.QuotientDescent
+import SGA.SGA3.ExposeX.CompleteLocal
+import SGA.SGA3.ExposeX.FiniteStrictlyHenselian
+import SGA.SGA3.ExposeX.StrictlyHenselian
+import SGA.SGA3.ExposeX.QuasiIsotrivial
+import SGA.SGA3.ExposeX.FiniteTypeLifting
 
 /-!
 # SGA 3, Exposé X: groups of multiplicative type, continued

@@ -371,6 +371,7 @@ import SGA.Foundations.Formal.TowerLimit
 import SGA.Foundations.Gluing.OpensGlueData
 import SGA.Foundations.GroupScheme.AffineGroupCohomology
 import SGA.Foundations.GroupScheme.AffineGroupModule
+import SGA.Foundations.GroupScheme.AgreementNear
 import SGA.Foundations.GroupScheme.AlgebraPoints
 import SGA.Foundations.GroupScheme.BaseChangeTransitivity
 import SGA.Foundations.GroupScheme.Basic
@@ -761,11 +762,14 @@ import SGA.Foundations.CommAlg.FlatResidueExtensionRealize
 import SGA.Foundations.CommAlg.FlatResidueExtensionSeparable
 import SGA.Foundations.CommAlg.FlatResidueExtensionTranscendental
 import SGA.Foundations.CommAlg.FlatSurjectiveBaseChange
+import SGA.Foundations.CommAlg.FormalGroupAlgebra
 import SGA.Foundations.CommAlg.FullFlatModule
 import SGA.Foundations.CommAlg.GenericLine
 import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.GradedTorsorFree
 import SGA.Foundations.CommAlg.GroupAlgebra
+import SGA.Foundations.CommAlg.GroupAlgebraTorsion
+import SGA.Foundations.CommAlg.HenselianGroupLike
 import SGA.Foundations.CommAlg.HironakaCompletion
 import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
@@ -784,6 +788,7 @@ import SGA.Foundations.CommAlg.TensorFiniteLocal
 import SGA.Foundations.CommAlg.WeaklyEtaleDiscreteValuationRing
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
+import SGA.Foundations.EtaleNbhdSpreading
 import SGA.Foundations.Formal.AmpleLift
 import SGA.Foundations.Formal.AmpleLiftProj
 import SGA.Foundations.Hodge.AlternatingSmooth
