@@ -711,7 +711,9 @@ uniqueness and without resolution of singularities (`grauertRemmertStatement`, `
 of XI.3 over `ℙ¹` is `zariskiExample_projectiveLine`
 (`notes/log/2026-12-03-sga1-next15-grauert-remmert-without-resolution.md`).
 
-**Not formalized:** XII.5.5 for ramified coverings. The current list is `notes/topics/sga1-open-items.md`.
+XII.5.5 for ramified coverings, in codimension at least 2 (in terms of heights of ideals of germs), is
+`nonempty_normalExtension_of_codimAtLeastTwo`; the last sentence of XI.6.11 is `extEquivPrimitivePicHomCartier`
+(`notes/log/2026-12-03-sga1-next18-ramified-coverings-last-reading.md`). The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -1796,7 +1798,9 @@ regular on `F̂` and `F₀` flat), 3.4, 4.8 in the parafactorial case, 4.9 a), a
 (`notes/log/2026-12-03-sga2-next7-existence-over-a-base.md`). XII.3.2 (i), (ii), 3.3, the end of 4.9 b) over an affine base;
 1.5 and 1.6 over any noetherian base if all fibres have the depth; 5.8 (i); XIV.1.2, and 1.6 c) in part. On paper, 4.9 b)
 fails over `ℙ¹` and 5.7 without flatness
-(`notes/log/2026-12-03-sga2-next8-formal-sections-noetherian-base.md`).
+(`notes/log/2026-12-03-sga2-next8-formal-sections-noetherian-base.md`). I.1.7; II.4, II.5, II.10; VI.2.3 a) and a corrected
+VII.1.1 on affine schemes (VII.1.1 is false as printed, on paper); XIII.2.4; XIV.1.4 for étale coverings, 1.5 as groups,
+1.6 d), 1.20 a), b) for smooth `f` (`notes/log/2026-12-03-sga2-next9-ii10-depth-coverings-xiii24.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -2007,8 +2011,11 @@ matches: `notes/topics/sga4-plan.md`.
 - XVI 1.2 for groups with the sheaf `R¹f_* F` (`isInverseImage_baseChangeR1_of_smooth`); XVI 1.1, 1.4 a); XV 2.3, 2.4;
   XVI 3.2.1, 3.2.2, 3.3, 3.4 in part (`notes/log/2026-12-03-sga4-20-relative-purity.md`).
 
-**Not yet done:** the comparison of the repo's strict localization with the Stacks library's
-strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
+- VI 7.4.5–7.4.7; VI 8.1.4, 8.2, 8.3, 8.5.7.2 and the main step of 8.7.2, for fibred sites and in part; VIII 7.2–7.6 and 9.1,
+  9.2 in part; IX 3.6 (ii); the repo's strict localization is the strict henselization of the Stacks library
+  (`notes/log/2026-12-03-sga4-21-limits-of-sites-descent.md`).
+
+**Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
 `φ^q` identified with the derived one; coherent topoi (VI 1–3, in part), fibred
 topoi and general cohomological descent; the rest of IX, XI and XIV–XVIII (among others Poincaré

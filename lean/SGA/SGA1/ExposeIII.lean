@@ -164,6 +164,5 @@ Files using the Stacks Project in Lean:
   intersection;
 * `FormalIsomorphismAlgebraization`: the EGA III 5.4.1 step of III.5.9 (Stacks 0A42).
 
-Still missing: the identification `𝒢ₙ = g₀^*𝔤 ⊗ grⁿ` for non-affine schemes, hence III.5.6, III.5.8
-and III.5.9 for non-affine formal schemes, and III.6.3 in general. See `docs/formalization.md`.
+What is still missing is listed in `notes/topics/sga1-open-items.md`, with a table in `docs/formalization.md`.
 -/

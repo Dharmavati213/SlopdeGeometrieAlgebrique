@@ -19,6 +19,7 @@ import SGA.SGA4.ExposeIX.SpecializationMaps
 import SGA.SGA4.ExposeIX.FiniteEmbedding
 import SGA.SGA4.ExposeIX.ConstantSheafFirstCohomology
 import SGA.SGA4.ExposeIX.UnibranchFirstCohomology
+import SGA.SGA4.ExposeIX.GeometricallyUnibranch
 
 /-!
 # SGA 4, Exposé IX: constructible sheaves; cohomology of curves

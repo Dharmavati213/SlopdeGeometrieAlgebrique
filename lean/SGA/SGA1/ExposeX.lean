@@ -174,12 +174,8 @@ X.2.9 only in the cases listed below. What is proved:
   valuation ring of characteristic `p > 0` (`nonempty_ringEquiv_powerSeries_of_charP`, Cohen's
   structure theorem from the Stacks library).
 
-Open: X.2.9 in characteristic `p`, for `#k > 𝔠` and in universes other than `0`; X.2.10–X.2.11
-in SGA's hyperplane form.
-
-X.1.6 (the homotopy sequence with `π₀`) is in `HomotopySequenceComponents`. Not formalized: the
-remarks X.2.5, X.2.7, X.2.8,
-X.3.5 and X.3.11, and X.2.14 apart from `R ≅ κ⟦T⟧` (Tamagawa's theorem); the theorem X.2.6 (the
-transcendental computation of `π₁` of a smooth proper curve); X.3.7 as a criterion (the case of
-X.3.8 it reduces to is `tameLiftingDVRStatement`); X.3.10 for `g ≥ 1` (it needs X.2.6).
+X.1.6 (the homotopy sequence with `π₀`) is in `HomotopySequenceComponents`. X.2.9 and X.2.12 hold in every universe
+(`topologicallyFiniteStatement_universe`); X.2.6 and X.3.10 are `exists_isProLSurfaceGroup_of_charZero_universe` and
+`exists_isProLSurfaceGroup_primeToP_universe`. What is still missing is listed in `notes/topics/sga1-open-items.md`, with a
+table in `docs/formalization.md`.
 -/

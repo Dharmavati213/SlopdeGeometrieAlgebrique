@@ -267,6 +267,15 @@ import SGA.SGA1.ExposeXII.NormalizationTheorem
 import SGA.SGA1.ExposeXII.HypersurfaceCoordinates
 import SGA.SGA1.ExposeXII.GrauertRemmertComparison
 import SGA.SGA1.ExposeXII.GrauertRemmertProof
+import SGA.SGA1.ExposeXII.HolomorphicRootSets
+import SGA.SGA1.ExposeXII.CoveringBoxes
+import SGA.SGA1.ExposeXII.EtaleOffHypersurface
+import SGA.SGA1.ExposeXII.BranchLocusRigid
+import SGA.SGA1.ExposeXII.HypersurfaceDirection
+import SGA.SGA1.ExposeXII.BranchLocusHypersurface
+import SGA.SGA1.ExposeXII.BranchLocusCodimTwo
+import SGA.SGA1.ExposeXII.CodimensionTwoGerms
+import SGA.SGA1.ExposeXII.GrauertRemmertRamified
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -292,7 +301,7 @@ is glued from the affine charts:
   `φ : X^an → X` (XII.1.1: a comparison morphism, injective, with image the closed points), the
   morphism `f^an` and its functoriality (XII.1.2), the homeomorphism `X^an ≃ₜ X(ℂ)` compatible
   with `f^an` (`AnalyticGluing.pointsHomeomorph`), and, for affine `X`, `(X^an)_red` as the
-  reduction of `X^an`. SGA's universal property of `X^an` is proved only for affine `X`, tested
+  reduction of `X^an`. SGA's universal property of `X^an` is proved here only for affine `X` (for all `X` see `AnalyticUniversal`), tested
   on local models, and the uniqueness of `f^an` is not proved;
 * §§2–3 (`Comparison`, `SchemePoints`, `Separated`, `Etale`, `SimpleRoot`,
   `JacobsonConstructible`, `ProperMapLocal`, `Smooth`, `IndexedProjectiveSpace`, `Proper`,
@@ -383,7 +392,9 @@ case is `RelativeComparisonGeneral`). XII.2.5 is in `NormalConnectedComplement`,
 
 XII.5.4 is `grauertRemmertStatement` (`GrauertRemmertProof`).
 
-Open: XII.5.5 for ramified coverings in codimension 2; strong local
+XII.5.5 for ramified coverings is in `GrauertRemmertRamified`.
+
+Open: strong local
 contractibility of `X(ℂ)` for singular `X` of dimension `≥ 2` (`LocallyContractibleStatement`, not
 needed for XII.5.2). `notes/topics/sga1-open-items.md` has the current list.
 

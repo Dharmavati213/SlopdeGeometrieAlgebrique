@@ -59,9 +59,9 @@ LICENSES/        full texts of licenses other than MIT
 | Work | State |
 | --- | --- |
 | SGA 1, English | front matter and Exposés I–VI, VIII–XIII ([`translation/SGA1/`](translation/SGA1/)); there is no Exposé VII |
-| SGA 1, Lean: I, II, IV–VI, VIII, XI | every numbered statement proved, apart from recorded restrictions and out-of-scope items |
+| SGA 1, Lean: I, II, IV–VI, VIII, XI | every numbered statement proved in IV and VI; in I, II, V, VIII, XI all but a few, some in weaker form (list: [`notes/topics/sga1-open-items.md`](notes/topics/sga1-open-items.md)) |
 | SGA 1, Lean: III, IX, X, XIII | mostly proved |
-| SGA 1, Lean: XII | §§1–4 (with GAGA), Riemann existence (XII.5.1–5.2), XII.5.3, XII.5.4 (Grauert–Remmert), XII.5.5 for étale coverings. Not proved: XII.5.5 for ramified coverings |
+| SGA 1, Lean: XII | §§1–4 (with GAGA), Riemann existence (XII.5.1–5.2), XII.5.3, XII.5.4 (Grauert–Remmert), XII.5.5 (étale coverings, and ramified coverings in codimension 2). Some remarks and special cases are missing (same list) |
 | SGA 1, prerequisites missing from mathlib | [`lean/SGA/Foundations/`](lean/SGA/Foundations/) |
 | SGA 2, English | Introduction and Exposés I–XIV ([`translation/SGA2/`](translation/SGA2/)) |
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |

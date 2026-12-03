@@ -36,6 +36,8 @@ import SGA.SGA2.ExposeII.ExamplesII5
 import SGA.SGA2.ExposeII.QuasiCoherentSupported
 import SGA.SGA2.ExposeII.GeneralSchemeComparison
 import SGA.SGA2.ExposeII.SingleDegreeCounterexample
+import SGA.SGA2.ExposeII.DerivedLocalCohomology
+import SGA.SGA2.ExposeII.NoetherianSpectrumFlasque
 
 /-!
 # SGA 2, Exposé II — Algebraic foundations for local cohomology

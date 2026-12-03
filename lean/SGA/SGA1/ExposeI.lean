@@ -31,6 +31,7 @@ import SGA.SGA1.ExposeI.MonogenicLocalization
 import SGA.SGA1.ExposeI.NormalCoveringsScheme
 import SGA.SGA1.ExposeI.NormalCoveringsSorites
 import SGA.SGA1.ExposeI.NormalCoveringsEquivalence
+import SGA.SGA1.ExposeI.QuasiFiniteComplete
 
 /-!
 # SGA 1, Exposé I — Étale morphisms

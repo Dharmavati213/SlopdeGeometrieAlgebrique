@@ -23,6 +23,12 @@ import SGA.SGA4.ExposeVI.FibredCategoryColimits
 import SGA.SGA4.ExposeVI.FibredCategoryColimitsBaseChange
 import SGA.SGA4.ExposeVI.CartesianSections
 import SGA.SGA4.ExposeVI.TotalSite
+import SGA.SGA4.ExposeVI.LimitSite
+import SGA.SGA4.ExposeVI.LimitSiteCoherent
+import SGA.SGA4.ExposeVI.SectionsOfFibredTopos
+import SGA.SGA4.ExposeVI.LimitSheaves
+import SGA.SGA4.ExposeVI.LimitGlobalSections
+import SGA.SGA4.ExposeVI.LimitAcyclic
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

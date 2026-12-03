@@ -172,6 +172,7 @@ import SGA.SGA1.ExposeXI.CartierDualSplitting
 import SGA.SGA1.ExposeXI.FiniteSchemeLineBundle
 import SGA.SGA1.ExposeXI.CartierDualFormula
 import SGA.SGA1.ExposeXI.CartierDualPairing
+import SGA.SGA1.ExposeXI.AbelianVarietyCartierDual
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

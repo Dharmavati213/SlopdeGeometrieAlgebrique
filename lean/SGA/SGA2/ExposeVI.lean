@@ -45,6 +45,7 @@ import SGA.SGA2.ExposeVI.SupportedExtQuasicoherent
 import SGA.SGA2.ExposeVI.SupportedExtSupport
 import SGA.SGA2.ExposeVI.RetrocompactDifference
 import SGA.SGA2.ExposeVI.TensorSupportMaps
+import SGA.SGA2.ExposeVI.SupportedExtColimit
 
 /-!
 # SGA 2, Exposé VI: Ext with support

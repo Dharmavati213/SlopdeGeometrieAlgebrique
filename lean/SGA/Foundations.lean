@@ -262,6 +262,7 @@ import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FiniteEtaleLimit
 import SGA.Foundations.Etale.FiniteEtaleSpecialization
 import SGA.Foundations.Etale.FormallySmoothNoetherian
+import SGA.Foundations.Etale.FrameTorsor
 import SGA.Foundations.Etale.Functoriality
 import SGA.Foundations.Etale.GabberDescent
 import SGA.Foundations.Etale.GabberFiniteCover
@@ -745,6 +746,7 @@ import SGA.Foundations.Analytic.OsgoodWeierstrass
 import SGA.Foundations.Analytic.PolesEigenvalues
 import SGA.Foundations.Analytic.PolesFactor
 import SGA.Foundations.Analytic.PresentationSurjective
+import SGA.Foundations.Analytic.RemovableSingularities
 import SGA.Foundations.Analytic.Representing
 import SGA.Foundations.Analytic.RiemannExtensionNormal
 import SGA.Foundations.Analytic.RungeBox
@@ -1041,6 +1043,7 @@ import SGA.Foundations.Topology.SurfaceSphere
 import SGA.Foundations.Topology.SurfaceTurns
 import SGA.Foundations.Topos.Basic
 import SGA.Foundations.Topos.ConservativeExactness
+import SGA.Foundations.Topos.CoveringFlat
 import SGA.Foundations.Topos.ExtraordinaryCech
 import SGA.Foundations.Topos.GiraudEquivalence
 import SGA.Foundations.Topos.GiraudExactness

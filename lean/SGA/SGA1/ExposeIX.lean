@@ -171,7 +171,7 @@ This module is the barrel for the Lean formalization of the exposé.
   (`pinchingStatementWith_isClosed_and_isSepClosed`); IX.5.5 for curves covered by `ℙ¹`
   (`PinchingRationalCurve`).
 
-Not formalized: IX.5.7; of IX.5.8 only the group-theoretic translation; the counterexample to
-IX.6.1 for fibres that are not quasi-separated.
-The items still stated as `…Statement` are listed in `docs/formalization.md`.
+IX.5.7 is `isTopologicallyFP_etaleFundamentalGroup_universe`; IX.5.8 is in the `Quotient*` and `SymmetricPower*` files; IX.6.1 is
+false for fibres that are not quasi-separated (`not_exactSequenceStatement`). What is still missing is listed in
+`notes/topics/sga1-open-items.md`, with a table in `docs/formalization.md`.
 -/
