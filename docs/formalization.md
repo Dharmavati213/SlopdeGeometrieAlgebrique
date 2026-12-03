@@ -402,7 +402,9 @@ that day: VIII.3.6 for any scheme, XII.5.2 with a named map, I.10.3 in a form fo
 the remark of II §3 (`notes/log/2026-12-03-sga1-cheap-genus-and-short-items.md`). Also X.3.7 for proper `X` with
 geometrically connected fibres; III.5.4 (the class lives on `Y₀`), III.5.6 and III.6.9 for finitely generated
 projective `gr`; VI.11 b), f); XII.2.1 (ii), (iii), (v), XII.3.1 (x) and XII.3.2 (iv) for separated `X`
-(`notes/log/2026-12-03-sga1-next-obstructions-presheaves-monomorphisms.md`). What is open in SGA 1 is listed in
+(`notes/log/2026-12-03-sga1-next-obstructions-presheaves-monomorphisms.md`). Also XI.5.3, XI.5.2, IX.5.5 with several
+singular points, the first part of IX.5.8, VIII.4.9 (last example, over `ℤ`), VIII.4.10 for 4.1–4.6, V.9
+(`notes/log/2026-12-03-sga1-next2-torsors-quotients-groupoids.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -968,7 +970,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`tameRamificationAtMaximalPointsStatement`), 2.4 1) for sheaves of sets (`tameBaseChangeStatement`), and 5.6 for
   coverings (`isTamelyRamifiedCovering_iff_exists_kummer`).
 
-Open: 2.4 1) for groups, the group of 5.6, 5.7 for torsors, the non-abelian XV 2.1.
+- 5.6, the tame fundamental group (`tameFundamentalGroupEquiv`, as `∏ lim μ_n`), 2.3 b)
+  (`isTamelyRamifiedSheaf_of_torsor`), 5.7 for finite constant groups, 2.4 1) b) for groups on strict
+  localizations (`bijOn_h1Tame`), and part of dimension `≤ 1` for groups
+  (`notes/log/2026-12-03-axiom-xiii10-xiii56-group-xiii23b-tame-torsors.md`).
+
+Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, dimension `≤ 1` for groups
+(1.4, 1.8, 1.9, 1.13, 1.14), the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 

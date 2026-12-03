@@ -173,6 +173,16 @@ import SGA.SGA1.ExposeXIII.TameMaximalPoints
 import SGA.SGA1.ExposeXIII.SectionsConnectedCover
 import SGA.SGA1.ExposeXIII.TameBaseChange
 import SGA.SGA1.ExposeXIII.TameStrictlyLocal
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessLEOne
+import SGA.SGA1.ExposeXIII.GaloisQuotientComparison
+import SGA.SGA1.ExposeXIII.TameComparison
+import SGA.SGA1.ExposeXIII.TameCoveringsBaseChange
+import SGA.SGA1.ExposeXIII.TameFundamentalGroup
+import SGA.SGA1.ExposeXIII.TameKummerTower
+import SGA.SGA1.ExposeXIII.TamePrimeToPAlgebra
+import SGA.SGA1.ExposeXIII.TamePrimeToPTorsor
+import SGA.SGA1.ExposeXIII.TameTorsorsBaseChange
+import SGA.SGA1.ExposeXIII.TameTorsorsStrictlyLocal
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

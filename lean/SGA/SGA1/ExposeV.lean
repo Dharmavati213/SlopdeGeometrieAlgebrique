@@ -47,6 +47,7 @@ import SGA.SGA1.ExposeV.InertiaEtaleScheme
 import SGA.SGA1.ExposeV.MultiGaloisLocallyConnected
 import SGA.SGA1.ExposeV.GaloisCategoriesEssentiallySmall
 import SGA.SGA1.ExposeV.NormalCoveringsAlgebras
+import SGA.SGA1.ExposeV.MultiGaloisGroupoid
 
 /-!
 # SGA 1, Exposé V — The fundamental group: generalities
