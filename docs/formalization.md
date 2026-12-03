@@ -1779,6 +1779,11 @@ matches: `notes/topics/sga4-plan.md`.
   (`subtoposTopologyStatement`); gluing IV 9.5.4 (`gluingStatement`); Deligne's theorem VI 9.0
   (`hasEnoughPoints_of_isLocallyAlgebraicTopos`); and smaller items of I–VI.
 
+- Coherent topoi and the canonical topology (`notes/log/2026-12-03-sga4-7-coherent-topoi-canonical-topology.md`): VI 1.3,
+  1.4, 1.10–1.19, 1.23, 1.30–1.32, 2.1–2.8, 2.10–2.14 and 3 in large part, VI 1.15 with "all but finitely many
+  terms are empty" (an infinite sum of points is not coherent); IV 1.2 (iii), 1.4, 1.6, 1.7, parts of 6, 8 and 9;
+  parts of III; I 6.5.
+
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

@@ -11,6 +11,7 @@ import SGA.SGA4.ExposeI.SetLimits
 import SGA.SGA4.ExposeI.KanExtensionFormulas
 import SGA.SGA4.ExposeI.ConservativeFamilies
 import SGA.SGA4.ExposeI.GeneratingFamilies
+import SGA.SGA4.ExposeI.DiscreteFibrations
 
 /-!
 # SGA 4, Exposé I: presheaves

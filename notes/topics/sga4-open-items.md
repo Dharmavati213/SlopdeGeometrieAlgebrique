@@ -30,7 +30,7 @@ a site, not for a topos. Codes like 03AZ are Stacks tags.
 | 5.2, 5.4 (4) | `u_!` is left exact, values in any `D` | partial: both categories small, `D` like sets or groups (5.1 is proved) | general `D`; large `C'` | 60 |
 | 5.11–5.14 | slices `Ĉ/X`; functors fully faithful on slices | partial: equivalence of 5.11 | its formulas; 5.14 | 250 |
 | 6.3 | four conditions on a family of functors are the same | slip in wording, proved in the right form | nothing. SGA leaves out "an arrow that is mono and epi is an isomorphism". Without it: `{0 < 1}` maps to a point by a faithful exact functor that is not conservative | 0 |
-| 6.5, 6.5.2 | fibred categories with discrete fibres | missing | small proofs on `Functor.IsFibered` | 200 |
+| 6.5 (iii), (iv) | fibred categories with discrete fibres, as slices | partial: (i) ⇔ (ii) and 6.5.2 proved | (iii), (iv) | 120 |
 | 7.2 (iii) c), 7.3 (ii) | notions of "generating" agree, when families factor | partial: 7.2 and 7.3 (i) proved, with the first half of (iii) c) | second half of (iii) c); 7.3 (ii) | 60 |
 | 7.4, 7.5, 7.5.2, 7.11 | generators see subobjects and quotients | partial: 7.4, 7.5, 7.7, 7.7.1, 7.10 without the counts; 7.4 (strict), 7.5, 7.10 for "by epimorphisms", which is what SGA's proofs use | bounds on cardinals; 7.5.2; 7.11 | 150 |
 | 7.6, 7.12 | size bounds; cogenerators | partial: 7.12, abelian (7.8 is proved) | counting in 7.6; general 7.12 | 450 |
@@ -64,32 +64,29 @@ a site, not for a topos. Codes like 03AZ are Stacks tags.
 
 ## III (functors between sites)
 
-22 numbered statements: 8 proved (1.1, 1.3, 2.1, 2.2, 2.5, 2.6, 3.2, 3.7), 7 proved in part, 7 missing. Nothing looks hard.
+22 numbered statements: 11 proved (1.1, 1.3, 2.1, 2.2, 2.5, 2.6, 3.2, 3.3, 3.6.1, 3.7, 4.1), 9 proved in part (new: 1.2, 1.4, 1.6, 3.4, 3.5, 3.6; the counterexample 1.9.3 is proved). Nothing looks hard.
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| 1.2 | four tests for "continuous" | partial: (i) ⇒ (iii), (iv) | cheap: (i) ⇔ (ii) from mathlib `mem_inducedTopology_iff` | 100 |
-| 1.4 | `u^s` agrees with `u` on objects | missing | cheap: from the construction `a ∘ u_! ∘ i` | 40 |
+| 1.2 | four tests for "continuous" | partial: (i) ⇔ (ii), and (i) ⇔ (iii) for one arrow | families in (iii); (iv) ⇒ (i) | 60 |
+| 1.4 | `u^s` agrees with `u` on objects | partial: `u^s(ε(X)) ≅ ε(u(X))`, small sites | the choice for which the two are equal | 60 |
 | 1.5, 2.3 (4) | `u^s` and `u_*` do not depend on the universe | partial: "continuous" does not | compare the functors in two universes | 300 |
-| 1.6 | continuous ⇔ covers go to covers | partial: `u` flat | cheap: mathlib `isContinuous_toGrothendieck_of_pullbacksPreservedBy` | 40 |
+| 1.6 | continuous ⇔ covers go to covers | partial: `u` flat, or `u` keeps fibre products and `C` has them all | only the fibre products of a pretopology; (iii) | 60 |
 | 1.7 | `u^s` for sheaves of groups, rings, … | missing | cheap: mathlib `sheafPullback`; Stacks `isIso_mateEquiv_sheafAdjunctionContinuous` | 80 |
-| 1.9.2, 1.9.3, 2.7 | open subsets; a functor that is not continuous | partial: half of 2.7 | cheap: mathlib `IsOpenEmbedding`; counterexample 1.9.3 by hand | 150 |
-| 3.3 | a family covers ⇔ its image covers | missing | short proof from 3.2 | 150 |
-| 3.4 | full subcategories with the induced topology | missing | from 3.3; Stacks `isCocontinuous_ιOfLE_inheritedTopology` is one case | 80 |
-| 3.5 | topology of `C` is induced from `C~` | missing | 3.2 and II 4.4 | 200 |
-| 3.6, 3.6.1 | coarsest topology for which many functors are continuous | missing (3.7 is proved) | 3.6.1 | 120 |
-| 4.1 (ii) ⇒ (i) | same sheaves forces `C` to cover `C'` | missing | II 4.4 and II 4.10 | 250 |
+| 1.9.2, 2.7 | open subsets | partial: half of 2.7 (1.9.3 is proved) | cheap: mathlib `IsOpenEmbedding` | 100 |
+| 3.4 | full subcategories with the induced topology | partial: (i) a) ⇔ cocontinuous | the size condition b) | 40 |
+| 3.5 | topology of `C` is induced from `C~` | partial: small `C` | large sites | 80 |
+| 3.6 | coarsest topology for which many functors are continuous | partial: it exists, small categories in one universe | that it does not depend on the universe | 60 |
 | 5.2, 5.4 | sheaves on `C/X` = `C~/aX`, `X` a presheaf | partial: equivalence only | restriction = product with `aX`; clauses 5.2 (1), (3) | 250 |
 | 5.5 | these equivalences are compatible | missing | several commuting squares | 300 |
 
 ## IV (topoi)
 
-68 numbered statements. 9 of the 10 definitions exist. Of the other 58: 8 proved (1.2 without (iii), 1.5, 9.1.3, 9.1.4, 9.3.4, 9.5.4, 10.1), about 8 proved in part. Many results are in plain paragraphs; about 14 of those are proved (for example 2.1, 2.6, 3.2, 4.1.1, 5.1, 5.2, 9.2.1).
+68 numbered statements. All 10 definitions exist. Of the other 58: 16 proved (1.2, 1.2.1, 1.4, 1.5, 1.6, 1.7, 6.5 a), 6.5.1, 9.1.2 c), 9.1.3, 9.1.4, 9.1.5, 9.3.4, 9.5.4, 9.5.8, 10.1), about 6 proved in part. Many results are in plain paragraphs; about 14 of those are proved (for example 2.1, 2.6, 3.2, 4.1.1, 5.1, 5.2, 9.2.1).
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| 1.2 (iii), 1.2.1 | sheaves for the canonical topology are representable; any generating subcategory | partial: 1.2 (i) ⇔ (ii) ⇔ (iv) ⇔ (i') proved; 1.2.1 "if", small `C` | (iii); 1.2.1 "only if" and large `C` | 300 |
-| 1.4, 1.6 (iii), 1.7, 1.8 | sheaves on a topos; which functors are inverse images | partial: 1.5, 1.6 (i) ⇔ (ii) proved; 1.4 for sets, one direction; 1.7 with "keeps small colimits" | the parts with the canonical topology (need 1.2 (iii)); 1.8 | 400 |
+| 1.8 | a functor out of a topos has a left adjoint iff it keeps small limits | missing (1.2–1.7 are proved) | a small cogenerating family | 250 |
 | 2.3, 2.5, 2.7, 2.8 | spaces with a group; big topos; pro-groups; a false topos | missing | prove each is a topos; counterexample 2.8 | 900 |
 | 2.4, 4.5 | `B_G`, `G` a group in any topos | partial: ordinary groups | groups inside a topos; maps `B_G → B_H` | 400 |
 | 3.3, 3.4 | 2-category of topoi; equivalences | partial: `Homtop` is a category | cheap: Stacks `TwoMorphismOfTopoi.hcomp_vcomp`, `MorphismOfTopoi.isEquivalence_inverseImage` | 200 |
@@ -101,14 +98,13 @@ a site, not for a topos. Codes like 03AZ are Stacks tags.
 | 5.3, 5.5, 5.6 | slices: exactness, slices of slices | missing | cheap: mathlib `Over` | 100 |
 | 5.7, 5.8 | slices of `Top(X)` and of `B_G` | missing | étalé spaces; `B_G/(G/H) = B_H` | 300 |
 | 5.10–5.12 | pulling back a slice; maps into `E/X` | missing | universal property; Stacks 04H1, 04IU give the square | 500 |
-| 6.5, 6.5.1, 6.7.3 | points detect covers; "enough points" is local | partial: one direction of 6.5 a) | cheap: mathlib `jointly_reflect_ofArrows_mem`; Stacks `hasEnoughPoints_of_coversTop` | 60 |
+| 6.5 b), 6.7.3 | a small conservative family; "enough points" passes to `E/X` | partial: 6.5 a), 6.5.1 proved for small sites; 6.7.3 "conversely" for sites (Stacks 06UL) | 6.7.3 first part | 80 |
 | 7.2, 7.3, 7.4 | points of `B_G` and `Ĉ`; a topos without points | missing | mathlib `pointBotFunctor` starts 7.3; the rest by hand | 600 |
-| 8.1–8.5 | local properties; the opens form a lattice | partial: definition of opens | sups; 8.4.1–8.4.4; 8.5.1, 8.5.2 | 300 |
-| 9.1.2 c), 9.1.5 | the subtopoi form a small complete lattice | partial: 9.1.2 c) (finer topologies), 9.1.2 d), 9.1.3, 9.1.4 proved, on a small site | the lattice; 9.1.5 (a case of 9.1.4) | 80 |
+| 8.2, 8.4.1, 8.4.3, 8.5.4, 8.5.5 | relations on a site; opens of `Top(X)` and `B_G`; properties of arrows | partial: 8.2 for a topos; 8.3, 8.4.2, 8.4.4, 8.5.1, 8.5.2 proved | étalé spaces for 8.4.1; 8.2 for a site | 250 |
 | 9.2.4–9.2.6 | open subtopos: `j_!`, base change | partial: 9.2.1 | (a)–(c) short, from `Over.forget`; 9.2.5 needs 5.11 | 250 |
 | 9.3.3, 9.4.1–9.4.5 | closed subtopos and its universal property | partial: part of 9.4.1 a) | rest of 9.4.1; 9.4.2; corollaries | 900 |
 | 9.4.6 | finite union of closed subtopoi: complement `⋂ U_i` | missing; misprint: SGA prints `⋃ U_i`, which is the answer for intersections (9.4.5) | the corrected form | 100 |
-| 9.5.5, 9.5.8, 9.6 | a glued category is a topos | missing (9.5.4 is proved) | Giraud's theorem, now proved, gives the topos | 900 |
+| 9.6 | a gluing functor is a sheaf with values in pro-objects | missing (9.5.4 b), 9.5.5, 9.5.8 are proved) | pro-objects of a topos (I 8) | 400 |
 | 9.7.2, 9.7.3 | points of a glued topos | missing | 9.4.2 first | 400 |
 | 10.3–10.8 | inner `Hom` against direct and inverse images | missing | cheap: mathlib `sheafHomSectionsEquiv` for 10.8 b); rest by adjunction | 400 |
 | 11.1.6, 11.3, 12.1–12.14 | modules: extension by zero, inner `Hom`, tensor | missing | cheap: Stacks `extensionByZero_exact`, `sheafTensorHomAdjunction`, 0E8H, 0E8I (12.x: commutative) | 900 |
@@ -182,24 +178,20 @@ About 7 are proved in special cases (simplicial sites, hypercoverings).
 
 ## VI (finiteness conditions, limits of topoi, Deligne's theorem)
 
-126 numbered statements (7 theorems, 36 propositions, 17 lemmas, 49 corollaries, 17 definitions). About 14 are proved
-(1.1, 1.3, 1.7, 1.8, 1.13, 1.14, 1.18, 9.0, and the lemmas 9.1–9.4 inside Stacks), 9 in part (1.10, 1.15, 1.23, 2.1, 2.3, 5.1, 5.2, 8.3.3, 8.7.7, 9.5).
+126 numbered statements (7 theorems, 36 propositions, 17 lemmas, 49 corollaries, 17 definitions). About 45 are proved
+(1.1–1.4, 1.7–1.19, 1.23, 1.25.1, 1.30–1.32, 2.1–2.3, 2.5–2.8, 2.10–2.13, 3.1–3.3, 3.6–3.8, 9.0, and the lemmas 9.1–9.4 inside Stacks), 8 in part (1.5, 2.4, 2.14, 3.4, 3.5, 5.1, 5.2, 8.3.3, 8.7.7, 9.5).
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| 1.4, 1.5 | sums of qc objects | partial: 1.4 "if", without empty summands (1.3 is proved, in a topos) | 1.4 "only if"; 1.5 | 60 |
-| 1.10 (ii), 1.11, 1.12 | quasi-compact arrows: tests on coverings, sums | missing (1.7, 1.8, 1.8.1, 1.8.2, 1.9.1, 1.10 (i) proved) | formal proofs | 200 |
-| 1.15–1.17.1, 1.19, 1.25.1 | quasi-separated objects: sums, coverings, quotients | partial: 1.14, first part of 1.15, 1.18 proved | formal, after 1.10 (ii) | 250 |
-| 1.23 | qc iff `colim Hom → Hom colim` is injective; coherent ⇒ bijective | partial: (i) ⇒ for objects of the site | (ii) cheap from 0738 (4); converse of (i); general `X` | 200 |
+| 1.5.1, 1.5.3, 1.6 | quasi-compact objects of a site; they form a small set; spaces and schemes | partial: 1.3, 1.4, 1.5.2 proved; 1.5.1 for a topos; 1.5.3 without the size of the set | the rest of 1.5.1, 1.5.3; examples 1.6 | 150 |
+| 1.15 | a sum is coherent iff its terms are | slip in wording, proved in the right form | nothing. SGA leaves out "all but finitely many terms are empty", which 1.4 asks for. Without it: an infinite set is a sum of points, and it is not quasi-compact | 0 |
 | 1.24–1.26, 2.9 | every object is a filtered colimit of coherent ones; perfect topoi | missing | mathlib `Ind`; main proofs | 700 |
-| 1.30–1.32, 2.10–2.14 | (pre)noetherian objects and topoi | missing | mathlib `IsNoetherianObject`; formal proofs | 400 |
-| 2.1 (ii) ⇒ (i), 2.1.2, 2.1.3, 2.2 | locally coherent and algebraic topoi | partial: 2.1 (i) ⇒ (ii), and "the generators are coherent" in (i) | the rest | 300 |
-| 2.3 | algebraic and coherent topos (definitions) | partial: "locally coherent" is now right (`IsLocallyAlgebraicTopos`); the older `IsLocallyCoherentTopos` asks for less than SGA | definitions of algebraic, quasi-separated, coherent topos | 60 |
-| 2.4–2.8 | rules in algebraic and coherent topoi | missing | after 2.1–2.2 | 400 |
-| 3.1–3.8 | qc, qs, coherent morphisms of topoi | missing | definitions and proofs | 600 |
+| 1.33, 2.14, 2.15 | `B_G`; a noetherian topos is perfect; noetherian spaces | partial: 2.14 without `Ind` (1.30–1.32, 2.10–2.13 are proved) | `Ind` (1.24, 1.25) for 2.14; `B_G`; `Top(X)` | 300 |
+| 2.4.5 | coherent topoi in terms of sites | partial: "if" for sites with a final object; all the criteria with generating classes | "only if" for sites | 120 |
+| 3.4, 3.5 | coherent morphisms of slices | partial: said for the inverse image functors `Over.pullback f` and `f_v^*` (3.1–3.3, 3.6–3.8 are proved) | that these functors are inverse images of morphisms of topoi (IV 5.5, 5.10) | 150 |
 | 3.9–3.12, 1.28, 2.16–2.18 | examples, exercises on finite topoi and pretopoi | remark | nothing precise needed later | 0 |
 | 4.2–4.7 | finiteness of open and closed parts | missing | needs subtopos basics of IV 9 | 800 |
-| 4.9–4.14 | when a glued topos is coherent | missing | needs 9.5.5–9.6 of IV (9.5.4 is proved) | 1500 |
+| 4.9–4.14 | when a glued topos is coherent | missing | the glued topos exists now (IV 9.5.4 b)) | 1200 |
 | 5.1 | `R^q f_*` commutes with filtered colimits, coherent `f` | partial: étale case (VII 3.3, Stacks) | general topoi; from 5.2 over slices | 600 |
 | 5.2, 5.3 | `H^q(E, -)`, `H^q(X, -)` commute with filtered colimits | partial: site form 0GN3 | take coherent objects as the covering set, after 2.1 | 300 |
 | 5.4, 5.5 | filtered colimits of acyclic sheaves; with supports | missing | 5.4 from 0GN3; 5.5 needs V 6.12 | 300 |

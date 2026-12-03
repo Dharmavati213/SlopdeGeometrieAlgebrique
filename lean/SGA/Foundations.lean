@@ -901,10 +901,12 @@ import SGA.Foundations.Topology.SurfaceSchreierWord
 import SGA.Foundations.Topology.SurfaceSphere
 import SGA.Foundations.Topology.SurfaceTurns
 import SGA.Foundations.Topos.Basic
+import SGA.Foundations.Topos.ConservativeExactness
 import SGA.Foundations.Topos.GiraudEquivalence
 import SGA.Foundations.Topos.GiraudExactness
 import SGA.Foundations.Topos.GiraudSite
 import SGA.Foundations.Topos.LeftExactLocalization
+import SGA.Foundations.Topos.LocallyPresentable
 import SGA.Foundations.Topos.MorphismOfTopoi
 import SGA.Foundations.Topos.Subtopos
 import SGA.Foundations.UniverseChange.LocallyRingedSpace

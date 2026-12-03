@@ -11,6 +11,12 @@ import SGA.SGA4.ExposeIV.Giraud
 import SGA.SGA4.ExposeIV.RightAdjoints
 import SGA.SGA4.ExposeIV.Gluing
 import SGA.SGA4.ExposeIV.SubtopoiIntersections
+import SGA.SGA4.ExposeIV.EpimorphicFamilies
+import SGA.SGA4.ExposeIV.CanonicalTopology
+import SGA.SGA4.ExposeIV.GluedTopoi
+import SGA.SGA4.ExposeIV.SubtopoiLattice
+import SGA.SGA4.ExposeIV.LocalNature
+import SGA.SGA4.ExposeIV.EnoughPoints
 
 /-!
 # SGA 4, Exposé IV: topoi

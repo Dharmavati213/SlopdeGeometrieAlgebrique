@@ -8,6 +8,14 @@ import SGA.SGA4.ExposeVI.QuasiCompactObjects
 import SGA.SGA4.ExposeVI.FiniteCoverings
 import SGA.SGA4.ExposeVI.LocallyCoherent
 import SGA.SGA4.ExposeVI.QuasiCompactArrows
+import SGA.SGA4.ExposeVI.QuasiCompactInTopos
+import SGA.SGA4.ExposeVI.CoherentInTopos
+import SGA.SGA4.ExposeVI.AlgebraicTopoi
+import SGA.SGA4.ExposeVI.SitesOfCoherentTopoi
+import SGA.SGA4.ExposeVI.CoherentMorphisms
+import SGA.SGA4.ExposeVI.NoetherianTopoi
+import SGA.SGA4.ExposeVI.FilteredColimits
+import SGA.SGA4.ExposeVI.CoherentSiteMorphisms
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

@@ -6,6 +6,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeIII.Functoriality
 import SGA.SGA4.ExposeIII.AdjointTriple
 import SGA.SGA4.ExposeIII.Cocontinuous
+import SGA.SGA4.ExposeIII.InducedTopologies
 
 /-!
 # SGA 4, Exposé III: functoriality of categories of sheaves
