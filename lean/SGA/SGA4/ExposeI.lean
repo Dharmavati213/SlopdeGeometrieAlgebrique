@@ -15,6 +15,9 @@ import SGA.SGA4.ExposeI.DiscreteFibrations
 import SGA.SGA4.ExposeI.IndFunctors
 import SGA.SGA4.ExposeI.ProAdjoints
 import SGA.SGA4.ExposeI.Counterexamples
+import SGA.SGA4.ExposeI.IndexedDiagrams
+import SGA.SGA4.ExposeI.StrictIndObjects
+import SGA.SGA4.ExposeI.AdjointFunctorTheorem
 
 /-!
 # SGA 4, Exposé I: presheaves

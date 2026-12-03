@@ -20,6 +20,11 @@ import SGA.SGA4.ExposeV.FlasqueLocalization
 import SGA.SGA4.ExposeV.SupportSheaves
 import SGA.SGA4.ExposeV.SupportExactSequence
 import SGA.SGA4.ExposeV.SupportAssociatedSheaf
+import SGA.SGA4.ExposeV.SheafHomInjective
+import SGA.SGA4.ExposeV.LocalExt
+import SGA.SGA4.ExposeV.LocalExtRestriction
+import SGA.SGA4.ExposeV.LocalExtSupport
+import SGA.SGA4.ExposeV.ModulesWithSupport
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

@@ -21,6 +21,9 @@ import SGA.SGA4.ExposeIV.GluingSheaf
 import SGA.SGA4.ExposeIV.ModulesInTopoi
 import SGA.SGA4.ExposeIV.ClosedSubtopoi
 import SGA.SGA4.ExposeIV.SliceTopoi
+import SGA.SGA4.ExposeIV.OpenSubtopoi
+import SGA.SGA4.ExposeIV.LeftAdjoints
+import SGA.SGA4.ExposeIV.SheafHoms
 
 /-!
 # SGA 4, Exposé IV: topoi

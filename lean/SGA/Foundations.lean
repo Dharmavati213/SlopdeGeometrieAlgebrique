@@ -771,6 +771,7 @@ import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
 import SGA.Foundations.Cohomology.ExtFilteredColimits
 import SGA.Foundations.Cohomology.ExtLocallyFree
+import SGA.Foundations.Cohomology.ExtOrthogonal
 import SGA.Foundations.Cohomology.ExtTensorPushforward
 import SGA.Foundations.Cohomology.FormalAlgebraization
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
@@ -869,6 +870,7 @@ import SGA.Foundations.Ind.Generators
 import SGA.Foundations.Ind.Indexed
 import SGA.Foundations.Ind.PreservesColimits
 import SGA.Foundations.Ind.ProAccessible
+import SGA.Foundations.Ind.SplitDiagrams
 import SGA.Foundations.LieAlgebra.Jacobson
 import SGA.Foundations.LieAlgebra.PoincareBirkhoffWitt
 import SGA.Foundations.LieAlgebra.Restricted

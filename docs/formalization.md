@@ -1901,6 +1901,11 @@ matches: `notes/topics/sga4-plan.md`.
 - XVIII 3.2.5, 3.2.6 for `ℤ/n` over a separably closed field, any compactification, several components; XVII 6.2.9 (i);
   XVIII 2.2 in part; IX 3.6 in part (`notes/log/2026-12-03-sga4-15-duality-sepclosed-cech.md`).
 
+- I 8.3, 8.8.3–8.8.5, 8.9.7, 8.12.1–8.12.8 in large part; III 5.2–5.5 in part (small sites); IV 1.8, 9.2–9.4, 10, 14.6 in
+  part; V 1.3.1, 4.10, 4.11.1, 6.0–6.10 in part (modules over a sheaf of commutative rings on a small site); XII 6.2 for
+  abelian groups, 6.3 (ii) and 6.6 (iii) in part
+  (`notes/log/2026-12-03-sga4-16-local-ext-indobjects-open-subtopoi.md`).
+
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
