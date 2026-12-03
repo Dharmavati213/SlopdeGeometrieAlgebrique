@@ -993,7 +993,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`TorsorSpread`), 5.6.1 for coverings at finite levels
   (`notes/log/2026-12-03-axiom-xiii13-xiii133-stalks-of-r1.md`).
 
-Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, 1.8 and 1.14 in
+- 2.4 1) b) for tame locally constant sheaves of finite groups: `Ψ` is bijective on stalks
+  (`isBijectiveTameBaseChangeR1`), and the last assertion (prime to the residue characteristics)
+  (`isCohomologicallyProperLEOneGroup_of_isPrimeToResidueChars`)
+  (`notes/log/2026-12-03-axiom-xiii14-xiii241-tame-torsors-case-b.md`).
+
+Open: `Ψ` as a map of sheaves and case a) of 2.4 1), 5.7 for constructible groups, 1.8 and 1.14 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
@@ -1708,7 +1713,10 @@ VIII §§5–6 and XI.
 
 Groups of multiplicative type (`notes/log/2026-12-03-sga3-5-multiplicative-type.md`): IX §1, 2.1, 2.2, 2.9, 3.1–3.6,
 8.1 (closed subgroups), kernels in 2.7; X 1.4, parts of 2.1 and 2.2; descent of affine group schemes
-(`GroupDescent.exists_grp`). The dictionary with Galois modules (X 1.1–1.2) is open.
+(`GroupDescent.exists_grp`). 
+Also (`notes/log/2026-12-03-sga3-6-multiplicative-type-classification-quotients.md`): X 1.1, 1.2 (as printed it is false
+for modules that are not finitely generated; on paper), 1.4, 2.1, 2.2, 2.4 (ii), 2.5; IX 2.3 a), 2.4, 2.5, 2.7,
+2.8, 2.10, 2.11 in part, 3.2 bis–3.4 bis, 3.8, 3.9 over an affine base; VIII 5.1 and 5.5 for actions.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 

@@ -173,6 +173,7 @@ import SGA.Foundations.CommAlg.ComoduleGraded
 import SGA.Foundations.CommAlg.ConnectedAway
 import SGA.Foundations.CommAlg.Depth
 import SGA.Foundations.CommAlg.DepthStacks
+import SGA.Foundations.CommAlg.DiagonalizableCoaction
 import SGA.Foundations.CommAlg.Discriminant
 import SGA.Foundations.CommAlg.Factorial
 import SGA.Foundations.CommAlg.FlatDepth
@@ -290,6 +291,8 @@ import SGA.Foundations.Etale.Representable
 import SGA.Foundations.Etale.RepresentableGluing
 import SGA.Foundations.Etale.RepresentableNaturality
 import SGA.Foundations.Etale.Restriction
+import SGA.Foundations.Etale.SectionMap
+import SGA.Foundations.Etale.SectionMapTorsor
 import SGA.Foundations.Etale.SectionsRestrict
 import SGA.Foundations.Etale.SkyscraperGroup
 import SGA.Foundations.Etale.StacksComparison
@@ -298,6 +301,7 @@ import SGA.Foundations.Etale.Torsor
 import SGA.Foundations.Etale.TorsorAbelianCohomology
 import SGA.Foundations.Etale.TorsorAgreement
 import SGA.Foundations.Etale.TorsorCech
+import SGA.Foundations.Etale.TorsorClassInverseImage
 import SGA.Foundations.Etale.TorsorDescent
 import SGA.Foundations.Etale.TorsorDirectImage
 import SGA.Foundations.Etale.TorsorEtale

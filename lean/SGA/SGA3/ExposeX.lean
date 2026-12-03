@@ -8,6 +8,19 @@ import SGA.SGA3.ExposeX.HomSections
 import SGA.SGA3.ExposeX.OverField
 import SGA.SGA3.ExposeX.SeparablyClosed
 import SGA.SGA3.ExposeX.GroupDescent
+import SGA.SGA3.ExposeX.Characters
+import SGA.SGA3.ExposeX.ClassificationFiniteType
+import SGA.SGA3.ExposeX.ClassificationIsotrivial
+import SGA.SGA3.ExposeX.ClassificationPrincipal
+import SGA.SGA3.ExposeX.DisjointUnion
+import SGA.SGA3.ExposeX.GaloisCoverings
+import SGA.SGA3.ExposeX.InfinitesimalApplications
+import SGA.SGA3.ExposeX.InfinitesimalEquivalence
+import SGA.SGA3.ExposeX.LiftGroups
+import SGA.SGA3.ExposeX.ObjectDescent
+import SGA.SGA3.ExposeX.PointFamilies
+import SGA.SGA3.ExposeX.PrincipalCoverings
+import SGA.SGA3.ExposeX.QuotientDescent
 
 /-!
 # SGA 3, Exposé X: groups of multiplicative type, continued

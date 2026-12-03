@@ -12,6 +12,16 @@ import SGA.SGA3.ExposeIX.LocalForm
 import SGA.SGA3.ExposeIX.Loci
 import SGA.SGA3.ExposeIX.Properties
 import SGA.SGA3.ExposeIX.OverField
+import SGA.SGA3.ExposeIX.AbelianCategory
+import SGA.SGA3.ExposeIX.DiagonalizableActions
+import SGA.SGA3.ExposeIX.FreeQuotients
+import SGA.SGA3.ExposeIX.FreeQuotientsAffine
+import SGA.SGA3.ExposeIX.ImagesCokernels
+import SGA.SGA3.ExposeIX.LocalCover
+import SGA.SGA3.ExposeIX.Quotients
+import SGA.SGA3.ExposeIX.SubgroupLifting
+import SGA.SGA3.ExposeIX.Subgroups
+import SGA.SGA3.ExposeIX.TrivialActions
 
 /-!
 # SGA 3, Exposé IX: groups of multiplicative type

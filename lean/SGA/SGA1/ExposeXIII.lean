@@ -200,6 +200,18 @@ import SGA.SGA1.ExposeXIII.TameDirectImageProper
 import SGA.SGA1.ExposeXIII.CohomologicalPropernessQuotient
 import SGA.SGA1.ExposeXIII.TorsorSpread
 import SGA.SGA1.ExposeXIII.TameKummerStratum
+import SGA.SGA1.ExposeXIII.TorsorSpreadMap
+import SGA.SGA1.ExposeXIII.TorsorSpreadPoint
+import SGA.SGA1.ExposeXIII.TameTorsorsNear
+import SGA.SGA1.ExposeXIII.TameHomSheaf
+import SGA.SGA1.ExposeXIII.TameNear
+import SGA.SGA1.ExposeXIII.TamePrimeToPLEZero
+import SGA.SGA1.ExposeXIII.TamePrimeToPProper
+import SGA.SGA1.ExposeXIII.SectionsSpread
+import SGA.SGA1.ExposeXIII.TameSpread
+import SGA.SGA1.ExposeXIII.TameOnOpen
+import SGA.SGA1.ExposeXIII.TameBaseChangeR1
+import SGA.SGA1.ExposeXIII.TameBaseChangeR1Injective
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
