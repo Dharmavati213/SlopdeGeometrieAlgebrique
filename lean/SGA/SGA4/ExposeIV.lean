@@ -6,6 +6,11 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeIV.Topoi
 import SGA.SGA4.ExposeIV.PointsSubtopoi
 import SGA.SGA4.ExposeIV.RingedTopoi
+import SGA.SGA4.ExposeIV.SubtopoiTopologies
+import SGA.SGA4.ExposeIV.Giraud
+import SGA.SGA4.ExposeIV.RightAdjoints
+import SGA.SGA4.ExposeIV.Gluing
+import SGA.SGA4.ExposeIV.SubtopoiIntersections
 
 /-!
 # SGA 4, Exposé IV: topoi

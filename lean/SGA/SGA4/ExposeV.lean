@@ -7,6 +7,8 @@ import SGA.SGA4.ExposeV.Cohomology
 import SGA.SGA4.ExposeV.Hypercoverings
 import SGA.SGA4.ExposeV.InjectivePresheaves
 import SGA.SGA4.ExposeV.ModuleCohomology
+import SGA.SGA4.ExposeV.AcyclicClass
+import SGA.SGA4.ExposeV.FlatModules
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

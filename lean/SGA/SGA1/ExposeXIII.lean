@@ -197,6 +197,9 @@ import SGA.SGA1.ExposeXIII.CohomologicalPropernessLEOneIntegralIff
 import SGA.SGA1.ExposeXIII.TameFundamentalGroupPadic
 import SGA.SGA1.ExposeXIII.CohomologicalPropernessLEZeroQuotient
 import SGA.SGA1.ExposeXIII.TameDirectImageProper
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessQuotient
+import SGA.SGA1.ExposeXIII.TorsorSpread
+import SGA.SGA1.ExposeXIII.TameKummerStratum
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

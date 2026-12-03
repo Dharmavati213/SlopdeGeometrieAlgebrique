@@ -267,6 +267,8 @@ import SGA.Foundations.Etale.InverseImageCompact
 import SGA.Foundations.Etale.InverseImageGroup
 import SGA.Foundations.Etale.InverseImageLift
 import SGA.Foundations.Etale.InverseImageMap
+import SGA.Foundations.Etale.InverseImagePair
+import SGA.Foundations.Etale.InverseImageRestrict
 import SGA.Foundations.Etale.InverseImageTorsor
 import SGA.Foundations.Etale.LocalAcyclicity
 import SGA.Foundations.Etale.LocalAcyclicityBaseChange
@@ -294,6 +296,7 @@ import SGA.Foundations.Etale.StacksComparison
 import SGA.Foundations.Etale.StructureSheaf
 import SGA.Foundations.Etale.Torsor
 import SGA.Foundations.Etale.TorsorAbelianCohomology
+import SGA.Foundations.Etale.TorsorAgreement
 import SGA.Foundations.Etale.TorsorCech
 import SGA.Foundations.Etale.TorsorDescent
 import SGA.Foundations.Etale.TorsorDirectImage
@@ -315,6 +318,7 @@ import SGA.Foundations.Etale.TorsorStack
 import SGA.Foundations.Etale.TorsorTwist
 import SGA.Foundations.Etale.TorsorUnit
 import SGA.Foundations.Etale.UniverseLift
+import SGA.Foundations.Etale.WeaklyEtaleBaseChange
 import SGA.Foundations.EtaleSpreadingOut
 import SGA.Foundations.EtaleStalk
 import SGA.Foundations.EtaleStalkBaseChange
@@ -758,6 +762,7 @@ import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
 import SGA.Foundations.CommAlg.LineChart
 import SGA.Foundations.CommAlg.NormalFiniteType
+import SGA.Foundations.CommAlg.NormalQuotient
 import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.RootsOfUnityStrictlyHenselian
@@ -896,8 +901,17 @@ import SGA.Foundations.Topology.SurfaceSchreierWord
 import SGA.Foundations.Topology.SurfaceSphere
 import SGA.Foundations.Topology.SurfaceTurns
 import SGA.Foundations.Topos.Basic
+import SGA.Foundations.Topos.GiraudEquivalence
+import SGA.Foundations.Topos.GiraudExactness
+import SGA.Foundations.Topos.GiraudSite
+import SGA.Foundations.Topos.LeftExactLocalization
 import SGA.Foundations.Topos.MorphismOfTopoi
 import SGA.Foundations.Topos.Subtopos
+import SGA.Foundations.UniverseChange.LocallyRingedSpace
+import SGA.Foundations.UniverseChange.Morphisms
+import SGA.Foundations.UniverseChange.Scheme
+import SGA.Foundations.UniverseChange.Small
+import SGA.Foundations.UniverseChange.Spec
 /-!
 # Foundations for the SGA formalization
 

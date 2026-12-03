@@ -6,6 +6,9 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeII.Sheaves
 import SGA.SGA4.ExposeII.ColimitOfRepresentables
 import SGA.SGA4.ExposeII.PlusConstruction
+import SGA.SGA4.ExposeII.SheafColimits
+import SGA.SGA4.ExposeII.LeftExactLocalizations
+import SGA.SGA4.ExposeII.CoveringFamilies
 
 /-!
 # SGA 4, Exposé II: topologies and sheaves

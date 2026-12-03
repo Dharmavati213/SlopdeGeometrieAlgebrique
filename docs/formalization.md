@@ -408,7 +408,8 @@ singular points, the first part of IX.5.8, VIII.4.9 (last example, over `ℤ`), 
 for isogenies that are not étale, the second part of IX.5.8, and III.7.1 in part
 (`notes/log/2026-12-03-sga1-next3-baer-sum-isogenies-quotient-pi1.md`). Also III.7.1 for sheaves of finite
 type, VIII.4.10, IX.5.7 (universe 0, proper connected `X`), XI.6.11 in part, XII.3.1 (vi)
-(`notes/log/2026-12-03-sga1-next4-locally-free-lifts-ix57-witt.md`). What is open in SGA 1 is listed in
+(`notes/log/2026-12-03-sga1-next4-locally-free-lifts-ix57-witt.md`). X.2.6, 2.9, 2.12, 3.10 and IX.5.7 in
+every universe; more of XI.6.11; XII.3.1 (v) (`notes/log/2026-12-03-sga1-next5-universes-witt-coverings-normal.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -988,7 +989,11 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   `∏ ℤ_ℓ(1)` (`tameFundamentalGroupEquivProd`), 2.7 1) and part of 2.8 for sheaves of sets
   (`notes/log/2026-12-03-axiom-xiii12-xiii14-ind-finite-groups.md`).
 
-Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, 1.8, 1.13 3) and 1.14 in
+- 1.13 3) (`isCohomologicallyProperLEZero_of_isQuotient`), the stalks of `R¹f_*` for sheaves of groups
+  (`TorsorSpread`), 5.6.1 for coverings at finite levels
+  (`notes/log/2026-12-03-axiom-xiii13-xiii133-stalks-of-r1.md`).
+
+Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, 1.8 and 1.14 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
@@ -1769,12 +1774,15 @@ matches: `notes/topics/sga4-plan.md`.
   2.3 and 2.5, VII 5.13, and other items of VI–IX, XVI–XVIII, most for a constant ring in which some `m > 0` is
   zero (`notes/log/2026-12-03-sga4-5-kunneth-top-degree.md`).
 
+- Topos theory, for sheaves on a small site (`notes/log/2026-12-03-sga4-6-giraud-gluing-deligne.md`): II 5.5; Giraud's
+  theorem IV 1.2 (i) ⇔ (ii) ⇔ (iv) (`giraudStatement`); IV 9.1.2 c), d), 9.1.3, 9.1.4
+  (`subtoposTopologyStatement`); gluing IV 9.5.4 (`gluingStatement`); Deligne's theorem VI 9.0
+  (`hasEnoughPoints_of_isLocallyAlgebraicTopos`); and smaller items of I–VI.
+
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
-`φ^q` identified with the derived one; Giraud's theorem, the subtopos–topology correspondence,
-gluing of topoi and Deligne's theorem in topos form (stated: `GiraudStatement`,
-`SubtoposTopologyStatement`, `GluingStatement`, `DeligneStatement`); coherent topoi (VI 1–3), fibred
+`φ^q` identified with the derived one; coherent topoi (VI 1–3, in part), fibred
 topoi and general cohomological descent; the rest of IX, XI and XIV–XVIII (among others Poincaré
 duality XVIII 3.2.5, constructibility XVII 5.3.6, the non-abelian cases); Exposés XIII and XIX.
 

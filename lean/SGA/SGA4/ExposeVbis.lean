@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeVbis.Descent
 import SGA.SGA4.ExposeVbis.CompactSubsets
+import SGA.SGA4.ExposeVbis.ProperBaseChange
 
 /-!
 # SGA 4, Exposé Vbis: cohomological descent

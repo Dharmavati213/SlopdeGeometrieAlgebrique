@@ -63,7 +63,8 @@ def IsCoherentObject (X : Sheaf J (Type w)) : Prop :=
   Sheaf.IsQuasiCompact X ∧ IsQuasiSeparatedObject X
 
 variable (J) in
-/-- VI.2.3: the topos `Sh(C)` is locally coherent if its coherent objects form a generating family.
+/-- The coherent objects of the topos `Sh(C)` form a generating family. This is weaker than VI.2.3
+(`IsLocallyAlgebraicTopos` in `SGA.SGA4.ExposeVI.LocallyCoherent`).
 -/
 def IsLocallyCoherentTopos : Prop :=
   ObjectProperty.IsSeparating (fun X : Sheaf J (Type w) ↦ IsCoherentObject X)
@@ -74,9 +75,10 @@ coherent. -/
 def IsCoherentTopos : Prop :=
   IsLocallyCoherentTopos J ∧ IsCoherentObject (⊤_ (Sheaf J (Type w)))
 
-/-- VI.9.0 (Deligne's theorem, topos form; statement only): a locally coherent topos has enough
-points. The site form is proved (`hasEnoughPoints_of_exists_finite_refinement`); deducing the
-topos form needs the canonical site of coherent objects (VI 2.1.1), not formalized. -/
+/-- A form of VI.9.0 (Deligne's theorem) that says more than SGA, and is not proved:
+`IsLocallyCoherentTopos` is weaker than SGA's "locally coherent" (VI.2.3). SGA's theorem is proved as
+`hasEnoughPoints_of_isLocallyAlgebraicTopos` in `SGA.SGA4.ExposeVI.LocallyCoherent`, and its site form as
+`hasEnoughPoints_of_exists_finite_refinement`. -/
 def DeligneStatement : Prop :=
   ∀ (C : Type w) [SmallCategory C] (J : GrothendieckTopology C),
     IsLocallyCoherentTopos J → GrothendieckTopology.HasEnoughPoints.{w} J
