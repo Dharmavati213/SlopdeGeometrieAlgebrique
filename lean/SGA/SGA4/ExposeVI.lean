@@ -16,6 +16,8 @@ import SGA.SGA4.ExposeVI.CoherentMorphisms
 import SGA.SGA4.ExposeVI.NoetherianTopoi
 import SGA.SGA4.ExposeVI.FilteredColimits
 import SGA.SGA4.ExposeVI.CoherentSiteMorphisms
+import SGA.SGA4.ExposeVI.CoherentIndObjects
+import SGA.SGA4.ExposeVI.CohomologyFilteredColimits
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

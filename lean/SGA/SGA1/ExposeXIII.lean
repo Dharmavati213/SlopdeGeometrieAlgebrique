@@ -212,6 +212,14 @@ import SGA.SGA1.ExposeXIII.TameSpread
 import SGA.SGA1.ExposeXIII.TameOnOpen
 import SGA.SGA1.ExposeXIII.TameBaseChangeR1
 import SGA.SGA1.ExposeXIII.TameBaseChangeR1Injective
+import SGA.SGA1.ExposeXIII.TameInverseImage
+import SGA.SGA1.ExposeXIII.TameDirectImage
+import SGA.SGA1.ExposeXIII.TameR1BaseChange
+import SGA.SGA1.ExposeXIII.TameKummerSections
+import SGA.SGA1.ExposeXIII.TameKummerTorsors
+import SGA.SGA1.ExposeXIII.SpecializationGeneric
+import SGA.SGA1.ExposeXIII.SpecializationSections
+import SGA.SGA1.ExposeXIII.SpecializationProper
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

@@ -17,6 +17,7 @@ import SGA.SGA4.ExposeIV.GluedTopoi
 import SGA.SGA4.ExposeIV.SubtopoiLattice
 import SGA.SGA4.ExposeIV.LocalNature
 import SGA.SGA4.ExposeIV.EnoughPoints
+import SGA.SGA4.ExposeIV.GluingSheaf
 
 /-!
 # SGA 4, Exposé IV: topoi

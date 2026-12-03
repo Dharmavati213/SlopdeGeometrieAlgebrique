@@ -9,6 +9,10 @@ import SGA.SGA4.ExposeV.InjectivePresheaves
 import SGA.SGA4.ExposeV.ModuleCohomology
 import SGA.SGA4.ExposeV.AcyclicClass
 import SGA.SGA4.ExposeV.FlatModules
+import SGA.SGA4.ExposeV.AcyclicSheaves
+import SGA.SGA4.ExposeV.FlasqueSheaves
+import SGA.SGA4.ExposeV.SpectralSequences
+import SGA.SGA4.ExposeV.ClosedSupports
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

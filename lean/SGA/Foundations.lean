@@ -103,6 +103,7 @@ import SGA.Foundations.Cohomology.EulerCharacteristicGeneric
 import SGA.Foundations.Cohomology.EulerCharacteristicPullback
 import SGA.Foundations.Cohomology.ExistenceFullyFaithful
 import SGA.Foundations.Cohomology.ExistenceLocallyFree
+import SGA.Foundations.Cohomology.ExtAdjunction
 import SGA.Foundations.Cohomology.Extension
 import SGA.Foundations.Cohomology.FiniteEtaleAlgebraization
 import SGA.Foundations.Cohomology.FiniteEtaleEquivalence
@@ -292,8 +293,12 @@ import SGA.Foundations.Etale.RepresentableGluing
 import SGA.Foundations.Etale.RepresentableNaturality
 import SGA.Foundations.Etale.Restriction
 import SGA.Foundations.Etale.SectionMap
+import SGA.Foundations.Etale.SectionMapDescent
+import SGA.Foundations.Etale.SectionMapRestrict
+import SGA.Foundations.Etale.SectionMapSheafify
 import SGA.Foundations.Etale.SectionMapTorsor
 import SGA.Foundations.Etale.SectionsRestrict
+import SGA.Foundations.Etale.SectionsStrictlyHenselian
 import SGA.Foundations.Etale.SkyscraperGroup
 import SGA.Foundations.Etale.StacksComparison
 import SGA.Foundations.Etale.StructureSheaf
@@ -803,6 +808,14 @@ import SGA.Foundations.Hodge.Statements
 import SGA.Foundations.Hodge.UnitaryCoordinates
 import SGA.Foundations.Hodge.Wedge
 import SGA.Foundations.Hodge.WedgeDeriv
+import SGA.Foundations.Ind.Adjoint
+import SGA.Foundations.Ind.Extension
+import SGA.Foundations.Ind.FullyFaithful
+import SGA.Foundations.Ind.FunctorCategory
+import SGA.Foundations.Ind.Generators
+import SGA.Foundations.Ind.Indexed
+import SGA.Foundations.Ind.PreservesColimits
+import SGA.Foundations.Ind.ProAccessible
 import SGA.Foundations.LieAlgebra.Jacobson
 import SGA.Foundations.LieAlgebra.Restricted
 import SGA.Foundations.Limits.FibreProperties
