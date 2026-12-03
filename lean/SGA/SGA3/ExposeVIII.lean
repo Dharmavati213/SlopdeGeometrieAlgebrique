@@ -13,6 +13,7 @@ import SGA.SGA3.ExposeVIII.EssentiallyFreeExamples
 import SGA.SGA3.ExposeVIII.ClosedSubgroups
 import SGA.SGA3.ExposeVIII.DiagonalizableGroups
 import SGA.SGA3.ExposeVIII.FreeActions
+import SGA.SGA3.ExposeVIII.QuasiFree
 
 /-!
 # SGA 3, Exposé VIII: diagonalizable groups

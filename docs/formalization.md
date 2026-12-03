@@ -404,7 +404,9 @@ geometrically connected fibres; III.5.4 (the class lives on `Y₀`), III.5.6 and
 projective `gr`; VI.11 b), f); XII.2.1 (ii), (iii), (v), XII.3.1 (x) and XII.3.2 (iv) for separated `X`
 (`notes/log/2026-12-03-sga1-next-obstructions-presheaves-monomorphisms.md`). Also XI.5.3, XI.5.2, IX.5.5 with several
 singular points, the first part of IX.5.8, VIII.4.9 (last example, over `ℤ`), VIII.4.10 for 4.1–4.6, V.9
-(`notes/log/2026-12-03-sga1-next2-torsors-quotients-groupoids.md`). What is open in SGA 1 is listed in
+(`notes/log/2026-12-03-sga1-next2-torsors-quotients-groupoids.md`). Also XI.2 as groups (Baer sum) and
+for isogenies that are not étale, the second part of IX.5.8, and III.7.1 in part
+(`notes/log/2026-12-03-sga1-next3-baer-sum-isogenies-quotient-pi1.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -1657,7 +1659,7 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 
 ## SGA 3 — Group schemes (first exposés)
 
-Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIII,XIII,XXI}`, on the conventions of the SGA 3 section of
+Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIIA,VIII,XI,XIII,XXI}`, on the conventions of the SGA 3 section of
 `lean/SGA/SGA1/CONVENTIONS.md`: mathlib's `GrpObj` in `Over S`, group functors
 `(Over S)ᵒᵖ ⥤ GrpCat`, fppf quotients by a universal property (`IsFppfCoequalizer`). The shared layer
 is `SGA.Foundations.GroupScheme` (the four spellings of a group scheme, group functors and their
@@ -1683,6 +1685,10 @@ Lie algebras of `GL_n`, `D_S(M)`, kernels and products. §1, §6 and much of 3.1
 Also (`notes/log/2026-12-03-sga3-3-diagonalizable-closed-subgroups.md`): most of VIII §§1–6 (closed centralizers,
 normalizers and transporters, with "projective" for "free"), parts of VI_A and VI_B over a field, XIII 4.1
 and cases of 4.2–4.3, a start on XXI §1. What is open: `notes/topics/sga3-open-items.md`.
+
+Also (`notes/log/2026-12-03-sga3-4-groups-over-a-base-quotients-p-lie.md`): much of VI_B §§1–4, VI_A (quotients by
+finite subgroups, homomorphisms over a field), the `p`-structure on `Lie(G)` (VII_A §5, affine `G`), parts of
+VIII §§5–6 and XI.
 
 **Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, quotients `G/H` as schemes, reductive groups.
 

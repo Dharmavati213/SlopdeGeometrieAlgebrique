@@ -8,7 +8,7 @@ One table per exposé. "Proved" means: a Lean file builds and uses only the thre
 docstring says how the Lean statement differs from SGA's. Sizes are rough: S < 300 lines, M < 1000,
 L < 4000, XL more. Reasons and architecture: `sga3-plan.md`.
 
-Exposés not listed here have no Lean file yet (III, VII, IX–XII, XIV–XX, XXII–XXVI).
+Exposés not listed here have no Lean file yet (III, VII_B, IX, X, XII, XIV–XX, XXII–XXVI).
 
 ## I (structures, cohomology of groups)
 
@@ -35,31 +35,66 @@ Exposés not listed here have no Lean file yet (III, VII, IX–XII, XIV–XX, XX
 | Item | State | Open part, size |
 |---|---|---|
 | 0.2, 0.3, 0.5, 0.5.1, 0.5.2 | proved over a field | artinian base, S |
-| 1.1–1.2 | open | Cohen–Macaulay, M |
+| 1.1.1 | proved over a field; "Cohen–Macaulay over `S`" for flat groups, any base | parameters over an artinian base, S |
+| 1.1.2, 1.2 | open | M |
 | 1.3.1 | (2) (i) ⇒ (ii), perfect field | S |
-| 2.1.1, 2.1.2 | open | S, from Stacks 04KV |
+| 2.1.1, 2.1.2, 2.4.1 | proved over a field | artinian base, S |
 | 2.3.1 | proved over a field (`NeutralComponent`) | |
 | 2.4 | proved over a field | |
-| 2.4.1 | open | S, from Stacks 04LT |
-| 2.5.2 | (c) proved over a field; (a) if `u` is locally quasi-finite | (a) in general S, (b) M |
-| 2.5.3, 2.5.4, 2.6.1, 2.6.4, 2.6.6 | open | M |
+| 2.5.2 | (a), first half, and (c) proved over a field | (b) (dimensions), M |
+| 2.5.3 | for homomorphisms | actions, S |
+| 2.5.4, 2.6.1, 2.6.4, 2.6.6 | open | M |
 | 2.6.2, 2.6.5 | proved; "characteristic" for `G` locally of finite type | "characteristic" in general, S |
-| 3–5 (quotients) | open | L–XL; nothing can start before 3.2 |
-| 6.1, 6.9 | proved | |
-| 6.2–6.8, 6.10 | open | L |
+| 3.2 | proved for finite locally free subgroups: `G` affine over any base, or of finite type over a field; (iv) a)–d); (i) in schemes, not in ringed spaces | subgroups that are not finite, L; homomorphisms with a finite kernel, M |
+| 3.3, 4, 5 | open; 5.4.1 and 6.7 in characteristic zero: next line | L |
+| 6.1, 6.2, 6.4, 6.9 | proved | |
+| 6.6, 6.7 | proved in characteristic zero, and for a reduced target | in general, L |
+| 6.3, 6.5, 6.8, 6.10 | open | L |
 
 ## VI_B
 
 | Item | State | Open part, size |
 |---|---|---|
-| 1.4.1 | (i) ⇔ (v) over a field, `u` quasi-compact | (ii)–(iv), S |
-| 1.4.2 | proved over a field | artinian base, S |
-| 1.2, 1.3, 1.5, 1.6 | open | M |
-| 1.6.1, 5.1, 11.8.2, 11.12 | proved | |
-| 5.2 | over a field | S |
+| 1.2, first half; 1.2.1 | proved over a field | dimensions, M; artinian base, S |
+| 1.3, 1.3.1 | proved over a field, for `G` locally of finite type ("flat": any `G`) | artinian base, S |
+| 1.3.0 | open | S (Stacks has (i)) |
+| 1.3.1.1 | open | M; the printed proof has a gap, see below |
+| 1.3.2, 1.4, 1.4.1, 1.4.2 | proved over a field | artinian base, S |
+| 1.5, 1.6.1 | proved | |
+| 1.6 | open | M |
+| 2.1–2.4 | proved | |
+| 2.5 | proved, if the finiteness holds on all of `G` and `H` | finiteness near the unit section only, S |
+| 2.6, 2.9–2.12 | proved | |
+| 2.7, 2.8 | proved for groups locally of finite type; 2.8 without (iv) | 2.8 (iv), S |
+| 3.1, 3.3, 3.4 | proved for group schemes | group functors whose fibres are schemes, S |
+| 3.2 | open | S |
+| 3.5, 3.6, 3.10.1 | proved, without finiteness of the fibres | `G⁰ = H⁰` in 3.10.1, S |
+| 3.7 | (ii), (iii) | (i), S after a definition of "ind-constructible" |
+| 3.8, 3.9 | open | S–M (Stacks has "limit preserving ⇔ locally of finite presentation") |
+| 3.10 | (i) ⇔ (iii) ⇔ (iv); (ii) if the fibres are locally of finite type | (ii) in general, after 1.3.1.1 |
+| 3.11 | proved | |
+| 4.1 | (i) for group schemes | (ii), S; schemes with a section, S |
+| 4.3 | proved | |
+| 4.2, 4.4 | open | M |
+| 5.1, 5.2 | proved | |
+| 5.3–5.8 | open; "quasi-compact" in 5.5 is 3.6 | L |
 | 6.2.5 | (i), (i'), (iii), and (ii) for closed `Y` without the strict transporter | S |
 | 6.2.6 | first assertion (centre) | `G/Z` affine, after quotients |
+| 11.8.2, 11.12 | proved | |
 | the rest | open | XL |
+
+## VII_A
+
+| Item | State | Open part, size |
+|---|---|---|
+| 4.1 | proved (Stacks) | |
+| 4.1.2 | Frobenius is a homomorphism; its kernel, a group scheme, invariant | `Lie(G) = Lie(ker Fr)`, S |
+| 4.1.3 | height ≤ 1 | the iterates, S |
+| 5.1, 5.2 | proved | `𝒟ér` of a scheme as a sheaf, S |
+| 5.2.1 | homomorphisms | sheaves, S |
+| 6.1 | affine `G` over a ring of characteristic `p`, sections over the base | any `G`; functoriality in the base, S–M |
+| 1.1–1.5, 2.1–2.5 | open | M–L; Stacks has the differential operators |
+| 3, 4.1.4, 4.2, 4.3, 5.3–5.5, 7, 8 | open | L–XL |
 
 ## VIII (diagonalizable groups)
 
@@ -75,11 +110,23 @@ Exposés not listed here have no Lean file yet (III, VII, IX–XII, XIV–XX, XX
 | 4.3 | open | S–M |
 | 4.4, 4.5 | proved (SGA 1 XI) | |
 | 5.1, 5.5 | proved over an affine base, for graded algebras | any base, and `P` as a scheme with action, M |
-| 5.6–5.8 | open | 5.6, 5.7 S after that; 5.8 needs V 9.1 |
+| 5.6 | proved over an affine base, for graded algebras | any base, M |
+| 5.7, 5.8 | open | 5.7 S–M (the grading defined by a translation action); 5.8 needs V 9.1 |
 | 6.1, 6.2 b), 6.4, 6.5, 6.7 | proved, with "projective" for "free" (more general in 6.4–6.7) | 6.5 e) for an action on any scheme, S |
+| 6.2 a) | direct half | converse over an artinian base, S |
 | 6.2 c) | direct half, for "projective" | converse, S (VI_B 11.8.2 is available) |
-| 6.2 a), 6.3, 6.8 | open | S each |
+| 6.3 | diagonalizable groups | groups of multiplicative type, S |
+| 6.8, 6.8.1 | quasi-free modules: projective ⇒ quasi-free, base change, 6.8.1 | 6.4 for quasi-free, S–M |
 | §7 | open | needs VI_A 3.2 |
+
+## XI
+
+| Item | State | Open part, size |
+|---|---|---|
+| 1.2 (i), 1.3 (i) a) b) e), 1.4 (i), 1.9, 1.10, 3.2 | recorded from mathlib and Stacks | |
+| 1.11 | affine case | S |
+| 1.1, 1.2 (ii), 1.3 c) (ii), 1.4 (ii), 1.5–1.8, 3.3, 3.4 | open | S each |
+| 2, 3.1, 3.5–6 | open | XL |
 
 ## XIII
 
@@ -102,6 +149,12 @@ Exposés not listed here have no Lean file yet (III, VII, IX–XII, XIV–XX, XX
 | §§2–7 | open | L–XL |
 
 ## Remarks on the sources
+
+- VI_B 1.3.1.1 (a group with a nonempty open subset of finite type is locally of finite type): the proof in the
+  text says that `G` is a Jacobson scheme, and translates closed points to each other. This is not known before
+  the conclusion. We do not use 1.3.1.1.
+- VI_B 3.5, 3.6 and 3.10.1 do not need that the fibres are locally of finite type. VI_B 2.5 (ii) and 2.8 do not
+  need it either.
 
 - Stacks' tag "VI_B 6.2.6, more general" on 0BF8 claims too much. 6.2.6 also says that `G/Z` is affine.
 - VIII 6.7 refers to "6.3 b)". It must be 6.2 b).

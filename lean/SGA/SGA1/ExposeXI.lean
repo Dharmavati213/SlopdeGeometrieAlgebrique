@@ -98,6 +98,9 @@ import SGA.SGA1.ExposeXI.AdditiveExtensions
 import SGA.SGA1.ExposeXI.FormGroup
 import SGA.SGA1.ExposeXI.SymplecticTorsors
 import SGA.SGA1.ExposeXI.OrthogonalTorsors
+import SGA.SGA1.ExposeXI.PrincipalH1Group
+import SGA.SGA1.ExposeXI.BaerSum
+import SGA.SGA1.ExposeXI.IsogenyQuotient
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

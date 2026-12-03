@@ -8,6 +8,11 @@ import SGA.SGA3.ExposeVIA.Supplements
 import SGA.SGA3.ExposeVIA.DenseOpen
 import SGA.SGA3.ExposeVIA.Homomorphisms
 import SGA.SGA3.ExposeVIA.NeutralComponent
+import SGA.SGA3.ExposeVIA.ConnectedComponents
+import SGA.SGA3.ExposeVIA.CohenMacaulay
+import SGA.SGA3.ExposeVIA.Dominant
+import SGA.SGA3.ExposeVIA.FiniteQuotients
+import SGA.SGA3.ExposeVIA.ClosedImage
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

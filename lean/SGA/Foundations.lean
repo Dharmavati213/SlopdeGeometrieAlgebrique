@@ -350,6 +350,7 @@ import SGA.Foundations.GroupScheme.DiagonalizableHom
 import SGA.Foundations.GroupScheme.DiagonalizableHomScheme
 import SGA.Foundations.GroupScheme.DiagonalizableKernel
 import SGA.Foundations.GroupScheme.DiagonalizableProperties
+import SGA.Foundations.GroupScheme.FiniteExponent
 import SGA.Foundations.GroupScheme.FpqcQuotient
 import SGA.Foundations.GroupScheme.GroupCochains
 import SGA.Foundations.GroupScheme.GroupFunctor
@@ -363,7 +364,10 @@ import SGA.Foundations.GroupScheme.GroupFunctorHom
 import SGA.Foundations.GroupScheme.GroupFunctorModule
 import SGA.Foundations.GroupScheme.GroupFunctorModuleAbelian
 import SGA.Foundations.GroupScheme.HomomorphismsOverField
+import SGA.Foundations.GroupScheme.ImageOverField
 import SGA.Foundations.GroupScheme.InvariantDerivation
+import SGA.Foundations.GroupScheme.KernelLocal
+import SGA.Foundations.GroupScheme.KernelOverField
 import SGA.Foundations.GroupScheme.LieAffine
 import SGA.Foundations.GroupScheme.LieAffineScheme
 import SGA.Foundations.GroupScheme.LieBaseChange
@@ -377,14 +381,18 @@ import SGA.Foundations.GroupScheme.LieInvariant
 import SGA.Foundations.GroupScheme.LieScheme
 import SGA.Foundations.GroupScheme.LieUnits
 import SGA.Foundations.GroupScheme.LocalEndomorphism
+import SGA.Foundations.GroupScheme.LocalPropertyDescent
+import SGA.Foundations.GroupScheme.LocalPropertyOverField
 import SGA.Foundations.GroupScheme.LocallyConstantUnits
 import SGA.Foundations.GroupScheme.MulNCotangent
 import SGA.Foundations.GroupScheme.Points
 import SGA.Foundations.GroupScheme.PushoutLocal
 import SGA.Foundations.GroupScheme.Quotient
+import SGA.Foundations.GroupScheme.QuotientGroup
 import SGA.Foundations.GroupScheme.SquareZero
 import SGA.Foundations.GroupScheme.SquareZeroScheme
 import SGA.Foundations.GroupScheme.TangentFunctor
+import SGA.Foundations.GroupScheme.Translation
 import SGA.Foundations.HenselianDegree
 import SGA.Foundations.HenselianFinite
 import SGA.Foundations.HenselianFiniteEtale
@@ -686,6 +694,7 @@ import SGA.Foundations.Blowup.Proj
 import SGA.Foundations.Blowup.Quadratic
 import SGA.Foundations.Blowup.Rees
 import SGA.Foundations.Cohomology.ExtChase
+import SGA.Foundations.Cohomology.ExtLocallyFree
 import SGA.Foundations.Cohomology.FormalAlgebraization
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.LocalCohomologySheaf
@@ -755,6 +764,8 @@ import SGA.Foundations.Hodge.Statements
 import SGA.Foundations.Hodge.UnitaryCoordinates
 import SGA.Foundations.Hodge.Wedge
 import SGA.Foundations.Hodge.WedgeDeriv
+import SGA.Foundations.LieAlgebra.Jacobson
+import SGA.Foundations.LieAlgebra.Restricted
 import SGA.Foundations.Limits.FibreProperties
 import SGA.Foundations.Limits.FibrePropertiesBertiniNoether
 import SGA.Foundations.Limits.FibrePropertiesConnected

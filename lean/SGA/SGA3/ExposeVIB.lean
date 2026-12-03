@@ -4,6 +4,16 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeVIB.GroupsOverField
+import SGA.SGA3.ExposeVIB.MorphismsOverField
+import SGA.SGA3.ExposeVIB.OpenMorphisms
+import SGA.SGA3.ExposeVIB.OpenProperties
+import SGA.SGA3.ExposeVIB.Fibres
+import SGA.SGA3.ExposeVIB.Sections
+import SGA.SGA3.ExposeVIB.IdentityComponent
+import SGA.SGA3.ExposeVIB.IdentityComponentOpen
+import SGA.SGA3.ExposeVIB.IdentityComponentFlat
+import SGA.SGA3.ExposeVIB.Supplements
+import SGA.SGA3.ExposeVIB.FibreDimension
 
 /-!
 # SGA 3, Exposé VIB: group schemes over a base

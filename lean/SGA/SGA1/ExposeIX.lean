@@ -82,6 +82,12 @@ import SGA.SGA1.ExposeIX.PinchingClosedCounterexample
 import SGA.SGA1.ExposeIX.PinchingRationalCurvePoints
 import SGA.SGA1.ExposeIX.PinchingRationalCurveBranches
 import SGA.SGA1.ExposeIX.QuotientCoverings
+import SGA.SGA1.ExposeIX.EquivariantCoveringLimits
+import SGA.SGA1.ExposeIX.EquivariantCoveringGalois
+import SGA.SGA1.ExposeIX.EquivariantFundamentalGroup
+import SGA.SGA1.ExposeIX.EquivariantExactSequence
+import SGA.SGA1.ExposeIX.QuotientFundamentalGroup
+import SGA.SGA1.ExposeIX.InertiaSection
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 

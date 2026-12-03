@@ -1,0 +1,16 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA3.ExposeVIIA.LiePAlgebras
+import SGA.SGA3.ExposeVIIA.Frobenius
+
+/-!
+# SGA 3, Exposé VIIA: infinitesimal study of group schemes
+
+Parts of VII_A §5: the `p`-structure on `Lie(G)` for affine `G`, the Frobenius homomorphism and its
+kernel.
+
+See `notes/topics/sga3-open-items.md`; the docstrings say how each statement differs from SGA 3.
+-/
