@@ -217,7 +217,7 @@ end Definition
 section Borel
 
 /-- Borel's theorem: two maximal tori of a smooth affine group over an algebraically closed field are conjugate by a point of the group with values in
-this field. (SGA 3 XII 1.0 quotes this from the Chevalley seminar 1956–58, "BIBLE", exposé 6, theorem 4 c).) It is not proved here. -/
+this field. (SGA 3 XII 1.0 quotes this from the Chevalley seminar 1956–58, "BIBLE", exposé 6, theorem 4 c).) It is proved in `BorelConjugacy`. -/
 def MaximalToriConjugateStatement : Prop :=
   ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (G : Grp (Over (Spec (.of Ω)))) [IsAffineHom G.X.hom] [Smooth G.X.hom]
     (L L' : SubgroupSections G (Over.mk (𝟙 (Spec (.of Ω))))), Maximal IsTorusSubgroup L → Maximal IsTorusSubgroup L' →

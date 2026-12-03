@@ -17,12 +17,18 @@ import SGA.SGA3.ExposeXII.WeylSubquotient
 import SGA.SGA3.ExposeXII.BaseChange
 import SGA.SGA3.ExposeXII.WeylOrder
 import SGA.SGA3.ExposeXII.ReductiveCentre
+import SGA.SGA3.ExposeXII.LinearPoints
+import SGA.SGA3.ExposeXII.BorelConjugacy
+import SGA.SGA3.ExposeXII.WithoutBorelHypothesis
+import SGA.SGA3.ExposeXII.CentralTori
+import SGA.SGA3.ExposeXII.SolvableGroups
 
 /-!
 # SGA 3, Exposé XII: maximal tori, Weyl group, Cartan subgroups, reductive centre of smooth affine groups
 
-Borel's theorem on the conjugacy of maximal tori over an algebraically closed field is not proved. The statements that use it
-have the hypothesis `MaximalToriConjugateStatement`.
+Borel's theorem on the conjugacy of maximal tori over an algebraically closed field is `maximalToriConjugateStatement`
+(`BorelConjugacy`). Several files come before it and have it as a hypothesis; `WithoutBorelHypothesis` restates their main
+results without it.
 
 * `SubgroupTypes`: SGA 3, Exposé XII, preliminaries: the type of a subgroup of multiplicative type
 * `Subtori`: SGA 3, Exposé XII, preliminaries: subtori and their ranks

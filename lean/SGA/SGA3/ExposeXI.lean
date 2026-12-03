@@ -48,6 +48,8 @@ import SGA.SGA3.ExposeXI.SubgroupOrbits
 import SGA.SGA3.ExposeXI.SubgroupTorsion
 import SGA.SGA3.ExposeXI.WeylCount
 import SGA.SGA3.ExposeXI.FiniteSubgroupsCounterexample
+import SGA.SGA3.ExposeXI.AdicLimits
+import SGA.SGA3.ExposeXI.FiniteSubgroupScheme
 
 /-!
 # SGA 3, Exposé XI: representability criteria

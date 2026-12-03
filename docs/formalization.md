@@ -1833,7 +1833,11 @@ Also (`notes/log/2026-12-03-sga3-13-scheme-of-multiplicative-subgroups.md`): XI 
 
 Also (`notes/log/2026-12-03-sga3-14-maximal-tori-cartan-subgroups.md`): XI 2.2 bis for affine `G`, 5.5 bis, 5.10; XI 3.12 a) is
 false as printed; XII 1.2–1.4, 1.7–1.10, 1.12–1.15, 1.17, 2.1, 2.3, 3.1–3.4, 4.1–4.3 for smooth affine `G`, in part and
-partly under `MaximalToriConjugateStatement` (Borel's theorem, not proved); XII 2.3 is false unless `T` is maximal (on paper).
+partly under `MaximalToriConjugateStatement` (Borel's theorem, proved below); XII 2.3 is false unless `T` is maximal (on paper).
+
+Also (`notes/log/2026-12-03-sga3-15-borel-conjugacy.md`): Borel's theorem (`maximalToriConjugateStatement`), with Lie–Kolchin and
+Borel's fixed point theorem in the projective space of a representation; XII without this hypothesis
+(`WithoutBorelHypothesis`); XII 1.16; XI 4.4 for smooth affine `G`; a corrected form of XI 3.12 a).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
