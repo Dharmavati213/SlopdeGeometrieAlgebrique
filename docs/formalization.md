@@ -393,10 +393,13 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 `ExposeX/HomotopySequenceComponents.lean`), the fibre taken at any point with values in an
 algebraically closed field.
 
-**X.2.6, in part**: for a smooth proper connected curve over `ℂ` there is `g` such that `π₁(X)` is the
-profinite group on `sᵢ, tᵢ` (`i < g`) with the relation `∏ sᵢtᵢsᵢ⁻¹tᵢ⁻¹ = 1` (`exists_isProLSurfaceGroup_curve`,
-`ExposeX/CurveSurfaceGroup.lean`, universe 0; `exists_presentation_fundamentalGroup_curve` for `X(ℂ)`). That
-`g` is the genus, and other fields, are not proved. What is open in SGA 1 is listed in
+**X.2.6 and X.3.10**, every genus, universe 0: over an algebraically closed field of characteristic 0, `π₁` of a
+smooth proper connected curve is the profinite surface group on `2g` generators, `g = dim H¹(X, 𝒪_X)`
+(`exists_isProLSurfaceGroup_of_charZero`, `genus_eq_of_isProLSurfaceGroup`); in characteristic `p`, its
+largest quotient prime to `p` (`exists_isProLSurfaceGroup_primeToP`), and `2g` generators with the relation
+(`exists_topologicalGenerators_curve`). X.2.8 for abelian varieties of dimension `≥ 1`. Other items of
+that day: VIII.3.6 for any scheme, XII.5.2 with a named map, I.10.3 in a form for all étale coverings,
+the remark of II §3 (`notes/log/2026-12-03-sga1-cheap-genus-and-short-items.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -1640,7 +1643,7 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 
 ## SGA 3 — Group schemes (first exposés)
 
-Barrels `SGA.SGA3.Expose{I,IV,V,VIA,VIII}`, on the conventions of the SGA 3 section of
+Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIII}`, on the conventions of the SGA 3 section of
 `lean/SGA/SGA1/CONVENTIONS.md`: mathlib's `GrpObj` in `Over S`, group functors
 `(Over S)ᵒᵖ ⥤ GrpCat`, fppf quotients by a universal property (`IsFppfCoequalizer`). The shared layer
 is `SGA.Foundations.GroupScheme` (the four spellings of a group scheme, group functors and their
@@ -1658,8 +1661,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-sga3-1-group-cohomology-diagonalizabl
 `Hⁿ` as an abelian group), comodules; VIII 1.2–1.4, 1.6, 2.1 a), 3.1 (i), 3.2 in part, 4.1, 4.2, 4.6 for
 graded algebras over a ring; parts of I 4.5, IV 6.4.1, VI_A 6.1, 6.9.
 
-**Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, Lie algebras of
-group schemes, Hochschild cohomology, quotients `G/H` as schemes, reductive groups.
+Exposé II in large part (`notes/log/2026-12-03-sga3-2-tangent-functors-lie-algebras.md`): tangent functors
+and condition (E), `Lie(G)` with `Ad` and the bracket (commutator formula, Jacobi), good and very good
+groups, every group scheme is very good (4.11.2), base change, the affine case as derivations, and the
+Lie algebras of `GL_n`, `D_S(M)`, kernels and products. §1, §6 and much of 3.11–3.14, 4.1–4.11 and §5 are open.
+
+**Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)
 

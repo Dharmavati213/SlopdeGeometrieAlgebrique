@@ -91,6 +91,8 @@ import SGA.SGA1.ExposeXI.GeneralLinearLocallyFreeFrames
 import SGA.SGA1.ExposeXI.GeneralLinearLocallyFreeAssociated
 import SGA.SGA1.ExposeXI.GeneralLinearLocallyFree
 import SGA.SGA1.ExposeXI.GeneralLinearLocallyFreeStacks
+import SGA.SGA1.ExposeXI.RootsOfUnityTorsorScheme
+import SGA.SGA1.ExposeXI.RootsOfUnityCharacters
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

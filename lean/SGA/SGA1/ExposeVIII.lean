@@ -21,6 +21,7 @@ import SGA.SGA1.ExposeVIII.LineBundleDescent
 import SGA.SGA1.ExposeVIII.FiniteSpreadingOut
 import SGA.SGA1.ExposeVIII.FiniteSubalgebraGluing
 import SGA.SGA1.ExposeVIII.QuasiFiniteOpenInFinite
+import SGA.SGA1.ExposeVIII.FinitePresentationModel
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

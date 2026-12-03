@@ -194,6 +194,7 @@ import SGA.SGA1.ExposeXII.RiemannAnalytic
 import SGA.SGA1.ExposeXII.ProperConverse
 import SGA.SGA1.ExposeXII.FiniteConverse
 import SGA.SGA1.ExposeXII.InjectiveConverse
+import SGA.SGA1.ExposeXII.RiemannExistenceMap
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
