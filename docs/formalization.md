@@ -1007,7 +1007,11 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   sheaves of sets (`restrictsBijectively_specialization`)
   (`notes/log/2026-12-03-axiom-xiii15-xiii241-sheaf-xiii114.md`).
 
-Open: case a) of 2.4 1), 5.7 for constructible groups, 1.8 and 1.14 in
+- 5.7 for constructible groups (`isTamelyRamifiedSheaf_torsor_iff_kummer_of_isConstructibleSheaf`, at finite
+  levels), and 2.4.3 case a) on strict localizations
+  (`notes/log/2026-12-03-axiom-xiii16-xiii57-constructible.md`).
+
+Open: case a) of 2.4 1) over `X`, 1.8 and 1.14 in
 dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
@@ -1807,6 +1811,10 @@ matches: `notes/topics/sga4-plan.md`.
 
 - Ind-objects (I 8 in large part), IV 9.6, VI 1.24–1.26, 2.14, 5.2, and V 3–6 in part, for abelian sheaves on small
   sites (`notes/log/2026-12-03-sga4-8-ind-objects-acyclic-sheaves.md`).
+
+- Cohomological descent, Vbis 2–3 in part, 4.1.8, 4.1.9, 4.3.5, 4.1.6, 4.3.2 in part (3.2.1 and 3.3.1 b) with
+  "universal descent"), and items of IV 11–13 and V
+  (`notes/log/2026-12-03-sga4-9-cohomological-descent.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

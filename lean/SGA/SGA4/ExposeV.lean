@@ -13,6 +13,7 @@ import SGA.SGA4.ExposeV.AcyclicSheaves
 import SGA.SGA4.ExposeV.FlasqueSheaves
 import SGA.SGA4.ExposeV.SpectralSequences
 import SGA.SGA4.ExposeV.ClosedSupports
+import SGA.SGA4.ExposeV.FunctorialSpectralSequences
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi
