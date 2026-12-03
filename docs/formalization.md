@@ -409,7 +409,11 @@ for isogenies that are not étale, the second part of IX.5.8, and III.7.1 in par
 (`notes/log/2026-12-03-sga1-next3-baer-sum-isogenies-quotient-pi1.md`). Also III.7.1 for sheaves of finite
 type, VIII.4.10, IX.5.7 (universe 0, proper connected `X`), XI.6.11 in part, XII.3.1 (vi)
 (`notes/log/2026-12-03-sga1-next4-locally-free-lifts-ix57-witt.md`). X.2.6, 2.9, 2.12, 3.10 and IX.5.7 in
-every universe; more of XI.6.11; XII.3.1 (v) (`notes/log/2026-12-03-sga1-next5-universes-witt-coverings-normal.md`). What is open in SGA 1 is listed in
+every universe; more of XI.6.11; XII.3.1 (v) (`notes/log/2026-12-03-sga1-next5-universes-witt-coverings-normal.md`). III.6.3 without a diagonal condition and
+with SGA's group on `X₀`, III.7.1 for flat `X`; II.2.5 and II.2.6 for every regular `𝒪_y` with `𝒪_x` a domain (both
+`…Statement`s of `ExposeII/Hironaka.lean`); XII.1.1, 1.2 for every `X`, separated or not, with XII.2.1 (ii)–(viii),
+3.1 (i)–(vi) and 3.2 (i), (ii); more of XI.6.11
+(`notes/log/2026-12-03-sga1-next6-obstructions-analytic-spaces-hironaka.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for

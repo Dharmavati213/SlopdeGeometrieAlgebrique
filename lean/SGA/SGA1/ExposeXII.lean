@@ -199,6 +199,8 @@ import SGA.SGA1.ExposeXII.LocalRingsGlobal
 import SGA.SGA1.ExposeXII.MonomorphismComparison
 import SGA.SGA1.ExposeXII.MorphismComparisonReduced
 import SGA.SGA1.ExposeXII.MorphismComparisonNormal
+import SGA.SGA1.ExposeXII.AnalyticUniversal
+import SGA.SGA1.ExposeXII.AnalyticUniversalComparison
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

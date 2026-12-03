@@ -700,6 +700,7 @@ import SGA.Foundations.Analytic.OsgoodWeierstrass
 import SGA.Foundations.Analytic.PolesEigenvalues
 import SGA.Foundations.Analytic.PolesFactor
 import SGA.Foundations.Analytic.PresentationSurjective
+import SGA.Foundations.Analytic.Representing
 import SGA.Foundations.Analytic.RungeBox
 import SGA.Foundations.Analytic.RungeLaurent
 import SGA.Foundations.Analytic.RungeLaurentProjector
@@ -765,6 +766,8 @@ import SGA.Foundations.CommAlg.GenericLine
 import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.GradedTorsorFree
 import SGA.Foundations.CommAlg.GroupAlgebra
+import SGA.Foundations.CommAlg.HironakaCompletion
+import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.InvariantIntegral
 import SGA.Foundations.CommAlg.KrullAkizuki

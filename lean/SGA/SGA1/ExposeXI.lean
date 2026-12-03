@@ -106,6 +106,7 @@ import SGA.SGA1.ExposeXI.ArtinSchreierWitt
 import SGA.SGA1.ExposeXI.ConstantGroupTorsors
 import SGA.SGA1.ExposeXI.ArtinSchreierWittCoverings
 import SGA.SGA1.ExposeXI.AlphaTorsors
+import SGA.SGA1.ExposeXI.WittTorsors
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

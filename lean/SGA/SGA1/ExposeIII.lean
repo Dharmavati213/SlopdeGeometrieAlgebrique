@@ -84,6 +84,9 @@ import SGA.SGA1.ExposeIII.ObstructionGroupReduction
 import SGA.SGA1.ExposeIII.ObstructionGroupTensor
 import SGA.SGA1.ExposeIII.FlatModuleLifting
 import SGA.SGA1.ExposeIII.LocallyFreeLifting
+import SGA.SGA1.ExposeIII.GerbeClass
+import SGA.SGA1.ExposeIII.LiftObstructionGeneral
+import SGA.SGA1.ExposeIII.LocallyFreeLiftingFlat
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 
