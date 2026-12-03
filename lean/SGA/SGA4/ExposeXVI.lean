@@ -10,6 +10,7 @@ import SGA.SGA4.ExposeXVI.FieldExtensionSections
 import SGA.SGA4.ExposeXVI.FibrewiseDenseOpen
 import SGA.SGA4.ExposeXVI.FibrewiseDenseClopen
 import SGA.SGA4.ExposeXVI.ProperLocallyAcyclicGroups
+import SGA.SGA4.ExposeXVI.ProperSmoothGroups
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications

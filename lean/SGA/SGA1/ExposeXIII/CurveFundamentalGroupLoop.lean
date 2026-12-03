@@ -24,7 +24,7 @@ A loop around the centre of a chart `φ : W ≃ₜ D(0, r)` is
 `FundamentalGroup.IsLoopAround (Complex.chartCoord φ ∘ ι) 0`, with cx-top's `Complex.chartCoord`
 (`SGA.Foundations.Topology.SurfaceFilling`: the chart extended by `0` outside `W`).
 
-* `InertiaLoopComparisonStatement` (statement only; registry row C32): for `X` an integral normal
+* `InertiaLoopComparisonStatement` (proved later: `inertiaLoopComparisonStatement`): for `X` an integral normal
   scheme locally of finite type over `ℂ`, a point `a ∈ X(ℂ)` whose local ring is a discrete
   valuation ring, an open `U` of `X` which is principal in an affine neighbourhood of `a`, and a
   chart `W ≅ D(0, r)` of `X(ℂ)` at `a` with `W ∩ U(ℂ) = W ∖ {a}`, the image under
@@ -47,8 +47,8 @@ namespace SGA.SGA1.ExposeXIII
 
 open ExposeXII
 
-/-- **XIII.2.12 over `ℂ`, inertia versus loops** (statement only; registry row C32, owner
-`xiii212`). Let `X` be an integral normal scheme locally of finite type over `ℂ`, `U` a connected
+/-- **XIII.2.12 over `ℂ`, inertia versus loops** (proved later:
+`inertiaLoopComparisonStatement`). Let `X` be an integral normal scheme locally of finite type over `ℂ`, `U` a connected
 open of `X`, and `a ∈ X(ℂ)` a point whose local ring is a discrete valuation ring (so `X` is a
 curve). Let `V` be an affine open of `X` containing `a` with `U ∩ V = D(h)` for some
 `h ∈ Γ(X, V)`, and `φ : W ≃ₜ D(0, r)` a chart of `X(ℂ)` at `a` (`W` open, contained in `V(ℂ)`,

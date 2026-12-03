@@ -477,6 +477,7 @@ import SGA.Foundations.Henselization
 import SGA.Foundations.HenselizationNoetherian
 import SGA.Foundations.Limits.BaseChange
 import SGA.Foundations.Limits.EtaleNoetherianModel
+import SGA.Foundations.Limits.EtaleOverPolynomialModel
 import SGA.Foundations.Limits.EtaleSections
 import SGA.Foundations.Limits.EtaleSectionsAlong
 import SGA.Foundations.Limits.EtaleSectionsGluing
@@ -553,8 +554,10 @@ import SGA.Foundations.QuasiCoherent.Tilde
 import SGA.Foundations.Ramification.BaseLocalization
 import SGA.Foundations.Ramification.Henselian
 import SGA.Foundations.Ramification.Inertia
+import SGA.Foundations.Ramification.InertiaAfterRoot
 import SGA.Foundations.Ramification.IntegralClosure
 import SGA.Foundations.Ramification.Pi
+import SGA.Foundations.Ramification.RootKillsInertia
 import SGA.Foundations.Ramification.Tame
 import SGA.Foundations.Ramification.TameInertia
 import SGA.Foundations.Ramification.Transport
@@ -783,6 +786,7 @@ import SGA.Foundations.Cohomology.ExtLocallyFree
 import SGA.Foundations.Cohomology.ExtOrthogonal
 import SGA.Foundations.Cohomology.ExtTensorPushforward
 import SGA.Foundations.Cohomology.FormalAlgebraization
+import SGA.Foundations.Cohomology.GenusStacks
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.LeftExactHomologyEdge
 import SGA.Foundations.Cohomology.LocalCohomologySheaf
@@ -815,6 +819,8 @@ import SGA.Foundations.CommAlg.FlatResidueExtensionTranscendental
 import SGA.Foundations.CommAlg.FlatSurjectiveBaseChange
 import SGA.Foundations.CommAlg.FormalGroupAlgebra
 import SGA.Foundations.CommAlg.FullFlatModule
+import SGA.Foundations.CommAlg.GaloisDualBasis
+import SGA.Foundations.CommAlg.GaloisDualBasisTensor
 import SGA.Foundations.CommAlg.GenericLine
 import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.GradedTorsorFree
@@ -838,6 +844,7 @@ import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.RegularQuotient
 import SGA.Foundations.CommAlg.RootsOfUnityStrictlyHenselian
+import SGA.Foundations.CommAlg.SplitAlongHypersurface
 import SGA.Foundations.CommAlg.SplitCompletionEtale
 import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.CommAlg.TateModuleSplitting

@@ -1061,8 +1061,15 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   images; 4.5.2 for constant groups
   (`notes/log/2026-12-03-axiom-xiii25-stacks-proper-sheaf-from-base.md`).
 
-Open: 4.4–4.8 (each of 4.4–4.6 in part, 4.7 and 4.8 in part), 2.10 for tame `π₁`, 2.11, 2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
-non-abelian XV 2.1.
+- SGA 4 XV 2.1 for sets and groups (`localAsphericitySmoothStatement`, `LocalAsphericitySmooth*`); 4.4 second part and 4.5 for
+  proper smooth `f` over a connected locally noetherian base (`properSmoothHomotopyExactSequence`)
+  (`notes/log/2026-12-03-sga4-18-smooth-locally-aspherical.md`).
+- 2.12 in characteristic 0, every genus and number of points, in universe 0 (`tameCurveFundamentalGroup_charZero`,
+  `tameCurvePrimeToPConclusion_charZero`), with `inertiaLoopComparisonStatement`; the last step of 2.11 in part
+  (`notes/log/2026-12-03-axiom-xiii26-tame-curve-characteristic-zero.md`).
+
+Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7, 4.8, 2.10 for tame `π₁`, 2.11, 2.12 in
+characteristic `p`, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1952,6 +1959,10 @@ matches: `notes/topics/sga4-plan.md`.
 - VI 6.2–6.5, 6.7 (with `E'` cofiltered in 2)), 6.9, 7.4.1, 7.4.2, 7.4.4; IV 9.2.6, 9.2.7, 10.4, 10.7 in part; XV 3.2 (with
   "étale in codimension one" as a hypothesis) and a form of 3.3; XVI 2.3 for `q = 0, 1`, and 2.1 if `R^q f_* F` is
   constructible (`notes/log/2026-12-03-sga4-17-total-sites-splitting-hypersurface.md`).
+
+- XV 2.1 for sets and groups, with SGA's set of primes and after every change of base
+  (`isUniversallyLocallyOneAspherical_of_smooth`; the core is in SGA 1 XIII); XV 2.5, 2.6 for strictly henselian `A`; XVI 2.2
+  for groups and `q = 1` (`notes/log/2026-12-03-sga4-18-smooth-locally-aspherical.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

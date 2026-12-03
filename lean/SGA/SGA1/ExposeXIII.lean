@@ -334,6 +334,34 @@ import SGA.SGA1.ExposeXIII.TameDirectImageFromBaseConstructible
 import SGA.SGA1.ExposeXIII.SheafFromBase
 import SGA.SGA1.ExposeXIII.SheafFromBaseGeneral
 import SGA.SGA1.ExposeXIII.BigStackProperReduction
+import SGA.SGA1.ExposeXIII.CurveFundamentalGroupLoopAlgebraChart
+import SGA.SGA1.ExposeXIII.CurveFundamentalGroupLoopGaloisGroup
+import SGA.SGA1.ExposeXIII.CurveFundamentalGroupLoopInertiaSide
+import SGA.SGA1.ExposeXIII.CurveFundamentalGroupLoopTopologySide
+import SGA.SGA1.ExposeXIII.CurveFundamentalGroupLoopComparison
+import SGA.SGA1.ExposeXIII.CurveLoopNeighbourhood
+import SGA.SGA1.ExposeXIII.CurveSurfaceGroupReorder
+import SGA.SGA1.ExposeXIII.CurveTameComplex
+import SGA.SGA1.ExposeXIII.CurveInertiaPrimes
+import SGA.SGA1.ExposeXIII.CurveInertiaBaseChange
+import SGA.SGA1.ExposeXIII.CurveTameBaseField
+import SGA.SGA1.ExposeXIII.CurveTameCharZero
+import SGA.SGA1.ExposeXIII.InertiaKummerSurjective
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothCore
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothDescent
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothSplit
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothNbhd
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothInduction
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothPoints
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothUnion
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothStrict
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothSection
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmoothTensor
+import SGA.SGA1.ExposeXIII.LocalAsphericitySmooth
+import SGA.SGA1.ExposeXIII.ZeroAcyclicFlat
+import SGA.SGA1.ExposeXIII.TorsorFromBase
+import SGA.SGA1.ExposeXIII.DirectImageR1FiniteFibres
+import SGA.SGA1.ExposeXIII.ProperSmoothHomotopySequence
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
