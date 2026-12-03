@@ -32,6 +32,8 @@ import SGA.SGA3.ExposeVIA
 import SGA.SGA3.ExposeVIB
 import SGA.SGA3.ExposeVIIA
 import SGA.SGA3.ExposeVIII
+import SGA.SGA3.ExposeIX
+import SGA.SGA3.ExposeX
 import SGA.SGA3.ExposeXI
 import SGA.SGA3.ExposeXIII
 import SGA.SGA3.ExposeXXI

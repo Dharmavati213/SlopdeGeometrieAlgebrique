@@ -358,6 +358,8 @@ import SGA.Foundations.Formal.TowerLimit
 import SGA.Foundations.Gluing.OpensGlueData
 import SGA.Foundations.GroupScheme.AffineGroupCohomology
 import SGA.Foundations.GroupScheme.AffineGroupModule
+import SGA.Foundations.GroupScheme.AlgebraPoints
+import SGA.Foundations.GroupScheme.BaseChangeTransitivity
 import SGA.Foundations.GroupScheme.Basic
 import SGA.Foundations.GroupScheme.ClosedCondition
 import SGA.Foundations.GroupScheme.CochainDeltaFunctor
@@ -384,9 +386,13 @@ import SGA.Foundations.GroupScheme.GroupFunctorModule
 import SGA.Foundations.GroupScheme.GroupFunctorModuleAbelian
 import SGA.Foundations.GroupScheme.HomomorphismsOverField
 import SGA.Foundations.GroupScheme.ImageOverField
+import SGA.Foundations.GroupScheme.IntegralLifting
+import SGA.Foundations.GroupScheme.IntegralLiftingHopf
 import SGA.Foundations.GroupScheme.InvariantDerivation
+import SGA.Foundations.GroupScheme.InvariantIntegralCohomology
 import SGA.Foundations.GroupScheme.KernelLocal
 import SGA.Foundations.GroupScheme.KernelOverField
+import SGA.Foundations.GroupScheme.KernelScheme
 import SGA.Foundations.GroupScheme.LieAffine
 import SGA.Foundations.GroupScheme.LieAffineScheme
 import SGA.Foundations.GroupScheme.LieBaseChange
@@ -747,6 +753,7 @@ import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.GradedTorsorFree
 import SGA.Foundations.CommAlg.GroupAlgebra
 import SGA.Foundations.CommAlg.HironakaLemma
+import SGA.Foundations.CommAlg.InvariantIntegral
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
 import SGA.Foundations.CommAlg.LineChart

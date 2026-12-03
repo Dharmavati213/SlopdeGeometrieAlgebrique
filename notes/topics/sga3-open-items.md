@@ -8,7 +8,7 @@ One table per exposé. "Proved" means: a Lean file builds and uses only the thre
 docstring says how the Lean statement differs from SGA's. Sizes are rough: S < 300 lines, M < 1000,
 L < 4000, XL more. Reasons and architecture: `sga3-plan.md`.
 
-Exposés not listed here have no Lean file yet (III, VII_B, IX, X, XII, XIV–XX, XXII–XXVI).
+Exposés not listed here have no Lean file yet (III, VII_B, XII, XIV–XX, XXII–XXVI).
 
 ## I (structures, cohomology of groups)
 
@@ -119,6 +119,41 @@ Exposés not listed here have no Lean file yet (III, VII_B, IX, X, XII, XIV–XX
 | 6.8, 6.8.1 | quasi-free modules: projective ⇒ quasi-free, base change, 6.8.1 | 6.4 for quasi-free, S–M |
 | §7 | open | needs VI_A 3.2 |
 
+## IX (groups of multiplicative type)
+
+| Item | State | Open part, size |
+|---|---|---|
+| 1.1–1.5 | proved (1.5 b): fpqc descent for "multiplicative type" and "torus", étale descent for the isotrivial notions) | a torus has type `ℤʳ` with `r` the dimension of the fibre, S |
+| 2.1 | proved, a)–e) | |
+| 2.2 | proved, for any group of multiplicative type ("finite": of finite type) | |
+| 2.3, 2.4 | open | M: the action of `D(M)` as a grading, then 5.1; general base by descent |
+| 2.5 | for `H` of multiplicative type and of finite type: closed immersion | `H` affine, M; `H / G`, M |
+| 2.6 | open | needs VIII 7.12 |
+| 2.7 | (i) the kernel; (ii) for the kernel | the image and the cokernel, M (see the remark on disjoint unions below) |
+| 2.8 | open | after 2.7, M |
+| 2.9 | proved (only `H` of finite type) | |
+| 2.10, 2.11 | open | S–M after 2.7; 2.11 uses 8.1 |
+| 3.1 | proved over an affine base, for comodules | |
+| 3.2–3.6 | proved (`S` affine, as in SGA) | |
+| 3.2 bis–3.6 bis | open | M; III 4.37 or X 2.1, 4.5 |
+| 3.8, 3.9 | open | S–M, with the same averaging (`IntegralLifting`) |
+| 4–7 | open | L |
+| 8.0 | independence in mathlib | the criterion, S |
+| 8.1 | closed subgroups | `G / H`, S after VIII 3.1 |
+| 8.2 | open | M |
+
+## X (classification)
+
+| Item | State | Open part, size |
+|---|---|---|
+| 1.1, 1.2 | open | M: `GroupDescent.exists_grp` gives existence; the anti-equivalence has to be assembled |
+| 1.4 | proved; over a separably closed field without "finite type" | the category statement with Galois modules, after 1.2 |
+| 2.0 | in Stacks | |
+| 2.1 | fully faithful, for every universal homeomorphism | the equivalence for quasi-isotrivial groups, M |
+| 2.2 | trivial and locally trivial groups | isotrivial, quasi-isotrivial, S after 2.1 |
+| 2.3–2.5 | open | M |
+| 3–9 | open | L–XL |
+
 ## XI
 
 | Item | State | Open part, size |
@@ -149,6 +184,14 @@ Exposés not listed here have no Lean file yet (III, VII_B, IX, X, XII, XIV–XX
 | §§2–7 | open | L–XL |
 
 ## Remarks on the sources
+
+- IX 3.1–3.6 need neither the cohomology of groups nor Exposé III. A group of multiplicative type over an affine base has an
+  invariant integral (it is unique, so it descends), and points which are trivial modulo a square-zero ideal can be averaged
+  with it, for every group scheme `G`. See `Foundations/GroupScheme/IntegralLifting.lean`.
+- X 1.4: a group of multiplicative type over a separably closed field is diagonalizable, because `K ⊗ K` is connected for every
+  extension `K`. No finite type is needed, and no radicial step (IX 5.4).
+- What blocks IX 2.7 and 2.8 in general: the types vary, so one needs a group scheme over a disjoint union from groups over the
+  parts. Over a base with constant types `GroupDescent.exists_grp` is enough.
 
 - VI_B 1.3.1.1 (a group with a nonempty open subset of finite type is locally of finite type): the proof in the
   text says that `G` is a Jacobson scheme, and translates closed points to each other. This is not known before

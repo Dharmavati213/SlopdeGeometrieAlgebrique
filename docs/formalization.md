@@ -1670,7 +1670,7 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 
 ## SGA 3 — Group schemes (first exposés)
 
-Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIIA,VIII,XI,XIII,XXI}`, on the conventions of the SGA 3 section of
+Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIIA,VIII,IX,X,XI,XIII,XXI}`, on the conventions of the SGA 3 section of
 `lean/SGA/SGA1/CONVENTIONS.md`: mathlib's `GrpObj` in `Over S`, group functors
 `(Over S)ᵒᵖ ⥤ GrpCat`, fppf quotients by a universal property (`IsFppfCoequalizer`). The shared layer
 is `SGA.Foundations.GroupScheme` (the four spellings of a group scheme, group functors and their
@@ -1701,7 +1701,11 @@ Also (`notes/log/2026-12-03-sga3-4-groups-over-a-base-quotients-p-lie.md`): much
 finite subgroups, homomorphisms over a field), the `p`-structure on `Lie(G)` (VII_A §5, affine `G`), parts of
 VIII §§5–6 and XI.
 
-**Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, quotients `G/H` as schemes, reductive groups.
+Groups of multiplicative type (`notes/log/2026-12-03-sga3-5-multiplicative-type.md`): IX §1, 2.1, 2.2, 2.9, 3.1–3.6,
+8.1 (closed subgroups), kernels in 2.7; X 1.4, parts of 2.1 and 2.2; descent of affine group schemes
+(`GroupDescent.exists_grp`). The dictionary with Galois modules (X 1.1–1.2) is open.
+
+**Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)
 
