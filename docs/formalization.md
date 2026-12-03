@@ -954,7 +954,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`isCohomologicallyProperLEZero_of_isLocallyInverseImageFromBase`).
 - 5.5, uniqueness (`existsUnique_iso_kummer`); 5.7, part of its first claim, at finite levels.
 
-Open: 5.5 (existence) over non-normal bases, 2.3 a), 2.4 1) case b), the non-abelian XV 2.1.
+- 5.5, existence, over every base whose maximal points have characteristic 0, normal or not
+  (`relativeAbhyankarOver_of_charZero_maximalPoints`, `ExposeXIII/RelativeAbhyankarGenericCharZero.lean`);
+  over every base under a hypothesis that is not SGA's (`relativeAbhyankar_of_modelsEventuallyTame`).
+
+Open: 5.5 (existence) over non-normal bases with a maximal point of characteristic `p`, 2.3 a), 2.4 1)
+case b), the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 

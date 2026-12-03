@@ -145,6 +145,19 @@ import SGA.SGA1.ExposeXIII.KummerConnectedFibres
 import SGA.SGA1.ExposeXIII.KummerConnectedCoverings
 import SGA.SGA1.ExposeXIII.TameBaseChangeFromBase
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarUnique
+import SGA.SGA1.ExposeXIII.SectionsThroughPoints
+import SGA.SGA1.ExposeXIII.SectionsClosedCover
+import SGA.SGA1.ExposeXIII.SectionsGalois
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarGluing
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarBranch
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarCharZeroPoint
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarModel
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarModelDescent
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarCoordinateChart
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarModelExists
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarBranchModel
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarAnyBase
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarGenericCharZero
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

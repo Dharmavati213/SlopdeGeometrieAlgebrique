@@ -240,6 +240,7 @@ import SGA.Foundations.Etale.ConstantScheme
 import SGA.Foundations.Etale.ConstructibleLimits
 import SGA.Foundations.Etale.ConstructibleModules
 import SGA.Foundations.Etale.ConstructibleSeparablyClosed
+import SGA.Foundations.Etale.CoordinatesNeighbourhood
 import SGA.Foundations.Etale.EtaleModules
 import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FiniteEtaleLimit
@@ -680,9 +681,11 @@ import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
+import SGA.Foundations.CommAlg.NormalFiniteType
 import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.StandardEtaleHensel
+import SGA.Foundations.CommAlg.TensorFiniteLocal
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
 import SGA.Foundations.Formal.AmpleLift
@@ -718,6 +721,7 @@ import SGA.Foundations.Limits.FibrePropertiesConnected
 import SGA.Foundations.Limits.FibrePropertiesConstructible
 import SGA.Foundations.Limits.FibrePropertiesDescent
 import SGA.Foundations.Limits.FibrePropertiesLimit
+import SGA.Foundations.Limits.PolynomialApproximation
 import SGA.Foundations.Limits.PropertiesLimit
 import SGA.Foundations.Limits.PropertiesLimitClosedImmersion
 import SGA.Foundations.Limits.PropertiesLimitEtale
