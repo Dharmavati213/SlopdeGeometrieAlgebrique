@@ -26,6 +26,8 @@ import SGA.SGA3.ExposeX.FiniteStrictlyHenselian
 import SGA.SGA3.ExposeX.StrictlyHenselian
 import SGA.SGA3.ExposeX.QuasiIsotrivial
 import SGA.SGA3.ExposeX.FiniteTypeLifting
+import SGA.SGA3.ExposeX.FlatLifting
+import SGA.SGA3.ExposeX.FlatLiftingApplications
 
 /-!
 # SGA 3, Exposé X: groups of multiplicative type, continued

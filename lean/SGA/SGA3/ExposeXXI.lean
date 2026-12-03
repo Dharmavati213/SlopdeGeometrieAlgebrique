@@ -17,6 +17,8 @@ import SGA.SGA3.ExposeXXI.Morphisms
 import SGA.SGA3.ExposeXXI.Decomposition
 import SGA.SGA3.ExposeXXI.CartanMatrices
 import SGA.SGA3.ExposeXXI.InducedData
+import SGA.SGA3.ExposeXXI.Radical
+import SGA.SGA3.ExposeXXI.Products
 
 /-!
 # SGA 3, Exposé XXI: root data

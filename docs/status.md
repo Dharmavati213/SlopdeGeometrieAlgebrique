@@ -22,7 +22,9 @@ Other English translations of SGA, not part of this project:
 ## SGA 1 — *Revêtements étales et groupe fondamental*
 
 Source: SMF recomposition, [arXiv:math/0206203v2](https://arxiv.org/abs/math/0206203).
-There is no Exposé VII. In the Lean column, "proved" means that every numbered statement is
+There is no Exposé VII. A reading of December 3, 2026 found numbered statements of I–XII that are weaker in Lean
+than in SGA, or missing: see the table at the start of the SGA 1 part of
+[`formalization.md`](formalization.md). In the Lean column, "proved" means that every other numbered statement is
 proved, apart from the restrictions in [`formalization.md`](formalization.md) and the
 out-of-scope items in [`lean/SGA/Foundations/README.md`](../lean/SGA/Foundations/README.md).
 

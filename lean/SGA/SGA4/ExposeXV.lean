@@ -11,6 +11,7 @@ import SGA.SGA4.ExposeXV.LocalAsphericity
 import SGA.SGA4.ExposeXV.AsphericalMorphisms
 import SGA.SGA4.ExposeXV.AffineSpace
 import SGA.SGA4.ExposeXV.AsphericalComposition
+import SGA.SGA4.ExposeXV.HenselizedPolynomials
 
 /-!
 # SGA 4, Exposé XV: acyclic morphisms

@@ -61,6 +61,12 @@ import SGA.SGA2.ExposeXII.ConeShortExact
 import SGA.SGA2.ExposeXII.RelativeExistence
 import SGA.SGA2.ExposeXII.RegularOnFibres
 import SGA.SGA2.ExposeXII.RelativeEffectiveLefschetz
+import SGA.SGA2.ExposeXII.FormalLayerSequence
+import SGA.SGA2.ExposeXII.FormalSections
+import SGA.SGA2.ExposeXII.LayerVanishingRelative
+import SGA.SGA2.ExposeXII.BaseRestriction
+import SGA.SGA2.ExposeXII.RelativeVanishingNoetherian
+import SGA.SGA2.ExposeXII.UniversalCoherence
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

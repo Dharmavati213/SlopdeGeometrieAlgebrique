@@ -16,6 +16,7 @@ import SGA.SGA3.ExposeVIB.Supplements
 import SGA.SGA3.ExposeVIB.FibreDimension
 import SGA.SGA3.ExposeVIB.Separation
 import SGA.SGA3.ExposeVIB.GeneratedSubgroups
+import SGA.SGA3.ExposeVIB.GeneratedSubgroupsNormalizers
 
 /-!
 # SGA 3, Exposé VIB: group schemes over a base

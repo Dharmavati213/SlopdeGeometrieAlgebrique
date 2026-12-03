@@ -21,6 +21,8 @@ import SGA.SGA2.ExposeXIV.EtaleDepthLowestDegree
 import SGA.SGA2.ExposeXIV.GeometricDepth
 import SGA.SGA2.ExposeXIV.GeometricDepthFlat
 import SGA.SGA2.ExposeXIV.ResidueFieldExtension
+import SGA.SGA2.ExposeXIV.EtaleDepthOfScheme
+import SGA.SGA2.ExposeXIV.EtaleDepthExtension
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology

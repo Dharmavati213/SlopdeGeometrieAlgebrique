@@ -32,6 +32,8 @@ import SGA.SGA3.ExposeIX.AlgebraizationIsotrivial
 import SGA.SGA3.ExposeIX.KernelFactorization
 import SGA.SGA3.ExposeIX.CentralFibres
 import SGA.SGA3.ExposeIX.SmoothLifting
+import SGA.SGA3.ExposeIX.FreeQuotientsFiniteness
+import SGA.SGA3.ExposeIX.SchematicDensity
 
 /-!
 # SGA 3, Exposé IX: groups of multiplicative type

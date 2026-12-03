@@ -157,6 +157,21 @@ import SGA.SGA1.ExposeXI.UnionSimplyConnected
 import SGA.SGA1.ExposeXI.ConicAndLine
 import SGA.SGA1.ExposeXI.ProjectiveLinePowerMap
 import SGA.SGA1.ExposeXI.ZariskiExampleProjectiveLine
+import SGA.SGA1.ExposeXI.AbelianVarietyRigidity
+import SGA.SGA1.ExposeXI.BundleOver
+import SGA.SGA1.ExposeXI.PrimitiveBundle
+import SGA.SGA1.ExposeXI.AbelianVarietyExtensionGeneral
+import SGA.SGA1.ExposeXI.BundleRepresentability
+import SGA.SGA1.ExposeXI.AbelianVarietyPrimitive
+import SGA.SGA1.ExposeXI.TorsorPoints
+import SGA.SGA1.ExposeXI.MultiplicativeLineBundle
+import SGA.SGA1.ExposeXI.CartierDualTorsors
+import SGA.SGA1.ExposeXI.CartierDualPicard
+import SGA.SGA1.ExposeXI.CartierDualSurjective
+import SGA.SGA1.ExposeXI.CartierDualSplitting
+import SGA.SGA1.ExposeXI.FiniteSchemeLineBundle
+import SGA.SGA1.ExposeXI.CartierDualFormula
+import SGA.SGA1.ExposeXI.CartierDualPairing
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

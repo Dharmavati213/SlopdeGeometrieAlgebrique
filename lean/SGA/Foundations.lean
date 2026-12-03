@@ -830,8 +830,10 @@ import SGA.Foundations.CommAlg.GradedTorsorFree
 import SGA.Foundations.CommAlg.GrauertRemmertCriterion
 import SGA.Foundations.CommAlg.GroupAlgebra
 import SGA.Foundations.CommAlg.GroupAlgebraTorsion
+import SGA.Foundations.CommAlg.GroupLikeLifting
 import SGA.Foundations.CommAlg.HenselianFiberAlgebra
 import SGA.Foundations.CommAlg.HenselianGroupLike
+import SGA.Foundations.CommAlg.HenselianIntegral
 import SGA.Foundations.CommAlg.HironakaCompletion
 import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
@@ -851,12 +853,16 @@ import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.RegularQuotient
 import SGA.Foundations.CommAlg.RootsOfUnityStrictlyHenselian
+import SGA.Foundations.CommAlg.SeparatingFamily
+import SGA.Foundations.CommAlg.SeparatingFamilyFlat
+import SGA.Foundations.CommAlg.SeparatingFamilyTorsion
 import SGA.Foundations.CommAlg.SplitAlongHypersurface
 import SGA.Foundations.CommAlg.SplitCompletionEtale
 import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.CommAlg.TateModuleSplitting
 import SGA.Foundations.CommAlg.TensorFiniteLocal
 import SGA.Foundations.CommAlg.TraceDualCodimOne
+import SGA.Foundations.CommAlg.TwistedCoalgebra
 import SGA.Foundations.CommAlg.WeaklyEtaleDiscreteValuationRing
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
@@ -982,6 +988,8 @@ import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
 import SGA.Foundations.Projective.PowerMap
 import SGA.Foundations.RootSystem.BaseChange
+import SGA.Foundations.SchematicDensity
+import SGA.Foundations.SchematicDensityBaseChange
 import SGA.Foundations.Semistable.Components
 import SGA.Foundations.Semistable.CurveStatements
 import SGA.Foundations.Semistable.IntegerMatrix

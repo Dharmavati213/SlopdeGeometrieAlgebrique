@@ -23,6 +23,11 @@ import SGA.SGA4.ExposeXVI.MilnorFibresAllPoints
 import SGA.SGA4.ExposeXVI.SmoothBaseChangeGroups
 import SGA.SGA4.ExposeXVI.SmoothBaseChangeNear
 import SGA.SGA4.ExposeXVI.FieldExtensionAspherical
+import SGA.SGA4.ExposeXVI.CoveringsDenseOpen
+import SGA.SGA4.ExposeXVI.RelativePurity
+import SGA.SGA4.ExposeXVI.RelativePuritySections
+import SGA.SGA4.ExposeXVI.RelativePurityTorsors
+import SGA.SGA4.ExposeXVI.SmoothBaseChangeSheaf
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications

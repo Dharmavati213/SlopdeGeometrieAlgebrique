@@ -37,6 +37,26 @@ stated, not proved; out of scope, with what is proved (what is missing is in the
 README); not formalized or not stated. What is missing for the in-scope open `…Statement`s is in
 [Open statements](#open-statements).
 
+#### What is weaker than SGA in I–XII
+
+The text of Exposés I–XII was compared with the Lean statements on December 3, 2026
+(`notes/log/2026-12-03-sga1-next18-ramified-coverings-last-reading.md`). These numbered statements are weaker in Lean than in
+SGA, or missing. The sentences "every numbered statement is proved" below are to be read with this table. Rows for each, and
+for text without a number, are in `notes/topics/sga1-open-items.md`.
+
+| Exposé | Numbers |
+| --- | --- |
+| I | 8.2, 10.1 |
+| II | 4.9, 4.11, 4.17 (iii bis), 5.6 |
+| III | 1.4–1.7, 5.2, 5.3, 5.4, 5.8, 6.1 |
+| IV, VI | none |
+| V | 5.10, 5.11, first sentence of 6.12 |
+| VIII | 1.12, 5.1, 5.8 (very ample), 6.5 (quasi-affine), 7.10 |
+| IX | 1.1, 1.2, 1.9, 5.8 (the jacobian), 6.2, 6.4, 6.12 |
+| X | 2.3 and 2.4 (the specialization map itself), 2.5, 2.8, 2.14, 3.8, 3.9 |
+| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6–4.8, 5 (functoriality), 6.1–6.3, 6.5, 6.6 and 6.10 (the examples), 6.11 (the dual) |
+| XII | 2.4 (irreducible), 3.3 (two examples), 5.0 (the definition), 5.1 (`X^an`, `X` not separated), 5.6 (quoted) |
+
 #### I — Étale morphisms
 
 Every numbered statement is proved, with these qualifications:
@@ -522,7 +542,10 @@ fundamental group of Exposé V agrees with the Stacks library's, naturally in th
   (`isSimplyConnected_of_isUnirational_of_trdeg_eq_one`), and `#π₁` divides the separable degree
   of a unirational parametrization (`natCard_etaleFundamentalGroup_dvd_finSepDegree`).
 
-After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itself is `h1GaEquivExtensions`.
+After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itself is `h1GaEquivExtensions`. XI.2 for every
+commutative `G` locally of finite type (`injective_groupExtToH1`, `range_groupExtToH1`; as groups for affine `G`,
+`groupExtMulEquiv`); XI.6.11, `H¹(S, G) ≅ Hom(D(G), Pic_S)` (`h1EquivPicHomCartier`)
+(`notes/log/2026-12-03-sga1-next17-extensions-cartier-dual-picard.md`).
 
 #### XII — Algebraic geometry and analytic geometry
 
@@ -1068,9 +1091,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   `tameCurvePrimeToPStatement_zero`); 2.11 for a section of a smooth relative curve in mixed characteristic; 2.10 for tame
   `π₁` and for `π₁^L` in part; 2.7 1), 2.8 in part
   (`notes/log/2026-12-03-axiom-xiii27-tame-curve-all-characteristics.md`).
+- 4.7.4 and 4.8 for flat `f`; the tame specialization map of 2.10; 2.8 for sheaves of sets; 2.9 and a corrected 2.11 in
+  part (2.11 is false as printed where branches of the divisor cross; by hand)
+  (`notes/log/2026-12-03-axiom-xiii28-xiii474-coinvariants.md`).
 
-Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7, 4.8, 2.11 for a
-normal crossings divisor, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
+Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
+the corrected 2.11, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1718,8 +1744,7 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; over a base `S`: 3.2, 3.3, the
-end of 4.9 b), 4.10, and bases that are not affine; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
+**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; over a base `S`: 4.10, and bases that are not affine; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
 XII.3.6, which is `picardLefschetz_zeroScheme` (`ExposeXII/SectionDepth.lean`).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
@@ -1768,7 +1793,10 @@ affine base, for `f` proper with an ample module: XII.1.5, 1.6, 2.1–2.5, and t
 `Lef`; XII.1.3 (i) ⇔ (iii) for every projective `X` over a field; XIV.3.4
 (`notes/log/2026-12-03-sga2-next6-lefschetz-over-a-base.md`). Over the same bases: XII.3.1 (with `t`
 regular on `F̂` and `F₀` flat), 3.4, 4.8 in the parafactorial case, 4.9 a), and 4.9 b) under a vanishing condition
-(`notes/log/2026-12-03-sga2-next7-existence-over-a-base.md`).
+(`notes/log/2026-12-03-sga2-next7-existence-over-a-base.md`). XII.3.2 (i), (ii), 3.3, the end of 4.9 b) over an affine base;
+1.5 and 1.6 over any noetherian base if all fibres have the depth; 5.8 (i); XIV.1.2, and 1.6 c) in part. On paper, 4.9 b)
+fails over `ℙ¹` and 5.7 without flatness
+(`notes/log/2026-12-03-sga2-next8-formal-sections-noetherian-base.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1850,6 +1878,10 @@ Borel's fixed point theorem in the projective space of a representation; XII wit
 Also (`notes/log/2026-12-03-sga3-16-connected-groups.md`): Borel subgroups and the structure of connected nilpotent and
 solvable matrix groups over an algebraically closed field (`Foundations/LinearGroup`); for smooth affine group schemes, XII
 1.0, 4.3 second form, 4.5, 4.6, 4.4 and 4.7 c) in part, IX 5.6 a) and XIV 1.1 in part.
+
+Also (`notes/log/2026-12-03-sga3-17-*.md`): IX 4.1–4.7 in large part (schematic density); X 2.3, 2.4 (i), IX 3.6 bis (b) in
+part; VIII 5.7, 5.8, IX 2.3 b) for groups of multiplicative type; VI_B 7.3 (7.3 (i) a), b) fail over some non-reduced bases,
+on paper); XXI 6.3, 6.4 in part.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -1971,6 +2003,9 @@ matches: `notes/topics/sga4-plan.md`.
 
 - XVI 1.6 for groups as in SGA (`bijective_H1_of_isSepClosed`); XVI 1.1, 1.2, 1.4 a), 1.5 and XV 1.9, 1.16, 2.2 for groups in
   part (`notes/log/2026-12-03-sga4-19-smooth-base-change-groups.md`).
+
+- XVI 1.2 for groups with the sheaf `R¹f_* F` (`isInverseImage_baseChangeR1_of_smooth`); XVI 1.1, 1.4 a); XV 2.3, 2.4;
+  XVI 3.2.1, 3.2.2, 3.3, 3.4 in part (`notes/log/2026-12-03-sga4-20-relative-purity.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
