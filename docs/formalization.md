@@ -1064,9 +1064,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 2.12 in characteristic 0, every genus and number of points, in universe 0 (`tameCurveFundamentalGroup_charZero`,
   `tameCurvePrimeToPConclusion_charZero`), with `inertiaLoopComparisonStatement`; the last step of 2.11 in part
   (`notes/log/2026-12-03-axiom-xiii26-tame-curve-characteristic-zero.md`).
+- 2.12 as SGA states it, in every characteristic, in universe 0 (`tameCurveFundamentalGroupStatement_zero`,
+  `tameCurvePrimeToPStatement_zero`); 2.11 for a section of a smooth relative curve in mixed characteristic; 2.10 for tame
+  `π₁` and for `π₁^L` in part; 2.7 1), 2.8 in part
+  (`notes/log/2026-12-03-axiom-xiii27-tame-curve-all-characteristics.md`).
 
-Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7, 4.8, 2.10 for tame `π₁`, 2.11, 2.12 in
-characteristic `p`, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
+Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7, 4.8, 2.11 for a
+normal crossings divisor, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1842,6 +1846,10 @@ partly under `MaximalToriConjugateStatement` (Borel's theorem, proved below); XI
 Also (`notes/log/2026-12-03-sga3-15-borel-conjugacy.md`): Borel's theorem (`maximalToriConjugateStatement`), with Lie–Kolchin and
 Borel's fixed point theorem in the projective space of a representation; XII without this hypothesis
 (`WithoutBorelHypothesis`); XII 1.16; XI 4.4 for smooth affine `G`; a corrected form of XI 3.12 a).
+
+Also (`notes/log/2026-12-03-sga3-16-connected-groups.md`): Borel subgroups and the structure of connected nilpotent and
+solvable matrix groups over an algebraically closed field (`Foundations/LinearGroup`); for smooth affine group schemes, XII
+1.0, 4.3 second form, 4.5, 4.6, 4.4 and 4.7 c) in part, IX 5.6 a) and XIV 1.1 in part.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 

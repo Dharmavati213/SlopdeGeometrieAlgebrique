@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXIV.FittingDecomposition
+import SGA.SGA3.ExposeXIV.MaximalToriOverFields
 
 /-!
 # SGA 3, Exposé XIV: regular elements, continued

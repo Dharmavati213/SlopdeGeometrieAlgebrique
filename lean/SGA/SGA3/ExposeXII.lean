@@ -22,6 +22,19 @@ import SGA.SGA3.ExposeXII.BorelConjugacy
 import SGA.SGA3.ExposeXII.WithoutBorelHypothesis
 import SGA.SGA3.ExposeXII.CentralTori
 import SGA.SGA3.ExposeXII.SolvableGroups
+import SGA.SGA3.ExposeXII.MatrixTori
+import SGA.SGA3.ExposeXII.NilpotentGroups
+import SGA.SGA3.ExposeXII.ConnectedCentralizers
+import SGA.SGA3.ExposeXII.CentralMultSubgroups
+import SGA.SGA3.ExposeXII.CentralTorusWeights
+import SGA.SGA3.ExposeXII.MaximalTorusContainsCentre
+import SGA.SGA3.ExposeXII.ConjugationWeights
+import SGA.SGA3.ExposeXII.ReductiveCentreField
+import SGA.SGA3.ExposeXII.ConnectedFibres
+import SGA.SGA3.ExposeXII.CentralNearPoint
+import SGA.SGA3.ExposeXII.ReductiveCentreLocal
+import SGA.SGA3.ExposeXII.ReductiveCentreExistence
+import SGA.SGA3.ExposeXII.ReductiveRankZero
 
 /-!
 # SGA 3, Exposé XII: maximal tori, Weyl group, Cartan subgroups, reductive centre of smooth affine groups

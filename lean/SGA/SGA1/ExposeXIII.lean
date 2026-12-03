@@ -362,6 +362,21 @@ import SGA.SGA1.ExposeXIII.ZeroAcyclicFlat
 import SGA.SGA1.ExposeXIII.TorsorFromBase
 import SGA.SGA1.ExposeXIII.DirectImageR1FiniteFibres
 import SGA.SGA1.ExposeXIII.ProperSmoothHomotopySequence
+import SGA.SGA1.ExposeXIII.CurveTameLiftGroups
+import SGA.SGA1.ExposeXIII.CurveTameLiftFibre
+import SGA.SGA1.ExposeXIII.CurveTameLiftSections
+import SGA.SGA1.ExposeXIII.InertiaSpecialization
+import SGA.SGA1.ExposeXIII.CurveTameLiftTransfer
+import SGA.SGA1.ExposeXIII.CurveTameCharP
+import SGA.SGA1.ExposeXIII.TorsorChartFamily
+import SGA.SGA1.ExposeXIII.TameProperComposition
+import SGA.SGA1.ExposeXIII.TameGaloisClosure
+import SGA.SGA1.ExposeXIII.TameFibrewise
+import SGA.SGA1.ExposeXIII.TameCoveringsLift
+import SGA.SGA1.ExposeXIII.TameKernelSpecialization
+import SGA.SGA1.ExposeXIII.CurveTameFull
+import SGA.SGA1.ExposeXIII.CurveTameSepClosed
+import SGA.SGA1.ExposeXIII.TameEtaleLocal
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
