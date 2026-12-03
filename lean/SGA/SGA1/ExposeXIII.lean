@@ -273,6 +273,17 @@ import SGA.SGA1.ExposeXIII.HomotopySequenceShortExact
 import SGA.SGA1.ExposeXIII.HomotopySequenceSemidirect
 import SGA.SGA1.ExposeXIII.SpecializationFiniteStalks
 import SGA.SGA1.ExposeXIII.HomotopySequenceNoetherian
+import SGA.SGA1.ExposeXIII.TorsorChart
+import SGA.SGA1.ExposeXIII.TorsorChartTransition
+import SGA.SGA1.ExposeXIII.TorsorChartGluing
+import SGA.SGA1.ExposeXIII.TorsorChartCocycle
+import SGA.SGA1.ExposeXIII.TorsorChartTrivialization
+import SGA.SGA1.ExposeXIII.GodementGroup
+import SGA.SGA1.ExposeXIII.ProperCompositionAffine
+import SGA.SGA1.ExposeXIII.ProperComposition
+import SGA.SGA1.ExposeXIII.RigidPrincipalCoverings
+import SGA.SGA1.ExposeXIII.RigidPrincipalCounterexample
+import SGA.SGA1.ExposeXIII.CoinvariantsClosed
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

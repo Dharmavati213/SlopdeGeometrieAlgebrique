@@ -1026,9 +1026,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`notes/log/2026-12-03-axiom-xiii19-r1-sheaf-xiii114-rigid-torsors.md`).
 - 4.3 (`isProLShortExact_of_section`, `X_s` connected); 4.5 as a semidirect product
   (`notes/log/2026-12-03-axiom-xiii20-xiii43-xiii45-finite-fibres.md`).
+- 1.8 in dimension `≤ 1` for ind-finite groups over any base (`IsCohomologicallyProperLEOneGroup.comp_of_isProper`);
+  4.5.1 is false as printed (`isEmpty_rigidPrincipalClasses_equiv_contHomConj`), with a corrected form; the group theory of
+  4.7.3 and 4.8 (`notes/log/2026-12-03-axiom-xiii21-xiii18-gerbes-xiii451.md`).
 
-Open: 4.4–4.8 (4.5 and 4.7 in part), 2.4 2), 2.10–2.12, 1.10–1.12, 1.8 in
-dimension `≤ 1` for groups, the non-abelian XV 2.1.
+Open: 4.4–4.8 (4.5, 4.7 and 4.8 in part), 2.4 2), 2.10–2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
+non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1876,6 +1879,11 @@ matches: `notes/topics/sga4-plan.md`.
 - V 2.2, 4.4, 4.5, 4.10–4.11, 6.3–6.6 in part; VI 5.1, 5.3–5.5 in part; IV 5.3–5.6, 9.3.3, 9.4 in part; III 1.7; Vbis
   4.2.1 and 4.3.3 c) in part; I 6.3 and I 8.7.7 (iii) are false as printed
   (`notes/log/2026-12-03-sga4-13-supports-closed-subtopoi-coherent-cohomology.md`).
+
+- XVIII 3.2.5 and 3.2.6 (Poincaré duality) over an algebraically closed field, for `ℤ/ℓ`, `ℓ` invertible and prime, and a
+  smooth irreducible `W` that need not be proper (`nonempty_iso_upperShriek_unitSheaf`, `exists_trace_forall_bijective`,
+  `isDualityPerfect_constructible`; the trace is not compared with SGA's)
+  (`notes/log/2026-12-03-sga4-14-poincare-duality-over-a-field.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

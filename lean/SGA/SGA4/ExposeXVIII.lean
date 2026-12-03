@@ -16,6 +16,10 @@ import SGA.SGA4.ExposeXVIII.UpperShriekQuasiFinite
 import SGA.SGA4.ExposeXVIII.TraceSmoothCurve
 import SGA.SGA4.ExposeXVIII.LinkingMaps
 import SGA.SGA4.ExposeXVIII.UpperShriekChangeOfRings
+import SGA.SGA4.ExposeXVIII.ConstructibleDuality
+import SGA.SGA4.ExposeXVIII.DualityAndAdjoint
+import SGA.SGA4.ExposeXVIII.AffineEtaleGenerators
+import SGA.SGA4.ExposeXVIII.PoincareDualityField
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

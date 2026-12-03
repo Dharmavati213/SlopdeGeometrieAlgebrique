@@ -269,6 +269,7 @@ import SGA.Foundations.Etale.GeneratedGroupLocal
 import SGA.Foundations.Etale.GroupObjectTorsor
 import SGA.Foundations.Etale.HigherDirectImage
 import SGA.Foundations.Etale.IndFiniteGroup
+import SGA.Foundations.Etale.IndFiniteGroupInverseImage
 import SGA.Foundations.Etale.IndFiniteGroupStalks
 import SGA.Foundations.Etale.IntegralBaseChange
 import SGA.Foundations.Etale.InverseImageCompact
@@ -306,6 +307,7 @@ import SGA.Foundations.Etale.SectionMapRestrict
 import SGA.Foundations.Etale.SectionMapSheafify
 import SGA.Foundations.Etale.SectionMapTorsor
 import SGA.Foundations.Etale.SectionsHenselian
+import SGA.Foundations.Etale.SectionsPointwiseSepClosed
 import SGA.Foundations.Etale.SectionsPushforward
 import SGA.Foundations.Etale.SectionsRestrict
 import SGA.Foundations.Etale.SectionsStrictlyHenselian
@@ -324,6 +326,7 @@ import SGA.Foundations.Etale.TorsorDirectImage
 import SGA.Foundations.Etale.TorsorEtale
 import SGA.Foundations.Etale.TorsorExtensionAlong
 import SGA.Foundations.Etale.TorsorFullyFaithful
+import SGA.Foundations.Etale.TorsorHomLift
 import SGA.Foundations.Etale.TorsorHomSheaf
 import SGA.Foundations.Etale.TorsorHomSheafEtale
 import SGA.Foundations.Etale.TorsorHomSheafQuotient
