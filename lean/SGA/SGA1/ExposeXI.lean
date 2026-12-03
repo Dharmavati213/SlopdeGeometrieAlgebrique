@@ -155,6 +155,8 @@ import SGA.SGA1.ExposeXI.PlaneDegeneration
 import SGA.SGA1.ExposeXI.CuspidalCubic
 import SGA.SGA1.ExposeXI.UnionSimplyConnected
 import SGA.SGA1.ExposeXI.ConicAndLine
+import SGA.SGA1.ExposeXI.ProjectiveLinePowerMap
+import SGA.SGA1.ExposeXI.ZariskiExampleProjectiveLine
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

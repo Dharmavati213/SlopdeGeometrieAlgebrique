@@ -232,6 +232,18 @@ import SGA.SGA1.ExposeXII.GrauertRemmert
 import SGA.SGA1.ExposeXII.SinCovering
 import SGA.SGA1.ExposeXII.SinCoveringNoExtension
 import SGA.SGA1.ExposeXII.GrauertRemmertAlgebraic
+import SGA.SGA1.ExposeXII.NormalExtensionGluing
+import SGA.SGA1.ExposeXII.NormalExtensionLocal
+import SGA.SGA1.ExposeXII.NormalExtensionLarger
+import SGA.SGA1.ExposeXII.NormalExtensionRestrict
+import SGA.SGA1.ExposeXII.GrauertRemmertAlgebraicRamified
+import SGA.SGA1.ExposeXII.AffineSpaceAnalytic
+import SGA.SGA1.ExposeXII.GrauertRemmertNormalCrossings
+import SGA.SGA1.ExposeXII.OpenChart
+import SGA.SGA1.ExposeXII.GrauertRemmertCurves
+import SGA.SGA1.ExposeXII.CoveringNullHomotopic
+import SGA.SGA1.ExposeXII.GrauertRemmertCodimTwo
+import SGA.SGA1.ExposeXII.GrauertRemmertReduction
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

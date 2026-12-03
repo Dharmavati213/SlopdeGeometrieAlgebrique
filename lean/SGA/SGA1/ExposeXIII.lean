@@ -324,6 +324,16 @@ import SGA.SGA1.ExposeXIII.KunnethLocallyConstant
 import SGA.SGA1.ExposeXIII.KunnethAnyBase
 import SGA.SGA1.ExposeXIII.KunnethAnyBaseGlue
 import SGA.SGA1.ExposeXIII.KunnethAnyBaseMain
+import SGA.SGA1.ExposeXIII.TorsorMonodromy
+import SGA.SGA1.ExposeXIII.DirectImageR1StalkClass
+import SGA.SGA1.ExposeXIII.DirectImageR1Monodromy
+import SGA.SGA1.ExposeXIII.BigStackHomSheaf
+import SGA.SGA1.ExposeXIII.BigStackProper
+import SGA.SGA1.ExposeXIII.BigStackInverseImage
+import SGA.SGA1.ExposeXIII.TameDirectImageFromBaseConstructible
+import SGA.SGA1.ExposeXIII.SheafFromBase
+import SGA.SGA1.ExposeXIII.SheafFromBaseGeneral
+import SGA.SGA1.ExposeXIII.BigStackProperReduction
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

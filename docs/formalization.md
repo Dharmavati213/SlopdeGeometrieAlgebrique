@@ -684,9 +684,14 @@ XII.2.5 is in `NormalConnectedComplement`, the agreement of `θ_p` with SGA's Le
 in `NormalCoveringsFullyFaithful`; XII.5.4 has uniqueness only (`GrauertRemmert`), and XII.5.5 its first part
 (`SinCoveringNoExtension`).
 
-Existence in XII.5.4 is proved for the analytic space of a normal scheme (`nonempty_normalExtension_of_scheme`).
+Existence in XII.5.4 is proved for the analytic space of a normal scheme (`nonempty_normalExtension_of_scheme`,
+`nonempty_normalExtension_of_scheme_of_etale`), for étale coverings with normal crossings on a regular space, and for Riemann
+surfaces; in general it follows from `LocalParametrizationStatement` and `GrauertRemmertHypersurfaceStatement`, which are not
+proved (`grauertRemmertStatement_of_parametrization`). XII.5.5 in codimension 2 is proved for étale coverings and `X`
+regular along `Y` (`notes/log/2026-12-03-sga1-next15-grauert-remmert-without-resolution.md`). Zariski's example of XI.3
+over `ℙ¹` is `zariskiExample_projectiveLine`.
 
-**Not formalized:** existence in XII.5.4 in general (`GrauertRemmertStatement`); XII.5.5 in codimension 2. The current list is `notes/topics/sga1-open-items.md`.
+**Not formalized:** existence in XII.5.4 in general (`GrauertRemmertStatement`); XII.5.5 for ramified coverings. The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -1052,6 +1057,9 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   without its last sentence; 1.1, 1.6 in dimension `≤ 1`, 1.10.4 for direct images and 1.12 for stacks in groupoids
   given by their extension to all `X`-schemes; 2.6 for locally constant finite groups, 2.7 1), 2.9 and 3.2 2) in part
   (`notes/log/2026-12-03-axiom-xiii24-stacks-definition-normal-crossings.md`).
+- 2.4 in full (2.4 2) case a) for sets too); 1.4 and 1.8 for stacks in groupoids in dimension `≤ 0`; 1.10.4 for inverse
+  images; 4.5.2 for constant groups
+  (`notes/log/2026-12-03-axiom-xiii25-stacks-proper-sheaf-from-base.md`).
 
 Open: 4.4–4.8 (each of 4.4–4.6 in part, 4.7 and 4.8 in part), 2.10 for tame `π₁`, 2.11, 2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
 non-abelian XV 2.1.
