@@ -4,6 +4,9 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeVII.Cohomology
+import SGA.SGA4.ExposeVII.AffineVanishing
+import SGA.SGA4.ExposeVII.HigherDirectImageLimits
+import SGA.SGA4.ExposeVII.RestrictedSite
 
 /-!
 # SGA 4, Exposé VII: the étale site and topology of schemes

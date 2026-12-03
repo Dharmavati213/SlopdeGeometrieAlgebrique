@@ -9,6 +9,11 @@ import SGA.SGA4.ExposeIX.TraceMethod
 import SGA.SGA4.ExposeIX.Stratification
 import SGA.SGA4.ExposeIX.LimitsConstructible
 import SGA.SGA4.ExposeIX.CurveRootsOfUnity
+import SGA.SGA4.ExposeIX.ConstructibleModules
+import SGA.SGA4.ExposeIX.ConstructibleSets
+import SGA.SGA4.ExposeIX.ConstructibleSetsFunctoriality
+import SGA.SGA4.ExposeIX.NoetherianSets
+import SGA.SGA4.ExposeIX.TorsionSheaves
 
 /-!
 # SGA 4, Exposé IX: constructible sheaves; cohomology of curves

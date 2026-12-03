@@ -67,7 +67,7 @@ section Main
 variable {T Y : Scheme.{u}} (g : T ⟶ Y) (K : Sheaf Y.smallEtaleTopology (Type u))
 
 /-- A morphism between étale `X`-schemes is étale. -/
-lemma Etale.etale_left {X : Scheme.{u}} {V W : X.Etale} (φ : V ⟶ W) : Etale φ.left :=
+lemma Etale.etale_hom_left {X : Scheme.{u}} {V W : X.Etale} (φ : V ⟶ W) : Etale φ.left :=
   MorphismProperty.of_postcomp (W := @Etale) φ.left W.hom W.prop
     (by rw [MorphismProperty.Over.w φ]; exact V.prop)
 
@@ -129,7 +129,7 @@ lemma mem_etaleAgreementLocus_of_eq {B : Scheme.{u}} (U : T.Etale) (c : U.left �
   -- `r τ` and `r α` agree near `ζ₁`
   have hA : ζ₁ ∈ etaleAgreementLocus _ (r τ) (r α) := by
     obtain ⟨V', φ, v', hst, hv'⟩ := h₁
-    have := Etale.etale_left φ
+    have := Etale.etale_hom_left φ
     let W : P.Etale := Etale.mk (pullback.snd φ.left cP)
     have hWc : pullback.fst φ.left cP ≫ V'.hom = pullback.snd φ.left cP ≫ j := by
       change pullback.fst φ.left cP ≫ V'.hom = pullback.snd φ.left cP ≫ cP ≫ U.hom
@@ -173,7 +173,7 @@ variable {g K}
 /-- The base change `U ×_V V'` of an étale `T`-scheme `U` with `c : U ⟶ V` along `φ : V' ⟶ V`. -/
 noncomputable abbrev etaleRefineObj {V V' : Y.Etale} (U : T.Etale) (c : U.left ⟶ V.left)
     (φ : V' ⟶ V) : T.Etale :=
-  have := Etale.etale_left φ
+  have := Etale.etale_hom_left φ
   Etale.mk (pullback.fst c φ.left ≫ U.hom)
 
 /-- The projection `U ×_V V' ⟶ U`. -/

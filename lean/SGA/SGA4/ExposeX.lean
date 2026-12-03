@@ -4,6 +4,8 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeX.CohomologicalDimension
+import SGA.SGA4.ExposeX.FieldExtensions
+import SGA.SGA4.ExposeX.FiniteTypeBound
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

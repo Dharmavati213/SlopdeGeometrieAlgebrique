@@ -16,6 +16,8 @@ import SGA.SGA4.ExposeXI.GoodCoordinates
 import SGA.SGA4.ExposeXI.GrauertRemmert
 import SGA.SGA4.ExposeXI.KillingClasses
 import SGA.SGA4.ExposeXI.RiemannCovering
+import SGA.SGA4.ExposeXI.FullyFaithful
+import SGA.SGA4.ExposeXI.LocallyConstantSheaves
 
 /-!
 # SGA 4, Exposé XI: comparison with classical cohomology

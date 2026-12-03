@@ -977,8 +977,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   localizations (`bijOn_h1Tame`), and part of dimension `≤ 1` for groups
   (`notes/log/2026-12-03-axiom-xiii10-xiii56-group-xiii23b-tame-torsors.md`).
 
-Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, dimension `≤ 1` for groups
-(1.4, 1.8, 1.9, 1.13, 1.14), the non-abelian XV 2.1.
+- 1.4 in dimension `≤ 1` for `f` proper and `F` locally constant with one finite value
+  (`isCohomologicallyProperLEOneGroup_of_isProper_of_locallyConstant`), one direction of 1.9, and the
+  surjectivity in 1.13 2) (`notes/log/2026-12-03-axiom-xiii11-xiii14-locally-constant-groups.md`).
+
+Open: 2.4 1) for groups as a map of sheaves, 5.7 for constructible groups, the rest of 1.4, 1.8, 1.9, 1.13
+and 1.14 in dimension `≤ 1` for groups, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1744,6 +1748,11 @@ matches: `notes/topics/sga4-plan.md`.
   `ExposeXI/ComparisonLocallyConstant.lean`); (ii) is stated as "classes vanish étale locally". XI 4.3 (i), (iii), and (ii) for finite
   étale schemes. Also I 2.10 and 6.4, V 3.1 in part, Vbis 4.1.3–4.1.5, VI 1.2, VIII 4.6 in part. What is
   open: `notes/topics/sga4-open-items.md`.
+
+- Many smaller items of I–III, V, VII–XII, XVII and XVIII, some in part
+  (`notes/log/2026-12-03-sga4-4-cheap-rows.md`). XI 4.3 (ii) is false as printed and proved for separated
+  targets; XVII 5.5.37 is false as printed (`not_exists_fixedPart_add_nilpotentPart`); IV 9.4.6, XVI 2.2
+  and XVIII 2.2 have misprints or words left out; XVIII 1.5.9 is corrected by the new edition's note.
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

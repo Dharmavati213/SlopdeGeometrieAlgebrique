@@ -230,6 +230,7 @@ import SGA.Foundations.Dimension.StalkKrullDim
 import SGA.Foundations.Dimension.StalkSupport
 import SGA.Foundations.Etale.AbelianSheaves
 import SGA.Foundations.Etale.BaseChange
+import SGA.Foundations.Etale.BigEtaleSite
 import SGA.Foundations.Etale.BoundedSite
 import SGA.Foundations.Etale.BoundedSiteInverseImage
 import SGA.Foundations.Etale.ChangeOfGroup
@@ -237,14 +238,17 @@ import SGA.Foundations.Etale.CoefficientUniverse
 import SGA.Foundations.Etale.CohomologicalDimension
 import SGA.Foundations.Etale.CompactSupport
 import SGA.Foundations.Etale.CompactSupportFunctoriality
+import SGA.Foundations.Etale.ConstantGroup
 import SGA.Foundations.Etale.ConstantScheme
 import SGA.Foundations.Etale.ConstructibleLimits
 import SGA.Foundations.Etale.ConstructibleModules
 import SGA.Foundations.Etale.ConstructibleSeparablyClosed
+import SGA.Foundations.Etale.ConstructibleSets
 import SGA.Foundations.Etale.CoordinatesNeighbourhood
 import SGA.Foundations.Etale.EtaleModules
 import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FiniteEtaleLimit
+import SGA.Foundations.Etale.FiniteEtaleSpecialization
 import SGA.Foundations.Etale.FormallySmoothNoetherian
 import SGA.Foundations.Etale.Functoriality
 import SGA.Foundations.Etale.GabberDescent
@@ -255,6 +259,9 @@ import SGA.Foundations.Etale.GabberZariski
 import SGA.Foundations.Etale.GroupObjectTorsor
 import SGA.Foundations.Etale.HigherDirectImage
 import SGA.Foundations.Etale.IntegralBaseChange
+import SGA.Foundations.Etale.InverseImageGroup
+import SGA.Foundations.Etale.InverseImageMap
+import SGA.Foundations.Etale.InverseImageTorsor
 import SGA.Foundations.Etale.LocalAcyclicity
 import SGA.Foundations.Etale.LocalAcyclicityBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityComparison
@@ -292,6 +299,7 @@ import SGA.Foundations.Etale.TorsorPresheaf
 import SGA.Foundations.Etale.TorsorProduct
 import SGA.Foundations.Etale.TorsorPullback
 import SGA.Foundations.Etale.TorsorPushforward
+import SGA.Foundations.Etale.TorsorQuotient
 import SGA.Foundations.Etale.TorsorStack
 import SGA.Foundations.Etale.TorsorTwist
 import SGA.Foundations.Etale.TorsorUnit

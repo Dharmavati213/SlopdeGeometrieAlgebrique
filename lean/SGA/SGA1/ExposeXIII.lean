@@ -183,6 +183,14 @@ import SGA.SGA1.ExposeXIII.TamePrimeToPAlgebra
 import SGA.SGA1.ExposeXIII.TamePrimeToPTorsor
 import SGA.SGA1.ExposeXIII.TameTorsorsBaseChange
 import SGA.SGA1.ExposeXIII.TameTorsorsStrictlyLocal
+import SGA.SGA1.ExposeXIII.TorsorInverseImage
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessLEOneQuotient
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessLEOneIntegral
+import SGA.SGA1.ExposeXIII.ConstantGroupTorsor
+import SGA.SGA1.ExposeXIII.ConstantGroupModel
+import SGA.SGA1.ExposeXIII.ConstantGroupSpread
+import SGA.SGA1.ExposeXIII.ConstantGroupProper
+import SGA.SGA1.ExposeXIII.LocallyConstantGroupProper
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

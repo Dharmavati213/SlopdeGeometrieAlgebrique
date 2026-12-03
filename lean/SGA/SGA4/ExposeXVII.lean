@@ -5,6 +5,9 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXVII.CompactSupport
 import SGA.SGA4.ExposeXVII.Constructibility
+import SGA.SGA4.ExposeXVII.ProperBaseChangeComplexes
+import SGA.SGA4.ExposeXVII.ProperExtensionByZero
+import SGA.SGA4.ExposeXVII.SemilinearFrobenius
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXII.ProperBaseChange
+import SGA.SGA4.ExposeXII.SetsAndGroups
 
 /-!
 # SGA 4, Exposé XII: the proper base change theorem

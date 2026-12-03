@@ -10,6 +10,11 @@ import SGA.SGA4.ExposeVIII.StrictLocalization
 import SGA.SGA4.ExposeVIII.FiniteMorphisms
 import SGA.SGA4.ExposeVIII.ClosedImmersions
 import SGA.SGA4.ExposeVIII.StrictlyLocalSections
+import SGA.SGA4.ExposeVIII.HenselianRestriction
+import SGA.SGA4.ExposeVIII.Immersions
+import SGA.SGA4.ExposeVIII.OpenSubsets
+import SGA.SGA4.ExposeVIII.SheafDescent
+import SGA.SGA4.ExposeVIII.SupportedSheaves
 
 /-!
 # SGA 4, Exposé VIII: the étale cohomology of fields, strictly local schemes, finite morphisms
