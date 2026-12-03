@@ -399,7 +399,10 @@ smooth proper connected curve is the profinite surface group on `2g` generators,
 largest quotient prime to `p` (`exists_isProLSurfaceGroup_primeToP`), and `2g` generators with the relation
 (`exists_topologicalGenerators_curve`). X.2.8 for abelian varieties of dimension `≥ 1`. Other items of
 that day: VIII.3.6 for any scheme, XII.5.2 with a named map, I.10.3 in a form for all étale coverings,
-the remark of II §3 (`notes/log/2026-12-03-sga1-cheap-genus-and-short-items.md`). What is open in SGA 1 is listed in
+the remark of II §3 (`notes/log/2026-12-03-sga1-cheap-genus-and-short-items.md`). Also X.3.7 for proper `X` with
+geometrically connected fibres; III.5.4 (the class lives on `Y₀`), III.5.6 and III.6.9 for finitely generated
+projective `gr`; VI.11 b), f); XII.2.1 (ii), (iii), (v), XII.3.1 (x) and XII.3.2 (iv) for separated `X`
+(`notes/log/2026-12-03-sga1-next-obstructions-presheaves-monomorphisms.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for

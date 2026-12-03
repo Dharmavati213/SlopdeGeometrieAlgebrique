@@ -93,6 +93,7 @@ import SGA.SGA1.ExposeXI.GeneralLinearLocallyFree
 import SGA.SGA1.ExposeXI.GeneralLinearLocallyFreeStacks
 import SGA.SGA1.ExposeXI.RootsOfUnityTorsorScheme
 import SGA.SGA1.ExposeXI.RootsOfUnityCharacters
+import SGA.SGA1.ExposeXI.SymplecticForms
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

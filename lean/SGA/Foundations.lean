@@ -433,6 +433,7 @@ import SGA.Foundations.Projective.ToProj
 import SGA.Foundations.Projective.TwistingSheaf
 import SGA.Foundations.QuasiAffine
 import SGA.Foundations.QuasiCoherent.AdditiveProjective
+import SGA.Foundations.QuasiCoherent.AdditiveProjectiveTensor
 import SGA.Foundations.QuasiCoherent.AffineSplitting
 import SGA.Foundations.QuasiCoherent.Cokernel
 import SGA.Foundations.QuasiCoherent.Descent

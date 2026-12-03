@@ -49,6 +49,9 @@ import SGA.SGA1.ExposeVI.BaseChangePseudofunctor
 import SGA.SGA1.ExposeVI.AdjointEquivalences
 import SGA.SGA1.ExposeVI.Collage
 import SGA.SGA1.ExposeVI.ClovenCategories
+import SGA.SGA1.ExposeVI.CollageUniqueness
+import SGA.SGA1.ExposeVI.PresheavesBaseChange
+import SGA.SGA1.ExposeVI.SheavesNotFibered
 
 /-!
 # SGA 1, Exposé VI — Fibered categories and descent

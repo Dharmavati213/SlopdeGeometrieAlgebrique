@@ -76,6 +76,7 @@ import SGA.SGA1.ExposeX.CurveGenus
 import SGA.SGA1.ExposeX.CurveCharZero
 import SGA.SGA1.ExposeX.CurvePrimeToP
 import SGA.SGA1.ExposeX.EllipticCurveNotSurfaceGroup
+import SGA.SGA1.ExposeX.PrincipalCoveringExtension
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 
