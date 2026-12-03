@@ -1028,8 +1028,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 2.4 2) case b) for sets and groups over any base, case a) for sets with constructible sheaves on the base; 2.10 for
   `π₁^L` (cohomological properness over the strictly henselian ring); 4.5.3 in part
   (`notes/log/2026-12-03-axiom-xiii22-constructible-tame-r1.md`).
+- 4.6 in characteristic 0 over an algebraically closed field, without resolution: `X` quasi-compact and `Y` of finite type
+  (`bijective_map_prod_of_locallyOfFiniteType`), or `X` quasi-compact and quasi-separated and `Y` affine
+  (`bijective_map_prod_spec`), both connected; `invarianceCharZeroStatement`; 2.4 2) case a) for groups; 4.4 first part; the
+  fibre at another point in 4.5.3; existence of paths in 2.10
+  (`notes/log/2026-12-03-axiom-xiii23-kunneth-constructible-groups.md`).
 
-Open: 4.4–4.8 (4.5, 4.7 and 4.8 in part), 2.4 2) case a) for groups, 2.10 for tame `π₁`, 2.11, 2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
+Open: 4.4–4.8 (each of 4.4–4.6 in part, 4.7 and 4.8 in part), 2.10 for tame `π₁`, 2.11, 2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
 non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants

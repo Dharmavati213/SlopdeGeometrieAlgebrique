@@ -304,6 +304,15 @@ import SGA.SGA1.ExposeXIII.FundamentalGroupNames
 import SGA.SGA1.ExposeXIII.HomotopySequenceChangeOfBase
 import SGA.SGA1.ExposeXIII.SpecializationProL
 import SGA.SGA1.ExposeXIII.TameDirectImageFromBase
+import SGA.SGA1.ExposeXIII.FundamentalGroupFibres
+import SGA.SGA1.ExposeXIII.ProperHomotopySequenceAnyBase
+import SGA.SGA1.ExposeXIII.RetractionDescent
+import SGA.SGA1.ExposeXIII.KunnethConstantCoverings
+import SGA.SGA1.ExposeXIII.KunnethFiniteType
+import SGA.SGA1.ExposeXIII.KunnethCharZero
+import SGA.SGA1.ExposeXIII.TameR1EtaleAny
+import SGA.SGA1.ExposeXIII.TameFromBase
+import SGA.SGA1.ExposeXIII.TameR1FromBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
