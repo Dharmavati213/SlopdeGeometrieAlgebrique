@@ -980,6 +980,7 @@ import SGA.Foundations.Topology.SurfaceSphere
 import SGA.Foundations.Topology.SurfaceTurns
 import SGA.Foundations.Topos.Basic
 import SGA.Foundations.Topos.ConservativeExactness
+import SGA.Foundations.Topos.ExtraordinaryCech
 import SGA.Foundations.Topos.GiraudEquivalence
 import SGA.Foundations.Topos.GiraudExactness
 import SGA.Foundations.Topos.GiraudSite

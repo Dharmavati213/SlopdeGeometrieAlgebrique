@@ -20,6 +20,13 @@ import SGA.SGA4.ExposeXVIII.ConstructibleDuality
 import SGA.SGA4.ExposeXVIII.DualityAndAdjoint
 import SGA.SGA4.ExposeXVIII.AffineEtaleGenerators
 import SGA.SGA4.ExposeXVIII.PoincareDualityField
+import SGA.SGA4.ExposeXVIII.OrderOfExtensions
+import SGA.SGA4.ExposeXVIII.PoincareDualityComponents
+import SGA.SGA4.ExposeXVIII.PoincareDualitySepClosed
+import SGA.SGA4.ExposeXVIII.PoincareDualityTorsion
+import SGA.SGA4.ExposeXVIII.TopDegreeEtaleFamily
+import SGA.SGA4.ExposeXVIII.TraceChoice
+import SGA.SGA4.ExposeXVIII.UpperShriekUnitClass
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

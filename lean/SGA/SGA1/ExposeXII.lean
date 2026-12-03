@@ -221,6 +221,10 @@ import SGA.SGA1.ExposeXII.RelativeComparisonProper
 import SGA.SGA1.ExposeXII.RelativeComparisonNatural
 import SGA.SGA1.ExposeXII.DerivedSquareLocal
 import SGA.SGA1.ExposeXII.RelativeComparisonGeneral
+import SGA.SGA1.ExposeXII.MorphismComparisonImmersion
+import SGA.SGA1.ExposeXII.AnalyticModulesAnyScheme
+import SGA.SGA1.ExposeXII.MorphismComparisonAnyScheme
+import SGA.SGA1.ExposeXII.RelativeComparisonNaturalAny
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

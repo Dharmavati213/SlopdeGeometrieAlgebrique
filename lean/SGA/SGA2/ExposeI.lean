@@ -99,6 +99,8 @@ import SGA.SGA2.ExposeI.ExtRightDerivedMap
 import SGA.SGA2.ExposeI.RepresentedFunctorSequence
 import SGA.SGA2.ExposeI.Examples
 import SGA.SGA2.ExposeI.ClosedSupportSubsheaf
+import SGA.SGA2.ExposeI.SupportedInverseImage
+import SGA.SGA2.ExposeI.InternalHomAdjunction
 
 /-!
 # SGA 2, Exposé I — Global and local cohomological invariants relative to a closed subspace

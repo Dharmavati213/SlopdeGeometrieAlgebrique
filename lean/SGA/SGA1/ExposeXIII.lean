@@ -284,6 +284,26 @@ import SGA.SGA1.ExposeXIII.ProperComposition
 import SGA.SGA1.ExposeXIII.RigidPrincipalCoverings
 import SGA.SGA1.ExposeXIII.RigidPrincipalCounterexample
 import SGA.SGA1.ExposeXIII.CoinvariantsClosed
+import SGA.SGA1.ExposeXIII.ConnectedAlong
+import SGA.SGA1.ExposeXIII.StratumSections
+import SGA.SGA1.ExposeXIII.StratumChartExists
+import SGA.SGA1.ExposeXIII.CocycleChart
+import SGA.SGA1.ExposeXIII.StratumTorsorSections
+import SGA.SGA1.ExposeXIII.StratumTorsors
+import SGA.SGA1.ExposeXIII.StratumGroupChart
+import SGA.SGA1.ExposeXIII.KummerLevel
+import SGA.SGA1.ExposeXIII.FibresLE
+import SGA.SGA1.ExposeXIII.TameStrata
+import SGA.SGA1.ExposeXIII.StrataCharts
+import SGA.SGA1.ExposeXIII.LocallyConstantAlong
+import SGA.SGA1.ExposeXIII.TameDirectImageConstructible
+import SGA.SGA1.ExposeXIII.DirectImageR1Etale
+import SGA.SGA1.ExposeXIII.TameR1Sheaf
+import SGA.SGA1.ExposeXIII.TameR1Constructible
+import SGA.SGA1.ExposeXIII.FundamentalGroupNames
+import SGA.SGA1.ExposeXIII.HomotopySequenceChangeOfBase
+import SGA.SGA1.ExposeXIII.SpecializationProL
+import SGA.SGA1.ExposeXIII.TameDirectImageFromBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

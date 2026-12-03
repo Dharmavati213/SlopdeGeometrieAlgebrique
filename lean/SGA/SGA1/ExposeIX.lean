@@ -95,6 +95,7 @@ import SGA.SGA1.ExposeIX.TwistedCoverDomination
 import SGA.SGA1.ExposeIX.NonQuasiSeparatedRing
 import SGA.SGA1.ExposeIX.NonQuasiSeparatedCounterexample
 import SGA.SGA1.ExposeIX.QuotientFewerRelations
+import SGA.SGA1.ExposeIX.QuotientFixedPoint
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 

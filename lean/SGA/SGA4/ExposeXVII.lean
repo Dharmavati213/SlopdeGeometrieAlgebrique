@@ -24,6 +24,9 @@ import SGA.SGA4.ExposeXVII.ExtensionByZeroBaseChange
 import SGA.SGA4.ExposeXVII.TraceUniqueness
 import SGA.SGA4.ExposeXVII.IsomorphismsAtResidueFields
 import SGA.SGA4.ExposeXVII.WeightedTraceUniqueness
+import SGA.SGA4.ExposeXVII.ExtensionByZeroPresheaf
+import SGA.SGA4.ExposeXVII.ExtraordinaryCech
+import SGA.SGA4.ExposeXVII.ExtraordinaryCechFamily
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

@@ -43,6 +43,8 @@ import SGA.SGA2.ExposeXII.SheafExtDuality
 import SGA.SGA2.ExposeXII.SheafExtStalk
 import SGA.SGA2.ExposeXII.CohomologyVanishing
 import SGA.SGA2.ExposeXII.ProjectingCone
+import SGA.SGA2.ExposeXII.CohomologyVanishingAllDegrees
+import SGA.SGA2.ExposeXII.GradedCohomology
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes
