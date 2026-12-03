@@ -14,6 +14,8 @@ import SGA.SGA3.ExposeVIB.IdentityComponentOpen
 import SGA.SGA3.ExposeVIB.IdentityComponentFlat
 import SGA.SGA3.ExposeVIB.Supplements
 import SGA.SGA3.ExposeVIB.FibreDimension
+import SGA.SGA3.ExposeVIB.Separation
+import SGA.SGA3.ExposeVIB.GeneratedSubgroups
 
 /-!
 # SGA 3, Exposé VIB: group schemes over a base

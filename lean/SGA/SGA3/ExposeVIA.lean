@@ -13,6 +13,7 @@ import SGA.SGA3.ExposeVIA.CohenMacaulay
 import SGA.SGA3.ExposeVIA.Dominant
 import SGA.SGA3.ExposeVIA.FiniteQuotients
 import SGA.SGA3.ExposeVIA.ClosedImage
+import SGA.SGA3.ExposeVIA.HomogeneousSpaces
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

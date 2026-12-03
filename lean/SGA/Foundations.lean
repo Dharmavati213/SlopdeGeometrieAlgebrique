@@ -396,6 +396,7 @@ import SGA.Foundations.GroupScheme.BaseChangeTransitivity
 import SGA.Foundations.GroupScheme.Basic
 import SGA.Foundations.GroupScheme.ClosedCondition
 import SGA.Foundations.GroupScheme.CochainDeltaFunctor
+import SGA.Foundations.GroupScheme.DenseFamily
 import SGA.Foundations.GroupScheme.Diagonalizable
 import SGA.Foundations.GroupScheme.DiagonalizableCharacters
 import SGA.Foundations.GroupScheme.DiagonalizableExact
@@ -446,12 +447,14 @@ import SGA.Foundations.GroupScheme.LieInvariant
 import SGA.Foundations.GroupScheme.LieModuleAdditive
 import SGA.Foundations.GroupScheme.LieScheme
 import SGA.Foundations.GroupScheme.LieUnits
+import SGA.Foundations.GroupScheme.LimitModel
 import SGA.Foundations.GroupScheme.LocalEndomorphism
 import SGA.Foundations.GroupScheme.LocalPropertyDescent
 import SGA.Foundations.GroupScheme.LocalPropertyOverField
 import SGA.Foundations.GroupScheme.LocallyConstantUnits
 import SGA.Foundations.GroupScheme.LowDegreeCochains
 import SGA.Foundations.GroupScheme.MulNCotangent
+import SGA.Foundations.GroupScheme.ParametrizedLaw
 import SGA.Foundations.GroupScheme.Points
 import SGA.Foundations.GroupScheme.PushoutLocal
 import SGA.Foundations.GroupScheme.Quotient

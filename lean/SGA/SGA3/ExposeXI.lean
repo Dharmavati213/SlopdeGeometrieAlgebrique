@@ -21,6 +21,14 @@ import SGA.SGA3.ExposeXI.HomScheme
 import SGA.SGA3.ExposeXI.HomSchemeBase
 import SGA.SGA3.ExposeXI.CentralizerQuotient
 import SGA.SGA3.ExposeXI.RigiditySmooth
+import SGA.SGA3.ExposeXI.HomSchemeAnyBase
+import SGA.SGA3.ExposeXI.LimitModels
+import SGA.SGA3.ExposeXI.KernelAnyBase
+import SGA.SGA3.ExposeXI.QuasiAffineDescent
+import SGA.SGA3.ExposeXI.HomSchemeQuasiAffine
+import SGA.SGA3.ExposeXI.HomSchemeGeneral
+import SGA.SGA3.ExposeXI.HomSchemeCorollaries
+import SGA.SGA3.ExposeXI.FiniteHomScheme
 
 /-!
 # SGA 3, Exposé XI: representability criteria
