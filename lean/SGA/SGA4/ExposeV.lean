@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeV.Cohomology
 import SGA.SGA4.ExposeV.Hypercoverings
+import SGA.SGA4.ExposeV.InjectivePresheaves
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

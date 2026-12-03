@@ -1733,6 +1733,12 @@ matches: `notes/topics/sga4-plan.md`.
   XIII 1.1 and 2.1; XIV 1.2; XVII 5.3.6 (`Λ` commutative) and 5.3.8; XVIII 3.2.6 (Poincaré duality) for
   `X` proper and connected and `n = ℓ` prime; parts of XVIII 3.1.8 and 3.1.12–3.1.14.
 
+- XI 4.4 (ii), (iii) and 4.5: for `Y` smooth over `ℂ` (universe 0) and `F` locally constant with finite stalks on
+  `Y(ℂ)`, étale and classical cohomology agree (`comparison_bijective`,
+  `ExposeXI/ComparisonLocallyConstant.lean`); (ii) is stated as "classes vanish étale locally". XI 4.3 (i), (iii), and (ii) for finite
+  étale schemes. Also I 2.10 and 6.4, V 3.1 in part, Vbis 4.1.3–4.1.5, VI 1.2, VIII 4.6 in part. What is
+  open: `notes/topics/sga4-open-items.md`.
+
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

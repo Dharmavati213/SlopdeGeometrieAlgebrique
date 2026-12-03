@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeVbis.Descent
+import SGA.SGA4.ExposeVbis.CompactSubsets
 
 /-!
 # SGA 4, Exposé Vbis: cohomological descent

@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeI.Presheaves
 import SGA.SGA4.ExposeI.IndObjects
+import SGA.SGA4.ExposeI.Adjoints
 
 /-!
 # SGA 4, Exposé I: presheaves
