@@ -302,7 +302,7 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   XI.3.8, and the case of `X` only locally noetherian
 - [ ] **VIII** every numbered statement of §§2–3 proved; §1 (VIII.1.1–1.4) not formalized
 - [ ] **IX** IX.1.1–1.3, IX.1.5, IX.2.3 and IX.2.2 for `T ⊆ V(t)` proved, with IX.1.4 for the maps `φ'`; IX.2.1 stated
-- [ ] **XII** over a field: XII.1.4 (i) ⇔ (ii), 2.2–2.5, 3.4–3.6, 4.6 a), 4.9 and XII.5.1 proved, with parts of 4.2, 4.5, 4.7, 4.8; XII.1.1–1.3, 3.1, 3.7, 4.6 b) open
+- [ ] **XII** over a field: XII.1.4 (i) ⇔ (ii), 2.2–2.5, 3.1, 3.4–3.6, 4.5–4.9 and XII.5.1 proved, with part of 4.2; XII.1.1–1.3 and 3.7 open
 - [ ] **XIII** XIII.1.1 for `J = 𝔪` and part of XIII.2.1 proved; XIII.1.1 in general is false (Hartshorne)
 - [ ] **XIV** not started; XIV 1.20 is proved for finite étale coverings over a normal
   base (used for SGA 1 XIII.5.5); plan in `notes/topics/sga2-plan.md`
@@ -326,7 +326,7 @@ restrictions noted; details in [`formalization.md`](formalization.md).
   - [ ] **I–VI, Vbis** mostly mathlib and Stacks results under SGA's numbers; Giraud, gluing, coherent
     topoi and Deligne's theorem in topos form not proved
   - [ ] **IX, XI, XIV–XVIII** in part: XI 3.3, XVI 1.2 (smooth base change, abelian), `Rf_!` and
-    `Rf^!`, Kummer theory; XIII and XIX not started
+    `Rf^!`, Kummer theory; XIII begun (1.1, 2.1), XIX not started
 - [ ] SGA 4½ — Étale cohomology (Deligne)
 - [ ] SGA 5 — ℓ-adic cohomology and L-functions
 - [ ] SGA 6 — Intersection theory and the Riemann–Roch theorem

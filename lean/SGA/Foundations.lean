@@ -226,13 +226,16 @@ import SGA.Foundations.Dimension.StalkSupport
 import SGA.Foundations.Etale.AbelianSheaves
 import SGA.Foundations.Etale.BaseChange
 import SGA.Foundations.Etale.BoundedSite
+import SGA.Foundations.Etale.BoundedSiteInverseImage
 import SGA.Foundations.Etale.ChangeOfGroup
 import SGA.Foundations.Etale.CoefficientUniverse
 import SGA.Foundations.Etale.CohomologicalDimension
 import SGA.Foundations.Etale.CompactSupport
 import SGA.Foundations.Etale.CompactSupportFunctoriality
 import SGA.Foundations.Etale.ConstantScheme
+import SGA.Foundations.Etale.ConstructibleLimits
 import SGA.Foundations.Etale.ConstructibleModules
+import SGA.Foundations.Etale.ConstructibleSeparablyClosed
 import SGA.Foundations.Etale.EtaleModules
 import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FiniteEtaleLimit

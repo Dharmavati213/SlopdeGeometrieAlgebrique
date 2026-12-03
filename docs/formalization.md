@@ -1536,7 +1536,9 @@ SGA 2 X's `Lef`/`Leff`, the Stacks library).
   `ExposeXI/PicardLefschetz.lean`), `X` noetherian; XI.3.18 with the Stacks library's complete
   intersections.
 
-**Not proved:** XI.3.7.1, XI.3.15, XI.3.8 for normal non-integral `X`, and XI.2.1–3.18 for `X` only
+- XI.3.7.1 for integral `X` (SGA: noetherian normal) (`classGroupColimitStatement`).
+
+**Not proved:** XI.3.15, XI.3.8 for normal non-integral `X`, and XI.2.1–3.18 for `X` only
 locally noetherian.
 
 ## SGA 2, Exposé XII — Applications to projective algebraic schemes
@@ -1567,15 +1569,17 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.1.4 (i) ⇔ (ii) for all `n` (`depthVanishingStatement`); (i bis) and (iii) are not stated.
 - XII.2.2 and 2.3, injectivity for `i ≤ n` (`injective_zeroSchemeComparison`; only the composite map to
   the limit), and XII.2.4 with depth `≥ 1` (`faithfulCompletionStatement`).
-- XII.4.2, two depth bounds; XII.4.5, full faithfulness (`sectionsComplete_of_isNormallyFlat`); XII.4.6 a)
-  (`isConnected_puncturedSpectrum_of_isNormallyFlat`, `surjective_map_puncturedι`); XII.4.7 and 4.8 in the
-  pure case (`isPure_of_isNormallyFlat`, `isPure_stalk_of_flat`); depth `≥ 2` is enough (SGA: `≥ 3`).
+- XII.4.5 (`normallyFlatAlgebraizationStatement`, the formal completion as the tower of thickenings),
+  XII.4.6 a) and b) (`isConnected_puncturedSpectrum_of_isNormallyFlat`,
+  `injective_schemePullbackClass_puncturedι_of_isNormallyFlat`), XII.4.7 and 4.8, pure and parafactorial
+  (`purityAscentStatement`, `flatPurityAscentStatement`); XII.4.2, two depth bounds.
+- XII.3.1 over a field, `X` proper (`isCompletionOfCoherent_zeroScheme_of_isSMulRegular`).
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.1–1.3, XII.3.1, XII.3.7, the existence half of XII.4.5, XII.4.6 b), XII.4.7 and
-4.8 in the parafactorial case, the relative statements over a base `S`, and most of §5 after 5.1.
-`ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than XII.3.6.
+**Not proved:** XII.1.1–1.3, XII.1.4 (i bis) and (iii), XII.3.7, the relative statements over a base
+`S`, and most of §5 after 5.1. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is
+stronger than XII.3.6.
 
 ## SGA 2, Exposé XIII — Problems and conjectures
 
@@ -1664,6 +1668,10 @@ matches: `notes/topics/sga4-plan.md`.
   smooth proper morphisms, 3.7 over `k̄` with `ℤ/ℓ` coefficients.
 - XVII 3.2.6 (ii), 5.1.8 in part, 5.1.16, 5.2.6, 5.2.8, 5.2.9 (`Rf_!`); XVIII 3.1.4 (`Rf^!`), 3.1.10,
   and 3.1.7 (i) with an unspecified bound.
+
+- IX 2.4 (i) and 2.7.4 for modules; parts of IX 4.5–4.7 (curves over an algebraically closed field);
+  XIII 1.1 and 2.1; XIV 1.2; XVII 5.3.6 (`Λ` commutative) and 5.3.8; XVIII 3.2.6 (Poincaré duality) for
+  `X` proper and connected and `n = ℓ` prime; parts of XVIII 3.1.8 and 3.1.12–3.1.14.
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

@@ -4,10 +4,16 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXVIII.UpperShriek
+import SGA.SGA4.ExposeXVIII.PoincareDuality
+import SGA.SGA4.ExposeXVIII.UpperShriekFunctoriality
+import SGA.SGA4.ExposeXVIII.UpperShriekOpenImmersion
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!
 
+* `PoincareDuality`: XVIII 3.2.6 for `X` proper and connected and `n = ℓ` prime, over an
+  algebraically closed field;
+* `UpperShriekFunctoriality`, `UpperShriekOpenImmersion`: parts of XVIII 3.1.8, 3.1.12–3.1.14;
 * `UpperShriek`: XVIII 3.1.4 (`Rf^!`), 3.1.7 (i) with an unspecified bound, 3.1.10.
 
 Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the

@@ -15,6 +15,7 @@ import SGA.SGA2.ExposeXI.ParafactorialPair
 import SGA.SGA2.ExposeXI.ParafactorialLocal
 import SGA.SGA2.ExposeXI.ParafactorialDescent
 import SGA.SGA2.ExposeXI.PicardLefschetz
+import SGA.SGA2.ExposeXI.ClassGroupColimit
 
 /-!
 # SGA 2, Exposé XI: Lefschetz theorems for the Picard group
@@ -39,5 +40,7 @@ SGA 2 X (`Lef`, `Leff`) and the Stacks Project in Lean.
   `FactorialCriterion`: XI.3.3–3.7, XI.3.9, XI.3.10 and XI.3.14 (Samuel's conjecture);
 * `PicardLefschetz`: XI.3.12 and XI.3.18.
 
-Not proved: XI.3.7.1, XI.3.15. See `docs/formalization.md`.
+* `ClassGroupColimit`: XI.3.7.1 for integral `X`.
+
+Not proved: XI.3.15. See `docs/formalization.md`.
 -/

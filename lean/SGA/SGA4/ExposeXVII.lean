@@ -4,10 +4,12 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXVII.CompactSupport
+import SGA.SGA4.ExposeXVII.Constructibility
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports
 
+* `Constructibility`: XVII 5.3.6 (`Λ` commutative) and 5.3.8;
 * `CompactSupport`: `Rf_!` through a chosen compactification (Nagata), parts of XVII 3.2.6 and
   5.1.8, 5.1.16 (the triangle of an open subscheme and its closed complement), 5.2.6 (base
   change), 5.2.8 (fibres) and 5.2.9 (projection formula).

@@ -26,6 +26,12 @@ import SGA.SGA2.ExposeXII.NormalFlatnessDepth
 import SGA.SGA2.ExposeXII.PurityAscent
 import SGA.SGA2.ExposeXII.FlatPurityAscent
 import SGA.SGA2.ExposeXII.NormalFlatnessFundamentalGroup
+import SGA.SGA2.ExposeXII.LayerVanishing
+import SGA.SGA2.ExposeXII.NormalFlatnessPicard
+import SGA.SGA2.ExposeXII.NormalFlatnessSplitting
+import SGA.SGA2.ExposeXII.NormalFlatnessFiniteness
+import SGA.SGA2.ExposeXII.NormalFlatnessExistence
+import SGA.SGA2.ExposeXII.ExistenceCoherent
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes
@@ -53,7 +59,10 @@ regular is never needed.
 * `DepthVanishingAll`, `DepthVanishingIff`: XII.1.4 (i) ⇔ (ii) (`depthVanishingStatement`);
 * `ComparisonInjective`, `FaithfulCompletion`: XII.2.2 for `i = n` (injectivity) and XII.2.4;
 * `NormalFlatnessDepth`, `NormalFlatnessFundamentalGroup`, `PuncturedSpectrumComplete`,
-  `PurityAscent`, `FlatPurityAscent`: parts of XII.4.2 and 4.5–4.8.
+  `PurityAscent`, `FlatPurityAscent`, `LayerVanishing`, `NormalFlatnessPicard`,
+  `NormalFlatnessSplitting`, `NormalFlatnessFiniteness`, `NormalFlatnessExistence`: XII.4.5–4.8 and
+  parts of 4.2;
+* `ExistenceCoherent`: XII.3.1 over a field.
 
 See `docs/formalization.md`.
 -/
