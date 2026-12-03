@@ -891,6 +891,7 @@ import SGA.Foundations.Limits.FibrePropertiesConnected
 import SGA.Foundations.Limits.FibrePropertiesConstructible
 import SGA.Foundations.Limits.FibrePropertiesDescent
 import SGA.Foundations.Limits.FibrePropertiesLimit
+import SGA.Foundations.Limits.PointsOverAlgClosed
 import SGA.Foundations.Limits.PolynomialApproximation
 import SGA.Foundations.Limits.PropertiesLimit
 import SGA.Foundations.Limits.PropertiesLimitClosedImmersion
@@ -933,12 +934,14 @@ import SGA.Foundations.Projective.CurveProjective
 import SGA.Foundations.Projective.CurveProjectiveChart
 import SGA.Foundations.Projective.FunctionFieldRegular
 import SGA.Foundations.Projective.HypersurfaceCone
+import SGA.Foundations.Projective.HypersurfaceSmooth
 import SGA.Foundations.Projective.PlaneModelCurve
 import SGA.Foundations.Projective.PlaneModelEquation
 import SGA.Foundations.Projective.PlaneModelFamily
 import SGA.Foundations.Projective.PlaneModelHypersurface
 import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
+import SGA.Foundations.Projective.PowerMap
 import SGA.Foundations.RootSystem.BaseChange
 import SGA.Foundations.Semistable.Components
 import SGA.Foundations.Semistable.CurveStatements

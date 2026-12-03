@@ -60,7 +60,7 @@ Every numbered statement is proved, with these qualifications:
   - I.10.3 for connected coverings, as an equivalence
     `connectedEtaleCoveringEquivalence : (ConnectedEtaleCovering Y)ᵒᵖ ≌ UnramifiedExtension Y`,
     whose inverse is the normalization (`nonempty_functionFieldFunctor_obj_normalization_iso`).
-    For a finite product of fields only the objects are treated: the normalization of `Y` in
+    For a finite product of fields, the normalization of `Y` in
     `∏ Lᵢ` is étale iff each normalization in `Lᵢ` is (`etale_fromNormalization_pi_iff`,
     `isUnramifiedOverScheme_pi`). The equivalence for all coverings is
     `etaleCoveringEquivalence` (`ExposeV/NormalCoveringsAlgebras.lean`).
@@ -108,7 +108,7 @@ II.2.5 (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`) and the sufficie
   (`extensionObstruction_eq_zero_iff`), so an extension exists when `H¹ = 0`
   (`exists_extension_of_isZero_sheafCohomologyOne`). The class lies in `H¹(Y, i_*𝒢)` (as
   `sheafCohomologyOne`); for the class on `Y₀` see `gradedExtensionObstruction_eq_zero_iff`. The group is `ℋom(g^*Ω, 𝒞)`
-  throughout; it is not rewritten as `g₀^*𝔤 ⊗ gr^{n+1}`.
+  here; as `g₀^*𝔤 ⊗ gr^{n+1}`, for finitely generated projective graded pieces, it is in `gradedExtensionObstruction`.
 - III.5.6 and III.5.7, for affine formal schemes.
 - III.5.8, for affine formal schemes.
 - The identification `𝒢ₙ ≅ g₀^*𝔤 ⊗ grⁿ` for `Y` flat over `R` with `grⁿ` free
@@ -160,8 +160,8 @@ II.2.5 (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`) and the sufficie
   `𝒢 = ℋom(Ω, f^*𝒞)` on `Xₙ` in place of SGA's `𝔤 ⊗ gr` on `X₀`.
 - III.5.6 and III.6.10 for a general ideal with projective graded pieces
   (`exists_homTower_of_projective`, `exists_smooth_tower_of_projective`,
-  `exists_isoTower_of_projective`; `ExposeIII/GradedExtension.lean`, `GradedFormalLift.lean`). The
-  sentence of III.5.6 saying which group contains the obstruction is not stated.
+  `exists_isoTower_of_projective`; `ExposeIII/GradedExtension.lean`, `GradedFormalLift.lean`). For the
+  group that contains the obstruction see `gradedExtensionObstruction` (`ObstructionGroupTensor`).
 
 III.6.3 without a diagonal condition is `nonempty_smoothLift_iff_smoothLiftObstruction`; III.7.1 for locally free
 sheaves is `nonempty_locallyFreeLift_iff`, and `nonempty_locallyFreeLift_of_flat` for flat `X`.
@@ -267,7 +267,8 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 - IX.5.6 with SGA's hypotheses (`connectedSpace_and_surjective_map_and_ker_map_eq`,
   `ExposeIX/ConnectedFibresDescent.lean`).
 - IX.6.10, by a simpler example than SGA's (`exists_isGeometricallyTrivial_and_not_exists_iso_pullback`,
-  `ExposeIX/NonProperDescentCounterexample.lean`); the remarks on universally open maps are not done.
+  `ExposeIX/NonProperDescentCounterexample.lean`); the remark on universally open maps is false as printed; a corrected form
+  is `isGeometricallyTrivial_iff_of_flat`.
 - IX.6.12 for `X'` étale, separated and quasi-compact over `X` (SGA does not say separated)
   (`isConstructible_setOf_isGeometricallyTrivialAt`), and over a Jacobson base
   (`forall_isGeometricallyTrivialAt_of_forall_isClosed`).
@@ -279,7 +280,7 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 - IX.5.2 for schemes, without IX.5.1 and with `S'` and `S''` possibly disconnected, when `S` is
   noetherian and connected and `g` is proper and surjective instead of an effective descent
   morphism (`isTopologicallyFG_etaleFundamentalGroup_of_isProper_of_surjective`).
-- IX.5.4 (pinching): only the consequence "`π₁(S')` is topologically finitely generated if
+- IX.5.4 (pinching; the full statement, corrected, is below): also the consequence "`π₁(S')` is topologically finitely generated if
   `π₁(S)` is", under hypotheses that replace SGA's: `g` proper and surjective, `S` locally
   noetherian, `S'` connected, everything over a separably closed field `k`, the points of
   `S' ×_S S'` off the diagonal finitely many and closed, `S' ×_S S' ×_S S'` with finitely many
@@ -371,13 +372,13 @@ map `Symⁿ(X) → J` with the expected properties.
 
 **Partial:**
 
-- X.1.7, in full: any base point with values in an algebraically closed field, `X` not necessarily
+- X.1.7, complete: any base point with values in an algebraically closed field, `X` not necessarily
   reduced (`bijective_map_prod_of_isAlgClosed`, `ExposeX/ProductGeneral.lean`).
 - X.2.14 (remark), only the sentence "`R ≅ κ⟦T⟧`": a complete discrete valuation ring of
   characteristic `p > 0` is isomorphic to the power series ring over its residue field
   (`nonempty_ringEquiv_powerSeries_of_charP`, `ExposeX/EqualCharacteristicDVR.lean`, Cohen's
   structure theorem from the Stacks library). Tamagawa's theorem quoted there is not formalized.
-- X.3.10 for `g = 0`: a proper smooth curve of genus 0 over an algebraically closed field is
+- X.3.10 (every genus: `exists_isProLSurfaceGroup_primeToP_universe`), and for `g = 0`: a proper smooth curve of genus 0 over an algebraically closed field is
   simply connected (`subsingleton_etaleFundamentalGroup_of_genus_eq_zero`), so `π₁(X₀)^(p)` is
   trivial (`subsingleton_primeToQuotient_of_genus_eq_zero`; `ExposeX/GenusZero.lean`). Curves and
   the genus are the Stacks library's `IsCurve` and `genus`; the proof is that library's
@@ -396,8 +397,8 @@ map `Symⁿ(X) → J` with the expected properties.
   existence (`isTopologicallyFG_etaleFundamentalGroup_of_mk_le_continuum`); in characteristic `p`,
   a lift of the curve to the Witt vectors `W(k)` (III.7.4), the specialization X.2.4 from the
   geometric generic fibre, and the characteristic-0 case
-  (`isTopologicallyFG_of_smoothOfRelativeDimension_one`). Outside universe 0 it is open (moving
-  proper schemes over countable fields and their π₁ between universes).
+  (`isTopologicallyFG_of_smoothOfRelativeDimension_one`). Every universe:
+  `topologicallyFiniteStatement_universe`.
 
 **X.1.6**, for any `X` (`range_map_fst_eq_ker_map`, `boundary_eq_iff`, `mem_range_boundary_iff`,
 `mem_range_componentsMap_iff`, `surjective_connectedComponentsMap`;
@@ -440,7 +441,8 @@ Serre's surface with its free action (`FermatHypersurface*`, `serreZariskiExampl
 
 X.2.6 and X.3.10 are `exists_isProLSurfaceGroup_of_charZero_universe` and
 `exists_isProLSurfaceGroup_primeToP_universe`; X.2.8 is `not_isProLSurfaceGroup_abelianVariety`; X.3.7 is
-`nonempty_iso_principalCovering_iff`; X.2.5 is in part (plane curves, cones, abelian schemes).
+`nonempty_iso_principalCovering_iff`; X.2.5 is complete (cones, plane curves,
+abelian schemes, and the degenerations `cuspidalDegeneration`, `tangentDegeneration`, `secantDegeneration`).
 
 **Not stated:** X.2.7, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.11 (remarks).
 
@@ -551,16 +553,17 @@ After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itsel
 
 - XII.1.1–XII.1.2, for separated `X` only: the analytic space `X^an` glued from affine charts,
   `φ : X^an → X` and `f^an` (`AnalyticGluing.analyticSpace`, `AnalyticGluing.analyticMap`), with
-  underlying space `X(ℂ)` (`AnalyticGluing.pointsHomeomorph`). SGA's universal property of
-  `X^an` is proved only for affine `X`.
+  underlying space `X(ℂ)` (`AnalyticGluing.pointsHomeomorph`). For every `X`, separated or
+  not, with SGA's universal property, see `AnalyticUniversal`.
 
 **§3, on the spaces of points `X(ℂ)`:**
 
 - XII.3.1 (viii) and XII.3.2 (i), (ii), in both directions.
-- XII.3.1 (vii), (xi) and XII.3.2 (v), (vi), in one direction on points; for `f^an` see below.
+- XII.3.1 (vii), (xi) and XII.3.2 (v), (vi), in one direction on points; both directions, for every `X` and `Y`, are in
+  `MorphismComparisonAnyScheme`.
 - XII.3.3 a): étale morphisms give local homeomorphisms.
 
-**§3, for `f^an`**, with `X` and `Y` separated (all in `AnalyticGluing`):
+**§3, for `f^an`**, with `X` and `Y` separated (all in `AnalyticGluing`; for every `X` and `Y` see the end of this list):
 
 - XII.3.1 (i) (`flat_iff_forall_flat_stalkMap_analyticMap`).
 - XII.3.1 (ii) (`formallyUnramified_iff_forall_map_maximalIdeal_analyticMap`).
@@ -585,7 +588,7 @@ After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itsel
   XII.3.2 (iii)–(vi) are `isImmersion_iff_map`, `isClosedImmersion_iff_map`, `isProper_iff_map`, `isFinite_iff_map`, with
   `mono_tfae` (`notes/log/2026-12-03-sga1-next12-plane-curves-symmetric-powers.md`).
 
-**Out of scope**, with what is proved:
+**§4 and §5**, with what is proved:
 
 - §4 (GAGA): XII.4.3–XII.4.6 are stated (`ExposeXII/GAGA.lean`) and proved (XII.4.5:
   `analyticFullyFaithfulStatement`, `ExposeXII/GAGAMorphism.lean`); XII.4.1 and XII.4.2 are in
@@ -681,7 +684,9 @@ XII.2.5 is in `NormalConnectedComplement`, the agreement of `θ_p` with SGA's Le
 in `NormalCoveringsFullyFaithful`; XII.5.4 has uniqueness only (`GrauertRemmert`), and XII.5.5 its first part
 (`SinCoveringNoExtension`).
 
-**Not formalized:** existence in XII.5.4 (`GrauertRemmertStatement`); XII.5.5 in codimension 2. The current list is `notes/topics/sga1-open-items.md`.
+Existence in XII.5.4 is proved for the analytic space of a normal scheme (`nonempty_normalExtension_of_scheme`).
+
+**Not formalized:** existence in XII.5.4 in general (`GrauertRemmertStatement`); XII.5.5 in codimension 2. The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -827,7 +832,8 @@ The exposé READMEs under `translation/SGA1/` record, in a table "Found during t
 formalization", the points where SGA 1 is wrong or needs an extra hypothesis, with the Lean
 declaration that proves or records the corrected form. They concern I.7.9, I.9.8, I.10.4 (ii),
 II.2.5 (and with it the sufficiency in II.2.6),
-I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, IX.5.4, IX.6.1 (`not_exactSequenceStatement`), X.1.10, the uniqueness
+I.10.7 and I.10.9, V.6.8, V.6.11, V.6.12, the remarks after VI.6.1, VI.9, IX.5.4, IX.6.1 (`not_exactSequenceStatement`), the end of IX.6.10
+(`exists_universallyOpen_and_not_exists_iso_pullback`), XIII.4.5.1 (`isEmpty_rigidPrincipalClasses_equiv_contHomConj`), X.1.10, the uniqueness
 of the group structure on a principal covering of an abelian variety in XI.2, and the proof of
 XIII.1.3.1 (recorded in the definition `IsCohomologicallyProperLEZeroGroup`). The same READMEs
 list misprints found by the translators (for example IX.2.5, `S'' → S`).
@@ -1042,6 +1048,10 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`bijective_map_prod_spec`), both connected; `invarianceCharZeroStatement`; 2.4 2) case a) for groups; 4.4 first part; the
   fibre at another point in 4.5.3; existence of paths in 2.10
   (`notes/log/2026-12-03-axiom-xiii23-kunneth-constructible-groups.md`).
+- 4.6 in characteristic 0 in full (`bijective_map_prod_of_connectedSpace`); 4.4 third part over a locally noetherian base,
+  without its last sentence; 1.1, 1.6 in dimension `≤ 1`, 1.10.4 for direct images and 1.12 for stacks in groupoids
+  given by their extension to all `X`-schemes; 2.6 for locally constant finite groups, 2.7 1), 2.9 and 3.2 2) in part
+  (`notes/log/2026-12-03-axiom-xiii24-stacks-definition-normal-crossings.md`).
 
 Open: 4.4–4.8 (each of 4.4–4.6 in part, 4.7 and 4.8 in part), 2.10 for tame `π₁`, 2.11, 2.12, 1.10–1.12, 1.4 and 1.8 for general stacks, the
 non-abelian XV 2.1.
@@ -1692,8 +1702,8 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; the relative statements
-over a base `S`; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
+**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; over a base `S`: 3.1–3.4, the
+other half of 4.9, 4.10, and bases that are not affine; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
 XII.3.6, which is `picardLefschetz_zeroScheme` (`ExposeXII/SectionDepth.lean`).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
@@ -1737,7 +1747,10 @@ XII.1.4 (ii) ⇔ (iii), with a smooth surjective map of relative dimension 1 for
 inequality of 5.4 (`notes/log/2026-12-03-sga2-next4-sheaf-ext-duality-geometric-depth.md`). I.1.1, 1.5; VI.1.7.2; XII.1.3 (i) ⇔ (iii)
 ⇔ (iv) in every degree on `ℙʳ`, (i) ⇔ (i bis) for `i ≥ 1`; XIV.5.3–5.5; II.9 (b) ⇒ (a) is false for `i = 2`
 (`exists_not_isIso_stableKoszulExtComparison`)
-(`notes/log/2026-12-03-sga2-next5-one-degree-counterexample-geometric-depth.md`).
+(`notes/log/2026-12-03-sga2-next5-one-degree-counterexample-geometric-depth.md`). Over a noetherian
+affine base, for `f` proper with an ample module: XII.1.5, 1.6, 2.1–2.5, and the half of 3.5, 3.6 and 4.9 that needs only
+`Lef`; XII.1.3 (i) ⇔ (iii) for every projective `X` over a field; XIV.3.4
+(`notes/log/2026-12-03-sga2-next6-lefschetz-over-a-base.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1807,6 +1820,10 @@ second part, 5.5, 5.8 b); IX 5.1–5.3, 5.5, 5.6 b), 6.8 and XVII 2.5 over any b
 
 Also (`notes/log/2026-12-03-sga3-13-scheme-of-multiplicative-subgroups.md`): XI 4.1 as in SGA (`exists_subgroupScheme`), 5.8 a),
 5.1 bis–5.3 bis, 5.4 bis in part, 5.9, 3.10, 2.3 bis. XI 3.12 a) is false as printed (`G = 𝔾_m`, by hand).
+
+Also (`notes/log/2026-12-03-sga3-14-maximal-tori-cartan-subgroups.md`): XI 2.2 bis for affine `G`, 5.5 bis, 5.10; XI 3.12 a) is
+false as printed; XII 1.2–1.4, 1.7–1.10, 1.12–1.15, 1.17, 2.1, 2.3, 3.1–3.4, 4.1–4.3 for smooth affine `G`, in part and
+partly under `MaximalToriConjugateStatement` (Borel's theorem, not proved); XII 2.3 is false unless `T` is maximal (on paper).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 

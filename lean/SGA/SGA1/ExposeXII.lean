@@ -231,6 +231,7 @@ import SGA.SGA1.ExposeXII.NormalCoveringsFullyFaithful
 import SGA.SGA1.ExposeXII.GrauertRemmert
 import SGA.SGA1.ExposeXII.SinCovering
 import SGA.SGA1.ExposeXII.SinCoveringNoExtension
+import SGA.SGA1.ExposeXII.GrauertRemmertAlgebraic
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

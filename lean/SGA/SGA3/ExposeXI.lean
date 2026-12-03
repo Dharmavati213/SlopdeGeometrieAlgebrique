@@ -44,6 +44,10 @@ import SGA.SGA3.ExposeXI.SubgroupConjugation
 import SGA.SGA3.ExposeXI.SubgroupNormalizer
 import SGA.SGA3.ExposeXI.WeylGroup
 import SGA.SGA3.ExposeXI.SmoothMono
+import SGA.SGA3.ExposeXI.SubgroupOrbits
+import SGA.SGA3.ExposeXI.SubgroupTorsion
+import SGA.SGA3.ExposeXI.WeylCount
+import SGA.SGA3.ExposeXI.FiniteSubgroupsCounterexample
 
 /-!
 # SGA 3, Exposé XI: representability criteria

@@ -45,6 +45,15 @@ import SGA.SGA2.ExposeXII.CohomologyVanishing
 import SGA.SGA2.ExposeXII.ProjectingCone
 import SGA.SGA2.ExposeXII.CohomologyVanishingAllDegrees
 import SGA.SGA2.ExposeXII.GradedCohomology
+import SGA.SGA2.ExposeXII.FibreSyzygy
+import SGA.SGA2.ExposeXII.NegativeTwists
+import SGA.SGA2.ExposeXII.RelativeDepth
+import SGA.SGA2.ExposeXII.ClosedImmersionFibreDepth
+import SGA.SGA2.ExposeXII.RelativeDepthVanishing
+import SGA.SGA2.ExposeXII.CohomologyVanishingProjective
+import SGA.SGA2.ExposeXII.RelativeComparison
+import SGA.SGA2.ExposeXII.RelativeLefschetz
+import SGA.SGA2.ExposeXII.RelativeFundamentalGroup
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

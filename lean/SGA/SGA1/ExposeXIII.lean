@@ -313,6 +313,17 @@ import SGA.SGA1.ExposeXIII.KunnethCharZero
 import SGA.SGA1.ExposeXIII.TameR1EtaleAny
 import SGA.SGA1.ExposeXIII.TameFromBase
 import SGA.SGA1.ExposeXIII.TameR1FromBase
+import SGA.SGA1.ExposeXIII.BigStack
+import SGA.SGA1.ExposeXIII.BigStackExactDiagrams
+import SGA.SGA1.ExposeXIII.NormalCrossingsConnected
+import SGA.SGA1.ExposeXIII.NormalCrossingsHomotopySequence
+import SGA.SGA1.ExposeXIII.FiniteEtaleSpecializesProper
+import SGA.SGA1.ExposeXIII.TamePrimeToPCorollaries
+import SGA.SGA1.ExposeXIII.NormalCrossingsSpecialization
+import SGA.SGA1.ExposeXIII.KunnethLocallyConstant
+import SGA.SGA1.ExposeXIII.KunnethAnyBase
+import SGA.SGA1.ExposeXIII.KunnethAnyBaseGlue
+import SGA.SGA1.ExposeXIII.KunnethAnyBaseMain
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

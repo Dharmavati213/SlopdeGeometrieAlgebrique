@@ -151,6 +151,10 @@ import SGA.SGA1.ExposeXI.ValuationDeterminant
 import SGA.SGA1.ExposeXI.FermatDegeneration
 import SGA.SGA1.ExposeXI.SymmetricPower
 import SGA.SGA1.ExposeXI.JacobianFundamentalGroup
+import SGA.SGA1.ExposeXI.PlaneDegeneration
+import SGA.SGA1.ExposeXI.CuspidalCubic
+import SGA.SGA1.ExposeXI.UnionSimplyConnected
+import SGA.SGA1.ExposeXI.ConicAndLine
 /-!
 # SGA 1, Exposé XI — Examples and complements
 
