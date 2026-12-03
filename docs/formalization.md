@@ -681,17 +681,14 @@ After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itsel
   an abstract isomorphism, with no generators identified with loops or inertia).
 
 XII.2.5 is in `NormalConnectedComplement`, the agreement of `θ_p` with SGA's Leray maps in `RelativeComparisonLeray`, XII.5.3
-in `NormalCoveringsFullyFaithful`; XII.5.4 has uniqueness only (`GrauertRemmert`), and XII.5.5 its first part
-(`SinCoveringNoExtension`).
+in `NormalCoveringsFullyFaithful`; XII.5.4 is proved in general, with
+uniqueness and without resolution of singularities (`grauertRemmertStatement`, `grauertRemmert_existsUnique`,
+`ExposeXII/GrauertRemmertProof.lean`; `notes/log/2026-12-03-sga1-next16-grauert-remmert-proved.md`). XII.5.5: its first part
+(`SinCoveringNoExtension`), and the codimension 2 part for étale coverings (`grauertRemmertEtaleStatement`). Zariski's example
+of XI.3 over `ℙ¹` is `zariskiExample_projectiveLine`
+(`notes/log/2026-12-03-sga1-next15-grauert-remmert-without-resolution.md`).
 
-Existence in XII.5.4 is proved for the analytic space of a normal scheme (`nonempty_normalExtension_of_scheme`,
-`nonempty_normalExtension_of_scheme_of_etale`), for étale coverings with normal crossings on a regular space, and for Riemann
-surfaces; in general it follows from `LocalParametrizationStatement` and `GrauertRemmertHypersurfaceStatement`, which are not
-proved (`grauertRemmertStatement_of_parametrization`). XII.5.5 in codimension 2 is proved for étale coverings and `X`
-regular along `Y` (`notes/log/2026-12-03-sga1-next15-grauert-remmert-without-resolution.md`). Zariski's example of XI.3
-over `ℙ¹` is `zariskiExample_projectiveLine`.
-
-**Not formalized:** existence in XII.5.4 in general (`GrauertRemmertStatement`); XII.5.5 for ramified coverings. The current list is `notes/topics/sga1-open-items.md`.
+**Not formalized:** XII.5.5 for ramified coverings. The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -1963,6 +1960,9 @@ matches: `notes/topics/sga4-plan.md`.
 - XV 2.1 for sets and groups, with SGA's set of primes and after every change of base
   (`isUniversallyLocallyOneAspherical_of_smooth`; the core is in SGA 1 XIII); XV 2.5, 2.6 for strictly henselian `A`; XVI 2.2
   for groups and `q = 1` (`notes/log/2026-12-03-sga4-18-smooth-locally-aspherical.md`).
+
+- XVI 1.6 for groups as in SGA (`bijective_H1_of_isSepClosed`); XVI 1.1, 1.2, 1.4 a), 1.5 and XV 1.9, 1.16, 2.2 for groups in
+  part (`notes/log/2026-12-03-sga4-19-smooth-base-change-groups.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

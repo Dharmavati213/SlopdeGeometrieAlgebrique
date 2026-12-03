@@ -82,7 +82,7 @@ theorem existsUnique_iso (hX : IsAnalyticSpaceOver ℂ X s) (hY : IsAnalyticSubs
 
 end NormalExtension
 
-/-- XII.5.4 (existence, statement only): the theorem of Grauert and Remmert. Let `X` be a normal analytic space over `ℂ`, `Y` a closed
+/-- XII.5.4 (existence; proved in `GrauertRemmertProof`): the theorem of Grauert and Remmert. Let `X` be a normal analytic space over `ℂ`, `Y` a closed
 analytic subset with dense complement `U`, and `U'` a normal finite covering of `U`. If `U'` is étale over `U` off a nowhere dense closed
 analytic subset `S` of `X`, then `U'` extends to a normal finite covering of `X`.
 

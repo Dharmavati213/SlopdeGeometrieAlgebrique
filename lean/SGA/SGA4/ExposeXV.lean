@@ -8,6 +8,9 @@ import SGA.SGA4.ExposeXV.QuasiFinite
 import SGA.SGA4.ExposeXV.SplitAlongHypersurface
 import SGA.SGA4.ExposeXV.FlatMorphisms
 import SGA.SGA4.ExposeXV.LocalAsphericity
+import SGA.SGA4.ExposeXV.AsphericalMorphisms
+import SGA.SGA4.ExposeXV.AffineSpace
+import SGA.SGA4.ExposeXV.AsphericalComposition
 
 /-!
 # SGA 4, Exposé XV: acyclic morphisms

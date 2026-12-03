@@ -599,6 +599,7 @@ import SGA.Foundations.Topology.CoveringMapOn
 import SGA.Foundations.Topology.CoveringOfCharts
 import SGA.Foundations.Topology.CoveringOfFunctor
 import SGA.Foundations.Topology.CoveringProd
+import SGA.Foundations.Topology.DominatingCovering
 import SGA.Foundations.Topology.FiniteCovering
 import SGA.Foundations.Topology.FiniteCoveringMonodromy
 import SGA.Foundations.Topology.FundamentalGroupFG
@@ -656,7 +657,9 @@ import SGA.Foundations.Analytic.FiniteMapGrauert
 import SGA.Foundations.Analytic.FiniteMapHomExists
 import SGA.Foundations.Analytic.FiniteMapHomExt
 import SGA.Foundations.Analytic.FiniteMapIntegral
+import SGA.Foundations.Analytic.FiniteMapLift
 import SGA.Foundations.Analytic.FiniteMapPresentation
+import SGA.Foundations.Analytic.FiniteMapSpreading
 import SGA.Foundations.Analytic.FiniteMapStalk
 import SGA.Foundations.Analytic.FiniteMapStalkFinite
 import SGA.Foundations.Analytic.FiniteMapStatements
@@ -824,14 +827,18 @@ import SGA.Foundations.CommAlg.GaloisDualBasisTensor
 import SGA.Foundations.CommAlg.GenericLine
 import SGA.Foundations.CommAlg.GradedTorsor
 import SGA.Foundations.CommAlg.GradedTorsorFree
+import SGA.Foundations.CommAlg.GrauertRemmertCriterion
 import SGA.Foundations.CommAlg.GroupAlgebra
 import SGA.Foundations.CommAlg.GroupAlgebraTorsion
+import SGA.Foundations.CommAlg.HenselianFiberAlgebra
 import SGA.Foundations.CommAlg.HenselianGroupLike
 import SGA.Foundations.CommAlg.HironakaCompletion
 import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.HopfDual
 import SGA.Foundations.CommAlg.HopfDualPoints
+import SGA.Foundations.CommAlg.IntegralClosureAdjoinRoot
+import SGA.Foundations.CommAlg.IntegralFractionsProduct
 import SGA.Foundations.CommAlg.InvariantIntegral
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite

@@ -244,6 +244,29 @@ import SGA.SGA1.ExposeXII.GrauertRemmertCurves
 import SGA.SGA1.ExposeXII.CoveringNullHomotopic
 import SGA.SGA1.ExposeXII.GrauertRemmertCodimTwo
 import SGA.SGA1.ExposeXII.GrauertRemmertReduction
+import SGA.SGA1.ExposeXII.FibrewiseCovering
+import SGA.SGA1.ExposeXII.IntegralSeparatingFunction
+import SGA.SGA1.ExposeXII.SquarefreeFamily
+import SGA.SGA1.ExposeXII.SheetSeparation
+import SGA.SGA1.ExposeXII.SheetPolynomial
+import SGA.SGA1.ExposeXII.SheetPolynomialFamily
+import SGA.SGA1.ExposeXII.IsolatedPoint
+import SGA.SGA1.ExposeXII.LocalParameters
+import SGA.SGA1.ExposeXII.FiniteMapSheets
+import SGA.SGA1.ExposeXII.LocalParametrizationGerm
+import SGA.SGA1.ExposeXII.LocalParametrizationProof
+import SGA.SGA1.ExposeXII.IdealSpreading
+import SGA.SGA1.ExposeXII.RadicalSpreading
+import SGA.SGA1.ExposeXII.NormalLocusOpen
+import SGA.SGA1.ExposeXII.PolynomialApproximation
+import SGA.SGA1.ExposeXII.FiniteModel
+import SGA.SGA1.ExposeXII.GermLift
+import SGA.SGA1.ExposeXII.NormalizationModel
+import SGA.SGA1.ExposeXII.NormalizationProof
+import SGA.SGA1.ExposeXII.NormalizationTheorem
+import SGA.SGA1.ExposeXII.HypersurfaceCoordinates
+import SGA.SGA1.ExposeXII.GrauertRemmertComparison
+import SGA.SGA1.ExposeXII.GrauertRemmertProof
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -358,7 +381,9 @@ XII.5.1 in general is `schemeRiemannExistenceStatement` (`RiemannHigherNormal` a
 XII.1.1 and XII.1.2 for every `X` are in `AnalyticUniversal`. XII.4.1 and XII.4.2 are in `RelativeComparison*` (the general
 case is `RelativeComparisonGeneral`). XII.2.5 is in `NormalConnectedComplement`, XII.5.3 in `NormalCoveringsFullyFaithful`.
 
-Open: the existence part of XII.5.4 (`GrauertRemmertStatement`) and XII.5.5 in codimension 2; strong local
+XII.5.4 is `grauertRemmertStatement` (`GrauertRemmertProof`).
+
+Open: XII.5.5 for ramified coverings in codimension 2; strong local
 contractibility of `X(ℂ)` for singular `X` of dimension `≥ 2` (`LocallyContractibleStatement`, not
 needed for XII.5.2). `notes/topics/sga1-open-items.md` has the current list.
 

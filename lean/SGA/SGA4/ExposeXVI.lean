@@ -11,6 +11,18 @@ import SGA.SGA4.ExposeXVI.FibrewiseDenseOpen
 import SGA.SGA4.ExposeXVI.FibrewiseDenseClopen
 import SGA.SGA4.ExposeXVI.ProperLocallyAcyclicGroups
 import SGA.SGA4.ExposeXVI.ProperSmoothGroups
+import SGA.SGA4.ExposeXVI.AsphericalLimits
+import SGA.SGA4.ExposeXVI.CurveScalarExtension
+import SGA.SGA4.ExposeXVI.UnionSmoothConnected
+import SGA.SGA4.ExposeXVI.FieldExtensionLocal
+import SGA.SGA4.ExposeXVI.FieldProductAspherical
+import SGA.SGA4.ExposeXVI.FieldExtensionGroups
+import SGA.SGA4.ExposeXVI.FieldProductGeneral
+import SGA.SGA4.ExposeXVI.FieldExtensionCohomology
+import SGA.SGA4.ExposeXVI.MilnorFibresAllPoints
+import SGA.SGA4.ExposeXVI.SmoothBaseChangeGroups
+import SGA.SGA4.ExposeXVI.SmoothBaseChangeNear
+import SGA.SGA4.ExposeXVI.FieldExtensionAspherical
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications

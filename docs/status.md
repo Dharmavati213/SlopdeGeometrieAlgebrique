@@ -127,7 +127,7 @@ every numbered statement is proved, possibly with the restrictions listed in
 - [ ] **XII** Algebraic geometry and analytic geometry
   - §§1–4 proved, for every `X` locally of finite type over `ℂ`
   - §5: XII.5.1 (Riemann existence) and XII.5.2 proved for every `X` locally of finite type over `ℂ`;
-    XII.5.3 proved, XII.5.4 (uniqueness only) and XII.5.5 in part
+    XII.5.3 and XII.5.4 proved, XII.5.5 for étale coverings
 - [ ] **XIII** Cohomological properness
   - §1–§4 and Appendix I in part, including, for sheaves of sets over every base, XIII 1.4,
     1.8 in dimension `≤ 0` and 1.9 (with SGA 4 VIII 5.6); SGA 4 XII 5.5 for étale coverings;

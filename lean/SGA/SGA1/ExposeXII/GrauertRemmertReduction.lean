@@ -10,7 +10,8 @@ import SGA.SGA1.ExposeXII.SinCovering
 /-!
 # SGA 1, XII.5.4: reduction to open subsets of `ℂⁿ`
 
-We prove XII.5.4 (the theorem of Grauert and Remmert) under two conditions. Each condition is stated exactly and is not proved here.
+We prove XII.5.4 (the theorem of Grauert and Remmert) under two conditions. Each condition is stated exactly; both are proved later
+(`localParametrizationStatement`, `grauertRemmertHypersurfaceStatement`; see `GrauertRemmertProof`).
 
 * `LocalParametrizationStatement`: near a point, a normal analytic space has a finite map to an open subset of `ℂᵈ`. This map is étale off
   the zeros of a holomorphic function `δ`, and a given closed analytic subset without interior points lies over these zeros.
@@ -74,13 +75,13 @@ structure LocalParametrization {X : LocallyRingedSpace.{0}} (s : X ⟶ specField
     LocallyRingedSpace.IsOpenImmersion (X₀.ofRestrict W.isOpenEmbedding ≫ q)
   subset : ω.base ⁻¹' Y ⊆ q.base ⁻¹' zeros isOpen_V δ
 
-/-- Local parametrization (statement only): a normal analytic space has local parametrizations that are adapted to a given closed analytic
+/-- Local parametrization (proved later: `localParametrizationStatement`): a normal analytic space has local parametrizations that are adapted to a given closed analytic
 subset without interior points. (Noether normalization for analytic spaces; Grauert–Remmert, *Coherent analytic sheaves*, 3.3 and 3.4.) -/
 def LocalParametrizationStatement : Prop :=
   ∀ (X : LocallyRingedSpace.{0}) (s : X ⟶ specField ℂ), IsAnalyticSpaceOver ℂ X s → T2Space X.toPresheafedSpace →
     IsNormalSpace X → ∀ Y : Set X, IsAnalyticSubset Y → Dense Yᶜ → ∀ y : X, Nonempty (LocalParametrization s Y y)
 
-/-- XII.5.4 for hypersurfaces in open subsets of `ℂᵈ` (statement only): let `δ` be a holomorphic function on an open subset `V` of `ℂᵈ`
+/-- XII.5.4 for hypersurfaces in open subsets of `ℂᵈ` (proved later: `grauertRemmertHypersurfaceStatement`): let `δ` be a holomorphic function on an open subset `V` of `ℂᵈ`
 whose zeros have no interior points. Every finite étale covering of `V ∖ {δ = 0}` extends to a normal finite covering of `V`. -/
 def GrauertRemmertHypersurfaceStatement : Prop :=
   ∀ (d : ℕ) (V : Set (Fin d → ℂ)) (hV : IsOpen V) (δ : (Fin d → ℂ) → ℂ) (hδ : ∀ z ∈ V, AnalyticAt ℂ δ z),
