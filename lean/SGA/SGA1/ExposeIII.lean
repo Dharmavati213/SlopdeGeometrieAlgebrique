@@ -87,6 +87,9 @@ import SGA.SGA1.ExposeIII.LocallyFreeLifting
 import SGA.SGA1.ExposeIII.GerbeClass
 import SGA.SGA1.ExposeIII.LiftObstructionGeneral
 import SGA.SGA1.ExposeIII.LocallyFreeLiftingFlat
+import SGA.SGA1.ExposeIII.DifferenceTorsor
+import SGA.SGA1.ExposeIII.LiftOpenGluing
+import SGA.SGA1.ExposeIII.LiftDirectImageTorsor
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 

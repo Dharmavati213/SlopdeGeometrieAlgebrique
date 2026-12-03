@@ -150,6 +150,7 @@ import SGA.SGA1.ExposeXI.UnirationalSimplyConnected
 import SGA.SGA1.ExposeXI.ValuationDeterminant
 import SGA.SGA1.ExposeXI.FermatDegeneration
 import SGA.SGA1.ExposeXI.SymmetricPower
+import SGA.SGA1.ExposeXI.JacobianFundamentalGroup
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

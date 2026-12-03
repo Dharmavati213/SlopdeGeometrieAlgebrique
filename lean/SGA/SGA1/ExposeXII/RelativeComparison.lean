@@ -23,7 +23,7 @@ Let `f : X ⟶ Y` be a morphism of `ℂ`-schemes and `F` an `𝒪_X`-module.
 
 SGA defines `θ_p` with edge maps of two Leray spectral sequences. We use injective resolutions: if `I` is an
 injective resolution of `F` and `J` one of `F^an`, then `θ_p` is the map on cohomology of
-`(f_* I)^an ⟶ f^an_* I^an ⟶ f^an_* J`. We do not prove that the two definitions agree.
+`(f_* I)^an ⟶ f^an_* I^an ⟶ f^an_* J`. The two definitions agree: see `RelativeComparisonLeray`.
 -/
 
 noncomputable section

@@ -734,7 +734,8 @@ but is not isomorphic over `X` to `X ×_S S'` for any `S`-scheme `S'` (étale or
 SGA's example is the complement of a point in the union of a degenerating conic and the plane of
 its special fibre. The one used here is simpler (see the module docstring). SGA also notes that
 the fibres in its example are geometrically simply connected; here the generic fibre is a line
-minus a point. The rest of the remark, on universally open morphisms, is not formalized. -/
+minus a point. The end of the remark, on universally open morphisms, is
+false: see `exists_universallyOpen_and_not_exists_iso_pullback`. -/
 theorem exists_isGeometricallyTrivial_and_not_exists_iso_pullback (A : Type u) [CommRing A]
     [IsDomain A] [IsDiscreteValuationRing A] (h2 : IsUnit (2 : A)) :
     ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (Y : MorphismProperty.Over FEt ⊤ X),

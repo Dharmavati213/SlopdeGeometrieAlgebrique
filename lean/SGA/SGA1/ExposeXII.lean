@@ -225,6 +225,12 @@ import SGA.SGA1.ExposeXII.MorphismComparisonImmersion
 import SGA.SGA1.ExposeXII.AnalyticModulesAnyScheme
 import SGA.SGA1.ExposeXII.MorphismComparisonAnyScheme
 import SGA.SGA1.ExposeXII.RelativeComparisonNaturalAny
+import SGA.SGA1.ExposeXII.RelativeComparisonLeray
+import SGA.SGA1.ExposeXII.NormalConnectedComplement
+import SGA.SGA1.ExposeXII.NormalCoveringsFullyFaithful
+import SGA.SGA1.ExposeXII.GrauertRemmert
+import SGA.SGA1.ExposeXII.SinCovering
+import SGA.SGA1.ExposeXII.SinCoveringNoExtension
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 
@@ -336,10 +342,12 @@ XII.5.1 in general is `schemeRiemannExistenceStatement` (`RiemannHigherNormal` a
 `analyticFullyFaithfulStatement` (`GAGAMorphism`). XII.3.1 (vii) and XII.3.2 (iii), (v), (vi) are in
 `ProperConverse`, `FiniteConverse` and `InjectiveConverse`.
 
-Open: XII.4.1–XII.4.2 (not stated); XII.3.1 (x) and XII.3.2 (iv); XII.2.5 and XII.5.3–XII.5.5; the
-universal property of `X^an` for non-affine `X`; `X^an` for non-separated `X`; strong local
+XII.1.1 and XII.1.2 for every `X` are in `AnalyticUniversal`. XII.4.1 and XII.4.2 are in `RelativeComparison*` (the general
+case is `RelativeComparisonGeneral`). XII.2.5 is in `NormalConnectedComplement`, XII.5.3 in `NormalCoveringsFullyFaithful`.
+
+Open: the existence part of XII.5.4 (`GrauertRemmertStatement`) and XII.5.5 in codimension 2; strong local
 contractibility of `X(ℂ)` for singular `X` of dimension `≥ 2` (`LocallyContractibleStatement`, not
-needed for XII.5.2). `docs/formalization.md` has the details.
+needed for XII.5.2). `notes/topics/sga1-open-items.md` has the current list.
 
 GAGA (§4) for `X` H-projective, by Serre's route (`GAGASerre` and the `GAGA*` files it imports;
 `SGA.Foundations.Analytic.CechLaurent*`, `ModulesBaseChange*`, `ModulesHomAnalytification*`):

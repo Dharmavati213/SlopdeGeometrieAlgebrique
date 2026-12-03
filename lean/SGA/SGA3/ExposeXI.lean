@@ -29,6 +29,21 @@ import SGA.SGA3.ExposeXI.HomSchemeQuasiAffine
 import SGA.SGA3.ExposeXI.HomSchemeGeneral
 import SGA.SGA3.ExposeXI.HomSchemeCorollaries
 import SGA.SGA3.ExposeXI.FiniteHomScheme
+import SGA.SGA3.ExposeXI.ClosedConditionDescent
+import SGA.SGA3.ExposeXI.SubgroupSheaf
+import SGA.SGA3.ExposeXI.SubgroupGluing
+import SGA.SGA3.ExposeXI.FiniteQuotientChart
+import SGA.SGA3.ExposeXI.SubgroupCharts
+import SGA.SGA3.ExposeXI.SubgroupPairs
+import SGA.SGA3.ExposeXI.SubgroupQuotient
+import SGA.SGA3.ExposeXI.SubgroupScheme
+import SGA.SGA3.ExposeXI.SubgroupSchemeSpec
+import SGA.SGA3.ExposeXI.SubgroupSchemeBase
+import SGA.SGA3.ExposeXI.SubgroupSchemeMain
+import SGA.SGA3.ExposeXI.SubgroupConjugation
+import SGA.SGA3.ExposeXI.SubgroupNormalizer
+import SGA.SGA3.ExposeXI.WeylGroup
+import SGA.SGA3.ExposeXI.SmoothMono
 
 /-!
 # SGA 3, Exposé XI: representability criteria

@@ -125,16 +125,9 @@ every numbered statement is proved, possibly with the restrictions listed in
   - XI.1.4 for `X` proper but not projective (stronger than SGA), reduced to Hodge symmetry
     `h^{0,q} = h^{q,0}`, which is open; XI.1.4 as in SGA is proved (`serreUnirationalProjectiveStatement`)
 - [ ] **XII** Algebraic geometry and analytic geometry
-  - §1 for separated `X`, with the universal property of `X^an` for affine `X` only;
-    XII.1.3.1 not formalized
-  - §2 except XII.2.5, and except XII.2.1 (ii), (iii), (v) for `X` as a whole (proved at each
-    local ring)
-  - §3 on the spaces of points `X(ℂ)`; for `f^an`, XII.3.1 (i)–(iv), with étale read as flat
-    and unramified and smooth as flat with regular fibres, XII.3.1 (v), (vi) for the fibre local
-    rings only, and XII.3.1 (ix), (xi) and XII.3.2 (i), (ii) for quasi-compact `f`
-  - §4 (GAGA): XII.4.3–XII.4.6 proved for every proper `X`; XII.4.1–4.2 for `X`, `Y` separated
+  - §§1–4 proved, for every `X` locally of finite type over `ℂ`
   - §5: XII.5.1 (Riemann existence) and XII.5.2 proved for every `X` locally of finite type over `ℂ`;
-    XII.5.3–XII.5.5 not formalized
+    XII.5.3 proved, XII.5.4 (uniqueness only) and XII.5.5 in part
 - [ ] **XIII** Cohomological properness
   - §1–§4 and Appendix I in part, including, for sheaves of sets over every base, XIII 1.4,
     1.8 in dimension `≤ 0` and 1.9 (with SGA 4 VIII 5.6); SGA 4 XII 5.5 for étale coverings;

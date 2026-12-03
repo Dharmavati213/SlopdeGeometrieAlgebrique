@@ -61,7 +61,7 @@ LICENSES/        full texts of licenses other than MIT
 | SGA 1, English | front matter and Exposés I–VI, VIII–XIII ([`translation/SGA1/`](translation/SGA1/)); there is no Exposé VII |
 | SGA 1, Lean: I, II, IV–VI, VIII, XI | every numbered statement proved, apart from recorded restrictions and out-of-scope items |
 | SGA 1, Lean: III, IX, X, XIII | mostly proved |
-| SGA 1, Lean: XII | §§1–2, §3 in part, GAGA (XII.4.3–4.6) and Riemann existence (XII.5.1–5.2) in general, XII.4.1–4.2 for separated schemes. Not proved: XII.5.3–5.5 |
+| SGA 1, Lean: XII | §§1–4 (with GAGA), Riemann existence (XII.5.1–5.2), XII.5.3, parts of XII.5.4–5.5. Not proved: existence in XII.5.4, XII.5.5 in codimension 2 |
 | SGA 1, prerequisites missing from mathlib | [`lean/SGA/Foundations/`](lean/SGA/Foundations/) |
 | SGA 2, English | Introduction and Exposés I–XIV ([`translation/SGA2/`](translation/SGA2/)) |
 | SGA 2, Lean: V | every numbered statement proved (local duality, structure of `Hⁱ(M)`) |

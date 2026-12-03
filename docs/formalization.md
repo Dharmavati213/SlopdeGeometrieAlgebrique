@@ -166,7 +166,10 @@ II.2.5 (`isDomain_stalk_fiber_and_isIntegrallyClosed_and_flat`) and the sufficie
 III.6.3 without a diagonal condition is `nonempty_smoothLift_iff_smoothLiftObstruction`; III.7.1 for locally free
 sheaves is `nonempty_locallyFreeLift_iff`, and `nonempty_locallyFreeLift_of_flat` for flat `X`.
 
-**Not formalized:** III.6.5 (remark); III.6.9 as an isomorphism for general `gr`.
+III.6.5: local lifts exist iff the obstruction in `H⁰(S, R²f_*𝒢)` is zero
+(`notes/log/2026-12-03-sga1-next13-weakly-holomorphic-functions.md`).
+
+**Not formalized:** III.6.9 as an isomorphism for general `gr`.
 
 #### IV — Flat morphisms
 
@@ -308,7 +311,10 @@ arbitrary base. Ampleness and quasi-projectivity (VIII.5.8, VIII.7.7–VIII.7.8)
 
 IX.5.7 is `isTopologicallyFP_etaleFundamentalGroup_universe`.
 
-**Not formalized:** the jacobian in IX.5.8; the end of IX.6.10.
+The end of IX.6.10 is false (`exists_universallyOpen_and_not_exists_iso_pullback`). The jacobian in IX.5.8 is done for a given
+map `Symⁿ(X) → J` with the expected properties.
+
+**Not formalized:** the existence of that map (Picard scheme and Abel–Jacobi map).
 
 #### X — Specialization of the fundamental group
 
@@ -671,8 +677,11 @@ After XI.5.3, `H¹(S, 𝔾_a)` as the classes of extensions of `𝒪_S` by itsel
   group on `n` generators (`PuncturedPlane.etaleFundamentalGroup_mulEquiv_completion_freeGroup`;
   an abstract isomorphism, with no generators identified with loops or inertia).
 
-**Not formalized:** XII.2.5 for analytic spaces that are not normal schemes; the agreement of `θ_p` (XII.4.1) with
-SGA's Leray maps; XII.5.3–XII.5.5 (normal analytic spaces). The current list is `notes/topics/sga1-open-items.md`.
+XII.2.5 is in `NormalConnectedComplement`, the agreement of `θ_p` with SGA's Leray maps in `RelativeComparisonLeray`, XII.5.3
+in `NormalCoveringsFullyFaithful`; XII.5.4 has uniqueness only (`GrauertRemmert`), and XII.5.5 its first part
+(`SinCoveringNoExtension`).
+
+**Not formalized:** existence in XII.5.4 (`GrauertRemmertStatement`); XII.5.5 in codimension 2. The current list is `notes/topics/sga1-open-items.md`.
 
 #### XIII — Cohomological properness
 
@@ -1795,6 +1804,9 @@ half; IX 5.1–5.3, 5.6 b) over any base for `G` smooth and separated; XVII 2.5 
 Also (`notes/log/2026-12-03-sga3-12-homomorphism-schemes-any-base.md`): XI 4.2 as in SGA (any base, every `H`), with 5.1, 5.3
 second part, 5.5, 5.8 b); IX 5.1–5.3, 5.5, 5.6 b), 6.8 and XVII 2.5 over any base; VI_B 10.2, 10.3; VI_B 5.3–5.7, 7.1,
 7.3 and VI_A 2.5.4 in part.
+
+Also (`notes/log/2026-12-03-sga3-13-scheme-of-multiplicative-subgroups.md`): XI 4.1 as in SGA (`exists_subgroupScheme`), 5.8 a),
+5.1 bis–5.3 bis, 5.4 bis in part, 5.9, 3.10, 2.3 bis. XI 3.12 a) is false as printed (`G = 𝔾_m`, by hand).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
