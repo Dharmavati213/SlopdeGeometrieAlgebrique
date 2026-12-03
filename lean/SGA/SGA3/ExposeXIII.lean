@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA3.ExposeXIII.NilSubalgebras
+
+/-!
+# SGA 3, Exposé XIII: regular elements
+
+* `NilSubalgebras`: XIII 4.1, and 4.2–4.3 over fields with enough elements.
+
+See `notes/topics/sga3-open-items.md`; the docstrings say how each statement differs from SGA 3.
+-/

@@ -158,6 +158,21 @@ import SGA.SGA1.ExposeXIII.RelativeAbhyankarModelExists
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarBranchModel
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarAnyBase
 import SGA.SGA1.ExposeXIII.RelativeAbhyankarGenericCharZero
+import SGA.SGA1.ExposeXIII.TameRamificationSeparable
+import SGA.SGA1.ExposeXIII.TameAtLocalRing
+import SGA.SGA1.ExposeXIII.TameGroundField
+import SGA.SGA1.ExposeXIII.TameGroundFieldLocal
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarModelTame
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarMaximalFibre
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarFibrePoint
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarModelCoordinates
+import SGA.SGA1.ExposeXIII.RelativeAbhyankarGeneral
+import SGA.SGA1.ExposeXIII.TameWeaklyEtale
+import SGA.SGA1.ExposeXIII.TameKummerSplitting
+import SGA.SGA1.ExposeXIII.TameMaximalPoints
+import SGA.SGA1.ExposeXIII.SectionsConnectedCover
+import SGA.SGA1.ExposeXIII.TameBaseChange
+import SGA.SGA1.ExposeXIII.TameStrictlyLocal
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

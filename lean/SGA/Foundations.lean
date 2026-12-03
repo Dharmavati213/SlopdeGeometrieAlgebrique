@@ -334,12 +334,17 @@ import SGA.Foundations.Gluing.OpensGlueData
 import SGA.Foundations.GroupScheme.AffineGroupCohomology
 import SGA.Foundations.GroupScheme.AffineGroupModule
 import SGA.Foundations.GroupScheme.Basic
+import SGA.Foundations.GroupScheme.ClosedCondition
 import SGA.Foundations.GroupScheme.CochainDeltaFunctor
 import SGA.Foundations.GroupScheme.Diagonalizable
 import SGA.Foundations.GroupScheme.DiagonalizableCharacters
 import SGA.Foundations.GroupScheme.DiagonalizableExact
 import SGA.Foundations.GroupScheme.DiagonalizableExamples
 import SGA.Foundations.GroupScheme.DiagonalizableHom
+import SGA.Foundations.GroupScheme.DiagonalizableHomScheme
+import SGA.Foundations.GroupScheme.DiagonalizableKernel
+import SGA.Foundations.GroupScheme.DiagonalizableProperties
+import SGA.Foundations.GroupScheme.FpqcQuotient
 import SGA.Foundations.GroupScheme.GroupCochains
 import SGA.Foundations.GroupScheme.GroupFunctor
 import SGA.Foundations.GroupScheme.GroupFunctorAction
@@ -348,8 +353,10 @@ import SGA.Foundations.GroupScheme.GroupFunctorCohomologySections
 import SGA.Foundations.GroupScheme.GroupFunctorCohomologyVanishing
 import SGA.Foundations.GroupScheme.GroupFunctorDerived
 import SGA.Foundations.GroupScheme.GroupFunctorDual
+import SGA.Foundations.GroupScheme.GroupFunctorHom
 import SGA.Foundations.GroupScheme.GroupFunctorModule
 import SGA.Foundations.GroupScheme.GroupFunctorModuleAbelian
+import SGA.Foundations.GroupScheme.HomomorphismsOverField
 import SGA.Foundations.GroupScheme.InvariantDerivation
 import SGA.Foundations.GroupScheme.LieAffine
 import SGA.Foundations.GroupScheme.LieAffineScheme
@@ -697,6 +704,8 @@ import SGA.Foundations.CommAlg.FlatResidueExtensionSeparable
 import SGA.Foundations.CommAlg.FlatResidueExtensionTranscendental
 import SGA.Foundations.CommAlg.FlatSurjectiveBaseChange
 import SGA.Foundations.CommAlg.GradedTorsor
+import SGA.Foundations.CommAlg.GradedTorsorFree
+import SGA.Foundations.CommAlg.GroupAlgebra
 import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
@@ -705,6 +714,7 @@ import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.CommAlg.TensorFiniteLocal
+import SGA.Foundations.CommAlg.WeaklyEtaleDiscreteValuationRing
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
 import SGA.Foundations.Formal.AmpleLift
@@ -783,6 +793,7 @@ import SGA.Foundations.Projective.PlaneModelFamily
 import SGA.Foundations.Projective.PlaneModelHypersurface
 import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
+import SGA.Foundations.RootSystem.BaseChange
 import SGA.Foundations.Semistable.Components
 import SGA.Foundations.Semistable.CurveStatements
 import SGA.Foundations.Semistable.IntegerMatrix

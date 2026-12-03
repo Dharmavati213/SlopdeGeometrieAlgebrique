@@ -964,8 +964,11 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   (`relativeAbhyankarOver_of_charZero_maximalPoints`, `ExposeXIII/RelativeAbhyankarGenericCharZero.lean`);
   over every base under a hypothesis that is not SGA's (`relativeAbhyankar_of_modelsEventuallyTame`).
 
-Open: 5.5 (existence) over non-normal bases with a maximal point of characteristic `p`, 2.3 a), 2.4 1)
-case b), the non-abelian XV 2.1.
+- 5.5 over every base (`relativeAbhyankarStatement`, `ExposeXIII/RelativeAbhyankarGeneral.lean`), 2.3 a)
+  (`tameRamificationAtMaximalPointsStatement`), 2.4 1) for sheaves of sets (`tameBaseChangeStatement`), and 5.6 for
+  coverings (`isTamelyRamifiedCovering_iff_exists_kummer`).
+
+Open: 2.4 1) for groups, the group of 5.6, 5.7 for torsors, the non-abelian XV 2.1.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1646,7 +1649,7 @@ Not formalized as an exposé. One result is proved, for SGA 1 XIII.5.5:
 
 ## SGA 3 — Group schemes (first exposés)
 
-Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIII}`, on the conventions of the SGA 3 section of
+Barrels `SGA.SGA3.Expose{I,II,IV,V,VIA,VIB,VIII,XIII,XXI}`, on the conventions of the SGA 3 section of
 `lean/SGA/SGA1/CONVENTIONS.md`: mathlib's `GrpObj` in `Over S`, group functors
 `(Over S)ᵒᵖ ⥤ GrpCat`, fppf quotients by a universal property (`IsFppfCoequalizer`). The shared layer
 is `SGA.Foundations.GroupScheme` (the four spellings of a group scheme, group functors and their
@@ -1668,6 +1671,10 @@ Exposé II in large part (`notes/log/2026-12-03-sga3-2-tangent-functors-lie-alge
 and condition (E), `Lie(G)` with `Ad` and the bracket (commutator formula, Jacobi), good and very good
 groups, every group scheme is very good (4.11.2), base change, the affine case as derivations, and the
 Lie algebras of `GL_n`, `D_S(M)`, kernels and products. §1, §6 and much of 3.11–3.14, 4.1–4.11 and §5 are open.
+
+Also (`notes/log/2026-12-03-sga3-3-diagonalizable-closed-subgroups.md`): most of VIII §§1–6 (closed centralizers,
+normalizers and transporters, with "projective" for "free"), parts of VI_A and VI_B over a field, XIII 4.1
+and cases of 4.2–4.3, a start on XXI §1. What is open: `notes/topics/sga3-open-items.md`.
 
 **Not done:** the rest of SGA 3, in particular tori and groups of multiplicative type, quotients `G/H` as schemes, reductive groups.
 

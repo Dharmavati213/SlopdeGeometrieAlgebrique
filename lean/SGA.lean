@@ -29,7 +29,10 @@ import SGA.SGA3.ExposeII
 import SGA.SGA3.ExposeIV
 import SGA.SGA3.ExposeV
 import SGA.SGA3.ExposeVIA
+import SGA.SGA3.ExposeVIB
 import SGA.SGA3.ExposeVIII
+import SGA.SGA3.ExposeXIII
+import SGA.SGA3.ExposeXXI
 import SGA.SGA4.ExposeI
 import SGA.SGA4.ExposeII
 import SGA.SGA4.ExposeIII

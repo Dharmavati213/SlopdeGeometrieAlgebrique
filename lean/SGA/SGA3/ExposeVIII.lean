@@ -7,6 +7,12 @@ import SGA.SGA3.ExposeVIII.Biduality
 import SGA.SGA3.ExposeVIII.Exactness
 import SGA.SGA3.ExposeVIII.Torsors
 import SGA.SGA3.ExposeVIII.Descent
+import SGA.SGA3.ExposeVIII.LocalRepresentability
+import SGA.SGA3.ExposeVIII.EssentiallyFree
+import SGA.SGA3.ExposeVIII.EssentiallyFreeExamples
+import SGA.SGA3.ExposeVIII.ClosedSubgroups
+import SGA.SGA3.ExposeVIII.DiagonalizableGroups
+import SGA.SGA3.ExposeVIII.FreeActions
 
 /-!
 # SGA 3, Exposé VIII: diagonalizable groups

@@ -5,6 +5,9 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeVIA.OverField
 import SGA.SGA3.ExposeVIA.Supplements
+import SGA.SGA3.ExposeVIA.DenseOpen
+import SGA.SGA3.ExposeVIA.Homomorphisms
+import SGA.SGA3.ExposeVIA.NeutralComponent
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field
