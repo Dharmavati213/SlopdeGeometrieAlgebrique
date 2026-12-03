@@ -19,6 +19,10 @@ import SGA.SGA4.ExposeVI.CoherentSiteMorphisms
 import SGA.SGA4.ExposeVI.CoherentIndObjects
 import SGA.SGA4.ExposeVI.CohomologyFilteredColimits
 import SGA.SGA4.ExposeVI.CohomologyOfCoherentObjects
+import SGA.SGA4.ExposeVI.FibredCategoryColimits
+import SGA.SGA4.ExposeVI.FibredCategoryColimitsBaseChange
+import SGA.SGA4.ExposeVI.CartesianSections
+import SGA.SGA4.ExposeVI.TotalSite
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

@@ -54,6 +54,13 @@ import SGA.SGA2.ExposeXII.CohomologyVanishingProjective
 import SGA.SGA2.ExposeXII.RelativeComparison
 import SGA.SGA2.ExposeXII.RelativeLefschetz
 import SGA.SGA2.ExposeXII.RelativeFundamentalGroup
+import SGA.SGA2.ExposeXII.GradedCechAnnihilation
+import SGA.SGA2.ExposeXII.ChartCechDegrees
+import SGA.SGA2.ExposeXII.ConeCohomologyFinite
+import SGA.SGA2.ExposeXII.ConeShortExact
+import SGA.SGA2.ExposeXII.RelativeExistence
+import SGA.SGA2.ExposeXII.RegularOnFibres
+import SGA.SGA2.ExposeXII.RelativeEffectiveLefschetz
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

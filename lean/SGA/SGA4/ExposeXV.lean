@@ -5,6 +5,8 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXV.LocalAcyclicity
 import SGA.SGA4.ExposeXV.QuasiFinite
+import SGA.SGA4.ExposeXV.SplitAlongHypersurface
+import SGA.SGA4.ExposeXV.FlatMorphisms
 
 /-!
 # SGA 4, Exposé XV: acyclic morphisms

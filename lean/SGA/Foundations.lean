@@ -799,6 +799,7 @@ import SGA.Foundations.Cohomology.TwistClosedImmersion
 import SGA.Foundations.CommAlg.DominatingDVR
 import SGA.Foundations.CommAlg.DominatingDVRGeneral
 import SGA.Foundations.CommAlg.DominatingDVRLift
+import SGA.Foundations.CommAlg.EtaleSectionLifting
 import SGA.Foundations.CommAlg.FermatPolynomial
 import SGA.Foundations.CommAlg.FiniteEtaleOfSplitting
 import SGA.Foundations.CommAlg.FlatResidueExtension
@@ -837,9 +838,11 @@ import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.RegularQuotient
 import SGA.Foundations.CommAlg.RootsOfUnityStrictlyHenselian
+import SGA.Foundations.CommAlg.SplitCompletionEtale
 import SGA.Foundations.CommAlg.StandardEtaleHensel
 import SGA.Foundations.CommAlg.TateModuleSplitting
 import SGA.Foundations.CommAlg.TensorFiniteLocal
+import SGA.Foundations.CommAlg.TraceDualCodimOne
 import SGA.Foundations.CommAlg.WeaklyEtaleDiscreteValuationRing
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian

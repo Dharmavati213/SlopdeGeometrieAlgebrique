@@ -1702,8 +1702,8 @@ Barrel `SGA.SGA2.ExposeXII`, on the same footing as Exposés VIII–XI. `X` is p
 - XII.5.1 (`properCoherenceStatement`, `ExposeXII/ProperCoherence.lean`), by the same truncated Leray
   argument as VIII.3.1.
 
-**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; over a base `S`: 3.1–3.4, the
-other half of 4.9, 4.10, and bases that are not affine; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
+**Not proved:** XII.1.3 (i bis) in degree 0, and 1.3 outside `ℙʳ_k`; XII.1.4 (i bis) ⇐; over a base `S`: 3.2, 3.3, the
+end of 4.9 b), 4.10, and bases that are not affine; §5 except 5.1 and 5.11 3°. `ProjectivePicardLefschetzStatement` omits "`t` regular", so it is stronger than
 XII.3.6, which is `picardLefschetz_zeroScheme` (`ExposeXII/SectionDepth.lean`).
 
 ## SGA 2, Exposé XIII — Problems and conjectures
@@ -1750,7 +1750,9 @@ inequality of 5.4 (`notes/log/2026-12-03-sga2-next4-sheaf-ext-duality-geometric-
 (`notes/log/2026-12-03-sga2-next5-one-degree-counterexample-geometric-depth.md`). Over a noetherian
 affine base, for `f` proper with an ample module: XII.1.5, 1.6, 2.1–2.5, and the half of 3.5, 3.6 and 4.9 that needs only
 `Lef`; XII.1.3 (i) ⇔ (iii) for every projective `X` over a field; XIV.3.4
-(`notes/log/2026-12-03-sga2-next6-lefschetz-over-a-base.md`).
+(`notes/log/2026-12-03-sga2-next6-lefschetz-over-a-base.md`). Over the same bases: XII.3.1 (with `t`
+regular on `F̂` and `F₀` flat), 3.4, 4.8 in the parafactorial case, 4.9 a), and 4.9 b) under a vanishing condition
+(`notes/log/2026-12-03-sga2-next7-existence-over-a-base.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1934,6 +1936,10 @@ matches: `notes/topics/sga4-plan.md`.
   part; V 1.3.1, 4.10, 4.11.1, 6.0–6.10 in part (modules over a sheaf of commutative rings on a small site); XII 6.2 for
   abelian groups, 6.3 (ii) and 6.6 (iii) in part
   (`notes/log/2026-12-03-sga4-16-local-ext-indobjects-open-subtopoi.md`).
+
+- VI 6.2–6.5, 6.7 (with `E'` cofiltered in 2)), 6.9, 7.4.1, 7.4.2, 7.4.4; IV 9.2.6, 9.2.7, 10.4, 10.7 in part; XV 3.2 (with
+  "étale in codimension one" as a hypothesis) and a form of 3.3; XVI 2.3 for `q = 0, 1`, and 2.1 if `R^q f_* F` is
+  constructible (`notes/log/2026-12-03-sga4-17-total-sites-splitting-hypersurface.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
