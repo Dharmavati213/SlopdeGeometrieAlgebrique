@@ -7,22 +7,16 @@ import SGA.Foundations.Hodge.DbarHodgeStatement
 import SGA.Foundations.Hodge.Statements
 
 /-!
-# Hodge symmetry `h^{0,q} = h^{q,0}` from the Hodge theorem
+# Holomorphic functions on a compact Kähler manifold
 
 On a compact Hausdorff complex manifold `M` with a Kähler form `κ`:
 
 * `Hodge.finiteDimensional_holomorphicForms_zero`: holomorphic functions on `M` are locally
   constant (they are `∂`-closed by `Hodge.IsKahlerForm.delForm_eq_zero_of_dbarForm_eq_zero`), so
   they form a finite-dimensional space (`M` has finitely many connected components).
-* `Hodge.DbarHarmonicClosedStatement` (statement only): every `∂̄`-harmonic `(0, q + 1)`-form
-  (`Hodge.IsDbarHarmonic`) is `∂`-closed. This is the consequence of the Kähler identities used:
-  `∂̄*h = 0` makes `∂h` primitive, and the Hodge–Riemann bilinear relations for primitive
-  `(1, q + 1)`-forms together with Stokes' theorem give `∂h = 0`.
-* `Hodge.compactKahlerHodgeSymmetry_of_dbarHodgeTheorem`: **`Hodge.DbarHodgeTheoremStatement`
-  and `Hodge.DbarHarmonicClosedStatement` imply `Hodge.CompactKahlerHodgeSymmetryStatement`.**
-  Every Dolbeault class has a harmonic representative `h`; `∂h = 0`, so `h̄` is a holomorphic
-  form and `[h] = [conj h̄]`: the map `η ↦ [η̄]` (`Hodge.conjDolbeault`, injective by
-  `Hodge.conjDolbeault_injective`) is onto.
+
+This is the degree `0` part of the Hodge symmetry `h^{0,q} = h^{q,0}`. The reduction of the symmetry
+in the other degrees to the Hodge theorem for `∂̄` is not in this file, nor elsewhere in the repo.
 
 Reference: D. Huybrechts, *Complex geometry*, Cor. 3.2.12; C. Voisin, *Hodge theory and complex
 algebraic geometry I*, Thm. 6.11, Cor. 6.12.

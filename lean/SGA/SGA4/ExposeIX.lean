@@ -16,6 +16,7 @@ import SGA.SGA4.ExposeIX.NoetherianSets
 import SGA.SGA4.ExposeIX.TorsionSheaves
 import SGA.SGA4.ExposeIX.Presentations
 import SGA.SGA4.ExposeIX.SpecializationMaps
+import SGA.SGA4.ExposeIX.FiniteEmbedding
 
 /-!
 # SGA 4, Exposé IX: constructible sheaves; cohomology of curves

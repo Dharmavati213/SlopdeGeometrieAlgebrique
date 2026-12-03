@@ -413,7 +413,10 @@ every universe; more of XI.6.11; XII.3.1 (v) (`notes/log/2026-12-03-sga1-next5-u
 with SGA's group on `X₀`, III.7.1 for flat `X`; II.2.5 and II.2.6 for every regular `𝒪_y` with `𝒪_x` a domain (both
 `…Statement`s of `ExposeII/Hironaka.lean`); XII.1.1, 1.2 for every `X`, separated or not, with XII.2.1 (ii)–(viii),
 3.1 (i)–(vi) and 3.2 (i), (ii); more of XI.6.11
-(`notes/log/2026-12-03-sga1-next6-obstructions-analytic-spaces-hironaka.md`). What is open in SGA 1 is listed in
+(`notes/log/2026-12-03-sga1-next6-obstructions-analytic-spaces-hironaka.md`). XI.3, the cone (`isSimplyConnected_projectiveCone`) and
+the first counterexample on the affine cone (`coneBlowup_counterexample`); X.2.5 when `f` is not flat; VIII.5.10 without
+nonsingularity (`hironaka_example`); XII.4.1 for separated `X`, `Y`, and XII.4.2 stated and proved for `f` finite
+(`notes/log/2026-12-03-sga1-next7-cones-hironaka-direct-images.md`). What is open in SGA 1 is listed in
 `notes/topics/sga1-open-items.md`.
 
 **Not stated:** X.2.5–X.2.8, X.2.14 apart from `R ≅ κ⟦T⟧`, X.3.5, X.3.7, X.3.10 for
@@ -1735,6 +1738,10 @@ Also (`notes/log/2026-12-03-sga3-7-rigidity-kernels-quasi-isotrivial.md`): X 4.5
 strictly henselian rings; IX 4.8 a), 4.9, 6.5–6.7 over any base, IX 5.1–5.3, 5.5, 5.6 b), 6.8 over a locally
 noetherian base, IX 7.1, 7.2 and existence in 7.3; VIII 6.3 for groups of multiplicative type.
 
+Also (`notes/log/2026-12-03-sga3-8-infinitesimal-extensions-root-data.md`): III §1; III 0.9, 0.10, 2.1 (a), 2.6, 2.8, 2.9
+over an affine base; III 3.1, 3.2, 3.4–3.7 for smooth affine `X`; VII_A 2.1, 2.4 for affine groups; XXI §2 and parts of
+§§1 and 3 (3.x for reduced root data).
+
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)
@@ -1815,6 +1822,10 @@ matches: `notes/topics/sga4-plan.md`.
 - Cohomological descent, Vbis 2–3 in part, 4.1.8, 4.1.9, 4.3.5, 4.1.6, 4.3.2 in part (3.2.1 and 3.3.1 b) with
   "universal descent"), and items of IV 11–13 and V
   (`notes/log/2026-12-03-sga4-9-cohomological-descent.md`).
+
+- XII 5.4, 5.5, 5.7, 5.9, 6.6 (i), (ii), and parts of 3.1, 3.2, 5.1, 5.2, 6.5; IX 2.14 (ii) for abelian sheaves; X 4.2,
+  4.3 under Gabber's theorem as a hypothesis; XIV 1.1 for sets; XV 1.2; XVI 1.6 for sets
+  (`notes/log/2026-12-03-sga4-10-proper-base-change-groups.md`).
 
 **Not yet done:** the comparison of the repo's strict localization with the Stacks library's
 strict henselization; inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;

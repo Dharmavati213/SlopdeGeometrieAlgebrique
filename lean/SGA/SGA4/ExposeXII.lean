@@ -5,6 +5,16 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXII.ProperBaseChange
 import SGA.SGA4.ExposeXII.SetsAndGroups
+import SGA.SGA4.ExposeXII.TorsorsAlongMorphism
+import SGA.SGA4.ExposeXII.FiniteEtaleLifts
+import SGA.SGA4.ExposeXII.TorsorsProperMorphism
+import SGA.SGA4.ExposeXII.HenselianBase
+import SGA.SGA4.ExposeXII.ConnectedComponents
+import SGA.SGA4.ExposeXII.FundamentalGroup
+import SGA.SGA4.ExposeXII.HenselianTorsion
+import SGA.SGA4.ExposeXII.SeparablyClosedExtension
+import SGA.SGA4.ExposeXII.QuotientSequence
+import SGA.SGA4.ExposeXII.LeraySequence
 
 /-!
 # SGA 4, Exposé XII: the proper base change theorem

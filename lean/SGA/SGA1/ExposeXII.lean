@@ -201,6 +201,8 @@ import SGA.SGA1.ExposeXII.MorphismComparisonReduced
 import SGA.SGA1.ExposeXII.MorphismComparisonNormal
 import SGA.SGA1.ExposeXII.AnalyticUniversal
 import SGA.SGA1.ExposeXII.AnalyticUniversalComparison
+import SGA.SGA1.ExposeXII.RelativeComparisonFinite
+import SGA.SGA1.ExposeXII.RelativeComparison
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

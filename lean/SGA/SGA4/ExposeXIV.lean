@@ -6,6 +6,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeXIV.AffineLefschetz
 import SGA.SGA4.ExposeXIV.Finiteness
 import SGA.SGA4.ExposeXIV.FiniteCohomology
+import SGA.SGA4.ExposeXIV.ConstructibleDirectImage
 
 /-!
 # SGA 4, Exposé XIV: finiteness and the affine Lefschetz theorem

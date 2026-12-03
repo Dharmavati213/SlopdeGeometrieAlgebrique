@@ -6,6 +6,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeX.CohomologicalDimension
 import SGA.SGA4.ExposeX.FieldExtensions
 import SGA.SGA4.ExposeX.FiniteTypeBound
+import SGA.SGA4.ExposeX.UpperBound
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

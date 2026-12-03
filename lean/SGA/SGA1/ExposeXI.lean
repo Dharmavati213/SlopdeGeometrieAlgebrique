@@ -107,6 +107,18 @@ import SGA.SGA1.ExposeXI.ConstantGroupTorsors
 import SGA.SGA1.ExposeXI.ArtinSchreierWittCoverings
 import SGA.SGA1.ExposeXI.AlphaTorsors
 import SGA.SGA1.ExposeXI.WittTorsors
+import SGA.SGA1.ExposeXI.SimplyConnectedFibres
+import SGA.SGA1.ExposeXI.ProjectiveSpaceFamily
+import SGA.SGA1.ExposeXI.ConeAlgebra
+import SGA.SGA1.ExposeXI.ConeFibre
+import SGA.SGA1.ExposeXI.ConeLift
+import SGA.SGA1.ExposeXI.ConeCover
+import SGA.SGA1.ExposeXI.ConeSimplyConnected
+import SGA.SGA1.ExposeXI.ConeBlowupAlgebra
+import SGA.SGA1.ExposeXI.ConeBlowup
+import SGA.SGA1.ExposeXI.ConeVertexFibre
+import SGA.SGA1.ExposeXI.ConeNormal
+import SGA.SGA1.ExposeXI.ConeSpecialization
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

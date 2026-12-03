@@ -27,7 +27,7 @@ For `f : Y ⟶ X`, the base changes `Y ×_X V` form a diagram with limit `Y ×_X
 (`AlgebraicGeometry.Scheme.Hom.isLimitAffineEtaleNbhdPullbackCone`).
 
 We also record that a cone of affine schemes is a limit as soon as its image under `Γ` is a
-colimit (`AlgebraicGeometry.Scheme.isLimitOfIsColimitΓ`).
+colimit (`AlgebraicGeometry.Scheme.isLimitOfIsColimitGlobalSections`).
 -/
 
 universe u
@@ -43,7 +43,7 @@ namespace AlgebraicGeometry
 
 /-- A cone of affine schemes whose image under `Γ` is a colimit is a limit cone: `Spec` preserves
 limits and every affine scheme is the spectrum of its ring of global sections. -/
-def Scheme.isLimitOfIsColimitΓ {I : Type*} [Category* I] {D : I ⥤ Scheme.{u}} (c : Cone D)
+def Scheme.isLimitOfIsColimitGlobalSections {I : Type*} [Category* I] {D : I ⥤ Scheme.{u}} (c : Cone D)
     [∀ i, IsAffine (D.obj i)] [IsAffine c.pt] (hc : IsColimit (Scheme.Γ.mapCocone c.op)) :
     IsLimit c := by
   let α : D ⟶ (D ⋙ Scheme.Γ.rightOp) ⋙ Scheme.Spec := D.whiskerLeft ΓSpec.adjunction.unit
@@ -170,7 +170,7 @@ def isLimitAffineEtaleNbhdCone : IsLimit ξ.affineEtaleNbhdCone := by
       (pointSmallEtale ξ).toPresheafFiber k.nbhd k.point P ≫ ξ.etaleStructureStalkHom =
         (ξ.etaleNbhdHom k.nbhd k.point).appTop ≫ (ΓSpecIso ξ.strictLocalization).hom :=
     (pointSmallEtale ξ).toPresheafFiber_presheafFiberDesc (P := P) _ _ _ _
-  refine Scheme.isLimitOfIsColimitΓ _ (hP.ofIsoColimit (Cocone.ext
+  refine Scheme.isLimitOfIsColimitGlobalSections _ (hP.ofIsoColimit (Cocone.ext
     (ξ.etaleStructureStalkIso ≪≫ (ΓSpecIso ξ.strictLocalization).symm) fun k ↦ ?_))
   change (pointSmallEtale ξ).toPresheafFiber k.unop.nbhd k.unop.point P ≫
     ξ.etaleStructureStalkHom ≫ (ΓSpecIso ξ.strictLocalization).inv =

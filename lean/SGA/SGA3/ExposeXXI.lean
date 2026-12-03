@@ -4,6 +4,9 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXXI.RootData
+import SGA.SGA3.ExposeXXI.PairsOfRoots
+import SGA.SGA3.ExposeXXI.SimpleRoots
+import SGA.SGA3.ExposeXXI.Subsystems
 
 /-!
 # SGA 3, Exposé XXI: root data

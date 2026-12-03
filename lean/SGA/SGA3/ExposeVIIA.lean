@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeVIIA.LiePAlgebras
 import SGA.SGA3.ExposeVIIA.Frobenius
+import SGA.SGA3.ExposeVIIA.InvariantOperators
 
 /-!
 # SGA 3, Exposé VIIA: infinitesimal study of group schemes
