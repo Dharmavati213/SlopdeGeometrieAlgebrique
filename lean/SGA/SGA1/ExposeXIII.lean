@@ -417,6 +417,11 @@ import SGA.SGA1.ExposeXIII.GenericSpecializationProper
 import SGA.SGA1.ExposeXIII.NormalCrossingsSemidirect
 import SGA.SGA1.ExposeXIII.KummerZeroAcyclic
 import SGA.SGA1.ExposeXIII.InertiaSpecializationBranches
+import SGA.SGA1.ExposeXIII.AbhyankarComplements
+import SGA.SGA1.ExposeXIII.DirectImageR1Transport
+import SGA.SGA1.ExposeXIII.InertiaSpecializationTame
+import SGA.SGA1.ExposeXIII.KummerUniversalCovering
+import SGA.SGA1.ExposeXIII.ProperSmoothAnyBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

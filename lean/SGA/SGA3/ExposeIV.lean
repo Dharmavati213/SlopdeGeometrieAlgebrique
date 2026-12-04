@@ -7,6 +7,7 @@ import SGA.SGA3.ExposeIV.EffectiveEpimorphisms
 import SGA.SGA3.ExposeIV.Topologies
 import SGA.SGA3.ExposeIV.Torsors
 import SGA.SGA3.ExposeIV.EffectiveDescent
+import SGA.SGA3.ExposeIV.QuotientSheaves
 
 /-!
 # SGA 3, Exposé IV: topologies and sheaves

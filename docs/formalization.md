@@ -46,21 +46,23 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 
 | Exposé | Numbers |
 | --- | --- |
-| I | 10.1 (the generic fibre is `R(X)`) |
-| II | 4.17 (iii bis) |
+| I | none |
+| II | none (4.17 (iii bis) for affine schemes) |
 | III | 1.4–1.7, 5.2, 5.3, 5.4, 5.8, 6.1 |
 | IV, VI | none |
 | V | none |
 | VIII | 5.8 (very ample), 6.5 (some "resp." cases), 7.10 |
-| IX | 5.8 (the jacobian), 6.12 |
+| IX | 5.8 (the jacobian) |
 | X | 2.8, 2.14 (both remarks) |
-| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6–4.8, 5 (functoriality), 6.5, 6.11 (the dual) |
+| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6, 4.8, 6.11 (the dual) |
 | XII | 2.4 (irreducible), 5.0 (the definition), 5.6 (quoted) |
 
 Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
 IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-rows.md`); I.8.2, 10.1, V.5.10, 5.11, more cases
 of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1–6.3 and the examples of 6.6 and 6.10
-(`notes/log/2026-12-04-sga1-next20-specialization-map.md`).
+(`notes/log/2026-12-04-sga1-next20-specialization-map.md`); the rest of I.10.1, II.4.17 (iii bis) on affine schemes, IX.4.7
+(footnote), IX.6.12, XI.4.7 (the coboundary is not shown to be a homomorphism), XI.5 (functoriality), XI.6.5
+(`notes/log/2026-12-04-sga1-next21-descent-and-products.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1111,6 +1113,9 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   proper `f`; 4.5 for the complement of a divisor over a locally noetherian base; the main step of a corrected 2.11; 5.7 in
   part. The first claim of 2.5 is false (by hand)
   (`notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`).
+- 2.11 corrected (same branches through both points, `f` smooth); 4.4 second part and 4.5 for proper smooth `f` over any
+  connected base; 2.8, 2.9 over any base if `U = X` and `f` is smooth; 5.1, 5.2, 5.5, 5.6, 5.7 with the limit `Ũ`
+  (`notes/log/2026-12-04-axiom-xiii31-inertia-kummer-limit-any-base.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1821,7 +1826,10 @@ smooth over a field (the inequality), 1.1 3° (i) ⇔ (iii) for torsion complexe
 (`notes/log/2026-12-04-sga2-next10-semi-purity.md`). XII.5.4 over any noetherian base; XII.5.5, 5.7 (`F` flat), 5.8, 5.9 and
 5.10 (i), in part over affine bases; XIV.2.1.1, 4.9.1; VII.1.1 is false as printed (Lean). The list of what is missing in
 SGA 2 was completed by a reading of the whole text, except that the Lean statements of I–VI were not read again
-(`notes/log/2026-12-04-sga2-next11-universal-finiteness.md`).
+(`notes/log/2026-12-04-sga2-next11-universal-finiteness.md`). XII.5.2, 5.3, 5.5 (with `⨁ f_*(Lᵏ)` for the graded algebra;
+5.3 b) in degree 0 only, it is false in other degrees), 5.11 2° over a field, 1.3 (i bis) in every degree, 4.2, the last
+part of 1.5; XI.3.6; VII.1.5 for functors with quasi-coherent values
+(`notes/log/2026-12-04-sga2-next12-graded-direct-images.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1911,6 +1919,10 @@ on paper); XXI 6.3, 6.4 in part.
 Also (`notes/log/2026-12-04-sga3-18-root-systems-hopf-flatness-unipotent.md`): XXI 7.1.6, 7.1.7, 7.4.6 (the list A–G, for Cartan
 matrices), 7.3.5, 6.3.5; VI_A 6.6, 6.7 for affine groups over any field (faithful flatness over Hopf subalgebras); VII_A 7.4
 (iv) ⇒ (iii) and 8.1.3, XII 4.8, XVII 2.2, 2.4, 3.2, 3.4, 3.5 in part.
+
+Also (`notes/log/2026-12-04-sga3-19-affine-quotients-unipotent-reductive.md`): VI_B 11.17 as in SGA (`G / N` is affine for affine
+`G` over a field and normal closed `N`), 11.18 in part; IV 5.2 in part; IX 8.1; XVII 3.5 (i) ⇔ (v) ⇔ (vi) and other items for
+affine groups of finite type; XII 4.4, 4.10; XIX 1.2, 1.5–1.8, 2.7 in part, over an algebraically closed field.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 

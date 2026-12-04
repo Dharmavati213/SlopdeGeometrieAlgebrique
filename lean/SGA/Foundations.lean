@@ -332,6 +332,7 @@ import SGA.Foundations.Etale.TorsorDirectImage
 import SGA.Foundations.Etale.TorsorEtale
 import SGA.Foundations.Etale.TorsorExtensionAlong
 import SGA.Foundations.Etale.TorsorFullyFaithful
+import SGA.Foundations.Etale.TorsorH1Product
 import SGA.Foundations.Etale.TorsorHomLift
 import SGA.Foundations.Etale.TorsorHomSheaf
 import SGA.Foundations.Etale.TorsorHomSheafEtale
@@ -483,6 +484,7 @@ import SGA.Foundations.Limits.EtaleOverPolynomialModel
 import SGA.Foundations.Limits.EtaleSections
 import SGA.Foundations.Limits.EtaleSectionsAlong
 import SGA.Foundations.Limits.EtaleSectionsGluing
+import SGA.Foundations.Limits.FibreProductLimit
 import SGA.Foundations.Limits.FiniteEtale
 import SGA.Foundations.Limits.GeometricFiberCard
 import SGA.Foundations.Limits.GeometricFiberCardIso
@@ -796,6 +798,7 @@ import SGA.Foundations.Cohomology.FormalLimitSections
 import SGA.Foundations.Cohomology.GenusStacks
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.LeftExactHomologyEdge
+import SGA.Foundations.Cohomology.LeftExactHomologyEdgeNaturality
 import SGA.Foundations.Cohomology.LocalCohomologySheaf
 import SGA.Foundations.Cohomology.ModulesRightDerived
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
@@ -842,11 +845,18 @@ import SGA.Foundations.CommAlg.HenselianIntegral
 import SGA.Foundations.CommAlg.HironakaCompletion
 import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
+import SGA.Foundations.CommAlg.HopfCommutative
+import SGA.Foundations.CommAlg.HopfCommutativeField
+import SGA.Foundations.CommAlg.HopfCommutator
 import SGA.Foundations.CommAlg.HopfDual
 import SGA.Foundations.CommAlg.HopfDualPoints
 import SGA.Foundations.CommAlg.HopfFlat
+import SGA.Foundations.CommAlg.HopfIdentityComponent
 import SGA.Foundations.CommAlg.HopfInvariants
+import SGA.Foundations.CommAlg.HopfNormal
 import SGA.Foundations.CommAlg.HopfUnipotent
+import SGA.Foundations.CommAlg.HopfUnipotentExtension
+import SGA.Foundations.CommAlg.HopfUnipotentRadical
 import SGA.Foundations.CommAlg.HopfUnitriangular
 import SGA.Foundations.CommAlg.IntegralAwaySubalgebra
 import SGA.Foundations.CommAlg.IntegralClosureAdjoinRoot
@@ -928,6 +938,7 @@ import SGA.Foundations.Limits.FibrePropertiesLimit
 import SGA.Foundations.Limits.PointsOverAlgClosed
 import SGA.Foundations.Limits.PolynomialApproximation
 import SGA.Foundations.Limits.ProperSmoothModel
+import SGA.Foundations.Limits.ProperSmoothNoetherianModel
 import SGA.Foundations.Limits.PropertiesLimit
 import SGA.Foundations.Limits.PropertiesLimitClosedImmersion
 import SGA.Foundations.Limits.PropertiesLimitEtale

@@ -73,6 +73,13 @@ import SGA.SGA2.ExposeXII.UniversalGraded
 import SGA.SGA2.ExposeXII.UniversalLocallyFree
 import SGA.SGA2.ExposeXII.TwistDirectImages
 import SGA.SGA2.ExposeXII.AsymptoticDirectImages
+import SGA.SGA2.ExposeXII.GradedSectionsCoherent
+import SGA.SGA2.ExposeXII.GradedSectionsNoetherian
+import SGA.SGA2.ExposeXII.GradedDirectImages
+import SGA.SGA2.ExposeXII.GradedDirectImagesNoetherian
+import SGA.SGA2.ExposeXII.TotalGradedDirectImages
+import SGA.SGA2.ExposeXII.UniversalCoherenceField
+import SGA.SGA2.ExposeXII.NormalFlatnessRegularSequences
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes

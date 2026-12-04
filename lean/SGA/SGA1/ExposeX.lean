@@ -83,6 +83,7 @@ import SGA.SGA1.ExposeX.AbelianSchemeSpecialization
 import SGA.SGA1.ExposeX.ProfiniteSylow
 import SGA.SGA1.ExposeX.SpecializationMap
 import SGA.SGA1.ExposeX.SpecializationMapPrimeToP
+import SGA.SGA1.ExposeX.SeparableEtale
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 

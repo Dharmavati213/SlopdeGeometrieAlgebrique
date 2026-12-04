@@ -30,6 +30,7 @@ import SGA.SGA1.ExposeVIII.LocallyFreeRankDescent
 import SGA.SGA1.ExposeVIII.EffectiveEpimorphisms
 import SGA.SGA1.ExposeVIII.QuasiAffineSpreadingOut
 import SGA.SGA1.ExposeVIII.SpreadingOutProperties
+import SGA.SGA1.ExposeVIII.SpreadingOutRadicial
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

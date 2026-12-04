@@ -16,6 +16,9 @@ import SGA.SGA3.ExposeVIA.ClosedImage
 import SGA.SGA3.ExposeVIA.HomogeneousSpaces
 import SGA.SGA3.ExposeVIA.AffineImages
 import SGA.SGA3.ExposeVIA.FaithfullyFlatHopf
+import SGA.SGA3.ExposeVIA.AffineQuotients
+import SGA.SGA3.ExposeVIA.AffineBaseChange
+import SGA.SGA3.ExposeVIA.NormalSubgroups
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

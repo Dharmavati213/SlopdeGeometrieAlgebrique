@@ -9,6 +9,11 @@ import SGA.SGA3.ExposeXVII.UnipotentFibres
 import SGA.SGA3.ExposeXVII.UnipotentFibresAnyBase
 import SGA.SGA3.ExposeXVII.UnipotentRepresentations
 import SGA.SGA3.ExposeXVII.UnipotentMatrices
+import SGA.SGA3.ExposeXVII.UnipotentCriterion
+import SGA.SGA3.ExposeXVII.UnipotentGroups
+import SGA.SGA3.ExposeXVII.CommutativeGroups
+import SGA.SGA3.ExposeXVII.CommutativeGroupsProduct
+import SGA.SGA3.ExposeXVII.UnipotentToMultiplicative
 
 /-!
 # SGA 3, Exposé XVII: unipotent groups

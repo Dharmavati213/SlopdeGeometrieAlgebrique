@@ -36,6 +36,8 @@ import SGA.SGA3.ExposeXII.ReductiveCentreLocal
 import SGA.SGA3.ExposeXII.ReductiveCentreExistence
 import SGA.SGA3.ExposeXII.ReductiveRankZero
 import SGA.SGA3.ExposeXII.RootsReductiveCentre
+import SGA.SGA3.ExposeXII.ReductiveCentreAnyField
+import SGA.SGA3.ExposeXII.IntersectionMaximalTori
 
 /-!
 # SGA 3, Exposé XII: maximal tori, Weyl group, Cartan subgroups, reductive centre of smooth affine groups

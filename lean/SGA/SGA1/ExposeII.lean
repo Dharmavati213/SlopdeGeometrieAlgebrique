@@ -36,6 +36,7 @@ import SGA.SGA1.ExposeII.EmbeddedComponents
 import SGA.SGA1.ExposeII.HironakaRegular
 import SGA.SGA1.ExposeII.CoordinatesMinimalGenerators
 import SGA.SGA1.ExposeII.FieldArtinian
+import SGA.SGA1.ExposeII.SectionCompletion
 
 /-!
 # SGA 1, Exposé II — Smooth morphisms: generalities, differential properties
