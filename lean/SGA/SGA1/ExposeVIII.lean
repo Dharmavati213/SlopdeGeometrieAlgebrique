@@ -41,6 +41,13 @@ import SGA.SGA1.ExposeVIII.HironakaInvolution
 import SGA.SGA1.ExposeVIII.HironakaSymmetry
 import SGA.SGA1.ExposeVIII.HironakaTower
 import SGA.SGA1.ExposeVIII.NonEffectiveDescent
+import SGA.SGA1.ExposeVIII.DescentDatumOfInvolution
+import SGA.SGA1.ExposeVIII.FreeInvolution
+import SGA.SGA1.ExposeVIII.HironakaPointPairs
+import SGA.SGA1.ExposeVIII.HironakaFreeChart
+import SGA.SGA1.ExposeVIII.NonEffectiveOverLocalRing
+import SGA.SGA1.ExposeVIII.NonEffectiveDimension
+import SGA.SGA1.ExposeVIII.VeryAmpleDescent
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

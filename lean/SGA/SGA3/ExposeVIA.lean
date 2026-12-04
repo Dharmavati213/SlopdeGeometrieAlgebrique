@@ -20,6 +20,7 @@ import SGA.SGA3.ExposeVIA.AffineQuotients
 import SGA.SGA3.ExposeVIA.AffineBaseChange
 import SGA.SGA3.ExposeVIA.NormalSubgroups
 import SGA.SGA3.ExposeVIA.AffineCommutativeGroups
+import SGA.SGA3.ExposeVIA.IrreducibleBaseChange
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

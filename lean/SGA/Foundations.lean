@@ -255,6 +255,7 @@ import SGA.Foundations.Etale.CompactSupport
 import SGA.Foundations.Etale.CompactSupportFunctoriality
 import SGA.Foundations.Etale.ConstantGroup
 import SGA.Foundations.Etale.ConstantScheme
+import SGA.Foundations.Etale.ConstantSheafSections
 import SGA.Foundations.Etale.ConstructibleLimits
 import SGA.Foundations.Etale.ConstructibleModules
 import SGA.Foundations.Etale.ConstructibleSeparablyClosed
@@ -472,6 +473,7 @@ import SGA.Foundations.GroupScheme.PolynomialEquations
 import SGA.Foundations.GroupScheme.PushoutLocal
 import SGA.Foundations.GroupScheme.Quotient
 import SGA.Foundations.GroupScheme.QuotientGroup
+import SGA.Foundations.GroupScheme.SemidirectProduct
 import SGA.Foundations.GroupScheme.SquareZero
 import SGA.Foundations.GroupScheme.SquareZeroScheme
 import SGA.Foundations.GroupScheme.TangentFunctor
@@ -823,6 +825,7 @@ import SGA.Foundations.CommAlg.DominatingDVRGeneral
 import SGA.Foundations.CommAlg.DominatingDVRLift
 import SGA.Foundations.CommAlg.EtaleSectionLifting
 import SGA.Foundations.CommAlg.FermatPolynomial
+import SGA.Foundations.CommAlg.FibreFractionRing
 import SGA.Foundations.CommAlg.FiniteEtaleOfSplitting
 import SGA.Foundations.CommAlg.FlatResidueExtension
 import SGA.Foundations.CommAlg.FlatResidueExtensionColimit
@@ -875,6 +878,7 @@ import SGA.Foundations.CommAlg.IntegralFractionsProduct
 import SGA.Foundations.CommAlg.InvariantIntegral
 import SGA.Foundations.CommAlg.KrullAkizuki
 import SGA.Foundations.CommAlg.KrullAkizukiFinite
+import SGA.Foundations.CommAlg.LaurentKrullDimension
 import SGA.Foundations.CommAlg.LineChart
 import SGA.Foundations.CommAlg.LogarithmicDerivation
 import SGA.Foundations.CommAlg.LogarithmicPlace
@@ -1033,6 +1037,7 @@ import SGA.Foundations.Projective.PlaneModelHypersurface
 import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
 import SGA.Foundations.Projective.PowerMap
+import SGA.Foundations.Projective.VeryAmpleRatios
 import SGA.Foundations.RootSystem.BaseChange
 import SGA.Foundations.RootSystem.CartanClassification
 import SGA.Foundations.RootSystem.CartanClassificationExistence

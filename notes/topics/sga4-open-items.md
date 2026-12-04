@@ -266,27 +266,25 @@ complexes of abelian groups on `C/S`, and only `1`-descent (see the docstring of
 | IX.3.7 | 3.6 (ii) fails for a node curve | missing | the counterexample | 200 |
 | IX.4.1–4.6 | cohomology of `μ_n`, noetherian schemes of dimension 1 | partial: smooth curves, `k` algebraically closed | SGA's generality; skyscraper sheaves | 2500 |
 | IX.4.7 | complete connected curve: `H^q(X, μ_n)` | partial: smooth curve, `q = 1, 2` | cheap for `H⁰`: Stacks `baseRootsToEtaleH0_bijective_of_isCurve`; singular or reducible curves | 1500 |
-| IX.5.1, 5.2.1, 5.5–5.6, 5.8 | trace map; general reduction to `ℤ/ℓ` | partial: 5.1 on cohomology | trace as a map of sheaves; the traces of `i_* F` and `i_! F` (5.2.1); 5.5–5.6 | 950 |
+| IX.5.1, 5.2.1, 5.5–5.6, 5.8 | trace map; general reduction to `ℤ/ℓ` | partial: 5.1 on cohomology. 5.5 for `H = H^N(X, -)` in the top degree (`H^{N+1} = 0` on sheaves killed by `ℓ`), `X` quasi-compact and quasi-separated, with the test sheaves `u_!(ℤ/ℓ)`, `u` étale, `U` affine (`subsingleton_sheafH_of_shriekZMod`, IX `TopDegreeReduction`; sga4-31). Zariski's main theorem turns them into SGA's `f_* i_!(ℤ/ℓ)` (X `subsingleton_sheafH_shriekZMod_of_finite`). This is the case X.5.1 uses | 5.5 for any half-exact `H` (needs the filtration IX.2.5 and EGA IV 8.12.6); trace as a map of sheaves; 5.2.1; 5.6; 5.8 | 800 |
 
 ## X (cohomological dimension)
 
-16 numbered statements. 2.2.1, 4.1 and 4.2 are proved in full. Proved in part: 2.1 (the inequality, every `ℓ`), 2.2 and 2.3 (the inequality `≤`, `ℓ` invertible), 3.2 (the inequality `≤`, over a field), 4.3.
+16 numbered statements. 2.2.1, 4.1, 4.2 and 5.2 are proved in full (4.1: the last step, that `𝒪_{X,y} ⧸ 𝔭` is the local ring of the reduced closure of `x`, is `exists_reducedClosure_stalk_equiv_closurePrime` in X `ReducedClosure`; sga4-31. 5.2: the first part in X `CharacteristicPDimension`, sga4-31; the second part, `cd_p X ≤ dim X` over a separably closed field, for `X` separated as in SGA's footnote, is `etaleCohomologicalDimensionAt_le_of_isSepClosed` in X `CharacteristicPDimensionSepClosed`, sga4-32). Proved in part: 2.1 (the inequality, every `ℓ`), 2.2 and 2.3 (the inequality `≤`, `ℓ` invertible), 3.2 (the inequality `≤`, over a field), 4.3, 5.1.
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
 | X.1 | definition of `cd_ℓ` | proved for `X` quasi-compact and quasi-separated: the definition with all `ℓ`-torsion sheaves is the one with sheaves killed by a power of `ℓ`. The formula for sums is proved for finite sums (`TorsionSheavesDefinition`) | infinite sums | 60 |
-| X.2.1 | `cd_ℓ k' ≤ cd_ℓ k + tr.deg` | partial: the inequality, for every prime `ℓ` and any extension. `cd_p k ≤ 1` in characteristic `p` is proved too (`CharacteristicPFields`) | the equality case | 1000 |
+| X.2.1 | `cd_ℓ k' ≤ cd_ℓ k + tr.deg` | partial: the inequality, for every prime `ℓ` and any extension. `cd_p k ≤ 1` in characteristic `p` is proved too (`CharacteristicPFields`). The equality for a finite extension, any `ℓ`, `cd_ℓ k` finite (`etaleCohomologicalDimensionAt_spec_eq_of_finiteDimensional`, `FiniteExtensionDimension`, sga2-next21; from the trace being onto and from Stacks 03SI) | the equality for positive transcendence degree: it needs the lower bound `≥` of 2.2 (SGA's case b)); the strict-inequality sentence | 1000 |
 | X.2.2 | henselian discrete valuation ring: `cd_ℓ K = cd_ℓ k + 1` | partial: `≤`, for `ℓ` invertible (`HenselianUpperBound`) | `≥`; case (ii), where `ℓ` is the characteristic of `k` | 1500 |
 | X.2.2.1 | `K` and its completion have the same Galois group | proved: as an equivalence of finite étale algebras (`isEquivalence_baseChange_completion`) and as an isomorphism of Galois groups (`galoisGroupCompletionEquiv`), in `HenselianCompletion` | nothing | 0 |
 | X.2.3 | dimension 1 henselian: `cd_ℓ R(A) ≤ cd_ℓ k + 1` | the inequality is proved (`HenselianUpperBound`) | the equality: needs `≥` in 2.2, and the equality case of 2.1 | 300 |
 | X.2.4–2.5 | lower bounds by the dimension | missing | no non-vanishing results exist yet | 1500 |
 | X.3.2–3.3 | `cd_ℓ R(A) = dim A` for strict localizations | partial: `≤` for schemes locally of finite type over a field (`StrictLocalizationOverField`; it does not use 3.3) | `≥` (needs 2.5); schemes over a discrete valuation ring; 3.3 | 900 |
-| X.4.1 | bound by a function `φ` on points | proved as in SGA, for any prime `ℓ` (`subsingleton_sheafH_of_rationalFunctionBound` in `BoundByRationalFunctions`; sga4-30). `A = 𝒪^sh ⧸ 𝔭𝒪^sh` is a strict henselization of `𝒪_{X,y} ⧸ 𝔭` (Stacks 05WS) and is reduced; `K` is its total ring of fractions, and `Spec K ≅ Spec k(x) ×_X Spec 𝒪^sh` (`StrictLocalizationOfClosure`) | that `𝒪_{X,y} ⧸ 𝔭` is the local ring of the reduced closure `Y` (standard, not in Lean) | 0 |
 | X.4.2 | `cd_ℓ k(y) ≤ n - 2c` gives `cd_ℓ X ≤ n` | proved as in SGA, every `ℓ`, with the last sentence and SGA's (ii) `cd_ℓ R(A) ≤ dim A` (`subsingleton_sheafH_of_codimension_of_dimension` in `BoundByRationalFunctions`; sga4-30). For `ℓ` invertible, also without (ii), with the last sentence (`subsingleton_sheafH_of_codimension_of_isUnit`; Gabber's bound from Stacks). 4.3 is proved, up to the difference in X.1 | nothing | 0 |
 | X.4.4 | `cd_ℓ X ≤ cd_ℓ R(X) + dim X` | missing | needs 2.4 | 300 |
 | X.4.5–4.6 | counterexamples | missing (precise claims) | all | 500 |
-| X.5.1 | characteristic `p`: `cd_p X ≤ cdqc X + 1` | missing | Stacks 0A3K has constant `ℤ/p`; reduction IX.5.5 | 800 |
-| X.5.2 | `cd_p X ≤ dim X + 1`, or `dim X` | partial: affine over separably closed `k` (XIV.3.2) | Stacks 0A3N has constant `ℤ/p`; reduction IX.5.5 | 400 |
+| X.5.1 | characteristic `p`: `cd_p X ≤ cdqc X + 1` | partial: `cd_p X ≤ dim X + 1` for `X` noetherian of finite dimension (`etaleCohomologicalDimensionAt_le_add_one` in X `CharacteristicPDimension`; sga4-31). Since `cdqc X ≤ dim X`, SGA's bound is sharper | `cdqc X` in place of `dim X`, and so the affine case `cd_p X ≤ 1`; it needs the Artin–Schreier sequence `0 → j_!(ℤ/p) → J → J → 0` for an ideal sheaf `J` (Stacks has it only for `𝒪_X`); `X` of infinite dimension | 300 |
 | X.6.1–6.2 | schemes of finite type over `ℤ` | missing | `cd` of number fields (class field theory) | 5000 |
 
 ## XI (classical comparison, smooth schemes)
@@ -306,7 +304,7 @@ the target affine, which is not allowed.
 
 ## XII (proper base change)
 
-31 numbered statements. The first parts of 5.3 and 5.3 bis, 5.4, 5.5, 5.7, 5.8, 5.9, 5.9 bis, 6.4, 6.6 (i), (ii) and 8.2 proved; 3.1, 3.2, 4.4, 5.1, 5.2 and 6.5 in part.
+31 numbered statements. 5.3, 5.3 bis, 5.4, 5.5, 5.7, 5.8, 5.9, 5.9 bis, 6.4, 6.6 (i), (ii) and 8.2 proved; 3.1, 3.2, 4.4, 5.1, 5.2 and 6.5 in part. (The `p`-torsion parts of 5.3 and 5.3 bis, as in SGA: `isZero_sheafFiber_etaleHigherDirectImage_of_charP`, `isZero_etaleHigherDirectImage_of_isProper_of_charP` in XII `PTorsionVanishing`, sga4-32. A `p`-torsion sheaf is `IsTorsionFor {p}`, IX.1.1.)
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
@@ -316,7 +314,6 @@ the target affine, which is not allowed.
 | XII.4.2–4.4 | base change maps `φ^q` and their composition; closed immersions (4.3) | partial: sets; `φ¹` for groups exists (`IsDirectImageR1.existsUnique_baseChange`, SGA 1 XIII) | cheap for derived form: Stacks 0F6X; derived map = `φ^q`; composition of the `φ¹`; 4.3 | 400 |
 | XII.5.1 (ii), 5.2 (ii) | `φ¹` for sheaves of groups | partial: 5.1 (ii) for ind-finite groups, with the sheaf `R¹f_* F` (`exists_isInverseImage_baseChangeR1_of_isProper` in `ProperBaseChangeGroupSheaf`); in terms of torsors and étale neighbourhoods, injective for any group | the injectivity for any group, as a statement about the sheaf; 5.2 (ii) with stalks | 100 |
 | XII.5.6 | the case of constant `F`: open and closed subsets | slip in wording, proved in the right form; the counterexample is proved too (`ConnectedComponentsCriterion`) | nothing. The set of values must be finite, or `X₀` compact (as it is in 5.5). Counterexample, for spaces: the natural numbers in their Stone–Čech compactification, with values in `ℕ` | 0 |
-| XII.5.3, 5.3 bis | `R^q f_* F = 0` for `q > 2n`; `p`-torsion: `q > n` | partial: the first part of both | `p`-torsion needs X.5.2 | 250 |
 | XII.5.11 | variant with Giraud's `H²` | missing (a precise claim about gerbes) | gerbes | 1000 |
 | XII.6.1–6.3 | reduction to strict localizations; maps of δ-functors | partial: 6.2 for functors to abelian groups; 6.3 (ii) for objects in place of complexes (`DeltaFunctorComparison`) | 6.1; 6.3 for complexes; 6.2 for functors to any abelian category | 300 |
 | XII.6.5 (i) (rest), 6.7, 6.12, 6.13 | torsors and coverings: fully faithful functors; variants; henselian pairs | partial: torsors, injectivity on classes; 6.13 for affine henselian pairs, abelian sheaves and étale coverings (Stacks `etaleCohomologyRestrictionMap_bijective_of_henselianPair`, `isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair`) | full faithfulness; 6.7; 6.12; groups in 6.13 | 400 |
@@ -338,13 +335,13 @@ the target affine, which is not allowed.
 
 ## XIV (finiteness; affine Lefschetz)
 
-23 numbered statements. 1.2, 3.1, 3.2, 3.3 and 4.1 proved; 1.1 proved for modules, and for sets over a noetherian base; 2.3 in part.
+23 numbered statements. 1.2, 3.1, 3.2, 3.3 and 4.1 proved; 1.1 proved for modules, and for sets over a quasi-compact quasi-separated base; 2.3 in part.
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
 | XIV.1.1, modules | `R^q f_* F` constructible, `f` proper | partial: `A` commutative, base quasi-compact and quasi-separated | cheap for any base: IX.2.4 (ii); non-commutative `A` | 300 |
-| XIV.1.1 (1.5), sets | `f_* F` constructible | partial: noetherian base | any base (limits; IX 2.4 (ii)) | 250 |
-| XIV.1.1, groups | `R¹f_* F` constructible | partial: the fibres of `R¹f_* C` are finite, for `f` proper with connected geometric fibres and `C` a finite group (`finite_fibre_directImageR1_of_isProper`); constructible if `f` is proper and smooth, the base is locally noetherian, and `F` is locally constant, with finite values whose orders are invertible (`isLocallyConstantFiniteSheaf_directImageR1_of_isLGroup`, SGA 1 XIII, with `U = X`) | any constructible group and any proper `f`: the rest is new | 1300 |
+| XIV.1.1 (1.5), sets | `f_* F` constructible | partial: over a quasi-compact quasi-separated base, `f` proper of finite presentation (`isConstructibleSheaf_etalePushforward_of_isProper`, XIV `ConstructibleDirectImageQcqs`, sga4-34). Over any base, on each affine open `V`, if `F` is constructible on `f⁻¹(V)` (`isConstructibleSheaf_etalePullback_etalePushforward_of_isProper`, same file) | SGA's hypothesis on `F` (constructible on each affine open of `X`) gives `F` constructible on the quasi-compact quasi-separated `f⁻¹(V)`: IX 2.4 (ii), gluing the partitions of a finite affine cover | 100 |
+| XIV.1.1, groups | `R¹f_* F` constructible | partial: the fibres of `R¹f_* C` are finite, for `f` proper with connected geometric fibres and `C` a finite group (`finite_fibre_directImageR1_of_isProper`); constructible if `f` is proper and smooth, the base is locally noetherian, and `F` is locally constant, with finite values whose orders are invertible (`isLocallyConstantFiniteSheaf_directImageR1_of_isLGroup`, SGA 1 XIII, with `U = X`); over any base, if `f` is proper and smooth and `F` is a constant finite group whose order is invertible on the base (`isLocallyConstantFiniteSheaf_directImageR1_of_isProper_of_smooth`, SGA 1 XIII `ProperSmoothAnyBase`) | any constructible group and any proper `f`: the rest is new | 1300 |
 | XIV.1.3 | false without `f` proper (`ℤ/p` on `𝔸¹`) | partial: `π₁(𝔸¹)` has infinitely many maps to `ℤ/p` (`infinite_continuousMonoidHom_aut_fiberFunctor`, SGA 1 XIII) | the first example (the inclusion of `𝔸¹` in `ℙ¹`). The second is proved, `k` algebraically closed: `R¹f_*(ℤ/p)` is not constructible (`NotConstructible`) | 100 |
 | XIV.1.11 | 1.1 for complexes, and over a sheaf of rings | partial: complexes, constant ring (XVII 5.3.6) | a sheaf of rings | 200 |
 | XIV.1.4, 1.6–1.10 | steps of the proof of 1.1 | missing | only needed for groups | 1000 |
@@ -365,7 +362,7 @@ the target affine, which is not allowed.
 | XV.1.6–1.9.1 | `n`-acyclic and `1`-aspherical morphisms | partial: `1`-aspherical schemes; `1`-aspherical morphisms, defined by 1.6 (ii) (`IsOneAsphericalMorphism`); 1.9 (i) for groups (`isOneAsphericalMorphism_comp_iff`) | the equivalences of 1.6; `n`-acyclic morphisms; 1.9 (ii), 1.9.1 (limits) | 1300 |
 | XV.1.10–1.11 | local acyclicity, four equivalent forms | partial: degree 0, flat `g`; for groups and `q = 1`, (i) gives base change, if `g` is flat and `L` is invertible (`isInverseImage_baseChangeR1`, XVI) | the other implications; degrees ≥ 2; the text after 1.11 (constant sheaves are enough) | 1500 |
 | XV.1.12–1.13 | closed points suffice; composition; limits | partial: 1.13 (i) for `g` étale (`IsLocallyAcyclicFor.comp_etale`, `Foundations/Etale/LocalAcyclicity`) | 1.12; 1.13 (i) for any `g`; 1.13 (ii) | 450 |
-| XV.1.14 | flat morphisms are locally `(-1)`-acyclic | remark; proved: the example about flat morphisms (`FlatMorphisms`); universally open morphisms are universally locally `(-1)`-acyclic, over any base (`UniversallyOpenMorphisms`) | the converse, for morphisms locally of finite presentation: EGA IV 14.4.9 | 150 |
+| XV.1.14 | flat morphisms are locally `(-1)`-acyclic | remark; proved: the example about flat morphisms (`FlatMorphisms`); universally open morphisms are universally locally `(-1)`-acyclic, over any base (`UniversallyOpenMorphisms`). The converse, over any base, for `f` locally of finite presentation and *universally* locally `(-1)`-acyclic: `f` is universally open (`universallyOpen_of_isUniversallyLocallyAcyclicFor_nonempty` in `UniversallyOpenConverse`, sga4-32; Milnor fibres not empty give lifts of generizations, then Stacks 01U1) | SGA's stronger converse: `f` only locally `(-1)`-acyclic, `S` locally noetherian (EGA IV 14.4.9) | 150 |
 | XV.1.15–1.18 | acyclic = locally acyclic and fibres acyclic | partial: 1.15 for sheaves of sets and flat `f` (`isInverseImage_pushMap_of_isLocallyZeroAcyclic`, SGA 1 XIII); 1.15 for groups: a class comes from `Y` if it is trivial on the fibres, for flat `g` and a quasi-compact, quasi-separated base (`exists_torsor_of_trivial_fibres`, SGA 1 XIII); 1.16 for sheaves of groups and flat `f`, from the geometric fibres to the morphism (`isOneAsphericalMorphism_of_isOneAspherical_fibres`) | 1.16 for groups: the other direction; algebraic geometric points are enough if the primes of `L` are invertible (`exists_algebraicPoint_factor` and XVI.1.6). Degrees ≥ 2: Leray and limit arguments | 1600 |
 | XV.2.1, abelian | smooth morphisms are locally acyclic | partial: Stacks' derived form | translation to Milnor fibres | 600 |
 | XV.2.1, groups | smooth morphisms are locally `1`-aspherical | proved, for every base change (`isUniversallyLocallyOneAspherical_of_smooth`; `localAsphericitySmoothStatement` in SGA 1 XIII), with another proof than SGA's. Sets: `isUniversallyLocallyZeroAcyclic_of_smooth`. The fibres at all geometric points, algebraic or not: `isOneAspherical_milnorFibre_of_isLocallyOneAspherical` | nothing | 0 |
@@ -435,8 +432,8 @@ the target affine, which is not allowed.
 
 ## XVIII (global duality)
 
-67 numbered statements (7 theorems, 13 propositions, 35 lemmas, 7 corollaries, 5 definitions): 13 proved
-(1.6.8, 2.1, 2.2, 2.4, 2.5, 2.6, 2.7, where 2.1, 2.2 and 2.7 are for sheaves killed by one integer; 3.1.4, 3.1.6, 3.1.7, 3.1.10, 3.1.12.1, 3.1.12.3), 4 in part (new: 3.2.5 over a field); also parts of the unnumbered paragraphs 3.1.13, 3.1.14 and 3.2.6. Constant ring `Λ` throughout.
+67 numbered statements (7 theorems, 13 propositions, 35 lemmas, 7 corollaries, 5 definitions): 14 proved
+(1.6.8, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, where 2.1, 2.2 and 2.7 are for sheaves killed by one integer; 3.1.4, 3.1.6, 3.1.7, 3.1.10, 3.1.12.1, 3.1.12.3), 4 in part (new: 3.2.5 over a field); also parts of the unnumbered paragraphs 3.1.13, 3.1.14 and 3.2.6. Constant ring `Λ` throughout.
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
@@ -451,7 +448,6 @@ the target affine, which is not allowed.
 | 1.6.1–1.6.5 | sections of `𝔾_m` equal to 1 on `Y`; generalized Picard group | missing | cheap for 1.6.1 with `Y` empty: Stacks `kummerSequence_shortExact_bigEtale`; Picard group is new | 800 |
 | 1.6.6, 1.6.7, 1.6.9 | covers that kill `H¹_c` of a curve | missing | duality on open curves (Stacks `CurveOpenDuality`); spreading out over `S` | 1000 |
 | 2.2 | `R^{2d}f_!` from a family of étale maps | proved in SGA's form, constant torsion ring, `S` quasi-compact and quasi-separated (`exact_topLowerShriek_etale_family` in `EtaleLowerShriek`). Slip in wording: the family must cover `X` (its proof uses XVII 6.2.9, which says "surjective") | any torsion sheaf `F`, not killed by one integer; that the arrows are those of XVII 6.2.7.2 | 80 |
-| 2.3 | Cohen–Macaulay locus | partial: open and fibrewise dense; relatively of finite presentation when `S` is locally noetherian (`finitePresentation_cohenMacaulayOpens_ι` in `CohenMacaulayLocusPresentation`; sga4-30); 2.4 is proved | relatively of finite presentation over any base (a limit argument) | 80 |
 | 2.8–2.13 | the trace `R^{2d}f_! f^*F(d) → F` (2.9) | missing | all; needs 1.1.6, Tate twists, XVII 6.2 | 4000 |
 | 2.14, 2.14.2, 2.14.4 | locally, low degrees of `Rf_!` can be killed | missing | needs 1.6.9, 2.9; `lowerShriekLowDegreeInput` covers fibrations over `k̄` | 1500 |
 | 3.1.1 | torsion sheaves are limits of constructible ones | partial: abelian sheaves and sets, in two parts (limit of constructibles; `Hom` commutes) | groups; the category of ind-objects | 200 |

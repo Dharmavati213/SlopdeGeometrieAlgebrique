@@ -66,7 +66,8 @@ variable [ConnectedSpace G.X.left]
 
 /-- XIX 1.3.1, on rational points: let `K` be a subtorus of `G`. Let `R` be an irreducible (connected) solvable group of points of `G` that are unipotent matrices, which commute with `K`,
 such that `R` is normal in the group of points that commute with `K`. Then `R` is contained in the points of a smooth connected unipotent normal closed subgroup `U ⟶ G`. (SGA: the unipotent
-radical of `Centr(K)` is the reduced connected part of `rad^u(G) ∩ Centr(K)`. This is the main inclusion, for the group of points of `rad^u(Centr(K))`. Every `U` as above lies in the
+radical of `Centr(K)` is `rad^u(G) ∩ Centr(K)` itself, which XIX 1.4 shows to be smooth and connected; as group schemes this is
+`exists_unipotentRadical_centralizer` in `CentralizerUnipotentRadical`. This is the main inclusion, for the group of points of `rad^u(Centr(K))`. Every `U` as above lies in the
 unipotent radical, `exists_unipotentRadical`.) -/
 theorem exists_normal_of_centralizer {K : SubgroupSections G (Over.mk (𝟙 (Spec (.of k))))} (hK : IsTorusSubgroup K) {C : Type u} [CommRing C] [HopfAlgebra k C]
     (eG : G ≅ specGrp k C) (P : PointMatrices (k := k) C) {R : Subgroup (GL (Fin P.N) k)} (hRΓ : R ≤ P.ρ.range)

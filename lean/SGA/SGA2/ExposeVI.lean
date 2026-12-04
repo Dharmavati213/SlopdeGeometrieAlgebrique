@@ -57,6 +57,7 @@ import SGA.SGA2.ExposeVI.GlobalSupportedExtColimit
 import SGA.SGA2.ExposeVI.GlobalSupportedExtIso
 import SGA.SGA2.ExposeVI.CohomologicalFunctorsExt
 import SGA.SGA2.ExposeVI.SupportSequenceNotSplit
+import SGA.SGA2.ExposeVI.SupportHomNaturality
 
 /-!
 # SGA 2, Exposé VI: Ext with support

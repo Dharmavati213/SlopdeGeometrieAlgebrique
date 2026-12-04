@@ -35,6 +35,7 @@ import SGA.SGA1.ExposeI.QuasiFiniteComplete
 import SGA.SGA1.ExposeI.EtaleCoveringLift
 import SGA.SGA1.ExposeI.EtaleSeparatedNormal
 import SGA.SGA1.ExposeI.GenericFibreRationalFunctions
+import SGA.SGA1.ExposeI.FormalEtale
 
 /-!
 # SGA 1, Exposé I — Étale morphisms

@@ -75,6 +75,7 @@ import SGA.SGA2.ExposeIV.MatlisFiniteLengthDetection
 import SGA.SGA2.ExposeIV.CompletionRegularQuotient
 import SGA.SGA2.ExposeIV.UnsupportedDualizingCounterexample
 import SGA.SGA2.ExposeIV.InverseByEvaluation
+import SGA.SGA2.ExposeIV.ContinuousDualHom
 
 /-!
 # SGA 2, Exposé IV: dualizing modules and functors

@@ -88,6 +88,8 @@ import SGA.SGA1.ExposeX.SeparableGenericPoints
 import SGA.SGA1.ExposeX.RationalMapFunctor
 import SGA.SGA1.ExposeX.CurvePRank
 import SGA.SGA1.ExposeX.FermatCubicFamily
+import SGA.SGA1.ExposeX.RationalMapComposition
+import SGA.SGA1.ExposeX.ArtinSchreierIsomorphism
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 

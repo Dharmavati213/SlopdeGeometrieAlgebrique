@@ -51,7 +51,7 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 | III | none (5.2, 5.3, 6.1 with `ℋom(g₀^*Ω, gr)` for SGA's group) |
 | IV, VI | none |
 | V | none |
-| VIII | 5.8 (very ample), 7.10 (ii) |
+| VIII | none |
 | IX | none |
 | X | 2.14 (remark) |
 | XI | 3 (Serre's surface), 6.11 (the dual); 4.6 is false at `H¹(S, G)` (`not_exact_finitelyTrivial`) |
@@ -66,7 +66,11 @@ of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1
 parts of 5.2, 5.3, 6.1, more cases of VIII.6.5, XI.4.8; the text after X.3.3 on rational maps is false as printed
 (`notes/log/2026-12-04-sga1-next22-more-of-iii-viii-xi.md`); III.5.2, 5.3, 6.1 on `Y₀`, X.2.8, X.2.5 again, XI.4.4, the rest of
 XI.4.6, XII.2.4 (`notes/log/2026-12-04-sga1-next23-numbered-items.md`); XI.2 for every commutative `G` of finite type, IX.5.8
-(the jacobian), VIII.7.10 (i) (`notes/log/2026-12-04-sga1-next24-jacobian-and-non-effective-descent.md`).
+(the jacobian), VIII.7.10 (i) (`notes/log/2026-12-04-sga1-next24-jacobian-and-non-effective-descent.md`); VIII.5.8 (very ample) and VIII.7.10 (ii) as SGA
+states them, and "dimension 3" in VIII.7.10 (i) (`notes/log/2026-12-04-sga1-next25-local-ring-descent-and-very-ample.md`); a Lean
+counterexample to the text after X.3.3 (two such rational maps whose composite is not defined in codimension 1), X.1.10 with the
+exact rule ("pairwise non-isomorphic" holds only for `p = 2`; infinitely many classes remain, so SGA's point stands), the remark
+after I.8.4 (`notes/log/2026-12-04-sga1-next26-rational-maps-artin-schreier-formal-etale.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1132,6 +1136,11 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 3.1 1) a), first half: over a nonempty open part of an irreducible `S`, finite constant sheaves of sets are cohomologically
   proper in dimension `≤ 0` (`exists_isCohomologicallyProperLEZero_constantSheaf`); constructibility of `f_* F` is not yet proved
   (`notes/log/2026-12-04-axiom-xiii35-generic-base-change-constant-sheaves.md`).
+- 3.1 1) a) as SGA states it (`genericCohomologicalPropernessStatement`); 3.1 1) b) when `S` is noetherian and Nagata and `X`, `Y`
+  are of finite type (`notes/log/2026-12-04-axiom-xiii36-generic-constructible-sheaves.md`); 3.1 1) b) as SGA states it, for any
+  irreducible `S` (`F` constructible in Stacks' sense, which is local on affine opens; the open `S'` is affine), with SGA 4 IX 2.6,
+  2.14 for quasi-compact quasi-separated schemes and the comparison of the repo's constructible sheaves with Stacks'
+  (`notes/log/2026-12-04-axiom-xiii37-constructible-any-base.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1854,7 +1863,12 @@ VI.1.7, VII.1.6 and V.3.1 (`notes/log/2026-12-04-sga2-next15-counterexamples-and
 scheme; 1.3 for groups; 1.1 2° with `R¹i_*`; 1.6 c); 2.2.1 corrected; 1.13, 1.14 for smooth `f`; the last sentence of 1.4 needs
 "retrocompact" (on paper) (`notes/log/2026-12-04-sga2-next16-depth-at-points-and-relative-depth.md`). IX.1.1, 1.2 over any
 locally noetherian base; X.2.3 (i) and XI.2.1, 2.2 (the `Lef` parts) for locally noetherian `X`
-(`notes/log/2026-12-04-sga2-next17-comparison-any-base-and-locally-noetherian.md`).
+(`notes/log/2026-12-04-sga2-next17-comparison-any-base-and-locally-noetherian.md`). The end of III.3 (`Hⁿ_𝔪(A)` is not of
+finite type for every noetherian local `A` of dimension `n > 0`); IV.5.5, more generally than SGA; the remark after III.3.12 for
+local rings (`notes/log/2026-12-04-sga2-next18-top-local-cohomology-and-small-rows.md`). The same remark on the scheme; III.3.13,
+second step (with "`X − Y` affine" as a hypothesis); VI.1.4.1 and 1.4.3 natural; XIV.3.1 stated as `AffineLefschetzStatement`
+(SGA 4 XIX 6.1 bis uses resolution), and XIV.3.7 (ii) ⇒ (i) for one sheaf from it
+(`notes/log/2026-12-04-sga2-next19-regular-subschemes-and-lefschetz-plan.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1962,6 +1976,13 @@ Also: small rows of IV, V, VI_A, XIII, XIV, XXI, and a Lean counterexample to IV
 
 Also (`notes/log/2026-12-04-sga3-24-centralizers-of-tori.md`): XIX 1.3.1 for closed connected groups of matrices, and on rational
 points (one inclusion); XIX 1.6.2 (i) on rational points; without Borel subgroups.
+
+Also (`notes/log/2026-12-04-sga3-25-reductive-centralizers-and-small-rows.md`): XIX 1.6.2 (i) and both inclusions of XIX 1.3.1
+for group schemes (the centralizer is given as a smooth closed subgroup, which XI 5.3 supplies); XIX 1.8 with the reductive rank of
+`rad G` in place of SGA's `dim(rad G)`; XVII 3.4 for a matrix; VI_A 2.6.0; XXI 3.1.1. XXI 3.2.10 and 3.2.11 need `α ≠ β` (on paper).
+Then (`notes/log/2026-12-04-sga3-26-semidirect-products-and-torus-invariants.md`): semidirect products of group objects; XIX 1.4 (i)
+over any base (for `Q` of multiplicative type and smooth), 1.4 (ii) over an algebraically closed field; XIX 1.3.1 exactly as SGA
+states it (`exists_unipotentRadical_centralizer`); XIX 1.8 in SGA's form, with `dim(rad G)`.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2117,6 +2138,10 @@ matches: `notes/topics/sga4-plan.md`.
 
 - XVI 1.6 for abelian sheaves on any `X` over `k`; X 4.1 and 4.2 for every prime, with SGA's last sentence of 4.2 (`Spec K` in
   condition (ii) is written as a fibre product) (`notes/log/2026-12-04-sga4-29-bound-by-points-and-field-invariance.md`).
+
+- X 4.1 and 4.2 in SGA's words, with SGA's `K`; 4.2 without condition (ii) when `ℓ` is invertible on `X` (Gabber's bound);
+  XVIII 2.3 "relatively of finite presentation" over a locally noetherian base
+  (`notes/log/2026-12-04-sga4-30-rational-functions-in-x-four.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

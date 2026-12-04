@@ -19,6 +19,11 @@ import SGA.SGA3.ExposeXIX.CharactersAndTori
 import SGA.SGA3.ExposeXIX.ImageOfTori
 import SGA.SGA3.ExposeXIX.ReductiveRankFormula
 import SGA.SGA3.ExposeXIX.CentralizerReductive
+import SGA.SGA3.ExposeXIX.ReductiveCentralizers
+import SGA.SGA3.ExposeXIX.SemisimpleRank
+import SGA.SGA3.ExposeXIX.TorusInvariants
+import SGA.SGA3.ExposeXIX.CentralizerUnipotentRadical
+import SGA.SGA3.ExposeXIX.TorusDimension
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

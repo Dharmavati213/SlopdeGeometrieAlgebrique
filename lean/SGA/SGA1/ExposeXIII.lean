@@ -467,6 +467,15 @@ import SGA.SGA1.ExposeXIII.GenericConstantSheaf
 import SGA.SGA1.ExposeXIII.GenericConstantSheafAffine
 import SGA.SGA1.ExposeXIII.GenericConstantSheafGeneral
 import SGA.SGA1.ExposeXIII.ConstructibleNoetherian
+import SGA.SGA1.ExposeXIII.ConstructibleSubsheaf
+import SGA.SGA1.ExposeXIII.ConstantSheafNagata
+import SGA.SGA1.ExposeXIII.GenericConstantSheafConstructible
+import SGA.SGA1.ExposeXIII.ConstructiblePushout
+import SGA.SGA1.ExposeXIII.GenericConstructibleSheaf
+import SGA.SGA1.ExposeXIII.GenericConstructibleProper
+import SGA.SGA1.ExposeXIII.ConstructibleUniverseBridge
+import SGA.SGA1.ExposeXIII.ConstructibleQcqs
+import SGA.SGA1.ExposeXIII.GenericConstructibleAnyBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 
