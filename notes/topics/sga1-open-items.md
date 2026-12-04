@@ -4,128 +4,89 @@ updated: 2026-12-03
 
 # SGA 1: what is not formalized yet
 
-Made by sga1-sweep on 2026-12-03. How it was made: a script listed every number in `translation/SGA1`
-and counted how often the Lean code mentions it. Then the rows were filled in from the code, the latest
-log entries and `docs/formalization.md`. Only Exposé X §§2–3 and parts of IX, XI and XIII were read again line
-by line, so a few small remarks in other exposés may be missing. Items that are not listed are proved, up to the
-differences named in their docstrings. Delete a row when the item is done.
+Made by sga1-sweep, last rewritten by sga1-next7 (everything except XIII) on 2026-12-03; rows XII.4.1 and XII.4.2 by sga1-next8. How it was made: a script
+listed every number in `translation/SGA1` and counted how often the Lean code mentions it. Then the rows were filled in
+from the code, the log entries and `docs/formalization.md`. Only Exposé X §§2–3, XI.3 and parts of IX, XI, XII and XIII
+were read again line by line; sga1-next12 also read III.6, IX §§5–6, XII.1.3.1 and XII.3. On 2026-12-03 sga1-next18 had all
+of Exposés I–XII read again, statement by statement. The readers compared the text with the Lean docstrings; they compiled nothing.
+Items that are not listed are
+proved, up to the differences named in their docstrings. Delete a row when the item is done.
 
 States: **partial** (a special case or weaker form is proved), **stated** (a `…Statement` exists, no proof),
 **missing** (nothing in Lean), **remark** (text with no precise claim), **false** (wrong as printed).
 "Lines" is a guess at the Lean still needed.
 
-## I, II, IV, V, VI, VIII
+## I–VI, VIII
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| I.10.3 | étale coverings of normal `Y` = `K`-algebras unramified over `Y` | partial: connected coverings | coverings that are not connected | 200 |
 | I.10.4 (ii) | unramified is transitive, any normal `Y'` | false; true for `Y'` integral over `Y` (proved) | — | 0 |
 | I.7.9 | monogenic étale local rings | false without `u ∉ 𝔫`; corrected form proved | — | 0 |
-| II.2.5, II.2.6 | Hironaka's criterion | false as printed; corrected form proved for `𝒪_y` Nagata | finiteness of the S₂-ification (EGA IV 5.10.17) | 800 |
-| II §3, (3.1), (3.2) | dimension and depth formulas for smooth maps | partial: the dimension part | the depth formulas (`RelativeDimension.lean`) | 100 |
+| II.2.5, II.2.6 | Hironaka's criterion | false as printed; corrected form proved (`HironakaRegular`) | — | 0 |
 | V.6.12 | second assertion | false | — | 0 |
-| V.9 | V.5.8 for several components (groupoids) | partial | the groupoid form | 400 |
-| VI §§11–12 | examples (`CatOverOver.lean`, `Collage.lean`) | partial | uniqueness "up to unique isomorphism"; sheaves are not a fibered subcategory; presheaves by base change | 200 |
-| VIII.3.6 | (i) ⇔ (ii): finite presentation = comes from a noetherian base | partial: affine `X` | the case of non-affine `X` (EGA IV 8.8.2) | 150 |
-| VIII.4.9, 4.10 | last example; variant with a flat module of full support | missing | the variant: rerun §4 with a module | 300 |
-| VIII.5.10, 7.10 | Hironaka's example; other criteria | remark | a counterexample (Hironaka's threefold) | 2000 |
-
-## III
-
-| Item | SGA says | State | What is missing | Lines |
-| --- | --- | --- | --- | --- |
-| III.5.4 | obstruction class in `H¹(Y₀, 𝒢)` | partial: class in `H¹(Y, i_*𝒢)` | the comparison of the two groups | 150 |
-| III.5.6 | which group contains the obstruction | partial | one sentence of identification | 150 |
-| III.6.3 | obstruction in `H²(X₀, 𝔤 ⊗ gr)` | proved for affine diagonal, group on `Xₙ` | no diagonal condition (SGA's footnote) | 600 |
-| III.6.9 | `H^i(X₀, G ⊗ gr)` | partial: free or flat cases | isomorphism for any `gr` | 200 |
-| III.7.1 | lifting locally free sheaves | partial: invertible sheaves | higher rank (Stacks 08VR has the module form) | 500 |
+| I.3.7, 7.6, 9, 10.3, 10.6, 11 (remarks) | small remarks and examples | missing | depth and heights; the trace criterion without "flat"; the nodal curve | 600 |
+| II.2.4, 4.4, 4.14, 4.18 (remarks) | unibranch points; equivalent conditions; sheaves `𝒫ⁿ` | missing | — | 600 |
+| III.5.2, 6.1 | the sheaf `𝔤 ⊗ 𝒥` | 5.2, 5.3 and 6.1 are proved with the sheaf `ℋom(g₀^* Ω_{X₀/S₀}, gr^{n+1})` on `Y₀` (`ExtensionTorsorOnClosedFibre`). With `𝔤 ⊗ 𝒥`: for global sections, so for every open subset (`ExtensionTangentSheaf`) | the isomorphism `ℋom(P, F) ≅ F ⊗ P^∨` is compatible with restriction to open subsets (`P` finite locally free) | 100 |
+| III.5.9, 7 a), b), 7.3 (text) | lifts of `ℙʳ`; lifts in equal characteristic | missing | — | 600 |
+| IV (text at 6.11) | a noetherian `Y` is cut into pieces over which `F` is flat | missing. The remarks at 5.6 (`flat_of_forall_isHausdorff`) and after 6.6 (`universallyOpen_of_flatAt`) are proved | all of this. It needs "flat at a point" for the inverse image of a module along an immersion | 200 |
+| V.1.9, 2, 3.6, 5.2, 6.3, 7 (text) | small remarks on quotients, pro-groups, ind-objects | missing or special cases | — | 800 |
+| VI.4.1, 6.1, 9, 11 b) (text) | small remarks on limits and splittings | missing or special cases | — | 400 |
+| VIII.7.6 (remark) | the same for finite locally free equivalence relations and pre-equivalence relations | missing here (SGA 3 V has quotients of this kind). The remarks at 4.1 and 4.6 are proved (`TopologicalDescentRemarks`) | all of this | 150 |
 
 ## IX
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
+| IX.5.4 (text) | coverings of `S` are coverings of `S'` with bijections of fibres | missing if `S'` is not connected | — | 300 |
 | IX.5.4 | pinching points | false as printed; corrected form proved | — | 0 |
-| IX.5.5 | `π₁` of a rational curve with a singular point is free | partial: one special point | several points; analytic branches | 300 |
-| IX.5.7 | in characteristic 0, `π₁` of a proper scheme is topologically finitely presented | missing | `π₁` of a compact, locally simple space is finitely presented; then XII.5.2 | 700 |
-| IX.5.8 | `π₁` of a quotient `S'/Γ` | partial: the group theory | coverings of `S'/Γ` = `Γ`-coverings with trivial inertia | 500 |
-| IX.6.1 | exact sequence over a field | proved for quasi-separated fibres; false otherwise (on paper) | the counterexample | 400 |
+| IX.6.1 | exact sequence over a field | `π₁(X̄₀) → π₁(X)` need not be injective if the fibre is not quasi-separated (`not_exactSequenceStatement`). The rest is proved for a quasi-compact fibre (`range_eq_ker_of_artinian_of_compactSpace`), all of it for a quasi-compact and quasi-separated one | — | 0 |
+| IX.6.10 | a counterexample to 6.7 without "proper", and what holds for universally open maps | counterexample proved (`NonProperDescentCounterexample`); the claim on universally open maps is false, even with geometrically irreducible fibres (`exists_universallyOpen_and_not_exists_iso_pullback`). Corrected form proved: the claim holds for `f` flat, of finite presentation, surjective (or with a section), with geometrically reduced and geometrically connected fibres, and for finite étale `X'` (`isGeometricallyTrivial_iff_of_flat`, file `SeparableDescent`). "Finite" is no restriction: 6.7 is stated "under the conditions of 6.5", where `X'` is proper over `X`, and a proper étale map is finite | — (the more general condition "locally `0`-acyclic" is SGA 4 XV 1.15, a row of the SGA 4 list) | 0 |
 
 ## X
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| X.2.5 | examples where specialization is not bijective | missing | XI.3 (cones); degenerate elliptic curves | 1500 |
-| X.2.6 | `π₁` of a curve: `2g` generators, one relation; exact in characteristic 0 | partial: over `ℂ`, for some number `g` (`exists_isProLSurfaceGroup_curve`) | `g` = genus; other fields; characteristic `p`. See "Next steps for X.2.6" | 700 |
+| X.1.10 | infinitely many coverings | "pairwise non-isomorphic" is false for odd `p`, true for `p = 2`. The exact rule is proved, over any field of characteristic `p`: `x^p - x = c t` and `x^p - x = c' t` are isomorphic if and only if `c' = j c` with `j ≠ 0` in `𝔽_p` (`nonempty_algEquiv_artinSchreierCovering_iff`, file `ArtinSchreierIsomorphism`) | — | 0 |
+| X.3.3 (text) | the maps on `π₁` given by rational maps; "`π₁` is a functor" | the functor on coverings and the map on `π₁` are proved (`RationalMapFunctor`). "Functor" is false as printed: the rational maps that SGA uses are not stable under composition (`(x, y) ↦ (x, xy)` from `𝔸²` to `𝔸²`, then the identity from `𝔸²` to `𝔸² ∖ {0}`; in Lean with mathlib's `RationalMap.comp`, over any field: `exists_ringKrullDim_le_one_not_mem_domain_comp`, file `RationalMapComposition`). Proved instead: if the composed map is defined outside codimension 2, its functor is the composed functor (`rationalPullbackCompIso`) | — | 0 |
 | X.2.7, 3.5, 3.11 | comments | remark | — | 0 |
-| X.2.8 | X.2.6 is not exact in characteristic `p` (elliptic curves) | missing | short, from XI.2.1 and Weil | 150 |
-| X.2.9, 2.12 | `π₁` of a proper scheme is topologically finitely generated | proved in universe 0 | universes above 0 | 600 |
 | X.2.14 | Tamagawa's theorem | remark (quoted from elsewhere) | — | — |
-| X.3.7 | when a covering of the geometric generic fibre extends | missing | descent to a finite level | 250 |
-| X.3.10 | prime-to-`p` `π₁` of a curve | partial: genus 0 | X.2.6 in characteristic 0 for every field, X.3.9, constancy of the genus (Stacks, `FamilyGenusConstant`) | 200 after X.2.6 |
 
 ## XI
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| XI.1.4 | smooth unirational varieties in characteristic 0 are simply connected | stated; reduced to `h^{0,q} = h^{q,0}` | Hodge theory. Riemann existence and GAGA do not help | 8000 |
-| XI.2 | `Ext(A, G) ≅ H¹(A, G)` as groups; every isogeny divides some `n_A` | partial: bijection of sets; étale isogenies | Baer sum; isogenies that are not étale | 600 |
-| XI.3 | cones are simply connected; two counterexamples to X.1.3, X.1.4, X.2.4 | missing | the cone and its blow-up; Serre's surface | 1500 |
-| XI.4.6, 4.8 | comments on other notions of torsor and on higher `H^i` | remark | — | 0 |
-| XI.5.2 | torsors under `Sp(2n)` are locally trivial; false for `O(n)` | missing | alternating forms, descent | 500 |
-| XI.5.3 | `H¹(S, 𝔾_a)` = extensions of `𝒪_S` by `𝒪_S` | partial | extensions of Modules | 300 |
-| XI.6.11 | Witt vectors, `ℤ/pⁿ` | remark | Artin–Schreier–Witt | 800 |
+| XI.3 | cones are simply connected; two counterexamples to X.1.3, X.1.4, X.2.4 | partial: cones (`ConeSimplyConnected`); first counterexample, on the affine cone (`ConeNormal`); Zariski's example with `f` flat, for every proper `V'` with a free action of `μ_n` (`zariskiExample`), and for Serre's surface `xⁿ + yⁿ + zⁿ + tⁿ = 0` with its free action (`FermatHypersurface.serreZariskiExample`), over the affine line; the same over `ℙ¹` (`zariskiExample_projectiveLine`), with a smooth proper surface `X` from the Fermat curve (`fermatCurve_zariskiExample`) | Serre's own surface: the rational function `f = (x/y)ⁿ` on the quotient of the Fermat surface, and the blow-up of a point. The first counterexample on the projective cone (a blow-up) | 1000 |
+| XI.1 (after 1.2, 1.3, 1.4) | Grassmannians and `G/H` are simply connected; `K'/K` need not be finite; notes added in 2003 | missing; `IsUnirational` asks that `K'/K` is finite; the notes are quoted from elsewhere | `G/H`; `K'/K` not finite | 600 |
+| XI.2 (text) | for an abelian scheme over any `S`, `ₙA` is finite and flat; the "true" fundamental group is `lim ₙA` | proved over algebraically closed fields (`isFiniteLocallyFreeOfRank_mulN_left`); the second part is missing | any base; the true fundamental group | 800 |
+| XI.4.6 | the exact sequence of 4.5 holds for bundles that become trivial over schemes finite and locally free over open sets | false at `H¹(S, G)`, even for affine étale groups over a discrete valuation ring (`not_exact_finitelyTrivial`). The rest of 4.6 is proved: the bundles are schemes (`exists_representableBy_of_isFinitelyTrivial`), `E^(P)` exists if `E` is quasi-projective, the sequence is exact before `H¹(S, G)` (`IsFinitelyTrivialSeq.cohomology_exact`), and also there if `G ⟶ G''` is finite and locally free | — | 0 |
+| XI.5 | a finite étale group lies in a smooth connected affine group (Serre); Rosenlicht's groups have locally trivial bundles | (*) is proved, functorial in `G` (`h1EquivContH1_map`); bundles only for `W_n` (`isLocallyTrivial_Wn`) | the embedding; extensions of `𝔾_a` and `GL(n)` | 400 |
+| XI.6 (text after 6.6) | the `ℓ`-part of `π₁^ab` | XI.6.5, 6.6, 6.10 and all their examples are proved (`KummerExamples`, `FactorialPicard`) | rank `2g`; Picard schemes of fibres | 450 |
+| XI.6.11 | Witt vectors, `ℤ/pⁿ`, `α_{pⁿ}` | proved: everything about `ℤ/pⁿ`, `W_n` and `α_{pⁿ}`, also fpqc = Zariski for `W_n` (`WittTorsors`); the formula `H¹(S, G) ≅ Hom(D(G), Pic_S)`, as groups, for every finite `G` (`h1EquivPicHomCartier`); the last sentence, `Ext¹(A, G) ≅ Hom(D(G), B)` for an abelian variety `A`, with the functor of primitive line bundles on `A` in place of the dual `B` (`extEquivPrimitivePicHomCartier`) | only this: the functor is represented by an abelian variety `B` | 3000 |
 
 ## XII
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| XII.1.1, 1.2 | `X^an` for every `X`, its universal property, products | partial: separated `X`; universal property for affine `X` | gluing morphisms; non-separated `X`; products of analytic spaces | 1500 |
-| XII.1.3.1 | `F ↦ F^an` is exact, faithful, conservative | partial: the functor | stalks of `F^an` | 400 |
-| XII.2.1 (ii), (iii), (v) | Cohen–Macaulay, `(Sₙ)`, `(Rₙ)` for `X` and `X^an` | partial: at each local ring | openness or Jacobson argument | 200 |
-| XII.2.5 | connected normal analytic spaces stay connected off a thin set | partial: `X` a normal scheme | local parametrization of analytic spaces | 2000 |
-| XII.3.1 (v), (vi) | `f` reduced, normal iff `f^an` is | partial: local rings of fibres | EGA IV 12.1.6 | 800 |
-| XII.3.1 (viii), (x) | separated, monomorphism for `f^an` | (viii) on points; (x) missing | (x): unramified and injective | 250 |
-| XII.3.2 (iv) | immersions | missing | locally closed image | 200 |
-| XII.4.1, 4.2 | direct images commute with `an` | missing | `R^p f_*` of Modules, relative GAGA | 4000 |
-| XII.5.1, 5.2 | Riemann existence | proved | 5.2: the isomorphism only exists, no map is named | 100 |
-| XII.5.3–5.5 | coverings of normal analytic spaces | missing | analytic spaces that are not algebraic (Grauert–Remmert) | 6000 |
+| XII.5.0 | a finite covering: every irreducible component dominates one of `X` | a density condition instead (`IsFiniteCovering`); for normal spaces in 5.5: the maps of local rings are injective. XII.2.4 is proved, with a definition of "irreducible" (`IsIrreducibleSpace`) | that this is SGA's definition. For spaces whose local rings are domains: the image of a finite map is an analytic subset. For all spaces: irreducible components | 400 |
+| XII.5.6 | Higman's group, Toledo's examples (added in 2003) | remark (quoted from elsewhere) | — | — |
 
 ## XIII
 
 | Item | SGA says | State | What is missing | Lines |
 | --- | --- | --- | --- | --- |
-| 1.3.1, 1.5 b), 1.10–1.12, 1.15–1.17 | stacks, exact diagrams of stacks | missing | a theory of stacks of torsors on étale sites | 4000 |
-| 1.4, 1.7–1.9 | proper morphisms, dimension ≤ 1, groups | partial: dimension ≤ 0 | `R¹f_*` of groups | 2000 |
-| 1.13 2), 3), 1.14 | consequences for fibres, specialization | missing | 1.13 1) is done; `R¹f_*` of groups | 600 |
-| 2.1.3–2.1.6, 2.2, 2.5–2.9 | tame torsors and stacks, `R¹` tame | missing | 5.5, stacks | 4000 |
-| 2.3 a), 2.4 1) b) | tameness, base change for sets | stated | agent axiom-xiii8 | — |
-| 2.3 b) | torsors prime to `p` are tame | partial: Galois coverings | torsors under any sheaf of groups | 400 |
-| 2.4 2), 2.11 | base change; inertia under specialization | missing | 2.4, 5.6 | 1000 |
-| 2.10 | specialization maps of `π₁^L`, tame `π₁` | missing | tame coverings over a strictly local base (2.8) | 1500 |
-| 2.12 | tame `π₁` of a punctured curve | partial: `(g, n) = (0, 0), (0, 1), (0, 2)`; topology of punctured curves in every genus (`BranchedCoveringOfSphere.exists_presentation`) | characteristic 0: inertia = loops (`InertiaLoopComparisonStatement`); characteristic `p`: 2.8, 2.10 | 3000 |
-| 2.13 | Abhyankar's conjecture for `𝔸¹` | partial: reduced to Raynaud's cases A, B | Raynaud's proof | 20000 |
-| 3.1 1), 3.3–3.5 | constructibility, generic base change, asphericity | stated; étale and field cases | resolution, `R¹f_*`, SGA 4 XV 2.1 for groups | 6000 |
-| 3.1 2), 3.1.1–3.1.3, 3.2 2) | the same for groups and stacks | missing | the same | 4000 |
-| 4.1–4.3 | exact sequence of `π₁` for a non-proper `f` | partial: the formal part | 4.1 from local acyclicity; 4.2, 4.3 from 1.13 | 1000 |
-| 4.4 | exact sequences for proper smooth `f` | first part proved; second over special bases | general base; normal crossings (third part) | 2000 |
-| 4.6 | `π₁(X × Y) ≅ π₁(X) × π₁(Y)` | partial: normal `X`, `Y` in characteristic 0; proper reduced `X` | resolution, or a descent from the normal case | 1500 |
-| 4.7, 4.8 | coinvariants | partial: the group theory | closures; 4.7.4 | 500 |
-| 5.5–5.7 | relative Abhyankar lemma and its consequences | 5.5 for normal `S`; uniqueness proved | agent axiom-xiii8; then 5.6, rest of 5.7 | 1500 |
-| 6.1–6.3 | finiteness of `π₁` invariants (appendix II) | missing | 2.9, 3.1 | 1500 |
-
-## Next steps for X.2.6
-
-The topology is done: `π₁` of a compact branched covering of the sphere, minus some points, has the surface
-presentation, and a smooth proper complex curve is such a covering. Left:
-
-1. **`g` = genus.** Two ways.
-   - Riemann–Hurwitz: Stacks 0C1F (`Curves.RiemannHurwitzFormula`, 251 modules still to build). Compare
-     with `2g + #p⁻¹(B) + 2d = d #B + 2`, which is proved. Needs: the sum of the ramification indices over a point
-     is the degree. About 300 lines.
-   - Count double coverings: `#Hom(π₁, ℤ/2) = #Pic[2] = 2^(2 genus)`. The last equality is
-     `Stacks.Picard.natCard_torsionBy_eq_pow_genus` (2 modules to build, requested). Needs: Kummer theory for `π₁`
-     (as in `ArtinSchreierScheme.lean`), and the repo's `Scheme.Pic` = Stacks' Picard group. About 500 lines.
-2. **Other fields of characteristic 0.** Copy `TopologicallyFiniteCharZeroDescent.lean`. Smoothness of relative
-   dimension 1 must be descended from `k` to a countable subfield. About 120 lines.
-3. **Characteristic `p`.** Copy `TopologicallyFiniteCharP.lean`: lift the curve, then use X.2.4 (a surjection) for
-   X.2.6 and X.3.9 (an isomorphism away from `p`) for X.3.10. About 200 lines.
+| 1.1, 1.3.1, 1.5 b), 1.6, 1.10–1.12, 1.15 | stacks, exact diagrams of stacks | partial, for stacks in groupoids. A stack is given by its extension to all `X`-schemes, as at the end of XIII 0: `p : 𝓕 ⥤ Over X`, fibred in groupoids. 1.1 in dimension ≤ -1, ≤ 0, ≤ 1 is defined (`BigStack.IsCohomologicallyProperStackLEOne`); 1.6 in dimension ≤ 1 (`BigStack.isCohomologicallyProperStackLEOne_comp_iff`); 1.10.4 for direct images (`BigStack.isExactOver_pushforward`) and for inverse images (`BigStack.isExactOver_of_etale`); 1.12 as in SGA, where only the diagram over the étale site is exact (`BigStack.IsCohomologicallyProperStackLEZero.of_isExactDiagramEtale`, `BigStack.IsCohomologicallyProperStackLEOne.of_isExactOverEtale`) | a stack on the étale site has such an extension (Stacks has the pullback of stacks: 300); 1.3.1 and 1.2, the same notion for torsors and sheaves (400); 1.11 2) (needs that étale stacks descend along proper surjective maps: 600); 1.5 b) (200); 1.15 (300) | 1800 |
+| 1.4, 1.7–1.9 | proper morphisms, dimension ≤ 1, groups | partial: 1.4 for every ind-finite sheaf of groups and every proper morphism, any base (`isCohomologicallyProperLEOneGroup_of_isProper`); 1.7 and 1.9 for sheaves of sets and of groups, 1.9 as an equivalence in dimension ≤ 1 (`isCohomologicallyProperLEOneGroup_pushforward_iff_of_isIntegralHom`); 1.8 in dimension ≤ 1 for every ind-finite sheaf of groups, any base (`IsCohomologicallyProperLEOneGroup.comp_of_isProper`). 1.4 and 1.8 for every stack (in groupoids) in dimension ≤ 0 (`BigStack.isCohomologicallyProperStackLEZero_of_isProper`, `BigStack.IsCohomologicallyProperStackLEZero.comp_of_isProper`). 1.4 for every ind-finite stack (in groupoids) in dimension ≤ 1, any base (`BigStack.isCohomologicallyProperStackLEOne_of_isProper`). 1.8 for every ind-finite stack in dimension ≤ 1, if `(Φ, f)` is cohomologically proper relative to `Y` (`BigStack.IsCohomologicallyProperStackLEOne.comp_of_isProper`) | 1.8 for stacks in dimension ≤ 1, if `(Φ, f)` is cohomologically proper only relative to `S`: needs the extension of a stack on the étale site (row above) | 200 |
+| 0, 1.3.1 (ii bis), 1.5 a), 1.5 c), 1.8, 1.11 1), 1.17 | small parts of §§0 and 1 | missing, except for sheaves of sets (last reading by axiom-xiii30) | 0: a gerbe with a section is the stack of torsors under `Aut(x)`; maximal subgerbes (150). 1.3.1 (ii bis) in dimension ≤ 1 for all twisted groups (100). The examples in 1.5 a) and 1.5 c) (150). 1.5 c) in dimension ≤ 1: base change is proved for groups (`IsCohomologicallyProperLEOneGroup.baseChange`); missing: base change for stacks, and "local on `Y`" for groups and stacks (150). 1.8 for stacks in dimension ≤ -1 (50). 1.11 1) as a diagram of stacks (100). 1.17 for `X`, `S` locally noetherian instead of "locally of finite presentation" (200) | 950 |
+| 2.1.3, 2.1.6, 2.2, 2.5–2.9 | tame torsors and stacks, `R¹` tame | partial. 2.0.3 proved, with its last claim (`IsTameAlgebra.of_isTameExtension_of_tensorProduct`). 2.1.3 proved: the tame coverings of a connected `U` form a Galois category, and its group is the quotient of `π₁(U)` by `tameKernel` (`galoisCategory_tameCoverings`, `fiberFunctor_tameFiber`, `surjective_toTameFundamentalGroup`, `ker_toTameFundamentalGroup`). 2.1.4 proved for every sheaf of groups (`isTamelyRamifiedSheaf_homSheaf_of_isNormalCrossingsSupport`, `isTamelyRamifiedSheaf_groupSheaf_of_torsor`, `map_mem_H1Tame`). 2.1.6, first sequence, proved; its last map is replaced by "trivial locally on `X`" (`h1TameEquiv`). 2.8: the specialization maps of `R¹_tame` are injective, over any base (`exists_iso_of_specialization_of_isTame`). 2.1.5 proved (`TameInverseImage`, `TameDirectImage`). 2.6 for locally constant sheaves of finite groups (`isCohomologicallyProperLEOneGroup_of_charZero_of_isNormalCrossingsSupport`). 2.7 1) for sheaves of sets (`isCohomologicallyProperLEZero_comp_of_isProper`), and in dimension ≤ 1 for sheaves of groups prime to the residue characteristics, cases a) and b) (`isCohomologicallyProperLEOneGroup_comp_fromBase`, `isCohomologicallyProperLEOneGroup_comp_of_isPrimeToResidueChars`). 2.7 1) and 2.8 for `R¹_tame` of any locally constant tame sheaf of finite groups, case b), over an affine `T = S`: each tame torsor on a fibre comes, locally, from a torsor over an étale neighbourhood, which is tame near the fibre (`exists_hasInverseTorsor_of_isTameOn`). Tameness is étale local (`IsTamelyRamifiedSheaf.of_etale_local`). Tame Galois coverings lift from the closed fibre (`exists_sheaf_lift_of_isGalois_tame`). 2.8 for sets proved over a locally noetherian base (`isLocallyConstantFiniteSheaf_pushforward_of_isTamelyRamifiedSheaf`). 2.9: cohomological properness in dimension ≤ 1 (`isCohomologicallyProperLEOneGroup_restrict_of_isProper`), without "smooth"; the specialization maps of `R¹f_* F` are bijective (`isConstantAlongSpecializations_directImageR1_of_isTamelyRamifiedSheaf`), so `R¹f_* F` is locally constant if its fibres are finite and `S` is locally noetherian (`isLocallyConstantFiniteSheaf_directImageR1_of_isTamelyRamifiedSheaf`). The fibres are finite (`finite_H1_of_isNormalCrossingsSupport`). So 2.9 is proved over a locally noetherian base (`isLocallyConstantFiniteSheaf_directImageR1_of_isLGroup`). If `U = X` and `f` is smooth, 2.8 for sets and 2.9 for constant groups are proved over any base (`isLocallyConstantFiniteSheaf_pushforward_of_isProper_of_smooth`, `isLocallyConstantFiniteSheaf_directImageR1_of_isProper_of_smooth`). If `U ≠ X`, 2.8 and 2.9 for constant sheaves are proved over any base (`isLocallyConstantFiniteSheaf_pushforward_restrict_locConstGroup`, `isLocallyConstantFiniteSheaf_directImageR1_restrict_locConstGroup`). A divisor with normal crossings in a proper smooth scheme comes from a noetherian base (`exists_normalCrossings_noetherianModel`). The Galois closure of a tame covering is tame (`exists_isGalois_tame`) | 2.1.6, second sequence, as sheaves on `T` (80); 2.7 for `R¹_tame`, if `T ≠ S` (150); 2.7 2) (400); 2.9, and 2.8 for sets, without "noetherian", if `U ≠ X` and the sheaf is not constant (bring the tame sheaf down to a noetherian base, 400); in 2.8, "resp.", `R¹_tame` is locally constant if the primes of `L` are not invertible on `S` (200); 2.7 1) for `R¹_tame` as an isomorphism, also in case a) (200); 2.1.2 and 2.1.2.1 for any `g` (200); 2.3 c) for a regular `X` (80); 2.2 and 2.5 (stacks, 800) | 2500 |
+| 2.5 | `i_*Φ` and `i_*^tame Φ` for a stack `Φ` which comes from the base | the first claim (`k^*i_*Φ → i'_*Φ'` is fully faithful) is false: `S = 𝔸¹` with coordinate `t` in characteristic `p`, `X = 𝔸²`, `D = {x = 0}`, `Φ` the torsors under `ℤ/p`, `S' = {t = 0}`. The torsor `y^p − y = t/x` is not trivial near the origin, but it is trivial over `S'`. Proved in Lean, with a discrete valuation ring of characteristic `p` as base (`not_isCohomologicallyProperLEZeroGroup_complement`) | the corrected form: `i_*^tame Φ` instead of `i_*Φ` (stacks, with 2.2) | — |
+| 2.11 | inertia under specialization | false as printed where branches of the divisor cross: the inertia group at a point of one line is smaller than the inertia group at a crossing (three lines in the plane; see `InertiaSpecializationLe`). The corrected form is proved: if the same branches pass through both points, the tame specialization map sends inertia groups onto inertia groups, for every proper `f` (`isTameInertiaSubgroupAt_map_tameSpecializationMapOfIsProper`). What is always true is proved: an inertia group maps into an inertia group (`exists_isInertiaSubgroupAt_map_le`) | only the counterexample in Lean | — |
+| 2.12 | tame `π₁` of a punctured curve | proved in characteristic 0, for every `g` and `n`, in universe 0: as SGA states it (`tameCurveFundamentalGroup_charZero`), and "in other words" (`tameCurvePrimeToPConclusion_charZero`). A loop around a removed point generates an inertia group (`inertiaLoopComparisonStatement`). Proved in every characteristic, over every separably closed field, as SGA states it, in universe 0 (`tameCurveFundamentalGroupStatement_zero`); "in other words" (`tameCurvePrimeToPStatement_zero`) | universes other than 0: the tame `π₁` of a curve does not change under an extension of algebraically closed fields (600) | 600 |
+| 2.13 | Abhyankar's conjecture; size of `π₁` | for `𝔸¹`: reduced to Raynaud's cases A, B. `π₁(𝔸¹)` is not topologically of finite type (`not_isTopologicallyFG_fundamentalGroup_affineLine`) and changes with the field (`not_bijective_etaleFundamentalGroup_map_affineLine`) | Raynaud's proof (20000); Harbater's theorem for all affine curves; the size of `π₁` for any affine scheme of dimension ≥ 1 (200) | 20000 |
+| 3.4 b), 3.5 | generic asphericity, specialization | 3.3 proved, with SGA's hypothesis on resolution (`genericLocalAsphericityStatement`); for relative curves without this hypothesis (`exists_isUniversallyLocallyOneAspherical_of_dim_le_one`). Its first part, generic local `0`-acyclicity, needs no resolution (`exists_isUniversallyLocallyZeroAcyclic`). 3.4 a) proved (`isUniversallyLocallyOneAspherical_of_field`). 3.5 proved for proper `f` with connected geometric fibres (`exists_hasBijectiveSpecialization_of_isProper`). (3.1 1) is proved as SGA states it: a) `genericCohomologicalPropernessStatement`, b) `exists_isCohomologicallyProperLEZero_of_isConstructibleEtaleSetSheaf`, by axiom-xiii37.) | 3.4 b): schemes which are not of finite type (500: strict localizations commute with limits); 3.5 for `f` not proper (1200: needs 3.1 2)) | 1700 |
+| 3.1 2), 3.1.1–3.1.3, 3.2 2) | the same for groups and stacks | 3.2 2) proved in characteristic 0, as SGA states it and without resolution: every field, every quasi-compact and quasi-separated `X`, every ind-finite sheaf of groups (`isCohomologicallyProperLEOneGroup_of_field_charZero`) | characteristic `p` in 3.2 2), and 3.1 2): resolution | 4000 |
+| 4.5 | semidirect product; torsors with a trivialization along the section | proved: `π'₁(X)` is the semidirect product of `π₁^L(X_s)` and of the image of `π₁(S)` by the section (`exists_semidirectProduct_of_isLocallyOneAspherical`). 4.5.1 is false for classes of pairs (torsor, trivialization): counterexample in Lean (`isEmpty_rigidPrincipalClasses_equiv_contHomConj`). Corrected 4.5.1 proved: for pairs, with no quotient (`exists_rigidPrincipalEquivHom`); for torsors with no chosen trivialization, modulo the elements of `G` fixed by `π₁(S)` (`isIso_P_iff_exists_conj`). 4.5.3, the change of base, proved: the action of `π₁(S')` is the action of `π₁(S)` (`exists_actions_of_square`). 4.5.3, the fibre at another geometric point, proved (`exists_proLQuotient_equiv_of_section`). `π₁^L(X/S, g)` as a strict projective system of finite étale group schemes, proved (`exists_fundamentalGroupSystem`); maps from such a system to a finite étale group scheme are the continuous equivariant homomorphisms (`FiniteEtaleGroupSystem.exists_hom_of_continuous`). 4.5.2 proved for a constant group `C`: `R¹f_* C` is the locally constant sheaf given by the `π₁(S)`-set `Hom(π₁(X_s), C)` modulo inner automorphisms (`exists_fibre_directImageR1_equiv`). 4.5 for the complement of a divisor with normal crossings, over a locally noetherian base (`isSemidirectBySection_of_isNormalCrossingsSupport`), for proper smooth `f` over any connected base (`isSemidirectBySection_of_isProper_of_smooth`), and for the complement of a divisor with normal crossings over any connected base (`isSemidirectBySection_restrict_of_isProper_of_smooth`) | 4.5.2 for a finite étale group scheme which is not constant, and as a sheaf associated with a presheaf (300); in `exists_actions_of_square`, the exact sequence is also assumed for `X'/S'` (50) | 350 |
+| 4.4 | exact sequences for proper smooth `f` | first part proved over any connected base (`isProLExact_of_isProper_of_flat`); second part proved over any connected base, for geometric points with values in a separably closed field (`isProLShortExact_of_isProper_of_smooth`); third part (normal crossings) proved over a locally noetherian base (`normalCrossingsHomotopyExactSequence`), with its last sentence (`normalCrossingsShortExactSequence`); third part proved over any connected base if `Z` is smooth, for geometric points with values in a separably closed field (`isProLExact_restrict_of_isProper_of_smooth`); its last sentence proved over any connected base (`isProLShortExact_restrict_of_isProper_of_smooth`) | third part without "noetherian", if `Z` is only flat with separable fibres: in `exists_proper_smooth_limitModel` replace "smooth" by "flat with reduced and connected geometric fibres" (200); in the first part, geometric points with values in a separably closed field (50) | 250 |
+| 4.6 | `π₁(X × Y) ≅ π₁(X) × π₁(Y)` | proved in characteristic 0, without resolution: `X` connected, quasi-compact and quasi-separated, `Y` any connected scheme (`bijective_map_prod_of_connectedSpace`); `Y` a field (`invarianceCharZeroStatement`). Any characteristic: proper reduced `X` | characteristic `p`: the case of normal schemes, under SGA's hypothesis on resolution | 1500 |
+| 4.7, 4.8 | coinvariants | partial: the group theory; both rows of (4.7.0) are exact if `S` is connected and locally arcwise connected: 4.1 without "constructible" (`isProLExact_of_section_of_isLocallyArcwiseConnected`), 4.3 with "`R¹f_* C` has finite fibres" (`isProLShortExact_of_section_of_isLocallyArcwiseConnected`). (SGA says "arcwise connected"; SGA 4 IX 2.13, which the proof uses, says "locally". A locally noetherian scheme is locally arcwise connected: `isLocallyArcwiseConnected_of_isLocallyNoetherian`.) the group theory with closed subgroups (`exists_closedCoinvariants_semidirectProduct` for 4.7.3, `nonempty_closedCoinvariants_equiv` for 4.8). 4.3.1 proved (`RigidTorsor.exists_covering_of_section`). 4.7.1 proved for topological and profinite groups (`existsUnique_continuous_closedPushout`). 4.8 proved with "topologically of finite presentation", and its isomorphism is continuous (`exists_proLQuotient_equiv_coinvariants_continuous`). 4.7.4 proved for flat `f`, if the first row of (4.7.0) is exact, and its isomorphism is a homeomorphism (`exists_coinvariants_semidirectProduct`, `exists_coinvariants_semidirectProduct_isHomeomorph`). 4.8 proved in the same way (`exists_proLQuotient_equiv_coinvariants`). Remark a) after 4.8 proved over a locally noetherian base (`exists_coinvariants_semidirectProduct_of_isProper`) | 4.7.4 without "flat" (needs SGA 4 XV 1.15 without "flat", 300) and without "`U` retrocompact" (50); remark b) (surfaces, SGA 7) | 650 |
+| 5.1–5.5 | Abhyankar's lemma, small parts | proved: 5.2 (`absoluteAbhyankarStatement`), 5.3 for coverings (`tameCoveringsOfStrictlyLocalStatement`), 5.4 over any base: `X'` is smooth (`exists_smooth_globalKummer`) and `U'₁` is connected over the local ring (`connectedSpace_globalKummer_localRing`), 5.5 (`relativeAbhyankarStatement`, `existsUnique_iso_kummer`). 5.1 also says that `U'` is tame: `isTamelyRamifiedAlong_kummerAlgebra`. Uniqueness in 5.2: `existsUnique_iso_kummerAlgebra`. The last sentence of 5.5: `isTamelyRamifiedCovering_of_maximal` | 5.3: the group `π₁^tame(U)` without a base (150); 5.4: `U'₁` is tame over the local ring, over any base (60) | 210 |
+| 6.1–6.3 | finiteness of direct images of stacks (appendix II) | missing | 1-constructible stacks; 6.1.2 is a statement about sheaves only (150) | 1000 |

@@ -45,6 +45,14 @@ import SGA.SGA2.ExposeXIV.SemiPurityEquality
 import SGA.SGA2.ExposeXIV.StrictLocalizationDepthGeneral
 import SGA.SGA2.ExposeXIV.EtaleDepthAtStrictLocalization
 import SGA.SGA2.ExposeXIV.EtaleDepthBijective
+import SGA.SGA2.ExposeXIV.EtaleDepthPoints
+import SGA.SGA2.ExposeXIV.DimensionFunctionBaseChange
+import SGA.SGA2.ExposeXIV.EtaleDepthGroupsOfLe
+import SGA.SGA2.ExposeXIV.EtaleDepthGroupsR1
+import SGA.SGA2.ExposeXIV.EtaleDepthColimits
+import SGA.SGA2.ExposeXIV.RelativeDepth
+import SGA.SGA2.ExposeXIV.RelativeDepthSum
+import SGA.SGA2.ExposeXIV.RelativeDepthTorsion
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology

@@ -1129,6 +1129,9 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   4.7.0 over a connected, locally arcwise connected base; the first claim of 2.5 is false
   (`not_isCohomologicallyProperLEZeroGroup_complement`)
   (`notes/log/2026-12-04-axiom-xiii34-characteristic-zero-group-systems-counterexample.md`).
+- 3.1 1) a), first half: over a nonempty open part of an irreducible `S`, finite constant sheaves of sets are cohomologically
+  proper in dimension `≤ 0` (`exists_isCohomologicallyProperLEZero_constantSheaf`); constructibility of `f_* F` is not yet proved
+  (`notes/log/2026-12-04-axiom-xiii35-generic-base-change-constant-sheaves.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1847,7 +1850,11 @@ without torsion, 1.7; VIII.1.1, 1.2; the rest of I.1.1; VI.2.3 b) for affine `X`
 I–VI were read again (`notes/log/2026-12-04-sga2-next13-semi-purity-equality.md`). VI.2.3 a), b) on schemes with SGA's `φ`; II.6
 for `F = 𝒪_X`; small rows of I, III, IV, VI (`notes/log/2026-12-04-sga2-next14-ext-limits.md`); IV.1, V.1.2, V (16)–(18), V.3.1;
 XIII.1.1 is false (Hartshorne), XIII.1.2 (i) holds for dual complexes; XIV.1.1 3° (i) ⇔ (ii bis); counterexamples to slips in
-VI.1.7, VII.1.6 and V.3.1 (`notes/log/2026-12-04-sga2-next15-counterexamples-and-small-rows.md`).
+VI.1.7, VII.1.6 and V.3.1 (`notes/log/2026-12-04-sga2-next15-counterexamples-and-small-rows.md`). XIV.1.7, 1.8 for complexes on any
+scheme; 1.3 for groups; 1.1 2° with `R¹i_*`; 1.6 c); 2.2.1 corrected; 1.13, 1.14 for smooth `f`; the last sentence of 1.4 needs
+"retrocompact" (on paper) (`notes/log/2026-12-04-sga2-next16-depth-at-points-and-relative-depth.md`). IX.1.1, 1.2 over any
+locally noetherian base; X.2.3 (i) and XI.2.1, 2.2 (the `Lef` parts) for locally noetherian `X`
+(`notes/log/2026-12-04-sga2-next17-comparison-any-base-and-locally-noetherian.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1952,6 +1959,9 @@ Also (`notes/log/2026-12-04-sga3-21-small-rows-counterexamples-semisimple.md`): 
 Also: small rows of IV, V, VI_A, XIII, XIV, XXI, and a Lean counterexample to IV 3.3.3 as printed
 (`notes/log/2026-12-04-sga3-22-effective-relations-affine-groups-lie-algebras.md`); VII_A 4.1, 5.3–5.4 in part, VI_B, VIII, IX
 5.4, 5.1 bis, XII 3.5, XIX 1.5 (`notes/log/2026-12-04-sga3-23-frobenius-descent-rank-formula.md`).
+
+Also (`notes/log/2026-12-04-sga3-24-centralizers-of-tori.md`): XIX 1.3.1 for closed connected groups of matrices, and on rational
+points (one inclusion); XIX 1.6.2 (i) on rational points; without Borel subgroups.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2104,6 +2114,9 @@ matches: `notes/topics/sga4-plan.md`.
 - X.1, upper bounds in X.2.1–2.3 and 3.2 over fields, XIX 7.3, small rows of I and IV
   (`notes/log/2026-12-04-sga4-27-cohomological-dimension-of-fields.md`); V 0.1–3.1 and 7.1.2 in part, II 5.1, III 2.5, 3.4, 5.1, 5.2
   for large sites, X 2.2.1 (`notes/log/2026-12-04-sga4-28-larger-universes-and-completions.md`).
+
+- XVI 1.6 for abelian sheaves on any `X` over `k`; X 4.1 and 4.2 for every prime, with SGA's last sentence of 4.2 (`Spec K` in
+  condition (ii) is written as a fibre product) (`notes/log/2026-12-04-sga4-29-bound-by-points-and-field-invariance.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

@@ -178,6 +178,8 @@ import SGA.Foundations.Cohomology.UniformVanishing
 import SGA.Foundations.Cohomology.ZariskiConnectedness
 import SGA.Foundations.CommAlg.AuslanderBuchsbaum
 import SGA.Foundations.CommAlg.BasicOpenHartogs
+import SGA.Foundations.CommAlg.BoundaryModelGeneric
+import SGA.Foundations.CommAlg.BoundaryModelSubalgebra
 import SGA.Foundations.CommAlg.Comodule
 import SGA.Foundations.CommAlg.ComoduleAbelian
 import SGA.Foundations.CommAlg.ComoduleGraded
@@ -295,6 +297,7 @@ import SGA.Foundations.Etale.LocalAcyclicityHenselian
 import SGA.Foundations.Etale.LocalAcyclicityMilnorOfBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
 import SGA.Foundations.Etale.LocalAcyclicityWeaklyEtale
+import SGA.Foundations.Etale.LocalSchemeDirectImage
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.LocallyConstantFunctions
 import SGA.Foundations.Etale.NonabelianExact
@@ -865,6 +868,7 @@ import SGA.Foundations.CommAlg.HopfUnipotent
 import SGA.Foundations.CommAlg.HopfUnipotentExtension
 import SGA.Foundations.CommAlg.HopfUnipotentRadical
 import SGA.Foundations.CommAlg.HopfUnitriangular
+import SGA.Foundations.CommAlg.IdempotentAway
 import SGA.Foundations.CommAlg.IntegralAwaySubalgebra
 import SGA.Foundations.CommAlg.IntegralClosureAdjoinRoot
 import SGA.Foundations.CommAlg.IntegralFractionsProduct
@@ -963,11 +967,14 @@ import SGA.Foundations.Limits.SpreadingOutGluing
 import SGA.Foundations.Limits.SpreadingOutNoetherian
 import SGA.Foundations.Limits.SpreadingOutSubfield
 import SGA.Foundations.LinearGroup.BigCell
+import SGA.Foundations.LinearGroup.BigCellProducts
 import SGA.Foundations.LinearGroup.BorelSubgroups
 import SGA.Foundations.LinearGroup.CartanUnipotent
 import SGA.Foundations.LinearGroup.CartanUnipotentRadical
 import SGA.Foundations.LinearGroup.CentralTorusNilpotent
+import SGA.Foundations.LinearGroup.ClosedOrbitTori
 import SGA.Foundations.LinearGroup.ClosedOrbits
+import SGA.Foundations.LinearGroup.ClosedUnipotentOrbits
 import SGA.Foundations.LinearGroup.DivisibleComplements
 import SGA.Foundations.LinearGroup.FixedLines
 import SGA.Foundations.LinearGroup.GradedIntegrality
@@ -978,7 +985,10 @@ import SGA.Foundations.LinearGroup.LieKolchin
 import SGA.Foundations.LinearGroup.NilpotentDecomposition
 import SGA.Foundations.LinearGroup.NilpotentTori
 import SGA.Foundations.LinearGroup.PolynomialMaps
+import SGA.Foundations.LinearGroup.RationalRepresentations
 import SGA.Foundations.LinearGroup.StableFlags
+import SGA.Foundations.LinearGroup.TorusCentralizerFixedPoints
+import SGA.Foundations.LinearGroup.TorusCentralizerRadical
 import SGA.Foundations.LinearGroup.TorusCentralizers
 import SGA.Foundations.LinearGroup.TorusConjugacy
 import SGA.Foundations.LinearGroup.TorusFixedLines

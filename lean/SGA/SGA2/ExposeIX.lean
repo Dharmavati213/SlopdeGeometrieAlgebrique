@@ -9,6 +9,7 @@ import SGA.SGA2.ExposeIX.Existence
 import SGA.SGA2.ExposeIX.FormalFunctions
 import SGA.SGA2.ExposeIX.ComparisonTheorem
 import SGA.SGA2.ExposeIX.ComplementComparison
+import SGA.SGA2.ExposeIX.ComparisonAnyBase
 
 /-!
 # SGA 2, Exposé IX: algebraization of formal coherent sheaves

@@ -455,6 +455,18 @@ import SGA.SGA1.ExposeXIII.FiniteEtaleGroupSystemExists
 import SGA.SGA1.ExposeXIII.FundamentalGroupSystem
 import SGA.SGA1.ExposeXIII.FiniteEtaleSpecializesField
 import SGA.SGA1.ExposeXIII.CohomologicalPropernessCharZero
+import SGA.SGA1.ExposeXIII.ExtendsClopens
+import SGA.SGA1.ExposeXIII.ExtendsClopensModel
+import SGA.SGA1.ExposeXIII.ConstantSheafFunctions
+import SGA.SGA1.ExposeXIII.ConstantSheafProper
+import SGA.SGA1.ExposeXIII.CompactificationNormalization
+import SGA.SGA1.ExposeXIII.CompactificationModel
+import SGA.SGA1.ExposeXIII.CompactificationCharts
+import SGA.SGA1.ExposeXIII.GenericCompactification
+import SGA.SGA1.ExposeXIII.GenericConstantSheaf
+import SGA.SGA1.ExposeXIII.GenericConstantSheafAffine
+import SGA.SGA1.ExposeXIII.GenericConstantSheafGeneral
+import SGA.SGA1.ExposeXIII.ConstructibleNoetherian
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

@@ -13,6 +13,9 @@ import SGA.SGA4.ExposeX.HenselianUpperBound
 import SGA.SGA4.ExposeX.StrictLocalizationOverField
 import SGA.SGA4.ExposeX.CharacteristicPFields
 import SGA.SGA4.ExposeX.HenselianCompletion
+import SGA.SGA4.ExposeX.BoundByPointFunction
+import SGA.SGA4.ExposeX.CohomologyBoundByPoints
+import SGA.SGA4.ExposeX.CodimensionBound
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

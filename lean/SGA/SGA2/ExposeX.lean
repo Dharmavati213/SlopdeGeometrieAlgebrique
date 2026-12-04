@@ -16,6 +16,7 @@ import SGA.SGA2.ExposeX.PurityHypersurface
 import SGA.SGA2.ExposeX.PurePairLocal
 import SGA.SGA2.ExposeX.LocallyFreeHartogs
 import SGA.SGA2.ExposeX.PurityCompleteIntersection
+import SGA.SGA2.ExposeX.LefLocallyNoetherian
 
 /-!
 # SGA 2, Exposé X: Lefschetz theorems for the fundamental group
