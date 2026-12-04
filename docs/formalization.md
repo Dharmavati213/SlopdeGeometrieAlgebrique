@@ -47,15 +47,18 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 | Exposé | Numbers |
 | --- | --- |
 | I | 8.2, 10.1 |
-| II | 4.9, 4.11, 4.17 (iii bis), 5.6 |
+| II | 4.17 (iii bis) |
 | III | 1.4–1.7, 5.2, 5.3, 5.4, 5.8, 6.1 |
 | IV, VI | none |
-| V | 5.10, 5.11, first sentence of 6.12 |
-| VIII | 1.12, 5.1, 5.8 (very ample), 6.5 (quasi-affine), 7.10 |
-| IX | 1.1, 1.2, 1.9, 5.8 (the jacobian), 6.2, 6.4, 6.12 |
+| V | 5.10, 5.11 |
+| VIII | 5.8 (very ample), 6.5 (some "resp." cases), 7.10 |
+| IX | 5.8 (the jacobian), 6.2, 6.12 |
 | X | 2.3 and 2.4 (the specialization map itself), 2.5, 2.8, 2.14, 3.8, 3.9 |
 | XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6–4.8, 5 (functoriality), 6.1–6.3, 6.5, 6.6 and 6.10 (the examples), 6.11 (the dual) |
-| XII | 2.4 (irreducible), 3.3 (two examples), 5.0 (the definition), 5.1 (`X^an`, `X` not separated), 5.6 (quoted) |
+| XII | 2.4 (irreducible), 5.0 (the definition), 5.6 (quoted) |
+
+Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
+IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-rows.md`).
 
 #### I — Étale morphisms
 
@@ -1096,9 +1099,13 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 4.7.4 and 4.8 for flat `f`; the tame specialization map of 2.10; 2.8 for sheaves of sets; 2.9 and a corrected 2.11 in
   part (2.11 is false as printed where branches of the divisor cross; by hand)
   (`notes/log/2026-12-03-axiom-xiii28-xiii474-coinvariants.md`).
+- 1.4 and 1.8 in dimension `≤ 1` for stacks in groupoids given by their extension to all `X`-schemes
+  (`isCohomologicallyProperStackLEOne_of_isProper`); finiteness of `H¹(U, F)` for a normal crossings complement; 2.9 and the
+  last sentence of 4.4 over a locally noetherian base (`notes/log/2026-12-04-axiom-xiii29-xiii14-stacks.md`).
 
-Open: 4.4 (last sentence; bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
-the corrected 2.11, 1.11 2), 1.4 and 1.8 for general stacks in dimension `≤ 1`.
+Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
+the corrected 2.11, 1.11 2), small stacks (the existence of an
+extension), 1.8 for stacks relative to `S`.
 
 ## SGA 2, Exposé I — Local cohomological invariants
 
@@ -1800,7 +1807,9 @@ regular on `F̂` and `F₀` flat), 3.4, 4.8 in the parafactorial case, 4.9 a), a
 fails over `ℙ¹` and 5.7 without flatness
 (`notes/log/2026-12-03-sga2-next8-formal-sections-noetherian-base.md`). I.1.7; II.4, II.5, II.10; VI.2.3 a) and a corrected
 VII.1.1 on affine schemes (VII.1.1 is false as printed, on paper); XIII.2.4; XIV.1.4 for étale coverings, 1.5 as groups,
-1.6 d), 1.20 a), b) for smooth `f` (`notes/log/2026-12-03-sga2-next9-ii10-depth-coverings-xiii24.md`).
+1.6 d), 1.20 a), b) for smooth `f` (`notes/log/2026-12-03-sga2-next9-ii10-depth-coverings-xiii24.md`). XIV.1.10 for `X`
+smooth over a field (the inequality), 1.1 3° (i) ⇔ (iii) for torsion complexes, and 1.13, 1.13.1, 1.14 (`q = 2`) in part
+(`notes/log/2026-12-04-sga2-next10-semi-purity.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1886,6 +1895,10 @@ solvable matrix groups over an algebraically closed field (`Foundations/LinearGr
 Also (`notes/log/2026-12-03-sga3-17-*.md`): IX 4.1–4.7 in large part (schematic density); X 2.3, 2.4 (i), IX 3.6 bis (b) in
 part; VIII 5.7, 5.8, IX 2.3 b) for groups of multiplicative type; VI_B 7.3 (7.3 (i) a), b) fail over some non-reduced bases,
 on paper); XXI 6.3, 6.4 in part.
+
+Also (`notes/log/2026-12-04-sga3-18-root-systems-hopf-flatness-unipotent.md`): XXI 7.1.6, 7.1.7, 7.4.6 (the list A–G, for Cartan
+matrices), 7.3.5, 6.3.5; VI_A 6.6, 6.7 for affine groups over any field (faithful flatness over Hopf subalgebras); VII_A 7.4
+(iv) ⇒ (iii) and 8.1.3, XII 4.8, XVII 2.2, 2.4, 3.2, 3.4, 3.5 in part.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2014,6 +2027,10 @@ matches: `notes/topics/sga4-plan.md`.
 - VI 7.4.5–7.4.7; VI 8.1.4, 8.2, 8.3, 8.5.7.2 and the main step of 8.7.2, for fibred sites and in part; VIII 7.2–7.6 and 9.1,
   9.2 in part; IX 3.6 (ii); the repo's strict localization is the strict henselization of the Stacks library
   (`notes/log/2026-12-03-sga4-21-limits-of-sites-descent.md`).
+
+- XVIII 3.2.5 over a separably closed field for every complex of `ℤ/N`-modules (`exists_trace_natTrans_forall_bijective`; the
+  arrow is not compared with SGA's trace); XVII 5.4.4; XVIII 3.1.15; VIII 9.1–9.3 for every sheaf of sets
+  (`notes/log/2026-12-04-sga4-22-duality-all-complexes.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

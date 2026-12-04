@@ -27,6 +27,11 @@ import SGA.SGA4.ExposeXVIII.PoincareDualityTorsion
 import SGA.SGA4.ExposeXVIII.TopDegreeEtaleFamily
 import SGA.SGA4.ExposeXVIII.TraceChoice
 import SGA.SGA4.ExposeXVIII.UpperShriekUnitClass
+import SGA.SGA4.ExposeXVIII.TraceOfTensor
+import SGA.SGA4.ExposeXVIII.LowerShriekExtVanishing
+import SGA.SGA4.ExposeXVIII.LowerShriekCompact
+import SGA.SGA4.ExposeXVIII.PoincareDualityComplexes
+import SGA.SGA4.ExposeXVIII.ArrowSite
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

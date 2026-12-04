@@ -19,6 +19,9 @@ import SGA.SGA3.ExposeXXI.CartanMatrices
 import SGA.SGA3.ExposeXXI.InducedData
 import SGA.SGA3.ExposeXXI.Radical
 import SGA.SGA3.ExposeXXI.Products
+import SGA.SGA3.ExposeXXI.IrreducibleProducts
+import SGA.SGA3.ExposeXXI.RadicalPairing
+import SGA.SGA3.ExposeXXI.DynkinClassification
 
 /-!
 # SGA 3, Exposé XXI: root data

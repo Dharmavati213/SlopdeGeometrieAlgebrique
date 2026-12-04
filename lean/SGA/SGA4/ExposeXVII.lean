@@ -27,6 +27,7 @@ import SGA.SGA4.ExposeXVII.WeightedTraceUniqueness
 import SGA.SGA4.ExposeXVII.ExtensionByZeroPresheaf
 import SGA.SGA4.ExposeXVII.ExtraordinaryCech
 import SGA.SGA4.ExposeXVII.ExtraordinaryCechFamily
+import SGA.SGA4.ExposeXVII.KunnethFamily
 
 /-!
 # SGA 4, Exposé XVII: cohomology with proper supports

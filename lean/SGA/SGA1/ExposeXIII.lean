@@ -387,6 +387,23 @@ import SGA.SGA1.ExposeXIII.TameSpecializationMap
 import SGA.SGA1.ExposeXIII.InertiaSpecializationLe
 import SGA.SGA1.ExposeXIII.TamePushforwardLocallyConstant
 import SGA.SGA1.ExposeXIII.TameR1LocallyConstant
+import SGA.SGA1.ExposeXIII.BigStackRestrict
+import SGA.SGA1.ExposeXIII.BigStackAutomorphisms
+import SGA.SGA1.ExposeXIII.BigStackGerms
+import SGA.SGA1.ExposeXIII.BigStackClassSheaf
+import SGA.SGA1.ExposeXIII.BigStackGluing
+import SGA.SGA1.ExposeXIII.BigStackDescent
+import SGA.SGA1.ExposeXIII.BigStackFraming
+import SGA.SGA1.ExposeXIII.BigStackFramingCocycle
+import SGA.SGA1.ExposeXIII.BigStackFramingCharts
+import SGA.SGA1.ExposeXIII.BigStackCoproduct
+import SGA.SGA1.ExposeXIII.BigStackProperLEOneLocal
+import SGA.SGA1.ExposeXIII.BigStackProperLEOne
+import SGA.SGA1.ExposeXIII.BigStackPushforwardStack
+import SGA.SGA1.ExposeXIII.TorsorClassesFinite
+import SGA.SGA1.ExposeXIII.FiniteTameTorsors
+import SGA.SGA1.ExposeXIII.LocallyConstantPrimeToChar
+import SGA.SGA1.ExposeXIII.TameR1Finite
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

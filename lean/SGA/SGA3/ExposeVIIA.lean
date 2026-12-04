@@ -13,6 +13,8 @@ import SGA.SGA3.ExposeVIIA.HeightOneClassification
 import SGA.SGA3.ExposeVIIA.HeightOneGroups
 import SGA.SGA3.ExposeVIIA.HeightOneHoms
 import SGA.SGA3.ExposeVIIA.HeightOneStructure
+import SGA.SGA3.ExposeVIIA.HeightOneFlat
+import SGA.SGA3.ExposeVIIA.HeightOneExact
 
 /-!
 # SGA 3, Exposé VIIA: infinitesimal study of group schemes

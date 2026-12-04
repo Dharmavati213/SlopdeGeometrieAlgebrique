@@ -841,6 +841,10 @@ import SGA.Foundations.CommAlg.HironakaGeneral
 import SGA.Foundations.CommAlg.HironakaLemma
 import SGA.Foundations.CommAlg.HopfDual
 import SGA.Foundations.CommAlg.HopfDualPoints
+import SGA.Foundations.CommAlg.HopfFlat
+import SGA.Foundations.CommAlg.HopfInvariants
+import SGA.Foundations.CommAlg.HopfUnipotent
+import SGA.Foundations.CommAlg.HopfUnitriangular
 import SGA.Foundations.CommAlg.IntegralClosureAdjoinRoot
 import SGA.Foundations.CommAlg.IntegralFractionsProduct
 import SGA.Foundations.CommAlg.InvariantIntegral
@@ -861,6 +865,7 @@ import SGA.Foundations.CommAlg.SeparatingFamilyTorsion
 import SGA.Foundations.CommAlg.SplitAlongHypersurface
 import SGA.Foundations.CommAlg.SplitCompletionEtale
 import SGA.Foundations.CommAlg.StandardEtaleHensel
+import SGA.Foundations.CommAlg.SubHopf
 import SGA.Foundations.CommAlg.TateModuleSplitting
 import SGA.Foundations.CommAlg.TensorFiniteLocal
 import SGA.Foundations.CommAlg.TraceDualCodimOne
@@ -955,6 +960,7 @@ import SGA.Foundations.LinearGroup.TriangularTori
 import SGA.Foundations.LinearGroup.UnipotentFiltration
 import SGA.Foundations.LinearGroup.UnipotentRoots
 import SGA.Foundations.NormalizationFiniteDimension
+import SGA.Foundations.NormalizationFiniteEtale
 import SGA.Foundations.Patching.LaurentSeriesMap
 import SGA.Foundations.Picard.Basic
 import SGA.Foundations.Picard.CechProduct
@@ -990,6 +996,11 @@ import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
 import SGA.Foundations.Projective.PowerMap
 import SGA.Foundations.RootSystem.BaseChange
+import SGA.Foundations.RootSystem.CartanClassification
+import SGA.Foundations.RootSystem.CartanClassificationExistence
+import SGA.Foundations.RootSystem.CartanClassificationFamilies
+import SGA.Foundations.RootSystem.CartanClassificationMain
+import SGA.Foundations.RootSystem.OfCartanMatrix
 import SGA.Foundations.SchematicDensity
 import SGA.Foundations.SchematicDensityBaseChange
 import SGA.Foundations.Semistable.Components

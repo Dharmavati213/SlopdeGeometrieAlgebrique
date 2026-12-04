@@ -7,6 +7,8 @@ import SGA.SGA3.ExposeXVII.SubgroupsOfAdditiveGroup
 import SGA.SGA3.ExposeXVII.UnipotentSeries
 import SGA.SGA3.ExposeXVII.UnipotentFibres
 import SGA.SGA3.ExposeXVII.UnipotentFibresAnyBase
+import SGA.SGA3.ExposeXVII.UnipotentRepresentations
+import SGA.SGA3.ExposeXVII.UnipotentMatrices
 
 /-!
 # SGA 3, Exposé XVII: unipotent groups

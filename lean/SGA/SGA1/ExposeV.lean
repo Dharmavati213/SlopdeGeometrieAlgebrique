@@ -50,6 +50,7 @@ import SGA.SGA1.ExposeV.NormalCoveringsAlgebras
 import SGA.SGA1.ExposeV.MultiGaloisGroupoid
 import SGA.SGA1.ExposeV.FundamentalGroupUniverse
 import SGA.SGA1.ExposeV.PrincipalCoveringField
+import SGA.SGA1.ExposeV.ExactFunctorsExample
 
 /-!
 # SGA 1, Exposé V — The fundamental group: generalities

@@ -98,6 +98,8 @@ import SGA.SGA1.ExposeIX.QuotientFewerRelations
 import SGA.SGA1.ExposeIX.QuotientFixedPoint
 import SGA.SGA1.ExposeIX.UniversallyOpenCounterexample
 import SGA.SGA1.ExposeIX.SeparableDescent
+import SGA.SGA1.ExposeIX.EtaleDefinition
+import SGA.SGA1.ExposeIX.RadicialSection
 /-!
 # SGA 1, Exposé IX — Descent of étale morphisms. Application to the fundamental group
 
