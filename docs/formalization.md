@@ -70,7 +70,9 @@ XI.4.6, XII.2.4 (`notes/log/2026-12-04-sga1-next23-numbered-items.md`); XI.2 for
 states them, and "dimension 3" in VIII.7.10 (i) (`notes/log/2026-12-04-sga1-next25-local-ring-descent-and-very-ample.md`); a Lean
 counterexample to the text after X.3.3 (two such rational maps whose composite is not defined in codimension 1), X.1.10 with the
 exact rule ("pairwise non-isomorphic" holds only for `p = 2`; infinitely many classes remain, so SGA's point stands), the remark
-after I.8.4 (`notes/log/2026-12-04-sga1-next26-rational-maps-artin-schreier-formal-etale.md`).
+after I.8.4 (`notes/log/2026-12-04-sga1-next26-rational-maps-artin-schreier-formal-etale.md`); the
+projective-cone counterexample of XI.3 (`X` is glued, not shown to be SGA's projective closure; `𝒪_Y = f_* 𝒪_X` only over the
+affine cone) and the pencil on a blow-up in local form (`notes/log/2026-12-04-sga1-next27-projective-cone-and-pencil.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1141,6 +1143,9 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
   irreducible `S` (`F` constructible in Stacks' sense, which is local on affine opens; the open `S'` is affine), with SGA 4 IX 2.6,
   2.14 for quasi-compact quasi-separated schemes and the comparison of the repo's constructible sheaves with Stacks'
   (`notes/log/2026-12-04-axiom-xiii37-constructible-any-base.md`).
+- 3.4 a) and b) (`fieldLocalAsphericityStatement`; resolution asked only for integral schemes, as in the rest of §3); limits of
+  strict localizations and of local acyclicity; 4.4, first part, with geometric points in separably closed fields
+  (`notes/log/2026-12-04-axiom-xiii38-limits-of-strict-localizations.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1868,7 +1873,9 @@ finite type for every noetherian local `A` of dimension `n > 0`); IV.5.5, more g
 local rings (`notes/log/2026-12-04-sga2-next18-top-local-cohomology-and-small-rows.md`). The same remark on the scheme; III.3.13,
 second step (with "`X − Y` affine" as a hypothesis); VI.1.4.1 and 1.4.3 natural; XIV.3.1 stated as `AffineLefschetzStatement`
 (SGA 4 XIX 6.1 bis uses resolution), and XIV.3.7 (ii) ⇒ (i) for one sheaf from it
-(`notes/log/2026-12-04-sga2-next19-regular-subschemes-and-lefschetz-plan.md`).
+(`notes/log/2026-12-04-sga2-next19-regular-subschemes-and-lefschetz-plan.md`). XIV.3.7 (ii) ⇒ (i) for bounded-below
+complexes with torsion cohomology, from `AffineLefschetzStatement`; XIV.3.2 for constant `F` and `n ≥ 1`, without SGA's
+`ℓ ≠ char K` (`notes/log/2026-12-04-sga2-next20-lefschetz-complexes-and-top-degree.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1983,6 +1990,13 @@ for group schemes (the centralizer is given as a smooth closed subgroup, which X
 Then (`notes/log/2026-12-04-sga3-26-semidirect-products-and-torus-invariants.md`): semidirect products of group objects; XIX 1.4 (i)
 over any base (for `Q` of multiplicative type and smooth), 1.4 (ii) over an algebraically closed field; XIX 1.3.1 exactly as SGA
 states it (`exists_unipotentRadical_centralizer`); XIX 1.8 in SGA's form, with `dim(rad G)`.
+
+Then (`notes/log/2026-12-04-sga3-27-invariants-over-a-base-and-torus-centralizers.md`): a torus is smooth with connected
+fibres; XIX 1.4 (i) and (ii) over any base, as SGA states them; XIX 2.8 for a subtorus (the centralizer is a reductive closed
+subgroup); weight spaces of a comodule over `R[Γ]` are direct summands. Then
+(`notes/log/2026-12-04-sga3-28-weight-subfunctor-and-maximal-torus-centralizer.md`): XIX 2.8 for a maximal torus, `Centr(T) = T`
+over any base (all of 2.8 except its last sentence); the lemma of XIX 3.1, `W(F)^α = W(F^α)`, over `Spec R` for a constant
+character; a closed immersion that is an isomorphism on fibres is one (EGA IV 17.9.5, any base).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2142,6 +2156,18 @@ matches: `notes/topics/sga4-plan.md`.
 - X 4.1 and 4.2 in SGA's words, with SGA's `K`; 4.2 without condition (ii) when `ℓ` is invertible on `X` (Gabber's bound);
   XVIII 2.3 "relatively of finite presentation" over a locally noetherian base
   (`notes/log/2026-12-04-sga4-30-rational-functions-in-x-four.md`).
+
+- X 5.1 as `cd_p X ≤ dim X + 1` (SGA: `cdqc X + 1`), by a route other than SGA's; X 5.2, first part as in SGA, second part over an
+  algebraically closed field (SGA: separably closed); IX 5.5 in the top degree only; the last step of X 4.1
+  (`notes/log/2026-12-04-sga4-31-characteristic-p-dimension.md`).
+- X 5.2, second part, over a separably closed field (`X` separated of finite type, as in SGA's footnote); XII 5.3 and 5.3 bis,
+  second assertions, as in SGA; XV 1.14 converse for `f` universally locally `(-1)`-acyclic, over any base
+  (`notes/log/2026-12-04-sga4-32-p-torsion-and-open-maps.md`).
+- XVIII 2.3 over any base, for `f` locally of finite presentation
+  (`notes/log/2026-12-04-sga4-33-cohen-macaulay-locus-any-base.md`).
+- XIV 1.1 for sheaves of sets over a quasi-compact quasi-separated base, and over any base with `F` constructible on `f⁻¹(V)` for
+  each affine open `V` (SGA: on each affine open of `X`); `f_* E` constructible for `f` proper of finite presentation and `E`
+  finite constant (`notes/log/2026-12-04-sga4-34-constructible-direct-image-qcqs.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

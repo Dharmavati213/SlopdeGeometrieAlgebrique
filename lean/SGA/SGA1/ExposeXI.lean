@@ -189,6 +189,10 @@ import SGA.SGA1.ExposeXI.FpqcCoboundary
 import SGA.SGA1.ExposeXI.CurveJacobianFundamentalGroup
 import SGA.SGA1.ExposeXI.ExtensionGroupLaw
 import SGA.SGA1.ExposeXI.QuotientOfFullDegree
+import SGA.SGA1.ExposeXI.ProjectiveConeChart
+import SGA.SGA1.ExposeXI.ProjectiveConeBlowup
+import SGA.SGA1.ExposeXI.ProjectiveConeCounterexample
+import SGA.SGA1.ExposeXI.PencilBlowup
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

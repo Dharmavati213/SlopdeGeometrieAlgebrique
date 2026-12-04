@@ -24,6 +24,12 @@ import SGA.SGA3.ExposeXIX.SemisimpleRank
 import SGA.SGA3.ExposeXIX.TorusInvariants
 import SGA.SGA3.ExposeXIX.CentralizerUnipotentRadical
 import SGA.SGA3.ExposeXIX.TorusDimension
+import SGA.SGA3.ExposeXIX.TorusFibres
+import SGA.SGA3.ExposeXIX.InvariantsBaseChange
+import SGA.SGA3.ExposeXIX.TorusCentralizerBase
+import SGA.SGA3.ExposeXIX.WeightSubfunctor
+import SGA.SGA3.ExposeXIX.ClosedImmersionFibres
+import SGA.SGA3.ExposeXIX.MaximalTorusCentralizer
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

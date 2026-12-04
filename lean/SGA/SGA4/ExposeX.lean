@@ -18,6 +18,9 @@ import SGA.SGA4.ExposeX.CohomologyBoundByPoints
 import SGA.SGA4.ExposeX.CodimensionBound
 import SGA.SGA4.ExposeX.StrictLocalizationOfClosure
 import SGA.SGA4.ExposeX.BoundByRationalFunctions
+import SGA.SGA4.ExposeX.ReducedClosure
+import SGA.SGA4.ExposeX.CharacteristicPDimension
+import SGA.SGA4.ExposeX.CharacteristicPDimensionSepClosed
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

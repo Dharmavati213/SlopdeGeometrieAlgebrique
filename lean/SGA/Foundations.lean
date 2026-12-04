@@ -183,6 +183,7 @@ import SGA.Foundations.CommAlg.BoundaryModelSubalgebra
 import SGA.Foundations.CommAlg.Comodule
 import SGA.Foundations.CommAlg.ComoduleAbelian
 import SGA.Foundations.CommAlg.ComoduleGraded
+import SGA.Foundations.CommAlg.ComoduleWeights
 import SGA.Foundations.CommAlg.ConnectedAway
 import SGA.Foundations.CommAlg.Depth
 import SGA.Foundations.CommAlg.DepthStacks
@@ -237,6 +238,7 @@ import SGA.Foundations.Dimension.LocalDimension
 import SGA.Foundations.Dimension.LocallyImmersibleRegular
 import SGA.Foundations.Dimension.PointClosure
 import SGA.Foundations.Dimension.QuasiFinite
+import SGA.Foundations.Dimension.ReducedClosureStalk
 import SGA.Foundations.Dimension.Scheme
 import SGA.Foundations.Dimension.Semicontinuity
 import SGA.Foundations.Dimension.Smooth
@@ -295,6 +297,7 @@ import SGA.Foundations.Etale.LocalAcyclicityComparison
 import SGA.Foundations.Etale.LocalAcyclicityConstant
 import SGA.Foundations.Etale.LocalAcyclicityFlatReduced
 import SGA.Foundations.Etale.LocalAcyclicityHenselian
+import SGA.Foundations.Etale.LocalAcyclicityLimit
 import SGA.Foundations.Etale.LocalAcyclicityMilnorOfBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
 import SGA.Foundations.Etale.LocalAcyclicityWeaklyEtale
@@ -1037,6 +1040,7 @@ import SGA.Foundations.Projective.PlaneModelHypersurface
 import SGA.Foundations.Projective.PlaneModelLift
 import SGA.Foundations.Projective.PlaneModelLiftFamily
 import SGA.Foundations.Projective.PowerMap
+import SGA.Foundations.Projective.ProjPartialMap
 import SGA.Foundations.Projective.VeryAmpleRatios
 import SGA.Foundations.RootSystem.BaseChange
 import SGA.Foundations.RootSystem.CartanClassification
@@ -1056,6 +1060,7 @@ import SGA.Foundations.Semistable.SmoothCurve
 import SGA.Foundations.Semistable.Statements
 import SGA.Foundations.StrictHenselizationFormallyEtale
 import SGA.Foundations.StrictHenselizationWeaklyEtale
+import SGA.Foundations.StrictLocalizationOfLimit
 import SGA.Foundations.StrictLocalizationWeaklyEtale
 import SGA.Foundations.SubschemeStalk
 import SGA.Foundations.Topology.FibreBundle

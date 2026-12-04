@@ -54,6 +54,8 @@ import SGA.SGA2.ExposeXIV.RelativeDepth
 import SGA.SGA2.ExposeXIV.RelativeDepthSum
 import SGA.SGA2.ExposeXIV.RelativeDepthTorsion
 import SGA.SGA2.ExposeXIV.AffineLefschetzStatement
+import SGA.SGA2.ExposeXIV.AffineLefschetzComplexes
+import SGA.SGA2.ExposeXIV.TopDegreeNonvanishing
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology
