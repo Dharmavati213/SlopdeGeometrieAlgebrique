@@ -80,6 +80,9 @@ import SGA.SGA1.ExposeX.PrincipalCoveringExtension
 import SGA.SGA1.ExposeX.UniverseReduction
 import SGA.SGA1.ExposeX.PlaneCurve
 import SGA.SGA1.ExposeX.AbelianSchemeSpecialization
+import SGA.SGA1.ExposeX.ProfiniteSylow
+import SGA.SGA1.ExposeX.SpecializationMap
+import SGA.SGA1.ExposeX.SpecializationMapPrimeToP
 /-!
 # SGA 1, Exposé X — Theory of specialization of the fundamental group
 

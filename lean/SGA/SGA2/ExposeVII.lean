@@ -15,6 +15,7 @@ import SGA.SGA2.ExposeVII.VanishingCriteria
 import SGA.SGA2.ExposeVII.TopDegreeVanishing
 import SGA.SGA2.ExposeVII.HomDetectionFinitePresentation
 import SGA.SGA2.ExposeVII.SingleDegreeHom
+import SGA.SGA2.ExposeVII.EmptySupportCounterexample
 
 /-!
 # SGA 2, Exposé VII: vanishing criteria and coherence

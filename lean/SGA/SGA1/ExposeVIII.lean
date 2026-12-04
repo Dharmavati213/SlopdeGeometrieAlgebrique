@@ -29,6 +29,7 @@ import SGA.SGA1.ExposeVIII.HironakaSmooth
 import SGA.SGA1.ExposeVIII.LocallyFreeRankDescent
 import SGA.SGA1.ExposeVIII.EffectiveEpimorphisms
 import SGA.SGA1.ExposeVIII.QuasiAffineSpreadingOut
+import SGA.SGA1.ExposeVIII.SpreadingOutProperties
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

@@ -9,6 +9,8 @@ import SGA.SGA4.ExposeII.PlusConstruction
 import SGA.SGA4.ExposeII.SheafColimits
 import SGA.SGA4.ExposeII.LeftExactLocalizations
 import SGA.SGA4.ExposeII.CoveringFamilies
+import SGA.SGA4.ExposeII.CoveringMorphisms
+import SGA.SGA4.ExposeII.DisjointSums
 
 /-!
 # SGA 4, Exposé II: topologies and sheaves

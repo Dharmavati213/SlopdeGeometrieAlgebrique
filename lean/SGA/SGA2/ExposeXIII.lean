@@ -10,6 +10,7 @@ import SGA.SGA2.ExposeXIII.ComponentDimension
 import SGA.SGA2.ExposeXIII.AuslanderVanishing
 import SGA.SGA2.ExposeXIII.Conjectures
 import SGA.SGA2.ExposeXIII.NormalSection
+import SGA.SGA2.ExposeXIII.LocalProblems
 
 /-!
 # SGA 2, Exposé XIII: problems and conjectures

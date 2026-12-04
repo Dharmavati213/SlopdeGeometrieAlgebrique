@@ -292,6 +292,7 @@ import SGA.Foundations.Etale.LocalAcyclicityFlatReduced
 import SGA.Foundations.Etale.LocalAcyclicityHenselian
 import SGA.Foundations.Etale.LocalAcyclicityMilnorOfBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityStrictLocalization
+import SGA.Foundations.Etale.LocalAcyclicityWeaklyEtale
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.LocallyConstantFunctions
 import SGA.Foundations.Etale.NonabelianExact
@@ -791,6 +792,7 @@ import SGA.Foundations.Cohomology.ExtLocallyFree
 import SGA.Foundations.Cohomology.ExtOrthogonal
 import SGA.Foundations.Cohomology.ExtTensorPushforward
 import SGA.Foundations.Cohomology.FormalAlgebraization
+import SGA.Foundations.Cohomology.FormalLimitSections
 import SGA.Foundations.Cohomology.GenusStacks
 import SGA.Foundations.Cohomology.GrothendieckExistenceProper
 import SGA.Foundations.Cohomology.LeftExactHomologyEdge
@@ -798,6 +800,7 @@ import SGA.Foundations.Cohomology.LocalCohomologySheaf
 import SGA.Foundations.Cohomology.ModulesRightDerived
 import SGA.Foundations.Cohomology.OpenEmbeddingCohomology
 import SGA.Foundations.Cohomology.ProductTotal
+import SGA.Foundations.Cohomology.ReesFlat
 import SGA.Foundations.Cohomology.ResolutionDerived
 import SGA.Foundations.Cohomology.RestrictOpen
 import SGA.Foundations.Cohomology.SectionSupportedAtPoint
@@ -845,6 +848,7 @@ import SGA.Foundations.CommAlg.HopfFlat
 import SGA.Foundations.CommAlg.HopfInvariants
 import SGA.Foundations.CommAlg.HopfUnipotent
 import SGA.Foundations.CommAlg.HopfUnitriangular
+import SGA.Foundations.CommAlg.IntegralAwaySubalgebra
 import SGA.Foundations.CommAlg.IntegralClosureAdjoinRoot
 import SGA.Foundations.CommAlg.IntegralFractionsProduct
 import SGA.Foundations.CommAlg.InvariantIntegral
@@ -923,6 +927,7 @@ import SGA.Foundations.Limits.FibrePropertiesDescent
 import SGA.Foundations.Limits.FibrePropertiesLimit
 import SGA.Foundations.Limits.PointsOverAlgClosed
 import SGA.Foundations.Limits.PolynomialApproximation
+import SGA.Foundations.Limits.ProperSmoothModel
 import SGA.Foundations.Limits.PropertiesLimit
 import SGA.Foundations.Limits.PropertiesLimitClosedImmersion
 import SGA.Foundations.Limits.PropertiesLimitEtale

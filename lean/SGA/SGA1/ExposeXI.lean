@@ -173,6 +173,8 @@ import SGA.SGA1.ExposeXI.FiniteSchemeLineBundle
 import SGA.SGA1.ExposeXI.CartierDualFormula
 import SGA.SGA1.ExposeXI.CartierDualPairing
 import SGA.SGA1.ExposeXI.AbelianVarietyCartierDual
+import SGA.SGA1.ExposeXI.KummerExamples
+import SGA.SGA1.ExposeXI.KummerGroupScheme
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

@@ -25,6 +25,7 @@ import SGA.SGA4.ExposeIV.OpenSubtopoi
 import SGA.SGA4.ExposeIV.LeftAdjoints
 import SGA.SGA4.ExposeIV.SheafHoms
 import SGA.SGA4.ExposeIV.SheafHomsLocalization
+import SGA.SGA4.ExposeIV.SmallConservativeFamily
 
 /-!
 # SGA 4, Exposé IV: topoi

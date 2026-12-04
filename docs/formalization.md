@@ -46,19 +46,24 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 
 | Exposé | Numbers |
 | --- | --- |
-| I | 8.2, 10.1 |
+| I | 10.1 (the generic fibre is `R(X)`) |
 | II | 4.17 (iii bis) |
 | III | 1.4–1.7, 5.2, 5.3, 5.4, 5.8, 6.1 |
 | IV, VI | none |
-| V | 5.10, 5.11 |
+| V | none |
 | VIII | 5.8 (very ample), 6.5 (some "resp." cases), 7.10 |
-| IX | 5.8 (the jacobian), 6.2, 6.12 |
-| X | 2.3 and 2.4 (the specialization map itself), 2.5, 2.8, 2.14, 3.8, 3.9 |
-| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6–4.8, 5 (functoriality), 6.1–6.3, 6.5, 6.6 and 6.10 (the examples), 6.11 (the dual) |
+| IX | 5.8 (the jacobian), 6.12 |
+| X | 2.8, 2.14 (both remarks) |
+| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6–4.8, 5 (functoriality), 6.5, 6.11 (the dual) |
 | XII | 2.4 (irreducible), 5.0 (the definition), 5.6 (quoted) |
 
 Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
-IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-rows.md`).
+IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-rows.md`); I.8.2, 10.1, V.5.10, 5.11, more cases
+of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1–6.3 and the examples of 6.6 and 6.10
+(`notes/log/2026-12-04-sga1-next20-specialization-map.md`).
+
+Exposé XIII was read in the same way on December 4; the list is in
+`notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
 
 #### I — Étale morphisms
 
@@ -1102,6 +1107,10 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 1.4 and 1.8 in dimension `≤ 1` for stacks in groupoids given by their extension to all `X`-schemes
   (`isCohomologicallyProperStackLEOne_of_isProper`); finiteness of `H¹(U, F)` for a normal crossings complement; 2.9 and the
   last sentence of 4.4 over a locally noetherian base (`notes/log/2026-12-04-axiom-xiii29-xiii14-stacks.md`).
+- 3.3 (`genericLocalAsphericityStatement`, resolution as a hypothesis, as in SGA; none for relative curves), 3.4 a), 3.5 for
+  proper `f`; 4.5 for the complement of a divisor over a locally noetherian base; the main step of a corrected 2.11; 5.7 in
+  part. The first claim of 2.5 is false (by hand)
+  (`notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1809,7 +1818,10 @@ fails over `ℙ¹` and 5.7 without flatness
 VII.1.1 on affine schemes (VII.1.1 is false as printed, on paper); XIII.2.4; XIV.1.4 for étale coverings, 1.5 as groups,
 1.6 d), 1.20 a), b) for smooth `f` (`notes/log/2026-12-03-sga2-next9-ii10-depth-coverings-xiii24.md`). XIV.1.10 for `X`
 smooth over a field (the inequality), 1.1 3° (i) ⇔ (iii) for torsion complexes, and 1.13, 1.13.1, 1.14 (`q = 2`) in part
-(`notes/log/2026-12-04-sga2-next10-semi-purity.md`).
+(`notes/log/2026-12-04-sga2-next10-semi-purity.md`). XII.5.4 over any noetherian base; XII.5.5, 5.7 (`F` flat), 5.8, 5.9 and
+5.10 (i), in part over affine bases; XIV.2.1.1, 4.9.1; VII.1.1 is false as printed (Lean). The list of what is missing in
+SGA 2 was completed by a reading of the whole text, except that the Lean statements of I–VI were not read again
+(`notes/log/2026-12-04-sga2-next11-universal-finiteness.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -2031,6 +2043,11 @@ matches: `notes/topics/sga4-plan.md`.
 - XVIII 3.2.5 over a separably closed field for every complex of `ℤ/N`-modules (`exists_trace_natTrans_forall_bijective`; the
   arrow is not compared with SGA's trace); XVII 5.4.4; XVIII 3.1.15; VIII 9.1–9.3 for every sheaf of sets
   (`notes/log/2026-12-04-sga4-22-duality-all-complexes.md`).
+
+- VI 8.5.7.2, 8.7.2, 8.7.7 for abelian sheaves and fibred sites whose fibres have fibre products and finite coverings; II
+  4.6–5.4.2 in part; XII 3.3, 5.1 (ii) in part; XVIII 2.2 in SGA's form for constant torsion rings, 3.1.8 for étale maps. All
+  twenty exposés were compared with the Lean files; the list is `notes/topics/sga4-open-items.md`
+  (`notes/log/2026-12-04-sga4-23-cohomology-of-limits-and-last-reading.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

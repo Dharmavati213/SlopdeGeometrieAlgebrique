@@ -51,6 +51,8 @@ import SGA.SGA1.ExposeV.MultiGaloisGroupoid
 import SGA.SGA1.ExposeV.FundamentalGroupUniverse
 import SGA.SGA1.ExposeV.PrincipalCoveringField
 import SGA.SGA1.ExposeV.ExactFunctorsExample
+import SGA.SGA1.ExposeV.PrincipalHomogeneousObjects
+import SGA.SGA1.ExposeV.ProfiniteLocalSystemsFamily
 
 /-!
 # SGA 1, Exposé V — The fundamental group: generalities

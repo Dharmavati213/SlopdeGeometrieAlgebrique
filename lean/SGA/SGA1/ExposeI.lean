@@ -32,6 +32,8 @@ import SGA.SGA1.ExposeI.NormalCoveringsScheme
 import SGA.SGA1.ExposeI.NormalCoveringsSorites
 import SGA.SGA1.ExposeI.NormalCoveringsEquivalence
 import SGA.SGA1.ExposeI.QuasiFiniteComplete
+import SGA.SGA1.ExposeI.EtaleCoveringLift
+import SGA.SGA1.ExposeI.EtaleSeparatedNormal
 
 /-!
 # SGA 1, Exposé I — Étale morphisms

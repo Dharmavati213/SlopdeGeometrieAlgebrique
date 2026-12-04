@@ -29,6 +29,11 @@ import SGA.SGA4.ExposeVI.SectionsOfFibredTopos
 import SGA.SGA4.ExposeVI.LimitSheaves
 import SGA.SGA4.ExposeVI.LimitGlobalSections
 import SGA.SGA4.ExposeVI.LimitAcyclic
+import SGA.SGA4.ExposeVI.ComparisonOfExt
+import SGA.SGA4.ExposeVI.FibreCohomology
+import SGA.SGA4.ExposeVI.LimitAbelianSections
+import SGA.SGA4.ExposeVI.LimitCohomology
+import SGA.SGA4.ExposeVI.LimitInverseImages
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

@@ -67,6 +67,12 @@ import SGA.SGA2.ExposeXII.LayerVanishingRelative
 import SGA.SGA2.ExposeXII.BaseRestriction
 import SGA.SGA2.ExposeXII.RelativeVanishingNoetherian
 import SGA.SGA2.ExposeXII.UniversalCoherence
+import SGA.SGA2.ExposeXII.UniversalBaseChange
+import SGA.SGA2.ExposeXII.UniversalRees
+import SGA.SGA2.ExposeXII.UniversalGraded
+import SGA.SGA2.ExposeXII.UniversalLocallyFree
+import SGA.SGA2.ExposeXII.TwistDirectImages
+import SGA.SGA2.ExposeXII.AsymptoticDirectImages
 
 /-!
 # SGA 2, Exposé XII: applications to projective algebraic schemes
