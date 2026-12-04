@@ -8,6 +8,8 @@ import SGA.SGA3.ExposeV.DescentData
 import SGA.SGA3.ExposeV.AffineGroupoids
 import SGA.SGA3.ExposeV.FiniteGroups
 import SGA.SGA3.ExposeV.Lemmas
+import SGA.SGA3.ExposeV.BaseChangeCokernel
+import SGA.SGA3.ExposeV.FiniteTypeDescent
 
 /-!
 # SGA 3, Exposé V: quotients by groupoids

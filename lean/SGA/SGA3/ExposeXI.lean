@@ -50,6 +50,8 @@ import SGA.SGA3.ExposeXI.WeylCount
 import SGA.SGA3.ExposeXI.FiniteSubgroupsCounterexample
 import SGA.SGA3.ExposeXI.AdicLimits
 import SGA.SGA3.ExposeXI.FiniteSubgroupScheme
+import SGA.SGA3.ExposeXI.CentralDescent
+import SGA.SGA3.ExposeXI.SubgroupRigidity
 
 /-!
 # SGA 3, Exposé XI: representability criteria

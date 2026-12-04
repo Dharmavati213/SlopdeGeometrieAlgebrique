@@ -22,6 +22,8 @@ import SGA.SGA3.ExposeXXI.Products
 import SGA.SGA3.ExposeXXI.IrreducibleProducts
 import SGA.SGA3.ExposeXXI.RadicalPairing
 import SGA.SGA3.ExposeXXI.DynkinClassification
+import SGA.SGA3.ExposeXXI.WeylDuality
+import SGA.SGA3.ExposeXXI.IndivisibleRoots
 
 /-!
 # SGA 3, Exposé XXI: root data

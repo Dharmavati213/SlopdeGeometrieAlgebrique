@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXIX.UnitsAwayFromParameter
 import SGA.SGA4.ExposeXIX.KummerClassOfParameter
+import SGA.SGA4.ExposeXIX.PthPowerSeries
 
 /-!
 # SGA 4, Exposé XIX: cohomology of excellent equal characteristic schemes

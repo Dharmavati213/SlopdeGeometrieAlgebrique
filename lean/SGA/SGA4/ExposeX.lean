@@ -8,6 +8,11 @@ import SGA.SGA4.ExposeX.FieldExtensions
 import SGA.SGA4.ExposeX.FiniteTypeBound
 import SGA.SGA4.ExposeX.UpperBound
 import SGA.SGA4.ExposeX.UpperBoundGabber
+import SGA.SGA4.ExposeX.TorsionSheavesDefinition
+import SGA.SGA4.ExposeX.HenselianUpperBound
+import SGA.SGA4.ExposeX.StrictLocalizationOverField
+import SGA.SGA4.ExposeX.CharacteristicPFields
+import SGA.SGA4.ExposeX.HenselianCompletion
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

@@ -898,6 +898,7 @@ import SGA.Foundations.ConstructibleNoetherian
 import SGA.Foundations.EtaleNbhdSpreading
 import SGA.Foundations.Formal.AmpleLift
 import SGA.Foundations.Formal.AmpleLiftProj
+import SGA.Foundations.GenericFiniteSection
 import SGA.Foundations.Hodge.AlternatingSmooth
 import SGA.Foundations.Hodge.Dbar
 import SGA.Foundations.Hodge.DbarHodgeStatement

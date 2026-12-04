@@ -35,6 +35,12 @@ import SGA.SGA1.ExposeVIII.SpreadingOutImmersion
 import SGA.SGA1.ExposeVIII.SpreadingOutProjective
 import SGA.SGA1.ExposeVIII.TopologicalDescentRemarks
 import SGA.SGA1.ExposeVIII.FullFlatModuleOpen
+import SGA.SGA1.ExposeVIII.DescentDatumOfAction
+import SGA.SGA1.ExposeVIII.HironakaConjugatePoints
+import SGA.SGA1.ExposeVIII.HironakaInvolution
+import SGA.SGA1.ExposeVIII.HironakaSymmetry
+import SGA.SGA1.ExposeVIII.HironakaTower
+import SGA.SGA1.ExposeVIII.NonEffectiveDescent
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

@@ -27,6 +27,12 @@ import SGA.SGA4.ExposeV.LocalExtSupport
 import SGA.SGA4.ExposeV.ModulesWithSupport
 import SGA.SGA4.ExposeV.InjectivesAndAdjoints
 import SGA.SGA4.ExposeV.CompositeSpectralSequence
+import SGA.SGA4.ExposeV.EnlargingUniverse
+import SGA.SGA4.ExposeV.FilteredColimitsAxiom
+import SGA.SGA4.ExposeV.FunctorialComposite
+import SGA.SGA4.ExposeV.ModulesUniverse
+import SGA.SGA4.ExposeV.SheavesOfRings
+import SGA.SGA4.ExposeV.SkeletonCoskeleton
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

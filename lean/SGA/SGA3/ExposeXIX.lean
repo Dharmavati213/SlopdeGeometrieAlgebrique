@@ -15,6 +15,9 @@ import SGA.SGA3.ExposeXIX.FieldExtension
 import SGA.SGA3.ExposeXIX.GeometricFibres
 import SGA.SGA3.ExposeXIX.SemisimpleFieldExtension
 import SGA.SGA3.ExposeXIX.SemisimpleBase
+import SGA.SGA3.ExposeXIX.CharactersAndTori
+import SGA.SGA3.ExposeXIX.ImageOfTori
+import SGA.SGA3.ExposeXIX.ReductiveRankFormula
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

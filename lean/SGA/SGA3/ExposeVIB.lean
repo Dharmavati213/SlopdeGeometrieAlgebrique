@@ -21,6 +21,8 @@ import SGA.SGA3.ExposeVIB.AffineQuotients
 import SGA.SGA3.ExposeVIB.NormalizerCounterexample
 import SGA.SGA3.ExposeVIB.GeneratedSubgroupsSmooth
 import SGA.SGA3.ExposeVIB.AlgebraicLimits
+import SGA.SGA3.ExposeVIB.FlatnessLemmas
+import SGA.SGA3.ExposeVIB.SemiInvariants
 
 /-!
 # SGA 3, Exposé VIB: group schemes over a base

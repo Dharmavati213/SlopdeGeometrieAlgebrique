@@ -36,6 +36,7 @@ import SGA.SGA4.ExposeIV.InducedMorphisms
 import SGA.SGA4.ExposeIV.MorphismsToSlices
 import SGA.SGA4.ExposeIV.ConservativePointsOfSlices
 import SGA.SGA4.ExposeIV.ConnectedTopoi
+import SGA.SGA4.ExposeIV.LocalizationSquare
 
 /-!
 # SGA 4, Exposé IV: topoi

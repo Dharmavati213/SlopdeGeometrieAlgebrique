@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXIII.NilSubalgebras
 import SGA.SGA3.ExposeXIII.CartanSubalgebras
+import SGA.SGA3.ExposeXIII.CartanAutomorphisms
 
 /-!
 # SGA 3, Exposé XIII: regular elements

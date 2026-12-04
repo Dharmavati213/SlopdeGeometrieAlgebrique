@@ -14,6 +14,9 @@ import SGA.SGA2.ExposeV.SupportedFunctorComponents
 import SGA.SGA2.ExposeV.ExtSupportDimension
 import SGA.SGA2.ExposeV.SurjectiveDualityChange
 import SGA.SGA2.ExposeV.LocalCohomologyFiniteLengthCriterion
+import SGA.SGA2.ExposeV.CyclesAndBoundaries
+import SGA.SGA2.ExposeV.SupportObjectPullback
+import SGA.SGA2.ExposeV.LocalCohomologyCompletion
 
 /-!
 # SGA 2, Exposé V: local duality and the structure of local cohomology

@@ -19,6 +19,7 @@ import SGA.SGA3.ExposeVIA.FaithfullyFlatHopf
 import SGA.SGA3.ExposeVIA.AffineQuotients
 import SGA.SGA3.ExposeVIA.AffineBaseChange
 import SGA.SGA3.ExposeVIA.NormalSubgroups
+import SGA.SGA3.ExposeVIA.AffineCommutativeGroups
 
 /-!
 # SGA 3, Exposé VIA: group schemes over a field

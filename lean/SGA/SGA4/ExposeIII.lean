@@ -11,6 +11,7 @@ import SGA.SGA4.ExposeIII.AlgebraicStructures
 import SGA.SGA4.ExposeIII.PresheafLocalization
 import SGA.SGA4.ExposeIII.ContinuousFunctors
 import SGA.SGA4.ExposeIII.PairwiseFibreProducts
+import SGA.SGA4.ExposeIII.LargeSites
 
 /-!
 # SGA 4, Exposé III: functoriality of categories of sheaves

@@ -51,10 +51,10 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 | III | none (5.2, 5.3, 6.1 with `ℋom(g₀^*Ω, gr)` for SGA's group) |
 | IV, VI | none |
 | V | none |
-| VIII | 5.8 (very ample), 7.10 |
-| IX | 5.8 (the jacobian) |
+| VIII | 5.8 (very ample), 7.10 (ii) |
+| IX | none |
 | X | 2.14 (remark) |
-| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 6.11 (the dual); 4.6 is false at `H¹(S, G)` (`not_exact_finitelyTrivial`) |
+| XI | 3 (Serre's surface), 6.11 (the dual); 4.6 is false at `H¹(S, G)` (`not_exact_finitelyTrivial`) |
 | XII | 5.0 (the definition), 5.6 (quoted) |
 
 Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
@@ -65,7 +65,8 @@ of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1
 (`notes/log/2026-12-04-sga1-next21-descent-and-products.md`); III.1.4–1.7 for rings that are not complete, III.5.4, 5.6, 5.8 and
 parts of 5.2, 5.3, 6.1, more cases of VIII.6.5, XI.4.8; the text after X.3.3 on rational maps is false as printed
 (`notes/log/2026-12-04-sga1-next22-more-of-iii-viii-xi.md`); III.5.2, 5.3, 6.1 on `Y₀`, X.2.8, X.2.5 again, XI.4.4, the rest of
-XI.4.6, XII.2.4 (`notes/log/2026-12-04-sga1-next23-numbered-items.md`).
+XI.4.6, XII.2.4 (`notes/log/2026-12-04-sga1-next23-numbered-items.md`); XI.2 for every commutative `G` of finite type, IX.5.8
+(the jacobian), VIII.7.10 (i) (`notes/log/2026-12-04-sga1-next24-jacobian-and-non-effective-descent.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1843,7 +1844,10 @@ SGA 2 was completed by a reading of the whole text, except that the Lean stateme
 part of 1.5; XI.3.6; VII.1.5 for functors with quasi-coherent values
 (`notes/log/2026-12-04-sga2-next12-graded-direct-images.md`). XIV.1.10 with equality for smooth schemes, 1.1 3° (i) ⇔ (iii)
 without torsion, 1.7; VIII.1.1, 1.2; the rest of I.1.1; VI.2.3 b) for affine `X`; XIV.2.2.1 is false as printed (on paper).
-I–VI were read again (`notes/log/2026-12-04-sga2-next13-semi-purity-equality.md`).
+I–VI were read again (`notes/log/2026-12-04-sga2-next13-semi-purity-equality.md`). VI.2.3 a), b) on schemes with SGA's `φ`; II.6
+for `F = 𝒪_X`; small rows of I, III, IV, VI (`notes/log/2026-12-04-sga2-next14-ext-limits.md`); IV.1, V.1.2, V (16)–(18), V.3.1;
+XIII.1.1 is false (Hartshorne), XIII.1.2 (i) holds for dual complexes; XIV.1.1 3° (i) ⇔ (ii bis); counterexamples to slips in
+VI.1.7, VII.1.6 and V.3.1 (`notes/log/2026-12-04-sga2-next15-counterexamples-and-small-rows.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1944,6 +1948,10 @@ Every exposé of SGA 3 was compared with the Lean files; the list is `notes/topi
 
 Also (`notes/log/2026-12-04-sga3-21-small-rows-counterexamples-semisimple.md`): small rows of I–III, VI_B, VIII, X, XIII, XVII; XIX
 1.9 and 2.7 for "semisimple"; Lean counterexamples to VI_B 7.3 (iii), X 5.16, XII 8.8 b) as printed.
+
+Also: small rows of IV, V, VI_A, XIII, XIV, XXI, and a Lean counterexample to IV 3.3.3 as printed
+(`notes/log/2026-12-04-sga3-22-effective-relations-affine-groups-lie-algebras.md`); VII_A 4.1, 5.3–5.4 in part, VI_B, VIII, IX
+5.4, 5.1 bis, XII 3.5, XIX 1.5 (`notes/log/2026-12-04-sga3-23-frobenius-descent-rank-formula.md`).
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2092,6 +2100,10 @@ matches: `notes/topics/sga4-plan.md`.
 - IX §1 for any set of primes (with "quasi-separated" in 1.2 (iii), (v)), 2.4, 2.9 and 2.1 in part; VIII 7.1, 3.13 c) corrected;
   V 0.3; XIV 1.3, second example; XV 1.14, one direction
   (`notes/log/2026-12-04-sga4-26-torsion-noetherian-and-points.md`).
+
+- X.1, upper bounds in X.2.1–2.3 and 3.2 over fields, XIX 7.3, small rows of I and IV
+  (`notes/log/2026-12-04-sga4-27-cohomological-dimension-of-fields.md`); V 0.1–3.1 and 7.1.2 in part, II 5.1, III 2.5, 3.4, 5.1, 5.2
+  for large sites, X 2.2.1 (`notes/log/2026-12-04-sga4-28-larger-universes-and-completions.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

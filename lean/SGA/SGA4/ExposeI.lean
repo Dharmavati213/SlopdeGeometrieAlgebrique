@@ -27,6 +27,7 @@ import SGA.SGA4.ExposeI.CofinalFunctors
 import SGA.SGA4.ExposeI.IndLimits
 import SGA.SGA4.ExposeI.IndExtensions
 import SGA.SGA4.ExposeI.Glossary
+import SGA.SGA4.ExposeI.EasyRemarks
 
 /-!
 # SGA 4, Exposé I: presheaves

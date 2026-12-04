@@ -1,0 +1,180 @@
+/-
+Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: SlopdeGeometrieAlgebrique contributors
+-/
+import SGA.SGA3.ExposeXXI.PairsOfRoots
+
+/-!
+# SGA 3, Exposé XXI, §1: the Weyl group of the dual, and the map `p`
+
+* 1.1.7: a root datum is trivial iff it has no roots.
+* 1.1.10: formula (4) is equivalent to the axiom `(α^*, α) = 2`.
+* 1.1.11, 1.1.12: `h ↦ h^∨` sends `s_α` to `s_α^*`, and the Weyl group `W` to the Weyl group `W^*` of the dual.
+* 1.2.3: `p` is an isomorphism from the span of the roots to the span of the coroots, over an ordered field.
+* 1.2.5: the two spans are dual to each other.
+-/
+
+open Module
+
+namespace SGA.SGA3.ExposeXXI
+
+section Rank
+
+variable {ι M M' : Type*} [AddCommGroup M] [AddCommGroup M'] (P : RootDatum ι M M')
+
+/-- XXI.1.1.7: a root datum is trivial (its semisimple rank is zero) iff it has no roots. -/
+theorem semisimpleRank_eq_zero_iff [Module.Free ℤ M] [Module.Finite ℤ M] : semisimpleRank P = 0 ↔ IsEmpty ι := by
+  rw [semisimpleRank, Submodule.finrank_eq_zero, RootPairing.rootSpan, Submodule.span_eq_bot]
+  constructor
+  · exact fun h ↦ ⟨fun i ↦ P.ne_zero i (h _ ⟨i, rfl⟩)⟩
+  · rintro h _ ⟨i, rfl⟩
+    exact h.elim i
+
+end Rank
+
+section Formula
+
+variable {R M M' : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
+
+/-- XXI.1.1.10: let `a` in `M` and `a'` in `M^*` be nonzero, and let `s(x) = x - (a', x) a` and
+`s^*(u) = u - (u, a) a'`. Then `(s^*(u), s(x)) = (u, x)` for all `u` and `x` iff `(a', a) = 2`. (Here for a pairing
+over a domain such that no nonzero element is orthogonal to everything.) -/
+theorem pairing_reflection_iff (b : M →ₗ[R] M' →ₗ[R] R) {a : M} {a' : M'} (ha : ∃ u, b a u ≠ 0) (ha' : ∃ x, b x a' ≠ 0) :
+    (∀ (x : M) (u : M'), b (x - b x a' • a) (u - b a u • a') = b x u) ↔ b a a' = 2 := by
+  have key (x : M) (u : M') : b (x - b x a' • a) (u - b a u • a') - b x u = b a u * b x a' * (b a a' - 2) := by
+    simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+    ring
+  constructor
+  · intro h
+    obtain ⟨u, hu⟩ := ha
+    obtain ⟨x, hx⟩ := ha'
+    have := key x u
+    rw [h, sub_self] at this
+    exact sub_eq_zero.mp ((mul_eq_zero.mp this.symm).resolve_left (mul_ne_zero hu hx))
+  · intro h x u
+    have := key x u
+    rwa [h, sub_self, mul_zero, sub_eq_zero] at this
+
+end Formula
+
+section Contragredient
+
+variable {ι R M M' : Type*} [CommRing R] [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
+  (P : RootPairing ι R M M')
+
+lemma ext_of_toLinearMap {u v : M'} (h : ∀ x : M, P.toLinearMap x u = P.toLinearMap x v) : u = v :=
+  (LinearMap.IsPerfPair.bijective_right P.toLinearMap).1 (LinearMap.ext h)
+
+/-- XXI.1.1.11: the contragredient `h^∨` of an automorphism `h` of `M`. -/
+noncomputable def contragredient (h : M ≃ₗ[R] M) : M' ≃ₗ[R] M' :=
+  P.flip.toLinearMap.toPerfPair ≪≫ₗ h.symm.dualMap ≪≫ₗ P.flip.toLinearMap.toPerfPair.symm
+
+/-- XXI.1.1.11: the characterization of the contragredient. -/
+theorem toLinearMap_contragredient (h : M ≃ₗ[R] M) (x : M) (u : M') :
+    P.toLinearMap x (contragredient P h u) = P.toLinearMap (h.symm x) u := by
+  have e : P.flip.toLinearMap.toPerfPair (contragredient P h u) = h.symm.dualMap (P.flip.toLinearMap.toPerfPair u) :=
+    P.flip.toLinearMap.toPerfPair.apply_symm_apply _
+  exact congr($e x)
+
+/-- XXI.1.1.11: `h ↦ h^∨` is a homomorphism of groups. -/
+noncomputable def contragredientHom : (M ≃ₗ[R] M) →* (M' ≃ₗ[R] M') where
+  toFun := contragredient P
+  map_one' := by
+    ext u
+    refine ext_of_toLinearMap P fun x ↦ ?_
+    rw [toLinearMap_contragredient]
+    rfl
+  map_mul' g h := by
+    ext u
+    refine ext_of_toLinearMap P fun x ↦ ?_
+    rw [toLinearMap_contragredient, LinearEquiv.mul_apply, toLinearMap_contragredient, toLinearMap_contragredient]
+    rfl
+
+lemma contragredientHom_apply (h : M ≃ₗ[R] M) : contragredientHom P h = contragredient P h := rfl
+
+/-- XXI.1.1.11: `h ↦ h^∨` is injective. (It is an isomorphism, with the same map for the dual as its inverse.) -/
+theorem contragredientHom_injective : Function.Injective (contragredientHom P) := by
+  refine (injective_iff_map_eq_one _).mpr fun h hh ↦ ?_
+  have h₁ (x : M) : h.symm x = x := by
+    refine (LinearMap.IsPerfPair.bijective_left P.toLinearMap).1 (LinearMap.ext fun u ↦ ?_)
+    rw [← toLinearMap_contragredient, ← contragredientHom_apply, hh]
+    rfl
+  ext x
+  have := h₁ (h x)
+  rw [LinearEquiv.symm_apply_apply] at this
+  exact this.symm
+
+/-- XXI.1.1.11, formula (5): the contragredient of `s_α` is `s_α^*`. -/
+theorem contragredient_reflection (i : ι) : contragredient P (P.reflection i) = P.coreflection i := by
+  ext u
+  refine ext_of_toLinearMap P fun x ↦ ?_
+  rw [toLinearMap_contragredient, ← LinearEquiv.coe_inv, P.reflection_inv]
+  exact congr($(P.reflection_dualMap_eq_coreflection i) u x)
+
+/-- XXI.1.1.8: the Weyl group, as the group of automorphisms of `M` generated by the reflections. -/
+def reflectionGroup : Subgroup (M ≃ₗ[R] M) := Subgroup.closure (Set.range P.reflection)
+
+/-- XXI.1.1.12: `h ↦ h^∨` sends the Weyl group onto the Weyl group of the dual. -/
+theorem map_reflectionGroup : (reflectionGroup P).map (contragredientHom P) = reflectionGroup P.flip := by
+  rw [reflectionGroup, MonoidHom.map_closure, reflectionGroup]
+  congr 1
+  rw [← Set.range_comp]
+  congr 1
+  funext i
+  exact contragredient_reflection P i
+
+/-- XXI.1.1.12: the isomorphism from the Weyl group `W` to the Weyl group `W^*` of the dual. -/
+noncomputable def reflectionGroupEquiv : reflectionGroup P ≃* reflectionGroup P.flip :=
+  ((reflectionGroup P).equivMapOfInjective (contragredientHom P) (contragredientHom_injective P)).trans
+    (MulEquiv.subgroupCongr (map_reflectionGroup P))
+
+/-- XXI.1.1.12: the isomorphism is `h ↦ h^∨`. -/
+theorem coe_reflectionGroupEquiv (w : reflectionGroup P) :
+    (reflectionGroupEquiv P w : M' ≃ₗ[R] M') = contragredient P w := rfl
+
+end Contragredient
+
+section Polarization
+
+variable {ι K V V' : Type*} [Fintype ι] [Field K] [LinearOrder K] [IsStrictOrderedRing K] [AddCommGroup V]
+  [AddCommGroup V'] [Module K V] [Module K V'] (P : RootPairing ι K V V')
+
+lemma polarization_mem_corootSpan (x : V) : P.Polarization x ∈ P.corootSpan K := by
+  rw [P.Polarization_apply]
+  exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+lemma eq_zero_of_polarization_eq_zero {x : V} (hx : x ∈ P.rootSpan K) (h : P.Polarization x = 0) : x = 0 := by
+  refine P.eq_zero_of_mem_rootSpan_of_rootForm_self_eq_zero hx ?_
+  rw [← P.toLinearMap_apply_apply_Polarization, h, map_zero]
+
+/-- XXI.1.2.5, first half: an element of the span of the roots that is orthogonal to all coroots is zero. (Here over an
+ordered field; for a root datum use the extension of scalars to `ℚ`.) -/
+theorem eq_zero_of_orthogonal_coroots {x : V} (hx : x ∈ P.rootSpan K) (h : ∀ i, P.toLinearMap x (P.coroot i) = 0) :
+    x = 0 := by
+  refine eq_zero_of_polarization_eq_zero P hx ?_
+  rw [P.Polarization_apply]
+  refine Finset.sum_eq_zero fun i _ ↦ ?_
+  have : P.coroot' i x = 0 := h i
+  rw [this, zero_smul]
+
+/-- XXI.1.2.5, second half: an element of the span of the coroots that is orthogonal to all roots is zero. -/
+theorem eq_zero_of_orthogonal_roots {u : V'} (hu : u ∈ P.corootSpan K) (h : ∀ i, P.toLinearMap (P.root i) u = 0) :
+    u = 0 :=
+  eq_zero_of_orthogonal_coroots P.flip hu h
+
+/-- XXI.1.2.3: the map `p` is an isomorphism from the span of the roots to the span of the coroots. -/
+theorem bijective_polarization : Function.Bijective
+    (P.Polarization.restrict (p := P.rootSpan K) (q := P.corootSpan K) fun x _ ↦ polarization_mem_corootSpan P x) := by
+  have hinj : Function.Injective
+      (P.Polarization.restrict (p := P.rootSpan K) (q := P.corootSpan K) fun x _ ↦ polarization_mem_corootSpan P x) := by
+    refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ Subtype.ext ?_
+    exact eq_zero_of_polarization_eq_zero P x.2 (congrArg Subtype.val hx)
+  refine ⟨hinj, ?_⟩
+  have f₁ : Module.Finite K (P.rootSpan K) := Module.Finite.span_of_finite K (Set.finite_range _)
+  have f₂ : Module.Finite K (P.corootSpan K) := Module.Finite.span_of_finite K (Set.finite_range _)
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (P.finrank_corootSpan_eq K).symm).mp hinj
+
+end Polarization
+
+end SGA.SGA3.ExposeXXI

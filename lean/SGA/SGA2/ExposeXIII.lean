@@ -11,6 +11,9 @@ import SGA.SGA2.ExposeXIII.AuslanderVanishing
 import SGA.SGA2.ExposeXIII.Conjectures
 import SGA.SGA2.ExposeXIII.NormalSection
 import SGA.SGA2.ExposeXIII.LocalProblems
+import SGA.SGA2.ExposeXIII.LocalCohomologyTwoGenerators
+import SGA.SGA2.ExposeXIII.CofinitenessCounterexample
+import SGA.SGA2.ExposeXIII.AffineDuality
 
 /-!
 # SGA 2, Exposé XIII: problems and conjectures

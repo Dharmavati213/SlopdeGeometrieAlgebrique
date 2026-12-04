@@ -17,6 +17,8 @@ import SGA.SGA2.ExposeVII.HomDetectionFinitePresentation
 import SGA.SGA2.ExposeVII.SingleDegreeHom
 import SGA.SGA2.ExposeVII.EmptySupportCounterexample
 import SGA.SGA2.ExposeVII.CoherenceDeltaFunctor
+import SGA.SGA2.ExposeVII.LocalEquationsVanishing
+import SGA.SGA2.ExposeVII.SupportInclusionCounterexample
 
 /-!
 # SGA 2, Exposé VII: vanishing criteria and coherence

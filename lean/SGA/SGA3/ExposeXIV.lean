@@ -5,6 +5,8 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXIV.FittingDecomposition
 import SGA.SGA3.ExposeXIV.MaximalToriOverFields
+import SGA.SGA3.ExposeXIV.NilpotentLieAlgebras
+import SGA.SGA3.ExposeXIV.StrictlyNilpotent
 
 /-!
 # SGA 3, Exposé XIV: regular elements, continued

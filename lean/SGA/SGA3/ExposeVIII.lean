@@ -15,6 +15,7 @@ import SGA.SGA3.ExposeVIII.DiagonalizableGroups
 import SGA.SGA3.ExposeVIII.FreeActions
 import SGA.SGA3.ExposeVIII.QuasiFree
 import SGA.SGA3.ExposeVIII.LocallyDiagonalizableHom
+import SGA.SGA3.ExposeVIII.SchematicClosure
 
 /-!
 # SGA 3, Exposé VIII: diagonalizable groups

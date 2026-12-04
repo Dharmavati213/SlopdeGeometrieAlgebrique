@@ -15,6 +15,9 @@ import SGA.SGA3.ExposeVIIA.HeightOneHoms
 import SGA.SGA3.ExposeVIIA.HeightOneStructure
 import SGA.SGA3.ExposeVIIA.HeightOneFlat
 import SGA.SGA3.ExposeVIIA.HeightOneExact
+import SGA.SGA3.ExposeVIIA.EnvelopingAlgebraProducts
+import SGA.SGA3.ExposeVIIA.FrobeniusIterates
+import SGA.SGA3.ExposeVIIA.LiePBaseChange
 
 /-!
 # SGA 3, Exposé VIIA: infinitesimal study of group schemes

@@ -186,6 +186,9 @@ import SGA.SGA1.ExposeXI.AssociatedBundleBaseChange
 import SGA.SGA1.ExposeXI.RepresentabilityGeneral
 import SGA.SGA1.ExposeXI.QuasiProjectiveBundles
 import SGA.SGA1.ExposeXI.FpqcCoboundary
+import SGA.SGA1.ExposeXI.CurveJacobianFundamentalGroup
+import SGA.SGA1.ExposeXI.ExtensionGroupLaw
+import SGA.SGA1.ExposeXI.QuotientOfFullDegree
 /-!
 # SGA 1, Exposé XI — Examples and complements
 
