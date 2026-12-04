@@ -21,6 +21,9 @@ import SGA.SGA4.ExposeX.BoundByRationalFunctions
 import SGA.SGA4.ExposeX.ReducedClosure
 import SGA.SGA4.ExposeX.CharacteristicPDimension
 import SGA.SGA4.ExposeX.CharacteristicPDimensionSepClosed
+import SGA.SGA4.ExposeX.FiniteExtensionDimension
+import SGA.SGA4.ExposeX.LerayTwoDegrees
+import SGA.SGA4.ExposeX.HenselianLowerBoundReduction
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes

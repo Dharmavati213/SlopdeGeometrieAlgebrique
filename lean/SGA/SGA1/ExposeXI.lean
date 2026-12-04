@@ -193,6 +193,10 @@ import SGA.SGA1.ExposeXI.ProjectiveConeChart
 import SGA.SGA1.ExposeXI.ProjectiveConeBlowup
 import SGA.SGA1.ExposeXI.ProjectiveConeCounterexample
 import SGA.SGA1.ExposeXI.PencilBlowup
+import SGA.SGA1.ExposeXI.SerreSurfacePoint
+import SGA.SGA1.ExposeXI.SerreSurfaceChart
+import SGA.SGA1.ExposeXI.SerreSurfaceParameters
+import SGA.SGA1.ExposeXI.ProjectiveConePushforward
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

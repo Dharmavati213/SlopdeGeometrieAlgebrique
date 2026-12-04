@@ -11,6 +11,8 @@ import SGA.SGA4.ExposeXIV.HyperplaneSections
 import SGA.SGA4.ExposeXIV.NotConstructible
 import SGA.SGA4.ExposeXIV.ProperConstantDirectImage
 import SGA.SGA4.ExposeXIV.ConstructibleDirectImageQcqs
+import SGA.SGA4.ExposeXIV.ConstructibleDirectImageAnyBase
+import SGA.SGA4.ExposeXIV.ConstructibleModulesAnyBase
 
 /-!
 # SGA 4, Exposé XIV: finiteness and the affine Lefschetz theorem

@@ -30,6 +30,10 @@ import SGA.SGA3.ExposeXIX.TorusCentralizerBase
 import SGA.SGA3.ExposeXIX.WeightSubfunctor
 import SGA.SGA3.ExposeXIX.ClosedImmersionFibres
 import SGA.SGA3.ExposeXIX.MaximalTorusCentralizer
+import SGA.SGA3.ExposeXIX.RootSpaces
+import SGA.SGA3.ExposeXIX.RootDecomposition
+import SGA.SGA3.ExposeXIX.RootSpaceDimension
+import SGA.SGA3.ExposeXIX.RootSpaceZero
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

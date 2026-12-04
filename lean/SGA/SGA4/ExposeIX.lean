@@ -26,6 +26,7 @@ import SGA.SGA4.ExposeIX.NoetherianSheaves
 import SGA.SGA4.ExposeIX.LocallyNoetherianCriterion
 import SGA.SGA4.ExposeIX.LocallyConstantMorphisms
 import SGA.SGA4.ExposeIX.TopDegreeReduction
+import SGA.SGA4.ExposeIX.ConstructibleLocal
 
 /-!
 # SGA 4, Exposé IX: constructible sheaves; cohomology of curves

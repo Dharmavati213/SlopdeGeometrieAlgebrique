@@ -478,6 +478,8 @@ import SGA.SGA1.ExposeXIII.ConstructibleQcqs
 import SGA.SGA1.ExposeXIII.GenericConstructibleAnyBase
 import SGA.SGA1.ExposeXIII.FieldLocalAsphericityLimit
 import SGA.SGA1.ExposeXIII.ProperHomotopySequenceSepClosed
+import SGA.SGA1.ExposeXIII.TameAboveMaximalPoints
+import SGA.SGA1.ExposeXIII.TameDirectImageAnyBase
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

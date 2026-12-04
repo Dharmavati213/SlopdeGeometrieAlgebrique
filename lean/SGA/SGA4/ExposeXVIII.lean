@@ -37,6 +37,9 @@ import SGA.SGA4.ExposeXVIII.TorsorsOnAffineSpace
 import SGA.SGA4.ExposeXVIII.ConnectedNeighbourhoodGeneral
 import SGA.SGA4.ExposeXVIII.CohenMacaulayLocusPresentation
 import SGA.SGA4.ExposeXVIII.CohenMacaulayLocusAnyBase
+import SGA.SGA4.ExposeXVIII.ArrowSiteCoefficients
+import SGA.SGA4.ExposeXVIII.ArrowUpperShriekDerived
+import SGA.SGA4.ExposeXVIII.UpperShriekStalk
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!
