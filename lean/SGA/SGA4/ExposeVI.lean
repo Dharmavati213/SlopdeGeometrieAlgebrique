@@ -34,6 +34,11 @@ import SGA.SGA4.ExposeVI.FibreCohomology
 import SGA.SGA4.ExposeVI.LimitAbelianSections
 import SGA.SGA4.ExposeVI.LimitCohomology
 import SGA.SGA4.ExposeVI.LimitInverseImages
+import SGA.SGA4.ExposeVI.QuasiCompactExamples
+import SGA.SGA4.ExposeVI.PerfectTopoi
+import SGA.SGA4.ExposeVI.SitesOfAlgebraicTopoi
+import SGA.SGA4.ExposeVI.TopologicalSpaces
+import SGA.SGA4.ExposeVI.InducedCoherentMorphisms
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

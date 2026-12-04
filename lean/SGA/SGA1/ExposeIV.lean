@@ -17,6 +17,7 @@ import SGA.SGA1.ExposeIV.GenericFreeness
 import SGA.SGA1.ExposeIV.FlatLocus
 import SGA.SGA1.ExposeIV.Schemes
 import SGA.SGA1.ExposeIV.CoherentModules
+import SGA.SGA1.ExposeIV.SeparatedFlatness
 
 /-!
 # SGA 1, Exposé IV — Flat morphisms

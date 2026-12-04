@@ -19,6 +19,10 @@ import SGA.SGA2.ExposeVIII.CohenMacaulay
 import SGA.SGA2.ExposeVIII.SingleDegree
 import SGA.SGA2.ExposeVIII.InjectiveResolutions
 import SGA.SGA2.ExposeVIII.DualNumberCounterexample
+import SGA.SGA2.ExposeVIII.BidualitySpectralSequence
+import SGA.SGA2.ExposeVIII.BidualityLemma
+import SGA.SGA2.ExposeVIII.BidualityResolution
+import SGA.SGA2.ExposeVIII.BidualityLocalCohomology
 
 /-!
 # SGA 2, Exposé VIII: the finiteness theorem

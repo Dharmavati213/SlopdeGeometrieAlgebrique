@@ -32,6 +32,10 @@ import SGA.SGA4.ExposeIV.GeneratorsOfTopoi
 import SGA.SGA4.ExposeIV.MorphismsToSets
 import SGA.SGA4.ExposeIV.PointsOfSlices
 import SGA.SGA4.ExposeIV.LocalRelations
+import SGA.SGA4.ExposeIV.InducedMorphisms
+import SGA.SGA4.ExposeIV.MorphismsToSlices
+import SGA.SGA4.ExposeIV.ConservativePointsOfSlices
+import SGA.SGA4.ExposeIV.ConnectedTopoi
 
 /-!
 # SGA 4, Exposé IV: topoi

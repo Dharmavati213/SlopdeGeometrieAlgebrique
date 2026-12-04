@@ -102,6 +102,8 @@ import SGA.SGA2.ExposeI.ClosedSupportSubsheaf
 import SGA.SGA2.ExposeI.SupportedInverseImage
 import SGA.SGA2.ExposeI.InternalHomAdjunction
 import SGA.SGA2.ExposeI.ModuleSupportAdjunction
+import SGA.SGA2.ExposeI.SupportedInverseImageFunctor
+import SGA.SGA2.ExposeI.RelativeCohomologyNaturality
 
 /-!
 # SGA 2, Exposé I — Global and local cohomological invariants relative to a closed subspace

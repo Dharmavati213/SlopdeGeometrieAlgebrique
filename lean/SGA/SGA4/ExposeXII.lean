@@ -19,6 +19,7 @@ import SGA.SGA4.ExposeXII.VanishingAtPoint
 import SGA.SGA4.ExposeXII.DeltaFunctorComparison
 import SGA.SGA4.ExposeXII.GodementEmbedding
 import SGA.SGA4.ExposeXII.ProperBaseChangeGroupSheaf
+import SGA.SGA4.ExposeXII.ConnectedComponentsCriterion
 
 /-!
 # SGA 4, Exposé XII: the proper base change theorem

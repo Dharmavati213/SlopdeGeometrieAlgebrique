@@ -6,6 +6,13 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA3.ExposeXIX.ReductiveGroups
 import SGA.SGA3.ExposeXIX.SolvableRadical
 import SGA.SGA3.ExposeXIX.ReductiveQuotient
+import SGA.SGA3.ExposeXIX.Radical
+import SGA.SGA3.ExposeXIX.CartanSubgroups
+import SGA.SGA3.ExposeXIX.QuotientsReductive
+import SGA.SGA3.ExposeXIX.SemisimpleCentre
+import SGA.SGA3.ExposeXIX.NormalSubgroupRadical
+import SGA.SGA3.ExposeXIX.FieldExtension
+import SGA.SGA3.ExposeXIX.GeometricFibres
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

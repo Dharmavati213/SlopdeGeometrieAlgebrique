@@ -31,6 +31,10 @@ import SGA.SGA1.ExposeVIII.EffectiveEpimorphisms
 import SGA.SGA1.ExposeVIII.QuasiAffineSpreadingOut
 import SGA.SGA1.ExposeVIII.SpreadingOutProperties
 import SGA.SGA1.ExposeVIII.SpreadingOutRadicial
+import SGA.SGA1.ExposeVIII.SpreadingOutImmersion
+import SGA.SGA1.ExposeVIII.SpreadingOutProjective
+import SGA.SGA1.ExposeVIII.TopologicalDescentRemarks
+import SGA.SGA1.ExposeVIII.FullFlatModuleOpen
 
 /-!
 # SGA 1, Exposé VIII — Faithfully flat descent

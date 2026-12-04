@@ -248,6 +248,7 @@ import SGA.Foundations.Etale.BoundedSiteInverseImage
 import SGA.Foundations.Etale.ChangeOfGroup
 import SGA.Foundations.Etale.CoefficientUniverse
 import SGA.Foundations.Etale.CohomologicalDimension
+import SGA.Foundations.Etale.CommutativeGroupSheaf
 import SGA.Foundations.Etale.CompactSupport
 import SGA.Foundations.Etale.CompactSupportFunctoriality
 import SGA.Foundations.Etale.ConstantGroup
@@ -257,6 +258,7 @@ import SGA.Foundations.Etale.ConstructibleModules
 import SGA.Foundations.Etale.ConstructibleSeparablyClosed
 import SGA.Foundations.Etale.ConstructibleSets
 import SGA.Foundations.Etale.CoordinatesNeighbourhood
+import SGA.Foundations.Etale.EtaleLimitBaseChange
 import SGA.Foundations.Etale.EtaleModules
 import SGA.Foundations.Etale.FactorDomain
 import SGA.Foundations.Etale.FiniteEtaleLimit
@@ -349,6 +351,7 @@ import SGA.Foundations.Etale.TorsorStack
 import SGA.Foundations.Etale.TorsorSubgroupSection
 import SGA.Foundations.Etale.TorsorTwist
 import SGA.Foundations.Etale.TorsorUnit
+import SGA.Foundations.Etale.TorsorUniverseLift
 import SGA.Foundations.Etale.UniverseLift
 import SGA.Foundations.Etale.WeaklyEtaleBaseChange
 import SGA.Foundations.Etale.WeaklyEtaleFibres
@@ -853,7 +856,10 @@ import SGA.Foundations.CommAlg.HopfDualPoints
 import SGA.Foundations.CommAlg.HopfFlat
 import SGA.Foundations.CommAlg.HopfIdentityComponent
 import SGA.Foundations.CommAlg.HopfInvariants
+import SGA.Foundations.CommAlg.HopfIrreducible
 import SGA.Foundations.CommAlg.HopfNormal
+import SGA.Foundations.CommAlg.HopfPoints
+import SGA.Foundations.CommAlg.HopfSolvableRadical
 import SGA.Foundations.CommAlg.HopfUnipotent
 import SGA.Foundations.CommAlg.HopfUnipotentExtension
 import SGA.Foundations.CommAlg.HopfUnipotentRadical
@@ -955,6 +961,8 @@ import SGA.Foundations.Limits.SpreadingOutNoetherian
 import SGA.Foundations.Limits.SpreadingOutSubfield
 import SGA.Foundations.LinearGroup.BigCell
 import SGA.Foundations.LinearGroup.BorelSubgroups
+import SGA.Foundations.LinearGroup.CartanUnipotent
+import SGA.Foundations.LinearGroup.CartanUnipotentRadical
 import SGA.Foundations.LinearGroup.CentralTorusNilpotent
 import SGA.Foundations.LinearGroup.ClosedOrbits
 import SGA.Foundations.LinearGroup.DivisibleComplements
@@ -971,6 +979,7 @@ import SGA.Foundations.LinearGroup.StableFlags
 import SGA.Foundations.LinearGroup.TorusCentralizers
 import SGA.Foundations.LinearGroup.TorusConjugacy
 import SGA.Foundations.LinearGroup.TorusFixedLines
+import SGA.Foundations.LinearGroup.TorusNormalizer
 import SGA.Foundations.LinearGroup.TorusUnipotent
 import SGA.Foundations.LinearGroup.TriangularTori
 import SGA.Foundations.LinearGroup.UnipotentFiltration

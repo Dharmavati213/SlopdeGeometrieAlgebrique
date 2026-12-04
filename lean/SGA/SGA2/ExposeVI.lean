@@ -46,6 +46,7 @@ import SGA.SGA2.ExposeVI.SupportedExtSupport
 import SGA.SGA2.ExposeVI.RetrocompactDifference
 import SGA.SGA2.ExposeVI.TensorSupportMaps
 import SGA.SGA2.ExposeVI.SupportedExtColimit
+import SGA.SGA2.ExposeVI.GlobalSupportedExtAffine
 
 /-!
 # SGA 2, Exposé VI: Ext with support

@@ -48,13 +48,13 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 | --- | --- |
 | I | none |
 | II | none (4.17 (iii bis) for affine schemes) |
-| III | 1.4–1.7, 5.2, 5.3, 5.4, 5.8, 6.1 |
+| III | parts of 5.2, 5.3, 6.1 (as sheaves on `Y₀`) |
 | IV, VI | none |
 | V | none |
-| VIII | 5.8 (very ample), 6.5 (some "resp." cases), 7.10 |
+| VIII | 5.8 (very ample), 7.10 |
 | IX | 5.8 (the jacobian) |
 | X | 2.8, 2.14 (both remarks) |
-| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6, 4.8, 6.11 (the dual) |
+| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6, 6.11 (the dual) |
 | XII | 2.4 (irreducible), 5.0 (the definition), 5.6 (quoted) |
 
 Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
@@ -62,7 +62,9 @@ IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-row
 of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1–6.3 and the examples of 6.6 and 6.10
 (`notes/log/2026-12-04-sga1-next20-specialization-map.md`); the rest of I.10.1, II.4.17 (iii bis) on affine schemes, IX.4.7
 (footnote), IX.6.12, XI.4.7 (the coboundary is not shown to be a homomorphism), XI.5 (functoriality), XI.6.5
-(`notes/log/2026-12-04-sga1-next21-descent-and-products.md`).
+(`notes/log/2026-12-04-sga1-next21-descent-and-products.md`); III.1.4–1.7 for rings that are not complete, III.5.4, 5.6, 5.8 and
+parts of 5.2, 5.3, 6.1, more cases of VIII.6.5, XI.4.8; the text after X.3.3 on rational maps is false as printed
+(`notes/log/2026-12-04-sga1-next22-more-of-iii-viii-xi.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1116,6 +1118,9 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 2.11 corrected (same branches through both points, `f` smooth); 4.4 second part and 4.5 for proper smooth `f` over any
   connected base; 2.8, 2.9 over any base if `U = X` and `f` is smooth; 5.1, 5.2, 5.5, 5.6, 5.7 with the limit `Ũ`
   (`notes/log/2026-12-04-axiom-xiii31-inertia-kummer-limit-any-base.md`).
+- 2.0.3, 2.1.3, 2.1.4, 4.7.1, "topologically of finite presentation" in 4.8; 2.8 and 2.9 over any base for constant sheaves;
+  4.4 third part over any connected base for smooth `Z`, its last sentence and 4.5 for normal crossings
+  (`notes/log/2026-12-04-axiom-xiii32-tame-torsors-and-normal-crossings-any-base.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1829,7 +1834,9 @@ SGA 2 was completed by a reading of the whole text, except that the Lean stateme
 (`notes/log/2026-12-04-sga2-next11-universal-finiteness.md`). XII.5.2, 5.3, 5.5 (with `⨁ f_*(Lᵏ)` for the graded algebra;
 5.3 b) in degree 0 only, it is false in other degrees), 5.11 2° over a field, 1.3 (i bis) in every degree, 4.2, the last
 part of 1.5; XI.3.6; VII.1.5 for functors with quasi-coherent values
-(`notes/log/2026-12-04-sga2-next12-graded-direct-images.md`).
+(`notes/log/2026-12-04-sga2-next12-graded-direct-images.md`). XIV.1.10 with equality for smooth schemes, 1.1 3° (i) ⇔ (iii)
+without torsion, 1.7; VIII.1.1, 1.2; the rest of I.1.1; VI.2.3 b) for affine `X`; XIV.2.2.1 is false as printed (on paper).
+I–VI were read again (`notes/log/2026-12-04-sga2-next13-semi-purity-equality.md`).
 The list of
 what is missing in SGA 2 is `notes/topics/sga2-open-items.md`.
 
@@ -1923,6 +1930,10 @@ matrices), 7.3.5, 6.3.5; VI_A 6.6, 6.7 for affine groups over any field (faithfu
 Also (`notes/log/2026-12-04-sga3-19-affine-quotients-unipotent-reductive.md`): VI_B 11.17 as in SGA (`G / N` is affine for affine
 `G` over a field and normal closed `N`), 11.18 in part; IV 5.2 in part; IX 8.1; XVII 3.5 (i) ⇔ (v) ⇔ (vi) and other items for
 affine groups of finite type; XII 4.4, 4.10; XIX 1.2, 1.5–1.8, 2.7 in part, over an algebraically closed field.
+
+Also (`notes/log/2026-12-04-sga3-20-reductive-groups-cartan-subgroups-last-reading.md`), over an algebraically closed field: XIX
+1.2, 1.6.1, 1.8 (the radical), 1.6.2 (ii)–(iv), 1.7.1, 1.7.2, 1.9 for "reductive", 1.3.2 on points; XVII 3.7, first statement.
+Every exposé of SGA 3 was compared with the Lean files; the list is `notes/topics/sga3-open-items.md`.
 
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
@@ -2064,6 +2075,9 @@ matches: `notes/topics/sga4-plan.md`.
 - Small rows of I–IV (about 75 numbered items, with the differences from SGA in the docstrings), among them I 2.12–8.12, II
   1.3–6.2, III 1.2–3.3, IV 4.3–9.2. I 5.14, I 6.5 (iii) ⇒ (i), I 8.2.3 "only if" and I 8.11.6 for small `C` are false as printed
   (Lean) (`notes/log/2026-12-04-sga4-24-small-rows-of-exposes-one-to-five.md`).
+
+- Small rows of IV, VI, VII, VIII, XVI 1.6, XVIII 1.6.8, and a corrected XII 5.6, with the differences from SGA in the
+  docstrings (`notes/log/2026-12-04-sga4-25-finiteness-points-and-slices.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

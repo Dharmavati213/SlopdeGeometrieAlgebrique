@@ -179,6 +179,7 @@ import SGA.SGA1.ExposeXI.FactorialPicard
 import SGA.SGA1.ExposeXI.FiniteEtaleGroupsFunctorial
 import SGA.SGA1.ExposeXI.H1Product
 import SGA.SGA1.ExposeXI.LocallyTrivialSequence
+import SGA.SGA1.ExposeXI.FpqcCohomology
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

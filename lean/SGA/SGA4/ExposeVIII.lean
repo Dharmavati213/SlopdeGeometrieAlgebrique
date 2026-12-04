@@ -23,6 +23,9 @@ import SGA.SGA4.ExposeVIII.SpecializationArrows
 import SGA.SGA4.ExposeVIII.SubsheafDescent
 import SGA.SGA4.ExposeVIII.InverseImageDataExists
 import SGA.SGA4.ExposeVIII.ConservativePoints
+import SGA.SGA4.ExposeVIII.StalkGaloisAction
+import SGA.SGA4.ExposeVIII.StrictlyLocalStalk
+import SGA.SGA4.ExposeVIII.CategoryOfGeometricPoints
 
 /-!
 # SGA 4, Exposé VIII: the étale cohomology of fields, strictly local schemes, finite morphisms

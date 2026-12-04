@@ -34,6 +34,7 @@ import SGA.SGA4.ExposeXVIII.PoincareDualityComplexes
 import SGA.SGA4.ExposeXVIII.ArrowSite
 import SGA.SGA4.ExposeXVIII.EtaleLowerShriek
 import SGA.SGA4.ExposeXVIII.TorsorsOnAffineSpace
+import SGA.SGA4.ExposeXVIII.ConnectedNeighbourhoodGeneral
 
 /-!
 # SGA 4, Exposé XVIII: the functor Rf^!

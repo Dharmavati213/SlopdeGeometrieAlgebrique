@@ -28,6 +28,7 @@ import SGA.SGA4.ExposeXVI.RelativePurity
 import SGA.SGA4.ExposeXVI.RelativePuritySections
 import SGA.SGA4.ExposeXVI.RelativePurityTorsors
 import SGA.SGA4.ExposeXVI.SmoothBaseChangeSheaf
+import SGA.SGA4.ExposeXVI.FieldInvarianceAnyScheme
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications
