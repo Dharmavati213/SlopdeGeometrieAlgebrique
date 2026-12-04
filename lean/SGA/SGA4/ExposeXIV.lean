@@ -8,6 +8,7 @@ import SGA.SGA4.ExposeXIV.Finiteness
 import SGA.SGA4.ExposeXIV.FiniteCohomology
 import SGA.SGA4.ExposeXIV.ConstructibleDirectImage
 import SGA.SGA4.ExposeXIV.HyperplaneSections
+import SGA.SGA4.ExposeXIV.NotConstructible
 
 /-!
 # SGA 4, Exposé XIV: finiteness and the affine Lefschetz theorem

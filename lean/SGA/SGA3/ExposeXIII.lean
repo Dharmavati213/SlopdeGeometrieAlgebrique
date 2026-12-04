@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeXIII.NilSubalgebras
+import SGA.SGA3.ExposeXIII.CartanSubalgebras
 
 /-!
 # SGA 3, Exposé XIII: regular elements

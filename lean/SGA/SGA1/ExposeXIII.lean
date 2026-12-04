@@ -436,6 +436,25 @@ import SGA.SGA1.ExposeXIII.NormalCrossingsNoetherianModel
 import SGA.SGA1.ExposeXIII.NormalCrossingsAnyBase
 import SGA.SGA1.ExposeXIII.TorsorQuotientPushforward
 import SGA.SGA1.ExposeXIII.NormalCrossingsExactAnyBase
+import SGA.SGA1.ExposeXIII.HomSheafInverseImage
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessBaseChange
+import SGA.SGA1.ExposeXIII.SpecializationFromBase
+import SGA.SGA1.ExposeXIII.TameSpecializationMapProper
+import SGA.SGA1.ExposeXIII.InertiaSpecializationProper
+import SGA.SGA1.ExposeXIII.KummerGlobalLimit
+import SGA.SGA1.ExposeXIII.CoinvariantsSemidirectContinuous
+import SGA.SGA1.ExposeXIII.RootAdjunctionAnyBase
+import SGA.SGA1.ExposeXIII.LocallyArcwiseConnected
+import SGA.SGA1.ExposeXIII.ArtinSchreierTorsor
+import SGA.SGA1.ExposeXIII.TameBaseChangeCounterexample
+import SGA.SGA1.ExposeXIII.FiniteEtaleGroupOfAction
+import SGA.SGA1.ExposeXIII.InvariantOpenSubgroups
+import SGA.SGA1.ExposeXIII.FiniteEtaleGroupSystem
+import SGA.SGA1.ExposeXIII.FiniteEtaleQuotientModel
+import SGA.SGA1.ExposeXIII.FiniteEtaleGroupSystemExists
+import SGA.SGA1.ExposeXIII.FundamentalGroupSystem
+import SGA.SGA1.ExposeXIII.FiniteEtaleSpecializesField
+import SGA.SGA1.ExposeXIII.CohomologicalPropernessCharZero
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

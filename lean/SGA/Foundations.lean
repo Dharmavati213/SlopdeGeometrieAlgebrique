@@ -465,6 +465,7 @@ import SGA.Foundations.GroupScheme.LowDegreeCochains
 import SGA.Foundations.GroupScheme.MulNCotangent
 import SGA.Foundations.GroupScheme.ParametrizedLaw
 import SGA.Foundations.GroupScheme.Points
+import SGA.Foundations.GroupScheme.PolynomialEquations
 import SGA.Foundations.GroupScheme.PushoutLocal
 import SGA.Foundations.GroupScheme.Quotient
 import SGA.Foundations.GroupScheme.QuotientGroup
@@ -875,6 +876,7 @@ import SGA.Foundations.CommAlg.LogarithmicDerivation
 import SGA.Foundations.CommAlg.LogarithmicPlace
 import SGA.Foundations.CommAlg.NormalFiniteType
 import SGA.Foundations.CommAlg.NormalQuotient
+import SGA.Foundations.CommAlg.PowerSeriesStrictlyHenselian
 import SGA.Foundations.CommAlg.QuasiSection
 import SGA.Foundations.CommAlg.RegularProjectiveDimension
 import SGA.Foundations.CommAlg.RegularQuotient

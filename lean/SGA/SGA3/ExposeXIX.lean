@@ -13,6 +13,8 @@ import SGA.SGA3.ExposeXIX.SemisimpleCentre
 import SGA.SGA3.ExposeXIX.NormalSubgroupRadical
 import SGA.SGA3.ExposeXIX.FieldExtension
 import SGA.SGA3.ExposeXIX.GeometricFibres
+import SGA.SGA3.ExposeXIX.SemisimpleFieldExtension
+import SGA.SGA3.ExposeXIX.SemisimpleBase
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

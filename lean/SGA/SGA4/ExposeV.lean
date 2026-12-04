@@ -26,6 +26,7 @@ import SGA.SGA4.ExposeV.LocalExtRestriction
 import SGA.SGA4.ExposeV.LocalExtSupport
 import SGA.SGA4.ExposeV.ModulesWithSupport
 import SGA.SGA4.ExposeV.InjectivesAndAdjoints
+import SGA.SGA4.ExposeV.CompositeSpectralSequence
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

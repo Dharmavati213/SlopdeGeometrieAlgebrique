@@ -26,6 +26,8 @@ import SGA.SGA4.ExposeVIII.ConservativePoints
 import SGA.SGA4.ExposeVIII.StalkGaloisAction
 import SGA.SGA4.ExposeVIII.StrictlyLocalStalk
 import SGA.SGA4.ExposeVIII.CategoryOfGeometricPoints
+import SGA.SGA4.ExposeVIII.IsomorphicStrictLocalizations
+import SGA.SGA4.ExposeVIII.PointsWithFiniteClosure
 
 /-!
 # SGA 4, Exposé VIII: the étale cohomology of fields, strictly local schemes, finite morphisms

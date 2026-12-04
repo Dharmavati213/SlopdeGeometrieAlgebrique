@@ -48,14 +48,14 @@ for text without a number, are in `notes/topics/sga1-open-items.md`.
 | --- | --- |
 | I | none |
 | II | none (4.17 (iii bis) for affine schemes) |
-| III | parts of 5.2, 5.3, 6.1 (as sheaves on `Y₀`) |
+| III | none (5.2, 5.3, 6.1 with `ℋom(g₀^*Ω, gr)` for SGA's group) |
 | IV, VI | none |
 | V | none |
 | VIII | 5.8 (very ample), 7.10 |
 | IX | 5.8 (the jacobian) |
-| X | 2.8, 2.14 (both remarks) |
-| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 4.6, 6.11 (the dual) |
-| XII | 2.4 (irreducible), 5.0 (the definition), 5.6 (quoted) |
+| X | 2.14 (remark) |
+| XI | 2 (group law if `G` is not affine), 3 (Serre's surface), 6.11 (the dual); 4.6 is false at `H¹(S, G)` (`not_exact_finitelyTrivial`) |
+| XII | 5.0 (the definition), 5.6 (quoted) |
 
 Closed since then, with the differences from SGA in the docstrings: I.2.2, II.4.9, 4.11, 5.6, V.6.12 first sentence, VIII.1.12, 5.1,
 IX.1.1, 1.2, 1.9, 6.4, XII.3.3, 5.1 (`notes/log/2026-12-04-sga1-next19-small-rows.md`); I.8.2, 10.1, V.5.10, 5.11, more cases
@@ -64,7 +64,8 @@ of VIII.6.5, IX.6.2, the specialization map of X.2.3 and 2.4, X.3.8, 3.9, XI.6.1
 (footnote), IX.6.12, XI.4.7 (the coboundary is not shown to be a homomorphism), XI.5 (functoriality), XI.6.5
 (`notes/log/2026-12-04-sga1-next21-descent-and-products.md`); III.1.4–1.7 for rings that are not complete, III.5.4, 5.6, 5.8 and
 parts of 5.2, 5.3, 6.1, more cases of VIII.6.5, XI.4.8; the text after X.3.3 on rational maps is false as printed
-(`notes/log/2026-12-04-sga1-next22-more-of-iii-viii-xi.md`).
+(`notes/log/2026-12-04-sga1-next22-more-of-iii-viii-xi.md`); III.5.2, 5.3, 6.1 on `Y₀`, X.2.8, X.2.5 again, XI.4.4, the rest of
+XI.4.6, XII.2.4 (`notes/log/2026-12-04-sga1-next23-numbered-items.md`).
 
 Exposé XIII was read in the same way on December 4; the list is in
 `notes/log/2026-12-04-axiom-xiii30-generic-asphericity-last-reading.md`.
@@ -1121,6 +1122,12 @@ Added on 2026-12-03 (`notes/log/2026-12-03-axiom-xiii7-groups-dim-zero-connected
 - 2.0.3, 2.1.3, 2.1.4, 4.7.1, "topologically of finite presentation" in 4.8; 2.8 and 2.9 over any base for constant sheaves;
   4.4 third part over any connected base for smooth `Z`, its last sentence and 4.5 for normal crossings
   (`notes/log/2026-12-04-axiom-xiii32-tame-torsors-and-normal-crossings-any-base.md`).
+- 2.10 from any base, and tame without "smooth"; 2.11 corrected, without "smooth"; 5.6.1; 1.5 c) for groups; 4.7.4 as a
+  homeomorphism; 5.4 in part (`notes/log/2026-12-04-axiom-xiii33-base-change-specialization-kummer-limit.md`).
+- 3.2 2) in characteristic 0 (any field, any quasi-compact quasi-separated `X`, ind-finite groups); 4.5 as a projective system;
+  4.7.0 over a connected, locally arcwise connected base; the first claim of 2.5 is false
+  (`not_isCohomologicallyProperLEZeroGroup_complement`)
+  (`notes/log/2026-12-04-axiom-xiii34-characteristic-zero-group-systems-counterexample.md`).
 
 Open: 4.4 (bases that are not noetherian), 4.6 in characteristic `p`, 4.7.4 without "flat", equality in
 the corrected 2.11, 1.11 2), small stacks (the existence of an
@@ -1935,6 +1942,9 @@ Also (`notes/log/2026-12-04-sga3-20-reductive-groups-cartan-subgroups-last-readi
 1.2, 1.6.1, 1.8 (the radical), 1.6.2 (ii)–(iv), 1.7.1, 1.7.2, 1.9 for "reductive", 1.3.2 on points; XVII 3.7, first statement.
 Every exposé of SGA 3 was compared with the Lean files; the list is `notes/topics/sga3-open-items.md`.
 
+Also (`notes/log/2026-12-04-sga3-21-small-rows-counterexamples-semisimple.md`): small rows of I–III, VI_B, VIII, X, XIII, XVII; XIX
+1.9 and 2.7 for "semisimple"; Lean counterexamples to VI_B 7.3 (iii), X 5.16, XII 8.8 b) as printed.
+
 **Not done:** the rest of SGA 3, in particular quotients `G/H` as schemes, reductive groups.
 
 ## SGA 4 — Étale cohomology (first exposés)
@@ -2078,6 +2088,10 @@ matches: `notes/topics/sga4-plan.md`.
 
 - Small rows of IV, VI, VII, VIII, XVI 1.6, XVIII 1.6.8, and a corrected XII 5.6, with the differences from SGA in the
   docstrings (`notes/log/2026-12-04-sga4-25-finiteness-points-and-slices.md`).
+
+- IX §1 for any set of primes (with "quasi-separated" in 1.2 (iii), (v)), 2.4, 2.9 and 2.1 in part; VIII 7.1, 3.13 c) corrected;
+  V 0.3; XIV 1.3, second example; XV 1.14, one direction
+  (`notes/log/2026-12-04-sga4-26-torsion-noetherian-and-points.md`).
 
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map

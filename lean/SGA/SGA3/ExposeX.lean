@@ -28,6 +28,8 @@ import SGA.SGA3.ExposeX.QuasiIsotrivial
 import SGA.SGA3.ExposeX.FiniteTypeLifting
 import SGA.SGA3.ExposeX.FlatLifting
 import SGA.SGA3.ExposeX.FlatLiftingApplications
+import SGA.SGA3.ExposeX.IsotrivialCounterexample
+import SGA.SGA3.ExposeX.FibreLoci
 
 /-!
 # SGA 3, Exposé X: groups of multiplicative type, continued

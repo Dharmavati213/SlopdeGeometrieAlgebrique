@@ -20,6 +20,11 @@ import SGA.SGA4.ExposeIX.FiniteEmbedding
 import SGA.SGA4.ExposeIX.ConstantSheafFirstCohomology
 import SGA.SGA4.ExposeIX.UnibranchFirstCohomology
 import SGA.SGA4.ExposeIX.GeometricallyUnibranch
+import SGA.SGA4.ExposeIX.TorsionSheavesOnSites
+import SGA.SGA4.ExposeIX.IndLGroupSheaves
+import SGA.SGA4.ExposeIX.NoetherianSheaves
+import SGA.SGA4.ExposeIX.LocallyNoetherianCriterion
+import SGA.SGA4.ExposeIX.LocallyConstantMorphisms
 
 /-!
 # SGA 4, Exposé IX: constructible sheaves; cohomology of curves

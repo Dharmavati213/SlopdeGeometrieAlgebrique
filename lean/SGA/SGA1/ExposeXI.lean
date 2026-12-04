@@ -180,6 +180,12 @@ import SGA.SGA1.ExposeXI.FiniteEtaleGroupsFunctorial
 import SGA.SGA1.ExposeXI.H1Product
 import SGA.SGA1.ExposeXI.LocallyTrivialSequence
 import SGA.SGA1.ExposeXI.FpqcCohomology
+import SGA.SGA1.ExposeXI.FiniteCoverExample
+import SGA.SGA1.ExposeXI.FiniteCoverNotExact
+import SGA.SGA1.ExposeXI.AssociatedBundleBaseChange
+import SGA.SGA1.ExposeXI.RepresentabilityGeneral
+import SGA.SGA1.ExposeXI.QuasiProjectiveBundles
+import SGA.SGA1.ExposeXI.FpqcCoboundary
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

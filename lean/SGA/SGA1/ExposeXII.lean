@@ -278,6 +278,7 @@ import SGA.SGA1.ExposeXII.CodimensionTwoGerms
 import SGA.SGA1.ExposeXII.GrauertRemmertRamified
 import SGA.SGA1.ExposeXII.MorphismComparisonExamples
 import SGA.SGA1.ExposeXII.RiemannAnalyticAnyScheme
+import SGA.SGA1.ExposeXII.IrreducibleAnalytic
 /-!
 # SGA 1, Exposé XII — Algebraic geometry and analytic geometry
 

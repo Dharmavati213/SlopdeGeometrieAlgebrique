@@ -15,6 +15,7 @@ import SGA.SGA3.ExposeXVII.CommutativeGroups
 import SGA.SGA3.ExposeXVII.CommutativeGroupsProduct
 import SGA.SGA3.ExposeXVII.UnipotentToMultiplicative
 import SGA.SGA3.ExposeXVII.NilpotentPoints
+import SGA.SGA3.ExposeXVII.UnipotentRankZero
 
 /-!
 # SGA 3, Exposé XVII: unipotent groups

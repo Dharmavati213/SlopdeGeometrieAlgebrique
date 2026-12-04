@@ -6,6 +6,9 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA3.ExposeII.TangentBundles
 import SGA.SGA3.ExposeII.LieAlgebras
 import SGA.SGA3.ExposeII.Examples
+import SGA.SGA3.ExposeII.FrobeniusModule
+import SGA.SGA3.ExposeII.EtaleTangentVectors
+import SGA.SGA3.ExposeII.IdealsOfSubgroups
 
 /-!
 # SGA 3, Exposé II: tangent bundles and Lie algebras

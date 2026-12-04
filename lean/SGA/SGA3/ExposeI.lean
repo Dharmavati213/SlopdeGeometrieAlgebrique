@@ -10,6 +10,10 @@ import SGA.SGA3.ExposeI.GModules
 import SGA.SGA3.ExposeI.CohomologyOfGroups
 import SGA.SGA3.ExposeI.GeneralLinear
 import SGA.SGA3.ExposeI.Comodules
+import SGA.SGA3.ExposeI.SliceFunctors
+import SGA.SGA3.ExposeI.AutomorphismFunctors
+import SGA.SGA3.ExposeI.LinearHomFunctors
+import SGA.SGA3.ExposeI.ClassicalGroups
 
 /-!
 # SGA 3, Exposé I: group schemes: generalities
