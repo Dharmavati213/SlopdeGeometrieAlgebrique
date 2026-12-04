@@ -26,6 +26,12 @@ import SGA.SGA4.ExposeIV.LeftAdjoints
 import SGA.SGA4.ExposeIV.SheafHoms
 import SGA.SGA4.ExposeIV.SheafHomsLocalization
 import SGA.SGA4.ExposeIV.SmallConservativeFamily
+import SGA.SGA4.ExposeIV.InjectiveObjects
+import SGA.SGA4.ExposeIV.PullbackRightAdjoint
+import SGA.SGA4.ExposeIV.GeneratorsOfTopoi
+import SGA.SGA4.ExposeIV.MorphismsToSets
+import SGA.SGA4.ExposeIV.PointsOfSlices
+import SGA.SGA4.ExposeIV.LocalRelations
 
 /-!
 # SGA 4, Exposé IV: topoi

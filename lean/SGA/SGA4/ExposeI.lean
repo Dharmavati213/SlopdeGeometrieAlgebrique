@@ -18,6 +18,15 @@ import SGA.SGA4.ExposeI.Counterexamples
 import SGA.SGA4.ExposeI.IndexedDiagrams
 import SGA.SGA4.ExposeI.StrictIndObjects
 import SGA.SGA4.ExposeI.AdjointFunctorTheorem
+import SGA.SGA4.ExposeI.LimitTests
+import SGA.SGA4.ExposeI.SlicesOfPresheaves
+import SGA.SGA4.ExposeI.SliceKanExtension
+import SGA.SGA4.ExposeI.DiscreteFibrationSlices
+import SGA.SGA4.ExposeI.GeneratingFamiliesCounts
+import SGA.SGA4.ExposeI.CofinalFunctors
+import SGA.SGA4.ExposeI.IndLimits
+import SGA.SGA4.ExposeI.IndExtensions
+import SGA.SGA4.ExposeI.Glossary
 
 /-!
 # SGA 4, Exposé I: presheaves

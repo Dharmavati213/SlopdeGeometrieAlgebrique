@@ -11,6 +11,9 @@ import SGA.SGA4.ExposeII.LeftExactLocalizations
 import SGA.SGA4.ExposeII.CoveringFamilies
 import SGA.SGA4.ExposeII.CoveringMorphisms
 import SGA.SGA4.ExposeII.DisjointSums
+import SGA.SGA4.ExposeII.UniverseSites
+import SGA.SGA4.ExposeII.UniverseChange
+import SGA.SGA4.ExposeII.Pretopologies
 
 /-!
 # SGA 4, Exposé II: topologies and sheaves

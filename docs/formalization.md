@@ -2061,6 +2061,10 @@ matches: `notes/topics/sga4-plan.md`.
   twenty exposés were compared with the Lean files; the list is `notes/topics/sga4-open-items.md`
   (`notes/log/2026-12-04-sga4-23-cohomology-of-limits-and-last-reading.md`).
 
+- Small rows of I–IV (about 75 numbered items, with the differences from SGA in the docstrings), among them I 2.12–8.12, II
+  1.3–6.2, III 1.2–3.3, IV 4.3–9.2. I 5.14, I 6.5 (iii) ⇒ (i), I 8.2.3 "only if" and I 8.11.6 for small `C` are false as printed
+  (Lean) (`notes/log/2026-12-04-sga4-24-small-rows-of-exposes-one-to-five.md`).
+
 **Not yet done:** inverse image at `Ab.{u}`; `cd_ℓ` for `ℓ`-primary torsion sheaves;
 constructibility and VIII 6.4 on mathlib's site; the transitivity of `Rf_!`; SGA's base change map
 `φ^q` identified with the derived one; coherent topoi (VI 1–3, in part), fibred
