@@ -185,5 +185,5 @@ those on:
 The reviewer also confirmed that the keys `XIII.1.10`/`XIII.1.11` in
 2.11–2.12 are the exact-diagram definitions.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

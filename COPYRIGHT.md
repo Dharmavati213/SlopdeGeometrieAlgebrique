@@ -2,9 +2,12 @@
 
 Everything in this repository that is original to the project (the Lean 4
 formalization, the English translation, the documentation and the repository
-tooling) is licensed under the MIT License. See `LICENSE`.
+tooling) is licensed under either the MIT License or the Apache License,
+Version 2.0, at your option. See `LICENSE`, `LICENSES/MIT.txt` and
+`LICENSES/Apache-2.0.txt`.
 
-Two parts keep the license under which they were contributed:
+Three parts keep the license under which they were contributed or from which
+they were adapted:
 
 1. `translation/SGA1/ExposeIII/` — the English translation of SGA 1,
    Exposé III, contributed by [niclasrst](https://github.com/niclasrst)
@@ -14,12 +17,44 @@ Two parts keep the license under which they were contributed:
 2. `lean/SGA/SGA2/ExposeII/ProjectiveComplexLift.lean` — adapted from
    mathlib's projective-resolution comparison (Apache-2.0, with the mathlib
    authors named in its header). See `LICENSES/Apache-2.0.txt`.
+3. The Lean files below, which contain code adapted from Axiom Math's
+   [Stacks Project in Lean](https://github.com/AxiomMath/Stacks) (commit
+   `012108f`) or [Weil conjectures in Lean](https://github.com/AxiomMath/Weil)
+   (commit `27cdb20`), both Apache-2.0. They are under Apache-2.0 only.
+   Each names Axiom Math among its authors and links, after its header, the
+   upstream files it adapts. Paths are relative to `lean/SGA/`.
+   - From Stacks:
+     `Foundations/Cohomology/TruncatedLeray.lean`,
+     `Foundations/Etale/ConstructibleSeparablyClosed.lean`,
+     `Foundations/Etale/ConstructibleSets.lean`,
+     `Foundations/Etale/EtaleLimitBaseChange.lean`,
+     `Foundations/Etale/KummerSpecAway.lean`,
+     `Foundations/Etale/KummerUniformizerGenerator.lean`,
+     `Foundations/Etale/LowerShriekEtaleBaseChange.lean`,
+     `Foundations/Projective/VeryAmpleRatios.lean`,
+     `Foundations/QuasiCoherent/IdealSheafFreeTrivialization.lean`,
+     `Foundations/Topos/Subtopos.lean`,
+     `SGA1/ExposeVIII/HironakaConjugatePoints.lean`,
+     `SGA1/ExposeIX/LocalProperDescentModel.lean`,
+     `SGA1/ExposeXII/MorphismComparisonNormal.lean`,
+     `SGA1/ExposeXIII/ConstructibleUniverseBridge.lean`,
+     `SGA2/ExposeX/ProjectiveLefschetz.lean`,
+     `SGA2/ExposeXII/DepthVanishingIff.lean`,
+     `SGA4/ExposeVIII/FiniteDescent.lean`,
+     `SGA4/ExposeXII/HenselianTorsion.lean`,
+     `SGA4/ExposeXVII/CanonicalWeight.lean`,
+     `SGA4/ExposeXVII/CompactSupport.lean`,
+     `SGA4/ExposeXVII/CompactSupportComplexes.lean`,
+     `SGA4/ExposeXVII/TraceUniqueness.lean`,
+     `SGA4/ExposeXVIII/ConstructibleDuality.lean`.
+   - From Weil: `Foundations/Topology/SheafCohomologyHomotopy.lean`.
 
 The Lean library depends on
 [mathlib4](https://github.com/leanprover-community/mathlib4) (Apache-2.0),
 and on Axiom Math's [Stacks Project in Lean](https://github.com/AxiomMath/Stacks)
 and [Weil conjectures in Lean](https://github.com/AxiomMath/Weil) (both
-Apache-2.0). None of them is redistributed here.
+Apache-2.0). None of them is redistributed here, apart from the adapted code
+listed above.
 
 ## Original SGA
 
@@ -61,8 +96,8 @@ endorsement by the original authors or publishers.
 The English translation in `translation/` is a derivative work of the
 recompositions listed above, prepared for this project. Statement numbering
 follows the French. The translators' contribution is offered under the MIT
-License, except SGA 1, Exposé III (CC BY-SA 4.0, see above). See
-`translation/LICENSE`.
+License or the Apache License 2.0, at your option, except SGA 1, Exposé III
+(CC BY-SA 4.0, see above). See `translation/LICENSE`.
 
 No license in this repository grants any rights in the French original.
 If you are a rights holder and believe this use is not appropriate,
@@ -71,8 +106,9 @@ open a GitHub issue or contact the repository owner.
 ## Lean formalization
 
 The Lean source in `lean/SGA/` is this project's own work, apart from the
-Apache-2.0 file listed above, and builds on
-[mathlib4](https://github.com/leanprover-community/mathlib4). It covers
+Apache-2.0 files listed above, and builds on
+[mathlib4](https://github.com/leanprover-community/mathlib4) and on Axiom
+Math's Stacks and Weil libraries. It covers
 SGA 1 (every exposé, with the open items listed in `docs/formalization.md`)
 and parts of SGA 2, Exposés I–VII. Prerequisites that mathlib lacks are in
 `lean/SGA/Foundations/`, written in mathlib's style.

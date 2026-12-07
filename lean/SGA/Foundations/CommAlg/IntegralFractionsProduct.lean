@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
-Released under MIT license as described in the file LICENSE.
+Released under MIT or Apache 2.0 license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.CommAlg.GrauertRemmertCriterion

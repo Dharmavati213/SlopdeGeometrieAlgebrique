@@ -114,5 +114,5 @@ reviewer confirmed all the translator's source points, added the French
 slips, and noted that `\overline a` in X.2.2 comes from the SMF
 correction.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

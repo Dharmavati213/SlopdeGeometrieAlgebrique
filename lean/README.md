@@ -21,10 +21,12 @@ files of its directory, and its module docstring lists them and what they prove.
 exposé by exposé and with declaration names, is in
 [`../docs/formalization.md`](../docs/formalization.md).
 
-Lean files are MIT-licensed, like the rest of the repository, and start with the MIT copyright
-header; `lakefile.toml` sets mathlib's header linter to expect it. The exception is
-`SGA/SGA2/ExposeII/ProjectiveComplexLift.lean`, adapted from mathlib and kept under Apache-2.0
-(see [`../COPYRIGHT.md`](../COPYRIGHT.md)).
+Lean files are licensed under MIT or Apache-2.0, at your option, like the rest of the repository,
+and start with the copyright header that says so; `lakefile.toml` sets mathlib's header linter to
+expect it. The exceptions are `SGA/SGA2/ExposeII/ProjectiveComplexLift.lean`, adapted from
+mathlib, and the files adapted from Axiom Math's Stacks and Weil libraries, which are under
+Apache-2.0 only and link the upstream files after their header (list in
+[`../COPYRIGHT.md`](../COPYRIGHT.md)).
 
 ## SGA 1
 

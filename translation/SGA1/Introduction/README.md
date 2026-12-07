@@ -83,5 +83,5 @@ The second reviewer made two fixes: the Foreword keeps the plural of
 that page references were replaced by statement numbers. The reviewer
 also found the French slips listed above.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

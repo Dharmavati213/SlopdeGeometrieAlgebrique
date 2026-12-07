@@ -83,5 +83,5 @@ The second reviewer made one fix, in `en-2.tex` (“present section” →
 “present no.”), confirmed all the translator's source points, and added
 the query on the proof of IV.2.6.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

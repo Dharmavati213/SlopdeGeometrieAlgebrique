@@ -163,5 +163,5 @@ PDF build has no TeX warnings, unresolved references, or duplicate
 destinations. Representative pages and the diagrams were checked
 visually.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

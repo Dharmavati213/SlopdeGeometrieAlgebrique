@@ -95,6 +95,15 @@ Stacks tag of the result: much of what this repo marked open is there.
   instance search and `rw` do not identify them (`PreGaloisCategory (FEt X)` is not found for a
   functor typed over `FiniteEtaleOver X`). Give the Stacks object a name with the repo's type
   (`FEt.fiberStacks Ω s : FEt X ⥤ FintypeCat`) rather than fight the unifier.
+- **Copying Stacks or Weil code makes the file Apache-2.0** (license-1207, 2026-12-07). Import a
+  Stacks lemma rather than copy its proof. If you copy or adapt one (for example redoing a Stacks
+  proof with "étale" in place of "smooth"), the file gets the Apache-2.0 header,
+  `Authors: Axiom Math, SlopdeGeometrieAlgebrique contributors`, and a link to each upstream file
+  at the pinned commit in `--` comments after the header. Then add it to the list in
+  `COPYRIGHT.md`. Rule and template: `.github/CONTRIBUTING.md` and
+  `Foundations/Etale/EtaleLimitBaseChange.lean`. The repo itself is MIT OR Apache-2.0. The
+  `attribute [local instance] Stacks.SheafOfModules… Stacks.SheafInternalHom…` block that turns
+  on Stacks' instances is boilerplate, not adapted code.
 - **`lake env lean` ignores the lakefile's `leanOptions`** (`maxSynthPendingDepth = 3`, the mathlib
   linter set). Pass `-DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false
   -Dweak.linter.mathlibStandardSet=true` to see what `lake build` will see.

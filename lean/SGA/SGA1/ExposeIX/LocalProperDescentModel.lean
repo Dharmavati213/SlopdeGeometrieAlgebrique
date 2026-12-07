@@ -1,8 +1,11 @@
 /-
 Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: SlopdeGeometrieAlgebrique contributors
+Released under Apache 2.0 license as described in the file LICENSES/Apache-2.0.txt.
+Authors: Axiom Math, SlopdeGeometrieAlgebrique contributors
 -/
+-- Parts of this file are adapted from the Stacks Project in Lean by Axiom Math (Apache-2.0):
+-- https://github.com/AxiomMath/Stacks/blob/012108f61d7f92a6ffc35ec3f263b6da5d438125/StacksFrontier/AlgebraicGeometry/Descent/FrobeniusDescentStein.lean
+-- They were changed for this repository.
 import SGA.SGA1.ExposeIX.LocalProperDescentNoetherian
 import SGA.SGA1.ExposeIX.ProperDescentGeneralAct
 import SGA.Foundations.Limits.FibrePropertiesDescent

@@ -144,5 +144,5 @@ The reviewer confirmed the translator's source points and added the
 points on V.1.3, V.3.7, the proof of V.5.2 (compactness), and the
 paragraph after V.5.9.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

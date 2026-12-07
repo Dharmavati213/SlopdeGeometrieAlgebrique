@@ -121,5 +121,5 @@ The wrapper compiles with `make -C translation/SGA1/ExposeIII` to a
 
 The English translation is an unofficial derivative work. The translator's
 contribution was made under CC BY-SA 4.0 and, unlike the rest of the repository
-(MIT), stays under it; see [`LICENSE`](LICENSE) and
+(MIT or Apache-2.0), stays under it; see [`LICENSE`](LICENSE) and
 [`../../../COPYRIGHT.md`](../../../COPYRIGHT.md).

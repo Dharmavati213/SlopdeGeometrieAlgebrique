@@ -53,7 +53,7 @@ translation/     English TeX and PDFs: SGA1/, SGA2/, SGA3/
 lean/            Lean 4 library (Lake + mathlib)
 docs/            status checklist and formalization notes
 notes/           agents' working notes: who is on what, what was hard
-LICENSES/        full texts of licenses other than MIT
+LICENSES/        full texts of the MIT and Apache-2.0 licenses
 ```
 
 | Work | State |
@@ -120,15 +120,36 @@ There is no CI: the full Lean build is too large for GitHub's hosted runners.
 Run `make lean`, and `make tex` if you changed TeX, before opening a pull
 request.
 
+## Credits
+
+The Lean formalization is built on two libraries by [Axiom Math](https://axiommath.ai/):
+
+- [**The Stacks Project in Lean**](https://github.com/AxiomMath/Stacks)
+  ([website](https://stacks.axiommath.ai/)), a Lean 4 formalization of
+  [the Stacks Project](https://stacks.math.columbia.edu/). Much of the SGA 1, 2, 3
+  and 4 formalization rests on its results, cited by Stacks tag (for example
+  0A48 for IX.1.10 = X.2.1 and 088F for Grothendieck's existence theorem).
+  Some of our files also adapt proofs from it.
+- [**The Weil conjectures in Lean**](https://github.com/AxiomMath/Weil), built on
+  the Stacks library. We use its sheaf cohomology of topological spaces (homotopy
+  invariance, acyclic covers) and its complex-analytic spaces (SGA 4 XI).
+
+Both are Apache-2.0 and pinned in [`lean/lakefile.toml`](lean/lakefile.toml).
+The files that adapt their code keep the Apache-2.0 license, name Axiom Math
+among their authors and link the upstream files. [`COPYRIGHT.md`](COPYRIGHT.md)
+lists them. Thanks to the Axiom Math team for making both libraries open source.
+
 ## License
 
-[MIT](LICENSE): the Lean code, the English translation, the docs, and the repo tooling.
-Two exceptions keep the license they came with:
+Either [MIT](LICENSES/MIT.txt) or [Apache-2.0](LICENSES/Apache-2.0.txt), at your
+option ([`LICENSE`](LICENSE)): the Lean code, the English translation, the docs,
+and the repo tooling. Some parts keep the license they came with:
 
 - SGA 1, Exposé III, English (`translation/SGA1/ExposeIII/`):
   [CC BY-SA 4.0](translation/SGA1/ExposeIII/LICENSE).
-- `lean/SGA/SGA2/ExposeII/ProjectiveComplexLift.lean`: adapted from mathlib,
-  [Apache-2.0](LICENSES/Apache-2.0.txt).
+- `lean/SGA/SGA2/ExposeII/ProjectiveComplexLift.lean`, adapted from mathlib, and
+  the Lean files adapted from Axiom Math's Stacks and Weil libraries:
+  [Apache-2.0](LICENSES/Apache-2.0.txt) only.
 
 Details: [`COPYRIGHT.md`](COPYRIGHT.md). This is not an official edition of SGA.
 The French original is not in this repository, and no license here covers it.

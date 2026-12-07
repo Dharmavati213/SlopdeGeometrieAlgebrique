@@ -110,5 +110,5 @@ Fixes by the second reviewer:
 The reviewer confirmed all the translator's source points and added the
 query on `G`/`𝒢` in XI.5.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

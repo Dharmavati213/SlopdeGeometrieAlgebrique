@@ -2,7 +2,7 @@
 
 Unofficial English TeX of SGA 1, SGA 2 and SGA 3, with Grothendieck's numbering.
 Conventions: [`CONVENTIONS.md`](CONVENTIONS.md).
-License: [`LICENSE`](LICENSE) (MIT; SGA 1 Exposé III is CC BY-SA 4.0).
+License: [`LICENSE`](LICENSE) (MIT or Apache-2.0; SGA 1 Exposé III is CC BY-SA 4.0).
 The French sources are not in the repository and must not be added; see
 [`../COPYRIGHT.md`](../COPYRIGHT.md).
 

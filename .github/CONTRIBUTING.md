@@ -35,7 +35,7 @@ formalized.
    number in the docstring. For SGA 1, follow
    [`lean/SGA/SGA1/CONVENTIONS.md`](../lean/SGA/SGA1/CONVENTIONS.md).
    New files start with the copyright header of the existing ones
-   (`Released under MIT license as described in the file LICENSE.`).
+   (`Released under MIT or Apache 2.0 license as described in the file LICENSE.`).
 5. No `sorry`, `admit` or new axioms. A statement that cannot be proved yet is
    recorded as a `Prop`-valued `…Statement` definition. Before opening a pull
    request, run `lake env lean CheckSGA1Axioms.lean` (or `CheckSGA2Axioms.lean`,
@@ -48,6 +48,14 @@ Mathlib already covers much of the language SGA uses (fibered categories,
 descent, étale and smooth morphisms, …). Import it rather than copying it. If
 you adapt mathlib code, keep its Apache-2.0 header and authors.
 
+The same holds for Axiom Math's Stacks and Weil libraries: import them rather
+than copying them. If you adapt their code, the file is Apache-2.0 only. Give it
+the header `Released under Apache 2.0 license as described in the file
+LICENSES/Apache-2.0.txt.`, add `Axiom Math` to its authors, and link the upstream
+files, at the pinned commit, in comments after the header (see
+`lean/SGA/Foundations/Etale/EtaleLimitBaseChange.lean`). Then add the file to
+the list in [`COPYRIGHT.md`](../COPYRIGHT.md).
+
 ## Pull requests
 
 Use the pull request template. One exposé, or one group of related lemmas, per
@@ -56,8 +64,10 @@ TeX) before opening it.
 
 ## License
 
-By contributing you agree that your contribution is licensed under the
-[MIT License](../LICENSE), like the rest of the repository.
+Unless you say otherwise, a contribution you submit for inclusion is licensed
+under either the [MIT License](../LICENSES/MIT.txt) or the
+[Apache License 2.0](../LICENSES/Apache-2.0.txt), at the user's option, like the
+rest of the repository (see [`LICENSE`](../LICENSE)), with no further terms.
 
 ## Code of conduct
 

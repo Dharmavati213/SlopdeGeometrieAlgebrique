@@ -98,5 +98,5 @@ Fixes by the second reviewer:
 The reviewer confirmed the translator's source points and added the
 spelling slip listed last.
 
-License: [`../../LICENSE`](../../LICENSE) (MIT for the translator's
-contribution).
+License: [`../../LICENSE`](../../LICENSE) (MIT or Apache-2.0 for the
+translator's contribution).

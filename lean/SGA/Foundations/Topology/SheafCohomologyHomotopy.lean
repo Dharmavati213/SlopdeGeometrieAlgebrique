@@ -1,8 +1,11 @@
 /-
 Copyright (c) 2026 SlopdeGeometrieAlgebrique contributors. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: SlopdeGeometrieAlgebrique contributors
+Released under Apache 2.0 license as described in the file LICENSES/Apache-2.0.txt.
+Authors: Axiom Math, SlopdeGeometrieAlgebrique contributors
 -/
+-- Parts of this file are adapted from the Weil conjectures in Lean by Axiom Math (Apache-2.0):
+-- https://github.com/AxiomMath/Weil/blob/27cdb2049be62ee2911429b47f54774078450e32/Weil/Topology/Sheaves/Cohomology/HomotopyInvariance.lean
+-- They were changed for this repository.
 import Weil.AlgebraicGeometry.ComplexPoints.AnalyticSpace
 import SGA.Foundations.Topology.SheafCohomologyFibration
 
