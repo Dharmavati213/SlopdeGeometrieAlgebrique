@@ -14,8 +14,9 @@ import SGA.SGA4.ExposeIII.InducedTopologies
   so `u^s` keeps finite limits.
 * `isUSite_and_isCocontinuous_iff`: III 3.4 with the condition on sizes.
 * `sieveEquiv`: III 5.1. The sieves of an object `Z` of `C/X` are the sieves of its source in `C`. `X` is any presheaf.
-* `slice_isContinuous`, `slice_isCocontinuous`, `sliceTopology_eq_inducedTopology`, `mem_inducedTopology_slice_iff`, `isUSite_slice`:
-  III 5.2 (1), (2), (4) for any site, large or not.
+* `slice_isContinuous`, `slice_isCocontinuous`, `sliceTopology_eq_inducedTopology`,
+  `mem_inducedTopology_slice_iff`, `mem_sliceTopology_map_iff`, `isUSite_slice`:
+  III 5.2 (1)–(4) for any site, large or not.
 -/
 
 universe w w' v v₁ v₂ u u₁ u₂
@@ -206,6 +207,17 @@ theorem sliceTopology_eq_inducedTopology : sliceTopology J X = (sliceForget X).i
 theorem mem_inducedTopology_slice_iff (Z : CostructuredArrow (yoneda (C := C)) X) (S : Sieve Z) :
     S ∈ (sliceForget X).inducedTopology J Z ↔ S.functorPushforward (sliceForget X) ∈ J Z.left := by
   rw [← sliceTopology_eq_inducedTopology, mem_sliceTopology_iff]
+
+/-- III.5.2 (3), for every site: let `m : Y → X` be a map of presheaves. The topology of `C/Y` is
+also induced by `j_m : C/Y → C/X`: a sieve of `C/Y` covers iff its image in `C/X` does. -/
+theorem mem_sliceTopology_map_iff {Y : Cᵒᵖ ⥤ Type v} (m : Y ⟶ X)
+    (Z : CostructuredArrow (yoneda (C := C)) Y) (S : Sieve Z) :
+    S ∈ sliceTopology J Y Z ↔
+      S.functorPushforward (CostructuredArrow.map m) ∈
+        sliceTopology J X ((CostructuredArrow.map m).obj Z) := by
+  rw [mem_sliceTopology_iff, mem_sliceTopology_iff]
+  exact Iff.of_eq (congrArg (· ∈ J Z.left) (Sieve.functorPushforward_comp
+    (CostructuredArrow.map m) (sliceForget X) S))
 
 variable {J} in
 /-- III.5.2 (4): if `C` is a `𝒰`-site, then `C/X` is one, for every presheaf `X`. -/

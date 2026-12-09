@@ -11,7 +11,7 @@ import SGA.SGA3.ExposeXI.SubgroupConjugation
 Let `G` be a group scheme over `S`, and `M` the functor of the subgroups of multiplicative type of `G`.
 
 * `torsionPart n K`: the subgroup `ₙK` of a subgroup `K` of multiplicative type: the points `x` of `K` with `x ^ n = 1`.
-* `isFormallySmoothHom_torsionMap`: 2.2 bis. If `G` is smooth and affine, the morphism `φₙ : M ⟶ M` with value `ₙK` at `K` is formally smooth.
+* `isFormallySmoothHom_torsionMap`: 2.2 bis. If `G` is smooth, the morphism `φₙ : M ⟶ M` with value `ₙK` at `K` is formally smooth.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -118,9 +118,9 @@ noncomputable def torsionMap (n : ℕ) ⦃T : Over S⦄ (K : (multSubgroupFuncto
 
 lemma isNatural_torsionMap (n : ℕ) : IsNatural (torsionMap (G := G) n) := fun _ _ _ _ ↦ rfl
 
-/-- XI 2.2 bis, first assertion: if `G` is smooth and affine over `S`, the morphism `φₙ : M ⟶ M` with value `ₙK` at `K` is formally smooth. (SGA does not
-assume that `G` is affine. The subgroups here are of finite type, as for every `G` which is locally of finite type.) -/
-theorem isFormallySmoothHom_torsionMap [IsAffineHom G.X.hom] [Smooth G.X.hom] (n : ℕ) : IsFormallySmoothHom (torsionMap (G := G) n) := by
+/-- XI 2.2 bis, first assertion: if `G` is smooth over `S`, the morphism `φₙ : M ⟶ M` with value `ₙK` at `K` is formally smooth. (The subgroups here
+are of finite type, as for every `G` which is locally of finite type.) -/
+theorem isFormallySmoothHom_torsionMap [Smooth G.X.hom] (n : ℕ) : IsFormallySmoothHom (torsionMap (G := G) n) := by
   intro A _ J hJ t K₀ L hKL
   have hKL' : torsionPart n K₀.1 K₀.2 = L.1.res (nilIncl t J) := congrArg Subtype.val hKL
   obtain ⟨K', hK'⟩ := isFormallySmooth_multSubgroupFunctor (G := G) J hJ t K₀
@@ -156,9 +156,8 @@ noncomputable def torsionSubgroupMap (n p : ℕ) ⦃T : Over S⦄ (K : (torsionS
     (torsionSubgroupFunctor G n).obj (op T) :=
   ⟨torsionPart n K.1 K.2.1, K.2.1.torsionPart n, torsionPart_torsionPart K.2.1 _ dvd_rfl⟩
 
-/-- XI 2.2 bis, second assertion: if `G` is smooth and affine over `S`, the morphism `M_{np} ⟶ Mₙ` induced by `φₙ` is formally smooth. (SGA does not
-assume that `G` is affine.) -/
-theorem isFormallySmoothHom_torsionSubgroupMap [IsAffineHom G.X.hom] [Smooth G.X.hom] (n p : ℕ) :
+/-- XI 2.2 bis, second assertion: if `G` is smooth over `S`, the morphism `M_{np} ⟶ Mₙ` induced by `φₙ` is formally smooth. -/
+theorem isFormallySmoothHom_torsionSubgroupMap [Smooth G.X.hom] (n p : ℕ) :
     IsFormallySmoothHom (torsionSubgroupMap (G := G) n p) := by
   intro A _ J hJ t ⟨K₀, hK₀, hKp⟩ ⟨L, hL, hLn⟩ hKL
   have hKL' : torsionPart n K₀ hK₀ = L.res (nilIncl t J) := congrArg Subtype.val hKL

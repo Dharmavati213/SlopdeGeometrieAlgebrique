@@ -11,6 +11,9 @@ import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorHomAdjunction
 import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposPullback
 import StacksFrontier.CategoryTheory.Sites.Modules.ExtensionByZeroUnitIso
 import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PullbackTensor
+import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedPointStalkTensor
+import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposInverseImageExact
+import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.InternalHom
 
 /-!
 # SGA 4 IV 11–13: modules in a ringed topos
@@ -42,6 +45,11 @@ alias restrictionPushforwardAdjunction :=
 alias internalHom_preservesLimits :=
   Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor_preservesLimits
 
+/-- IV.12.4, first half: for a presheaf of commutative rings `A'`, a presheaf of `A'`-modules `M`
+and a sheaf of `A'`-modules `N`, the presheaf `X ↦ Hom_{A'|X}(M|X, N|X)` is a sheaf (Stacks 03EM).
+SGA allows noncommutative rings; the comparison with `ℋom_A(aM, N)` is not recorded. -/
+alias internalHom_isSheaf := _root_.internalHom_isSheaf
+
 /-- IV.12.3 b): restriction commutes with the sheaf of morphisms:
 `j_U^* ℋom_A(M, N) = ℋom_{A|U}(j_U^* M, j_U^* N)`, functorially in `N`. Commutative rings; `U` an
 object of the site. -/
@@ -60,6 +68,12 @@ alias pullbackPushforwardAdjunction := AlgebraicGeometry.RingedToposHom.pullback
 rings. -/
 alias pullbackTensorIso := Stacks.SheafOfModules.pullbackTensorIso
 
+/-- IV.13.5: the fibre functor at a point `x` of a ringed topos takes the tensor product of
+`A`-modules to the tensor product of `A_x`-modules, `(M ⊗_A N)_x ≅ M_x ⊗_{A_x} N_x`, naturally in
+`M` and `N`. Commutative rings; the point is given as a morphism of ringed topoi from a ringed point
+(Stacks 18.37), and the proof is 13.4.4 for that morphism, as in SGA. -/
+alias stalkTensorIso := Stacks.Sheaves.RingedPoint.RingedPointSituation.stalkTensorIso
+
 /-- IV.13.6: `u^*` on modules commutes with colimits. Commutative rings. -/
 alias pullbackModules_preservesColimits :=
   AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize
@@ -67,6 +81,18 @@ alias pullbackModules_preservesColimits :=
 /-- IV.13.6: `u^*` on modules is right exact. Commutative rings. -/
 alias pullbackModules_preservesFiniteColimits :=
   AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits
+
+/-- IV.13.7, the case where `u^{-1}A' → A` is an isomorphism: for a morphism of topoi `u` and a
+sheaf of rings `A'`, the inverse image of `A'`-modules to `u^{-1}A'`-modules is left exact
+(Stacks 04JC for modules). With `inverseImageModules_preservesFiniteColimits_of_iso` it is exact.
+The flat case of 13.7 (through V 1.8) is not recorded here. -/
+alias inverseImageModules_preservesFiniteLimits_of_iso :=
+  Stacks.Sheaves.RingedToposModules.inverseImageModules_preservesFiniteLimits
+
+/-- IV.13.7, the case where `u^{-1}A' → A` is an isomorphism: the inverse image of modules is right
+exact. -/
+alias inverseImageModules_preservesFiniteColimits_of_iso :=
+  Stacks.Sheaves.RingedToposModules.inverseImageModules_preservesFiniteColimits
 
 section InternalHom
 

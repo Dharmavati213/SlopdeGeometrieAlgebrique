@@ -359,19 +359,31 @@ theorem isOpen_setOf_unramified : IsOpen {s : S | Unramified (fibreMap u s).left
   rw [h]
   exact (isOpen_setOf_unramifiedAt u.left).preimage (η[G] : 𝟙_ (Over S) ⟶ G).left.continuous
 
+/-- IX 6.3, for a homomorphism (a case of VI_B 2.5 (ii)): if `u` is quasi-finite at the unit point
+over `s`, it is quasi-finite at all the points over some open neighbourhood of `s`. -/
+theorem exists_open_quasiFiniteAt (s : S)
+    (h : quasiFiniteAt u.left ((η[G] : 𝟙_ (Over S) ⟶ G).left s)) :
+    ∃ U : S.Opens, s ∈ U ∧ ∀ x : G.left, G.hom x ∈ U → quasiFiniteAt u.left x := by
+  refine ⟨⟨_, isOpen_setOf_locallyQuasiFinite u⟩, ?_, fun x hx ↦ (quasiFiniteAt_iff u x).2 hx⟩
+  have := (quasiFiniteAt_iff u _).1 h
+  rwa [hom_one'] at this
+
 variable {N : Over S} {i : N ⟶ G}
 
-/-- VI_B 2.8 a), (i) ⇔ (ii) ⇔ (iii): let `u` be locally of finite type, with kernel `N`. Then `u` is
-locally quasi-finite iff its fibres are, iff its kernel is. (SGA also assumes that the fibres of `G` are
-locally of finite type.) -/
+/-- VI_B 2.8 a), (i) ⇔ (ii) ⇔ (iii) ⇔ (iv): let `u` be locally of finite type, with kernel `N`.
+Then `u` is locally quasi-finite iff its fibres are, iff its kernel is, iff the fibres of its
+kernel are discrete. (SGA also assumes that the fibres of `G` are locally of finite type.) -/
 theorem locallyQuasiFinite_tfae (hN : IsPullback i (toUnit N) u η[H]) :
     [LocallyQuasiFinite u.left, ∀ s, LocallyQuasiFinite (fibreMap u s).left,
-      LocallyQuasiFinite N.hom].TFAE := by
+      LocallyQuasiFinite N.hom, ∀ s, _root_.IsDiscrete (N.hom ⁻¹' {s})].TFAE := by
   tfae_have 1 ↔ 3 := GroupScheme.locallyQuasiFinite_iff_kernel hN
   tfae_have 1 → 2 := fun _ s ↦
     MorphismProperty.of_isPullback (P := @LocallyQuasiFinite) (isPullback_fibreMap u s) ‹_›
   tfae_have 2 → 1 := fun h ↦ locallyQuasiFinite_of_forall _ fun x ↦
     (quasiFiniteAt_iff u x).mpr (h _)
+  tfae_have 3 ↔ 4 := by
+    have : LocallyOfFiniteType N.hom := GroupScheme.kernel_of_prop @LocallyOfFiniteType hN ‹_›
+    exact locallyQuasiFinite_iff_isDiscrete_preimage_singleton
   tfae_finish
 
 end QuasiFinite
@@ -450,6 +462,35 @@ theorem unramified_kernel_iff_isOpenImmersion [GrpObj N] [IsMonHom i]
     Unramified N.hom ↔ IsOpenImmersion (η[N] : 𝟙_ (Over S) ⟶ N).left := by
   have h : LocallyOfFiniteType N.hom := kernel_of_prop @LocallyOfFiniteType hN ‹_›
   exact (unramified_tfae N).out 4 2
+
+/-- IX 6.3, for a homomorphism, the unramified case: if `u` is unramified at the unit point over
+`s`, it is unramified at all the points over some open neighbourhood of `s`. -/
+theorem exists_open_unramifiedAt (s : S)
+    (h : UnramifiedAt u.left ((η[G] : 𝟙_ (Over S) ⟶ G).left s)) :
+    ∃ U : S.Opens, s ∈ U ∧ ∀ x : G.left, G.hom x ∈ U → UnramifiedAt u.left x := by
+  refine ⟨⟨_, isOpen_setOf_unramified u⟩, ?_, fun x hx ↦ (unramifiedAt_iff u x).2 hx⟩
+  have := (unramifiedAt_iff u _).1 h
+  rwa [hom_one'] at this
+
+variable (G) in
+/-- **IX 6.3**: let `K` be a group scheme locally of finite type over `S` (SGA: of finite
+presentation) whose fibre over `s` is quasi-finite (resp. unramified) at the unit. Then `K` is
+locally quasi-finite (resp. unramified) at every point over an open neighbourhood of `s`. -/
+theorem exists_open_quasiFiniteAt_and_unramifiedAt_of_unit [LocallyOfFiniteType G.hom] (s : S) :
+    (quasiFiniteAt G.hom ((η[G] : 𝟙_ (Over S) ⟶ G).left s) →
+      ∃ U : S.Opens, s ∈ U ∧ ∀ x : G.left, G.hom x ∈ U → quasiFiniteAt G.hom x) ∧
+    (UnramifiedAt G.hom ((η[G] : 𝟙_ (Over S) ⟶ G).left s) →
+      ∃ U : S.Opens, s ∈ U ∧ ∀ x : G.left, G.hom x ∈ U → UnramifiedAt G.hom x) := by
+  have := isMonHom_toUnit' G
+  have e : (toUnit G).left = G.hom := toUnit_left_eq G
+  have : LocallyOfFiniteType (toUnit G).left := e ▸ ‹_›
+  constructor
+  · intro h
+    rw [← e] at h ⊢
+    exact exists_open_quasiFiniteAt (toUnit G) s h
+  · intro h
+    rw [← e] at h ⊢
+    exact exists_open_unramifiedAt (toUnit G) s h
 
 end Unramified
 

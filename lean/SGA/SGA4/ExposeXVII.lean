@@ -4,6 +4,7 @@ Released under MIT or Apache 2.0 license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA4.ExposeXVII.CompactSupport
+import SGA.SGA4.ExposeXVII.OpenClosedLongExact
 import SGA.SGA4.ExposeXVII.Constructibility
 import SGA.SGA4.ExposeXVII.ProperBaseChangeComplexes
 import SGA.SGA4.ExposeXVII.ProperExtensionByZero

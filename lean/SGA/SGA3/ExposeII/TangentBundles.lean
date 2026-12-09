@@ -18,8 +18,10 @@ S`. The definitions make sense on any category with a ring functor and square-ze
 A free module of finite type over `O_T` is given by its sections `M`, a free module of finite type
 over `Γ(T, 𝒪_T)`.
 
-Missing: §1; the description of `T_{X/S}` by differentials (2.2.2, 3.3, 3.3.1, 3.6.1, 3.7.1); the
-tangent bundles of functors of homomorphisms (3.11–3.14).
+The description of `T_{X/S}` by differentials is done for affine `X` over an affine base: 2.2.2 in
+`TangentBundleAffine`, 3.3 and 3.6.1 in `AffineTangentVectors`, 3.3.1 in `SectionTangentVectors`,
+3.7.1 in `EtaleTangentVectors`. Missing: §1; these for `X` not affine; the tangent bundles of
+functors of homomorphisms (3.11–3.14).
 -/
 
 universe u s w v

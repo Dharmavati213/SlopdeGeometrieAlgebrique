@@ -29,10 +29,14 @@ import SGA.SGA4.ExposeV.InjectivesAndAdjoints
 import SGA.SGA4.ExposeV.CompositeSpectralSequence
 import SGA.SGA4.ExposeV.EnlargingUniverse
 import SGA.SGA4.ExposeV.FilteredColimitsAxiom
+import SGA.SGA4.ExposeV.PseudoFilteredColimits
 import SGA.SGA4.ExposeV.FunctorialComposite
 import SGA.SGA4.ExposeV.ModulesUniverse
 import SGA.SGA4.ExposeV.SheavesOfRings
 import SGA.SGA4.ExposeV.SkeletonCoskeleton
+import SGA.SGA4.ExposeV.CofilteredDirected
+import SGA.SGA4.ExposeV.SubobjectsRepresentable
+import SGA.SGA4.ExposeV.CechResolution
 
 /-!
 # SGA 4, Exposé V: cohomology in topoi

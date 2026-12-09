@@ -37,6 +37,21 @@ import SGA.SGA4.ExposeIV.MorphismsToSlices
 import SGA.SGA4.ExposeIV.ConservativePointsOfSlices
 import SGA.SGA4.ExposeIV.ConnectedTopoi
 import SGA.SGA4.ExposeIV.LocalizationSquare
+import SGA.SGA4.ExposeIV.LocalizationSquareEquivalence
+import SGA.SGA4.ExposeIV.TwoCategoryOfTopoi
+import SGA.SGA4.ExposeIV.PresheafMorphisms
+import SGA.SGA4.ExposeIV.PunctualPoints
+import SGA.SGA4.ExposeIV.PresheafToposPoints
+import SGA.SGA4.ExposeIV.CocontinuousCounterexample
+import SGA.SGA4.ExposeIV.PresheafToposPointsCriterion
+import SGA.SGA4.ExposeIV.ClassifyingToposPoints
+import SGA.SGA4.ExposeIV.SiteMorphismCriterion
+import SGA.SGA4.ExposeIV.FibreFunctorColimits
+import SGA.SGA4.ExposeIV.OpenEmbeddings
+import SGA.SGA4.ExposeIV.OpenSubtoposPoints
+import SGA.SGA4.ExposeIV.ClassifyingSlice
+import SGA.SGA4.ExposeIV.EtaleSlices
+import SGA.SGA4.ExposeIV.ClassifyingMorphisms
 
 /-!
 # SGA 4, Exposé IV: topoi

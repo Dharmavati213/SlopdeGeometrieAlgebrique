@@ -15,8 +15,14 @@ import StacksFrontier.AlgebraicGeometry.Descent.Germs.MorphismDescent
 * `exists_closed_factors_iff`: VIII.6.4. For `f : Z ⟶ S` essentially projective and a closed
   subscheme `Y` of `Z`, there is a closed subscheme `T` of `S` such that `S' ⟶ S` factors through
   `T` iff `Z ×_S S' ⟶ Z` factors through `Y`.
+* `exists_closed_factors_iff_of_isEssentiallyQuasiFree`: the same for essentially quasi-free `f`
+  (`IsEssentiallyQuasiFree`, VIII.6.8).
 
-Missing: 6.2 a), the converse in 6.2 c), and 6.8 for quasi-free modules.
+6.2 a) is in `QuasiFree` (direct half) and `ArtinianEssentiallyFree` (converse).
+
+The converse in 6.2 c), for "projective", is in `EssentiallyProjectiveDescent`.
+
+6.8 for quasi-free modules is `exists_closed_factors_iff_of_isEssentiallyQuasiFree`.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -48,6 +54,19 @@ def IsEssentiallyProjective {Z : Scheme.{u}} (f : Z ⟶ S) : Prop :=
   ∀ s : S, ∃ V : S.Opens, s ∈ V ∧ IsAffineOpen V ∧ ∃ (A : CommRingCat.{u})
     (p : Spec A ⟶ (V : Scheme.{u})), Flat p ∧ Surjective p ∧
       IsCoveredByProjective (pullback.snd f (p ≫ V.ι))
+
+/-- VIII.6.8: the condition of VIII.6.1 with "quasi-free" in place of "free". -/
+def IsEssentiallyQuasiFree {Z : Scheme.{u}} (f : Z ⟶ S) : Prop :=
+  ∀ s : S, ∃ V : S.Opens, s ∈ V ∧ IsAffineOpen V ∧ ∃ (A : CommRingCat.{u})
+    (p : Spec A ⟶ (V : Scheme.{u})), Flat p ∧ Surjective p ∧
+      IsCoveredByQuasiFree (pullback.snd f (p ≫ V.ι))
+
+/-- An essentially projective morphism is essentially quasi-free. -/
+lemma IsEssentiallyProjective.isEssentiallyQuasiFree {Z : Scheme.{u}} {f : Z ⟶ S}
+    (h : IsEssentiallyProjective f) : IsEssentiallyQuasiFree f := by
+  intro s
+  obtain ⟨V, hs, hV, A, p, h₁, h₂, h₃⟩ := h s
+  exact ⟨V, hs, hV, A, p, h₁, h₂, h₃.isCoveredByQuasiFree⟩
 
 lemma IsCoveredByFree.isCoveredByProjective {A : CommRingCat.{u}} {Z : Scheme.{u}}
     {f : Z ⟶ Spec A} (h : IsCoveredByFree f) : IsCoveredByProjective f := by
@@ -148,12 +167,13 @@ lemma exists_lift_iff_baseChange {S' T : Scheme.{u}} (g : S' ⟶ S) (b : T ⟶ S
 `sectionsFunctor`. -/
 lemma exists_localRepresentation {V : S.Opens} (hV : IsAffineOpen V) {A : CommRingCat.{u}}
     (p : Spec A ⟶ (V : Scheme.{u})) (h₁ : Flat p) (h₂ : Surjective p)
-    (h₃ : IsCoveredByProjective (pullback.snd f (p ≫ V.ι))) :
+    (h₃ : IsCoveredByQuasiFree (pullback.snd f (p ≫ V.ι))) :
     ∃ L : LocalRepresentation (sectionsFunctor
       (Over.homMk i : Over.mk (i ≫ f) ⟶ Over.mk f)).toFunctor V, IsClosedImmersion L.proj.left := by
   let iO : Over.mk (i ≫ f) ⟶ Over.mk f := Over.homMk i
   have hiO : Mono iO := (Over.forget S).mono_of_mono_map (inferInstanceAs (Mono i))
-  obtain ⟨K, hK⟩ := exists_ideal_factors_iff h₃ (pullback.snd i (pullback.fst f (p ≫ V.ι)))
+  obtain ⟨K, hK⟩ := exists_ideal_factors_iff_of_isCoveredByQuasiFree h₃
+    (pullback.snd i (pullback.fst f (p ≫ V.ι)))
   let k : Spec (.of (A ⧸ K)) ⟶ Spec A := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))
   have hk : IsClosedImmersion k :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
@@ -185,12 +205,12 @@ lemma exists_localRepresentation {V : S.Opens} (hV : IsAffineOpen V) {A : CommRi
     have := subsingleton_sectionsFunctor iO (op T)
     exact Subsingleton.elim _ _
 
-/-- VIII.6.4 (and VIII.6.8 for "projective"): let `f : Z ⟶ S` be essentially projective and `i : Y ⟶
-Z` a closed immersion. There is a closed subscheme `T` of `S` such that a morphism `g : S' ⟶ S`
-factors through `T` iff the projection `Z ×_S S' ⟶ Z` factors through `Y`, that is to say, iff
-`Y ×_S S' ⟶ Z ×_S S'` is an isomorphism. SGA's statement is that the functor `∏_{Z/S} Y/Z`, with
-one point over such `S'` and none over the others, is represented by `T`. -/
-theorem exists_closed_factors_iff (hf : IsEssentiallyProjective f) :
+/-- VIII.6.4 for quasi-free modules (VIII.6.8): let `f : Z ⟶ S` be essentially quasi-free and
+`i : Y ⟶ Z` a closed immersion. There is a closed subscheme `T` of `S` such that a morphism
+`g : S' ⟶ S` factors through `T` iff the projection `Z ×_S S' ⟶ Z` factors through `Y`, that is to
+say, iff `Y ×_S S' ⟶ Z ×_S S'` is an isomorphism. SGA's statement is that the functor
+`∏_{Z/S} Y/Z`, with one point over such `S'` and none over the others, is represented by `T`. -/
+theorem exists_closed_factors_iff_of_isEssentiallyQuasiFree (hf : IsEssentiallyQuasiFree f) :
     ∃ (T : Scheme.{u}) (t : T ⟶ S), IsClosedImmersion t ∧ ∀ ⦃S' : Scheme.{u}⦄ (g : S' ⟶ S),
       (∃ l : pullback f g ⟶ Y, l ≫ i = pullback.fst f g) ↔ ∃ l : S' ⟶ T, l ≫ t = g := by
   let iO : Over.mk (i ≫ f) ⟶ Over.mk f := Over.homMk i
@@ -210,6 +230,14 @@ theorem exists_closed_factors_iff (hf : IsEssentiallyProjective f) :
     exact ⟨(r.homEquiv.symm s).left, Over.w (r.homEquiv.symm s)⟩
   · rintro ⟨l, hl⟩
     exact ⟨r.homEquiv (Over.homMk l hl : Over.mk g ⟶ X)⟩
+
+/-- VIII.6.4 (and VIII.6.8 for "projective"): let `f : Z ⟶ S` be essentially projective and `i : Y ⟶
+Z` a closed immersion. There is a closed subscheme `T` of `S` such that a morphism `g : S' ⟶ S`
+factors through `T` iff the projection `Z ×_S S' ⟶ Z` factors through `Y`. -/
+theorem exists_closed_factors_iff (hf : IsEssentiallyProjective f) :
+    ∃ (T : Scheme.{u}) (t : T ⟶ S), IsClosedImmersion t ∧ ∀ ⦃S' : Scheme.{u}⦄ (g : S' ⟶ S),
+      (∃ l : pullback f g ⟶ Y, l ≫ i = pullback.fst f g) ↔ ∃ l : S' ⟶ T, l ≫ t = g :=
+  exists_closed_factors_iff_of_isEssentiallyQuasiFree i hf.isEssentiallyQuasiFree
 
 end Main
 

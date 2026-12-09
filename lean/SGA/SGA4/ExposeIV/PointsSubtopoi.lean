@@ -34,11 +34,12 @@ import StacksFrontier.CategoryTheory.Sites.Subtopos.ClosedImmersion
 Choice among the duplicate notions of the libraries: points of topoi are Stacks' `PointOfTopos`
 (not `ToposPoint`), points of sites are mathlib's `GrothendieckTopology.Point`.
 
-Missing: IV 6.8.7 (the equivalence of the *categories* of points and of fibre functors), IV
-7.1.6–7.1.7 (points of `Top(X)` are the points of the soberification of `X`), IV 7.2 and 7.4
-(points of `B_G`, topoi without points), the lattice of subtopoi (IV 9.1.3–9.1.5), the
-universal property of the closed subtopos (IV 9.3.3, 9.4.2–9.4.6), the gluing theorem IV 9.5 and
-the points of a glued topos (IV 9.7).
+The lattice of subtopoi (IV 9.1.3–9.1.5) is in `SubtopoiLattice`, closed subtopoi (IV 9.3.3,
+9.4.1–9.4.6) in `ClosedSubtopoi`, gluing (IV 9.5) in `Gluing`, `GluingSheaf`, points of glued and
+open subtopoi in part in `OpenSubtoposPoints`. Missing: IV 6.8.7 (the equivalence of the
+*categories* of points and of fibre functors), IV 7.1.6–7.1.7 (points of `Top(X)` are the points
+of the soberification of `X`), IV 7.2 and 7.4 (points of `B_G`, topoi without points); what else
+is open is in `notes/topics/sga4-open-items.md`.
 -/
 
 universe w v u

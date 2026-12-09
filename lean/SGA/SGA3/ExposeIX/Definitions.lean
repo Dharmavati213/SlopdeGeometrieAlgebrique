@@ -18,7 +18,8 @@ Let `G` be a group scheme over `S`.
 * 1.3: `IsTorus`.
 * 1.4: `HasType G s M` ("`G` is of type `M` at `s`"). The type at `s` exists for groups of multiplicative type
   (`exists_hasType`) and is unique (`HasType.unique`).
-* 1.4.1: the type is locally constant (`isClopen_hasType`), hence constant if `S` is connected.
+* 1.4.1: the type is locally constant (`isClopen_hasType`), so `S` is a sum of pieces of constant
+  type (`exists_sum_isOfType`), and the type is constant if `S` is connected.
 * 1.5 a), c): base change.
 
 1.5 b) (descent) is in `SGA.SGA3.ExposeIX.Descent`.
@@ -426,6 +427,46 @@ theorem IsTorus.baseChange (h : IsTorus G) {T : Scheme.{u}} (f : T ⟶ S) :
     inferInstance, ?_⟩
   refine (hG.of_comp (pullback.fst g (f ∣_ U)) rfl).baseChange_of_eq ?_
   rw [Category.assoc, pullback.condition_assoc, morphismRestrict_ι]
+
+/-- **IX.1.4.1 a)**: `S` is a sum of open and closed subschemes `S_i` such that `G_{S_i}` is of
+type `M_i`, the `M_i` pairwise non-isomorphic. -/
+theorem IsMultiplicativeType.exists_sum_isOfType (h : IsMultiplicativeType G) :
+    ∃ (I : Type u) (M : I → Type u) (_ : ∀ i, CommGroup (M i)) (U : I → S.Opens),
+      (∀ i, IsClopen (U i : Set S)) ∧ Pairwise (fun i j ↦ Disjoint (U i : Set S) (U j)) ∧
+      (∀ s, ∃ i, s ∈ U i) ∧ (∀ i j, i ≠ j → IsEmpty (M i ≃* M j)) ∧
+      ∀ i, IsOfType ((GroupScheme.baseChange (U i).ι).obj G) (M i) := by
+  choose M _ hM using h.exists_hasType
+  let V : S → Set S := fun s ↦ {t | HasType G t (M s)}
+  let I := {W : Set S // ∃ s, W = V s}
+  have hV (s s' : S) (hs : s' ∈ V s) : V s' = V s := by
+    obtain ⟨e⟩ := (hM s').unique hs
+    ext t
+    exact ⟨fun ht ↦ ht.of_mulEquiv e, fun ht ↦ ht.of_mulEquiv e.symm⟩
+  let rep : I → S := fun i ↦ i.2.choose
+  have hrep (i : I) : i.1 = V (rep i) := i.2.choose_spec
+  let U : I → S.Opens := fun i ↦ ⟨i.1, by rw [hrep i]; exact (h.isClopen_hasType _).isOpen⟩
+  refine ⟨I, fun i ↦ M (rep i), fun i ↦ inferInstance, U, fun i ↦ ?_, fun i j hij ↦ ?_,
+    fun s ↦ ⟨⟨V s, s, rfl⟩, hM s⟩, fun i j hij ↦ ⟨fun e ↦ hij ?_⟩,
+    fun i ↦ ⟨h.baseChange _, fun t ↦ ?_⟩⟩
+  · change IsClopen i.1
+    rw [hrep i]
+    exact h.isClopen_hasType _
+  · refine Set.disjoint_left.mpr fun t hti htj ↦ hij (Subtype.ext ?_)
+    change t ∈ i.1 at hti
+    change t ∈ j.1 at htj
+    rw [hrep i] at hti ⊢
+    rw [hrep j] at htj ⊢
+    rw [← hV _ t hti, ← hV _ t htj]
+  · refine Subtype.ext ?_
+    rw [hrep i, hrep j]
+    ext t
+    exact ⟨fun ht ↦ ht.of_mulEquiv e, fun ht ↦ ht.of_mulEquiv e.symm⟩
+  · rw [hasType_baseChange_iff]
+    have : ((U i).ι t : S) ∈ i.1 := by
+      change (U i).ι t ∈ (U i : Set S)
+      exact (U i).range_ι ▸ ⟨t, rfl⟩
+    rw [hrep i] at this
+    exact this
 
 end Type_
 

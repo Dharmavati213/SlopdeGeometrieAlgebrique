@@ -13,8 +13,11 @@ import StacksFrontier.AlgebraicGeometry.GroupScheme.Examples.GeneralLinear
 /-!
 # SGA 3, Exposé II, §5 and 4.8: the Lie algebras of `D_S(M)`, `GL_n`, centralizers, normalizers
 
-Missing: 5.1.1 for the sheaf `𝓛ie`; 5.2.1 except the kernel; 5.2.2; 5.2.3 (iii)–(v); 5.3.1 for
-normalizers, and the statements that centralizers and normalizers are good.
+5.1.1 is in `DiagonalizableLie`, 5.2.1 in `LieExactSequences`, `ConditionEExactSequences` and
+`GoodExactSequences`, 5.2.2 in `InvariantProducts` and `GoodInvariants`, 5.1 and 5.1.1 for the sheaf
+`𝓛ie` in `DiagonalizableLieSheaf`, 5.3.0 over `S` and 5.3.1 (i) (the centralizer is good) in
+`LieStabilizersSheaf`, 5.3.1 (ii) (normalizers of good submodules) in `NormalizerLie`. Missing:
+5.2.3 (iii)–(v).
 -/
 
 universe u
@@ -45,7 +48,8 @@ instance : ConditionE (structureRing S) (charFunctor (structureRing S) M ⋙ for
 variable {S M}
 
 /-- II.5.1: `Lie(D_S(M)/S)(T)` is the module of additive maps `M → Γ(T, 𝒪_T)` (with `M` written
-additively). The second isomorphism of 5.1, for the sheaf `𝓛ie`, is not stated. -/
+additively). The second isomorphism of 5.1, for the sheaf `𝓛ie`, is
+`lieDiagonalizableModuleIso` (`DiagonalizableLieSheaf`). -/
 noncomputable def lieDiagonalizableEquiv (T : Over S) :
     Lie (structureRing S) (yonedaGrpObj (diagonalizableGroup S M)) T
       ((structureRing S).obj (op T)) ≃ₗ[(structureRing S).obj (op T)]
@@ -109,7 +113,7 @@ alias mem_lie_normalizer_iff := CategoryTheory.LieCentralizer.mem_normalizer_iff
 
 /-- II.5.3.1 (i): for a linear action of `G` on a good module `F`, an element of `Lie(G/S)(T)` is
 in the Lie algebra of the centralizer of `E` if and only if its derivative is zero on `E`, after
-every base change. The statement that the centralizer is good is missing. Here `E` is any family
+every base change. That the centralizer is good is `isGoodGroup_centralizer`. Here `E` is any family
 of subsets stable under restriction. -/
 alias mem_lie_centralizer_iff_derivative :=
   CategoryTheory.LinearAction.mem_centralizer_iff_derive

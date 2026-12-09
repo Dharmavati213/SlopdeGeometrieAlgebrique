@@ -18,8 +18,10 @@ field.
 * 2.5.2 (c): if `u` is a monomorphism, it is a closed immersion. (SGA states this over an artinian
   local ring.) This is also VI_B 1.4.2 over a field.
 
-Missing: the artinian base; 2.5.2 (a) in general (it is proved here only for locally quasi-finite
-`u`, where the image is closed because `u` is finite); 2.5.2 (b).
+That the image is closed in general is `AlgebraicGeometry.GroupScheme.isClosed_range`
+(`Foundations/GroupScheme/ImageOverField`), and over an artinian base VI_B's
+`isClosed_range_of_isArtinianRing`. Missing: the rest of 2.5.2 (a) (the components of `u(G)`);
+2.5.2 (b).
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

@@ -45,10 +45,11 @@ universes is the meta-level hierarchy `Type v : Type (v + 1)`.
 * I 6.2, 7.1, 7.2, 7.12: conservative families, generating families, dense functors,
   injective cogenerators.
 
-Missing: I 2.7 "pseudo-filtered" (mathlib has no such predicate), I 2.9 and 3.2 for general
-"species of structures defined by finite projective limits" (mathlib treats each algebraic
-structure as a value category), I 7.3–7.8 and 7.10 (comparison of the notions of generating
-family, cardinality bounds), the converse halves of I 5.6.
+Pseudo-filtered categories (I 2.7, 2.10) are in `LimitTests` and `Adjoints`, I 5.6 in
+`SievesAndKanExtensions` and `LimitTests`, generating families (I 7.2–7.13) in
+`GeneratingFamilies` and `GeneratingFamiliesCounts`. Missing: I 2.9 and 3.2 for general "species of
+structures defined by finite projective limits" (mathlib treats each algebraic structure as a
+value category); the rest is listed in `notes/topics/sga4-open-items.md`.
 -/
 
 universe w v u v' u'

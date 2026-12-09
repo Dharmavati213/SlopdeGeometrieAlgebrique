@@ -6,6 +6,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 import SGA.SGA4.ExposeI.ProAdjoints
 import SGA.SGA4.ExposeIV.CanonicalTopology
 import SGA.SGA4.ExposeIV.GluedTopoi
+import SGA.Foundations.Ind.Extension
 
 /-!
 # SGA 4 IV 9.6: the gluing sheaf
@@ -16,8 +17,9 @@ pro-adjoint is a functor `σ : F → Pro(U)` with `Hom(σ(Y), X) = Hom(Y, ρ(X))
 Pro(U)` comes from a gluing functor if and only if the presheaves `Y ↦ Hom(σ(Y), X)`, `X ∈ U`, are
 sheaves for the canonical topology (`exists_gluing_iff_isSheaf`).
 
-The last sentence of 9.6 says this with "sheaves with values in `Pro(U)°`" (II 6.1). Here the sheaf
-condition is written out for each `X`.
+The last sentence of 9.6 says this with "sheaves with values in `Pro(U)°`" (II 6.1): this is
+`exists_gluing_iff_isSheaf_op`, through `isSheaf_op_iff` (a pro-object is a cofiltered limit of
+objects of `U`, so the sheaf condition for the representables `X ∈ U` is enough).
 -/
 
 universe w u u'
@@ -97,5 +99,45 @@ theorem nonempty_iso_of_isProAdjointOf {σ : F ⥤ Pro U} {ρ ρ' : U ⥤ F} (h 
   obtain ⟨e'⟩ := h'
   exact ⟨Functor.FullyFaithful.whiskeringRight Yoneda.fullyFaithful U |>.preimageIso
     (X := ρ) (Y := ρ') (e ≪≫ e'.symm)⟩
+
+omit hU hF in
+/-- `Y ↦ Hom(σ(Y), Z)` for a pro-object `Z`. -/
+noncomputable abbrev proPresheaf (σ : F ⥤ Pro U) : Pro U ⥤ Fᵒᵖ ⥤ Type w :=
+  yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj σ.op
+
+omit hU hF in
+/-- The presheaf `Y ↦ Hom(σ(Y), Z)` is the presheaf of mathlib's sheaf condition for `σ.op`, with
+values in `Pro(U)°`, at the object `Z`. -/
+noncomputable def coyonedaOpIso (σ : F ⥤ Pro U) (Z : Pro U) :
+    σ.op ⋙ coyoneda.obj (op (op Z)) ≅ (proPresheaf σ).obj Z :=
+  NatIso.ofComponents (fun Y ↦ Equiv.toIso (opEquiv (op Z) (op (σ.obj Y.unop))))
+    fun _ ↦ rfl
+
+omit hU hF in
+/-- **IV.9.6**, the last sentence in SGA's words: `σ : F → Pro(U)` is a sheaf with values in
+`Pro(U)°` (II 6.1, for the canonical topology of `F`) iff the presheaves `Y ↦ Hom(σ(Y), X)`,
+`X ∈ U`, are sheaves: a pro-object is a cofiltered limit of objects of `U`. -/
+theorem isSheaf_op_iff (J : GrothendieckTopology F) (σ : F ⥤ Pro U) :
+    Presheaf.IsSheaf J σ.op ↔ ∀ X : U, Presieve.IsSheaf J (gluingPresheaf σ X) := by
+  constructor
+  · intro h X
+    exact Presieve.isSheaf_iso J (coyonedaOpIso σ (Pro.of.obj X)) (h (op (Pro.of.obj X)))
+  · intro h E
+    refine Presieve.isSheaf_iso J (coyonedaOpIso σ E.unop).symm ?_
+    obtain ⟨I, _, _, K, ι, ⟨hc⟩⟩ := Ind.exists_isColimit E.unop.unop
+    have hl : IsLimit ((proPresheaf σ).mapCone (Cocone.mk E.unop.unop ι).op) :=
+      isLimitOfPreserves (proPresheaf σ) hc.op
+    rw [← isSheaf_iff_isSheaf_of_type]
+    refine ObjectProperty.prop_of_isLimit
+      (P := (Presheaf.IsSheaf J : ObjectProperty (Fᵒᵖ ⥤ Type w))) hl fun j ↦ ?_
+    rw [isSheaf_iff_isSheaf_of_type]
+    exact h (unop (K.obj (unop j)))
+
+/-- **IV.9.6**: `σ : F → Pro(U)` comes from a gluing functor `ρ : U → F` iff `σ` is a sheaf with
+values in `Pro(U)°` for the canonical topology of `F`. -/
+theorem exists_gluing_iff_isSheaf_op (σ : F ⥤ Pro U) :
+    (∃ ρ : U ⥤ F, PreservesFiniteLimits ρ ∧ ρ.IsAccessible.{w} ∧ IsProAdjointOf σ ρ) ↔
+      Presheaf.IsSheaf (Sheaf.canonicalTopology F) σ.op := by
+  rw [exists_gluing_iff_isSheaf, isSheaf_op_iff]
 
 end SGA.SGA4.ExposeIV

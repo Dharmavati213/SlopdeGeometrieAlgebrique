@@ -18,9 +18,13 @@ components of the neutral elements of the fibres of `G` (SGA writes it `G⁰` wi
 * 3.1, 3.4: `neutralSubgroup G` is the subgroup functor `G⁰` of `G`: its points are the points of `G`
   with values in `neutralLocus G`. (SGA also considers group functors whose fibres are schemes.)
 * 3.3: the formation of `G⁰` commutes with base change.
+* 3.2 (ii) b): for a subgroup `G ⊂ G'` given by an immersion, `G'⁰ ⊂ G` implies `G⁰ = G'⁰`
+  (`image_neutralLocus_eq_of_subset`).
 * 3.4: if `neutralLocus G` is open, it represents `G⁰`.
-* 3.10.1: an open subgroup scheme contains `neutralLocus G`. (SGA assumes that the fibres of `G` are
-  locally of finite type. This is not needed.)
+* 3.10.1: an open subgroup scheme contains `neutralLocus G`, and on each fibre the connected
+  component of the unit in the open subgroup is that of `G`
+  (`connectedComponentIn_eq_connectedComponent`), which is `G⁰ = H⁰`. (SGA assumes that the fibres
+  of `G` are locally of finite type. This is not needed.)
 -/
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -347,5 +351,71 @@ theorem neutralLocus_subset (V : G.left.Opens) (hV : IsOpenSubgroup V) (hS : G.h
   obtain ⟨p, rfl, h1, h2, -, -⟩ := exists_mul_eq_of_mem_neutralLocus G V x hx
     (hV.one_mem (hS.ge (Set.mem_univ _)))
   exact hV.mul_mem p h1 h2
+
+/-- VI_B 3.10.1, second assertion, `G⁰ = H⁰`: for an open subgroup scheme `V` of `G` and a point `s`
+of `S`, the connected component of the unit in the fibre `V_s` (an open subset of `G_s`) is the
+connected component of the unit in `G_s`. -/
+theorem connectedComponentIn_eq_connectedComponent (V : G.left.Opens) (hV : IsOpenSubgroup V)
+    (hS : G.hom '' V = Set.univ) (s : S) :
+    connectedComponentIn (fibreFst G s ⁻¹' V) (identityPoint (S.residueField s) (fibreGrp G s)) =
+      connectedComponent (identityPoint (S.residueField s) (fibreGrp G s)) := by
+  have hsub : connectedComponent (identityPoint (S.residueField s) (fibreGrp G s)) ⊆
+      fibreFst G s ⁻¹' V := fun y hy ↦
+    neutralLocus_subset G V hV hS ((fibreFst_mem_neutralLocus_iff G s y).2 hy)
+  refine le_antisymm ?_ (isPreconnected_connectedComponent.subset_connectedComponentIn
+    mem_connectedComponent hsub)
+  exact isPreconnected_connectedComponentIn.subset_connectedComponent
+    (mem_connectedComponentIn (hsub mem_connectedComponent))
+
+/-- **VI_B 3.2 (ii) b)**, with a hypothesis on the fibres: let `u : G ⟶ G'` be a homomorphism of
+group schemes over `S` which is an immersion on every fibre. If `G'⁰ ⊂ u(G)`, then `u` maps
+`neutralLocus G` onto `neutralLocus G'`. On each fibre, the preimage of `G'⁰_s` is homeomorphic to
+it, so it is connected, and it contains the unit. -/
+theorem image_neutralLocus_eq_of_subset_of_fibres {G G' : Over S} [GrpObj G] [GrpObj G']
+    (u : G ⟶ G') [IsMonHom u] (hu : ∀ s, IsImmersion (fibreMap u s).left)
+    (h : neutralLocus G' ⊆ Set.range u.left) :
+    u.left '' neutralLocus G = neutralLocus G' := by
+  refine subset_antisymm (Set.image_subset_iff.mpr fun x hx ↦ map_mem_neutralLocus G u hx) ?_
+  intro y hy
+  obtain ⟨z, hz⟩ := exists_fibreFst_eq G' y
+  generalize G'.hom y = s at z hz
+  subst hz
+  rw [fibreFst_mem_neutralLocus_iff] at hy
+  set φ := (fibreMap u s).left
+  have hpb := isPullback_fibreMap u s
+  have : IsImmersion φ := hu s
+  set e' := identityPoint (S.residueField s) (fibreGrp G' s)
+  set C' := connectedComponent e'
+  -- the component of the unit of `G'_s` lies in the image of `G_s`
+  have hC' : C' ⊆ Set.range φ := by
+    intro w hw
+    have hw' : fibreFst G' s w ∈ Set.range u.left :=
+      h ((fibreFst_mem_neutralLocus_iff G' s w).mpr hw)
+    obtain ⟨x, hx⟩ := hw'
+    obtain ⟨p, -, hp⟩ := Scheme.Pullback.exists_preimage_pullback x w hx
+    refine ⟨hpb.isoPullback.inv p, ?_⟩
+    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd, hp]
+  have he : φ (identityPoint (S.residueField s) (fibreGrp G s)) = e' := by
+    change (fibreMap u s).left (pt η[fibre G s]) = pt η[fibre G' s]
+    rw [← pt_comp, IsMonHom.one_hom]
+  -- its preimage is connected and contains the unit
+  have hconn : _root_.IsPreconnected (φ ⁻¹' C') := by
+    rw [← φ.isEmbedding.isInducing.isPreconnected_image, Set.image_preimage_eq_of_subset hC']
+    exact isPreconnected_connectedComponent
+  obtain ⟨v, rfl⟩ := hC' hy
+  have hv : v ∈ connectedComponent (identityPoint (S.residueField s) (fibreGrp G s)) :=
+    hconn.subset_connectedComponent (show _ ∈ φ ⁻¹' C' by rw [Set.mem_preimage, he]; exact
+      mem_connectedComponent) hy
+  refine ⟨fibreFst G s v, (fibreFst_mem_neutralLocus_iff G s v).mpr hv, ?_⟩
+  rw [← Scheme.Hom.comp_apply, hpb.w, Scheme.Hom.comp_apply]
+
+/-- **VI_B 3.2 (ii) b)**: let `u : G ⟶ G'` be a homomorphism of group schemes over `S` which is an
+immersion (a subgroup `G ⊂ G'`). If `G'⁰ ⊂ G`, then `G⁰ = G'⁰`: `u` maps `neutralLocus G` onto
+`neutralLocus G'`. -/
+theorem image_neutralLocus_eq_of_subset {G G' : Over S} [GrpObj G] [GrpObj G'] (u : G ⟶ G')
+    [IsMonHom u] [IsImmersion u.left] (h : neutralLocus G' ⊆ Set.range u.left) :
+    u.left '' neutralLocus G = neutralLocus G' :=
+  image_neutralLocus_eq_of_subset_of_fibres u (fun s ↦ MorphismProperty.of_isPullback
+    (P := @IsImmersion) (isPullback_fibreMap u s) inferInstance) h
 
 end SGA.SGA3.ExposeVIB

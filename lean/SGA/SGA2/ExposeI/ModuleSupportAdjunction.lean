@@ -142,4 +142,60 @@ def moduleShriekUnitHomEquiv (F : ModuleSheaves X) :
     (((moduleUpperShriek X V Z hZ).obj F).unitHomEquiv.trans
       ((moduleSectionsTopEquiv _).trans (supportedSectionsTopEquiv X V Z hZ F)))
 
+/-- I.1.7: the bijection `Hom(i_!(𝒪_Z), F) ≅ Γ_Z(F)` of `moduleShriekUnitHomEquiv` is natural in
+`F`. -/
+theorem moduleShriekUnitHomEquiv_naturality {F F' : ModuleSheaves X} (φ : F ⟶ F')
+    (g : (moduleLowerShriek X V Z).obj
+        (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) ⟶ F) :
+    (moduleShriekUnitHomEquiv X V Z hZ F' (g ≫ φ)).1 =
+      ((moduleRestrictOpen X V).map φ).val.app (op ⊤)
+        (moduleShriekUnitHomEquiv X V Z hZ F g).1 := by
+  simp only [moduleShriekUnitHomEquiv, Equiv.trans_apply, Adjunction.homEquiv_naturality_right,
+    SheafOfModules.unitHomEquiv_comp_apply]
+  set t := SheafOfModules.unitHomEquiv ((moduleUpperShriek X V Z hZ).obj F)
+    (((moduleShriekAdjunction X V Z hZ).homEquiv
+      (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) F) g)
+  have hn := congrArg (fun w ↦ (w.val.app (op ⊤) (t.val (op ⊤))).1)
+    ((moduleUpperShriekPushforwardIso X V Z hZ).hom.naturality φ)
+  exact hn
+
+/-- I.1.7: `i^!` is additive, being a right adjoint. -/
+instance moduleUpperShriek_additive : (moduleUpperShriek X V Z hZ).Additive := by
+  have : (moduleUpperShriek X V Z hZ).IsRightAdjoint :=
+    (moduleShriekAdjunction X V Z hZ).isRightAdjoint
+  have : (moduleUpperShriek X V Z hZ).PreservesZeroMorphisms := inferInstance
+  exact Functor.additive_of_preserves_binary_products _
+
+/-- The bijection of `moduleShriekUnitHomEquiv`, written out. -/
+lemma moduleShriekUnitHomEquiv_coe {F : ModuleSheaves X}
+    (g : (moduleLowerShriek X V Z).obj
+        (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) ⟶ F) :
+    (moduleShriekUnitHomEquiv X V Z hZ F g).1 =
+      (((moduleUpperShriekPushforwardIso X V Z hZ).app F).hom.val.app (op ⊤)
+        ((SheafOfModules.unitHomEquiv _
+          ((moduleShriekAdjunction X V Z hZ).homEquiv _ F g)).val (op ⊤))).1 := rfl
+
+/-- I.1.7: the bijection `Hom(i_!(𝒪_Z), F) ≅ Γ_Z(F)` is additive. -/
+theorem moduleShriekUnitHomEquiv_add {F : ModuleSheaves X}
+    (g₁ g₂ : (moduleLowerShriek X V Z).obj
+        (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) ⟶ F) :
+    (moduleShriekUnitHomEquiv X V Z hZ F (g₁ + g₂)).1 =
+      (moduleShriekUnitHomEquiv X V Z hZ F g₁).1 + (moduleShriekUnitHomEquiv X V Z hZ F g₂).1 := by
+  rw [moduleShriekUnitHomEquiv_coe, moduleShriekUnitHomEquiv_coe, moduleShriekUnitHomEquiv_coe,
+    Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_add,
+    Preadditive.comp_add]
+  generalize (moduleShriekAdjunction X V Z hZ).unit.app
+    (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) ≫
+      (moduleUpperShriek X V Z hZ).map g₁ = a
+  generalize (moduleShriekAdjunction X V Z hZ).unit.app
+    (SheafOfModules.unit (structureSheafRing (locallyClosedRingedSpace X V Z))) ≫
+      (moduleUpperShriek X V Z hZ).map g₂ = b
+  simp only [SheafOfModules.unitHomEquiv_apply_coe, SheafOfModules.add_val,
+    PresheafOfModules.add_app]
+  have e : ∀ m, (ConcreteCategory.hom (a.val.app (op ⊤) + b.val.app (op ⊤))) m =
+      ConcreteCategory.hom (a.val.app (op ⊤)) m + ConcreteCategory.hom (b.val.app (op ⊤)) m :=
+    fun _ ↦ rfl
+  erw [e, map_add]
+  rfl
+
 end SGA.SGA2.ExposeI

@@ -10,7 +10,8 @@ import SGA.SGA4.ExposeIV.MorphismsToSlices
 
 Let `f : E' → E` be a morphism of topoi and `X` an object of `E`. Put `X' = f^* X`. SGA's 5.11 says that `E'/X'` is the fibre product (in the sense of
 2-categories) of `E'` and `E/X` over `E`. In detail: for every topos `F`, the morphisms `F → E'/X'` are the triples of a morphism `g : F → E'`, a morphism
-`h : F → E/X`, and an isomorphism of the two morphisms `F → E`. SGA states it as an equivalence of categories. Here it has two parts, on inverse images:
+`h : F → E/X`, and an isomorphism of the two morphisms `F → E`. SGA states it as an equivalence of categories (`LocalizationSquareEquivalence`). Here it has two
+parts, on inverse images:
 
 * objects: every triple comes from a morphism `k : F → E'/X'` (`exists_morphism_of_localizationSquare`);
 * arrows: an arrow `k → k'` is the same as two arrows between the composites which are compatible (`existsUnique_of_localizationSquare`).

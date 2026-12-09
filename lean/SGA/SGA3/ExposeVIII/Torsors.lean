@@ -46,7 +46,7 @@ noncomputable def equivZeroOfTorsor [Module.FaithfullyFlat R A]
 /-- VIII.4.6, over an affine base: the conditions a) and b) of VIII.4.1 are equivalent to
 "`R → A₀` is bijective, and `1` is in `Aₘ A₋ₘ` for every `m`". (SGA says `Aₘ A₋ₘ = A₀`. This is the
 same, since `Aₘ A₋ₘ` is an ideal of `A₀`. SGA adds that it is enough to check this for generators of
-the group; this is not proved here.) -/
+the group: `invertible_of_generators` in `FreeActions`.) -/
 theorem isUnitGraded_iff : GradedTorsor.IsUnitGraded 𝒜 ↔
     (∀ m, Module.Invertible R (𝒜 m)) ∧
       ∀ m n, Function.Bijective (GradedTorsor.mulMap 𝒜 m n) :=

@@ -21,7 +21,7 @@ Let `G` be a group scheme locally of finite type over a field, which acts on a s
 * `isIrreducible_connectedComponent_of_action`, `isCompact_connectedComponent_of_action`: 2.5.4 (i), over any field: the connected components
   of `X` are irreducible and quasi-compact.
 
-SGA works over an artinian local ring. The dimensions in 2.5.4 are not done.
+SGA works over an artinian local ring. The dimensions in 2.5.4 are in `HomogeneousSpaceDimension`.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

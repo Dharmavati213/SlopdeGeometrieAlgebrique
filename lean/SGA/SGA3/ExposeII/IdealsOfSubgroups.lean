@@ -4,15 +4,19 @@ Released under MIT or Apache 2.0 license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.GroupScheme.LieCentralizer
+import SGA.SGA3.ExposeII.GoodSubgroups
 
 /-!
 # SGA 3, Exposé II, 5.3.3: the Lie algebra of an invariant subgroup is an ideal
 
 Let `K` be a subgroup functor of a good group functor `G`.
 
-* An element of `Lie(G)` in the Lie algebra of the centralizer of `K` has bracket zero with `Lie(K)`.
-* If `Lie(K)` is a good module, an element of `Lie(G)` in the Lie algebra of the normalizer of `K` sends
-  `Lie(K)` to itself. So if `K` is invariant, `Lie(K)` is an ideal of `Lie(G)`.
+* An element of `Lie(G)` in the Lie algebra of the centralizer of `K` has bracket zero with
+  `Lie(K)`.
+* If `Lie(K)` is a good module, an element of `Lie(G)` in the Lie algebra of the normalizer of `K`
+  sends `Lie(K)` to itself. So if `K` is invariant, `Lie(K)` is an ideal of `Lie(G)`.
+
+`K` satisfies (E) by `conditionE_subgroupFunctor` (`GoodSubgroups`).
 -/
 
 universe s w v u
@@ -31,8 +35,8 @@ lemma incl_app_injective (U : Cᵒᵖ) : Function.Injective (K.incl.app U) :=
 
 variable {K}
 
-/-- II.5.3.3: if `X` is in the Lie algebra of the centralizer of `K`, then `[X, Y] = 0` for all `Y` in
-`Lie(K)`. -/
+/-- II.5.3.3: if `X` is in the Lie algebra of the centralizer of `K`, then `[X, Y] = 0` for all
+`Y` in `Lie(K)`. -/
 theorem bracket_eq_zero_of_mem_centralizer {X : Lie O G T (O.obj (op T))}
     (hX : X.val ∈ K.centralizer.obj (op (dual O T))) (Y : Lie O K.toPresheaf T (O.obj (op T))) :
     ⁅X, Lie.mapHom K.incl Y⁆ = 0 := by
@@ -47,10 +51,10 @@ theorem bracket_eq_zero_of_mem_centralizer {X : Lie O G T (O.obj (op T))}
   rw [Lie.val_zero, map_one]
   exact (right_eq_mul.mp h₁)
 
-variable [ConditionE O (K.toPresheaf ⋙ forget GrpCat)] [IsDualSplit O (lieModule O K.toPresheaf)]
+variable [IsDualSplit O (lieModule O K.toPresheaf)]
 
-/-- II.5.3.3: if `X` is in the Lie algebra of the normalizer of `K`, then `[X, Y]` is in `Lie(K)` for all
-`Y` in `Lie(K)`. -/
+/-- II.5.3.3: if `X` is in the Lie algebra of the normalizer of `K`, then `[X, Y]` is in `Lie(K)`
+for all `Y` in `Lie(K)`. -/
 theorem exists_bracket_of_mem_normalizer {X : Lie O G T (O.obj (op T))}
     (hX : X.val ∈ K.normalizer.obj (op (dual O T))) (Y : Lie O K.toPresheaf T (O.obj (op T))) :
     ∃ Z : Lie O K.toPresheaf T (O.obj (op T)), Lie.mapHom K.incl Z = ⁅X, Lie.mapHom K.incl Y⁆ := by
@@ -67,7 +71,8 @@ theorem exists_bracket_of_mem_normalizer {X : Lie O G T (O.obj (op T))}
   let W : Lie O K.toPresheaf (dual O T) (O.obj (op (dual O T))) := Lie.mk ⟨_, h₃⟩ (Subtype.ext
     (t O T • Lie.dualRestrict (ρ O T (O.obj (op T))) B).res_zero_val)
   have hW : Lie.mapHom K.incl W = t O T • Lie.dualRestrict (ρ O T (O.obj (op T))) B := rfl
-  have hinj {T' : C} : Function.Injective (Lie.mapHom (O := O) (T := T') (M := O.obj (op T')) K.incl) :=
+  have hinj {T' : C} :
+      Function.Injective (Lie.mapHom (O := O) (T := T') (M := O.obj (op T')) K.incl) :=
     Lie.mapHom_injective K.incl (incl_app_injective K)
   have hW₀ : mres O (lieModule O K.toPresheaf) (zero O T (O.obj (op T)))
       (toLieModule O K.toPresheaf W) = 0 := by

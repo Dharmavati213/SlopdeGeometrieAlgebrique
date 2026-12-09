@@ -5,11 +5,15 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.SGA3.ExposeIII.ExtensionsAndCohomology
 import SGA.SGA3.ExposeIII.HomomorphismLifting
+import SGA.SGA3.ExposeIII.HomomorphismLiftingSets
+import SGA.SGA3.ExposeIII.FlatAutomorphismLift
 import SGA.SGA3.ExposeIII.LieCoefficients
 import SGA.SGA3.ExposeIII.GroupLawLifting
 import SGA.SGA3.ExposeIII.FlatCounterexample
 import SGA.SGA3.ExposeIII.RigidGroupLaws
 import SGA.SGA3.ExposeIII.ConjugateHomomorphisms
+import SGA.SGA3.ExposeIII.AutomorphismLifting
+import SGA.SGA3.ExposeIII.AutomorphismsSquareZero
 
 /-!
 # SGA 3, Exposé III: infinitesimal extensions

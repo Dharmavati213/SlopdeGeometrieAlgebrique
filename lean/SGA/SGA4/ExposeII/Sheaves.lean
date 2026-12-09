@@ -19,6 +19,7 @@ import Mathlib.CategoryTheory.Sites.EpiMono
 import Mathlib.CategoryTheory.Sites.RegularEpi
 import Mathlib.CategoryTheory.Generator.Sheaf
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 import StacksFrontier.CategoryTheory.Sites.QuasiCompact.FiniteCoproducts
 import StacksFrontier.CategoryTheory.Sites.Topology.SieveSheafification
@@ -242,6 +243,14 @@ theorem sheaf_isGrothendieckAbelian {C : Type v} [SmallCategory C] (J : Grothend
     {A : Type u'} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{v} A] [HasSheafify J A] :
     Nonempty (Abelian (Sheaf J A)) ∧ IsGrothendieckAbelian.{v} (Sheaf J A) :=
   ⟨⟨inferInstance⟩, inferInstance⟩
+
+/-- II.6.7 for a sheaf of rings `A` (mathlib): the sheaves of `A`-modules on a small site form a
+Grothendieck abelian category (AB 5 with a generator). Site, ring and modules are in one universe;
+SGA's (AB 3)* (products) holds in every Grothendieck abelian category. -/
+theorem sheafOfModules_isGrothendieckAbelian {C : Type v} [SmallCategory C]
+    {J : GrothendieckTopology C} (A : Sheaf J RingCat.{v}) :
+    IsGrothendieckAbelian.{v} (SheafOfModules.{v} A) :=
+  inferInstance
 
 /-- II.6.9 (via II 6.7 and I 7.12): the category of sheaves of abelian groups on a small site has
 enough injectives. -/

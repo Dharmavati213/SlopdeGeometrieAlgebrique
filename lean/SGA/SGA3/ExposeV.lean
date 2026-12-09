@@ -10,6 +10,7 @@ import SGA.SGA3.ExposeV.FiniteGroups
 import SGA.SGA3.ExposeV.Lemmas
 import SGA.SGA3.ExposeV.BaseChangeCokernel
 import SGA.SGA3.ExposeV.FiniteTypeDescent
+import SGA.SGA3.ExposeV.RingedSpaceCokernels
 
 /-!
 # SGA 3, Exposé V: quotients by groupoids
@@ -19,7 +20,8 @@ import SGA.SGA3.ExposeV.FiniteTypeDescent
 * `DescentData`: V 4.1 (iv) for descent data;
 * `AffineGroupoids`, `FiniteGroups`: V 4.1 for affine groupoids and for finite groups, (iii) only on
   pairs of points of `X₀`;
-* `Lemmas`: V 4.1.1–4.1.3, 4.2, 7.4.
+* `Lemmas`: V 4.1.1–4.1.3, 4.2, 7.4;
+* `RingedSpaceCokernels`: V 1.2 (i).
 
 Built on `SGA.Foundations.GroupScheme`; see `notes/topics/sga3-plan.md`. The docstrings say how each
 statement differs from SGA 3.

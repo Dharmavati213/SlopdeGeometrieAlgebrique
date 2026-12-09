@@ -8,7 +8,8 @@ import SGA.Foundations.GroupScheme.DiagonalizableExact
 /-!
 # SGA 3, Exposé VIII, 2.1 a) and §3: exactness properties of the functor `D_S`
 
-Missing: 2.1 b)–e); 3.1 (ii) (the quotient sheaf); the converse of 3.2 a); 3.3–3.5.
+2.1 b)–e), 3.1 (ii), the converse of 3.2 a), 3.3 and 3.5 are in `DiagonalizableGroups`, with 3.4 in
+local form.
 -/
 
 universe u

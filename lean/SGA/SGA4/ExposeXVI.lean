@@ -30,6 +30,8 @@ import SGA.SGA4.ExposeXVI.RelativePurityTorsors
 import SGA.SGA4.ExposeXVI.SmoothBaseChangeSheaf
 import SGA.SGA4.ExposeXVI.FieldInvarianceAnyScheme
 import SGA.SGA4.ExposeXVI.FieldInvarianceSheaves
+import SGA.SGA4.ExposeXVI.AbhyankarCoverDense
+import SGA.SGA4.ExposeXVI.AbhyankarCoverSmooth
 
 /-!
 # SGA 4, Exposé XVI: the smooth base change theorem and applications

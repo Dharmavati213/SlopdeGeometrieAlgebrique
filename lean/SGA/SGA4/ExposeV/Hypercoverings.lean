@@ -10,6 +10,7 @@ import StacksFrontier.CategoryTheory.Sites.Hypercovering.Refinement.FactoringThr
 import StacksFrontier.CategoryTheory.Sites.Hypercovering.ObjectAcyclicity
 import StacksFrontier.CategoryTheory.Sites.Hypercovering.GlobalCohomologySpectralSequence
 import StacksFrontier.CategoryTheory.Sites.Hypercovering.CohomologyAsColimit
+import StacksFrontier.CategoryTheory.Sites.Hypercovering.SpectralSequenceSecondPage
 
 /-!
 # SGA 4 V §7: hypercoverings and Verdier's theorem
@@ -58,6 +59,11 @@ alias isZero_sheafHomology_of_isHypercovering :=
 hypercovering `K` of the final object. -/
 alias hypercoveringSpectralSequence :=
   Stacks.CategoryTheory.Hypercovering.hypercoveringGlobalSpectralSequence
+
+/-- V.7.4.0 (7.4.0.3), and Vbis.2.5.6 for a hypercovering of an object `X` of a site: the term
+`E₂^{p,q}` of the spectral sequence of a hypercovering `K` is `Ȟ^p(K, ℋ^q(F))`, naturally in `K` and
+in the abelian sheaf `F` (Stacks 01GY, the `E₂` page). -/
+alias hypercoveringPageTwoIso := Stacks.CategoryTheory.Hypercovering.Functorial.hypercoveringPageTwoIso
 
 /-- V.7.4.1 (2) (Verdier, Stacks 01H0): `H^n(X, F)` is the colimit, over the hypercoverings `K` of
 `X`, of the Čech cohomology groups `Ȟ^n(K, F)`. -/

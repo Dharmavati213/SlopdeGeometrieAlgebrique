@@ -35,6 +35,7 @@ import SGA.SGA2.ExposeIV.QuotientAnnihilatorDuality
 import SGA.SGA2.ExposeIV.AnnihilatorFiltrationColimit
 import SGA.SGA2.ExposeIV.AdicTensorSupported
 import SGA.SGA2.ExposeIV.SupportedDualizingTransfers
+import SGA.SGA2.ExposeIV.RestrictScalarsDualizingFunctor
 import SGA.SGA2.ExposeIV.LocalFiniteLengthCategory
 import SGA.SGA2.ExposeIV.MacaulayDualizingModule
 import SGA.SGA2.ExposeIV.LocalCompletionEquivalence

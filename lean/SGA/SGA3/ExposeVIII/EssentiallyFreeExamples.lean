@@ -17,7 +17,8 @@ import SGA.SGA3.ExposeVIII.EssentiallyFree
   `exists_closed_invariants`: VIII.6.5 a)–d). For 6.5 e) see
   `SGA.SGA3.ExposeVIII.ClosedSubgroups`.
 
-Missing: 6.3.
+6.3 is `isEssentiallyFree_diagonalizableGroup` (`QuasiFree`) and, for groups of multiplicative type,
+`IsMultiplicativeType.isEssentiallyFree` (`ExposeIX/RigiditySeparated`).
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

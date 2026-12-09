@@ -13,6 +13,7 @@ import SGA.SGA1.ExposeVI.OverCategories
 import SGA.SGA1.ExposeVI.BaseChange
 import SGA.SGA1.ExposeVI.Fibers
 import SGA.SGA1.ExposeVI.BasedEquivalences
+import SGA.SGA1.ExposeVI.EquivalenceBaseChangeCounterexample
 import SGA.SGA1.ExposeVI.Cartesian
 import SGA.SGA1.ExposeVI.CartesianFunctors
 import SGA.SGA1.ExposeVI.Fibered

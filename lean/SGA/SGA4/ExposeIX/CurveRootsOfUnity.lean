@@ -8,6 +8,7 @@ import StacksFrontier.AlgebraicGeometry.EtaleCohomology.KummerTheory.CohomologyS
 import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Curves.MultiplicativeGroupCoefficientUniverse
 import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Curves.SecondCohomologyOfRootsOfUnity
 import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Picard.RootsOfUnityFirstCohomology
+import StacksFrontier.AlgebraicGeometry.EtaleCohomology.DegreeZero.RootsOfUnityCurve
 
 /-!
 # SGA 4 IX 4.5–4.7: cohomology of curves with values in `𝔾_m` and `μ_n`
@@ -30,8 +31,8 @@ the closed points and `cd_ℓ ≤ 1` for the ring of rational functions, `ℓ �
 is an integral separated scheme of finite type and dimension `1`, smooth over an algebraically
 closed field. SGA states 4.7 for every complete connected curve over a separably closed field, with
 `H²(X, μ_n) ≅ (ℤ/n)^c`, `c` the set of irreducible components; here `c` has one element. Missing:
-that generality (so 4.1–4.4); `H⁰(X, μ_n) = μ_n(k)` in 4.7 on mathlib's site (Stacks has it on the
-bounded site, `AlgebraicGeometry.baseRootsToEtaleH0_bijective_of_isCurve`).
+that generality (so 4.1–4.4); `H⁰(X, μ_n) = μ_n(k)` in 4.7 on mathlib's site. On Stacks' bounded
+site it is recorded for a smooth projective curve (`rootsOfUnityH0_bijective_of_isCurve`).
 -/
 
 universe u
@@ -148,5 +149,11 @@ noncomputable def rootsOfUnityH1AddEquivPicardTorsion {k : Type u} [Field k] [Is
       (Stacks.Kummer.exists_pow_eq_globalUnit X n f (Nat.pos_of_ne_zero hn0)))
 
 end Proper
+
+/-- IX.4.7, `H⁰(X, μ_n) = μ_n(k)`: for a smooth projective curve `X` over an algebraically closed
+field `k` and `n` invertible in `k`, pullback along `X → Spec k` is a bijection from the `n`-th roots
+of unity of `k` onto `H⁰(X, μ_n)` (Stacks 03RQ, `q = 0`). Here `H⁰` is computed on Stacks' bounded
+small étale site, not on mathlib's. -/
+alias rootsOfUnityH0_bijective_of_isCurve := AlgebraicGeometry.baseRootsToEtaleH0_bijective_of_isCurve
 
 end SGA.SGA4.ExposeIX

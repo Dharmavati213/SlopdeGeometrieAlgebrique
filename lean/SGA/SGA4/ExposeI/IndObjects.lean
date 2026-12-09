@@ -30,10 +30,11 @@ ind-objects are `Limits.IsIndObject` and the category `Ind C`; pro-objects are t
 * I 8.10 and the dual of 8.3.4: pro-representable functors are the left exact ones.
 * I 8.12.8, special case: the special adjoint functor theorem (mathlib adds `WellPowered`).
 
-Missing: functoriality `Ind(f)` and its exactness (I 8.6.3–8.6.5, 8.9.7–8.9.8; mathlib has no
-`Ind.map`), indexed representations of diagrams (8.7.7, 8.8), ind-adjoints (8.11), strict
-ind-representability in general (8.12.2–8.12.5), pro-adjoints and accessibility (8.13), and
-§9 (accessible functors, cardinal filtrations, Theorem 9.22).
+Functoriality `Ind(f)` and the extensions of 8.4–8.9, 8.11 are in `IndFunctors`, indexed
+representations (8.8) in `IndexedDiagrams`, strict ind-representability (8.12) in
+`StrictIndObjects`, pro-adjoints (8.10, 8.11.5, 8.13) in `ProAdjoints`, parts of §9 in
+`AccessibleFunctors`, `CardinalFiltrations` and the other `Accessible*` files. What is still open
+is in `notes/topics/sga4-open-items.md`.
 -/
 
 universe w v u v' u'

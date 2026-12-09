@@ -10,6 +10,7 @@ import SGA.SGA4.ExposeXVIII.UpperShriekOpenImmersion
 import SGA.SGA4.ExposeXVIII.CohenMacaulayMorphisms
 import SGA.SGA4.ExposeXVIII.ConnectedNeighbourhood
 import SGA.SGA4.ExposeXVIII.TopDegree
+import SGA.SGA4.ExposeXVIII.KummerEffacement
 import SGA.SGA4.ExposeXVIII.TorsionSheavesAsLimits
 import SGA.SGA4.ExposeXVIII.LinkingParameters
 import SGA.SGA4.ExposeXVIII.UpperShriekQuasiFinite

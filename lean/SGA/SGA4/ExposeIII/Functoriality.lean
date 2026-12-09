@@ -34,11 +34,9 @@ pullback along a cocontinuous functor (Stacks 00XL), the lower shriek functors (
 Stacks Project, which swaps the letters.) For a cocontinuous `u`, SGA's `u^*` and `u_*` are
 Stacks' `Functor.sheafPullbackCocontinuous` and mathlib's `Functor.sheafPushforwardCocontinuous`.
 
-Missing: III 1.2 (ii)/(iii) ⇒ (i), the converse of III 2.2, the converse of III 2.6 (`u_!` fully
-faithful and subcanonical topologies ⇒ `u` fully faithful), III 3.3 (covering families for the
-induced topology when `u` commutes with fibre products), III 3.5–3.7 (topologies induced from the
-canonical topology of `C~`; coarsest and finest topologies for families of functors), III 4.1
-(ii) ⇒ (i), the change-of-universe clauses of III 1.5 and 2.3, the compatibilities III 5.5.
+III 1.2 (ii)/(iii) ⇒ (i), 3.3–3.6 and 4.1 (ii) ⇒ (i) are in `InducedTopologies` (small sites), the
+converse of III 2.2 in `Cocontinuous`, the converse of III 2.6 in `AdjointTriple`. Missing: III 3.7,
+the change-of-universe clauses of III 1.5 and 2.3, the compatibilities III 5.5.
 -/
 
 universe w w' v₁ v₂ u₁ u₂

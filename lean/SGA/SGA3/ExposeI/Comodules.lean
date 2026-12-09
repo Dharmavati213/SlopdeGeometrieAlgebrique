@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.GroupScheme.AffineGroupCohomology
 import SGA.SGA3.ExposeI.CohomologyOfGroups
+import SGA.Foundations.CommAlg.ComoduleGradedAlgebra
 
 /-!
 # SGA 3, Exposé I, 4.6, 4.7 and 5.3 over an affine base: comodules and cohomology
@@ -18,7 +19,12 @@ category `AffOver R`), not on all schemes over `S`. Since `G` is affine, the obj
 
 In 4.7.3, `M` is written multiplicatively, and `D_S(M)` is `Spec R[M]`.
 
-Missing: the case of a base `S` which is not affine; modules that are not quasi-coherent; 4.7.3.1.
+4.7.3.1 is done on algebras (`isMultiplicative_iff_isAlgebraGrading`); actions of `D_S(M)` on
+`Spec B` and coactions on `B` correspond bijectively (`ExposeIX.coactionEquivAct`), and equivariant
+maps are the graded maps (`ExposeIX.equivariant_iff_coaction`). It is not packaged as an
+equivalence of categories.
+
+Missing: the case of a base `S` which is not affine; modules that are not quasi-coherent.
 -/
 
 universe u
@@ -65,6 +71,11 @@ noncomputable alias gradingEquiv := Comodule.gradingEquiv
 /-- I.4.7.3, for `S = Spec R`: the morphisms of comodules are the maps which respect the
 gradings. -/
 alias comodule_hom_iff_graded := Comodule.map_weight_le_iff
+
+/-- I.4.7.3.1 and the remark before it, for `S = Spec R`, on algebras: for an `R`-algebra `B` with
+an action of `D_S(Γ)`, the coaction `B ⟶ B ⊗ R[Γ]` is a morphism of algebras iff the grading of
+`B` is an algebra grading. -/
+alias isMultiplicative_iff_isAlgebraGrading := Comodule.isMultiplicative_iff
 
 /-- I.4.7.4, for `S = Spec R`: if `G` is diagonalizable, an injective morphism of comodules which
 has a linear retraction has a retraction which is a morphism of comodules. -/

@@ -22,8 +22,9 @@ fact the map always respects the multiplication by functions (`smul_restrict_sca
 original text said. The module `F` is still not good.
 
 Missing: 4.1.3–4.1.4; 4.2; 4.3; 4.5 and 4.7–4.8 for `Aut(F)` (here: for the units of a good
-algebra); 4.11 for group schemes that are not affine over an affine base; 4.11.3–4.11.8, except
-the description of `Lie(G)` by the cotangent space for affine `G`.
+algebra); 4.11 for group schemes that are not affine over an affine base; 4.11.4 b), c), 4.11.5;
+4.11.3, 4.11.4 a), 4.11.6–4.11.8 beyond affine `G` over an affine base (`LieVectorFibration`,
+`LieVectorFibrationBaseChange`, `HopfKaehler`, `LieFreeBaseChange`, `LieMonomorphisms`).
 -/
 
 universe u s t' w v

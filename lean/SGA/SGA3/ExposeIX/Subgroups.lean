@@ -15,7 +15,12 @@ with `H` of multiplicative type.
 * 2.10 b): `isClopen_le`, `isClopen_eq`: the points `s` such that `H_s` is contained in (equal to) `H'_s` form an open and closed subset
   `U`, and `H_U` is contained in (equal to) `H'_U`.
 * 2.11: if `G` is diagonalizable (locally diagonalizable, isotrivial, locally isotrivial, quasi-isotrivial), the same is true for `H` and
-  `G / H`, locally on `S` in the sense of SGA.
+  `G / H`, locally on `S` in the sense of SGA. For (i), the partition of `S` as printed
+  (`exists_partition_isDiagonalizable`): the sets `S_N` where `H_s = D(M / N)_s` are disjoint, since
+  `D(M / N)_s ⊆ D(M / N')_s` forces `N' ≤ N` (`le_of_fibreLE_splitSub`, by the point of `D(M / N)` with
+  values in `κ(s)[M / N]`). For (ii), the partition when `S` is quasi-compact or locally connected
+  (`exists_partition_isIsotrivial`), from a lemma on topological spaces (`exists_isClopen_partition`:
+  connected components, or a finite subcover made disjoint).
 -/
 
 universe u
@@ -328,6 +333,132 @@ theorem exists_fibre_eq (hH : IsMultiplicativeType H) (s : S) :
 
 end Fibres
 
+section FibreInclusions
+
+variable {H'' : Grp (Over S)}
+
+/-- The inclusions of fibres compose. -/
+lemma FibreLE.trans {h : H ⟶ G} {h' : H' ⟶ G} {h'' : H'' ⟶ G} {s : S} (h₁ : FibreLE h h' s)
+    (h₂ : FibreLE h' h'' s) : FibreLE h h'' s := by
+  obtain ⟨w₁, hw₁⟩ := h₁
+  obtain ⟨w₂, hw₂⟩ := h₂
+  exact ⟨w₁ ≫ w₂, by rw [Category.assoc, hw₂, hw₁]⟩
+
+/-- If the fibre of `H` at `s` is contained in that of `H'`, the points of `H` over `κ(s)`
+factor through `H'`. -/
+lemma FibreLE.exists_fac {h : H ⟶ G} {h' : H' ⟶ G} {s : S} (hle : FibreLE h h' s)
+    (Y : Over (Spec (S.residueField s))) (y : (Over.map (S.fromSpecResidueField s)).obj Y ⟶ H.X) :
+    ∃ z : (Over.map (S.fromSpecResidueField s)).obj Y ⟶ H'.X, z ≫ h'.hom.hom = y ≫ h.hom.hom := by
+  obtain ⟨w, hw⟩ := hle
+  let k := S.fromSpecResidueField s
+  let y' := (pointsMulEquiv k H.X Y).symm y
+  have key : (y' ≫ w) ≫ (Over.pullback k).map h'.hom.hom = y' ≫ (Over.pullback k).map h.hom.hom :=
+    (Category.assoc _ _ _).trans (congrArg (y' ≫ ·) hw)
+  refine ⟨pointsMulEquiv k H'.X Y (y' ≫ w), ?_⟩
+  calc pointsMulEquiv k H'.X Y (y' ≫ w) ≫ h'.hom.hom
+      = pointsMulEquiv k G.X Y ((y' ≫ w) ≫ (Over.pullback k).map h'.hom.hom) :=
+        (pointsMulEquiv_comp_map k h' (y' ≫ w)).symm
+    _ = pointsMulEquiv k G.X Y (y' ≫ (Over.pullback k).map h.hom.hom) := by rw [key]
+    _ = pointsMulEquiv k H.X Y y' ≫ h.hom.hom := pointsMulEquiv_comp_map k h y'
+    _ = y ≫ h.hom.hom := by rw [MulEquiv.apply_symm_apply]
+
+
+/-- IX.2.11 (i): if the fibre at `s` of `D(M / N)` is contained in that of `D(M / N')`, then
+`N' ≤ N`. The point of `D(M / N)` with values in `κ(s)[M / N]` given by `M / N → κ(s)[M / N]ˣ`
+factors through `D(M / N')`, so it kills `N'`. -/
+lemma le_of_fibreLE_splitSub {M : Type u} [CommGroup M] (e : G ≅ Grp.mk (diagonalizableGroup S M))
+    {N N' : Subgroup M} {s : S} (hle : FibreLE (splitSub e N) (splitSub e N') s) : N' ≤ N := by
+  classical
+  let K := S.residueField s
+  let R : CommRingCat := .of (MonoidAlgebra K (M ⧸ N))
+  let Y : Over (Spec K) :=
+    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K (MonoidAlgebra K (M ⧸ N)))))
+  let Z := (Over.map (S.fromSpecResidueField s)).obj Y
+  let χ : M ⧸ N →* Γ(Z.left, ⊤)ˣ :=
+    (Units.map (Scheme.ΓSpecIso R).inv.hom.toMonoidHom).comp
+      (MonoidAlgebra.of K (M ⧸ N)).toHomUnits
+  let y : Z ⟶ (Grp.mk (diagonalizableGroup S (M ⧸ N))).X := (diagonalizableGroupPoints Z).symm χ
+  obtain ⟨z, hz⟩ := hle.exists_fac Y y
+  have hall := (exists_comp_splitSub_iff e N' (y ≫ (splitSub e N).hom.hom)).1 ⟨z, hz⟩
+  intro n hn
+  have h1 := hall n hn
+  have he : e.inv.hom.hom ≫ e.hom.hom.hom = 𝟙 _ := congr(($(e.inv_hom_id)).hom.hom)
+  have h2 : (y ≫ (splitSub e N).hom.hom) ≫ e.hom.hom.hom =
+      y ≫ diagonalizableMap S (QuotientGroup.mk' N) := by
+    change (y ≫ diagonalizableMap S (QuotientGroup.mk' N) ≫ e.inv.hom.hom) ≫ e.hom.hom.hom = _
+    rw [Category.assoc, Category.assoc, he]
+    exact congrArg (y ≫ ·) (Category.comp_id _)
+  rw [h2, diagonalizableGroupPoints_diagonalizableMap, MonoidHom.comp_apply,
+    MulEquiv.apply_symm_apply] at h1
+  have h3 : MonoidAlgebra.of K (M ⧸ N) (QuotientGroup.mk' N n) = MonoidAlgebra.of K (M ⧸ N) 1 := by
+    have := congrArg (fun v : Γ(Z.left, ⊤)ˣ ↦ (Scheme.ΓSpecIso R).hom.hom (v : Γ(Z.left, ⊤))) h1
+    simp [χ] at this
+    exact this.trans (map_one _).symm
+  exact (QuotientGroup.eq_one_iff n).1 (MonoidAlgebra.of_injective h3)
+
+end FibreInclusions
+
+section Partitions
+
+open Set in
+/-- If every point has an open and closed neighbourhood with a property `P` inherited by smaller
+sets, and `X` is compact or locally connected, then `X` is partitioned into open and closed sets
+with the property `P`. -/
+theorem exists_isClopen_partition {X : Type*} [TopologicalSpace X] (P : Set X → Prop)
+    (hP : ∀ x, ∃ U, IsClopen U ∧ x ∈ U ∧ P U)
+    (hmono : ∀ ⦃U V⦄, IsClopen U → IsClopen V → V ⊆ U → P U → P V)
+    (hX : CompactSpace X ∨ LocallyConnectedSpace X) :
+    ∃ Q : Set (Set X), (∀ V ∈ Q, IsClopen V ∧ P V) ∧ Q.PairwiseDisjoint id ∧ ⋃₀ Q = Set.univ := by
+  choose U hU hxU hPU using hP
+  rcases hX with hX | hX
+  · rcases isEmpty_or_nonempty X with hX0 | ⟨⟨x₀⟩⟩
+    · exact ⟨∅, by simp, by simp, by simp [eq_empty_of_isEmpty]⟩
+    obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U (fun x ↦ (hU x).isOpen)
+      (fun x _ ↦ mem_iUnion.2 ⟨x, hxU x⟩)
+    classical
+    let g : ℕ → X := fun n ↦ if h : n < t.card then t.equivFin.symm ⟨n, h⟩ else x₀
+    let f : ℕ → Set X := fun n ↦ if n < t.card then U (g n) else ∅
+    have hfU (n : ℕ) : f n ⊆ U (g n) := by
+      by_cases h : n < t.card <;> simp [f, h]
+    have hfc (n : ℕ) : IsClopen (f n) := by
+      by_cases h : n < t.card
+      · simp only [f, h, ↓reduceIte]; exact hU _
+      · simp only [f, h, ↓reduceIte]; exact isClopen_empty
+    refine ⟨Set.range (disjointed f), ?_, ?_, ?_⟩
+    · rintro _ ⟨n, rfl⟩
+      have hc := disjointedRec (fun _ i ht ↦ ht.diff (hfc i)) (hfc n)
+      exact ⟨hc, hmono (hU _) hc ((disjointed_subset f n).trans (hfU n)) (hPU _)⟩
+    · rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hij
+      exact disjoint_disjointed f (fun h ↦ hij (congrArg _ h))
+    · rw [sUnion_range, iUnion_disjointed, eq_univ_iff_forall]
+      intro x
+      obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (ht (mem_univ x))
+      refine mem_iUnion.2 ⟨t.equivFin ⟨y, hy⟩, ?_⟩
+      have h : (t.equivFin ⟨y, hy⟩ : ℕ) < t.card := (t.equivFin ⟨y, hy⟩).2
+      simpa [f, g, h] using hxy
+  · refine ⟨Set.range connectedComponent, ?_, ?_, ?_⟩
+    · rintro _ ⟨x, rfl⟩
+      exact ⟨isClopen_connectedComponent, hmono (hU x) isClopen_connectedComponent
+        ((hU x).connectedComponent_subset (hxU x)) (hPU x)⟩
+    · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hxy
+      exact (connectedComponent_disjoint hxy)
+    · exact sUnion_eq_univ_iff.2 fun x ↦ ⟨_, ⟨x, rfl⟩, mem_connectedComponent⟩
+
+/-- Being isotrivial is invariant under isomorphism. -/
+lemma IsIsotrivial.of_iso' (h : IsIsotrivial G) (e : H ≅ G) : IsIsotrivial H := by
+  obtain ⟨S', f, h1, h2, h3, hD⟩ := h
+  exact ⟨S', f, h1, h2, h3, hD.of_iso ((GroupScheme.baseChange f).mapIso e)⟩
+
+/-- Being isotrivial over an open subset passes to smaller open subsets. -/
+lemma isIsotrivial_restrict {A : Grp (Over S)} {U V : S.Opens} (hVU : V ≤ U)
+    (h : IsIsotrivial ((GroupScheme.baseChange U.ι).obj A)) :
+    IsIsotrivial ((GroupScheme.baseChange V.ι).obj A) := by
+  have e : S.homOfLE hVU ≫ U.ι = V.ι := Scheme.homOfLE_ι _ _
+  have h1 := (h.baseChange (S.homOfLE hVU)).of_iso' (baseChangeComp U.ι (S.homOfLE hVU) A)
+  rwa [e] at h1
+
+end Partitions
+
 section Proposition211
 
 /-- The quotient of a group by `D(M / N)` is isomorphic to `D(N)`. -/
@@ -378,26 +509,24 @@ include hH hq
 
 omit [Mono h.hom.hom] in
 set_option backward.isDefEq.respectTransparency.types false in
-/-- IX.2.11 (i): let `G` be isomorphic to `D_S(M)`, with `M` finitely generated, `H` a subgroup of multiplicative type of `G` and
-`q : G ⟶ K` a faithfully flat and quasi-compact homomorphism with kernel `H`. Every point of `S` has an open and closed neighbourhood
-over which `H` and `K` are diagonalizable. (SGA: there is a partition of `S` into open and closed subsets with this property. The subsets
-are the sets where `H_s` is the fibre of a given `D(M / N)`.) -/
-theorem exists_isClopen_isDiagonalizable {M : Type u} [CommGroup M] [Group.FG M] (hG : IsSplitBy G M) (s : S) :
-    ∃ U : S.Opens, s ∈ U ∧ IsClopen (U : Set S) ∧ IsDiagonalizable ((GroupScheme.baseChange U.ι).obj H) ∧
+/-- IX.2.11 (i): let `G` be isomorphic to `D_S(M)`, `H` a subgroup of multiplicative type of `G` and
+`q : G ⟶ K` a faithfully flat and quasi-compact homomorphism with kernel `H`. Over an open subset `U`
+of `S` at whose points the fibres of `H` are those of `D(M / N)`, `H` and `K` are diagonalizable. -/
+theorem isDiagonalizable_of_forall_fibreEq {M : Type u} [CommGroup M] [Group.FG M]
+    (e : G ≅ Grp.mk (diagonalizableGroup S M)) (N : Subgroup M) (U : S.Opens)
+    (hU : ∀ t ∈ U, FibreLE h (splitSub e N) t ∧ FibreLE (splitSub e N) h t) :
+    IsDiagonalizable ((GroupScheme.baseChange U.ι).obj H) ∧
       IsDiagonalizable ((GroupScheme.baseChange U.ι).obj K) := by
-  obtain ⟨e⟩ := hG
   have := hq.mono_hom
   have hGm : IsMultiplicativeType G := (isMultiplicativeType_diagonalizableGroup S M).of_iso e
   have hGft : LocallyOfFiniteType G.X.hom :=
     (hom_iff_of_iso (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) e).mpr
       (inferInstanceAs (LocallyOfFiniteType (diagonalizableGroup S M).hom))
-  obtain ⟨N, hN⟩ := exists_fibre_eq e h hH s
   have hm := mono_splitSub e N
-  have hNm : IsMultiplicativeType (Grp.mk (diagonalizableGroup S (M ⧸ N))) := isMultiplicativeType_diagonalizableGroup S (M ⧸ N)
-  have hcl := isClopen_eq (h := h) (h' := splitSub e N) hH hNm hGm
-  let U : S.Opens := ⟨{t | FibreLE h (splitSub e N) t ∧ FibreLE (splitSub e N) h t}, hcl.isOpen⟩
-  obtain ⟨j, hj⟩ := exists_iso_of_forall_fibreEq (h := h) (h' := splitSub e N) hH hNm hGm U.ι fun t ↦ t.2
-  refine ⟨U, hN, hcl, ⟨M ⧸ N, inferInstance, ⟨j ≪≫ baseChangeDiagonalizableGroupIso U.ι⟩⟩, N, inferInstance, ?_⟩
+  have hNm : IsMultiplicativeType (Grp.mk (diagonalizableGroup S (M ⧸ N))) :=
+    isMultiplicativeType_diagonalizableGroup S (M ⧸ N)
+  obtain ⟨j, hj⟩ := exists_iso_of_forall_fibreEq (h := h) (h' := splitSub e N) hH hNm hGm U.ι fun t ↦ hU t.1 t.2
+  refine ⟨⟨M ⧸ N, inferInstance, ⟨j ≪≫ baseChangeDiagonalizableGroupIso U.ι⟩⟩, N, inferInstance, ?_⟩
   -- the quotient
   let eU : (GroupScheme.baseChange U.ι).obj G ≅ Grp.mk (diagonalizableGroup U M) :=
     (GroupScheme.baseChange U.ι).mapIso e ≪≫ baseChangeDiagonalizableGroupIso U.ι
@@ -442,6 +571,62 @@ theorem exists_isClopen_isDiagonalizable {M : Type u} [CommGroup M] [Group.FG M]
       rfl
     rw [h4]
     exact hk.comp_eq_one _
+
+omit [Mono h.hom.hom] in
+set_option backward.isDefEq.respectTransparency.types false in
+/-- IX.2.11 (i): let `G` be isomorphic to `D_S(M)`, with `M` finitely generated, `H` a subgroup of multiplicative type of `G` and
+`q : G ⟶ K` a faithfully flat and quasi-compact homomorphism with kernel `H`. Every point of `S` has an open and closed neighbourhood
+over which `H` and `K` are diagonalizable. (SGA: there is a partition of `S` into open and closed subsets with this property. The subsets
+are the sets where `H_s` is the fibre of a given `D(M / N)`.) -/
+theorem exists_isClopen_isDiagonalizable {M : Type u} [CommGroup M] [Group.FG M] (hG : IsSplitBy G M) (s : S) :
+    ∃ U : S.Opens, s ∈ U ∧ IsClopen (U : Set S) ∧ IsDiagonalizable ((GroupScheme.baseChange U.ι).obj H) ∧
+      IsDiagonalizable ((GroupScheme.baseChange U.ι).obj K) := by
+  obtain ⟨e⟩ := hG
+  have := hq.mono_hom
+  have hGm : IsMultiplicativeType G := (isMultiplicativeType_diagonalizableGroup S M).of_iso e
+  have hGft : LocallyOfFiniteType G.X.hom :=
+    (hom_iff_of_iso (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) e).mpr
+      (inferInstanceAs (LocallyOfFiniteType (diagonalizableGroup S M).hom))
+  obtain ⟨N, hN⟩ := exists_fibre_eq e h hH s
+  have hm := mono_splitSub e N
+  have hNm : IsMultiplicativeType (Grp.mk (diagonalizableGroup S (M ⧸ N))) :=
+    isMultiplicativeType_diagonalizableGroup S (M ⧸ N)
+  have hcl := isClopen_eq (h := h) (h' := splitSub e N) hH hNm hGm
+  let U : S.Opens := ⟨{t | FibreLE h (splitSub e N) t ∧ FibreLE (splitSub e N) h t}, hcl.isOpen⟩
+  exact ⟨U, hN, hcl, isDiagonalizable_of_forall_fibreEq hH h hq e N U fun _ ht ↦ ht⟩
+
+omit [Mono h.hom.hom] in
+set_option backward.isDefEq.respectTransparency.types false in
+/-- **IX.2.11 (i)** as printed: let `G` be isomorphic to `D_S(M)`, with `M` finitely generated, `H` a
+subgroup of multiplicative type of `G` and `q : G ⟶ K` a faithfully flat and quasi-compact
+homomorphism with kernel `H`. There is a partition of `S` into open and closed subsets `S_N`, indexed
+by the subgroups `N` of `M` (`S_N` is the set where `H_s` is the fibre of `D(M / N)`), over each of
+which `H` and `K` are diagonalizable. -/
+theorem exists_partition_isDiagonalizable {M : Type u} [CommGroup M] [Group.FG M]
+    (hG : IsSplitBy G M) :
+    ∃ U : Subgroup M → S.Opens, (∀ N, IsClopen (U N : Set S)) ∧
+      Pairwise (fun N N' ↦ Disjoint (U N : Set S) (U N')) ∧ (∀ s, ∃ N, s ∈ U N) ∧
+      ∀ N, IsDiagonalizable ((GroupScheme.baseChange (U N).ι).obj H) ∧
+        IsDiagonalizable ((GroupScheme.baseChange (U N).ι).obj K) := by
+  obtain ⟨e⟩ := hG
+  have := hq.mono_hom
+  have hGm : IsMultiplicativeType G := (isMultiplicativeType_diagonalizableGroup S M).of_iso e
+  have hGft : LocallyOfFiniteType G.X.hom :=
+    (hom_iff_of_iso (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) e).mpr
+      (inferInstanceAs (LocallyOfFiniteType (diagonalizableGroup S M).hom))
+  have hcl (N : Subgroup M) :
+      IsClopen {t | FibreLE h (splitSub e N) t ∧ FibreLE (splitSub e N) h t} := by
+    have := mono_splitSub e N
+    exact isClopen_eq hH (isMultiplicativeType_diagonalizableGroup S (M ⧸ N)) hGm
+  let U (N : Subgroup M) : S.Opens :=
+    ⟨{t | FibreLE h (splitSub e N) t ∧ FibreLE (splitSub e N) h t}, (hcl N).isOpen⟩
+  refine ⟨U, hcl, ?_, fun s ↦ exists_fibre_eq e h hH s,
+    fun N ↦ isDiagonalizable_of_forall_fibreEq hH h hq e N (U N) fun _ ht ↦ ht⟩
+  intro N N' hNN'
+  rw [Set.disjoint_left]
+  rintro t ⟨h1, h2⟩ ⟨h3, h4⟩
+  exact hNN' (le_antisymm (le_of_fibreLE_splitSub e (h4.trans h1))
+    (le_of_fibreLE_splitSub e (h2.trans h3)))
 
 omit [Mono h.hom.hom] in
 /-- IX.2.11 (i), last assertion: if `S` is connected and `G` is diagonalizable and of finite type, the subgroups of multiplicative type and
@@ -517,6 +702,27 @@ theorem isIsotrivial_of_connected [ConnectedSpace S] [LocallyOfFiniteType G.X.ho
     have h5 : IsIso (⊤ : S.Opens).ι := inferInstanceAs (IsIso S.topIso.hom)
     exact ⟨S', f ≫ (⊤ : S.Opens).ι, inferInstance, inferInstance, inferInstance, h4.of_comp' rfl⟩
   exact ⟨key h1, key h2⟩
+
+omit [Mono h.hom.hom] in
+/-- **IX.2.11 (ii)** for `S` quasi-compact or locally connected: let `G` be isotrivial and of finite
+type, `H` a subgroup of multiplicative type of `G` and `q : G ⟶ K` a faithfully flat and
+quasi-compact homomorphism with kernel `H`. There is a partition of `S` into open and closed subsets
+over each of which `H` and `K` are isotrivial. -/
+theorem exists_partition_isIsotrivial [LocallyOfFiniteType G.X.hom] (hG : IsIsotrivial G)
+    (hS : CompactSpace S ∨ LocallyConnectedSpace S) :
+    ∃ Q : Set (Set S), (∀ V ∈ Q, ∃ hV : IsClopen V,
+      IsIsotrivial ((GroupScheme.baseChange (Scheme.Opens.ι (⟨V, hV.isOpen⟩ : S.Opens))).obj H) ∧
+        IsIsotrivial ((GroupScheme.baseChange (Scheme.Opens.ι (⟨V, hV.isOpen⟩ : S.Opens))).obj K)) ∧
+      Q.PairwiseDisjoint id ∧ ⋃₀ Q = Set.univ := by
+  let P : Set S → Prop := fun V ↦ ∀ hV : IsOpen V,
+    IsIsotrivial ((GroupScheme.baseChange (Scheme.Opens.ι (⟨V, hV⟩ : S.Opens))).obj H) ∧
+      IsIsotrivial ((GroupScheme.baseChange (Scheme.Opens.ι (⟨V, hV⟩ : S.Opens))).obj K)
+  obtain ⟨Q, hQ, hd, hu⟩ := exists_isClopen_partition P (fun s ↦ by
+      obtain ⟨U, hs, hU, h1, h2⟩ := exists_isClopen_isIsotrivial hH h hq hG s
+      exact ⟨U, hU, hs, fun _ ↦ ⟨h1, h2⟩⟩)
+    (fun U V hU _ hVU hP _ ↦ ⟨isIsotrivial_restrict (U := ⟨U, hU.isOpen⟩) hVU (hP hU.isOpen).1,
+      isIsotrivial_restrict (U := ⟨U, hU.isOpen⟩) hVU (hP hU.isOpen).2⟩) hS
+  exact ⟨Q, fun V hV ↦ ⟨(hQ V hV).1, (hQ V hV).2 _⟩, hd, hu⟩
 
 omit [Mono h.hom.hom] in
 /-- IX.2.11 (iii), locally trivial groups. -/

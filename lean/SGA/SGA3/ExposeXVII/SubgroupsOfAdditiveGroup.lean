@@ -16,7 +16,8 @@ in `C` are a subgroup of `C` (`IsSubgroupPoly`). If `f` is not zero, we can assu
 * `eq_X_of_charZero`: in characteristic zero, the only such polynomial is `T`. So the closed subgroups are `0` and the additive group.
 * `exists_pow_of_coeff_ne_zero`: in characteristic `p`, only the powers `T ^ (p ^ n)` occur in `f`.
 
-Missing: the group schemes `α_{p^n}` and the twisted constant groups of 1.5 (iii), and the rest of XVII.
+1.5 (iii) (the extension by `α_{p^n}`, on points and on algebras) is in
+`AdditiveSubgroupExtensions`, 1.6 in `AdditiveSubgroupSplitting`.
 -/
 
 open Polynomial

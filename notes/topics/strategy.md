@@ -108,6 +108,26 @@ Stacks tag of the result: much of what this repo marked open is there.
   linter set). Pass `-DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false
   -Dweak.linter.mathlibStandardSet=true` to see what `lake build` will see.
 
+- **One missing Stacks module** whose imports are already built compiles in seconds:
+  `lake build StacksFrontier.A.B.C` (check `.lake/packages/Stacks/.lake/build/lib/lean/…olean`
+  first; loop-44 built `HenselianSection`, `UnramifiedCharacterizations`, `Unramified.Sections`).
+- **Pointwise properties and their largest open** (loop-44): `UnramifiedAt`, `EtaleAt`,
+  `largestOpen P f` with `largestOpen_isGreatest_etale` (0CEY), `exists_appLE_of_comp_ι`,
+  `comp_ι_of_appLE`, `isOpenImmersion_of_isSection` (024T), `unramifiedAt_tfae` (02GF),
+  `etaleAt_tfae` (02GU). The convenient `le_largestOpen_iff`, `mem_largestOpen_iff` and
+  `unramified_comp_ι_iff` in `Curves/NodalLocus` are private; use `largestOpen_isGreatest_etale`.
+  `Unramified` of an isomorphism: `unramified_iff_locallyOfFiniteType_and_formallyUnramified`
+  (instance search does not find `ContainsIdentities @Unramified`).
+- **Weakening a hypothesis down a chain of lemmas** (loop-44, SGA 3 IX 3.8 for locally nilpotent
+  ideals): define a disjunction (`NilpotentOn J X := IsNilpotent J ∨ (elementwise ∧ finite
+  type)`), thread it through the internal lemmas, and keep each public theorem's signature as a
+  one-line wrapper (`Or.inl`) beside a new `…_of_locallyNilpotent` (`Or.inr`). Callers elsewhere
+  do not change.
+- **Estimates in the open-items tables are often stale.** Search Stacks before sizing: SGA 4 V 0.1
+  with "pseudo-filtered" (estimated 40) was one `rw` from Stacks 04B0; SGA 4 III 5.1 (60) was a
+  mathlib instance on `CostructuredArrow.proj`. The other way round, most rows marked S in SGA 3
+  turned out M.
+
 ## Running many agents in parallel
 
 - **Concurrency.** Wave 1 ran 18 work streams in parallel. On 2026-09-25 the user capped the
@@ -153,6 +173,13 @@ Stacks tag of the result: much of what this repo marked open is there.
   `class_tensor` with `resUnits_resUnits` (deps.md).
   - Lesson: before defining a basic operation on a Foundations type, grep all of `lean/SGA` for
     the name and the concept, and put the construction next to the type's definition.
+  - The same holds across volumes (2026-12-08, loop-44): SGA 3 XVII 4.2.2 needed the Fitting
+    decomposition of a `p`-linear map, already proved for SGA 4 XVII 5.5.37
+    (`SemilinearFrobenius`). Only the name-clash grep for `iterKer` found it.
+  - Again (2026-12-08, loop-44): SGA 3 VI_A 2.6.3 (a) is SGA 1 VIII's
+    `exists_specializes_of_mem_closure_range`, found only after writing it a second time under
+    the same name. Before proving a general lemma, grep its statement (here `closure (Set.range`
+    with `⤳`), not just a guessed name.
 - **Other clashes**, found by loading every module at once:
   - `Pro.Representable` duplicated mathlib's `isCofiltered_elements` (F-Pro);
   - `DescentDatum.swapAct` was in both IX `QuasiAffineDescent` and `EffectiveGluing` (F-EGA-IX4).
@@ -191,6 +218,13 @@ Stacks tag of the result: much of what this repo marked open is there.
   - Slow files: the 3500-line `Abhyankar.lean` took 130–140 s and was then split (TAME-6,
     TAME-8). `QuasiCoherent/Descent` took about 70 s (F-QCoh-2). `Sheaf.H'` declarations are
     heavy to build (F-Coh-I).
+- **A change to every header invalidates every SGA `.olean`** (2026-12-07, sga4-42). Lake hashes the
+  source, so the license commit `cfcac3d` made the next `lake build` recompile all ~4,300 SGA modules
+  (not mathlib or Stacks). On 32 cores the full rebuild took about 45 minutes of wall time for the last
+  pass, a few hours in all. Batch header-wide edits right before a planned full build.
+- **Do not edit a barrel while `lake build` runs** (2026-12-07, sga4-42). Lake had already read the
+  barrel's imports; it then compiled the barrel against a new import whose `.olean` it had not
+  scheduled ("object file … does not exist"). Rerun `lake build` after such edits.
 - **Checking a patch to a shared file without editing it** (xi14, 2026-10-04). To check a
   refactor of a tracked file that many modules import (e.g. moving lemmas into `Devissage.lean`)
   without making everyone rebuild:
@@ -607,6 +641,11 @@ Checked against the code on 2026-10-04. Paths under `lean/SGA/`.
   (`ProjectiveLineCurve.isStandardSmoothOfRelativeDimension_polynomial`). To compute
   `f.appLE ⊤ V le_top x`, state it as `rfl` against `X.presheaf.map (homOfLE _).op (f.appTop x)`:
   `rw [Scheme.Hom.appLE]` does not fire under the coercion.
+- **`eqToHom` along equalities of opens** (loop-44, IX 4.1). Goals like
+  `(f.app (U.ι ''ᵁ ⊤) ≫ Z.presheaf.map (eqToHom _).op) (X.presheaf.map (eqToHom _).op s) = 0`
+  (from `morphismRestrict_appTop` and `Opens.topIso_inv`) defeat `rw`. State a helper with free
+  opens `U V W`, the equalities `h : V = U`, `hW : W = f ⁻¹ᵁ V` as hypotheses, prove it by
+  `subst h hW; simpa using hs`, and apply it with `_` for the proofs.
 - **Kernel `deterministic timeout` from `eqToHom` between sheaves (2026-10-04, xiii3).** A `def`
   whose body contains `eqToHom (congrArg (fun v ↦ (etalePullback v).obj F) e)` gets its proof
   abstracted to `foo._proof_1` (nested proof abstraction), while theorem statements keep the
@@ -875,7 +914,127 @@ Checked against the code on 2026-10-04. Paths under `lean/SGA/`.
       Prove that side fact as a `have` first.
     - The argument of `analyticAt_id` is named `z`, not `x`.
 
+- **Instances that go through `HasRingHomProperty` (2026-12-08, loop-44).** `IsZariskiLocalAtTarget
+  @Flat` and `(@Flat).HasOfPostcompProperty @IsOpenImmersion` are not found by instance search:
+  the generic instances take `[HasRingHomProperty P Q]` with `Q` not determined by `P`. Write
+  `HasRingHomProperty.instIsZariskiLocalAtTarget @Flat (Q := RingHom.Flat)`, then use
+  `IsZariskiLocalAtTarget.of_isPullback` (a map through an open immersion is a pullback of its
+  composite, because the open immersion is a monomorphism).
+- **Instances that instance search missed (2026-12-08, loop-44).** `IsAffineHom (pullback.snd
+  G.X.hom U.ι)` was not found in one file (it was in another); `isAffineHom_isStableUnderBaseChange
+  .of_isPullback (IsPullback.of_hasPullback _ _) inferInstance` works. Stacks'
+  `isReduced_of_smooth_of_isAffine f` failed to find a `Smooth f` that was a local `have`; pass it
+  with `@isReduced_of_smooth_of_isAffine _ _ _ hs _ _`. When `rw` across a stalk map at a point
+  whose type is only defeq (`(f ≫ g).base x` against `g.base (f.base x)`) gives an ill-typed
+  motive, transport with `congrArg (fun φ : A ⟶ B ↦ P φ) h` and `cast` instead.
+- **`change` and implicit transparency (2026-12-08, loop-44).** After `change` to a form whose
+  types only agree by unfolding a definition (`parallelPair … .obj`, `Functor.const … .obj`,
+  `projectorDiagram … .obj`), `rw` and instance search fail with "not type-correct under the
+  implicit transparency". Write the step as a term instead: `(Category.id_comp _).trans …`,
+  `he.left_cancellation f g h`, `congrArg (· ≫ x) h`. If the term being rewritten also occurs in
+  a type (as the transition map of a diagram does in the type of its cocones), prove the step for
+  an abstract variable first.
+
+- **Étale-local properties on the target (loop-44).** To check that `p : Y ⟶ S` is finite,
+  étale, ... on étale neighbourhoods of the points of `S`, do not build a quasi-compact
+  faithfully flat cover. Mathlib turns fpqc descent plus Zariski locality into an instance
+  `P.DescendsAlong (Surjective ⊓ Flat ⊓ LocallyOfFinitePresentation)`, and an étale map onto its
+  (open) image is such a cover. `ExposeX.of_forall_exists_etale` packages it: give for each
+  point an étale `f` with the point in its range and a pullback square of `p` along `f` where `P`
+  holds.
+
+- **SGA 3 VI_A over an artinian base (loop-44).** Most of §§0–2 is topological, and over an
+  artinian local `A` the map `G ⊗_A k ⟶ G` is a homeomorphism (`isHomeomorph_pullback_fst_residue`
+  in `ExposeVIA/ArtinianGroups`: a surjective closed immersion). Transport the statement over the
+  field through it. Two tools did the rest: `isPullback_pullback_map_left` makes the base change of
+  a homomorphism a pullback square (immersions pass to it), and Stacks' `pointsMulEquiv` puts the
+  multiplication of `G ⊗_A k` over that of `G`. For `G⁰` over `A` (2.3.1) no group structure is
+  built by hand: VI_B 3.4 represents the subgroup functor `G⁰` by any open set equal to Stacks'
+  `neutralLocus`.
+  Properties that are not topological come back from `G ⊗_A k` in three ways (VI_B 1.3, VI_A
+  1.3.1, 2.5.3): flatness by Stacks' `flat_of_flat_baseChange_thickening` (0CF3: needs the source
+  flat and of finite presentation over `A`, the target locally of finite type, and the morphism
+  over `k` flat; `G ⊗_A k ⟶ G` is a thickening); properties checked on fibres (unramified:
+  `formallyUnramified_of_fibres`; smooth, for flat `f`: `Smooth.of_smooth_fiberToSpecResidueField`)
+  because the fibres of `u` and `u ⊗_A k` are isomorphic (`fiber_of_pullback_map_residue`; a
+  closed immersion keeps residue fields); universal openness by descent along the surjection
+  `X ⊗_A k ⟶ X` (`universallyOpen_of_isArtinianRing`: every `A`-scheme is universally open).
+
+- (2026-12-09, loop-44) A bare `X ⟶ Y` in the *type* of a `def` over `Over T.left` can elaborate with
+  `catToReflQuiver.toQuiver`; `rw [lemma]` then fails on `_ ≫ f` although `exact` works. Use `erw`,
+  `mono_comp'`, and pass instances to `Grp.homMk` with `@` (`SubgroupConjugation.innerMap`).
+- (2026-12-09, loop-44) mathlib has `Pi.instCoalgebraStruct` on `ι → R` (every `e_i` group-like). A
+  different coalgebra on `Γ → k` (functions on a group, `Foundations/CommAlg/FunctionsBialgebra`)
+  must be a `def`, and statements must pass it with `@`; a bare `Coalgebra.comul f` picks mathlib's.
+- (2026-12-09, loop-44) `set B := Localization.Away (algebraMap A A₁ h)` followed by a `rw` with a
+  lemma over `B` can time out in `whnf`; spell `B` out and give `(A := …) (L := …)` explicitly.
+  `rw` of `LieModule.toEnd_baseChange` fails on `LieAlgebra.ad …`; state `have h : ad … = … :=
+  toEnd_baseChange …` first (XIV `StrictlyNilpotentConverse`).
+- (2026-12-09, loop-44) A `⊗` in a `structure` field needs `open MonoidalCategory`; for equality of
+  objects of a category of structures with a dependent field, `cases Z` fails ("failed to create
+  binder"): state the lemma on components and use structure eta (`ActionGradingEquivalence`).
+- (2026-12-09, loop-44) Stacks has useful lemmas behind `private` (e.g. projectivity over finite
+  products in `FpqcLocallyProjective`); copying them needs the Apache header and a line in
+  `COPYRIGHT.md` (`ExposeVIB/LocallyProjectiveModules`).
+
+- (2026-12-09, loop-44) `lake build` prints warnings as `warning: SGA/…:line:col: …`, so a filter
+  like `grep "SGA/.*warning"` misses all of them; use `grep "warning: SGA/<your file>"`. The
+  style linters (long lines, `show` for `change`) only run under `lake build`, not `lake env lean`.
+  The repo had about 51500 warnings on 2026-12-09, mostly long lines in older files.
+
+- **A whnf timeout can hide a type mismatch.** In `exact ⟨h1, h2, ⟨eG ≪≫ specGrpIsoOfBialgEquiv φ⟩⟩`
+  over a ring, the whole declaration timed out at `whnf`. Only `have e := specGrpIsoOfBialgEquiv φ`
+  on its own showed the cause: the lemma is stated over a field. When a proof times out, replace
+  pieces by `sorry` and elaborate each `have` on its own line. Check the hypotheses of reused lemmas
+  (`[Field k]` vs `[CommRing R]`), too (loop-44, VII_A `HeightOneAffineBase`).
+- **`span_induction` with the membership still in context.** After
+  `have hx' : x ∈ … := hx; rw [lieIdeal_oper_eq_linear_span] at hx'`, `clear hx` before
+  `induction hx' using Submodule.span_induction`. Otherwise the motive takes `hx` as an extra
+  argument, and `hy.add hz` fails with "`Function.add` not found" (loop-44, XVII `NilpotentLie`).
+
+- **Functors given by a `def` block instance search on their values.** With
+  `def algHomFunctor : Cᵒᵖ ⥤ Type w` (objects `A →ₐ[R] O(T)`), `TangentAt O (algHomFunctor ..) x M`
+  for `x : A →ₐ[R] O(T)` did not find `TangentAt`'s `Add`: instance search unifies at reducible
+  transparency and `(algHomFunctor R A O).obj (op T)` does not unfold. Make such functors `abbrev`.
+  Values of `Type`-valued functors need a coercion helper (`asAlgHom y : A →ₐ[R] O(T) := y`), and
+  `rw` with it fails on `ConcreteCategory.hom` applications: use `change` (loop-44, II
+  `AffineTangentVectors`).
+- **A module structure that depends on a point.** For "`M` is an `A`-module through `x`", take
+  `[Module A M]` and the hypothesis `(hx : ∀ a m, a • m = x a • m)` instead of an instance synonym;
+  for a family over `x` (a `Σ x, …`), use subtypes `{l : N →+ Γ // ∀ a w, l (a • w) = x a * l w}`
+  and `Sigma.ext` with `Subtype.heq_iff_coe_eq` (loop-44, II `TangentBundleAffine`).
+- **Tensoring with a module that is not flat.** To show that a map stays injective after `⊗ E`,
+  give it an `R`-linear left inverse; identities of linear maps then go through `rTensor`. `simp`
+  does not split `rTensor` of a sum of composites: compose at the level of linear maps first and
+  push the identity through with `congr($h.rTensor E x)` (loop-44, II `GoodTensorModules`).
+- **Give a term the type the instances are stated for.** If a point of `FunctorToTypes.prod X Y`
+  is written `((x, y) : X.obj U × Y.obj U)`, or a scalar is taken in `(structureRing S).obj (op T)`
+  when the action is on `Γ(T.left, ⊤)`, instance search does not unfold the `def` and fails
+  (`AddCommGroup (TangentAt …)`, `HSMul`), and `rw` cannot find patterns. Fix the type once: an
+  `abbrev prodPoint : (FunctorToTypes.prod X Y).obj U := (x, y)`, or `show Γ(T.left, ⊤) from a`
+  (loop-44, II `TangentProducts`, `LieVectorFibration`).
+- **Subgroup functors and (E), goodness.** Every subgroup functor of a group with (E) has (E): the
+  lift is `inl^*a · (ρ^*c)⁻¹ · inr^*b`, written out (in this order; no commutativity). Its `𝓛ie` is
+  good iff it is saturated (`t z ∈ Lie(K)` ⇒ `z ∈ Lie(K)`), given `𝓛ie(G)` good. All the
+  "centralizer/normalizer is good" statements of SGA 3 II 5.2.3, 5.3.1 reduce to saturation
+  (loop-44, II `GoodSubgroups`, `SubgroupCentralizersGood`, `NormalizerLie`).
+- **Hopf algebra identities without Sweedler sums.** Write the maps as composites of `rTensor`,
+  `lTensor`, `assoc.symm`, `mul'`, `comul`, then rewrite pointwise: `lTensor_comp_rTensor` to swap,
+  naturality of `assoc.symm` (by `TensorProduct.induction_on`), `Coalgebra.coassoc_symm_apply`,
+  `HopfAlgebra.mul_antipode_rTensor_comul`, `Coalgebra.rTensor_counit_comul`; merge two `rTensor`s
+  with a local `f.rTensor A (g.rTensor A w) = (f ∘ₗ g).rTensor A w`. Maps of `A`-algebras out of
+  `A ⊗[R] B`: `Algebra.TensorProduct.lift`, and `Algebra.TensorProduct.ext` where the `includeLeft`
+  part is `Subsingleton.elim`. Cotangent modules of equal ideals: a lemma proved by `subst`
+  (loop-44, II `HopfKaehler`: `Ω_{A/R} ≅ A ⊗ ω`, about 270 lines).
+
 ## Already in mathlib (don't rebuild)
+
+- (2026-12-09, loop-44) Hilbert 90 (Noether's form): `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`.
+  Finite field extensions of any degree: `FiniteField.Extension k p n` (lives in `Type`). Standard
+  étale algebras: `StandardEtalePair` (`lift`, `HasMap`, `Algebra.Etale` instance). Faithfully flat
+  descent of projectivity (Raynaud–Gruson): Stacks' `Module.Projective.of_projective_tensorProduct`.
+  Cauchy: `exists_prime_orderOf_dvd_card'`; `p`-group fixed points:
+  `IsPGroup.exists_fixed_point_of_prime_dvd_card_of_fixed_point`.
 - **Local commutative algebra (2026-10-04, local-alg).** Valuation rings dominating a local
   subring: `IsLocalRing.exists_factor_valuationRing`, `LocalSubring.exists_le_valuationSubring`,
   localization of a subring as a `LocalSubring`: `LocalSubring.ofPrime` (with its
@@ -1000,6 +1159,11 @@ Checked against the code on 2026-10-04. Paths under `lean/SGA/`.
   `appLE_comp_appLE_eq`, `range_lid_rTensor`, `isContinuous_iff_isOpen_stabilizer`,
   `finitePresentation_of_finite_etale`.
 
+- `SymmetricAlgebra R M`: the universal property (`lift`), the bialgebra with `ι x` primitive
+  (`Mathlib/RingTheory/Bialgebra/SymmetricAlgebra`), and `Algebra S (SymmetricAlgebra R M)` for any
+  `S` below `R` (through `RingCon.Quotient`). Not there (2026-12-09): the antipode (added in
+  `ExposeI/VectorGroups`) and base change (`ExposeI/VectorBaseChange`).
+
 ## Claims that turned out false
 
 Each correction to SGA is recorded with its Lean proof in the "Found during the Lean formalization"
@@ -1095,3 +1259,54 @@ were met in a single round:
 - **Sheaf-level Exposé III.** Hand-built chart presheaves could not be connected to the
   Foundations cohomology. When you build a sheaf, build it as `Scheme.Modules` from the start
   (hard-parts §2).
+
+## ε-derivations as a fixed set of ring homomorphisms (loop-44)
+
+To show that derivations at the unit `A → B` are closed under some ring operation (brackets,
+`p`-th powers), do not compute with Sweedler sums. Write the condition as an identity
+`D ∘ μ = ε ⊗ D + D ⊗ ε` in the convolution algebra `WithConv (A ⊗ A →ₗ B)`. All three maps are ring
+homomorphisms out of `WithConv (A →ₗ B)` (mathlib: `convMul_comp_coalgHom_distrib` with
+`Bialgebra.mulCoalgHom`; `TensorProduct.map_convMul_map` then `algHom_comp_convMul_distrib`), and
+the images of `ε ⊗ -` and `- ⊗ ε` commute. Closure is then formal: `map_pow` and
+`add_pow_char_of_commute`. `CharP` of a convolution algebra comes from
+`charP_of_injective_algebraMap`. See `SGA3/ExposeVIIA/LiePAlgebraFunctor`.
+
+## Hopf identities through groups of points (loop-44)
+
+An identity between algebra maps out of a commutative Hopf algebra `A` can often be proved in the
+group of points `WithConv (A →ₐ[R] C)` (`AffOver.pointsGroup`). Write the maps as products of
+points: the conjugation coaction is `g⁻¹ x g` for the two inclusions `x, g : A → A ⊗ A`. Compose
+with algebra maps (a `MonoidHom` of point groups, `AlgHom.comp_convMul_distrib`). Coassociativity
+then becomes a group identity, and no Sweedler sums or `Δ ∘ S` formulas are needed. To pass to
+derivations, use the dual numbers: a derivation `D` at the unit is the point `ε + D ε` with values
+in `B[ε]` (`HopfAdjoint.dualPointAlgHom`). Take `ε`-parts at the end. See
+`SGA3/ExposeII/CoadjointComodule`, `SGA3/ExposeXIX/RootWeightsLie`.
+
+Instance traps there:
+- `*` on `WithConv (A →ₐ C)` comes from mathlib's `Monoid`, but `⁻¹` comes from `pointsGroup`, so
+  `simp [mul_assoc]` and `group` fail on the goal. State the step for an abstract `[Group G]` and
+  apply it with explicit arguments.
+- Lemmas with `[CommRing B]` (`HopfAdjoint.comp_conj`, ...) do not unify with a `MonoidAlgebra`
+  codomain (`CommRing.toCommSemiring.toSemiring` against `MonoidAlgebra.semiring`). Use mathlib's
+  `[Semiring]`-level lemmas (`LinearMap.algHom_comp_convMul_distrib`).
+
+## Finite computations with `decide +kernel` (loop-44)
+
+For statements over all permutations of a small `Fin n`, state the condition as a `Matrix`
+equality (`A.submatrix σ σ = A` is decidable; the entrywise `∀ i j, A (σ i) (σ j) = A i j` found
+no instance) and count with `(Finset.univ.filter …).card`. Plain `decide` hits `maxRecDepth`
+from about 720 permutations. `decide +kernel` checks 720 permutations in about 5 s and 5040 in
+about 35 s, with only the standard axioms (no `native_decide`). See
+`SGA3/ExposeXXI/DynkinAutomorphismList`.
+
+## A second module structure on an existing type (loop-44)
+
+When a type already has a `Module A` instance and you need another one (e.g. `A ⊗ Ω` with `A` acting
+through `Δ`), make a type synonym (`def TwTensor := A ⊗[R] Ω[A⁄R]`, instances by `inferInstanceAs`),
+put the new action on it with `Module.compHom _ (f : A →+* Module.End R M)`, and add
+`untw : TwTensor ≃ₗ[R] A ⊗ Ω := LinearEquiv.refl _ _` with an `rfl` lemma
+`untw (a • m) = act (Δ a) (untw m)`. Don't cast with `show … from`: it elaborates to `have` and
+`rw` can't see through it. Sweedler identities are easiest as identities of linear maps: write the
+summand as `TensorProduct.lift` of a bilinear map built from `compl₂`/`∘ₗ`, prove the `tmul` case by
+`rw`, and move between `rTensor comul ∘ comul` and `lTensor comul ∘ comul` with
+`Coalgebra.coassoc_apply`/`coassoc_symm_apply` (`ExposeII/InvariantDifferentials`).

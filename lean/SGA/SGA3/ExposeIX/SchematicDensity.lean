@@ -15,6 +15,8 @@ A family of morphisms `f i : Z i ⟶ X` is schematically dense if a function on 
 all `Z i` are zero (`IsSchematicallyDense`). SGA has families of subschemes; here the `f i` may be any morphisms.
 
 * 4.1: `isIso_of_dense` and `hom_ext_of_dense`: the definition of SGA with closed subschemes, and the form with separated schemes.
+  Conversely (`hom_ext_of_isIso`, `isSchematicallyDense_of_isIso`), SGA's definition gives the form with separated schemes (the
+  equalizer is a closed subscheme), and that form gives ours with `Y = 𝔸¹_ℤ`, so the three are equivalent.
 * 4.2: `dense_of_nilpotent`. 4.3: `dense_of_fibres`. 4.4: `dense_baseChange_of_fibres`. 4.5.0: `dense_of_faithfullyFlat`.
   4.5: `dense_field_iff`. 4.6: `dense_opens_of_fibres`, for `X` locally noetherian.
 * 4.7: `dense_torsion`: in a group of multiplicative type and of finite type, the kernels of `x ↦ xⁿ` are schematically dense, over any base.
@@ -46,7 +48,8 @@ theorem dense_restrict (hf : IsSchematicallyDense f) (U : X.Opens) : IsSchematic
   exact h1
 
 /-- IX.4.1: let the family `f i : Z i ⟶ X` be schematically dense, `U` an open subset of `X` and `j : U' ⟶ U` a closed immersion. If all
-`f i⁻¹ U ⟶ U` factor through `j`, then `j` is an isomorphism. SGA takes this as the definition; only this direction is proved here. -/
+`f i⁻¹ U ⟶ U` factor through `j`, then `j` is an isomorphism. SGA takes this as the definition; the converse is
+`isSchematicallyDense_of_isIso`. -/
 theorem isIso_of_dense (hf : IsSchematicallyDense f) {U : X.Opens} {U' : Scheme.{u}} (j : U' ⟶ U) [IsClosedImmersion j]
     (h : ∀ i, ∃ l : (f i ⁻¹ᵁ U).toScheme ⟶ U', l ≫ j = f i ∣_ U) : IsIso j := by
   have h1 (V : U.toScheme.Opens) : Function.Injective (j.app V) := by
@@ -93,6 +96,68 @@ theorem hom_ext_of_dense (hf : IsSchematicallyDense f) {S Y : Scheme.{u}} (y : Y
       Category.comp_id] at e1 e2
     rw [e1, e2]
   rwa [cancel_epi] at h4
+
+/-- IX.4.1, the form with separated schemes from SGA's definition: if every closed immersion
+`j : U' ⟶ U` into an open subset of `X` through which all `f i⁻¹ U ⟶ U` factor is an isomorphism,
+then two `S`-morphisms from `U` to a separated `S`-scheme which agree on all `f i⁻¹ U` are equal:
+their equalizer, the inverse image of the diagonal, is such a `j`. -/
+theorem hom_ext_of_isIso
+    (h : ∀ (U : X.Opens) (U' : Scheme.{u}) (j : U' ⟶ U) [IsClosedImmersion j],
+      (∀ i, ∃ l : (f i ⁻¹ᵁ U).toScheme ⟶ U', l ≫ j = f i ∣_ U) → IsIso j)
+    {S Y : Scheme.{u}} (y : Y ⟶ S) [IsSeparated y] {U : X.Opens} (u v : U.toScheme ⟶ Y)
+    (huv : u ≫ y = v ≫ y) (hi : ∀ i, (f i ∣_ U) ≫ u = (f i ∣_ U) ≫ v) : u = v := by
+  let w : U.toScheme ⟶ pullback y y := pullback.lift u v huv
+  let j := pullback.snd (pullback.diagonal y) w
+  have : IsClosedImmersion j := inferInstance
+  have hfac (i : I) : ((f i ∣_ U) ≫ u) ≫ pullback.diagonal y = (f i ∣_ U) ≫ w := by
+    apply pullback.hom_ext
+    · rw [Category.assoc, pullback.diagonal_fst, Category.comp_id, Category.assoc, pullback.lift_fst]
+    · rw [Category.assoc, pullback.diagonal_snd, Category.comp_id, Category.assoc, pullback.lift_snd,
+        hi i]
+  have := h U _ j fun i ↦ ⟨pullback.lift _ _ (hfac i), pullback.lift_snd _ _ _⟩
+  have hc := pullback.condition (f := pullback.diagonal y) (g := w)
+  have e1 : j ≫ u = pullback.fst (pullback.diagonal y) w :=
+    calc j ≫ u = j ≫ w ≫ pullback.fst y y := by rw [pullback.lift_fst]
+      _ = pullback.fst (pullback.diagonal y) w ≫ pullback.diagonal y ≫ pullback.fst y y := by
+        rw [← Category.assoc, ← hc, Category.assoc]
+      _ = _ := by simp
+  have e2 : j ≫ v = pullback.fst (pullback.diagonal y) w :=
+    calc j ≫ v = j ≫ w ≫ pullback.snd y y := by rw [pullback.lift_snd]
+      _ = pullback.fst (pullback.diagonal y) w ≫ pullback.diagonal y ≫ pullback.snd y y := by
+        rw [← Category.assoc, ← hc, Category.assoc]
+      _ = _ := by simp
+  exact (cancel_epi j).1 (e1.trans e2.symm)
+
+/-- A function vanishing on `f`, transported along equalities of open subsets, still vanishes. -/
+lemma app_map_eqToHom_eq_zero {X Z : Scheme.{u}} (g : Z ⟶ X) {U V : X.Opens} {W : Z.Opens}
+    (h : V = U) (hW : W = g ⁻¹ᵁ V) (s : Γ(X, U)) (hs : g.app U s = 0) :
+    (g.app V ≫ Z.presheaf.map (eqToHom hW).op) (X.presheaf.map (eqToHom h).op s) = 0 := by
+  subst h hW
+  simpa using hs
+
+/-- IX.4.1, converse: SGA's definition implies ours. A function `s` on `U` is a morphism
+`U ⟶ 𝔸¹_ℤ`; if it vanishes on the `f i`, it agrees there with `0`, so it is `0`. -/
+theorem isSchematicallyDense_of_isIso
+    (h : ∀ (U : X.Opens) (U' : Scheme.{u}) (j : U' ⟶ U) [IsClosedImmersion j],
+      (∀ i, ∃ l : (f i ⁻¹ᵁ U).toScheme ⟶ U', l ≫ j = f i ∣_ U) → IsIso j) :
+    IsSchematicallyDense f := by
+  intro U s hs
+  let e := AffineSpace.toSpecMvPolyIntEquiv (X := U.toScheme) PUnit.{u + 1}
+  let u := e.symm fun _ ↦ U.topIso.inv s
+  let v := e.symm fun _ ↦ 0
+  have key (i : I) : (f i ∣_ U).appTop (U.topIso.inv s) = 0 := by
+    rw [morphismRestrict_appTop, Scheme.Opens.topIso_inv]
+    exact app_map_eqToHom_eq_zero (f i) _ _ s (hs i)
+  have huv : u = v := by
+    refine hom_ext_of_isIso h (terminal.from _) u v (terminal.hom_ext _ _) fun i ↦ ?_
+    apply (AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).injective
+    funext k
+    rw [AffineSpace.toSpecMvPolyIntEquiv_comp, AffineSpace.toSpecMvPolyIntEquiv_comp]
+    simp only [u, v, e, Equiv.apply_symm_apply]
+    exact (key i).trans (map_zero _).symm
+  have := congrFun (congrArg e huv) PUnit.unit
+  simp only [u, v, Equiv.apply_symm_apply] at this
+  exact (ConcreteCategory.bijective_of_isIso U.topIso.inv).1 (this.trans (map_zero _).symm)
 
 end Definition
 

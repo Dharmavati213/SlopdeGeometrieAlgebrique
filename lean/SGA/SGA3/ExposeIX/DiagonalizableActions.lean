@@ -13,7 +13,13 @@ Let `X = Spec B` be an affine scheme over `S = Spec R`, with an action of `D_S(M
 
 * `exists_coaction`: there is a coaction `φ : B → B[M]` such that the character `χ` of `M` sends the point `x : B → Γ(T)` to the point
   `b ↦ ∑ x(b_m) χ(m)`, where `φ b = ∑ b_m e_m`. So `B` is graded by `M` (I 4.7.3).
+* `exists_act_of_isCoaction`: conversely, a coaction defines an action with this formula (I 4.7.3.1:
+  actions of `D(M)` on `Spec B` are the gradings of the algebra `B` by `M`).
+* `equivariant_iff_coaction`: an algebra map is equivariant iff it respects the coactions (the
+  morphisms in I 4.7.3.1).
+* `coactionEquivAct`: the bijection between coactions and actions (the objects in I 4.7.3.1).
 * `act_eq_snd_of_affine`: if the action is trivial over `Spec (R / J)`, with `J` nilpotent, it is trivial (IX 3.8, the affine case).
+* `act_eq_snd_of_affine_of_finiteType`: the same for `B` of finite type and `J` locally nilpotent, as in SGA.
 -/
 
 universe u
@@ -272,12 +278,15 @@ noncomputable def toClosed {J : Ideal R} (T : Over (Spec (.of R))) (h : ∀ r �
     rw [Scheme.Hom.toRingHom_toSpecΓ_comp]
     rfl)
 
-/-- IX.3.8, for a diagonalizable group which acts on an affine scheme: if the action is trivial over `Spec (R / J)`, with `J` nilpotent,
-it is trivial. -/
-theorem act_eq_snd_of_affine (hact : IsAct act) {J : Ideal R} (hJ : IsNilpotent J)
+/-- IX.3.8, the affine case, first step: let `φ : B → B[M]` be the coaction. If the action is trivial over `Spec (R / J)`, then the
+coefficients of `φ b` in the degrees `m ≠ 1` are in `J B`. -/
+theorem coeff_mem_of_trivial {J : Ideal R}
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B),
-      lift g x ≫ act = x) : act = snd _ _ := by
-  obtain ⟨φ, hφ, hev⟩ := exists_coaction hact
+      lift g x ≫ act = x)
+    {φ : B →ₐ[R] MonoidAlgebra B M}
+    (hev : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B),
+      pr (lift g x ≫ act) = (evalHom g x).comp (φ : B →+* MonoidAlgebra B M))
+    (b : B) (m : M) (hm : m ≠ 1) : (φ b).coeff m ∈ J • (⊤ : Submodule R B) := by
   let I : Ideal B := J.map (algebraMap R B)
   let C := MonoidAlgebra (B ⧸ I) M
   have hC (r : R) (hr : r ∈ J) : algebraMap R C r = 0 := by
@@ -290,45 +299,237 @@ theorem act_eq_snd_of_affine (hact : IsAct act) {J : Ideal R} (hJ : IsNilpotent 
   have hx (b : B) : pr x b = specΓ R C (MonoidAlgebra.single 1 (Ideal.Quotient.mk I b)) := congr($(pr_algPt θ) b)
   have hg (m : M) : ((diagonalizableGroupPoints (specT R C) g m : _ˣ) : Γ((specT R C).left, ⊤)) =
     specΓ R C (MonoidAlgebra.single m 1) := charPt_apply (univChar (B ⧸ I) M) m
-  have hcoeff (b : B) (m : M) (hm : m ≠ 1) : (φ b).coeff m ∈ J • (⊤ : Submodule R B) := by
-    have h1 := h (toClosed (specT R C) fun r hr ↦ by rw [toRingHom_specMap, hC r hr, map_zero]) g x
-    have h2 : pr x b = evalHom g x (φ b) := by
-      have := congr($(hev g x) b)
-      rw [h1] at this
-      exact this
-    have h3 : evalHom g x (φ b) = specΓ R C ((φ b).coeff.sum fun m c ↦ MonoidAlgebra.single m (Ideal.Quotient.mk I c)) := by
-      conv_lhs => rw [← MonoidAlgebra.sum_coeff_single (φ b)]
-      rw [Finsupp.sum, Finsupp.sum, map_sum, map_sum]
-      refine Finset.sum_congr rfl fun n _ ↦ ?_
-      rw [evalHom_single, hx, hg, ← map_mul, MonoidAlgebra.single_mul_single, _root_.one_mul, _root_.mul_one]
-    have h4 : (MonoidAlgebra.single 1 (Ideal.Quotient.mk I b) : C) =
-        (φ b).coeff.sum fun m c ↦ MonoidAlgebra.single m (Ideal.Quotient.mk I c) :=
-      specΓ_injective (R := R) C ((hx b).symm.trans (h2.trans h3))
-    have h5 := congrArg (fun c : C ↦ c.coeff m) h4
-    have h6 : (MonoidAlgebra.single 1 (Ideal.Quotient.mk I b) : C).coeff m = 0 := Finsupp.single_eq_of_ne hm
-    have h7 : ((φ b).coeff.sum fun m c ↦ (MonoidAlgebra.single m (Ideal.Quotient.mk I c) : C)).coeff m =
-        Ideal.Quotient.mk I ((φ b).coeff m) := by
-      classical
-      rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
-      by_cases hn : m ∈ (φ b).coeff.support
-      · rw [Finset.sum_eq_single m]
-        · exact Finsupp.single_eq_same
-        · intro n _ hnm
-          exact Finsupp.single_eq_of_ne (Ne.symm hnm)
-        · exact fun h ↦ (h hn).elim
-      · rw [Finset.sum_eq_zero, Finsupp.notMem_support_iff.mp hn, map_zero]
-        intro n hnm
-        exact Finsupp.single_eq_of_ne fun e ↦ hn (e ▸ hnm)
-    have h8 : Ideal.Quotient.mk I ((φ b).coeff m) = 0 := h7.symm.trans (h5.symm.trans h6)
-    rw [Ideal.smul_top_eq_map]
-    exact Ideal.Quotient.eq_zero_iff_mem.mp h8
-  have hone (b : B) : φ b = MonoidAlgebra.single 1 b := hφ.eq_single_one_of_nilpotent hJ hcoeff b
+  have h1 := h (toClosed (specT R C) fun r hr ↦ by rw [toRingHom_specMap, hC r hr, map_zero]) g x
+  have h2 : pr x b = evalHom g x (φ b) := by
+    have := congr($(hev g x) b)
+    rw [h1] at this
+    exact this
+  have h3 : evalHom g x (φ b) = specΓ R C ((φ b).coeff.sum fun m c ↦ MonoidAlgebra.single m (Ideal.Quotient.mk I c)) := by
+    conv_lhs => rw [← MonoidAlgebra.sum_coeff_single (φ b)]
+    rw [Finsupp.sum, Finsupp.sum, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun n _ ↦ ?_
+    rw [evalHom_single, hx, hg, ← map_mul, MonoidAlgebra.single_mul_single, _root_.one_mul, _root_.mul_one]
+  have h4 : (MonoidAlgebra.single 1 (Ideal.Quotient.mk I b) : C) =
+      (φ b).coeff.sum fun m c ↦ MonoidAlgebra.single m (Ideal.Quotient.mk I c) :=
+    specΓ_injective (R := R) C ((hx b).symm.trans (h2.trans h3))
+  have h5 := congrArg (fun c : C ↦ c.coeff m) h4
+  have h6 : (MonoidAlgebra.single 1 (Ideal.Quotient.mk I b) : C).coeff m = 0 := Finsupp.single_eq_of_ne hm
+  have h7 : ((φ b).coeff.sum fun m c ↦ (MonoidAlgebra.single m (Ideal.Quotient.mk I c) : C)).coeff m =
+      Ideal.Quotient.mk I ((φ b).coeff m) := by
+    classical
+    rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    by_cases hn : m ∈ (φ b).coeff.support
+    · rw [Finset.sum_eq_single m]
+      · exact Finsupp.single_eq_same
+      · intro n _ hnm
+        exact Finsupp.single_eq_of_ne (Ne.symm hnm)
+      · exact fun h ↦ (h hn).elim
+    · rw [Finset.sum_eq_zero, Finsupp.notMem_support_iff.mp hn, map_zero]
+      intro n hnm
+      exact Finsupp.single_eq_of_ne fun e ↦ hn (e ▸ hnm)
+  have h8 : Ideal.Quotient.mk I ((φ b).coeff m) = 0 := h7.symm.trans (h5.symm.trans h6)
+  rw [Ideal.smul_top_eq_map]
+  exact Ideal.Quotient.eq_zero_iff_mem.mp h8
+
+/-- If the coaction is trivial, `φ b = b` for every `b`, then the action is trivial. -/
+theorem act_eq_snd_of_eq_single {φ : B →ₐ[R] MonoidAlgebra B M}
+    (hev : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B),
+      pr (lift g x ≫ act) = (evalHom g x).comp (φ : B →+* MonoidAlgebra B M))
+    (hone : ∀ b : B, φ b = MonoidAlgebra.single 1 b) : act = snd _ _ := by
   have h1 : lift (fst _ _) (snd _ _) ≫ act = snd _ _ := by
     refine pr_injective (RingHom.ext fun b ↦ ?_)
     rw [hev, RingHom.comp_apply]
     change evalHom _ _ (φ b) = _
     rw [hone, evalHom_single, map_one, Units.val_one, _root_.mul_one]
   rwa [lift_fst_snd, Category.id_comp] at h1
+
+
+/-- `evalHom g x` sends `∑ c_m e_m` to `∑ x(c_m) χ_g(m)`. -/
+lemma evalHom_apply {T : Over (Spec (.of R))} (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+    (x : T ⟶ specT R B) (c : MonoidAlgebra B M) :
+    evalHom g x c = c.coeff.sum fun m b ↦ pr x b * diagonalizableGroupPoints T g m := by
+  conv_lhs => rw [← MonoidAlgebra.sum_coeff_single c]
+  rw [Finsupp.sum, map_sum]
+  refine Finset.sum_congr rfl fun m _ ↦ ?_
+  rw [evalHom_single]
+
+/-- `evalHom` is natural in `T`. -/
+lemma evalHom_comp {T T' : Over (Spec (.of R))} (k : T' ⟶ T)
+    (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B) :
+    evalHom (k ≫ g) (k ≫ x) = k.left.appTop.hom.comp (evalHom g x) := by
+  refine RingHom.ext fun c ↦ ?_
+  rw [evalHom_apply, RingHom.comp_apply, evalHom_apply, Finsupp.sum, Finsupp.sum, map_sum]
+  refine Finset.sum_congr rfl fun m _ ↦ ?_
+  rw [pr_comp, diagonalizableGroupPoints_comp, map_mul]
+  rfl
+
+/-- **I.4.7.3.1**, the converse of `exists_coaction`: a coaction `φ : B → B[M]` of `R[M]` on `B`
+(a grading of the algebra `B` by `M`) defines an action of `D(M)` on `Spec B`, by the formula
+`(χ, x) ↦ (b ↦ ∑ x(b_m) χ(m))`, where `φ b = ∑ b_m e_m`. -/
+theorem exists_act_of_isCoaction {φ : B →ₐ[R] MonoidAlgebra B M} (hφ : GradedTorsor.IsCoaction φ) :
+    ∃ act : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ specT R B ⟶ specT R B,
+      IsAct act ∧ ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+        (x : T ⟶ specT R B), pr (lift g x ≫ act) = (evalHom g x).comp (φ : B →+* MonoidAlgebra B M) := by
+  let D := (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X
+  let θ : B →+* Γ((D ⊗ specT R B).left, ⊤) :=
+    (evalHom (fst D (specT R B)) (snd D (specT R B))).comp (φ : B →+* MonoidAlgebra B M)
+  have hθ : ∀ r, θ (algebraMap R B r) = Scheme.Hom.toRingHom (D ⊗ specT R B).hom r := by
+    intro r
+    have h1 : (φ : B →+* MonoidAlgebra B M) (algebraMap R B r) =
+        MonoidAlgebra.single 1 (algebraMap R B r) := by
+      rw [RingHom.coe_coe, AlgHom.commutes]
+      rfl
+    rw [RingHom.comp_apply, h1, evalHom_single, map_one, Units.val_one, _root_.mul_one,
+      pr_algebraMap]
+  let act : D ⊗ specT R B ⟶ specT R B := ofRing θ hθ
+  have hform : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B), pr (lift g x ≫ act) =
+        (evalHom g x).comp (φ : B →+* MonoidAlgebra B M) := by
+    intro T g x
+    rw [pr_comp, pr_ofRing]
+    have := evalHom_comp (lift g x) (fst D (specT R B)) (snd D (specT R B))
+    rw [lift_fst, lift_snd] at this
+    rw [this]
+    rfl
+  refine ⟨act, ⟨fun T x ↦ pr_injective ?_, fun T g g' x ↦ pr_injective ?_⟩, hform⟩
+  · rw [hform]
+    refine RingHom.ext fun b ↦ ?_
+    rw [RingHom.comp_apply, evalHom_apply]
+    have h1 : diagonalizableGroupPoints T (1 : T ⟶ D) = 1 := map_one _
+    simp only [h1, MonoidHom.one_apply, Units.val_one, _root_.mul_one]
+    rw [← map_finsuppSum]
+    exact congrArg (pr x) (hφ.counit b)
+  · rw [hform, hform]
+    refine RingHom.ext fun b ↦ ?_
+    rw [RingHom.comp_apply, RingHom.comp_apply, evalHom_apply, evalHom_apply]
+    refine Finsupp.sum_congr fun m _ ↦ ?_
+    rw [hform, RingHom.comp_apply, RingHom.coe_coe, hφ.coassoc b m, evalHom_single, map_mul,
+      MonoidHom.mul_apply, Units.val_mul]
+    ring
+
+/-- The point `x ≫ Spec u` corresponds to `x ∘ u`. -/
+lemma pr_comp_algPt {B' : Type u} [CommRing B'] [Algebra R B'] {T : Over (Spec (.of R))}
+    (y : T ⟶ specT R B) (u : B' →ₐ[R] B) :
+    pr (y ≫ algPt u) = (pr y).comp (u : B' →+* B) := by
+  rw [pr_comp, pr_algPt]
+  rfl
+
+/-- `evalHom` after `Spec u`. -/
+lemma evalHom_comp_algPt {B' : Type u} [CommRing B'] [Algebra R B'] {T : Over (Spec (.of R))}
+    (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B) (u : B' →ₐ[R] B) :
+    evalHom g (x ≫ algPt u) = (evalHom g x).comp (MonoidAlgebra.mapRingHom M (u : B' →+* B)) := by
+  refine MonoidAlgebra.ringHom_ext (fun b ↦ ?_) (fun m ↦ ?_)
+  · rw [RingHom.comp_apply, MonoidAlgebra.mapRingHom_single, evalHom_single, evalHom_single,
+      pr_comp_algPt]
+    rfl
+  · rw [RingHom.comp_apply, MonoidAlgebra.mapRingHom_single, map_one, evalHom_single,
+      evalHom_single, map_one, map_one]
+
+/-- **I.4.7.3.1**, morphisms: let `D(M)` act on `Spec B` and on `Spec B'`, with coactions `φ`,
+`φ'`. An algebra map `u : B' → B` gives an equivariant morphism `Spec B ⟶ Spec B'` iff it is
+compatible with the coactions, that is, respects the gradings. -/
+theorem equivariant_iff_coaction {B' : Type u} [CommRing B'] [Algebra R B']
+    {act : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ specT R B ⟶ specT R B}
+    {act' : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ specT R B' ⟶ specT R B'}
+    {φ : B →ₐ[R] MonoidAlgebra B M} {φ' : B' →ₐ[R] MonoidAlgebra B' M}
+    (hφ : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B), pr (lift g x ≫ act) = (evalHom g x).comp (φ : B →+* MonoidAlgebra B M))
+    (hφ' : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B'),
+        pr (lift g x ≫ act') = (evalHom g x).comp (φ' : B' →+* MonoidAlgebra B' M))
+    (u : B' →ₐ[R] B) :
+    (∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B), (lift g x ≫ act) ≫ algPt u = lift g (x ≫ algPt u) ≫ act') ↔
+      ∀ b : B', φ (u b) = MonoidAlgebra.mapRingHom M (u : B' →+* B) (φ' b) := by
+  constructor
+  · intro h b
+    -- evaluate at the universal point of `D(M) × Spec B`
+    let C := MonoidAlgebra B M
+    let g₀ : specT R C ⟶ diagonalizableGroup (Spec (.of R)) M := charPt (univChar B M)
+    let x₀ : specT R C ⟶ specT R B := algPt (MonoidAlgebra.singleOneAlgHom : B →ₐ[R] C)
+    have hev : evalHom g₀ x₀ = specΓ R C := by
+      refine MonoidAlgebra.ringHom_ext (fun b ↦ ?_) (fun m ↦ ?_)
+      · rw [evalHom_single, map_one, Units.val_one, _root_.mul_one, pr_algPt]
+        rfl
+      · rw [evalHom_single, pr_algPt, RingHom.comp_apply, charPt_apply, map_one, map_one,
+          _root_.one_mul]
+        rfl
+    have h1 := congrArg pr (h g₀ x₀)
+    rw [pr_comp_algPt, hφ, hφ', evalHom_comp_algPt, hev] at h1
+    exact specΓ_injective (R := R) C congr($h1 b)
+  · intro h T g x
+    refine pr_injective (RingHom.ext fun b ↦ ?_)
+    rw [pr_comp_algPt, hφ, hφ', evalHom_comp_algPt, RingHom.comp_apply, RingHom.comp_apply,
+      RingHom.comp_apply, RingHom.comp_apply]
+    exact congrArg (evalHom g x) (h b)
+
+/-- At the universal point of `D(M) × Spec B`, `evalHom` is `specΓ`. -/
+lemma evalHom_univ : evalHom (charPt (univChar B M) : specT R (MonoidAlgebra B M) ⟶ _)
+    (algPt (MonoidAlgebra.singleOneAlgHom : B →ₐ[R] MonoidAlgebra B M)) =
+      specΓ R (MonoidAlgebra B M) := by
+  refine MonoidAlgebra.ringHom_ext (fun b ↦ ?_) (fun m ↦ ?_)
+  · rw [evalHom_single, map_one, Units.val_one, _root_.mul_one, pr_algPt]
+    rfl
+  · rw [evalHom_single, pr_algPt, RingHom.comp_apply, charPt_apply, map_one, map_one,
+      _root_.one_mul]
+    rfl
+
+/-- A coaction is determined by the formula of `exists_coaction`. -/
+lemma coaction_ext {φ φ' : B →ₐ[R] MonoidAlgebra B M}
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B), (evalHom g x).comp (φ : B →+* MonoidAlgebra B M) =
+        (evalHom g x).comp (φ' : B →+* MonoidAlgebra B M)) : φ = φ' := by
+  have h1 := h (charPt (univChar B M) : specT R (MonoidAlgebra B M) ⟶ _)
+    (algPt (MonoidAlgebra.singleOneAlgHom : B →ₐ[R] MonoidAlgebra B M))
+  rw [evalHom_univ] at h1
+  exact AlgHom.ext fun b ↦ specΓ_injective (R := R) _ congr($h1 b)
+
+/-- An action is determined by its values on points. -/
+lemma act_ext {act act' : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ specT R B ⟶ specT R B}
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+      (x : T ⟶ specT R B), pr (lift g x ≫ act) = pr (lift g x ≫ act')) : act = act' := by
+  have h1 := h (fst _ (specT R B)) (snd _ (specT R B))
+  rw [lift_fst_snd, Category.id_comp, Category.id_comp] at h1
+  exact pr_injective h1
+
+/-- **I.4.7.3.1** over `Spec R`, on objects: the actions of `D(M)` on `Spec B` correspond to the
+coactions of `R[M]` on `B` (the gradings of the algebra `B` by `M`), by the formula
+`(χ, x) ↦ (b ↦ ∑ x(b_m) χ(m))`. -/
+noncomputable def coactionEquivAct :
+    {φ : B →ₐ[R] MonoidAlgebra B M // GradedTorsor.IsCoaction φ} ≃
+      {act : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ specT R B ⟶ specT R B //
+        IsAct act} where
+  toFun φ := ⟨(exists_act_of_isCoaction φ.2).choose, (exists_act_of_isCoaction φ.2).choose_spec.1⟩
+  invFun act := ⟨(exists_coaction act.2).choose, (exists_coaction act.2).choose_spec.1⟩
+  left_inv φ := by
+    refine Subtype.ext (coaction_ext fun T g x ↦ ?_)
+    have h1 := (exists_act_of_isCoaction φ.2).choose_spec.2 g x
+    have h2 := (exists_coaction (exists_act_of_isCoaction φ.2).choose_spec.1).choose_spec.2 g x
+    exact h2.symm.trans h1
+  right_inv act := by
+    refine Subtype.ext (act_ext fun T g x ↦ ?_)
+    have h1 := (exists_coaction act.2).choose_spec.2 g x
+    have h2 := (exists_act_of_isCoaction (exists_coaction act.2).choose_spec.1).choose_spec.2 g x
+    exact h2.trans h1.symm
+
+/-- IX.3.8, for a diagonalizable group which acts on an affine scheme: if the action is trivial over `Spec (R / J)`, with `J` nilpotent,
+it is trivial. -/
+theorem act_eq_snd_of_affine (hact : IsAct act) {J : Ideal R} (hJ : IsNilpotent J)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B),
+      lift g x ≫ act = x) : act = snd _ _ := by
+  obtain ⟨φ, hφ, hev⟩ := exists_coaction hact
+  exact act_eq_snd_of_eq_single hev fun b ↦
+    hφ.eq_single_one_of_nilpotent hJ (fun b m hm ↦ coeff_mem_of_trivial h hev b m hm) b
+
+/-- **IX.3.8**, for a diagonalizable group which acts on an affine scheme of finite type, and an ideal `J` which is only locally nilpotent
+(SGA's hypothesis): if the action is trivial over `Spec (R / J)`, it is trivial. -/
+theorem act_eq_snd_of_affine_of_finiteType [Algebra.FiniteType R B] (hact : IsAct act) {J : Ideal R}
+    (hJ : ∀ r ∈ J, IsNilpotent r)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ specT R B),
+      lift g x ≫ act = x) : act = snd _ _ := by
+  obtain ⟨φ, hφ, hev⟩ := exists_coaction hact
+  exact act_eq_snd_of_eq_single hev fun b ↦
+    hφ.eq_single_one_of_forall_isNilpotent hJ (fun b m hm ↦ coeff_mem_of_trivial h hev b m hm) b
 
 end Affine
 

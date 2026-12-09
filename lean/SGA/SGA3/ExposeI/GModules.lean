@@ -13,7 +13,7 @@ import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.EssentiallySmallInject
 `O`-modules are mathlib's presheaves of modules `PresheafOfModules O`; `G`-`O`-modules are
 `GModule O G` (`SGA.Foundations.GroupScheme.GroupFunctorModule`).
 
-Missing: the functors `Hom_O(F, F')`, `Isom_O`, `End_O`, `Aut_O` (3.1.4).
+The functors `Hom_O(F, F')` and `Aut_O(F)` (3.1.4) are in `LinearHomFunctors`.
 -/
 
 universe t w v u
@@ -36,6 +36,18 @@ noncomputable def abelianOModule (O : Cᵒᵖ ⥤ RingCat.{w}) : Abelian (Preshe
 
 /-- I.3.1.1: exactness of a sequence of `O`-modules is checked on sections (one direction). -/
 alias shortExact_of_objectwise := PresheafOfModules.shortExact_of_objectwise
+
+/-- I.3.1.1, the other direction: a short exact sequence of `O`-modules is short exact on the
+sections over every object (evaluation preserves finite limits and colimits). -/
+theorem shortExact_objectwise {S : ShortComplex (PresheafOfModules.{t} O)} (hS : S.ShortExact)
+    (X : Cᵒᵖ) : (S.map (PresheafOfModules.evaluation O X)).ShortExact :=
+  hS.map_of_exact _
+
+/-- I.3.1.1: a short complex of `O`-modules is short exact if and only if it is short exact on the
+sections over every object. -/
+theorem shortExact_iff_objectwise (S : ShortComplex (PresheafOfModules.{t} O)) :
+    S.ShortExact ↔ ∀ X, (S.map (PresheafOfModules.evaluation O X)).ShortExact :=
+  ⟨fun hS X ↦ shortExact_objectwise hS X, PresheafOfModules.shortExact_of_objectwise S⟩
 
 /-- I.3.2: the category of `G`-`O`-modules. Its objects are `O`-modules `F` with an action of `G(S)`
 on `F(S)` by `O(S)`-linear maps for every `S`, compatible with restriction. -/

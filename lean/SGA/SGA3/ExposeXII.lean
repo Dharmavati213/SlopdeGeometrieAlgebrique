@@ -40,6 +40,10 @@ import SGA.SGA3.ExposeXII.ReductiveCentreAnyField
 import SGA.SGA3.ExposeXII.IntersectionMaximalTori
 import SGA.SGA3.ExposeXII.NoncentralTorus
 import SGA.SGA3.ExposeXII.NilpotentCartanSubgroups
+import SGA.SGA3.ExposeXII.UnipotentRank
+import SGA.SGA3.ExposeXII.NilpotentLieAlgebras
+import SGA.SGA3.ExposeXII.NilpotentLieUnipotent
+import SGA.SGA3.ExposeXII.AdjointTorusKernel
 
 /-!
 # SGA 3, Exposé XII: maximal tori, Weyl group, Cartan subgroups, reductive centre of smooth affine groups

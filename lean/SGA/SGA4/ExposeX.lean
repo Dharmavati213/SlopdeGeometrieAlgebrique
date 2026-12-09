@@ -24,12 +24,33 @@ import SGA.SGA4.ExposeX.CharacteristicPDimensionSepClosed
 import SGA.SGA4.ExposeX.FiniteExtensionDimension
 import SGA.SGA4.ExposeX.LerayTwoDegrees
 import SGA.SGA4.ExposeX.HenselianLowerBoundReduction
+import SGA.SGA4.ExposeX.HenselianLowerBoundClosedPoint
+import SGA.SGA4.ExposeX.HenselianLowerBoundKummer
+import SGA.SGA4.ExposeX.HenselianResidueLift
+import SGA.SGA4.ExposeX.HenselianFractionField
+import SGA.SGA4.ExposeX.HenselianDimensionOne
+import SGA.SGA4.ExposeX.RationalFunctionDimension
+import SGA.SGA4.ExposeX.StrictlyLocalLowerBound
+import SGA.SGA4.ExposeX.StrictLocalizationDimension
+import SGA.SGA4.ExposeX.LocalLowerBound
+import SGA.SGA4.ExposeX.SchemeLowerBound
 
 /-!
 # SGA 4, Exposé X: cohomological dimension of schemes
 
 * `CohomologicalDimension`: X 4.3 over a separably closed field, for `X` separated
   (`cd_ℓ X ≤ 2 dim X`).
+* `HenselianFractionField`: X 2.2 (i) when `cd_ℓ k` is finite: for a henselian discrete valuation
+  ring with fraction field `K`, residue field `k` and `ℓ` a prime invertible in it,
+  `cd_ℓ K = cd_ℓ k + 1`.
+* `HenselianDimensionOne`: the equality in X 2.3 when `cd_ℓ k` is finite:
+  `cd_ℓ κ(P) = cd_ℓ k + 1` for a prime `P ≠ 𝔪` of a noetherian henselian local ring of dimension one.
+* `RationalFunctionDimension`: the equality in X 2.1 when `cd_ℓ k` is finite and `ℓ ≠ char k`:
+  `cd_ℓ k' = cd_ℓ k + tr.deg(k'/k)` for `k'/k` finitely generated.
+* `StrictlyLocalLowerBound`, `StrictLocalizationDimension`: X 2.5 for strictly local rings
+  (`cd_ℓ κ(P) ≥ dim A/P`, so `cd_ℓ R(A) ≥ dim A`) and X 3.2 over a field (`cd_ℓ R(A) = dim A`).
+* `LocalLowerBound`, `SchemeLowerBound`: X 2.5 for a noetherian local ring, `cd_ℓ R(A) ≥ dim A`, and
+  for a locally noetherian scheme, pointwise: a generic point `y ⤳ x` with `cd_ℓ κ(y) ≥ dim 𝒪_{X,x}`.
 
 Built on mathlib's small étale site with the Stacks Project in Lean's abelian layer, through the
 dictionaries in `SGA.Foundations.Etale` (`AbelianSheaves`, `BoundedSite`, `CoefficientUniverse`,

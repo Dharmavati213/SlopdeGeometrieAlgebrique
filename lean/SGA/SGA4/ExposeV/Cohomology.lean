@@ -16,6 +16,7 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.Acyclicity.PushforwardOfAn
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Localization.RestrictionPreservesInjectives
 import StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.SheafifiedCohomologyPresheaf
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.LeraySpectralSequence
+import StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.ModulePushforwardComparison
 
 /-!
 # SGA 4 V §§0–5: cohomology in topoi
@@ -38,10 +39,10 @@ does); a topos is reached through `CategoryTheory.IsGrothendieckTopos`.
 * V 5.1 (Stacks 072W): `R^q u_* F` is the sheaf associated with `X' ↦ H^q(u^*X', F)`.
 * V 5.3 (Stacks 0732): the Leray spectral sequence.
 
-Missing: V 1 for non-commutative rings and bimodules; V 3.4 (the spectral sequence
-`Ȟ^p(X, ℋ^q) ⇒ H^{p+q}` over all coverings); V 4.3, 4.5, 4.7 (characterizations of flasque
-sheaves); V 6 at topos level (local `ℰxt`, cohomology with supports in a closed subtopos, families
-of supports; only étale and topological analogues exist).
+V 3.4 is in `SpectralSequences`; V 4.3 in `AcyclicSheaves`, 4.5 in `FlasqueCech`, 4.7 in
+`FlasqueSheaves`. Missing: V 1 for non-commutative rings and bimodules; V 6 at topos level (local
+`ℰxt`, cohomology with supports in a closed subtopos, families of supports; only étale and
+topological analogues exist).
 -/
 
 universe w v u
@@ -100,6 +101,13 @@ alias preservesInjectiveObjects_restriction :=
 sheaf associated with the presheaf `X' ↦ H^q(u^*X', F)`. -/
 alias higherDirectImage_iso_sheafify_cohomologyPresheaf :=
   _root_.higherDirectImage_iso_sheafify_cohomologyPresheaf
+
+/-- V.5.1 (2), for the restriction of scalars from `A`-modules to abelian sheaves (Stacks 01F1 (2),
+for sites): for a continuous functor `u` between small sites and a morphism of sheaves of rings,
+`R^p u_*` on modules followed by the forgetful functor to abelian sheaves is the forgetful functor
+followed by `R^p u_*` on abelian sheaves. A general change of rings `A → B` is not recorded. -/
+alias rightDerivedPushforward_toSheafIso :=
+  Stacks.Cohomology.SiteModulePushforward.rightDerivedPushforwardToSheafIso
 
 /-- V.5.3 (Stacks 0732): the Leray spectral sequence `E₂^{p,q} = H^p(Y, R^q f_* K) ⇒ H^{p+q}(X, K)`
 for a morphism of ringed topoi and `K` in `D⁺` (existence form; Stacks 0734 has the relative,

@@ -14,7 +14,8 @@ The dual of a group functor is `dualGroup`, and reflexive group functors are `Is
 multiplicative group, `unitsFunctor S`. The constant group `M_S` is `constantGroupFunctor S M`, and
 `D_S(M)` is `characterFunctor S M`, or `diagonalizableGroup S M` as a group scheme.
 
-Missing: 1.0.1 as an equivalence of categories; 1.5 (the functor of homomorphisms as a constant
+1.0.1 on morphisms and 1.4 (second sentence) are in `BidualityMaps`. Missing: 1.0.1 as an
+equivalence of categories (essential surjectivity); 1.5 (the functor of homomorphisms as a constant
 scheme, and its representability for locally diagonalizable groups).
 -/
 
@@ -66,7 +67,7 @@ theorem isReflexive_constant :
   isReflexive_constantGroupFunctor S M
 
 /-- VIII.1.2 and VIII.1.4: the diagonalizable group `D_S(M)` is reflexive. (For locally
-diagonalizable groups the statement is not made.) -/
+diagonalizable groups: `isReflexive_of_isLocallyDiagonalizable`.) -/
 theorem isReflexive_diagonalizable :
     CategoryTheory.IsReflexive (characterFunctor S M) (unitsFunctor S) :=
   isReflexive_characterFunctor S M

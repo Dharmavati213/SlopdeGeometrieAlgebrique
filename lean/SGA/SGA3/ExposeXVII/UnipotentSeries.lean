@@ -19,7 +19,8 @@ import SGA.Foundations.GroupScheme.Quotient
 
 * `IsUnipotent`, `hom_eq_one_of_isUnipotent`: 1.3, and 2.4 (i) over a field.
 
-Missing: 1.2, 2.1, 2.2 (iii) (quotients) and (iv) (extensions), 2.4 (ii).
+2.2 (iv), extensions: `UnipotentExtensions`; 2.4 (ii): `UnipotentToMultiplicative`. Missing: 1.2,
+2.1, 2.2 (iii) (quotients).
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

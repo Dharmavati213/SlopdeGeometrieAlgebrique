@@ -19,8 +19,14 @@ import SGA.SGA3.ExposeVIII.EssentiallyFree
 * `exists_ideal_of_isQuasiFree`: 6.8.1.
 * `surjective_orbitMap`: 5.6, over an affine base and for graded algebras.
 
-Missing: the converse in 6.2 a) over an artinian base; 6.3 for groups of multiplicative type; 6.4 for
-quasi-free modules, which 6.8 deduces from 6.8.1.
+The converse in 6.2 a), over an artinian base, is in `ArtinianEssentiallyFree`.
+
+6.3 for groups of multiplicative type is `IsMultiplicativeType.isEssentiallyFree`
+(`ExposeIX/RigiditySeparated`).
+
+6.4 for quasi-free modules, which 6.8 deduces from 6.8.1, is
+`exists_closed_factors_iff_of_isEssentiallyQuasiFree` (`EssentiallyFree`), through the class
+`Module.QuasiFree` (`isQuasiFree_iff`).
 -/
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -103,6 +109,12 @@ linear forms `f₁, …, f_r` on `M` such that `mᵢ = Σ_s f_s(mᵢ) x_s` for a
 def IsQuasiFree (A : Type u) (M : Type v) [CommRing A] [AddCommGroup M] [Module A M] : Prop :=
   ∀ s : Finset M, ∃ (r : ℕ) (x : Fin r → M) (f : Fin r → M →ₗ[A] A),
     ∀ m ∈ s, m = ∑ i, f i m • x i
+
+/-- `IsQuasiFree` is the class `Module.QuasiFree` of `Foundations/GroupScheme/ClosedCondition`,
+which VIII.6.4 for quasi-free modules uses
+(`exists_closed_factors_iff_of_isEssentiallyQuasiFree`). -/
+theorem isQuasiFree_iff : IsQuasiFree A M ↔ Module.QuasiFree A M :=
+  ⟨fun h ↦ ⟨h⟩, fun h ↦ h.1⟩
 
 /-- VIII.6.8: a projective module is quasi-free. -/
 theorem isQuasiFree_of_projective [Module.Projective A M] : IsQuasiFree A M := by

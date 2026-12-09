@@ -183,6 +183,7 @@ import SGA.Foundations.CommAlg.BoundaryModelSubalgebra
 import SGA.Foundations.CommAlg.Comodule
 import SGA.Foundations.CommAlg.ComoduleAbelian
 import SGA.Foundations.CommAlg.ComoduleGraded
+import SGA.Foundations.CommAlg.ComoduleGradedAlgebra
 import SGA.Foundations.CommAlg.ComoduleWeights
 import SGA.Foundations.CommAlg.ConnectedAway
 import SGA.Foundations.CommAlg.Depth
@@ -190,6 +191,13 @@ import SGA.Foundations.CommAlg.DepthStacks
 import SGA.Foundations.CommAlg.DiagonalizableCoaction
 import SGA.Foundations.CommAlg.Discriminant
 import SGA.Foundations.CommAlg.Factorial
+import SGA.Foundations.CommAlg.FibrewiseCriteria
+import SGA.Foundations.CommAlg.FreeAway
+import SGA.Foundations.CommAlg.McCoy
+import SGA.Foundations.CommAlg.MonicLocalization
+import SGA.Foundations.CommAlg.GaloisDescentSpan
+import SGA.Foundations.CommAlg.StandardEtaleResidueField
+import SGA.Foundations.CommAlg.FunctionsBialgebra
 import SGA.Foundations.CommAlg.FlatDepth
 import SGA.Foundations.CommAlg.NoetherFiniteness
 import SGA.Foundations.CommAlg.Normal
@@ -293,6 +301,11 @@ import SGA.Foundations.Etale.InverseImageMap
 import SGA.Foundations.Etale.InverseImagePair
 import SGA.Foundations.Etale.InverseImageRestrict
 import SGA.Foundations.Etale.InverseImageTorsor
+import SGA.Foundations.Etale.KummerDiscreteValuationInverseImage
+import SGA.Foundations.Etale.KummerDiscreteValuationStalk
+import SGA.Foundations.Etale.KummerSpecAway
+import SGA.Foundations.Etale.KummerUniformizerGenerator
+import SGA.Foundations.Etale.KummerUniformizerValuation
 import SGA.Foundations.Etale.LocalAcyclicity
 import SGA.Foundations.Etale.LocalAcyclicityBaseChange
 import SGA.Foundations.Etale.LocalAcyclicityComparison
@@ -306,6 +319,7 @@ import SGA.Foundations.Etale.LocalAcyclicityWeaklyEtale
 import SGA.Foundations.Etale.LocalSchemeDirectImage
 import SGA.Foundations.Etale.LocallyConstant
 import SGA.Foundations.Etale.LocallyConstantFunctions
+import SGA.Foundations.Etale.LowerShriekEtaleBaseChange
 import SGA.Foundations.Etale.LowerShriekOpenClosedMaps
 import SGA.Foundations.Etale.NonabelianExact
 import SGA.Foundations.Etale.NormalizationConstant
@@ -437,11 +451,14 @@ import SGA.Foundations.GroupScheme.GroupFunctorCohomologySections
 import SGA.Foundations.GroupScheme.GroupFunctorCohomologyVanishing
 import SGA.Foundations.GroupScheme.GroupFunctorDerived
 import SGA.Foundations.GroupScheme.GroupFunctorDual
+import SGA.Foundations.GroupScheme.GroupFunctorDualMap
+import SGA.Foundations.GroupScheme.GroupFunctorDualLocal
 import SGA.Foundations.GroupScheme.GroupFunctorHom
 import SGA.Foundations.GroupScheme.GroupFunctorModule
 import SGA.Foundations.GroupScheme.GroupFunctorModuleAbelian
 import SGA.Foundations.GroupScheme.HomDeformation
 import SGA.Foundations.GroupScheme.HomLifting
+import SGA.Foundations.GroupScheme.HomLiftingSets
 import SGA.Foundations.GroupScheme.HomomorphismsOverField
 import SGA.Foundations.GroupScheme.ImageOverField
 import SGA.Foundations.GroupScheme.InfinitesimalPoints
@@ -491,6 +508,7 @@ import SGA.Foundations.GroupScheme.SquareZeroScheme
 import SGA.Foundations.GroupScheme.TangentFunctor
 import SGA.Foundations.GroupScheme.ThickeningMap
 import SGA.Foundations.GroupScheme.Translation
+import SGA.Foundations.FiberStalk
 import SGA.Foundations.HenselianDegree
 import SGA.Foundations.HenselianFinite
 import SGA.Foundations.HenselianFiniteEtale
@@ -625,6 +643,7 @@ import SGA.Foundations.Topology.CoveringOfCharts
 import SGA.Foundations.Topology.CoveringOfFunctor
 import SGA.Foundations.Topology.CoveringProd
 import SGA.Foundations.Topology.DominatingCovering
+import SGA.Foundations.Topology.EtaleSpace
 import SGA.Foundations.Topology.FiniteCovering
 import SGA.Foundations.Topology.FiniteCoveringMonodromy
 import SGA.Foundations.Topology.FundamentalGroupFG
@@ -916,6 +935,7 @@ import SGA.Foundations.CommAlg.WeaklyEtaleDiscreteValuationRing
 import SGA.Foundations.Constructible
 import SGA.Foundations.ConstructibleNoetherian
 import SGA.Foundations.EtaleNbhdSpreading
+import SGA.Foundations.FiniteQuasiSeparated
 import SGA.Foundations.Formal.AmpleLift
 import SGA.Foundations.Formal.AmpleLiftProj
 import SGA.Foundations.GenericFiniteSection
@@ -958,6 +978,7 @@ import SGA.Foundations.LieAlgebra.PoincareBirkhoffWitt
 import SGA.Foundations.LieAlgebra.Restricted
 import SGA.Foundations.LieAlgebra.RestrictedEnveloping
 import SGA.Foundations.LieAlgebra.SortingWords
+import SGA.Foundations.LieAlgebra.RankEquiv
 import SGA.Foundations.Limits.FibreProperties
 import SGA.Foundations.Limits.FibrePropertiesBertiniNoether
 import SGA.Foundations.Limits.FibrePropertiesConnected
@@ -1120,12 +1141,16 @@ import SGA.Foundations.Topos.LeftExactLocalization
 import SGA.Foundations.Topos.LocallyPresentable
 import SGA.Foundations.Topos.MorphismOfTopoi
 import SGA.Foundations.Topos.Subtopos
+import SGA.Foundations.Triangulated.HomologicalVanishing
 import SGA.Foundations.Triangulated.KilledObjects
+import SGA.Foundations.Triangulated.KilledObjectsUnique
 import SGA.Foundations.UniverseChange.LocallyRingedSpace
 import SGA.Foundations.UniverseChange.Morphisms
 import SGA.Foundations.UniverseChange.Scheme
 import SGA.Foundations.UniverseChange.Small
 import SGA.Foundations.UniverseChange.Spec
+import SGA.Foundations.Limits.GeometricallyReducedFibreModel
+import SGA.Foundations.Limits.PropertiesLimitFlat
 /-!
 # Foundations for the SGA formalization
 

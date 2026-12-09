@@ -118,16 +118,13 @@ lemma exists_projection [Module.Finite K L] (a : L) : ∃ n₀ : ℕ, ∀ n ≥ 
     change (Submodule.projectionOnto D C hC ((d : L) + c) : L) + (g (T ((d : L) + c)) : L) = d + c
     rw [e₃, map_add, e₁, zero_add, e₂]
 
-/-- XIII 4.7: let `D` be a Cartan subalgebra of `L`, `a` a regular element in `D`, `A` a commutative algebra over the
-(infinite) field `K` and `u` an automorphism of `A ⊗ L`. Then `u` maps `A ⊗ D` onto itself iff `u(a)` is in `A ⊗ D`. -/
-theorem map_baseChange_eq_iff [Infinite K] [Module.Finite K L] {D : LieSubalgebra K L} (hD : IsCartan D) {a : L}
-    (ha : a ∈ D) (hreg : LieAlgebra.IsRegular K a) {A : Type*} [CommRing A] [Algebra K A]
-    (u : (A ⊗[K] L) ≃ₗ⁅A⁆ (A ⊗[K] L)) :
+/-- XIII 4.7, the core: let `D` be a nilpotent subalgebra of `L` equal to `Nil(a, L)`, `A` a commutative
+`K`-algebra and `u` an automorphism of `A ⊗ L`. Then `u` maps `A ⊗ D` onto itself iff `u(a)` is in `A ⊗ D`. -/
+theorem map_baseChange_eq_iff_of_eq_nil [Module.Finite K L] {D : LieSubalgebra K L}
+    [hnil : LieRing.IsNilpotent D] {a : L} (hDa : D = nil K a) (ha : a ∈ D) {A : Type*} [CommRing A]
+    [Algebra K A] (u : (A ⊗[K] L) ≃ₗ⁅A⁆ (A ⊗[K] L)) :
     u '' (LinearMap.range (inclBaseChange A D) : Set (A ⊗[K] L)) = LinearMap.range (inclBaseChange A D) ↔
       u (1 ⊗ₜ a) ∈ LinearMap.range (inclBaseChange A D) := by
-  have hnil := hD.isNilpotent
-  have hDa : D = nil K a := (existsUnique_isCartan hreg).unique ⟨hD, ha⟩
-    ⟨⟨a, hreg, rfl⟩, (mem_nil_iff K a a).mpr ⟨1, by simp⟩⟩
   have hmem : (1 : A) ⊗ₜ[K] a ∈ LinearMap.range (inclBaseChange A D) := ⟨1 ⊗ₜ ⟨a, ha⟩, rfl⟩
   constructor
   · intro h
@@ -218,5 +215,17 @@ theorem map_baseChange_eq_iff [Infinite K] [Module.Finite K L] {D : LieSubalgebr
     exact (f ⟨x, hx⟩).2
   · intro x hx
     exact ⟨u.symm x, hinv x hx, LieEquiv.apply_symm_apply _ _⟩
+
+/-- XIII 4.7: let `D` be a Cartan subalgebra of `L`, `a` a regular element in `D`, `A` a commutative algebra over the
+(infinite) field `K` and `u` an automorphism of `A ⊗ L`. Then `u` maps `A ⊗ D` onto itself iff `u(a)` is in `A ⊗ D`.
+(Over any field: `map_baseChange_eq_iff_of_isCartanOverClosure`.) -/
+theorem map_baseChange_eq_iff [Infinite K] [Module.Finite K L] {D : LieSubalgebra K L} (hD : IsCartan D) {a : L}
+    (ha : a ∈ D) (hreg : LieAlgebra.IsRegular K a) {A : Type*} [CommRing A] [Algebra K A]
+    (u : (A ⊗[K] L) ≃ₗ⁅A⁆ (A ⊗[K] L)) :
+    u '' (LinearMap.range (inclBaseChange A D) : Set (A ⊗[K] L)) = LinearMap.range (inclBaseChange A D) ↔
+      u (1 ⊗ₜ a) ∈ LinearMap.range (inclBaseChange A D) :=
+  have := hD.isNilpotent
+  map_baseChange_eq_iff_of_eq_nil ((existsUnique_isCartan hreg).unique ⟨hD, ha⟩
+    ⟨⟨a, hreg, rfl⟩, (mem_nil_iff K a a).mpr ⟨1, by simp⟩⟩) ha u
 
 end SGA.SGA3.ExposeXIII

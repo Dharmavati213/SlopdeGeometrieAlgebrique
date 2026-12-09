@@ -21,7 +21,8 @@ SGA writes `Ĉ` for the category of presheaves of sets on `C`. We use `Cᵒᵖ �
   a natural family of maps. (For `C = Sch/S`, `Hom(F, G)` takes values in a larger universe than
   `F` and `G`, so that such a family is not literally a morphism of presheaves.)
 
-Missing: 1.6.1, 1.7.1 (b), 1.7.2, 1.7.3, 1.8.
+1.6.1, 1.7.1 (b), 1.7.2 are in `SliceFunctors`, 1.7.3 in `AutomorphismFunctors`, 1.8 (in part) in
+`ConstantObjects`.
 -/
 
 universe w v u

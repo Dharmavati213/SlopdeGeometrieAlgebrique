@@ -12,6 +12,8 @@ import SGA.SGA4.ExposeIII.PresheafLocalization
 import SGA.SGA4.ExposeIII.ContinuousFunctors
 import SGA.SGA4.ExposeIII.PairwiseFibreProducts
 import SGA.SGA4.ExposeIII.LargeSites
+import SGA.SGA4.ExposeIII.SlicePullbacks
+import SGA.SGA4.ExposeIII.GroupObjects
 
 /-!
 # SGA 4, Exposé III: functoriality of categories of sheaves

@@ -19,10 +19,11 @@ import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposPullback
 * IV 13.4–13.6: for a morphism of ringed topoi, `f^* ⊣ f_*` on modules (Stacks 03D7); `f_*` is left
   exact and commutes with limits, `f^*` commutes with colimits (Stacks 03DC).
 
-Missing: IV 10.3–10.8 (compatibilities of internal `Hom` with direct and inverse images), IV 12
-(`Hom_A`, `⊗_A` and their adjunction for non-commutative rings; the commutative case is in Stacks
-but not restated here), modules on a glued topos (IV 14.8, 14.10; they need the gluing theorem
-IV 9.5).
+IV 10.3–10.8 (internal `Hom` against direct and inverse images) are in `SheafHoms` (in part, for
+categories with products and internal `Hom`); IV 11–13 in part in `ModulesInTopoi`; the gluing
+theorem IV 9.5 in `Gluing`. Missing: IV 12 for non-commutative rings, modules on a glued topos
+(IV 14.8, 14.10, in part in `ExposeV/ModulesWithSupport`); details in
+`notes/topics/sga4-open-items.md`.
 -/
 
 universe w

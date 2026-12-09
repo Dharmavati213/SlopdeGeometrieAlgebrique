@@ -17,7 +17,8 @@ Let `R` be a ring of characteristic `p`, and `B` a commutative bialgebra over `R
   finite rank, then `B` is the algebra of functions on `G_p(L)`, where `L` is the Lie algebra of `Spec B`.
 * `exists_bialgEquiv_of_field`: 8.1.2, "every group of height `≤ 1` is of the form `G_p(L)`", over a field.
 
-SGA treats any base, and groups that are not assumed affine (a group of height `≤ 1` and locally of finite type is affine). (iv) is not done.
+SGA treats any base, and groups that are not assumed affine; over a field a group of height `≤ 1` is
+affine (`isAffine_of_hasHeightLEOne`, `Frobenius`). (iv) is not done.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

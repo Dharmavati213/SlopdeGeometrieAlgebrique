@@ -96,6 +96,7 @@ import SGA.SGA1.ExposeIII.ExtensionSmoothNear
 import SGA.SGA1.ExposeIII.ExtensionTangentSheaf
 import SGA.SGA1.ExposeIII.RelativeExtensionTorsor
 import SGA.SGA1.ExposeIII.ExtensionTorsorOnClosedFibre
+import SGA.SGA1.ExposeIII.ExtensionTangentSheafLocal
 /-!
 # SGA 1, Exposé III — Smooth morphisms: extension properties
 

@@ -10,7 +10,7 @@ import SGA.Foundations.GroupScheme.GroupFunctor
 import SGA.SGA3.ExposeIV.SheafRelations
 
 /-!
-# SGA 3, Exposé IV, 4.4.8.1, 5.2.1 and 5.2.3: the quotient of a sheaf of groups by a subgroup
+# SGA 3, Exposé IV, 4.4.8.1, 5.2.1, 5.2.3 and 5.2.6: the quotient of a sheaf of groups by a subgroup
 
 Let `G` be a presheaf of groups on a site, and `K` a subgroup functor. Two sections `x`, `y` are equivalent if
 `x⁻¹ y` is in `K` (`cosetRelation`). A quotient sheaf `G / K` is a locally surjective morphism `q : G ⟶ Q`
@@ -20,6 +20,8 @@ to a sheaf of sets, such that `q x = q y` iff `x` and `y` are equivalent (`Secti
 * 5.2.1: `G` acts on `G / K`, in exactly one way that is compatible with `q` (`existsUnique_action`).
 * 5.2.3: if `K` is invariant, `G / K` has exactly one group structure such that `q` is a homomorphism
   (`existsUnique_group`).
+* 5.2.6: if `K` is the kernel of `f : G ⟶ L`, the map `G / K ⟶ L` is a monomorphism
+  (`injective_of_ker_eq`).
 -/
 
 universe w v u
@@ -265,5 +267,31 @@ theorem existsUnique_group (hK : K.IsNormal) (hq : (cosetRelation K).IsQuotientS
     exact (hgrp' _ _ _).symm
   subst this
   rfl
+
+/-- IV 5.2.6: let `f : G ⟶ L` be a homomorphism of presheaves of groups whose kernel is exactly
+`K`, and `q : G ⟶ G / K` a quotient sheaf. The map `φ : G / K ⟶ L` through which `f` factors is a
+monomorphism: it is injective on sections. -/
+theorem injective_of_ker_eq {L : Cᵒᵖ ⥤ GrpCat.{w}} (f : G ⟶ L)
+    (hK : ∀ ⦃U : C⦄ (x : G.obj (op U)), x ∈ K.obj (op U) ↔ (f.app (op U)).hom x = 1)
+    (hq : (cosetRelation K).IsQuotientSheaf J q) (φ : Q ⟶ L ⋙ forget GrpCat)
+    (hφ : q ≫ φ = Functor.whiskerRight f (forget GrpCat)) (U : C) :
+    Function.Injective (φ.app (op U)) := by
+  have hfx : ∀ {V : C} (x : G.obj (op V)), φ.app _ (q.app _ x) = (f.app (op V)).hom x :=
+    fun {V} x ↦ ConcreteCategory.congr_hom (NatTrans.congr_app hφ (op V)) x
+  have hφn : ∀ {V W : C} (g : W ⟶ V) (a : Q.obj (op V)),
+      φ.app _ (Q.map g.op a) = (L.map g.op).hom (φ.app _ a) :=
+    fun g a ↦ ConcreteCategory.congr_hom (φ.naturality g.op) a
+  have hqn : ∀ {V W : C} (g : W ⟶ V) (x : G.obj (op V)),
+      Q.map g.op (q.app _ x) = q.app _ ((G.map g.op).hom x) :=
+    fun g x ↦ (ConcreteCategory.congr_hom (q.naturality g.op) x).symm
+  intro a b hab
+  refine eq_of_forall_lift hq.isLocallySurjective hq.isSheaf.isSeparated a fun V g x hx ↦ ?_
+  refine eq_of_forall_lift hq.isLocallySurjective hq.isSheaf.isSeparated (Q.map g.op b)
+    fun W h y hy ↦ ?_
+  rw [← hx, ← hy, hqn]
+  refine ((hq.eq_iff _ _).2 ((cosetRelation_rel K _ _).2 ((hK _).2 ?_)))
+  have e : (f.app (op W)).hom ((G.map h.op).hom x) = (f.app (op W)).hom y := by
+    rw [← hfx, ← hfx, ← hqn, hx, hy, hφn, hφn, hφn, hφn, hab]
+  rw [map_mul, map_inv, e, inv_mul_cancel]
 
 end SGA.SGA3.ExposeIV

@@ -18,11 +18,13 @@ import StacksFrontier.RingTheory.HopfAlgebra.FinitelyGeneratedHopfSubalgebra
 * 1.6.1 (Cartier).
 * 5.1: a group scheme is separated iff its unit section is a closed immersion. 5.2 over a field.
 * 6.2.5: centralizers, transporters and normalizers over a field. These are the same results as
-  VIII.6.7.
+  VIII.6.7. The strict transporter of (ii) is the intersection of two transporters
+  (`exists_closed_strictTransporter_conj_of_field`, through `exists_closed_inter`).
 * 11.8.2: faithfully flat ring maps descend projectivity.
 * 11.12: finitely generated sub-Hopf-algebras.
 
-Missing: the rest of 1.1–1.6 (1.2 and 1.3 in particular), the artinian base, and §§2–4, 7–10, 12–13.
+Much of the rest of VI_B is in the other `ExposeVIB` files; what is still open is listed in
+`notes/topics/sga3-open-items.md`.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -33,6 +35,25 @@ open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.GroupScheme Monoi
 open CartesianMonoidalCategory MonObj
 
 namespace SGA.SGA3.ExposeVIB
+
+/-- The intersection of two closed subschemes, as subfunctors: a morphism `g` factors through the
+pullback of two closed immersions iff it factors through both. -/
+theorem exists_closed_inter {S : Scheme.{u}} {G C₁ C₂ : Over S} (c₁ : C₁ ⟶ G) (c₂ : C₂ ⟶ G)
+    [IsClosedImmersion c₁.left] [IsClosedImmersion c₂.left] :
+    ∃ (C : Over S) (c : C ⟶ G), IsClosedImmersion c.left ∧ ∀ ⦃T : Over S⦄ (g : T ⟶ G),
+      ((∃ l : T ⟶ C₁, l ≫ c₁ = g) ∧ ∃ l : T ⟶ C₂, l ≫ c₂ = g) ↔ ∃ l : T ⟶ C, l ≫ c = g := by
+  have hpb : IsPullback (pullback.fst c₁ c₂).left (pullback.snd c₁ c₂).left c₁.left c₂.left :=
+    (IsPullback.of_hasPullback c₁ c₂).map (Over.forget S)
+  have : IsClosedImmersion (pullback.fst c₁ c₂).left :=
+    MorphismProperty.of_isPullback (P := @IsClosedImmersion) hpb.flip ‹_›
+  refine ⟨pullback c₁ c₂, pullback.fst c₁ c₂ ≫ c₁, ?_, fun T g ↦ ⟨?_, ?_⟩⟩
+  · change IsClosedImmersion ((pullback.fst c₁ c₂).left ≫ c₁.left)
+    infer_instance
+  · rintro ⟨⟨l₁, h₁⟩, ⟨l₂, h₂⟩⟩
+    exact ⟨pullback.lift l₁ l₂ (h₁.trans h₂.symm), by rw [pullback.lift_fst_assoc, h₁]⟩
+  · rintro ⟨l, rfl⟩
+    exact ⟨⟨l ≫ pullback.fst c₁ c₂, by simp⟩, ⟨l ≫ pullback.snd c₁ c₂, by
+      simp [pullback.condition]⟩⟩
 
 section Field
 
@@ -113,6 +134,34 @@ theorem exists_closed_transporter {X : Over (Spec (.of k))} (u v : X ⟶ G) :
     have := congrArg (lift t x ≫ ·) hg
     simp only [MonObj.comp_mul, GrpObj.comp_inv, lift_fst_assoc, lift_snd_assoc] at this
     exact this
+
+/-- VI_B 6.2.5 (ii), the strict transporter: over a field, for closed subschemes `Y` and `Z` of
+`G` (closed immersions `y`, `z`), the points `g` with `g Y g⁻¹ = Z`, that is `int(g)(Y) ⊆ Z` and
+`int(g⁻¹)(Z) ⊆ Y`, are the points of a closed subscheme of `G`. -/
+theorem exists_closed_strictTransporter_conj_of_field {Y Z : Over (Spec (.of k))} (y : Y ⟶ G)
+    (z : Z ⟶ G) [IsClosedImmersion y.left] [IsClosedImmersion z.left] :
+    ∃ (C : Over (Spec (.of k))) (c : C ⟶ G), IsClosedImmersion c.left ∧
+      ∀ ⦃T : Over (Spec (.of k))⦄ (g : T ⟶ G),
+        ((∀ ⦃T' : Over (Spec (.of k))⦄ (t : T' ⟶ T) (x : T' ⟶ Y),
+            ∃ l : T' ⟶ Z, l ≫ z = (t ≫ g) * (x ≫ y) * (t ≫ g)⁻¹) ∧
+          ∀ ⦃T' : Over (Spec (.of k))⦄ (t : T' ⟶ T) (x : T' ⟶ Z),
+            ∃ l : T' ⟶ Y, l ≫ y = (t ≫ g⁻¹) * (x ≫ z) * (t ≫ g⁻¹)⁻¹) ↔
+          ∃ l : T ⟶ C, l ≫ c = g := by
+  obtain ⟨C₁, c₁, hc₁, h₁⟩ := ExposeVIII.exists_closed_transporter_conj_of_field y z
+  obtain ⟨C₂, c₂, hc₂, h₂⟩ := ExposeVIII.exists_closed_transporter_conj_of_field z y
+  have hιι : (ι : G ⟶ G) ≫ ι = 𝟙 G := by
+    rw [GrpObj.inv_eq_inv, GrpObj.comp_inv, Category.comp_id, inv_inv]
+  have hι : IsIso (ι : G ⟶ G) := ⟨ι, hιι, hιι⟩
+  have : IsClosedImmersion (c₂ ≫ (ι : G ⟶ G)).left := by
+    have : IsIso (ι : G ⟶ G).left := (Over.forget _).map_isIso ι
+    change IsClosedImmersion (c₂.left ≫ (ι : G ⟶ G).left)
+    infer_instance
+  obtain ⟨C, c, hc, h⟩ := exists_closed_inter c₁ (c₂ ≫ (ι : G ⟶ G))
+  refine ⟨C, c, hc, fun T g ↦ ?_⟩
+  rw [← h, h₁, h₂]
+  refine and_congr_right' ⟨fun ⟨l, hl⟩ ↦ ⟨l, ?_⟩, fun ⟨l, hl⟩ ↦ ⟨l, ?_⟩⟩
+  · rw [← Category.assoc, ← Hom.inv_def, hl, inv_inv]
+  · rw [← inv_inv (l ≫ c₂), Hom.inv_def (l ≫ c₂), Category.assoc, hl]
 
 /-- VI_B 6.2.5 (iii): over a field, the normalizer of a subgroup scheme is a closed subgroup
 scheme. -/

@@ -11,6 +11,8 @@ import SGA.SGA3.ExposeIV.QuotientSheaves
 import SGA.SGA3.ExposeIV.UniversalEffectiveEpimorphisms
 import SGA.SGA3.ExposeIV.DescentMorphisms
 import SGA.SGA3.ExposeIV.EffectiveRelations
+import SGA.SGA3.ExposeIV.SubgroupRelations
+import SGA.SGA3.ExposeIV.SeparatedSums
 import SGA.SGA3.ExposeIV.SheafRelations
 import SGA.SGA3.ExposeIV.SheafGroupQuotients
 import SGA.SGA3.ExposeIV.ObjectGroupQuotients

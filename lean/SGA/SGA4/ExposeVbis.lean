@@ -13,6 +13,8 @@ import SGA.SGA4.ExposeVbis.AbstractDescent
 import SGA.SGA4.ExposeVbis.DoubleSimplicial
 import SGA.SGA4.ExposeVbis.FlatDescent
 import SGA.SGA4.ExposeVbis.QuasicoherentDescent
+import SGA.SGA4.ExposeVbis.SimplicialHomotopy
+import SGA.SGA4.ExposeVbis.ConstantFunctor
 
 /-!
 # SGA 4, Exposé Vbis: cohomological descent

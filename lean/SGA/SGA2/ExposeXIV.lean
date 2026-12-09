@@ -58,6 +58,14 @@ import SGA.SGA2.ExposeXIV.AffineLefschetzComplexes
 import SGA.SGA2.ExposeXIV.TopDegreeNonvanishing
 import SGA.SGA2.ExposeXIV.SupportedCohomologySheaves
 import SGA.SGA2.ExposeXIV.ProperSupportDepth
+import SGA.SGA2.ExposeXIV.SupportedCohomologyGroups
+import SGA.SGA2.ExposeXIV.ProperSupportDepthEtale
+import SGA.SGA2.ExposeXIV.ProperSupportDirectImage
+import SGA.SGA2.ExposeXIV.LocalDualityStatement
+import SGA.SGA2.ExposeXIV.TopDegreeSepClosed
+import SGA.SGA2.ExposeXIV.AffineCoverLefschetz
+import SGA.SGA2.ExposeXIV.LefschetzRestrictionAffineCover
+import SGA.SGA2.ExposeXIV.LocalDualityAffineCover
 
 /-!
 # SGA 2, Exposé XIV: depth and Lefschetz theorems in étale cohomology

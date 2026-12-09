@@ -14,6 +14,7 @@ import SGA.SGA1.ExposeIV.CompletionCriterion
 import SGA.SGA1.ExposeIV.Constructible
 import SGA.SGA1.ExposeIV.OpenMorphisms
 import SGA.SGA1.ExposeIV.GenericFreeness
+import SGA.SGA1.ExposeIV.FlatStratification
 import SGA.SGA1.ExposeIV.FlatLocus
 import SGA.SGA1.ExposeIV.Schemes
 import SGA.SGA1.ExposeIV.CoherentModules

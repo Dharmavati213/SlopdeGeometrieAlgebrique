@@ -21,7 +21,8 @@ Let `A` be an abelian category with small sums.
 * `isUniversalColimit_of_isFiltered`: V 0.1, the last sentence. Filtered colimits are universal.
 
 SGA supposes that `A` has a generator, and embeds `A` into a category of modules. The proof here does not need a generator. SGA says "pseudo-filtered" in (ii);
-here "filtered". Sums are the other part of "pseudo-filtered", and they are exact under (ii) (mathlib `AB4.of_AB5`).
+here "filtered". Sums are the other part of "pseudo-filtered", and they are exact under (ii) (mathlib `AB4.of_AB5`); the
+form with "pseudo-filtered" is `unionsMeet_iff_pseudofiltered` (`PseudoFilteredColimits`).
 
 Proof of (i) ⇒ (ii). Let `X → Y` be a monomorphism of filtered diagrams. An element of `colim X` comes from some `X_j`, because the union of the images of
 the `X_j` is everything. If it dies in `colim Y`, then it dies already in some `Y_k`: the kernel of `Y_j → colim Y` is the union of the kernels of the

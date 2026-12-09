@@ -480,6 +480,13 @@ import SGA.SGA1.ExposeXIII.FieldLocalAsphericityLimit
 import SGA.SGA1.ExposeXIII.ProperHomotopySequenceSepClosed
 import SGA.SGA1.ExposeXIII.TameAboveMaximalPoints
 import SGA.SGA1.ExposeXIII.TameDirectImageAnyBase
+import SGA.SGA1.ExposeXIII.GroupSheafModel
+import SGA.SGA1.ExposeXIII.GroupSheafLocallyConstant
+import SGA.SGA1.ExposeXIII.TameR1Model
+import SGA.SGA1.ExposeXIII.TameR1AnyBase
+import SGA.SGA1.ExposeXIII.RootAdjunctionTame
+import SGA.SGA1.ExposeXIII.NormalCrossingsExactFlat
+import SGA.SGA1.ExposeXIII.NormalCrossingsFlatModel
 /-!
 # SGA 1, Exposé XIII — Cohomological properness of sheaves of sets and of non-commutative groups
 

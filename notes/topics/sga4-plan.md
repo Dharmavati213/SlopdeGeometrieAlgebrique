@@ -172,6 +172,14 @@ XVIII 3.1.4, 3.1.7 (i) (weak), 3.1.10. Drafted, never compiled: `ExposeXVII/Cons
 5.3.8) and `ExposeXVIII/PoincareDuality.lean` (3.2.5 over k̄, ℤ/ℓ). See log
 `2026-12-02-sga4-1-phase-1-etale-transfers.md`, which also has the instance traps.
 
+**Status (sga4-42, 2026-12-07).** Phase 4, X lower bounds: about 1,300 lines in
+`SGA4/ExposeX/{HenselianLowerBoundKummer,HenselianResidueLift,HenselianFractionField,HenselianDimensionOne,
+RationalFunctionDimension,StrictlyLocalLowerBound,StrictLocalizationDimension,LocalLowerBound,SchemeLowerBound}`.
+Proved: X 2.2 (i) and the equalities of 2.1 and 2.3 when `cd_ℓ k` is finite; 2.5 (local rings, schemes
+pointwise); 3.2 over a field. All the missing cases (2.4 with `cd_ℓ k`, 4.4, the `cd_ℓ k = ∞` cases of
+2.1–2.3) wait on one statement: 2.2 (i) with `cd_ℓ k = ∞`, i.e. `cd_ℓ K < ∞ ⇒ cd_ℓ k < ∞` for a
+henselian DVR. Two routes are in the log `2026-12-07-sga4-42-x25-x32-strict-localizations.md`.
+
 ## 1.4 Architecture: which étale-cohomology framework SGA 4 should use
 
 ### The frameworks on offer (measured 2026-12-02)

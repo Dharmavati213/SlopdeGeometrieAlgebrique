@@ -19,7 +19,9 @@ import SGA.SGA3.ExposeXXI.InducedData
   (`CartanRoots.nonneg_or_nonpos`).
 * `exists_simplyConnected_of_isListed`: so every type of the list occurs.
 
-Missing: the groups `E_Δ` of the list. By 7.4.5 they are the automorphisms of the diagrams.
+The groups `E_Δ` of the list: for a reduced adjoint datum `E_Δ` is the group of symmetries of
+the Cartan matrix (`mem_autGroup_iff_cartan`, `DynkinAutomorphisms`). They are computed for
+`G₂`, `F₄`, `D₄` (`DynkinAutomorphismList`); the other types are missing.
 -/
 
 open Set Matrix

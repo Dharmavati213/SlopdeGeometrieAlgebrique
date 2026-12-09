@@ -14,8 +14,8 @@ nilpotent rank is mathlib's `LieAlgebra.rank`, and `a` is regular iff its Killin
 root `0` of multiplicity equal to the rank.
 
 * 4.1: `Nil(a, L)` is a subalgebra, equal to its own normalizer. (Over any commutative ring.)
-* 4.2 and 4.3, over a field `K` with `dim L ≤ #K`. SGA supposes nothing about `K`: the case of a
-  small finite field is not proved here.
+* 4.2 and 4.3, over a field `K` with `dim L ≤ #K`. SGA supposes nothing about `K`: the general case
+  is in `NilSubalgebrasBaseChange`.
 
 Missing: 4.4–4.8.
 -/

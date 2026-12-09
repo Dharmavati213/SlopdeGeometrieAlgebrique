@@ -25,6 +25,7 @@ import SGA.SGA4.ExposeVI.CartesianSections
 import SGA.SGA4.ExposeVI.TotalSite
 import SGA.SGA4.ExposeVI.LimitSite
 import SGA.SGA4.ExposeVI.LimitSiteCoherent
+import SGA.SGA4.ExposeVI.LimitIsomorphisms
 import SGA.SGA4.ExposeVI.SectionsOfFibredTopos
 import SGA.SGA4.ExposeVI.LimitSheaves
 import SGA.SGA4.ExposeVI.LimitGlobalSections
@@ -35,10 +36,13 @@ import SGA.SGA4.ExposeVI.LimitAbelianSections
 import SGA.SGA4.ExposeVI.LimitCohomology
 import SGA.SGA4.ExposeVI.LimitInverseImages
 import SGA.SGA4.ExposeVI.QuasiCompactExamples
+import SGA.SGA4.ExposeVI.ClassifyingTopos
 import SGA.SGA4.ExposeVI.PerfectTopoi
 import SGA.SGA4.ExposeVI.SitesOfAlgebraicTopoi
 import SGA.SGA4.ExposeVI.TopologicalSpaces
+import SGA.SGA4.ExposeVI.EtaleSpaces
 import SGA.SGA4.ExposeVI.InducedCoherentMorphisms
+import SGA.SGA4.ExposeVI.FinitePresentationHom
 
 /-!
 # SGA 4, Exposé VI: finiteness conditions, limits of sites

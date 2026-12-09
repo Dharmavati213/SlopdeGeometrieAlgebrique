@@ -7,6 +7,7 @@ import StacksFrontier.CategoryTheory.Sites.Cohomology.Modules.RelativeLeraySpect
 import StacksFrontier.CategoryTheory.Sites.CechToCohomologyFunctorial
 import StacksFrontier.CategoryTheory.Sites.Modules.ExtensionByZeroFlatFreeModuleUniverse
 import StacksFrontier.CategoryTheory.Sites.Cohomology.Cech.IntegralComplexIsAResolution
+import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PushforwardTensorMap
 
 /-!
 # SGA 4 V: functorial spectral sequences, flat modules, the Čech complex
@@ -20,6 +21,14 @@ namespace SGA.SGA4.ExposeV
 the site. -/
 alias isFlat_extendByZero :=
   Stacks.SheafOfModules.FlatExtensionByZero.FreeModuleUniverse.isFlat_extendByZero
+
+/-- V.1.3.2, the projection formula for a closed immersion `i`: the canonical map
+`P ⊗ i_* M ⟶ i_*(i^* P ⊗ M)` is an isomorphism for every `P` and `M`. Stated for a closed immersion
+of ringed topoi whose structure map `A ⟶ i_* A_{/F}` is locally surjective, which holds for SGA's
+`A_{/F} = i^* A`. Commutative rings; SGA writes `i_*(M ⊗ i^* P) ≅ i_* M ⊗ P`, the same up to the
+symmetry of `⊗`. -/
+alias isIso_pushforwardTensorMap_of_isClosedImmersion :=
+  Stacks.SheafOfModules.isIso_pushforwardTensorMap_of_isClosedImmersion
 
 /-- V.1.10, 1.11, for the ring `ℤ` and presheaves: the Čech complex of a covering family has zero
 homology in positive degrees. -/

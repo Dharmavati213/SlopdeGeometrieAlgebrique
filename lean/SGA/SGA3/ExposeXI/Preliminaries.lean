@@ -25,7 +25,8 @@ import StacksFrontier.RingTheory.Henselian.SmoothResidueLift
 * 3.2: a scheme is locally of finite presentation iff its functor of points commutes with filtered
   inductive limits of rings.
 
-Missing: 1.1 (formally smooth functors), 1.2 (ii), 1.3 c) and (ii), 1.4 (ii), 1.5–1.8, 3.3, 3.4.
+Elsewhere: 1.1, 1.6 (`FormallySmooth`), 1.8 (`OpenImmersions`), 1.3 (i) c), 1.3 (ii), 1.4 (ii)
+(`PointwiseCriteria`), 1.11 for schemes (`HenselianSections`). Missing: 1.2 (ii), 1.5, 1.7, 3.4.
 -/
 
 set_option backward.isDefEq.respectTransparency.types false

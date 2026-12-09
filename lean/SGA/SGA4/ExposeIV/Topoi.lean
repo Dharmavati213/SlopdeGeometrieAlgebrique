@@ -39,11 +39,11 @@ a category `Homtop(E, F)` (`SGA.Foundations.Topos.MorphismOfTopoi`). Without Gir
 * IV 5.1–5.2: `E/F` is a topos and `j_F : E/F → E` is a morphism of topoi with
   `j_{F!} ⊣ j_F^* ⊣ j_{F*}` and `j_F^* = (- × F)`.
 
-Missing: Giraud (ii)/(iii)/(iv) ⇒ (i) (with IV 1.1.2 c) for sheaves), IV 1.4–1.8 (sheaves on a
-topos are limit-preserving functors; colimit-preserving functors out of a topos are left
-adjoints), IV 2.3, 2.5 and 2.7 (`B_G` for topological and pro-groups, big topoi), IV 4.2.3–4.2.4
-(morphisms `Top(X) → Top(Y)` for `Y` sober), IV 4.9.4 as an equivalence of categories, IV
-5.11–5.12 (morphisms of induced topoi).
+Giraud's theorem IV 1.2 is in `Giraud`, IV 1.8 in `LeftAdjoints`, IV 5.11 as an equivalence in
+`LocalizationSquareEquivalence`; the rest of what is open in IV is listed in
+`notes/topics/sga4-open-items.md`. Missing here: IV 2.3, 2.5 and 2.7 (`B_G` for topological and
+pro-groups, big topoi), IV 4.2.3–4.2.4 (morphisms `Top(X) → Top(Y)` for `Y` sober), IV 4.9.4 as an
+equivalence of categories.
 -/
 
 universe w v u

@@ -9,7 +9,9 @@ import SGA.SGA3.ExposeXI.SubgroupSchemeBase
 # SGA 3, Exposé XI, 2.3 bis: conjugates of subgroups of multiplicative type
 
 * `conjSubgroup g K`: the conjugate `int(g)(K)` of a subgroup functor of `G_T`, for a point `g` of `G` with values in `T`.
-* `exists_conjSubgroup_lift`: 2.3 bis. Let `G` be smooth and affine, and `J` a nilpotent ideal of `A`. If two subgroups of multiplicative type of `G`
+* `innerMap g`: the inner automorphism `y ↦ g y g⁻¹` of `G_T`; `IsMultSubgroup.conj`: the conjugate
+  of a subgroup of multiplicative type is of multiplicative type, for any `G`.
+* `exists_conjSubgroup_lift`: 2.3 bis. Let `G` be smooth, and `J` a nilpotent ideal of `A`. If two subgroups of multiplicative type of `G`
   over `Spec A` are conjugate over `Spec (A / J)` by a point `g₀`, then `g₀` lifts to a point that conjugates the two subgroups.
 -/
 
@@ -69,20 +71,79 @@ lemma IsMonoSections.conj {φ : HomSections H G T} (hφ : IsMonoSections φ) (g 
   rw [conjSections_app, conjSections_app] at hxy
   exact hφ f (mul_left_cancel (mul_right_cancel hxy))
 
-/-- The conjugate of a subgroup of multiplicative type is of multiplicative type. -/
-theorem IsMultSubgroup.conj [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {K : SubgroupSections G T} (hK : IsMultSubgroup K) (g : T ⟶ G.X) :
+/-- The map from a scheme over `T.left` to the terminal object `Over.mk (𝟙 T.left)`. -/
+noncomputable abbrev toLeftUnit (W : Over T.left) : W ⟶ overLeft (𝟙 T) := Over.homMk W.hom (by
+  change W.hom ≫ 𝟙 T.left = W.hom
+  exact Category.comp_id _)
+
+lemma toLeftUnit_unique {W : Over T.left} (a : W ⟶ overLeft (𝟙 T)) : a = toLeftUnit W := by
+  ext
+  have := Over.w a
+  change a.left ≫ 𝟙 T.left = W.hom at this
+  simpa using this
+
+/-- The inner automorphism `y ↦ g y g⁻¹` of `G_T` defined by a point `g` of `G` over `T`, as a
+morphism of schemes over `T.left`. -/
+noncomputable def innerMap (g : T ⟶ G.X) :
+    (Over.pullback T.hom).obj G.X ⟶ (Over.pullback T.hom).obj G.X :=
+  (toLeftUnit _ ≫ leftPoints G (𝟙 T) g) * 𝟙 _ * (toLeftUnit _ ≫ leftPoints G (𝟙 T) g)⁻¹
+
+lemma comp_innerMap (g : T ⟶ G.X) {W : Over T.left} (y : W ⟶ (Over.pullback T.hom).obj G.X) :
+    y ≫ innerMap g = (toLeftUnit W ≫ leftPoints G (𝟙 T) g) * y *
+      (toLeftUnit W ≫ leftPoints G (𝟙 T) g)⁻¹ := by
+  unfold innerMap
+  rw [MonObj.comp_mul, MonObj.comp_mul, GrpObj.comp_inv, Category.comp_id, ← Category.assoc,
+    toLeftUnit_unique (y ≫ toLeftUnit _)]
+
+instance isMonHom_innerMap (g : T ⟶ G.X) : IsMonHom (innerMap g) where
+  one_hom := by
+    have h1 : η[(Over.pullback T.hom).obj G.X] = (1 : 𝟙_ (Over T.left) ⟶ _) := by
+      rw [Hom.one_def, toUnit_unique (toUnit _) (𝟙 _), Category.id_comp]
+    rw [comp_innerMap, h1]
+    group
+  mul_hom := by
+    have h1 : μ[(Over.pullback T.hom).obj G.X] = fst _ _ * snd _ _ := by
+      rw [Hom.mul_def, lift_fst_snd, Category.id_comp]
+    rw [comp_innerMap, h1, MonObj.comp_mul, tensorHom_fst, tensorHom_snd, comp_innerMap,
+      comp_innerMap]
+    group
+
+lemma leftPoints_comp_self (g : T ⟶ G.X) {Z : Over S} (f : Z ⟶ T) :
+    leftPoints G f (f ≫ g) = toLeftUnit (overLeft f) ≫ leftPoints G (𝟙 T) g := by
+  refine (GroupScheme.pointsMulEquiv T.hom G.X (overLeft f)).injective ?_
+  refine (MulEquiv.apply_symm_apply _ _).trans ?_
+  refine Eq.trans ?_ (GroupScheme.pointsMulEquiv_comp _ _ _ _).symm
+  refine Eq.trans ?_ (congrArg (_ ≫ ·) (MulEquiv.apply_symm_apply _ _)).symm
+  ext1
+  change 𝟙 _ ≫ f.left ≫ g.left = f.left ≫ 𝟙 _ ≫ g.left
+  rw [Category.id_comp, Category.id_comp]
+
+lemma mono_innerMap (g : T ⟶ G.X) : Mono (innerMap g) := ⟨fun a b hab ↦ by
+  rw [comp_innerMap, comp_innerMap] at hab
+  exact mul_left_cancel (mul_right_cancel hab)⟩
+
+/-- The conjugate of a subgroup of multiplicative type is of multiplicative type: it is the image
+of `H ⟶ G_T` composed with the inner automorphism `innerMap g`. No hypothesis on `G`. -/
+theorem IsMultSubgroup.conj {K : SubgroupSections G T} (hK : IsMultSubgroup K) (g : T ⟶ G.X) :
     IsMultSubgroup (conjSubgroup g K) := by
-  refine isMultSubgroup_of_flat (fun Z f x R hR hx ↦ ?_) fun t ↦ ?_
-  · rw [mem_conjSubgroup]
-    refine hK.mem_of_sieve f _ hR fun Z' k hk ↦ ?_
-    have h1 := hx k hk
-    rw [mem_conjSubgroup, Category.assoc] at h1
-    rwa [MonObj.comp_mul, MonObj.comp_mul, GrpObj.comp_inv]
-  · obtain ⟨V, f, v, M, _, _, φ, hf, hv, hφ, hKφ⟩ := hK.exists_etale t
-    refine ⟨V, f, v, hv, inferInstance, inferInstance, ?_⟩
-    rw [res_conjSubgroup, hKφ, conjSubgroup_imageSections]
-    have i3 : LocallyOfFiniteType (Grp.mk (diagonalizableGroup S M)).X.hom := inferInstanceAs (LocallyOfFiniteType (diagonalizableGroup S M).hom)
-    exact isMultSubgroup_imageSections (isMultiplicativeType_diagonalizableGroup S M) (hφ.conj _)
+  obtain ⟨H, h, hH, hft, hm, rfl⟩ := hK
+  have := mono_innerMap g
+  let c : (GroupScheme.baseChange T.hom).obj G ⟶ (GroupScheme.baseChange T.hom).obj G :=
+    @Grp.homMk _ _ _ ((GroupScheme.baseChange T.hom).obj G) ((GroupScheme.baseChange T.hom).obj G)
+      (innerMap g) (isMonHom_innerMap g)
+  refine ⟨H, h ≫ c, hH, hft, ?_, SubgroupSections.ext_mem fun Z f x ↦ ?_⟩
+  · exact mono_comp' hm this
+  · rw [SubgroupSections.mem_image, mem_conjSubgroup, SubgroupSections.mem_image, map_mul, map_mul,
+      map_inv, leftPoints_comp_self]
+    refine exists_congr fun y ↦ ?_
+    change y ≫ h.hom.hom ≫ innerMap g = _ ↔ _
+    rw [← Category.assoc]
+    erw [comp_innerMap]
+    constructor <;> intro e
+    · rw [← e]
+      group
+    · rw [e]
+      group
 
 end Conj
 

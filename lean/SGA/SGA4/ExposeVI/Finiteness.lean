@@ -30,10 +30,11 @@ import StacksFrontier.CategoryTheory.Sites.Point.CriterionForExistenceOfPoints.D
 * VI 9.0 (Deligne), site form (Stacks 00YQ, 0DW0): a site with fibre products whose coverings are
   refined by finite ones has enough points. The topos form is `DeligneStatement`.
 
-Missing: the theory of coherent objects and morphisms (VI 1.7–3.8), finiteness for glued topoi
-(VI 4), VI 5.1 for coherent morphisms of topoi (the étale case is in SGA 4 VII), Ext and finitely
-presented modules (VI 5.6–5.10), fibred topoi and total sites for general `I` (VI 7), the
-2-categorical projective limit of topoi (VI 8.1–8.3) and VI 8.7 in topos generality.
+Coherent objects and morphisms (VI 1.7–3.8) are in the other `ExposeVI` files (`CoherentInTopos`,
+`CoherentMorphisms`, `QuasiCompactObjects`, `AlgebraicTopoi`, …), and parts of VI 5–8
+(`CohomologyFilteredColimits`, `FinitePresentationHom`, `TotalSite`, `LimitSite`, …). What is
+still open (VI 4, 5.1 for coherent morphisms of topoi, 5.6–5.10 in general, 7 for general `I`,
+8.1–8.3 as 2-limits, 8.4, 8.7) is listed in `notes/topics/sga4-open-items.md`.
 -/
 
 universe w

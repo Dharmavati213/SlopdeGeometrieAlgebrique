@@ -11,8 +11,8 @@ import SGA.SGA3.ExposeI.GModules
 The standard complex of a `G`-`O`-module `F` is `GModule.cochains F`, a complex of `O`-modules. The
 functors `H̲ⁿ(G, -)` and `Hⁿ(G, -)` are `GModule.cohomologyPresheaf` and `GModule.cohomology`.
 
-SGA's groups `Hⁿ(G, F)` are modules over `Γ(O)`. Here they are abelian groups. (The `O`-modules
-`H̲ⁿ(G, F)` carry the module structure.)
+SGA's groups `Hⁿ(G, F)` are modules over `Γ(O)`. Here `cohomology` has values in abelian groups;
+the `Γ(O)`-module structure is `groupCohomologyModule` (`CohomologyModules`).
 
 Universes: if `C` has objects in `Type u`, morphisms in `Type v`, if `O` and `G` have values in
 `Type w` and `F` in `Type t`, the complexes have values in `Type (max u v w t)`. So the statements
@@ -51,7 +51,8 @@ noncomputable def globalCochainsEquiv (M : GModule.{t} O G) (n : ℕ) :
 /-- I.5.1: `H̲ⁿ(G, F)`, an `O`-module. -/
 alias cohomologyPresheaf := CategoryTheory.GModule.cohomologyPresheaf
 
-/-- I.5.1: `Hⁿ(G, F)`, as an abelian group. -/
+/-- I.5.1: `Hⁿ(G, F)`, as an abelian group (its `Γ(O)`-module structure is
+`groupCohomologyModule`). -/
 alias cohomology := CategoryTheory.GModule.cohomology
 
 /-- I.5.1: the cocycles of degree `0` over `S` are the invariant sections of `F` over `S`; so

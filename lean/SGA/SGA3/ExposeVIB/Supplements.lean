@@ -25,8 +25,9 @@ open CartesianMonoidalCategory MonObj Topology
 
 namespace SGA.SGA3.ExposeVIB
 
-/-- VI_B 1.2.1, over a field (SGA: over an artinian local ring): the product of two quasi-compact
-dominant morphisms is quasi-compact and dominant. -/
+/-- VI_B 1.2.1, over a field: the product of two quasi-compact dominant morphisms is quasi-compact
+and dominant. SGA's case, an artinian local ring, is `isDominant_pullback_map_of_isArtinianRing`
+(`ArtinianMorphisms`). -/
 theorem isDominant_pullback_map {k : Type u} [Field k] {X X' Y Y' : Scheme.{u}}
     (f : X' ⟶ X) (g : Y' ⟶ Y) (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
     [QuasiCompact f] [IsDominant f] [QuasiCompact g] [IsDominant g] :

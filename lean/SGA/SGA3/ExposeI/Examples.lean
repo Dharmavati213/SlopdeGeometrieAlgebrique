@@ -15,7 +15,8 @@ import StacksFrontier.AlgebraicGeometry.GroupScheme.Examples.Constant
 * 4.3.1, 4.3.2: the additive and the multiplicative group (Stacks 022V, 022U).
 * 4.4: diagonalizable groups (`SGA.Foundations.GroupScheme.Diagonalizable`).
 
-Missing: 4.2 over a base that is not affine, 4.3.3 (the ring scheme `𝕆`), 4.5 (classical groups).
+4.3.3 (the ring scheme `𝕆`) and 4.5 (classical groups, in part) are in `ClassicalGroups`. Missing:
+4.2 over a base that is not affine.
 -/
 
 universe v u

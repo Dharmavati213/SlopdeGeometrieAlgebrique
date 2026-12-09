@@ -14,7 +14,12 @@ Let `S = Spec R`, `J` a nilpotent ideal of `R`, and `S₀ = Spec (R / J)`.
 * 3.8: `act_eq_snd`: if a group of multiplicative type `G` acts on an `S`-scheme `X`, and the action is trivial over `S₀`, it is trivial.
 * 3.9: `isCentralHom_of_closed`: a homomorphism `u : G ⟶ H` which is central over `S₀` is central.
 
-SGA asks that `X` and `H` be locally of finite presentation. This is not needed.
+SGA asks that `X` and `H` be locally of finite presentation. This is not needed for nilpotent `J`.
+
+SGA's `J` is only locally nilpotent. `act_eq_snd_of_locallyNilpotent` and `isCentralHom_of_closed_of_locallyNilpotent` take an ideal whose
+elements are nilpotent, with `X` (resp. `H`) locally of finite type: on an affine open `Spec B` of `X`, with `B` of finite type over `R`,
+only finitely many elements of `J` enter, and they generate a nilpotent ideal (`IsCoaction.eq_single_one_of_forall_isNilpotent`).
+Over any base, with `S₀` a thickening of `S`: `TrivialActionsThickening`.
 -/
 
 universe u
@@ -24,24 +29,40 @@ open MonObj SGA.SGA3.ExposeVIII GroupScheme SGA.SGA3.ExposeX
 
 namespace SGA.SGA3.ExposeIX
 
+section Hypothesis
+
+variable {R : Type u} [CommRing R]
+
+/-- The hypothesis on the ideal `J` in IX 3.8: `J` is nilpotent, or (SGA's hypothesis) the elements of `J` are nilpotent and `X` is
+locally of finite type. -/
+def NilpotentOn (J : Ideal R) (X : Over (Spec (.of R))) : Prop :=
+  IsNilpotent J ∨ ((∀ r ∈ J, IsNilpotent r) ∧ LocallyOfFiniteType X.hom)
+
+lemma NilpotentOn.isNilpotent_of_mem {J : Ideal R} {X : Over (Spec (.of R))} (h : NilpotentOn J X) {r : R} (hr : r ∈ J) :
+    IsNilpotent r := by
+  rcases h with ⟨n, hn⟩ | ⟨h, -⟩
+  · refine ⟨n, ?_⟩
+    have : r ^ n ∈ J ^ n := Ideal.pow_mem_pow hr n
+    rwa [hn, Ideal.zero_eq_bot, Ideal.mem_bot] at this
+  · exact h r hr
+
+end Hypothesis
+
 section Diagonalizable
 
 variable {R M : Type u} [CommRing R] [CommGroup M] {J : Ideal R} {X : Over (Spec (.of R))}
   {act : (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ X ⟶ X}
 
 /-- IX.3.8, for a diagonalizable group over an affine base: the action does not move the points of the space. -/
-lemma act_apply_eq_snd (hJ : IsNilpotent J)
+lemma act_apply_eq_snd (hJ : ∀ r ∈ J, IsNilpotent r)
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ X),
       lift g x ≫ act = x) (w : ((Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ X).left) : act.left w = (snd _ X).left w := by
   let Y := (Grp.mk (diagonalizableGroup (Spec (.of R)) M)).X ⊗ X
   let T := ptOver Y w
   have hred : ∀ r ∈ J, Scheme.Hom.toRingHom T.hom r = 0 := fun r hr ↦ by
-    obtain ⟨n, hn⟩ := hJ
+    obtain ⟨n, hn⟩ := hJ r hr
     have h1 : Scheme.Hom.toRingHom T.hom r ^ n = 0 := by
-      rw [← map_pow]
-      have : r ^ n ∈ J ^ n := Ideal.pow_mem_pow hr n
-      rw [hn] at this
-      rw [show r ^ n = 0 from this, map_zero]
+      rw [← map_pow, hn, map_zero]
     have : IsReduced T.left := inferInstanceAs (IsReduced (Spec (Y.left.residueField w)))
     have : IsReduced Γ(T.left, ⊤) := inferInstance
     exact eq_zero_of_pow_eq_zero h1
@@ -56,7 +77,7 @@ lemma act_apply_eq_snd (hJ : IsNilpotent J)
   exact (e1 act).symm.trans (h2.trans (e1 (snd _ X)))
 
 /-- IX.3.8, for a diagonalizable group over an affine base. -/
-theorem act_eq_snd_of_diagonalizable (hact : IsAct act) (hJ : IsNilpotent J)
+theorem act_eq_snd_of_diagonalizable (hact : IsAct act) (hJ : NilpotentOn J X)
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ X),
       lift g x ≫ act = x) ⦃T : Over (Spec (.of R))⦄ (g : T ⟶ diagonalizableGroup (Spec (.of R)) M) (x : T ⟶ X) :
     lift g x ≫ act = x := by
@@ -79,7 +100,7 @@ theorem act_eq_snd_of_diagonalizable (hact : IsAct act) (hJ : IsNilpotent J)
     obtain ⟨actU, hactU⟩ : ∃ a : G.X ⊗ U' ⟶ U', a ≫ inc = (G.X ◁ inc) ≫ act := by
       refine hfac _ ?_
       rintro _ ⟨z, rfl⟩
-      rw [Over.comp_left, Scheme.Hom.comp_apply, act_apply_eq_snd hJ h, ← Scheme.Hom.comp_apply, ← Over.comp_left, whiskerLeft_snd,
+      rw [Over.comp_left, Scheme.Hom.comp_apply, act_apply_eq_snd (fun _ hr ↦ hJ.isNilpotent_of_mem hr) h, ← Scheme.Hom.comp_apply, ← Over.comp_left, whiskerLeft_snd,
         Over.comp_left, Scheme.Hom.comp_apply]
       exact ((snd G.X U').left z).2
     have hpt {T : Over (Spec (.of R))} (g : T ⟶ G.X) (z : T ⟶ U') : (lift g z ≫ actU) ≫ inc = lift g (z ≫ inc) ≫ act := by
@@ -101,10 +122,22 @@ theorem act_eq_snd_of_diagonalizable (hact : IsAct act) (hJ : IsNilpotent J)
         have e1 : ((lift g' (z ≫ e.inv) ≫ actU) ≫ e.hom) ≫ e.inv = lift g' (z ≫ e.inv) ≫ actU := by
           rw [Category.assoc, e.hom_inv_id, Category.comp_id]
         rw [hptB g', hptB g, e1, haU.mul, hptB]⟩
-    have hB := act_eq_snd_of_affine haB hJ fun T t g z ↦ by
+    have htriv : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ diagonalizableGroup (Spec (.of R)) M)
+        (z : T ⟶ specT R B), lift g z ≫ actB = z := fun T t g z ↦ by
       rw [hptB]
       have h1 : lift g (z ≫ e.inv) ≫ actU = z ≫ e.inv := by rw [← cancel_mono inc, hpt, h t]
       rw [h1, Category.assoc, e.inv_hom_id, Category.comp_id]
+    have hB : actB = snd _ _ := by
+      rcases hJ with hJ | ⟨hJ, hX⟩
+      · exact act_eq_snd_of_affine haB hJ htriv
+      · -- `B = Γ(U)` is of finite type over `R`
+        have hft : (Scheme.Hom.toRingHom U'.hom).FiniteType := by
+          have h1 : LocallyOfFiniteType (U.ι ≫ X.hom) := inferInstance
+          have h2 := HasRingHomProperty.appTop @LocallyOfFiniteType (U.ι ≫ X.hom) h1
+          exact RingHom.FiniteType.comp h2 (RingHom.FiniteType.of_surjective _
+            (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of R)).inv).2)
+        have : Algebra.FiniteType R B := hft
+        exact act_eq_snd_of_affine_of_finiteType haB hJ htriv
     have hU' (z : T ⟶ U') : lift g z ≫ actU = z := by
       have h1 := hptB g (z ≫ e.hom)
       have e1 : (z ≫ e.hom) ≫ e.inv = z := by rw [Category.assoc, e.hom_inv_id, Category.comp_id]
@@ -215,7 +248,7 @@ section Affine
 variable {R : Type u} [CommRing R] {J : Ideal R} {G : Grp (Over (Spec (.of R)))} {X : Over (Spec (.of R))}
 
 /-- IX.3.8 over an affine base, for a group which becomes diagonalizable over `P = Spec R'`: the action is trivial over `P`. -/
-lemma act_eq_of_split {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : IsNilpotent J)
+lemma act_eq_of_split {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : NilpotentOn J X)
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ X), lift g x ≫ act = x) {R' : Type u} [CommRing R']
     (φ : R →+* R') {M : Type u} [CommGroup M]
     (hM : IsSplitBy ((GroupScheme.baseChange (Spec.map (CommRingCat.ofHom φ))).obj G) M) {Z : Over (Spec (.of R))}
@@ -223,10 +256,13 @@ lemma act_eq_of_split {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : IsNilpote
   obtain ⟨e⟩ := hM
   let P : Over (Spec (.of R)) := Over.mk (Spec.map (CommRingCat.ofHom φ))
   let J' : Ideal R' := J.map φ
-  have hJ' : IsNilpotent J' := by
-    obtain ⟨n, hn⟩ := hJ
-    exact ⟨n, by rw [← Ideal.map_pow, hn, Ideal.zero_eq_bot, Ideal.map_bot, Ideal.zero_eq_bot]⟩
   let X' : Over (Spec (.of R')) := (Over.pullback P.hom).obj X
+  have hJ' : NilpotentOn J' X' := by
+    rcases hJ with ⟨n, hn⟩ | ⟨hJ, hX⟩
+    · exact Or.inl ⟨n, by rw [← Ideal.map_pow, hn, Ideal.zero_eq_bot, Ideal.map_bot, Ideal.zero_eq_bot]⟩
+    · refine Or.inr ⟨fun r hr ↦ ?_, inferInstanceAs (LocallyOfFiniteType (pullback.snd X.hom P.hom))⟩
+      have hle : J' ≤ nilradical R' := Ideal.map_le_iff_le_comap.2 fun s hs ↦ mem_nilradical.2 ((hJ s hs).map φ)
+      exact mem_nilradical.1 (hle hr)
   let D : Grp (Over (Spec (.of R'))) := Grp.mk (diagonalizableGroup (Spec (.of R')) M)
   let i : D.X ⟶ ((GroupScheme.baseChange P.hom).obj G).X := e.inv.hom.hom
   let j : ((GroupScheme.baseChange P.hom).obj G).X ⟶ D.X := e.hom.hom.hom
@@ -270,10 +306,8 @@ lemma act_eq_of_split {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : IsNilpote
   have h7 := lift_actBase act c g x
   exact (bijective_lpt (X := X) c).1 (h7.symm.trans h6)
 
-/-- IX.3.8: let `G` be a group of multiplicative type over `S = Spec R`, which acts on an `S`-scheme `X`, and let `J` be a nilpotent ideal
-of `R`. If the action is trivial over `S₀ = Spec (R / J)`, it is trivial. (SGA: `J` is locally nilpotent on any base, and `X` is locally of
-finite presentation. The first reduces to the case here, the second is not needed.) -/
-theorem act_eq_snd (hG : IsMultiplicativeType G) {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : IsNilpotent J)
+/-- IX.3.8 over an affine base, under either hypothesis of `NilpotentOn`. -/
+theorem act_eq_snd_of_nilpotentOn (hG : IsMultiplicativeType G) {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : NilpotentOn J X)
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ X), lift g x ≫ act = x) : act = snd G.X X := by
   obtain ⟨K, _, R', f, M, _, hflat, hcov, hM⟩ := hG.exists_affine_family
   let P : Over (Spec (.of R)) := Over.mk (Sigma.desc f)
@@ -319,10 +353,24 @@ theorem act_eq_snd (hG : IsMultiplicativeType G) {act : G.X ⊗ X ⟶ X} (hact :
   rw [← comp_lift, ← comp_lift, lift_fst_snd, Category.comp_id, Category.assoc] at h2
   exact congr(($h2).left)
 
-/-- IX.3.9: let `u : G ⟶ H` be a homomorphism of group schemes over `S = Spec R`, with `G` of multiplicative type, and let `J` be a
-nilpotent ideal of `R`. If `u` is central over `S₀ = Spec (R / J)`, it is central. (SGA: `H` is locally of finite presentation. This is
-not needed.) -/
-theorem isCentralHom_of_closed (hG : IsMultiplicativeType G) {H : Grp (Over (Spec (.of R)))} (u : G ⟶ H) (hJ : IsNilpotent J)
+/-- IX.3.8: let `G` be a group of multiplicative type over `S = Spec R`, which acts on an `S`-scheme `X`, and let `J` be a nilpotent ideal
+of `R`. If the action is trivial over `S₀ = Spec (R / J)`, it is trivial. (SGA: `J` is locally nilpotent on any base, and `X` is locally of
+finite presentation. The first reduces to the case here, the second is not needed.) -/
+theorem act_eq_snd (hG : IsMultiplicativeType G) {act : G.X ⊗ X ⟶ X} (hact : IsAct act) (hJ : IsNilpotent J)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ X), lift g x ≫ act = x) : act = snd G.X X :=
+  act_eq_snd_of_nilpotentOn hG hact (Or.inl hJ) h
+
+/-- **IX.3.8**, with SGA's hypothesis on `J`: let `G` be a group of multiplicative type over `S = Spec R`, which acts on an `S`-scheme `X`
+locally of finite type, and let `J` be an ideal of `R` whose elements are nilpotent. If the action is trivial over `S₀ = Spec (R / J)`, it
+is trivial. -/
+theorem act_eq_snd_of_locallyNilpotent (hG : IsMultiplicativeType G) [LocallyOfFiniteType X.hom] {act : G.X ⊗ X ⟶ X} (hact : IsAct act)
+    (hJ : ∀ r ∈ J, IsNilpotent r)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ X), lift g x ≫ act = x) : act = snd G.X X :=
+  act_eq_snd_of_nilpotentOn hG hact (Or.inr ⟨hJ, inferInstance⟩) h
+
+/-- IX.3.9 over an affine base, under either hypothesis of `NilpotentOn`. -/
+theorem isCentralHom_of_closed_of_nilpotentOn (hG : IsMultiplicativeType G) {H : Grp (Over (Spec (.of R)))} (u : G ⟶ H)
+    (hJ : NilpotentOn J H.X)
     (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ H.X), Commute x (g ≫ u.hom.hom)) :
     IsCentralHom u := by
   let act : G.X ⊗ H.X ⟶ H.X := (fst G.X H.X ≫ u.hom.hom) * snd G.X H.X * (fst G.X H.X ≫ u.hom.hom)⁻¹
@@ -336,7 +384,7 @@ theorem isCentralHom_of_closed (hG : IsMultiplicativeType G) {H : Grp (Over (Spe
     · intro T g g' x
       rw [hpt, hpt, hpt, MonObj.mul_comp, mul_inv_rev]
       simp only [_root_.mul_assoc]
-  have h1 := act_eq_snd hG hact hJ fun T t g x ↦ by
+  have h1 := act_eq_snd_of_nilpotentOn hG hact hJ fun T t g x ↦ by
     rw [hpt, ← (h t g x).eq, mul_inv_cancel_right]
   intro T g x
   have h2 := hpt g x
@@ -345,6 +393,23 @@ theorem isCentralHom_of_closed (hG : IsMultiplicativeType G) {H : Grp (Over (Spe
     conv_lhs => rw [h2]
     rw [inv_mul_cancel_right]
   exact h3
+
+/-- IX.3.9: let `u : G ⟶ H` be a homomorphism of group schemes over `S = Spec R`, with `G` of multiplicative type, and let `J` be a
+nilpotent ideal of `R`. If `u` is central over `S₀ = Spec (R / J)`, it is central. (SGA: `H` is locally of finite presentation. This is
+not needed.) -/
+theorem isCentralHom_of_closed (hG : IsMultiplicativeType G) {H : Grp (Over (Spec (.of R)))} (u : G ⟶ H) (hJ : IsNilpotent J)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ H.X), Commute x (g ≫ u.hom.hom)) :
+    IsCentralHom u :=
+  isCentralHom_of_closed_of_nilpotentOn hG u (Or.inl hJ) h
+
+/-- **IX.3.9**, with SGA's hypothesis on `J`: let `u : G ⟶ H` be a homomorphism of group schemes over `S = Spec R`, with `G` of
+multiplicative type and `H` locally of finite type, and let `J` be an ideal of `R` whose elements are nilpotent. If `u` is central over
+`S₀ = Spec (R / J)`, it is central. -/
+theorem isCentralHom_of_closed_of_locallyNilpotent (hG : IsMultiplicativeType G) {H : Grp (Over (Spec (.of R)))}
+    [LocallyOfFiniteType H.X.hom] (u : G ⟶ H) (hJ : ∀ r ∈ J, IsNilpotent r)
+    (h : ∀ ⦃T : Over (Spec (.of R))⦄ (_ : T ⟶ closedOver J) (g : T ⟶ G.X) (x : T ⟶ H.X), Commute x (g ≫ u.hom.hom)) :
+    IsCentralHom u :=
+  isCentralHom_of_closed_of_nilpotentOn hG u (Or.inr ⟨hJ, inferInstance⟩) h
 
 end Affine
 

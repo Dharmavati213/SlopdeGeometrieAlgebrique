@@ -13,7 +13,8 @@ SGA's `Ĉ`-groups are presheaves of groups `Cᵒᵖ ⥤ GrpCat`. The constructio
 `SGA.Foundations.GroupScheme.GroupFunctor` and `GroupFunctorAction`; this file records them under
 SGA's numbers, with the facts that SGA states about them.
 
-Missing: the morphism `G ⟶ Aut(E)` attached to an action (2.3.1), the functor `Aut(E)`.
+The functor `Aut(E)` and the morphism `G ⟶ Aut(E)` attached to an action (2.3.1) are in
+`AutomorphismFunctors`.
 -/
 
 universe w v u

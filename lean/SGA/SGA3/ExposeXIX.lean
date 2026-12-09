@@ -34,6 +34,16 @@ import SGA.SGA3.ExposeXIX.RootSpaces
 import SGA.SGA3.ExposeXIX.RootDecomposition
 import SGA.SGA3.ExposeXIX.RootSpaceDimension
 import SGA.SGA3.ExposeXIX.RootSpaceZero
+import SGA.SGA3.ExposeXIX.SemisimpleRankOne
+import SGA.SGA3.ExposeXIX.WeightRestriction
+import SGA.SGA3.ExposeXIX.RootCentralizers
+import SGA.SGA3.ExposeXIX.RootCentralizerRank
+import SGA.SGA3.ExposeXIX.CentreRoots
+import SGA.SGA3.ExposeXIX.TrivialLieAlgebra
+import SGA.SGA3.ExposeXIX.TorusTypeDimension
+import SGA.SGA3.ExposeXIX.SmoothConnectedFibres
+import SGA.SGA3.ExposeXIX.TorusCentralizerFibres
+import SGA.SGA3.ExposeXIX.RootWeightsLie
 
 /-!
 # SGA 3, Exposé XIX: reductive groups — generalities

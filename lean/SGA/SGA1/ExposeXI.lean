@@ -197,6 +197,13 @@ import SGA.SGA1.ExposeXI.SerreSurfacePoint
 import SGA.SGA1.ExposeXI.SerreSurfaceChart
 import SGA.SGA1.ExposeXI.SerreSurfaceParameters
 import SGA.SGA1.ExposeXI.ProjectiveConePushforward
+import SGA.SGA1.ExposeXI.SerreSurfaceQuotient
+import SGA.SGA1.ExposeXI.SerreSurfaceBlowup
+import SGA.SGA1.ExposeXI.SerreSurfacePencil
+import SGA.SGA1.ExposeXI.SerreSurfaceNearMap
+import SGA.SGA1.ExposeXI.SerreSurfaceOffMap
+import SGA.SGA1.ExposeXI.SerreSurfaceGlue
+import SGA.SGA1.ExposeXI.SerreSurfaceMap
 /-!
 # SGA 1, Exposé XI — Examples and complements
 

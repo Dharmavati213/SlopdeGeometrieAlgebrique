@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.GroupScheme.LieScheme
 import SGA.SGA3.ExposeVIIA.Frobenius
+import StacksFrontier.AlgebraicGeometry.Morphisms.UniversalHomeomorphism.Affine.Basic
 
 /-!
 # SGA 3, Exposé VII_A, 4.1–4.1.4: points of the Frobenius kernel, Lie algebras, iterates
@@ -16,6 +17,8 @@ Let `S` be a scheme of characteristic `p`, and write `fr(T)` for the absolute Fr
   `Lie(G) = Lie(ker Fr)`.
 * `twistPow`, `frPow` (4.1.3): the iterates of the Frobenius morphism, for group schemes a homomorphism (`isMonHom_frPow`).
   `frPowKernel`: the kernel; `HasHeightLE`: height `≤ n`. The kernel is characteristic (`comp_frPow_of_functorial`).
+  `Fr^n` is a universal homeomorphism (`universalHomeomorphism_frPow`), so a group of height `≤ n` is
+  integral, hence affine, over the base (`isIntegralHom_of_hasHeightLE`).
 * `comp_relativeFrobenius_eq_iff_of_functions` (4.1.4): for an affine scheme over the base, two points have the same image iff their functions have the
   same `p`-th powers. (For the additive group: the kernel is `α_p`.)
 * `comp_relativeFrobenius_diagonalizable_iff` (4.1.4 a)): for a diagonalizable group the Frobenius kernel is given by `x^p = 1`.
@@ -295,6 +298,20 @@ theorem hasHeightLE_one_iff : HasHeightLE p hS G 1 ↔ HasHeightLEOne p hS G := 
   change 𝟙 G ≫ relativeFrobenius S p hS G = 1 ↔ relativeFrobenius S p hS G = 1
   rw [Category.id_comp]
 
+/-- The iterated Frobenius `Fr^n` is a universal homeomorphism. -/
+theorem universalHomeomorphism_frPow (X : Over S) (n : ℕ) :
+    UniversalHomeomorphism (frPow p hS X n).left := by
+  induction n with
+  | zero => exact universalHomeomorphism_of_isIso (𝟙 X.left)
+  | succ n ih =>
+    exact universalHomeomorphism_comp _ _ ih
+      (relativeFrobenius_universalHomeomorphism S p hS (twistPow p hS X n))
+
+/-- A group scheme of height `≤ n` is integral, hence affine, over the base. -/
+theorem isIntegralHom_of_hasHeightLE (n : ℕ) (h : HasHeightLE p hS G n) : IsIntegralHom G.hom :=
+  have := universalHomeomorphism_frPow p hS G n
+  isIntegralHom_of_eq_one (frPow p hS G n) h
+
 variable {G} (H : Over S) [GrpObj H]
 
 /-- VII_A 4.1.3, lemma: the kernel of `Fr^n` is characteristic. Let `t : T ⟶ S` be a scheme over `S`, and `φ` a homomorphism, functorial in `T'`, from
@@ -359,7 +376,8 @@ section Diagonalizable
 variable {M : Type u} [CommGroup M]
 
 /-- VII_A 4.1.4 a): a point `x` of the group `D_S(M)` is in the Frobenius kernel iff `x^p = 1`. For `M = ℤ` the group is the multiplicative group, and the
-kernel is `μ_p`. (SGA also says: `G^{(p)} = G`, and the Frobenius homomorphism is `x ↦ x^p`.) -/
+kernel is `μ_p`. (SGA also says: `G^{(p)} = G`, and the Frobenius homomorphism is `x ↦ x^p`; this is
+`exists_twist_iso_diagonalizable` in `FrobeniusDiagonalizable`.) -/
 theorem comp_relativeFrobenius_diagonalizable_iff {T : Over S} (x : T ⟶ diagonalizableGroup S M) :
     x ≫ relativeFrobenius S p hS (diagonalizableGroup S M) = 1 ↔ x ^ p = 1 := by
   rw [comp_relativeFrobenius_eq_one_iff]

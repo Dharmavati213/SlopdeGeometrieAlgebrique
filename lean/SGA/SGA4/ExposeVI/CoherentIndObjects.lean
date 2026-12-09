@@ -18,7 +18,8 @@ import SGA.Foundations.Topos.LocallyPresentable
 A full subcategory is given by a property `P` of objects; `Ind(P) → E` is `Ind.extend P.ι`.
 
 * 1.24.2 c): the objects of `E_PF` form an essentially small category.
-* 1.24, 1.24.2, 1.25, 1.26: when `Ind` of the coherent objects is `E`.
+* 1.24, 1.24.2, 1.25, 1.26: when `Ind` of the coherent objects is `E`. `essSurj_indExtend_iff`:
+  `Ind(P) → E` is essentially surjective iff every object is a filtered colimit of objects in `P`.
 * 2.9.1: perfect topoi, locally perfect topoi.
 * 2.14: a locally noetherian topos that is quasi-separated satisfies 1.25; a noetherian topos is
   perfect.
@@ -212,6 +213,32 @@ theorem indExtend_coherentObjects_tfae (hcoh : (coherentObjects E).IsSeparating)
       (fun X hX ↦ isCoherent_sigma X hX)
       (fun f g hX hY ↦ h f g hX hY) J
   tfae_finish
+
+/-- `Ind(P) → E` is essentially surjective iff every object of `E` is a filtered colimit of objects
+in `P` (the form of VI.1.25 (i) in SGA). -/
+theorem essSurj_indExtend_iff (P : ObjectProperty E) :
+    (Ind.extend P.ι).EssSurj ↔ ∀ X : E, ∃ (I : Type w) (_ : SmallCategory I) (_ : IsFiltered I)
+      (F : I ⥤ E) (c : Cocone F), Nonempty (IsColimit c) ∧ Nonempty (c.pt ≅ X) ∧
+        ∀ i, P (F.obj i) := by
+  constructor
+  · intro h X
+    obtain ⟨Y, ⟨e⟩⟩ := h.mem_essImage X
+    obtain ⟨J, _, _, K, ι, ⟨hc⟩⟩ := Ind.exists_isColimit Y
+    let c := (Ind.extend P.ι).mapCocone (Cocone.mk Y ι)
+    have hc' : IsColimit c := isColimitOfPreserves (Ind.extend P.ι) hc
+    let iso : K ⋙ Ind.yoneda ⋙ Ind.extend P.ι ≅ K ⋙ P.ι :=
+      Functor.isoWhiskerLeft K (Ind.extendIso P.ι)
+    exact ⟨J, inferInstance, inferInstance, K ⋙ P.ι, (Cocone.precompose iso.inv).obj c,
+      ⟨(IsColimit.precomposeInvEquiv iso c).symm hc'⟩, ⟨e⟩, fun j ↦ (K.obj j).property⟩
+  · intro h
+    refine ⟨fun X ↦ ?_⟩
+    obtain ⟨I, _, _, F, c, ⟨hc⟩, ⟨e⟩, hP⟩ := h X
+    let F' : I ⥤ P.FullSubcategory := P.lift F hP
+    let Y : Ind P.FullSubcategory := colimit (F' ⋙ Ind.yoneda)
+    refine ⟨Y, ⟨?_⟩⟩
+    exact preservesColimitIso (Ind.extend P.ι) (F' ⋙ Ind.yoneda) ≪≫
+      HasColimit.isoOfNatIso (Functor.isoWhiskerLeft F' (Ind.extendIso P.ι)) ≪≫
+      (colimit.isColimit (F' ⋙ P.ι)).coconePointUniqueUpToIso hc ≪≫ e
 
 variable (E) in
 /-- The equivalent conditions of VI.1.25, in the form (ii bis): the coherent objects generate `E`,

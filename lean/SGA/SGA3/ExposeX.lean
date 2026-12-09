@@ -28,6 +28,11 @@ import SGA.SGA3.ExposeX.QuasiIsotrivial
 import SGA.SGA3.ExposeX.FiniteTypeLifting
 import SGA.SGA3.ExposeX.FlatLifting
 import SGA.SGA3.ExposeX.FlatLiftingApplications
+import SGA.SGA3.ExposeX.FlatLiftingAnyBase
+import SGA.SGA3.ExposeX.IsotrivialTori
+import SGA.SGA3.ExposeX.HenselianIsolatedPoints
+import SGA.SGA3.ExposeX.HenselianEtaleCoverings
+import SGA.SGA3.ExposeX.FiniteEtaleHomScheme
 import SGA.SGA3.ExposeX.IsotrivialCounterexample
 import SGA.SGA3.ExposeX.FibreLoci
 

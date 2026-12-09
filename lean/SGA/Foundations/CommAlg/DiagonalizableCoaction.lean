@@ -4,6 +4,7 @@ Released under MIT or Apache 2.0 license as described in the file LICENSE.
 Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import SGA.Foundations.CommAlg.GradedTorsorFree
+import Mathlib.RingTheory.Finiteness.NilpotentKer
 
 /-!
 # Coactions of a group algebra on an algebra
@@ -14,6 +15,7 @@ counital and coassociative (`IsCoaction`). It defines a grading of `B` by `M` (w
 
 * `IsCoaction.gradedAlgebra`: this is a grading of the algebra `B`.
 * `IsCoaction.eq_single_one_of_nilpotent`: if `φ b` is congruent to `b` modulo a nilpotent ideal for every `b`, then `φ b = b`.
+* `IsCoaction.eq_single_one_of_forall_isNilpotent`: the same for `B` of finite type and an ideal whose elements are nilpotent.
 
 ## References
 
@@ -46,6 +48,32 @@ def coactionWeight (φ : B →ₐ[R] MonoidAlgebra B M) (i : Additive M) : Submo
 
 lemma mem_coactionWeight {φ : B →ₐ[R] MonoidAlgebra B M} {i : Additive M} {b : B} :
     b ∈ coactionWeight φ i ↔ φ b = MonoidAlgebra.single i.toMul b := Iff.rfl
+
+/-- An element of `J • B` lies in `J' • B` for a finitely generated ideal `J' ≤ J`. -/
+lemma exists_fg_le_of_mem_smul_top {J : Ideal R} {x : B} (hx : x ∈ J • (⊤ : Submodule R B)) :
+    ∃ J' ≤ J, J'.FG ∧ x ∈ J' • (⊤ : Submodule R B) := by
+  refine Submodule.smul_induction_on hx (fun r hr n _ ↦ ?_) fun x y hx hy ↦ ?_
+  · exact ⟨Ideal.span {r}, (Ideal.span_singleton_le_iff_mem J).2 hr, ⟨{r}, by simp⟩,
+      Submodule.smul_mem_smul (Ideal.mem_span_singleton_self r) trivial⟩
+  · obtain ⟨J₁, h₁, hf₁, hx⟩ := hx
+    obtain ⟨J₂, h₂, hf₂, hy⟩ := hy
+    exact ⟨J₁ ⊔ J₂, sup_le h₁ h₂, Submodule.FG.sup hf₁ hf₂, Submodule.add_mem _
+      (Submodule.smul_mono_left le_sup_left hx) (Submodule.smul_mono_left le_sup_right hy)⟩
+
+/-- Finitely many elements of `J • B` lie in `J' • B` for a finitely generated ideal `J' ≤ J`. -/
+lemma exists_fg_le_of_finset {J : Ideal R} (s : Finset B)
+    (hs : ∀ x ∈ s, x ∈ J • (⊤ : Submodule R B)) :
+    ∃ J' ≤ J, J'.FG ∧ ∀ x ∈ s, x ∈ J' • (⊤ : Submodule R B) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨⊥, bot_le, Submodule.fg_bot, by simp⟩
+  | insert a s _ ih =>
+    obtain ⟨J₁, h₁, hf₁, hs₁⟩ := ih fun x hx ↦ hs x (Finset.mem_insert_of_mem hx)
+    obtain ⟨J₂, h₂, hf₂, ha⟩ := exists_fg_le_of_mem_smul_top (hs a (Finset.mem_insert_self a s))
+    refine ⟨J₁ ⊔ J₂, sup_le h₁ h₂, Submodule.FG.sup hf₁ hf₂, fun x hx ↦ ?_⟩
+    rcases Finset.mem_insert.1 hx with rfl | hx
+    · exact Submodule.smul_mono_left le_sup_right ha
+    · exact Submodule.smul_mono_left le_sup_left (hs₁ x hx)
 
 namespace IsCoaction
 
@@ -152,6 +180,61 @@ theorem eq_single_one_of_nilpotent {J : Ideal R} (hJ : IsNilpotent J)
   refine MonoidAlgebra.coeff_injective ?_
   rw [h1, hsum]
   rfl
+
+omit [DecidableEq M] in
+include h in
+/-- IX 3.8, the algebra, for a locally nilpotent ideal: if `B` is of finite type over `R`, and `φ b`
+is congruent to `b` modulo an ideal `J` of `R` all of whose elements are nilpotent, for every `b`,
+then `φ b = b` for every `b`. Only finitely many elements of `J` are involved, and they generate a
+nilpotent ideal. -/
+theorem eq_single_one_of_forall_isNilpotent [Algebra.FiniteType R B] {J : Ideal R}
+    (hJ : ∀ r ∈ J, IsNilpotent r)
+    (hφ : ∀ b m, m ≠ 1 → (φ b).coeff m ∈ J • (⊤ : Submodule R B)) (b : B) :
+    φ b = MonoidAlgebra.single 1 b := by
+  classical
+  obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := B)
+  let F : Finset B := s.biUnion fun c ↦ ((φ c).coeff.support.filter (· ≠ 1)).image (φ c).coeff
+  obtain ⟨J', hJ', hfg, hF⟩ := exists_fg_le_of_finset (J := J) F fun x hx ↦ by
+    simp only [F, Finset.mem_biUnion, Finset.mem_image, Finset.mem_filter] at hx
+    obtain ⟨c, -, m, ⟨-, hm⟩, rfl⟩ := hx
+    exact hφ c m hm
+  have hnil : IsNilpotent J' :=
+    hfg.isNilpotent_iff_le_nilradical.2 fun r hr ↦ hJ r (hJ' hr)
+  let I' : Ideal B := J'.map (algebraMap R B)
+  have hI' (x : B) : x ∈ J' • (⊤ : Submodule R B) ↔ x ∈ I' := by
+    rw [Ideal.smul_top_eq_map]
+    rfl
+  let q := Ideal.Quotient.mkₐ R I'
+  let ψ : B →ₐ[R] MonoidAlgebra (B ⧸ I') M := (MonoidAlgebra.mapAlgHom M q).comp φ
+  let S : Subalgebra R B := Subalgebra.comap ψ (MonoidAlgebra.singleOneAlgHom).range
+  have hmem (c : B) : c ∈ S ↔ ∀ m, m ≠ 1 → (φ c).coeff m ∈ I' := by
+    refine ⟨fun ⟨a, ha⟩ m hm ↦ ?_, fun hc ↦ ⟨q ((φ c).coeff 1), ?_⟩⟩
+    · have ha' : (MonoidAlgebra.single 1 a : MonoidAlgebra (B ⧸ I') M) = ψ c := ha
+      have h1 : (ψ c).coeff m = 0 := by
+        rw [← ha']
+        exact Finsupp.single_eq_of_ne hm
+      have h2 : (ψ c).coeff m = q ((φ c).coeff m) := MonoidAlgebra.coeff_mapAlgHom _ _ _
+      rw [← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.mkₐ_eq_mk R, ← h2, h1]
+    · show (MonoidAlgebra.single 1 (q ((φ c).coeff 1)) : MonoidAlgebra (B ⧸ I') M) = ψ c
+      refine MonoidAlgebra.coeff_injective (Finsupp.ext fun m ↦ ?_)
+      rw [show (ψ c).coeff m = q ((φ c).coeff m) from MonoidAlgebra.coeff_mapAlgHom _ _ _]
+      by_cases hm : m = 1
+      · subst hm
+        exact Finsupp.single_eq_same
+      · rw [show (MonoidAlgebra.single 1 (q ((φ c).coeff 1)) :
+          MonoidAlgebra (B ⧸ I') M).coeff m = 0 from Finsupp.single_eq_of_ne hm]
+        exact ((Ideal.Quotient.eq_zero_iff_mem).2 (hc m hm)).symm
+  have hS : S = ⊤ := by
+    rw [eq_top_iff, ← hs, Algebra.adjoin_le_iff]
+    intro c hc
+    refine (hmem c).2 fun m hm ↦ (hI' _).1 ?_
+    by_cases hm' : m ∈ (φ c).coeff.support
+    · exact hF _ (Finset.mem_biUnion.2 ⟨c, hc, Finset.mem_image.2 ⟨m,
+        Finset.mem_filter.2 ⟨hm', hm⟩, rfl⟩⟩)
+    · rw [Finsupp.notMem_support_iff.1 hm']
+      exact zero_mem _
+  exact h.eq_single_one_of_nilpotent hnil
+    (fun c m hm ↦ (hI' _).2 ((hmem c).1 (hS ▸ Algebra.mem_top) m hm)) b
 
 end IsCoaction
 

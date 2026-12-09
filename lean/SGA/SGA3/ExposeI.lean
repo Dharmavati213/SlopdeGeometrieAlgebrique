@@ -8,12 +8,19 @@ import SGA.SGA3.ExposeI.GroupFunctors
 import SGA.SGA3.ExposeI.Examples
 import SGA.SGA3.ExposeI.GModules
 import SGA.SGA3.ExposeI.CohomologyOfGroups
+import SGA.SGA3.ExposeI.CohomologyModules
+import SGA.SGA3.ExposeI.ConstantObjects
 import SGA.SGA3.ExposeI.GeneralLinear
 import SGA.SGA3.ExposeI.Comodules
 import SGA.SGA3.ExposeI.SliceFunctors
 import SGA.SGA3.ExposeI.AutomorphismFunctors
 import SGA.SGA3.ExposeI.LinearHomFunctors
 import SGA.SGA3.ExposeI.ClassicalGroups
+import SGA.SGA3.ExposeI.RootsOfUnityCharP
+import SGA.SGA3.ExposeI.DiagonalizableProducts
+import SGA.SGA3.ExposeI.VectorGroups
+import SGA.SGA3.ExposeI.VectorBaseChange
+import SGA.SGA3.ExposeI.VectorProducts
 
 /-!
 # SGA 3, Exposé I: group schemes: generalities

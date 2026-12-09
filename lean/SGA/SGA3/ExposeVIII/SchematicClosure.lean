@@ -5,6 +5,7 @@ Authors: SlopdeGeometrieAlgebrique contributors
 -/
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.HopfAlgebra.Quotient
+import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
 # SGA 3, Exposé VIII, 7.1: the closure of a closed subscheme of the generic fibre, for affine schemes
@@ -17,6 +18,8 @@ Let `J` be an ideal of `B`, and `I` its inverse image in `A`.
 * `le_comap_iff`: `I` is the largest ideal with a generic fibre that contains `J`: the closed subscheme of `I` is the smallest one.
 * `eq_comap_of_flat`: an ideal `I'` such that `A / I'` is flat, with generic fibre `J`, is equal to `I`.
 * `isHopfIdeal_comap`: if `J` is a subgroup of the generic fibre, then `I` is a subgroup.
+* `productIdeal_eq_comap`: the product of two flat closed subschemes is flat, so it is the closure
+  of its generic fibre: the closure commutes with products.
 -/
 
 open TensorProduct nonZeroDivisors
@@ -110,5 +113,44 @@ theorem isHopfIdeal_comap
     exact mem_comap_of_smul (R := R) J hr h
 
 end Groups
+
+section Products
+
+variable {R A₁ A₂ B : Type*} [CommRing R] [IsDedekindDomain R] [CommRing A₁] [CommRing A₂]
+  [Algebra R A₁] [Algebra R A₂] [CommRing B] [Algebra (A₁ ⊗[R] A₂) B]
+  [IsLocalization (Algebra.algebraMapSubmonoid (A₁ ⊗[R] A₂) R⁰) B]
+
+/-- The ideal of the product of two closed subschemes: `I₁ ⊗ A₂ + A₁ ⊗ I₂`. -/
+abbrev productIdeal (I₁ : Ideal A₁) (I₂ : Ideal A₂) : Ideal (A₁ ⊗[R] A₂) :=
+  I₁.map (Algebra.TensorProduct.includeLeft : A₁ →ₐ[R] A₁ ⊗[R] A₂) ⊔
+    I₂.map (Algebra.TensorProduct.includeRight : A₂ →ₐ[R] A₁ ⊗[R] A₂)
+
+/-- The product of two closed subschemes is the tensor product of their algebras. -/
+noncomputable def quotientProductIdealEquiv (I₁ : Ideal A₁) (I₂ : Ideal A₂) :
+    ((A₁ ⊗[R] A₂) ⧸ productIdeal I₁ I₂) ≃ₐ[R] (A₁ ⧸ I₁) ⊗[R] (A₂ ⧸ I₂) := by
+  let φ := Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I₁) (Ideal.Quotient.mkₐ R I₂)
+  have hφ : Function.Surjective φ := Algebra.TensorProduct.map_surjective _ _
+    (Ideal.Quotient.mkₐ_surjective R I₁) (Ideal.Quotient.mkₐ_surjective R I₂)
+  have hk : RingHom.ker φ = productIdeal I₁ I₂ := by
+    rw [Algebra.TensorProduct.map_ker _ _ (Ideal.Quotient.mkₐ_surjective R I₁)
+      (Ideal.Quotient.mkₐ_surjective R I₂)]
+    have h1 : RingHom.ker (Ideal.Quotient.mkₐ R I₁) = I₁ := Ideal.Quotient.mkₐ_ker R I₁
+    have h2 : RingHom.ker (Ideal.Quotient.mkₐ R I₂) = I₂ := Ideal.Quotient.mkₐ_ker R I₂
+    rw [h1, h2]
+  exact (Ideal.quotientEquivAlgOfEq R hk.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hφ)
+
+/-- VIII 7.1, formation of the closure commutes with products, for affine schemes: if the closed
+subschemes `I₁` of `A₁` and `I₂` of `A₂` are flat over `R` (for example closures,
+`flat_quotient_comap`), their product is flat, hence is the closure of its generic fibre. -/
+theorem productIdeal_eq_comap (I₁ : Ideal A₁) (I₂ : Ideal A₂) [Module.Flat R (A₁ ⧸ I₁)]
+    [Module.Flat R (A₂ ⧸ I₂)] :
+    productIdeal I₁ I₂ =
+      ((productIdeal I₁ I₂).map (algebraMap (A₁ ⊗[R] A₂) B)).comap
+        (algebraMap (A₁ ⊗[R] A₂) B) := by
+  have : Module.Flat R ((A₁ ⊗[R] A₂) ⧸ productIdeal I₁ I₂) :=
+    Module.Flat.of_linearEquiv (quotientProductIdealEquiv I₁ I₂).toLinearEquiv
+  exact eq_comap_of_flat (R := R) _ rfl
+
+end Products
 
 end SGA.SGA3.ExposeVIII

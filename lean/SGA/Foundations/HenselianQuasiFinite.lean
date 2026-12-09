@@ -20,11 +20,14 @@ Let `A` be a henselian local ring.
   18.12.1). The proof combines Zariski's main theorem (mathlib's
   `Algebra.QuasiFiniteAt.exists_fg_and_exists_notMem_and_awayMap_bijective`) with the splitting of
   finite algebras.
+* `HenselianLocalRing.finite_localization_atPrime`: the local ring `S_q` itself is finite over `A`
+  (it is `S_e`).
 * `AlgebraicGeometry.exists_opens_forall_specializes_isFinite_of_quasiFiniteAt`: the scheme
   version. For `g : Y ⟶ Spec A` locally of finite type and quasi-finite at a point `y` of the
   closed fibre, some open neighbourhood `W` of `y` consists of generizations of `y` and is finite
   over `Spec A` (`exists_opens_forall_specializes_isFinite_of_henselian`: the same when the closed
-  fibre is finite).
+  fibre is finite). `AlgebraicGeometry.finite_stalk_of_quasiFiniteAt`: `𝒪_{Y,y}` is finite over
+  `A` (SGA 3 X 4.3.0 (i), EGA IV 18.5.11).
 
 These generalize the complete noetherian case of `SGA.Foundations.CompleteLocalQuasiFinite`.
 -/
@@ -208,6 +211,31 @@ theorem exists_notMem_forall_le_and_finite {S : Type u} [CommRing S] [Algebra A 
     rw [← ht, eq_comm, IsLocalization.mk'_eq_iff_eq_mul, map_mul]
     simp [h1]
 
+/-- Over a henselian local ring `A`, let `S` be an `A`-algebra of finite type and `q` a prime of
+`S` over the maximal ideal of `A` at which `S` is quasi-finite. Then the local ring `S_q` is finite
+over `A` (SGA 3 X 4.3.0 (i), EGA IV 18.5.11): it is the localization `S_e` of
+`exists_notMem_forall_le_and_finite`, since every `t ∉ q` divides a power of `e`. -/
+theorem finite_localization_atPrime {S : Type u} [CommRing S] [Algebra A S]
+    [Algebra.FiniteType A S] (q : Ideal S) [q.IsPrime] [q.LiesOver (maximalIdeal A)]
+    [Algebra.QuasiFiniteAt A q] : Module.Finite A (Localization.AtPrime q) := by
+  obtain ⟨e, heq, hle, hfin⟩ := exists_notMem_forall_le_and_finite (A := A) q
+  have h₁ : Submonoid.powers e ≤ q.primeCompl := by
+    rintro _ ⟨n, rfl⟩
+    exact fun h ↦ heq (‹q.IsPrime›.mem_of_pow_mem n h)
+  have h₂ : ∀ t ∈ q.primeCompl, ∃ m ∈ Submonoid.powers e, t ∣ m := by
+    intro t ht
+    have he : e ∈ (Ideal.span {t}).radical := by
+      rw [Ideal.radical_eq_sInf, Ideal.mem_sInf]
+      rintro P ⟨htP, hP⟩
+      by_contra heP
+      exact ht (hle P hP heP (htP (Ideal.mem_span_singleton_self t)))
+    obtain ⟨n, hn⟩ := he
+    exact ⟨e ^ n, ⟨n, rfl⟩, Ideal.mem_span_singleton.mp hn⟩
+  have : IsLocalization.Away e (Localization.AtPrime q) :=
+    (IsLocalization.iff_of_le_of_exists_dvd (Submonoid.powers e) q.primeCompl h₁ h₂).mpr
+      inferInstance
+  exact hfin (Localization.AtPrime q)
+
 end HenselianLocalRing
 
 namespace AlgebraicGeometry
@@ -278,5 +306,50 @@ theorem exists_opens_forall_specializes_isFinite_of_henselian {A : Type u} [Comm
   have : Finite (g ⁻¹' {g y}) := by rw [hy]; exact hfin.to_subtype
   have : Finite (g.fiber (g y)) := (g.fiberHomeo (g y)).finite_iff.mpr ‹_›
   exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr (isOpen_discrete _)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Let `A` be a henselian local ring and `g : X ⟶ Spec A` locally of finite type, quasi-finite at
+a point `x` of the closed fibre. Then the local ring `𝒪_{X,x}` is finite over `Γ(Spec A) = A`
+(SGA 3 X 4.3.0 (i), EGA IV 18.5.11). -/
+theorem finite_stalk_of_quasiFiniteAt {A : Type u} [CommRing A] [HenselianLocalRing A]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of A)) [LocallyOfFiniteType g] {x : X}
+    (hx : g x = closedPoint A) (hqf : g.QuasiFiniteAt x) :
+    (g.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.Finite := by
+  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
+    X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
+  have hU := isAffineOpen_top (Spec (.of A))
+  have hVU : V ≤ g ⁻¹ᵁ ⊤ := by simp
+  let e₀ : A ≃+* Γ(Spec (.of A), ⊤) := (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+  have : HenselianLocalRing Γ(Spec (.of A), ⊤) := HenselianLocalRing.of_ringEquiv' e₀
+  let : Algebra Γ(Spec (.of A), ⊤) Γ(X, V) := (g.appLE ⊤ V hVU).hom.toAlgebra
+  have : Algebra.FiniteType Γ(Spec (.of A), ⊤) Γ(X, V) := g.finiteType_appLE hU hV hVU
+  let q := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
+  have : Algebra.QuasiFiniteAt Γ(Spec (.of A), ⊤) q := hqf.quasiFiniteAt hV hU hVU hxV
+  have : q.LiesOver (maximalIdeal Γ(Spec (.of A), ⊤)) := by
+    constructor
+    have h := IsAffineOpen.comap_primeIdealOf_appLE (f := g) ⊤ hU V hV hVU hxV
+    have hmax : (hU.primeIdealOf ⟨g x, hVU hxV⟩).asIdeal.IsMaximal :=
+      hU.primeIdealOf_isMaximal_of_isClosed _ (by rw [hx]; exact isClosed_singleton_closedPoint A)
+    rw [Ideal.under, ← eq_maximalIdeal hmax, ← h]
+    rfl
+  have hfin := HenselianLocalRing.finite_localization_atPrime (A := Γ(Spec (.of A), ⊤)) q
+  let _ : Algebra Γ(X, V) (X.presheaf.stalk x) :=
+    TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxV⟩
+  have := hV.isLocalization_stalk ⟨x, hxV⟩
+  let eqv : Localization.AtPrime q ≃ₐ[Γ(X, V)] X.presheaf.stalk x :=
+    IsLocalization.algEquiv q.primeCompl _ _
+  have hψ : (algebraMap Γ(Spec (.of A), ⊤) (Localization.AtPrime q)).Finite :=
+    RingHom.finite_algebraMap.mpr hfin
+  have he : eqv.toRingHom.Finite := RingHom.Finite.of_surjective _ eqv.surjective
+  have hcomp := he.comp hψ
+  convert hcomp using 1
+  refine RingHom.ext fun a ↦ ?_
+  rw [RingHom.comp_apply,
+    IsScalarTower.algebraMap_apply Γ(Spec (.of A), ⊤) Γ(X, V) (Localization.AtPrime q)]
+  change _ = eqv (algebraMap Γ(X, V) (Localization.AtPrime q) _)
+  rw [AlgEquiv.commutes]
+  change _ = (X.presheaf.germ V x hxV).hom ((g.appLE ⊤ V hVU).hom a)
+  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE, Category.assoc, TopCat.Presheaf.germ_res]
+  rfl
 
 end AlgebraicGeometry
